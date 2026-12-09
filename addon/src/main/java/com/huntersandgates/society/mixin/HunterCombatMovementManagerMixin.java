@@ -29,7 +29,8 @@ public abstract class HunterCombatMovementManagerMixin {
     @Inject(method="tryBasicAttack",at=@At("HEAD"),cancellable=true,require=1)
     private static void huntersgates$observePersonalDefense(HunterEntity hunter,LivingEntity target,
             SocietyHunterProfile profile,Intent intent,long now,CallbackInfo callback){
-        if(com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter))callback.cancel();
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter)
+                ||com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalColony(hunter))callback.cancel();
     }
 
     /** The pinned pace enum is private. Pass its actual WALK constant to both

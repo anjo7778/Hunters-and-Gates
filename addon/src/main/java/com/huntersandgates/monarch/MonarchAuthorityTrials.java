@@ -218,6 +218,20 @@ public final class MonarchAuthorityTrials {
         var goal=MonarchAuthorityProof.next(attempt).orElse(null);
         return goal!=null&&(goal.incoming()||goal.kinds().contains(Kind.GUARD)||goal.kinds().contains(Kind.INTERCEPT));
     }
+    /** Give an original paid colony or brood its own damage opportunity before
+     * unrelated caster weapon hits kill its carrier or renew native immunity.
+     * No source, target, infection, bite or successful damage is supplied here. */
+    public static boolean awaitingPersonalColony(LivingEntity actor){
+        var session=SESSIONS.get(actor);
+        if(!(actor instanceof HunterEntity)||session==null||!session.monarch.equals("plague")
+                ||actor.getHealth()<=actor.getMaxHealth()*.5f||!MonarchSoloTrials.active(actor)||!live(session,false))return false;
+        var goal=MonarchAuthorityProof.next(PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt)).orElse(null);
+        if(goal==null)return false;
+        return goal.ability().equals(MonarchTechniques.PLAGUE_DOMAIN)
+                &&PowerRuntime.hasPaidMonarchOutcomeSource(actor,goal.ability())
+                ||goal.ability().equals(MonarchTechniques.PLAGUE_BROOD)
+                &&PowerRuntime.hasPaidMonarchSummonOutcomeSource(actor,goal.ability());
+    }
     /** Select the candidate's exact paid guard before an older optional
      * formation consumes the shared reaction. This grants no new allowance. */
     public static boolean prefersPaidPersonalGuard(LivingEntity actor,com.huntersandgates.platform.PowerEngine.StepLease lease){

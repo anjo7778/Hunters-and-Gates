@@ -18,12 +18,33 @@ import net.solocraft.entity.HunterEntity;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchSoloRestartGameTests {
     private static final Path PREPARED=Path.of("monarch-solo-recovery-prepared.json");
+    private static final ArrayDeque<String> BODY_TRACE=new ArrayDeque<>();
+    private static boolean watchingBody;
     @GameTestGenerator public static Collection<TestFunction> restart(){
         String phase=System.getProperty("huntersgates.monarchSoloRecoveryPhase","");
         if(phase.isEmpty())return List.of();
         if(!Set.of("prepare","verify").contains(phase))throw new IllegalArgumentException("Unknown recovery diagnostic phase");
+        if(phase.equals("verify")&&!watchingBody){
+            final UUID originalBody;
+            try{originalBody=UUID.fromString(JsonParser.parseString(Files.readString(PREPARED)).getAsJsonObject().get("body").getAsString());}
+            catch(java.io.IOException error){throw new IllegalStateException("Original restart metadata is required",error);}
+            watchingBody=true;
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL,false,
+                    net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,event->{
+                        if(event.getEntity().getUUID().equals(originalBody))traceBody("join",event.getEntity());
+                    });
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL,false,
+                    net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent.class,event->{
+                        if(event.getEntity().getUUID().equals(originalBody))traceBody("leave",event.getEntity());
+                    });
+        }
         return List.of(new TestFunction("monarch_solo_restart","huntersgates:monarch_solo_recovery_"+phase,
                 "huntersgates:empty",700,0,true,phase.equals("prepare")?NativeSocietyMonarchSoloRestartGameTests::prepare:NativeSocietyMonarchSoloRestartGameTests::verify));
+    }
+    private static void traceBody(String phase,net.minecraft.world.entity.Entity body){
+        if(BODY_TRACE.size()==12)BODY_TRACE.removeFirst();
+        BODY_TRACE.addLast(phase+" time="+body.level().getGameTime()+" world="+body.level().dimension().location()
+                +" reason="+body.getRemovalReason()+" alive="+body.isAlive()+" position="+body.position());
     }
     private static void isolated(GameTestHelper helper){
         var server=helper.getLevel().getServer();
@@ -90,9 +111,13 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
             try{
                 observer.acknowledgeNativeTeleports();observer.acknowledgeNativeKeepAlives();
                 HunterEntity actor=null;for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity candidate){actor=candidate;break;}
-                if(actor==null){if(helper.getTick()>600)helper.fail("Original saved NPC body did not recover"
+                if(actor==null){if(helper.getTick()>600){
+                    var profile=com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld()).getHunterProfile(holder.id());
+                    helper.fail("Original saved NPC body did not recover"
                         +" visit="+data.state().visits().get(instance).status()+" nativeTime="+server.overworld().getGameTime()
-                        +" observer="+observer.player.position()+" originalHome="+visit.home());return;}
+                        +" observer="+observer.player.position()+" originalHome="+visit.home()
+                        +" profile="+(profile==null?"missing":profile.status+":"+profile.presenceEntityId)+" bodyTrace="+BODY_TRACE);
+                }return;}
                 var current=data.state().visits().get(instance);
                 if(current.status()!=MonarchSoloTrialState.Status.CLOSED)return;
                 helper.assertTrue(!current.victory(),"An unfinished interrupted trial cannot become a victory on restart");

@@ -263,7 +263,8 @@ public final class NativeSocietyPowerBridge {
     /** Reserve only a live trial's next accessible paid action against unrelated native offense. */
     public static boolean allowsNativeSkill(HunterEntity hunter, HunterSkillLibrary.Skill skill, int nativeCost) {
         if (skill == null || !eligible(hunter)) return true;
-        if(com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter))switch(skill.kind()){
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter)
+                ||com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalColony(hunter))switch(skill.kind()){
             case STRIKE,HEAVY_STRIKE,DASH_STRIKE,RANGED,AOE,CONTROL,ULTIMATE -> { return false; }
             default -> { }
         }
@@ -378,7 +379,8 @@ public final class NativeSocietyPowerBridge {
         // Emergency recovery/guard and ordinary native fallback still win.
         var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         boolean waitingForMelee=com.huntersandgates.monarch.MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(hunter);
-        boolean holdingDefense=com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter);
+        boolean holdingDefense=com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter)
+                ||com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalColony(hunter);
         // A live trial's next paid action may compete in this offensive slot
         // as soon as its actual native and ability cooldowns permit. The extra
         // custom/native alternation delay must not hand its capacity to a

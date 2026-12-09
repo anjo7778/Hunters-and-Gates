@@ -510,6 +510,7 @@ sourceSets {
             java.exclude '**/NativeRegionalFreightRoadGameTests.java'
             java.exclude '**/NativeMunicipalDistrictGameTests.java'
             java.exclude '**/NativeMunicipalServicesGameTests.java'
+            java.exclude '**/NativeSocietyPaidHunterIncomeObservation.java'
             java.exclude '**/NativeMunicipalMaterialFreightGameTests.java'
             java.exclude '**/NativeMunicipalMaterialIntakeGameTests.java'
             java.exclude '**/NativeCityLargeDisasterGameTests.java'

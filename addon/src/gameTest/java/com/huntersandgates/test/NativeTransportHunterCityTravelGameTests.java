@@ -41,6 +41,13 @@ public final class NativeTransportHunterCityTravelGameTests {
 
     @GameTest(template="empty",batch="huntersgates_native_hunter_city_travel",timeoutTicks=500)
     public static void nativeGuildHunterWalksBoardsAndKeepsIdentityAcrossCheckpointAndFinalApproach(GameTestHelper helper)throws Exception{
+        run(helper,false);
+    }
+    @GameTest(template="empty",batch="huntersgates_native_hunter_city_income",timeoutTicks=500)
+    public static void nativeGuildHunterIncomeDuringPaidTravelPreservesExactFareAndIdentity(GameTestHelper helper)throws Exception{
+        run(helper,true);
+    }
+    private static void run(GameTestHelper helper,boolean nativeIncomeStimulus)throws Exception{
         List<Runnable> setupCleanup=new ArrayList<>();boolean[] armed={false};
         try{
         var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true);
@@ -81,6 +88,13 @@ public final class NativeTransportHunterCityTravelGameTests {
         helper.assertTrue(journey!=null&&journey.trip()!=null&&journey.operation().equals(gate.getUUID())
                 &&profile.marketGold==980&&GateEntryManager.occupiedHunterIds(gate).equals(List.of(profile.hunterId)),
                 "A paid real Hunter ticket attaches to the committed native gate occupant without replacing identity or ownership");
+        var income=new NativeSocietyPaidHunterIncomeObservation(server,fixture.data,profile,980);
+        setupCleanup.add(income::close);
+        if(nativeIncomeStimulus){
+            // Explicit component stimulus of the actual original owner in the current cycle, after the unchanged original fare debit.
+            com.nexshey.huntersociety.market.HunterMarketManager.runDaily(server,fixture.data.getSimulationCycle());
+            helper.assertTrue(income.problem()==null&&income.events()==1&&income.credited()>0,"The original native market owner actually credits its exact current-cycle income after the journey is already paid");
+        }
         UUID ticket=journey.trip();long cycle=CityLifeService.cycle(server),transportTime=com.huntersandgates.transport.service.TransportService.clock(server);
         helper.assertTrue(HunterCityTravel.deferGuildRaid(level,gate,fixture.data,level.getGameTime()+3_000)
                 &&gate.getPersistentData().getLong("hs_live_npc_raid_due")<level.getGameTime()+3_000,
@@ -98,12 +112,13 @@ public final class NativeTransportHunterCityTravelGameTests {
             var current=CityLifeService.state(server);var currentJourney=current==null?null:current.hunterJourney(profile.hunterId);
             UUID id=currentJourney==null?viewId:currentJourney.view();Entity view=id==null?null:level.getEntity(id);if(view!=null)view.discard();
             if(!bus.isRemoved())bus.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);
-            gate.discard();observer.close();fixture.data.allHunterProfiles().remove(profile);guilds.deleteGuild(guild.id);guilds.markDirty();
+            income.close();gate.discard();observer.close();fixture.data.allHunterProfiles().remove(profile);guilds.deleteGuild(guild.id);guilds.markDirty();
             for(ChunkPos chunk:forced)level.setChunkForced(chunk.x,chunk.z,false);fixture.close();
         };
         helper.onEachTick(()->{
             if(finished[0])return;
             try{
+                helper.assertTrue(income.problem()==null,"Original paid Hunter market observation: "+income.problem());
                 if(++ticks[0]>=480)helper.fail("Native Hunter travel timed out at phase "+phase[0]+" position="+profile.presenceX+","+profile.presenceY+","+profile.presenceZ);
                 if(phase[0]==0){
                     if(!TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket,bus))return;
@@ -121,8 +136,11 @@ public final class NativeTransportHunterCityTravelGameTests {
                     helper.assertTrue(TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket,bus),"The native presence factory can rematerialize the same saved traveler into the same trip");
                     HunterEntity rematerialized=(HunterEntity)level.getEntity(viewId);
                     helper.assertTrue(rematerialized!=null&&rematerialized!=original&&rematerialized.getVehicle()==bus
-                            &&HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile&&profile.marketGold==980,
-                            "Rematerialization reuses the exact saved UUID, profile and native wallet without a duplicate fare or Hunter");
+                            &&HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile&&profile.marketGold==income.balance(),
+                            "Rematerialization reuses the exact saved UUID, profile and native wallet without a duplicate fare or Hunter: view="+rematerialized
+                            +", same_uuid="+(rematerialized!=null&&viewId.equals(rematerialized.getUUID()))+", new_body="+(rematerialized!=null&&rematerialized!=original)
+                            +", aboard="+(rematerialized!=null&&rematerialized.getVehicle()==bus)+", canonical_profile="+(rematerialized!=null&&HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile)
+                            +", wallet="+profile.marketGold+", original_paid_balance=980, observed_income="+income.credited()+", native_income_events="+income.events()+", observation_failure="+income.problem());
                     TransportHunterBridge.retirePassenger(level,rematerialized,ticket,false);
                     var activeTransport=SocietyServices.state(server).transport();helper.assertTrue(activeTransport.dematerialize(ticket,registration,com.huntersandgates.transport.service.TransportService.clock(server)),"Native vehicle retirement returns this ticket to the distant scheduler");
                     bus.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);

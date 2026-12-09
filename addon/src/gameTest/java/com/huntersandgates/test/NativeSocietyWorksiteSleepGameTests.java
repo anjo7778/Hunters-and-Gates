@@ -37,7 +37,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Declared paid SHOP and HOUSE prefixes, finite native inputs and original
  * household savings are setup. Each body has ordinary AI/gravity from its first
  * publication. HOME/REST are explicit native-behavior inputs, with an actual
- * acquired POI ticket. No clock, later body position or sleeping state is set. */
+ * acquired POI ticket. Authorized household positives declare one initial
+ * night and restore the prior fixture day. No game-time advancement, later
+ * body position or sleeping state is supplied. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyWorksiteSleepGameTests {
@@ -71,10 +73,11 @@ public final class NativeSocietyWorksiteSleepGameTests {
         final List<Map<String,Object>> frames=new ArrayList<>();final long setupStarted=System.nanoTime();
         InfrastructurePlan.Facility target,source;DevelopmentProject project;Civilian worker,person;Business company;
         BarrelBlockEntity stock;BlockPos bed;CityResidenceActivity.Assignment positiveHome;ObservedVillager body;TestHunters observer;Vec3 previous;boolean closed,passed,directDenied,homeRetired;
+        final long originalDay;boolean declaredNight;
         long total,escrow;int cursor;UUID projectWorker;String stockBefore;int observedTicks,lastObservedEntityTick;
 
         Probe(GameTestHelper h,Mode mode)throws Exception{
-            this.h=h;this.mode=mode;original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
+            this.h=h;this.mode=mode;original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;originalDay=level.getDayTime();
             try{
                 state.density(0);int x=1_260_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getX(),1000)*256;
                 int z=1_260_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getZ(),1000)*256;
@@ -176,6 +179,7 @@ public final class NativeSocietyWorksiteSleepGameTests {
         void step()throws ReflectiveOperationException{
             if(closed)return;
             if(body==null){
+                if(positiveHome!=null){level.setDayTime(18_000);declaredNight=true;}
                 body=new ObservedVillager(level);body.setUUID(mode==Mode.UNMANAGED_BODY?UUID.randomUUID():person.id());body.setPersistenceRequired();
                 if(mode!=Mode.UNMANAGED_BODY)body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
                 var safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,Entity.class);safe.setAccessible(true);BlockPos feet=null;
@@ -252,7 +256,8 @@ public final class NativeSocietyWorksiteSleepGameTests {
             if(closed)return;closed=true;
             try{
                 var proof=new LinkedHashMap<String,Object>();proof.put("passed",passed);proof.put("mode",mode.name());proof.put("direct_native_admission_denied",directDenied);proof.put("original_home_retired",homeRetired);
-                proof.put("scope","Declared finite native prefixes and native HOME/REST behavior inputs; actual owned POI reservation, native sleep admission and normal AI ticks only. No construction journey, clock change or restart claim.");
+                proof.put("scope","Declared finite native prefixes and native HOME/REST behavior inputs; actual owned POI reservation, native sleep admission and normal AI ticks only. Household positives declare one initial night; no game-time advancement, construction journey or restart claim.");
+                proof.put("declared_initial_night",declaredNight);proof.put("original_fixture_day",originalDay);
                 proof.put("frames",frames);proof.put("diagnostic",diagnostic());
                 var file=level.getServer().getWorldPath(LevelResource.ROOT).resolve("development-journey-evidence/worksite-sleep-"+mode.name().toLowerCase(Locale.ROOT)+".json");
                 Files.createDirectories(file.getParent());Files.writeString(file,new GsonBuilder().setPrettyPrinting().create().toJson(proof));
@@ -262,7 +267,7 @@ public final class NativeSocietyWorksiteSleepGameTests {
                 if(observer!=null)observer.close();
                 for(var entry:before.entrySet())if(DevelopmentBlueprint.matches(level.getBlockState(entry.getKey()),authored.get(entry.getKey())))level.setBlock(entry.getKey(),entry.getValue(),18);
                 for(long key:forced)level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);
-                original.close();
+                try{original.close();}finally{if(declaredNight)level.setDayTime(originalDay);}
             }
         }
     }

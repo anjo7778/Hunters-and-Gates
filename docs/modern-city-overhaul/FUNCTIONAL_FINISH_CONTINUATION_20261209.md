@@ -174,3 +174,11 @@ The layout was corrected to an ordinary small generated directory; bulk
 builds/worlds/evidence remain onJ:. It is not a gameplay failure.
 Reader controls: functional12/12, residence18/18 after only portable synthetic
 fixture paths, construction13/13; strict reader implementations are unchanged.
+
+
+The reconciled positive household sleep components use the same declared
+initial-night setup as the existing residence components and restore their
+prior fixture day on cleanup. Only dayTime is initialized; native gameTime,
+simulation-cycle progression, money, construction and the100-tick observation
+budget are unchanged. This is explicit component setup, never natural-world
+or autonomous nighttime progression evidence.

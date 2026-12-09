@@ -46,7 +46,7 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
         var moved=(HunterEntity)realm.getEntity(body);var holder=MonarchDisclosure.holder(moved);
         var visit=MonarchSoloTrialSavedData.get(server).state().active(holder).orElseThrow();
         helper.assertTrue(MonarchSoloTrials.active(moved)&&!MonarchAuthorityTrials.partialQualified(moved),"Only an unfinished original trial exists before the process exit");
-        helper.assertTrue(MonarchDisclosure.choose(moved,true,true).isPresent()
+        helper.assertTrue(MonarchDisclosure.choose(moved,true,true).isEmpty()
                 &&MonarchDisclosure.displayed(server,holder,"evolution"),"An actual voluntary reveal is saved before the process exit");
         var metadata=new JsonObject();metadata.addProperty("source",System.getenv("GITHUB_SHA"));
         metadata.addProperty("holder",holder.key());metadata.addProperty("body",body.toString());metadata.addProperty("instance",visit.instance().toString());

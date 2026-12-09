@@ -660,7 +660,8 @@ public final class NativeSocietyPowerBridge {
             double effectDistance=step.type()==PowerCatalog.Operator.AREA_ATTACK?Math.max(0,distance-dashReach):distance;
             if (effectDistance > Math.max(1, Math.min(32, range))) return false;
             if (step.type() == PowerCatalog.Operator.TELEPORT
-                    && (hunter.isPassenger() || distance <= step.number("range", 6) + 2
+                    && (hunter.isPassenger() || distance <= (com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION.equals(ability.id())
+                        &&com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)?6:step.number("range",6)+2)
                     || !nativeIntentAllowsAdvance(hunter))) return false;
             if((step.type()==PowerCatalog.Operator.DASH||step.type()==PowerCatalog.Operator.PORTAL
                     ||step.type()==PowerCatalog.Operator.CONTROL&&step.text("mode","").equals("blink_strike"))

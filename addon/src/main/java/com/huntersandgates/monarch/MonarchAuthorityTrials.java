@@ -410,11 +410,12 @@ public final class MonarchAuthorityTrials {
                 || rule != null && rule.sameTarget()) return null;
         var current = hunter.getTarget();
         if (!eligibleTrialTarget(session, hunter, current)) return null;
+        boolean personal=MonarchSoloTrials.active(hunter);
         if (VoidTrialTravelRules.keepPursuitTarget(rule == null || rule.matches(current.getUUID()),
-                hunter.distanceToSqr(current), range)) return null;
+                hunter.distanceToSqr(current), range,personal)) return null;
         return PowerTargets.hostiles(hunter, 16, 8,
                 candidate -> candidate != current && (rule == null || rule.matches(candidate.getUUID()))
-                        && VoidTrialTravelRules.pursuitCandidate(hunter.distanceToSqr(candidate), range)
+                        && VoidTrialTravelRules.pursuitCandidate(hunter.distanceToSqr(candidate), range,personal)
                         && eligibleTrialTarget(session, hunter, candidate))
                 .stream().findFirst().orElse(null);
     }

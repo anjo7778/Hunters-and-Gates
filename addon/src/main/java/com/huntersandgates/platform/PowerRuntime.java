@@ -630,7 +630,13 @@ public final class PowerRuntime {
                 departureTick=level.getGameTime();
             }
         }
-        var start=actor.position();boolean moved=teleportUnchecked(actor,lease.step().number("range",6),lease.abilityId(),lease);
+        double reach=lease.step().number("range",6);
+        if(directedTrial&&com.huntersandgates.monarch.MonarchSoloTrials.active(actor)){
+            if(departureTarget==null)return false;
+            reach=com.huntersandgates.monarch.VoidTrialTravelRules.personalReach(reach,actor.distanceTo(departureTarget));
+            if(reach<4)return false;
+        }
+        var start=actor.position();boolean moved=teleportUnchecked(actor,reach,lease.abilityId(),lease);
         if(moved){
             if(directedTrial){
                 if(departureTarget!=null)PowerMasteryEvents.teleportedNativeVoidTrial(

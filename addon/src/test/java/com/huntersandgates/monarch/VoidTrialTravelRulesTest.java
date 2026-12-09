@@ -63,6 +63,25 @@ final class VoidTrialTravelRulesTest {
             assertFalse(VoidTrialTravelRules.keepPursuitTarget(true,256,range));
     }
 
+    @Test void personalApproachStopsBeforeTheEnemyWithoutRequiringMaximumRange(){
+        assertFalse(VoidTrialTravelRules.pursuitCandidate(36,10,true));
+        assertTrue(VoidTrialTravelRules.pursuitCandidate(Math.nextUp(36D),10,true));
+        assertTrue(VoidTrialTravelRules.keepPursuitTarget(true,64,10,true));
+        assertFalse(VoidTrialTravelRules.keepPursuitTarget(false,64,10,true));
+        assertEquals(6,VoidTrialTravelRules.personalReach(10,8));
+        assertEquals(10,VoidTrialTravelRules.personalReach(10,20));
+        assertEquals(0,VoidTrialTravelRules.personalReach(10,6));
+        for(double bad:new double[]{Double.NaN,Double.POSITIVE_INFINITY,-1}){
+            assertEquals(0,VoidTrialTravelRules.personalReach(10,bad));
+            assertEquals(0,VoidTrialTravelRules.personalReach(bad,10));
+        }
+        for(double distance=6.1;distance<=20;distance+=.1){
+            double reach=VoidTrialTravelRules.personalReach(10,distance);
+            assertTrue(reach>=4&&reach<=10&&reach<=distance-2);
+            assertTrue(VoidTrialTravelRules.qualifies(reach*reach,distance*distance,
+                    (distance-reach)*(distance-reach),10));
+        }
+    }
     @Test void malformedGeometryAndRangeFailClosed() {
         assertFalse(VoidTrialTravelRules.qualifies(-1,225,25,10));
         assertFalse(VoidTrialTravelRules.qualifies(25,-1,25,10));

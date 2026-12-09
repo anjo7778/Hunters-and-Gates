@@ -18,6 +18,16 @@ public abstract class NativeWeaponFundsMarketObservationMixin {
         com.huntersandgates.test.NativeMarketIncomeObservation.observe(server,cycle,true);
     }
 
+    @Inject(method="runDaily(Lnet/minecraft/server/MinecraftServer;J)V",at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/market/HunterMarketManager;simulateNpcPurchases(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/guild/GuildSavedData;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/nexshey/huntersociety/data/HunterMarketWorldState;J)V"),remap=false,require=1)
+    private static void huntersgates$observeActualIncomeBeforePurchases(MinecraftServer server,long cycle,CallbackInfo callback){
+        com.huntersandgates.test.NativeMarketIncomeObservation.purchasesBegin();
+    }
+    @Inject(method="creditNpcSeller",at=@At("HEAD"),remap=false,require=1)
+    private static void huntersgates$observeOriginalSeller(@org.spongepowered.asm.mixin.injection.Coerce Object listing,long amount,
+            @org.spongepowered.asm.mixin.injection.Coerce Object society,@org.spongepowered.asm.mixin.injection.Coerce Object guilds,CallbackInfo callback){
+        com.huntersandgates.test.NativeMarketIncomeObservation.seller(listing,amount);
+    }
+
     @Inject(method = "runDaily(Lnet/minecraft/server/MinecraftServer;J)V", at = @At("RETURN"), remap = false, require = 1)
     private static void huntersgates$observeNativeMarketEnd(MinecraftServer server, long cycle, CallbackInfo callback) {
         NativeWeaponFundsEvents.nativeMarketDaily(server, cycle, false);

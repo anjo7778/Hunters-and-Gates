@@ -40,8 +40,11 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
     private static final int STEP_TICKS=600,DECLARED_STUCK=1_001;
 
     @GameTest(template="empty",batch="huntersgates_native_restored_hunter_taxi",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+STEP_TICKS+1)
-    public static void restoredNativeTaxiCarriesItsOriginalHunterAfterAnExpiredPriorGenerationStall(GameTestHelper h)throws Exception{
-        var run=new Restored(h);
+    public static void restoredNativeTaxiCarriesItsOriginalHunterAfterAnExpiredPriorGenerationStall(GameTestHelper h)throws Exception{run(h,false);}
+    @GameTest(template="empty",batch="huntersgates_native_restored_hunter_income",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+STEP_TICKS+1)
+    public static void restoredNativeTaxiPreservesExactOriginalAccountsAcrossRealNativeMarketIncome(GameTestHelper h)throws Exception{run(h,true);}
+    private static void run(GameTestHelper h,boolean nativeIncomeStimulus)throws Exception{
+        var run=new Restored(h,nativeIncomeStimulus);
         NativeFixtureReadiness.run(h,"restored_native_hunter_taxi",
                 ()->NativeFixtureReadiness.ready(run.j.level,run.j.chunks,run.j.source.groundY()+1)
                         &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(run.j.level.getServer())
@@ -54,12 +57,13 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
         final List<Map<String,Object>> first=new ArrayList<>(),milestones=new ArrayList<>();
         final ArrayDeque<Map<String,Object>> tail=new ArrayDeque<>();final List<Runnable> cleanup=new ArrayList<>();
         SocietyHunterProfile profile;HunterEntity hunter;Entity gate;AutomobileEntity auto;Trip ticket;
+        final boolean nativeIncomeStimulus;NativeSocietyPaidHunterIncomeObservation income;
         UUID guildId,viewId,vehicleId,entityId;String declaredNative="";
         Vec3 initial,previous;long started=-1,previousTick,arrived=-1,walletBefore,pool,cityGold,inflow,outflow,settledBaseline;
         double travelled,largestStep;int movingTicks,restoredStuck=-1;boolean progressed,passed,closed;
 
-        Restored(GameTestHelper h)throws Exception{
-            this.h=h;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true,"road-restored-generation-fixture.json");
+        Restored(GameTestHelper h,boolean nativeIncomeStimulus)throws Exception{
+            this.nativeIncomeStimulus=nativeIncomeStimulus;this.h=h;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true,"road-restored-generation-fixture.json");
             cleanup.add(j::close);transport=TransportService.state(j.level.getServer());
         }
 
@@ -98,6 +102,11 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
                             &&TransportHunterBridge.assignmentActive(server,ticket.id())&&profile.marketGold==walletBefore-ticket.paid()
                             &&GateEntryManager.occupiedHunterIds(gate).equals(List.of(profile.hunterId)),
                     "Original native guild intent and wallet owners admit and pay this exact active Hunter taxi assignment");
+            income=new NativeSocietyPaidHunterIncomeObservation(server,j.society.data,profile,walletBefore-ticket.paid(),true);cleanup.add(income::close);
+            if(nativeIncomeStimulus){
+                com.nexshey.huntersociety.market.HunterMarketManager.runDaily(server,j.society.data.getSimulationCycle());
+                h.assertTrue(income.problem()==null&&income.events()==1&&income.credited()>0,"Actual original current-cycle income occurs after the unchanged original taxi fare debit: problem="+income.problem()+", events="+income.events()+", income="+income.credited());
+            }
             h.assertTrue(TransportService.clock(server)>=ticket.departureCycle()
                             &&transport.route(ticket.currentRoute()).status()==ServiceStatus.READY&&transport.available(transport.route(ticket.currentRoute())),
                     "The original real transport clock has reached this registered ready route's departure before restoration begins");
@@ -192,7 +201,8 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
 
         void accounts()throws Exception{
             var account=money();long total=(long)invokeInstance(account,"total"),settled=(long)invokeInstance(account,"settledCountryZero");
-            h.assertTrue(total==pool&&profile.marketGold==walletBefore-ticket.paid()
+            h.assertTrue(income.problem()==null,"Exact original native market observation: "+income.problem());
+            h.assertTrue(total==Math.addExact(pool,income.totalCredited())&&profile.marketGold==income.balance()
                             &&j.state.totalGold()==cityGold+settled-settledBaseline
                             &&j.state.externalInflow()==inflow+settled-settledBaseline&&j.state.externalOutflow()==outflow,
                     "The original Hunter wallet, fare escrow, native transport revenue and city accounts conserve the original money without another fare or refund");
@@ -205,6 +215,7 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
             row.put("original_vehicle_lookup",auto!=null&&j.level.getEntity(entityId)==auto);row.put("hunter",hunter==null?List.of():vector(hunter.position()));
             row.put("original_hunter_lookup",hunter!=null&&j.level.getEntity(viewId)==hunter);row.put("original_native_seat",hunter!=null&&auto!=null&&hunter.getVehicle()==auto);
             row.put("hunter_removed",hunter!=null&&hunter.isRemoved());row.put("wallet",profile==null?-1:profile.marketGold);
+            row.put("observed_native_income",income==null?0:income.credited());row.put("observed_all_profiles_income",income==null?0:income.totalCredited());row.put("native_income_events",income==null?0:income.events());row.put("income_observation_failure",income==null?null:income.problem());
             row.put("ticket",ticket==null?null:transport.trip(ticket.id()));row.put("travelled",travelled);row.put("moving_ticks",movingTicks);
             if(first.size()<8)first.add(row);tail.addLast(row);while(tail.size()>32)tail.removeFirst();return row;
         }
@@ -221,7 +232,7 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
                 report.put("largest_vehicle_step",largestStep);report.put("moving_ticks",movingTicks);report.put("passed_four_metre_milestone",progressed);
                 report.put("first",first);report.put("tail",tail);report.put("milestones",milestones);report.put("diagnostic",diagnostic());
                 var folder=Path.of("native-arrival-evidence");Files.createDirectories(folder);
-                Files.writeString(folder.resolve("restored-hunter-taxi-generation.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+                Files.writeString(folder.resolve(nativeIncomeStimulus?"restored-hunter-taxi-native-income.json":"restored-hunter-taxi-generation.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
             }catch(Exception problem){if(passed)error=new IllegalStateException("Successful restored native travel requires its receipt",problem);}
             for(int i=cleanup.size()-1;i>=0;i--)try{cleanup.get(i).run();}catch(RuntimeException failure){if(error==null)error=failure;else error.addSuppressed(failure);}
             if(error!=null)throw error;

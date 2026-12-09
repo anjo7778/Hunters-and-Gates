@@ -16,6 +16,7 @@
     "TreasuryRainObservationMixin",
     "NpcNativeAbilitySpawnObservationMixin",
     "NativeWeaponFundsMarketObservationMixin",
+    "NativeMarketTransactionObservationMixin",
     "NativeEncounterRollbackSpawnObservationMixin",
     "NativeStopEvidenceMixin",
     "NativeUnloadRetryObservationMixin"

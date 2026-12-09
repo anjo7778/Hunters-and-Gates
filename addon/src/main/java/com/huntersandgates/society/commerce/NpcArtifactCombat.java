@@ -77,7 +77,8 @@ final class NpcArtifactCombat {
             else if(status.equals(MobEffects.WATER_BREATHING)&&hunter.isUnderWater()
                     &&hunter.getMaxAirSupply()>0&&hunter.getAirSupply()<=hunter.getMaxAirSupply()/2)score=92;
             else if(status.equals(MobEffects.SLOW_FALLING)&&hunter.fallDistance>=3F&&hunter.getDeltaMovement().y<-.25D)score=88;
-            else if(status.equals(MobEffects.REGENERATION)&&hunter.getHealth()<=hunter.getMaxHealth()*.6
+            else if(status.equals(MobEffects.REGENERATION)&&hunter.getHealth()<=hunter.getMaxHealth()
+                    *(com.huntersandgates.society.NativeSocietyMonarchAccess.recoveringForSolo(hunter)?.9:.6)
                     &&hunter.getMaxHealth()-hunter.getHealth()>=4)score=59;
             else if(foe!=null&&validTarget(hunter,foe)){
                 double distance=foe.distanceToSqr(hunter);

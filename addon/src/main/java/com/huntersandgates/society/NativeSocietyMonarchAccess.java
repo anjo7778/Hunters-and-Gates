@@ -75,6 +75,28 @@ public final class NativeSocietyMonarchAccess {
                 &&hunter.getTarget()==null&&hunter.getHealth()>=hunter.getMaxHealth()*.9f
                 &&!hunter.getPersistentData().hasUUID("hs_party_owner")&&com.huntersandgates.society.SocietyPowerAccess.eligible(hunter);
     }
+    /** Preparation preference only: an authenticated attuned candidate may
+     * spend its own existing recovery gear before another permitted trial.
+     * Item ownership, finite charges, cooldowns and actual healing stay with
+     * the original artifact owner. This never heals or admits the character. */
+    public static boolean recoveringForSolo(HunterEntity hunter){
+        if(hunter==null)return false;
+        var profile=profile(hunter);
+        if(profile==null||soloHeld(profile)||!profile.isOperationallyIdle()||hunter.getTarget()!=null
+                ||!hunter.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)
+                ||hunter.getHealth()<=0||hunter.getHealth()>=hunter.getMaxHealth()*.9f
+                ||hunter.getPersistentData().hasUUID("hs_party_owner")||!SocietyPowerAccess.eligible(hunter))return false;
+        if(PowerPolicyServer.policy(hunter.getServer()).monarchs().mode()!=com.huntersandgates.monarch.MonarchRules.Mode.LIVING_WORLD)return false;
+        var identity=identity(hunter).orElse(null);if(identity==null)return false;
+        var holder=PowerHolder.nativeHunter(profile.hunterId);
+        var ledger=PowerPolicyServer.authorityLedger(hunter.getServer());
+        var progress=ledger.progress(holder,identity).orElse(null);
+        if(progress==null||progress.stage()==com.huntersandgates.policy.AuthorityLedger.Stage.COMPLETE)return false;
+        var next=progress.stage()==com.huntersandgates.policy.AuthorityLedger.Stage.ATTUNED
+                ?com.huntersandgates.policy.AuthorityLedger.Stage.PARTIAL:com.huntersandgates.policy.AuthorityLedger.Stage.COMPLETE;
+        return ledger.settings().permits(holder,identity,next)&&com.huntersandgates.monarch.MonarchAuthorityProof.qualified(
+                ledger,holder,identity,com.huntersandgates.policy.AuthorityLedger.Stage.ATTUNED);
+    }
     public static void holdSolo(HunterEntity hunter,UUID instance,boolean hold){
         var profile=profile(hunter);
         if(profile==null||!((Object)profile instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier carrier))throw new IllegalStateException("Original solo profile unavailable");

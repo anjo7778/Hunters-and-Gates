@@ -202,6 +202,7 @@ public final class NativeSocietyMonarchSoloGameTests {
         final boolean completeJourney;final AuthoritySettings originalAuthority;
         HunterEntity actor;boolean closed;long started,partialFinished=-1,returnedAt=-1;java.util.UUID partialInstance;
         long lastBudgetTick,combatTicks,recoveryTicks;boolean budgetWasActive=true;
+        java.util.UUID regenerationLot;int lastRegenerationCharges=com.huntersandgates.equipment.RegenerationRingItem.CHARGES;
         com.huntersandgates.power.NativeCastCommits.Subscription watch;HunterEntity watched;long refreshWatch;
         final java.util.Map<java.util.UUID,com.huntersandgates.power.NativeCastCommits.Receipt> payments=new java.util.LinkedHashMap<>();
         SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney){this(helper,monarch,completeJourney,"");}
@@ -275,6 +276,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                             com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id()),
                             (net.minecraft.nbt.CompoundTag)original.save(server.registryAccess()),"HG TEST ONLY - disclosed finite S-rank expedition supplies",0);
                     helper.assertTrue(lots.putIfAbsent(lot.id,lot)==null,"One original finite gear lot is allocated before the first trial");initialGear.add(lot.id);
+                    if(id.equals("huntersgates:regeneration_ring"))regenerationLot=lot.id;
                 }
                 if(completeJourney){
                     var original=new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
@@ -320,6 +322,15 @@ public final class NativeSocietyMonarchSoloGameTests {
                 for(int n=0;n<(completeJourney?21:8);n++)stock.add(com.huntersandgates.test.monarch.MonarchMaterialFixture.prepare(actor,supplier,MonarchTechniques.CREATION_WORKSHOP));
             }
         }
+        int originalRecoveryCharges(){
+            var lot=SocietyServices.state(server).commerce().lot(regenerationLot);
+            helper.assertTrue(lot!=null&&lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id())),
+                    "The original earlier recovery item retains its exact canonical owner");
+            var stack=net.minecraft.world.item.ItemStack.parseOptional(server.registryAccess(),lot.stack);
+            int remaining=com.huntersandgates.equipment.RegenerationRingItem.remaining(stack);
+            helper.assertTrue(remaining<=lastRegenerationCharges,"No native recovery or trial may refill the original finite item");
+            lastRegenerationCharges=remaining;return remaining;
+        }
         void tick(){
             if(closed)return;
             try{
@@ -352,7 +363,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                     helper.assertTrue(!MonarchAuthorityProof.headerFact(partial).encounter().equals(MonarchAuthorityProof.headerFact(complete).encounter())
                             &&partial.fragment().equals(complete.fragment())&&ledger.transactions().values().stream().filter(t->t.kind()==AuthorityLedger.TxKind.CONSUME&&t.fragment().equals(progress.fragment())).count()==1,
                             "Two genuine solo instances consume only the one original attunement fragment");
-                    assertPayments(partial);assertPayments(complete);close();helper.succeed();return;
+                    assertPayments(partial);assertPayments(complete);originalRecoveryCharges();close();helper.succeed();return;
                 }
                 if(!MonarchAuthorityTrials.observing(actor)){
                     helper.assertTrue(actor.isAlive()&&!actor.isRemoved(),"Only the original living character can retry a failed personal trial");
@@ -367,13 +378,13 @@ public final class NativeSocietyMonarchSoloGameTests {
                     }else helper.assertTrue(completeJourney,"This exact Partial-only case must complete its first native attempt");
                     var profile=profile();long now=server.overworld().getGameTime();var power=NativePowerStorage.state(actor).orElseThrow();
                     if(helper.getTick()%200==0)com.mojang.logging.LogUtils.getLogger().info(
-                            "HG_SOLO_NATIVE_RECOVERY_WAIT holder={} health={}/{} fatigue={} idle={} target={} ready={} combat_ticks={} recovery_ticks={}",
+                            "HG_SOLO_NATIVE_RECOVERY_WAIT holder={} health={}/{} fatigue={} idle={} target={} ready={} combat_ticks={} recovery_ticks={} original_regeneration_charges={}",
                             holder.key(),actor.getHealth(),actor.getMaxHealth(),profile.combatFatigue,profile.isOperationallyIdle(),actor.getTarget(),
-                            NativeSocietyMonarchAccess.readyForSolo(actor),combatTicks,recoveryTicks);
+                            NativeSocietyMonarchAccess.readyForSolo(actor),combatTicks,recoveryTicks,originalRecoveryCharges());
                     if(helper.getTick()-returnedAt>=20&&profile.combatFatigue<=5&&MonarchAuthorityProof.soloGoals(monarch,progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE)
                             .stream().filter(g->!g.incoming()).allMatch(g->power.ready(g.ability(),now))&&NativeSocietyMonarchAccess.readyForSolo(actor)){
-                        com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERED holder={} health={}/{} fatigue={} combat_ticks={} recovery_ticks={}",
-                                holder.key(),actor.getHealth(),actor.getMaxHealth(),profile.combatFatigue,combatTicks,recoveryTicks);
+                        com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERED holder={} health={}/{} fatigue={} combat_ticks={} recovery_ticks={} original_regeneration_charges={}",
+                                holder.key(),actor.getHealth(),actor.getMaxHealth(),profile.combatFatigue,combatTicks,recoveryTicks,originalRecoveryCharges());
                         var requested=progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE;
                         String result=MonarchAuthorityTrials.begin(actor,requested);
                         var realm=server.getLevel(MonarchSoloTrials.DIMENSION);if(realm.getEntity(body) instanceof HunterEntity moved)actor=moved;

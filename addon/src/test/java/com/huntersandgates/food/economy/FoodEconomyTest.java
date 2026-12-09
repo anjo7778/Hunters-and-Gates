@@ -122,6 +122,41 @@ class FoodEconomyTest {
         staff(e,"source",WorkerRole.DRIVER,1);staff(e,"target",WorkerRole.CLERK,2);
         e.importStock("source",mc("bread"),10);return e;
     }
+    @Test void optionalCuisineRotationCannotDisplaceFiniteWarehouseStaples(){
+        var e=new FoodEconomy();
+        for(int i=0;i<40;i++)e.registerFood(new FoodCatalog.Food("aaa:cuisine_"+i,"Optional cuisine",4,4,true,false));
+        e.addBusiness("factory",BusinessKind.FOOD_FACTORY,"Factory",POS,1000,128,0);
+        staff(e,"factory",WorkerRole.DRIVER,1);
+        e.addBusiness("warehouse",BusinessKind.WAREHOUSE,"Warehouse",new Position(POS.dimension(),10,64,0),1000,128,0);
+        assertTrue(e.importStock("factory",mc("cooked_beef"),12));long money=e.totalMoney();
+        e.tick(0,128,UNLOADED);
+        assertEquals(1,e.shipments().size());var shipment=e.shipments().getFirst();
+        assertEquals(mc("cooked_beef"),shipment.commodity());assertEquals("warehouse",shipment.toBusiness());
+        assertTrue(shipment.quantity()>0);assertEquals(12,e.totalCommodity(mc("cooked_beef")));
+        assertEquals(money,e.totalMoney());assertEquals(0,e.completedDeliveries());
+        assertFalse(e.business("warehouse").stock().containsKey(mc("cooked_beef")));e.validate();
+    }
+    @Test void deniedDispatchDoesNotReserveCargoDebitBuyerOrAllocateSequence(){
+        var e=shipping();long money=e.totalMoney();
+        var allow=new AtomicBoolean(false);var dispatches=new AtomicInteger();
+        WorkGate gate=new WorkGate(){
+            public boolean workAllowed(BusinessView b){return true;}
+            public boolean requiresPhysicalDelivery(ShipmentView s){return true;}
+            public boolean deliveryArrived(ShipmentView s){return false;}
+            public boolean customerPresent(UUID id,String b){return true;}
+            public boolean deliveryDispatchAllowed(WorkerView worker){return allow.get();}
+            public void deliveryDispatched(ShipmentView s){dispatches.incrementAndGet();}
+        };
+        e.tick(0,128,gate);long buyer=e.business("target").balance();
+        for(int t=100;t<=500;t+=100)e.tick(t,128,gate);
+        assertTrue(e.shipments().isEmpty());assertEquals(10,e.business("source").stock().get(mc("bread")));
+        assertEquals(buyer,e.business("target").balance());assertEquals(money,e.totalMoney());
+        assertEquals(0,dispatches.get());
+        e=FoodEconomy.fromJson(e.toJson());allow.set(true);e.tick(600,128,gate);
+        assertEquals(1,e.shipments().size());assertEquals("shipment:1",e.shipments().getFirst().id());
+        assertEquals(1,dispatches.get());assertEquals(money,e.totalMoney());
+        assertEquals(10,e.totalCommodity(mc("bread")));e.validate();
+    }
     @Test void citySupplyReservesOriginalWarehouseStockAndWaitsForDurableReceipt(){
         FoodEconomy e=new FoodEconomy();
         e.addBusiness("warehouse",BusinessKind.WAREHOUSE,"Warehouse",POS,100,128,0);

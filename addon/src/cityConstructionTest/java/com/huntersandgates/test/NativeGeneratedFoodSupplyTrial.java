@@ -163,9 +163,20 @@ final class NativeGeneratedFoodSupplyTrial {
     private String diagnostics(){
         var food=FoodRuntime.existingData(level.getServer());var city=SocietyServices.publishedCityState(level.getServer()).orElse(null);
         var business=city==null?null:city.business(retail.id());
-        return new Gson().toJson(Map.of("retail",retail.id(),"ready",InfrastructureServer.isReady(level,retail.id()),
-                "registered",business!=null,"supplier",supplier==null?"":supplier,"journeys",journeys.size(),
-                "pending",food==null||food.economy().pendingCitySupply(retail.id())==null?"":food.economy().pendingCitySupply(retail.id()).toString()));
+        var row=new LinkedHashMap<String,Object>();row.put("retail",retail.id());row.put("ready",InfrastructureServer.isReady(level,retail.id()));
+        row.put("registered",business!=null);row.put("supplier",supplier==null?"":supplier);row.put("journeys",journeys.size());
+        row.put("pending",food==null||food.economy().pendingCitySupply(retail.id())==null?"":food.economy().pendingCitySupply(retail.id()).toString());
+        if(city!=null)row.put("demand",city.foodSupplyDemand(retail.id()));
+        var source=food==null||supplier==null?null:food.economy().business(supplier);
+        if(source!=null){
+            row.put("source_stock",source.stock());row.put("food_clock",food.economy().now());
+            row.put("drivers",source.workers().stream().filter(w->w.role()==FoodEconomy.WorkerRole.DRIVER).map(w->{
+                var body=FoodWorldActors.loaded(level,w.id());
+                return Map.of("id",w.id(),"on_duty",w.onDuty(),"body",body==null?"absent":body.position().toString(),
+                        "shipments",food.economy().shipments().stream().filter(s->s.courier().equals(w.id())).toList());
+            }).toList());
+        }
+        return new Gson().toJson(row);
     }
     Map<String,Object> record(){return observation==null?Map.of():observation;}
     private static void require(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}

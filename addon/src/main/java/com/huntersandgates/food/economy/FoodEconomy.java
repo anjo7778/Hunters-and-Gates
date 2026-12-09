@@ -31,6 +31,7 @@ public final class FoodEconomy {
     public static final long MAX_BALANCE = 1_000_000_000_000_000L;
     private static final long WORK_INTERVAL = 100;
     private static final long WAGE_INTERVAL = 1200;
+    private static final Set<String> CITY_STAPLES=Set.of("minecraft:bread","minecraft:apple","minecraft:baked_potato","minecraft:cooked_beef");
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
 
     public enum BusinessKind {
@@ -88,6 +89,10 @@ public final class FoodEconomy {
         boolean customerPresent(UUID customer, String businessId);
         default boolean canWork(WorkerView worker) { return true; }
         default boolean pickupAllowed(ShipmentView shipment) { return true; }
+        /** A second native dispatcher may need the same returning worker.
+         * Denial precedes every reservation, debit and sequence allocation. */
+        default boolean deliveryDispatchAllowed(WorkerView worker) { return true; }
+        default void deliveryDispatched(ShipmentView shipment) {}
         // An ordinary or unloaded gate can never grant an external city arrival.
         // The combined native owner must authenticate both exact endpoints.
         default boolean cityPickupAllowed(CitySupplyManifest manifest,ShipmentView shipment) { return false; }
@@ -319,7 +324,7 @@ public final class FoodEconomy {
     public List<OrderView> orders(){return orders.values().stream().map(this::view).toList();}
 
     private static boolean cityFood(String item){
-        return item!=null&&Set.of("minecraft:bread","minecraft:apple","minecraft:baked_potato","minecraft:cooked_beef").contains(item);
+        return item!=null&&CITY_STAPLES.contains(item);
     }
     private static boolean citySourceId(String id){
         return id!=null&&!id.isBlank()&&id.length()<=128&&id.chars().noneMatch(c->c<32);
@@ -571,7 +576,7 @@ public final class FoodEconomy {
             }
         }
         startWork(b,gate);
-        requestDelivery(b);
+        requestDelivery(b,gate);
     }
     private void payWorkers(Business b){
         for(Employment e:b.workers){
@@ -601,7 +606,7 @@ public final class FoodEconomy {
             b.jobs.put(job.recipe,job);break;
         }
     }
-    private void requestDelivery(Business destination){
+    private void requestDelivery(Business destination,WorkGate gate){
         if(shipments.size()>=MAX_SHIPMENTS||shipmentSequence==Long.MAX_VALUE||freeSpace(destination)<1)return;
         Map<String,Integer> targets=targets(destination);
         List<Map.Entry<String,Integer>> needs=targets.entrySet().stream()
@@ -616,7 +621,8 @@ public final class FoodEconomy {
                 int available=count(source.stock,item)-reserve(source,item);
                 if(available<=0)continue;
                 Employment driver=source.workers.stream().filter(e->e.role==WorkerRole.DRIVER&&paid(e)
-                        &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))).findFirst().orElse(null);
+                        &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))
+                        &&gate.deliveryDispatchAllowed(new WorkerView(e.id,source.id,e.role,e.start,e.end,true))).findFirst().orElse(null);
                 if(driver==null)continue;
                 int unit=foods.get(item).wholesalePrice();
                 int qty=Math.min(Math.min(16,available),Math.min(need.getValue()-have-incoming,freeSpace(destination)));
@@ -627,6 +633,7 @@ public final class FoodEconomy {
                 Shipment s=new Shipment();s.id="shipment:"+(++shipmentSequence);s.from=source.id;s.to=destination.id;s.courier=driver.id;
                 s.item=item;s.quantity=qty;s.escrow=cost;s.travelTicks=Math.max(100,(long)(source.position.distance(destination.position)*10));s.dueAt=now;
                 shipments.put(s.id,s);Citizen courier=citizens.get(driver.id);courier.activity=Activity.DELIVERING;courier.targetBusiness=source.id;
+                gate.deliveryDispatched(view(s));
                 return;
             }
         }
@@ -730,9 +737,15 @@ public final class FoodEconomy {
         rotatedTargets(result,inputsFor(b).stream().filter(id->!id.startsWith("minecraft:")).sorted().toList(),12,8);
         FoodCatalog.menus(b.kind).keySet().stream().sorted().forEach(id->result.put(id,16));
         rotatedTargets(result,b.menu.keySet().stream().filter(id->!FoodCatalog.menus(b.kind).containsKey(id)).sorted().toList(),12,8);
-        if(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER)
+        if(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER){
+            // Optional cuisines must not rotate the four ordinary Citylife
+            // staples out of these suppliers' funded purchasing demand.
+            // This is a target only; original stock, drivers and cash still
+            // authorize every physical incoming shipment.
+            CITY_STAPLES.stream().sorted().forEach(id->result.putIfAbsent(id,24));
             rotatedTargets(result,foods.values().stream().filter(f->f.edible()&&!f.safeMonsterIngredient())
                     .map(FoodCatalog.Food::id).sorted().toList(),24,16);
+        }
         return result;
     }
     private void rotatedTargets(Map<String,Integer> targets,List<String> choices,int count,int quantity){

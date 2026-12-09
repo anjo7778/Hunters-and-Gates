@@ -257,6 +257,7 @@ public final class FoodRuntime {
     public static final class NativeGate implements FoodEconomy.WorkGate {
         private final MinecraftServer server;private final FoodSavedData saved;
         private final Map<String,Boolean> work=new HashMap<>();
+        private final Map<UUID,Boolean> dispatch=new HashMap<>();
         public NativeGate(MinecraftServer server,FoodSavedData saved){this.server=server;this.saved=saved;}
         public boolean workAllowed(FoodEconomy.BusinessView business){return work.computeIfAbsent(business.id(),ignored->work(business));}
         private boolean work(FoodEconomy.BusinessView business){
@@ -279,6 +280,14 @@ public final class FoodRuntime {
         public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView shipment){
             var level=level(server,shipment.source().dimension());if(level==null)return true;
             return level.hasChunkAt(block(shipment.source()))||level.hasChunkAt(block(shipment.destination()))||level.getEntity(shipment.courier())!=null;
+        }
+        @Override public boolean deliveryDispatchAllowed(FoodEconomy.WorkerView worker){
+            if(!ModList.get().isLoaded("hunter_society"))return true;
+            return dispatch.computeIfAbsent(worker.id(),ignored->!NativeCitySupplyScheduler.yieldInternal(server,saved,worker));
+        }
+        @Override public void deliveryDispatched(FoodEconomy.ShipmentView shipment){
+            if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled(saved))
+                NativeCitySupplyScheduler.internalDispatched(server,shipment.courier());
         }
         public boolean deliveryArrived(FoodEconomy.ShipmentView shipment){
             var level=level(server,shipment.source().dimension());var destination=site(saved,shipment.toBusiness());

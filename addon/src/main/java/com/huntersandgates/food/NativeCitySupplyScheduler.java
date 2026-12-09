@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.food.economy.CitySupplySchedule;
 import com.huntersandgates.food.economy.FoodEconomy;
+import com.huntersandgates.food.economy.FoodDispatchSchedule;
 import com.huntersandgates.food.world.FoodDistrictBuilder;
 import com.huntersandgates.food.world.FoodDistrictPlan;
 import com.huntersandgates.food.world.FoodProductionSites;
@@ -23,10 +24,44 @@ import net.minecraft.server.level.ServerLevel;
 final class NativeCitySupplyScheduler {
     private static final boolean ENABLED=Boolean.getBoolean("huntersgates.cityFoodLocalPilot");
     private static final Map<MinecraftServer,CitySupplySchedule> CURSORS=new WeakHashMap<>();
+    private static final Map<MinecraftServer,FoodDispatchSchedule> DISPATCH=new WeakHashMap<>();
     private NativeCitySupplyScheduler(){}
     static boolean enabled(){return ENABLED;}
     static boolean enabled(FoodSavedData saved){return ENABLED||saved!=null&&saved.citySupplyActivated();}
-    static void clear(MinecraftServer server){CURSORS.remove(server);}
+    static void clear(MinecraftServer server){CURSORS.remove(server);DISPATCH.remove(server);}
+
+    /** Internal Food deliveries used to reserve the returning worker before
+     * the slower City scheduler could observe a free body at its dock. Give
+     * an actually funded City order one turn, then allow an internal order.
+     * The original courier still has to walk home and pass native admission.
+     * No intent is saved as cargo and no absent/closed/unfunded route can hold
+     * the worker. Existing shipments are never interrupted. */
+    static boolean yieldInternal(MinecraftServer server,FoodSavedData saved,FoodEconomy.WorkerView worker){
+        if(saved==null||!saved.healthy()||!saved.settings().enabled()||!enabled(saved)
+                ||worker==null||!worker.onDuty()||worker.role()!=FoodEconomy.WorkerRole.DRIVER)return false;
+        var schedule=DISPATCH.computeIfAbsent(server,ignored->new FoodDispatchSchedule());
+        if(!schedule.yieldInternal(worker.id(),true))return false;
+        var city=SocietyServices.publishedCityState(server).orElse(null);
+        if(city==null)return false;
+        var level=server.overworld();var food=saved.economy();
+        for(var business:city.businesses()){
+            if(!worker.businessId().equals(business.finiteFoodSupplier())||food.pendingCitySupply(business.facility())!=null)continue;
+            var route=localRoute(level,saved,city,business.facility(),worker.businessId());
+            if(route==null||!route.operational(level,saved,city))continue;
+            for(var entry:city.foodSupplyDemand(business.facility()).entrySet()){
+                for(int quantity=entry.getValue();quantity>0;quantity--){
+                    var offer=food.quoteCitySupply(worker.businessId(),business.facility(),FoodRuntime.position(level,route.destination()),
+                            entry.getKey().item(),quantity,business.cash(),worker.id()::equals);
+                    if(offer!=null&&city.quoteFoodIntake(com.huntersandgates.food.economy.CitySupplyCoordinator.receipt(offer.manifest()),
+                            CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY)==CityLifeState.FoodIntakeResult.ACCEPTED)return true;
+                }
+            }
+        }
+        return false;
+    }
+    static void internalDispatched(MinecraftServer server,java.util.UUID driver){
+        DISPATCH.computeIfAbsent(server,ignored->new FoodDispatchSchedule()).internalDispatched(driver);
+    }
 
     record LocalRoute(String destinationId,String supplier,FoodDistrictPlan.Site site,BlockPos destination){
         boolean operational(ServerLevel level,FoodSavedData saved,CityLifeState city){
@@ -117,5 +152,8 @@ final class NativeCitySupplyScheduler {
         if(manifest==null&&food.latestCitySupplyAcknowledgement(selected)==null&&drivers.isEmpty())return;
         NativeCitySupplySettlement.visitMapped(level,level.getDataStorage(),saved,owner,selected,supplier,
                 FoodRuntime.position(level,route.destination()),operational,drivers::contains);
+        var reserved=food.pendingCitySupply(selected);
+        if(manifest==null&&reserved!=null)food.shipments().stream().filter(s->s.id().equals(reserved.shipmentId())).findFirst()
+                .ifPresent(s->DISPATCH.computeIfAbsent(server,ignored->new FoodDispatchSchedule()).cityDispatched(s.courier()));
     }
 }

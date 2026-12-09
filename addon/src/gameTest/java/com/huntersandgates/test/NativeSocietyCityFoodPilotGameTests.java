@@ -175,7 +175,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
         int initialSource,initialReceiver;
         Vec3 previousPosition;
         double walked;
-        boolean closed,cleanupVerified;
+        boolean closed,cleanupVerified,dispatchQualified;
 
         Fixture(GameTestHelper helper,Path resultPath)throws Exception{
             this(helper,resultPath,true);
@@ -239,6 +239,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
                 var leaseField=FoodRuntime.class.getDeclaredField("LEASES");leaseField.setAccessible(true);
                 leases=new MapSnapshot((Map<?,?>)leaseField.get(null));leases.clear();
                 slot(Class.forName("com.huntersandgates.food.NativeCitySupplyScheduler"),"CURSORS",server).remove();
+                slot(Class.forName("com.huntersandgates.food.NativeCitySupplyScheduler"),"DISPATCH",server).remove();
                 slot(Class.forName("com.huntersandgates.food.FoodSociety"),"OBSERVED",server).remove();
                 slot(SocietyServices.class,"PUBLISHED",server).remove();
                 slot(CityLifeService.class,"LAST_TICK",server).remove();slot(CityLifeService.class,"MATERIALIZED",server).remove();
@@ -298,6 +299,9 @@ public final class NativeSocietyCityFoodPilotGameTests {
                 initialSource=foodOwner.economy().business(source.id()).stock().getOrDefault(BREAD,0);
                 initialReceiver=city.business(STORE).stock().getOrDefault(CityLifeState.Good.BREAD,0);
                 initialFoodMoney=foodOwner.economy().totalMoney();initialCityMoney=city.totalGold();
+                if(automatic&&!enrollInitially)helper.assertTrue(new FoodRuntime.NativeGate(server,foodOwner)
+                        .deliveryDispatchAllowed(foodOwner.economy().business(source.id()).workers().getFirst()),
+                        "An unbound shop cannot hold a native Food dispatch opportunity");
                 helper.assertTrue(initialSource==16&&initialReceiver==16,"Two ordinary eight-unit deficits are funded by sixteen existing source loaves");
                 began=level.getGameTime();
                 com.mojang.logging.LogUtils.getLogger().info("HG_CITY_FOOD_CYCLE_READY pilot={} tick={} driver={} {}",enabled,began,driver,diagnostic());
@@ -437,6 +441,24 @@ public final class NativeSocietyCityFoodPilotGameTests {
                     journey.returned=now;com.mojang.logging.LogUtils.getLogger().info("HG_CITY_FOOD_CYCLE_RETURN sequence={} tick={}",journey.manifest.sequence(),now);
                 }
                 var pending=food.pendingCitySupply(STORE);
+                if(automatic&&!dispatchQualified&&pending==null&&city.hasFiniteFoodSupplier(STORE,source.id())){
+                    var worker=food.business(source.id()).workers().getFirst();
+                    var before=food.toJson();String beforeCity=CityLifeCodec.encode(city);
+                    helper.assertTrue(!new FoodRuntime.NativeGate(server,foodOwner).deliveryDispatchAllowed(worker),
+                            "An eligible funded City order gets a returning native driver's next dispatch opportunity");
+                    var door=shop.entrance();var original=level.getBlockState(door);
+                    level.setBlockAndUpdate(door,Blocks.STONE.defaultBlockState());
+                    try{helper.assertTrue(new FoodRuntime.NativeGate(server,foodOwner).deliveryDispatchAllowed(worker),
+                            "A blocked City doorway cannot hold the native Food dispatcher");}
+                    finally{level.setBlockAndUpdate(door,original);}
+                    var settings=foodOwner.settings();foodOwner.settings(new FoodSettings(false,settings.hunger()));
+                    try{helper.assertTrue(new FoodRuntime.NativeGate(server,foodOwner).deliveryDispatchAllowed(worker),
+                            "A disabled City supply controller cannot hold the native Food dispatcher");}
+                    finally{foodOwner.settings(settings);}
+                    helper.assertTrue(before.equals(food.toJson())&&beforeCity.equals(CityLifeCodec.encode(city)),
+                            "Dispatch preflights never reserve cargo, change balances or allocate a sequence");
+                    dispatchQualified=true;
+                }
                 if(pending!=null&&journeys.stream().noneMatch(journey->journey.manifest.equals(pending))){
                     helper.assertTrue(enabled&&journeys.size()<2&&docked&&food.now()%CitySupplySchedule.INTERVAL_TICKS==0,
                             "Only the native bounded scheduler can admit a docked local order");
@@ -541,6 +563,8 @@ public final class NativeSocietyCityFoodPilotGameTests {
             value.addProperty("actual_return_observed",!journeys.isEmpty()&&journeys.stream().allMatch(journey->journey.returned>=0));
             value.addProperty("walked_distance",walked);value.addProperty("began_world_tick",began);value.addProperty("finished_world_tick",now);
             value.addProperty("elapsed_world_ticks",now-began);value.addProperty("scheduler_interval_ticks",CitySupplySchedule.INTERVAL_TICKS);
+            if(automatic)helper.assertTrue(dispatchQualified,"Automatic supply must exercise native dispatch eligibility and closure controls");
+            value.addProperty("native_dispatch_controls",dispatchQualified);
             value.addProperty("checkpoint_tick_semantics","first_observed_world_ticks_not_write_timestamps");
             var observations=new JsonArray();journeys.forEach(journey->observations.add(journey.json()));value.add("journeys",observations);
             close();helper.assertTrue(cleanupVerified,"The fixture must restore its original owners, files, publications, scene and tickets before success");

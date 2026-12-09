@@ -1549,10 +1549,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
                 ordinaryMeleeRefused=true;countFightDisposition("initial_refusal_exercised");return;
             }
-            // This controlled actor is fighting the original admitted boss while
-            // the entrant handles altars; retain that real opponent through the
-            // native target API without replacing or pausing any native goal.
-            if(raidBody.getTarget()!=boss){
+            // Select the admitted boss for its real open melee window. While
+            // its shield is closed, leave the native helper's target selection
+            // and defensive AI free to handle the original encounter's adds.
+            // Forcing the invulnerable boss every tick suppresses that defense.
+            if(DivineAltars.isOpen(god)&&raidBody.getTarget()!=boss){
                 var prior=raidBody.getTarget();
                 if(++nativeTargetSelections<=8)LogUtils.getLogger().info("HG_NPC_NATIVE_TARGET_SELECTION selection={} game_time={} helper={} previous_target={} previous_type={} previous_position={} original_boss={} boss_position={} altar_open={}",
                     nativeTargetSelections,now,raidBody.position(),prior==null?"none":prior.getStringUUID(),

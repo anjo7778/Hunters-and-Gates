@@ -1,0 +1,27 @@
+{
+  "source_revision": "873b462c92112775f69389ed7e5d1cd66af5e5b1",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-PfoodTestsOnly=true",
+    "-PfoodRuntime=true",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PgameTestFilter=originalLivestockRetirementRejectsSavedSectionReplayAndInterruptedGrants|foodLegacyLivestockCannotAcquireCustodyOrRespawnFromProjectedCounts",
+    ":runGameTestServer"
+  ],
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-runtime/livestock-cf3f23d/addon",
+  "started_utc": "2026-12-09T17:04:03.000451+00:00",
+  "methods": [
+    "originalLivestockRetirementRejectsSavedSectionReplayAndInterruptedGrants",
+    "foodLegacyLivestockCannotAcquireCustodyOrRespawnFromProjectedCounts"
+  ],
+  "method_selection": "explicit methods only",
+  "launcher_inputs_sha256": {
+    "run_native_component_controls.py": "6cdb3ae56ace029d31b20e6f7eb8486b993394efa6dd7cca8a8962997a204b16",
+    "run_regional_gradle.py": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a",
+    "declared-artifacts.init.gradle": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+  },
+  "monitor": "Read-only SIGQUIT and JDK thread dumps if shutdown remains unfinished for 60 seconds after actual tests complete. An interrupted invocation never qualifies as a completed process pass."
+}

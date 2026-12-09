@@ -389,6 +389,9 @@ def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
 def cityRegionalCommodity = providers.gradleProperty('cityRegionalCommodity').getOrElse('food')
 if (!(cityRegionalCommodity in ['food', 'paper', 'book'])) throw new GradleException('Regional fixture commodity must be food, paper or book.')
+def cityRegionalMetadataOnlyValue = providers.gradleProperty('cityRegionalMetadataOnly').getOrElse('false')
+if (!(cityRegionalMetadataOnlyValue in ['true', 'false'])) throw new GradleException('Regional metadata-only diagnostic must be true or false.')
+def cityRegionalMetadataOnly = cityRegionalMetadataOnlyValue == 'true'
 def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
 def cityParkingProfiles = [prepared: 'CityParkingPreparedCut', economics: 'CityParkingEconomicsCut',
                            recovered: 'CityParkingNative', reopen: 'CityParkingNativeReopen']
@@ -419,6 +422,7 @@ sourceSets {
         output.resourcesDir = layout.buildDirectory.dir('resources/gameTest-' + gameTestProfile).get().asFile
         if (focusedEconomyTests) {
             java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java', '**/NativeFixtureReadiness.java'
+            if (foodTestsOnly) java.include '**/DiagnosticGameTestFilterMixin.java'
             if (currencyTestsOnly) java.include '**/Credits*GameTests.java'
             // A separate output prevents a prior full-suite compile from
             // leaving discoverable non-food test classes on this runtime path.
@@ -527,12 +531,14 @@ tasks.named('processGameTestResources', ProcessResources).configure {
     inputs.property 'currencyTestsOnly', currencyTestsOnly
     if (focusedEconomyTests) {
         // The focused source set intentionally omits unrelated test-only
-        // instrumentation. Keep every declared test mixin config valid and empty;
-        // production mod mixins are untouched.
+        // instrumentation. Food retains only its explicit diagnostic selector;
+        // all other test instrumentation stays empty. Production mixins are untouched.
         doLast {
             fileTree(sourceSets.gameTest.output.resourcesDir).matching { include '*.mixins.json' }.files.each { config ->
                 def document = new JsonSlurper().parse(config)
                 ['mixins', 'client', 'server'].each { side -> if (document.containsKey(side)) document[side] = [] }
+                if (foodTestsOnly && config.name == 'huntersgates.game_test.diagnostic.mixins.json')
+                    document.mixins = ['DiagnosticGameTestFilterMixin']
                 config.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(document)) + '\n'
             }
         }
@@ -781,6 +787,7 @@ neoForge {
                 systemProperty 'huntersgates.regionalFoodPhase', phase
                 systemProperty 'huntersgates.regionalFoodSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
                 systemProperty 'huntersgates.regionalFoodCommodity', cityRegionalCommodity
+                if (cityRegionalMetadataOnly) systemProperty 'huntersgates.regionalFoodMetadataOnly', 'true'
             }
         }
         cityTerrainNative {
@@ -2203,6 +2210,8 @@ def regionalFoodInputs = {
     def prepare = tasks.register(phase == 'fresh' ? 'prepareCityRegionalFoodNative' : 'prepareCityRegionalFoodNativeReopen') {
         dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityRegionalFoodTestClasses'), wukongRuntimeJar
         doLast {
+            if (cityRegionalMetadataOnly && phase != 'fresh')
+                throw new GradleException('Regional metadata-only discovery requires a new fresh fixture; it cannot reopen or qualify acceptance.')
             if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || !cityProviderPreviewEnabled
                     || cityTerrainCandidate != null || currencyCandidate || taczCandidate != null || foodRuntime || currencyRuntime || foodTestsOnly || currencyTestsOnly)
                 throw new GradleException('Native regional qualification requires the unchanged pinned full pack, cities, transport, Society and ordinary CityWorld profile.')
@@ -2221,6 +2230,7 @@ def regionalFoodInputs = {
             def directory = layout.buildDirectory.dir('city-regional-food-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             def manifest = regionalFoodInputs()
             manifest.commodity_mode = cityRegionalCommodity
+            if (cityRegionalMetadataOnly) manifest.metadata_only = true
             def checkpoint = new File(directory, 'regional-food-source.json')
             if (phase == 'fresh') {
                 if (new File(directory, 'world').exists() || checkpoint.exists())

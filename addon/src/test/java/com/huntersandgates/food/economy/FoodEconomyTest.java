@@ -296,6 +296,51 @@ class FoodEconomyTest {
         FoodEconomy e=new FoodEconomy();e.addBusiness("farm",BusinessKind.FARM,"Farm",POS,1000,128,0);
         staff(e,"farm",WorkerRole.FARMER,1);e.importStock("farm",mc("wheat_seeds"),1);return e;
     }
+    private static WorkGate holdProduction(){
+        return new WorkGate(){
+            public boolean workAllowed(BusinessView business){return true;}
+            public boolean requiresPhysicalDelivery(ShipmentView shipment){return false;}
+            public boolean deliveryArrived(ShipmentView shipment){return true;}
+            public boolean customerPresent(UUID customer,String business){return true;}
+            public boolean commitProduction(BusinessView business,FoodCatalog.Recipe recipe){return false;}
+        };
+    }
+    private static FoodCatalog.Recipe wheatRecipe(FoodEconomy economy){
+        return economy.recipes().stream().filter(recipe->recipe.businesses().contains(BusinessKind.FARM)
+                &&recipe.outputs().containsKey(mc("wheat"))).findFirst().orElseThrow();
+    }
+    @Test void reservedJobIdentitySurvivesReopenWithoutAuthorizingEarlyUnpaidOrClosedWork(){
+        FoodEconomy e=farm();var recipe=wheatRecipe(e);e.tick(0,128,holdProduction());
+        long ready=e.productionReservationReadyAt("farm",recipe);assertTrue(ready>e.now());
+        assertFalse(e.hasProductionReservation("farm",recipe));
+        e=FoodEconomy.fromJson(e.toJson());assertEquals(ready,e.productionReservationReadyAt("farm",recipe));
+        e.tick(ready,128,holdProduction());assertTrue(e.hasProductionReservation("farm",recipe));
+        e.setCitizenAvailability(id(1),false);
+        assertFalse(e.hasProductionReservation("farm",recipe));
+        assertEquals(ready,e.productionReservationReadyAt("farm",recipe),"Lost attendance cannot make a still-pending birth look completed");
+        e.setCitizenAvailability(id(1),true);e.setBusinessOpen("farm",false);
+        assertFalse(e.hasProductionReservation("farm",recipe));assertEquals(ready,e.productionReservationReadyAt("farm",recipe));
+        e.setBusinessOpen("farm",true);
+        var foreignRole=new FoodCatalog.Recipe(recipe.id(),recipe.businesses(),recipe.inputs(),recipe.outputs(),
+                recipe.durationTicks(),WorkerRole.CHEF,recipe.populationDelta(),recipe.minimumPopulation());
+        assertEquals(ready,e.productionReservationReadyAt("farm",foreignRole),"A reservation stamp is identity, not permission");
+        assertFalse(e.hasProductionReservation("farm",foreignRole));
+        var changedOutput=new FoodCatalog.Recipe(recipe.id(),recipe.businesses(),recipe.inputs(),Map.of(mc("wheat"),99),
+                recipe.durationTicks(),recipe.role(),recipe.populationDelta(),recipe.minimumPopulation());
+        assertEquals(-1,e.productionReservationReadyAt("farm",changedOutput));assertFalse(e.hasProductionReservation("farm",changedOutput));
+        var before=e.toJson();assertEquals(-1,e.productionReservationReadyAt("missing",recipe));
+        assertFalse(e.hasProductionReservation("missing",recipe));assertFalse(e.hasProductionReservation("farm",null));
+        assertEquals(before,e.toJson(),"Custody observations must not mutate the reserved job or pay a worker");
+    }
+    @Test void sameRecipeQueuedAfterCompletionHasADifferentReservationStamp(){
+        FoodEconomy e=farm();var recipe=wheatRecipe(e);e.tick(0,128,UNLOADED);
+        long original=e.productionReservationReadyAt("farm",recipe);assertTrue(original>0);
+        e.tick(original,128,UNLOADED);assertEquals(1,e.productions());
+        long recurring=e.productionReservationReadyAt("farm",recipe);
+        assertTrue(recurring>original,"A newly queued recurrence must not keep completed newborns tentative");
+        assertFalse(e.hasProductionReservation("farm",recipe),"The second reservation has its own future readiness");
+        assertEquals(recurring,FoodEconomy.fromJson(e.toJson()).productionReservationReadyAt("farm",recipe));
+    }
     @Test void agricultureConsumesFiniteSeedThenProducesOnlyAfterGrowthAndPhysicalHarvest(){
         FoodEconomy e=farm();AtomicBoolean allow=new AtomicBoolean(false);AtomicInteger commits=new AtomicInteger();
         WorkGate gate=new WorkGate(){

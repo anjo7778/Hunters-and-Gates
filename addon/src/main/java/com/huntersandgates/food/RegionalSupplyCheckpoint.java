@@ -2,6 +2,7 @@ package com.huntersandgates.food;
 
 import com.huntersandgates.citylife.CityLifeCodec;
 import com.huntersandgates.citylife.CityLifeState;
+import com.huntersandgates.integration.PrimarySavedDataCheckpoint;
 import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
@@ -11,6 +12,7 @@ import com.huntersandgates.transport.service.TransportCodec;
 import com.huntersandgates.transport.service.TransportState;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -54,12 +56,17 @@ final class RegionalSupplyCheckpoint {
         try{
             var expected=food.save(new CompoundTag(),level.registryAccess());
             if(!NativeCitySupplySettlement.writeExisting(level,food,foodPath))return false;
-            var saved=FoodSavedData.readPrimary(foodPath.getParent(),level.registryAccess()).orElse(null);
-            ok=saved!=null&&expected.equals(saved.save(new CompoundTag(),level.registryAccess()))
-                    &&expected.equals(food.save(new CompoundTag(),level.registryAccess()));return ok;
+            var saved=PrimarySavedDataCheckpoint.read(foodPath,32L*1024*1024).orElse(null);
+            ok=matchesFoodPrimarySnapshot(expected,saved,food.save(new CompoundTag(),level.registryAccess()),level.registryAccess());return ok;
         }catch(Exception|LinkageError failure){
             if(failure instanceof InterruptedException)Thread.currentThread().interrupt();return false;
         }finally{if(!ok)food.setDirty();}
+    }
+    /** Verify the actual saved data tag; decoding can reorder the economy's
+     * JSON object keys, so a re-encoded tag is not the native write snapshot. */
+    static boolean matchesFoodPrimarySnapshot(CompoundTag expected,CompoundTag saved,CompoundTag live,HolderLookup.Provider registries){
+        return expected!=null&&saved!=null&&live!=null&&expected.equals(saved)&&expected.equals(live)
+                &&FoodSavedData.load(saved,registries).healthy();
     }
     boolean saveSociety(){
         boolean ok=false;

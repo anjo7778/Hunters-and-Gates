@@ -7,20 +7,37 @@ records remain historical evidence; a domain pass is not a native gameplay pass.
 
 ## Current qualification — 9 December 2026
 
-This workstream remains **incomplete**. The latest production candidate,
-`d2771e8`, passed the full ordinary build and both selected native courier
-controls. Its generated-world freight attempt still failed before normal
+This workstream remains **incomplete**. The
+[final ordinary build at `873b462`](verification/regional-build-873b462/README.md)
+passed 1,712 tests in 341 classes and the original archive inspection. The
+[focused Food run at `873b462`](verification/regional-livestock-native-873b462/README.md)
+compiled and passed both selected native livestock controls with normal
+save and shutdown. Both runs used the same exact source. The baseline build
+excludes the Food GameTest holders;
+their compilation and execution are qualified by the separate focused run.
+
+The generated-world freight attempt at `d2771e8` still failed before normal
 district commissioning because all eight physically tried layouts overlapped
-existing blocks. The separate population attempt now admits the original
-house and an actual City hall, but its workshop fails physical admission.
+existing blocks. The separate population attempt admits the original house
+and an actual City hall, but its workshop fails physical admission.
+
+The [metadata-only diagnostic at `873b462`](verification/regional-metadata-873b462/README.md)
+exercised the corrected ConstructionContext survey and observed 128 previously
+unsampled cells. It completed 839 shared queries in 20,370 ms but found no new
+eligible parking pair; its candidate hypotheses match the previously blocked
+scene. It stopped before physical scene allocation, with zero scene queries,
+parking attempts or deliveries. Its separate diagnostic receipts cannot qualify
+regional acceptance. The remaining unobserved cells are not declared empty.
 
 The remaining acceptance work includes a genuinely viable original producer
 and terminal scene, complete vehicle delivery and physical closure, a distinct
 process reopen, recurring non-food intake, and the native funded roadside
-recovery scenario. Livestock consumption also retains the abrupt-crash
-duplication gap described below. The checked-in component passes do not
-complete any of those scenarios. The source-scoped evidence table at the end
-of this document records both successful and rejected runs.
+recovery scenario. The livestock pass qualifies declared custody/output cuts
+and exact-owner rehydration inside one process; a full process-restart proof
+remains pending. Legacy herds have no retrospective identity history and
+remain unqualified for animal production. Component passes do not complete
+the outstanding regional scenarios. The source-scoped evidence table at the
+end of this document records both successful and rejected runs.
 
 ## Original custody and physical movement
 
@@ -139,6 +156,16 @@ journal, promotes a backup or treats a copied live object as a saved receipt.
 The complete Society envelope is decoded before exposing its CityLife receipts
 and Transport tickets together.
 
+For a Food write, the expected complete native data tag must equal both the
+independently read **raw primary data tag** and the current live owner's
+snapshot. That same stored tag must also decode as a healthy `FoodSavedData`.
+The comparison includes every original field and the actual saved economy
+bytes. It does not re-encode a decoded economy to reconstruct the write
+snapshot: existing JSON object-key order can change during decoding without
+changing economic state. Semantic economy comparison remains appropriate for
+a logical save/reload check; exact raw-primary comparison establishes the
+specific completed write.
+
 The order is original receiver biography and observed-position primary;
 source reservation and employee attachment; source primary;
 original business fare and ticket; Society primary; Food loading attachment;
@@ -232,13 +259,60 @@ before block removal. A failed write withholds output and retains the original
 job's input reservation; it can lose a harvested stalk but cannot credit stock
 while an older saved chunk can restore that same stalk.
 
-The original livestock path removes actual tagged cow bodies before crediting
-leather and beef. It does not have the crop path's independently flushed native
-storage proof. An abrupt process loss between saving the economic owner and
-persisting removed entity sections can therefore leave an older cow alongside
-credited output. Book production and normal-stop/reopen evidence must not be
-reported as abrupt-crash-safe livestock consumption. No global entity-region
-scan or additional animal ledger is introduced by this change.
+[Prospective native livestock custody](REGIONAL_NATIVE_LIVESTOCK_CUSTODY.md)
+now records bounded active UUID rosters in the original `FoodSavedData` owner.
+Each initialized site owns at most 32 identities, including tentative births,
+with exact dimension and species. An initialized empty roster remains
+authoritative. Fresh founding derives the original eight land animals or
+sixteen fish from the actual unfinished district, complete placement cursor,
+original bootstrap grant and matching business. It cannot accept an arbitrary
+founder count, census an established herd or reissue a spent grant.
+
+Animal-dependent production requires the healthy original owner, initialized
+roster, original paid and ready job, actual eligible bodies and all intersecting
+native entity sections already loaded. A block chunk alone does not prove
+that its asynchronous entity loading has finished. Unavailable observation
+returns unknown, preserving the original population projection.
+
+Before a selected cow, chicken, pig or fish can authorize its reserved output,
+`FoodLivestockCustody` removes that UUID from the original roster, completes
+the Food primary write and file force, and independently verifies the complete
+raw primary against the expected and live snapshots. Only then does it discard
+the actual body and return success to the original production job. A healthy
+initialized roster rejects a restored consumed UUID on native admission and
+reconciles already loaded stale bodies during normal site observation, including
+when the Food controller is disabled. That denial does not depend on finding
+every historical entity section in which the mobile animal was once saved.
+There is no second economic owner, accumulating tombstone list, global
+entity-region scan or claim of an atomic entity-storage save.
+
+A newborn batch counts against the live 32-identity limit and receives exact
+temporary admission authority before its native joins. A synchronous save
+inside a join event omits the batch while the same original recipe and job
+deadline remain pending. Once that exact job completes, a subsequent snapshot
+includes the admitted identities. A reentrant production attempt cannot run
+the same site's pending birth again. Partial admission discards the attempted
+bodies and removes tentative memberships without refunding or charging another
+input reservation. Interrupted founding retains its initialized state and
+spent grant, so a retry cannot replace the missing founders.
+
+This ordering deliberately permits conservative loss. A failed or ambiguous
+retirement save grants no output, retains the live retirement and holds further
+production until the original primary agrees. An exit after retirement but
+before the job's output is saved can lose that animal or leave its reservation
+held; absence of a body never proves completed work. Existing uninitialized
+legacy herds remain visible and intact, with animal-dependent production held.
+No automatic census or migration claims to recover their missing identity
+history. Missing or quarantined ownership likewise cannot become an empty
+authoritative roster or a fresh grant.
+
+The [native run at `873b462`](verification/regional-livestock-native-873b462/README.md)
+qualified the declared custody cuts, actual saved-body replay, native write
+denial, interrupted grants and births, and exact-owner rehydration. Full
+process-restart qualification remains pending. This component does not qualify
+native death loot, egg-item consumption, other crop paths or whole-filesystem
+power-loss durability. Book manufacturing or a graceful stop/reopen alone
+must not be described as proof of abrupt-crash-safe livestock consumption.
 
 An explicitly [registered native workshop](REGIONAL_NATIVE_WORKSHOPS.md) receives
 sticks through its existing CityLife business, paid engineer and stock owner.
@@ -284,10 +358,27 @@ binding. Worlds with no regional route run no regional work; no extra JVM flag
 is required. The older local pilot retains its separate disabled-by-default
 flag and 24-block bound. Regional first/last-mile walks retain that same bound.
 
-Unused Food saves retain the original schema-1 field set. Regional mapping,
-non-food cargo, non-food acknowledgements or returned cargo require schema 2
-with all custody maps explicitly present. Older readers reject that schema.
-The extended reader rejects missing maps, legacy-schema custody injection,
+The native envelope and its embedded economic ledger have separate versions:
+
+| Layer | Version | Authority |
+| --- | --- | --- |
+| Native `FoodSavedData` envelope | 1 | Original field set when no initialized livestock roster exists. |
+| Native `FoodSavedData` envelope | 3 | Explicit livestock roster authority, including initialized empty sites; requires the bounded roster field and existing original custody fields. |
+| Embedded `FoodEconomy` JSON | 1 | Original economy without regional custody extensions. |
+| Embedded `FoodEconomy` JSON | 2 | Regional mapping, non-food cargo, non-food acknowledgements or returned cargo, with all corresponding custody maps present. |
+
+Adding a livestock roster changes only the native envelope version; it does
+not change the inner economic schema. A fresh roster-backed district can have
+native envelope 3 with inner economy 1, and regional enrollment can advance
+that inner ledger to 2. An initialized empty site keeps envelope 3 after its
+last animal retires. Worlds without roster authority keep their original native
+field set and inner economy behavior.
+
+Older native readers reject envelope 3 instead of silently ignoring livestock
+authority. The new reader rejects a roster field injected into envelope 1,
+missing or malformed required roster data, duplicate native identities and
+rosters without a coherent original district grant. The inner economy reader
+continues to reject missing regional maps, legacy-schema custody injection,
 changed manifest digests, mismatched workers and incoherent physical phases.
 
 ## Qualification
@@ -304,6 +395,10 @@ The retained source-scoped results are:
 
 | Verification | Observed result | Scope |
 | --- | --- | --- |
+| [Final integrated build at `873b462`](verification/regional-build-873b462/README.md) | 1,712 tests in 341 classes passed; actual addon archive inspection passed | Same exact source as the successful native controls and metadata diagnostic; baseline and Food profile compilation remain distinct |
+| [Bounded metadata diagnostic at `873b462`](verification/regional-metadata-873b462/README.md) | Normal stop; 839 shared queries in 20,370 ms; 23 verifier rejection tests passed | Two Construction maps newly sampled, no new eligible pair, zero physical scene work; explicitly ineligible for acceptance |
+| [Livestock ordinary build at `fc4e9d9`](verification/regional-livestock-build-fc4e9d9/README.md) | 1,712 tests in 341 classes passed; actual addon archive inspection passed | Production and ordinary JUnit sources remain identical through `873b462`; this baseline profile did not compile the two Food GameTest holders |
+| [Two actual livestock controls at `873b462`](verification/regional-livestock-native-873b462/README.md) | Focused Food compilation and both selected native methods passed; zero failures, errors or skips; normal save/shutdown | Original-owner retirement, saved-section replay, actual write denial, interrupted births/founding, unknown entity observation and legacy preservation; 56 explicit chunks, loaded count 2,719 unchanged; owner rehydration, not a process restart |
 | [Outer-lane transfer build at `d2771e8`](verification/regional-build-d2771e8/README.md) | 1,696 tests in 340 classes passed; actual addon archive inspection passed | Production and the native source sets compiled; preserves old saved western routes and adds canonical northern/eastern service-lane transfers |
 | [Two actual courier controls at `d2771e8`](verification/regional-courier-d2771e8/README.md) | Both selected native methods passed with normal save/shutdown | Actual same-body western recovery and eastern exact-24-block round trip; these constructed component scenes do not qualify generated-world freight |
 | [Regional10 at `d2771e8`](verification/regional-native-d2771e8/README.md) | Eight full-plan preflights refused existing blocks; normal save/shutdown | Twelve observed parking endpoint variants, five storefronts and 134 retained charged chunks; zero commissioning or deliveries; independent checker rejects |
@@ -326,6 +421,20 @@ The retained source-scoped results are:
 | [Native Food runtime at `017c3d15`](verification/regional-food-native-017c3d15/README.md) | 54 of 54 cases passed | Actual original Food cases plus native bamboo, cane, recipe and original chunk-save controls in the optional-cuisine-absent profile |
 | [Native workshop at `510f23ec`](verification/native-workshop-510f23ec/README.md) | Fresh process, stopped owners, cold reopen and reopened stopped owners passed | Actual original generated workshop, physical admission, readiness refusals, schema preservation and original business/account replay |
 
+Earlier livestock attempts remain separate: the
+[baseline-profile invocation](verification/regional-livestock-fc4e9d9-profile-refusal/README.md)
+executed zero cases; the
+[first focused compile](verification/regional-livestock-cf3f23d-compile-refusal/README.md)
+failed before native startup; and the
+[`2cf781f` run](verification/regional-livestock-2cf781f-commission-refusal/README.md)
+passed legacy preservation but failed custody preparation at commissioning.
+None is retroactively counted as a custody pass.
+
 These reports identify their exact execution sources. They do not collectively
 stand in for a full regional delivery, native household commute, accident or
 recovery process run on a later integrated source.
+
+The [executed source bundle](verification/regional-execution-source-873b462/README.md)
+preserves the original local commits through `873b462` against published
+prerequisite `911e029`. This retains exact execution identities when authenticated
+API publication assigns a new commit to the reviewed final file tree.

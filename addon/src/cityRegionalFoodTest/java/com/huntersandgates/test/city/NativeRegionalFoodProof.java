@@ -57,6 +57,9 @@ public final class NativeRegionalFoodProof {
     private final String phase=System.getProperty("huntersgates.regionalFoodPhase","");
     private final String source=System.getProperty("huntersgates.regionalFoodSource","");
     private final String commodityMode=System.getProperty("huntersgates.regionalFoodCommodity","food");
+    private final String metadataOnlyValue=System.getProperty("huntersgates.regionalFoodMetadataOnly","false");
+    private final boolean metadataOnly=metadataOnlyValue.equals("true");
+    private final String reportPhase=metadataOnly?"metadata":phase;
     private final String session=UUID.randomUUID().toString(),startedUtc=Instant.now().toString();
     private final Path directory=FMLPaths.GAMEDIR.get();
     private final List<String> checks=new ArrayList<>();
@@ -93,12 +96,14 @@ public final class NativeRegionalFoodProof {
     private UUID receiver,ownerId,observerId;private String runId;
     private BlockPos obstruction;
     private long started,wageBefore,reopenedWaitStarted;private int stage,cursor,attempts,holdTicks,settleTicks,reportedStage=-1,receiverPublications;
-    private boolean finished,passed,receiverPublicationTransferred;
+    private boolean finished,passed,receiverPublicationTransferred,metadataComplete;
 
     public NativeRegionalFoodProof(){
         require(Set.of("fresh","reopen").contains(phase),"Regional native phase must be fresh or reopen");
         require(source.equals("local")||source.matches("[a-f0-9]{40}"),"Regional native source is unavailable");
         require(Set.of("food","paper","book").contains(commodityMode),"Regional commodity mode must be food, paper or book");
+        require(Set.of("true","false").contains(metadataOnlyValue),"Regional metadata-only diagnostic must be true or false");
+        require(!metadataOnly||phase.equals("fresh"),"Regional metadata-only discovery cannot reopen or qualify acceptance");
         NeoForge.EVENT_BUS.addListener(this::aboutToStart);NeoForge.EVENT_BUS.addListener(this::started);
         NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::stopped);
         active=this;
@@ -172,10 +177,16 @@ public final class NativeRegionalFoodProof {
         server=event.getServer();started=System.nanoTime();
         try{
             runId=Files.readString(directory.resolve("regional-food-fixture.marker")).strip();UUID.fromString(runId);
-            require(!Files.exists(directory.resolve("regional-food-"+phase+".json")),"Preserve the previous native phase report");
+            require(!Files.exists(directory.resolve("regional-food-"+reportPhase+".json")),"Preserve the previous native phase report");
+            if(metadataOnly)require(!Files.exists(directory.resolve("regional-food-metadata-stopped.json")),"Preserve the previous metadata stop receipt");
             var sourceManifest=read(directory.resolve("regional-food-source.json"));
             require(source.equals(sourceManifest.get("source").getAsString()),"Native source manifest differs from this process");
             require(commodityMode.equals(sourceManifest.get("commodity_mode").getAsString()),"Native commodity mode differs from its prepared source manifest");
+            var preparedMetadata=sourceManifest.get("metadata_only");
+            require(preparedMetadata==null||preparedMetadata.isJsonPrimitive()&&preparedMetadata.getAsJsonPrimitive().isBoolean(),
+                    "Native metadata-only manifest flag must be Boolean");
+            require(metadataOnly==(preparedMetadata!=null&&preparedMetadata.getAsBoolean()),
+                    "Native metadata-only mode differs from its prepared source manifest");
             if(phase.equals("reopen")){
                 prior=read(directory.resolve("regional-food-fresh.json"));priorStop=read(directory.resolve("regional-food-fresh-stopped.json"));
                 require(prior.get("status").getAsString().equals("passed")&&priorStop.get("status").getAsString().equals("passed")
@@ -249,6 +260,7 @@ public final class NativeRegionalFoodProof {
                 if(!pending.isDone())return;var selection=(NativeRegionalFoodScenePlanner.Selection)pending.join();pending=null;
                 observations.put("metadata_scene_selection",selection.observations());
                 preferredSource=selection.source();preferredDestination=selection.destination();preferredStorefront=selection.storefront();
+                if(metadataOnly){finishMetadata(selection,null);return;}
                 // The normal nineteen-site Food plan needs its full footprint.
                 // Existing parking-only 49-chunk acceptance is unchanged.
                 chunks.addAll(selection.chunks());probeChunks=List.copyOf(chunks);physicalProbes.addAll(chunks);
@@ -782,7 +794,47 @@ public final class NativeRegionalFoodProof {
     }
     private static List<Integer> coordinates(BlockPos p){return List.of(p.getX(),p.getY(),p.getZ());}
     private static List<Double> coordinates(Vec3 p){return List.of(p.x,p.y,p.z);}
+    /** A completed metadata search is never regional acceptance. Stop before
+     * the first scene allocation, retaining bounded failures as observations. */
+    private void finishMetadata(NativeRegionalFoodScenePlanner.Selection selection,Throwable failure){
+        if(finished)return;finished=true;passed=false;Throwable observed=failure;
+        try{
+            try{
+                require(metadataOnly&&phase.equals("fresh")&&stage==0&&chunks.isEmpty()&&physicalProbes.isEmpty()
+                                &&physicalChunkQueries==0&&attempts==0&&sceneAdmissions.isEmpty()&&measuredScenes.isEmpty()
+                                &&districtPreflights.isEmpty()&&deliveries.isEmpty()&&plan==null&&district==null&&journey==null
+                                &&owner==null&&observer==null,
+                        "Metadata-only diagnostic entered physical regional work");
+                require(observed!=null||selection!=null,"Metadata diagnostic completed without an original planner result");
+            }catch(Throwable scopeFailure){if(observed==null)observed=scopeFailure;else observed.addSuppressed(scopeFailure);}
+            try{if(owner!=null){owner.close();owner=null;}if(observer!=null){observer.close();observer=null;}}
+            catch(Throwable closeFailure){if(observed==null)observed=closeFailure;else observed.addSuppressed(closeFailure);}
+            metadataComplete=observed==null;
+            var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("phase","metadata");
+            row.put("status",metadataComplete?"diagnostic_complete":"failed");
+            row.put("metadata_only",true);row.put("diagnostic_only",true);row.put("passed",false);
+            row.put("acceptance_eligible",false);row.put("acceptance_qualified",false);row.put("physical_approval",false);
+            row.put("source",source);row.put("run_id",runId);row.put("session",session);row.put("process_id",ProcessHandle.current().pid());
+            row.put("started_utc",startedUtc);row.put("seed",level==null?null:level.getSeed());row.put("commodity_mode",commodityMode);
+            row.put("scope","original metadata hypotheses only; ordinary server startup and saving remain; no physical approval or regional acceptance");
+            row.put("restart_scope","normal_stop");row.put("stage",stage);row.put("checks",checks);
+            Object discoveryFailure=selection==null?null:selection.observations().get("failure");
+            row.put("discovery_result",selection==null?"not_completed":discoveryFailure!=null?"failed":selection.chunks().isEmpty()?"no_candidate":"hypothesis");
+            row.put("discovery_failure",discoveryFailure);row.put("observations",observations);
+            row.put("chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());
+            row.put("physical_query_chunks",physicalProbes.stream().map(c->List.of(c.x,c.z)).toList());
+            row.put("physical_chunk_query_observations",physicalChunkQueries);row.put("physical_scene_cases",sceneAdmissions.size());
+            row.put("maximum_chunks",MAX_CHUNKS);row.put("maximum_parking_observations",MAX_ATTEMPTS);
+            row.put("parking_observations",attempts);row.put("deliveries",deliveries);
+            row.put("failure",observed==null?null:observed.toString());
+            Files.writeString(directory.resolve("regional-food-metadata.json"),JSON.toJson(row),StandardOpenOption.CREATE_NEW);
+            if(metadataComplete)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_REGIONAL_FOOD_METADATA_COMPLETE discovery={}",row.get("discovery_result"));
+            else com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_REGIONAL_FOOD_METADATA_FAILED",observed);
+        }catch(Exception error){throw new IllegalStateException("Cannot preserve native regional metadata diagnostic",error);}
+        finally{if(server!=null)server.halt(false);}
+    }
     private void finish(Throwable failure){
+        if(metadataOnly){finishMetadata(null,failure);return;}
         if(finished)return;finished=true;Throwable observed=failure;
         try{
             try{if(owner!=null){owner.close();owner=null;}if(observer!=null){observer.close();observer=null;}}
@@ -828,17 +880,22 @@ public final class NativeRegionalFoodProof {
             var copies=new TreeMap<String,String>();
             for(var name:List.of("data/"+FoodSavedData.NAME+".dat","data/hunter_society.dat","data/"+InfrastructureSavedData.NAME+".dat")){
                 if(!passed&&!owners.containsKey(name))continue;
-                var target=directory.resolve("checkpoints").resolve(phase).resolve(name);
+                var target=directory.resolve("checkpoints").resolve(reportPhase).resolve(name);
                 require(!Files.exists(target),"Preserve original immutable native checkpoint evidence");Files.createDirectories(target.getParent());
                 Files.copy(world().resolve(name),target);require(hash(target).equals(owners.get(name)),"Original checkpoint copy changed bytes");
                 copies.put(name,hash(target));
             }
-            var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status",passed?"passed":"failed");row.put("phase",phase);
+            var row=new LinkedHashMap<String,Object>();row.put("schema",1);
+            row.put("status",metadataOnly?(metadataComplete?"diagnostic_complete":"failed"):(passed?"passed":"failed"));row.put("phase",reportPhase);
+            if(metadataOnly){
+                row.put("metadata_only",true);row.put("diagnostic_only",true);row.put("passed",false);
+                row.put("acceptance_eligible",false);row.put("acceptance_qualified",false);row.put("normal_stop_observed",true);
+            }
             row.put("source",source);row.put("run_id",runId);row.put("session",session);row.put("process_id",ProcessHandle.current().pid());
             row.put("owners_sha256",owners);row.put("absent_owners",absentOwners);row.put("level_sha256",hash(world().resolve("level.dat")));
             row.put("checkpoint_copies_sha256",copies);
-            row.put("report_sha256",hash(directory.resolve("regional-food-"+phase+".json")));
-            Files.writeString(directory.resolve("regional-food-"+phase+"-stopped.json"),JSON.toJson(row));
+            row.put("report_sha256",hash(directory.resolve("regional-food-"+reportPhase+".json")));
+            Files.writeString(directory.resolve("regional-food-"+reportPhase+"-stopped.json"),JSON.toJson(row));
         }catch(Exception failure){throw new IllegalStateException("Cannot qualify the actual regional process stop",failure);}
     }
     /** Supported mock network transport; the actual Survival player, login,

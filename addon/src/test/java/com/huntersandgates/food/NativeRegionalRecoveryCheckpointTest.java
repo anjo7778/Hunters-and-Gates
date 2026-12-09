@@ -14,6 +14,9 @@ import com.huntersandgates.transport.service.FoodFreightBooking;
 import com.huntersandgates.transport.service.RegionalVehicleCheckpoint;
 import com.huntersandgates.transport.service.TransportCodec;
 import com.huntersandgates.transport.service.TransportState;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -108,6 +111,41 @@ final class NativeRegionalRecoveryCheckpointTest {
     private static FoodEconomy copy(FoodEconomy owner){return FoodEconomy.fromJson(owner.toJson());}
     private static CityLifeState copy(CityLifeState owner){return CityLifeCodec.decode(CityLifeCodec.encode(owner));}
     private static TransportState copy(TransportState owner){return TransportCodec.decode(TransportCodec.encode(owner));}
+
+    @Test void originalFoodPrimaryUsesRawSnapshotWhenDecodedJsonKeyOrderChanges(){
+        var owner=new FoodSavedData();var expected=owner.save(new CompoundTag(),null);
+        var economy=owner.economy().toJson();var keys=new ArrayList<>(economy.keySet());Collections.reverse(keys);
+        var reordered=new JsonObject();for(String key:keys)reordered.add(key,economy.get(key));
+        expected.putByteArray("economy",reordered.toString().getBytes(StandardCharsets.UTF_8));
+        var before=expected.copy();var decoded=FoodSavedData.load(expected.copy(),null);
+        assertTrue(decoded.healthy());assertEquals(reordered,decoded.economy().toJson());
+        assertNotEquals(expected,decoded.save(new CompoundTag(),null),"The control must exercise a harmless JSON key-order change");
+        assertTrue(RegionalSupplyCheckpoint.matchesFoodPrimarySnapshot(expected,expected.copy(),expected.copy(),null));
+        assertEquals(before,expected,"Checkpoint observation must not canonicalize or mutate the original bytes");
+    }
+
+    @Test void originalFoodPrimaryRejectsMissingChangedOrQuarantinedSnapshots(){
+        var owner=new FoodSavedData();owner.economy=fixture(Cut.CARRIER).food;
+        var expected=owner.save(new CompoundTag(),null);
+        assertTrue(RegionalSupplyCheckpoint.matchesFoodPrimarySnapshot(expected,expected.copy(),expected.copy(),null));
+        assertFalse(RegionalSupplyCheckpoint.matchesFoodPrimarySnapshot(expected,null,expected.copy(),null));
+        for(int defect=0;defect<4;defect++){
+            var changed=expected.copy();
+            if(defect==0)changed.putBoolean("enabled",!changed.getBoolean("enabled"));
+            else if(defect==1)changed.putString("schema","1");
+            else if(defect==2)changed.remove("materialized");
+            else{
+                var economy=JsonParser.parseString(new String(changed.getByteArray("economy"),StandardCharsets.UTF_8)).getAsJsonObject();
+                economy.getAsJsonObject("businesses").getAsJsonObject(SOURCE).getAsJsonObject("stock").addProperty("minecraft:bread",999);
+                changed.putByteArray("economy",economy.toString().getBytes(StandardCharsets.UTF_8));
+            }
+            assertFalse(RegionalSupplyCheckpoint.matchesFoodPrimarySnapshot(expected,changed,expected.copy(),null),"stored defect "+defect);
+            assertFalse(RegionalSupplyCheckpoint.matchesFoodPrimarySnapshot(expected,expected.copy(),changed,null),"live defect "+defect);
+        }
+        var malformed=expected.copy();malformed.putInt("schema",99);
+        assertFalse(RegionalSupplyCheckpoint.matchesFoodPrimarySnapshot(malformed,malformed.copy(),malformed.copy(),null),
+                "Matching bytes cannot authorize a quarantined Food owner");
+    }
 
     @Test void eachOriginalAccidentSaveBoundaryAuthorizesOnlyAnIsolatedCopy()throws Exception{
         for(var cut:Cut.values())for(var item:List.of("minecraft:bread","minecraft:paper")){

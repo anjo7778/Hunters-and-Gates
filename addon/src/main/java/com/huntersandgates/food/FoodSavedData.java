@@ -36,6 +36,8 @@ import net.minecraft.world.level.storage.DimensionDataStorage;
 public final class FoodSavedData extends SavedData {
     public static final String NAME="huntersgates_food_economy";
     public static final int SCHEMA=1;
+    /** Old readers must quarantine a world whose native identities are authoritative. */
+    public static final int LIVESTOCK_SCHEMA=3;
     private static final int MAX_ECONOMY_BYTES=4_000_000;
     public static final class District {
         public final String id,dimension,fingerprint;
@@ -54,6 +56,7 @@ public final class FoodSavedData extends SavedData {
     final List<District> districts=new ArrayList<>();
     final Set<UUID> materialized=new HashSet<>();
     final Set<String> livestockFounded=new HashSet<>();
+    final Map<String,FoodLivestockCustody.Roster> livestockRosters=new HashMap<>();
     final Set<UUID> nativeHunters=new HashSet<>();
     final Map<String,Map<Long,String>> cropAssignments=new HashMap<>();
     private final Set<String> suspendedSites=new HashSet<>();
@@ -67,6 +70,10 @@ public final class FoodSavedData extends SavedData {
     public boolean hasNativeHunter(UUID id){return nativeHunters.contains(id);}
     public List<District> districts(){return List.copyOf(districts);}
     public boolean healthy(){return quarantine==null&&!unreadableFile;}
+    /** An initialized empty roster remains authoritative; absence is an unmigrated legacy site. */
+    public boolean hasLivestockRoster(String site){return healthy()&&livestockRosters.containsKey(site);}
+    public FoodLivestockCustody.Roster livestockRoster(String site){return healthy()?livestockRosters.get(site):null;}
+    public Map<String,FoodLivestockCustody.Roster> livestockRosters(){return healthy()?Map.copyOf(livestockRosters):Map.of();}
     /** Failed native reads and recovery-only saves cannot authorize a fresh stock or payment ledger. */
     public static FoodSavedData readExisting(DimensionDataStorage storage,Path dataDirectory){
         Objects.requireNonNull(storage);Objects.requireNonNull(dataDirectory);
@@ -119,9 +126,11 @@ public final class FoodSavedData extends SavedData {
     public static FoodSavedData load(CompoundTag tag,HolderLookup.Provider registries){
         var data=new FoodSavedData();
         try{
-            if(!tag.contains("schema",Tag.TAG_INT)||tag.getInt("schema")!=SCHEMA
+            if(!tag.contains("schema",Tag.TAG_INT)||(tag.getInt("schema")!=SCHEMA&&tag.getInt("schema")!=LIVESTOCK_SCHEMA)
                     ||!tag.contains("enabled",Tag.TAG_BYTE)||!tag.contains("hunger",Tag.TAG_STRING))
                 throw new IllegalArgumentException("Unknown or invalid food save schema");
+            if(tag.getInt("schema")==SCHEMA&&tag.contains("livestock_rosters"))
+                throw new IllegalArgumentException("Livestock authority requires its explicit native schema");
             data.settings=new FoodSettings(tag.getBoolean("enabled"),FoodSettings.Hunger.parse(tag.getString("hunger")));
             data.economy=FoodEconomy.fromJson(JsonParser.parseString(readEconomy(tag)).getAsJsonObject());
             requireList(tag,"districts",Tag.TAG_COMPOUND);
@@ -157,6 +166,12 @@ public final class FoodSavedData extends SavedData {
                         ||recipe.equals(com.huntersandgates.food.compat.CoffeeCropProduction.ID)))throw new IllegalArgumentException("Unknown crop owner");
                 if(data.cropAssignments.computeIfAbsent(business,ignored->new HashMap<>()).put(row.getLong("plot"),recipe)!=null)
                     throw new IllegalArgumentException("Duplicate assigned crop plot");}
+            if(tag.getInt("schema")==LIVESTOCK_SCHEMA){
+                requireList(tag,"livestock_rosters",Tag.TAG_COMPOUND);
+                data.livestockRosters.putAll(FoodLivestockCustody.readRosters(tag.getList("livestock_rosters",Tag.TAG_COMPOUND)));
+                if(data.livestockRosters.isEmpty())throw new IllegalArgumentException("Missing initialized livestock ownership");
+                FoodLivestockCustody.validateOwners(data);
+            }
             data.setDirty(false);
         }catch(RuntimeException invalid){
             data.quarantine=tag.copy();data.notice="Food economy paused: saved data could not be read; original records preserved.";
@@ -207,7 +222,9 @@ public final class FoodSavedData extends SavedData {
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries){
         if(quarantine!=null)return quarantine.copy();
         if(!healthy())throw new IllegalStateException("Cannot overwrite unreadable food economy");
-        tag.putInt("schema",SCHEMA);tag.putBoolean("enabled",settings.enabled());tag.putString("hunger",settings.hunger().name());
+        if(!livestockRosters.isEmpty())FoodLivestockCustody.validateOwners(this);
+        tag.putInt("schema",livestockRosters.isEmpty()?SCHEMA:LIVESTOCK_SCHEMA);
+        tag.putBoolean("enabled",settings.enabled());tag.putString("hunger",settings.hunger().name());
         tag.putByteArray("economy",encodeEconomy());
         var ds=new ListTag();
         for(var d:districts){var row=new CompoundTag();row.putString("id",d.id);row.putString("dimension",d.dimension);
@@ -219,6 +236,8 @@ public final class FoodSavedData extends SavedData {
             owner.getValue().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry->{var row=new CompoundTag();
                 row.putString("business",owner.getKey());row.putLong("plot",entry.getKey());row.putString("recipe",entry.getValue());crops.add(row);}));
         tag.put("crop_assignments",crops);
+        if(!livestockRosters.isEmpty())tag.put("livestock_rosters",FoodLivestockCustody.writeRosters(FoodLivestockCustody.snapshotRosters(this)));
+        else tag.remove("livestock_rosters");
         return tag;
     }
     private static void writeIds(CompoundTag tag,String key,Set<UUID> ids){var rows=new ListTag();ids.stream().sorted().forEach(id->rows.add(StringTag.valueOf(id.toString())));tag.put(key,rows);}

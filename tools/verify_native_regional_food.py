@@ -106,6 +106,7 @@ def verify_inputs(directory: Path, expected_source: str, mode: str = "food") -> 
     tree = parking.exact_source(expected_source)
     manifest = read(directory / "regional-food-source.json")
     require(manifest.get("schema") == 1 and manifest.get("source") == expected_source, "Native prepared source is not exact")
+    require(manifest.get("metadata_only", False) is False, "Metadata-only diagnostics cannot qualify regional acceptance")
     require(commodity_mode(manifest) == mode, "Prepared native commodity mode differs from its observed process")
     sources = manifest.get("sources")
     require(type(sources) is dict and 10 <= len(sources) <= 20_000, "Missing original regional source inventory")
@@ -332,6 +333,7 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
     for phase, row in (("fresh", fresh), ("reopen", reopen)):
         if row is None:
             continue
+        require(row.get("metadata_only", False) is False, "Metadata-only diagnostics cannot qualify regional acceptance")
         require(row.get("schema") == 1 and row.get("phase") == phase and row.get("status") == "passed"
                 and row.get("failure") is None and row.get("source") == expected_source, "Missing successful exact native regional process")
         require(commodity_mode(row) == mode, "Regional commodity mode changed across the separate native processes")

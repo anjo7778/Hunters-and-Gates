@@ -1,8 +1,11 @@
 """Checker rejection controls only; these dictionaries are not native evidence."""
 from copy import deepcopy
+import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -139,6 +142,37 @@ def original_owner_shapes(report):
 class RegionalFoodVerifierTest(unittest.TestCase):
     def test_checker_shape_can_be_consistent_without_claiming_native_execution(self):
         proof.verify_reports(*reports())
+
+    def test_metadata_diagnostic_cannot_impersonate_either_acceptance_phase(self):
+        for phase in ("fresh", "reopen"):
+            for value in (True, "false", None, 0):
+                with self.subTest(phase=phase, value=value):
+                    fresh, reopen, source = reports()
+                    (fresh if phase == "fresh" else reopen)["metadata_only"] = value
+                    with self.assertRaisesRegex(ValueError, "Metadata-only diagnostics cannot qualify"):
+                        proof.verify_reports(fresh, reopen, source)
+        fresh, reopen, source = reports()
+        fresh["metadata_only"] = reopen["metadata_only"] = False
+        proof.verify_reports(fresh, reopen, source)
+
+    def test_separate_metadata_phase_and_status_cannot_qualify(self):
+        for field, value in (("phase", "metadata"), ("status", "diagnostic_complete")):
+            with self.subTest(field=field):
+                fresh, reopen, source = reports()
+                fresh[field] = value
+                with self.assertRaisesRegex(ValueError, "Missing successful exact native regional process"):
+                    proof.verify_reports(fresh, reopen, source)
+
+    def test_prepared_metadata_manifest_cannot_qualify_even_if_reports_are_relabelled(self):
+        source = "a" * 40
+        for value in (True, "false", None, 0):
+            with self.subTest(value=value), TemporaryDirectory() as temporary:
+                directory = Path(temporary)
+                (directory / "regional-food-source.json").write_text(json.dumps({
+                    "schema": 1, "source": source, "metadata_only": value}), encoding="utf-8")
+                with patch.object(proof.parking, "exact_source", return_value="b" * 40):
+                    with self.assertRaisesRegex(ValueError, "Metadata-only diagnostics cannot qualify"):
+                        proof.verify_inputs(directory, source)
 
     def test_distinct_typed_modes_use_original_owner_receipt_shapes(self):
         for mode in ("food", "paper", "book"):

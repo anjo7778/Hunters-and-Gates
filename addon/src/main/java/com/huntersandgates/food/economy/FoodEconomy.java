@@ -317,6 +317,28 @@ public final class FoodEconomy {
         if(available>=b.population)return false;
         b.population=available;return true;
     }
+    /** Identity of the existing reserved job, not permission to perform it.
+     * Native newborns use this stable deadline with business and recipe to
+     * remain tentative while that exact paid-input reservation can replay. */
+    public long productionReservationReadyAt(String id, FoodCatalog.Recipe recipe) {
+        Business b=businesses.get(id);
+        if(b==null||recipe==null)return -1;
+        Job job=b.jobs.get(recipe.id());
+        return job!=null&&job.recipe.equals(recipe.id())&&job.populationDelta==recipe.populationDelta()
+                &&job.outputs.equals(recipe.outputs())?job.readyAt:-1;
+    }
+    /** Original reserved inputs, current recipe, paid role and ready time.
+     * This read does not establish native attendance or authorize output;
+     * the caller must still pass the original physical production gate. */
+    public boolean hasProductionReservation(String id, FoodCatalog.Recipe recipe) {
+        Business b=businesses.get(id);
+        long readyAt=productionReservationReadyAt(id,recipe);
+        return b!=null&&recipe!=null&&b.open&&readyAt>=0&&now>=readyAt
+                &&recipe.equals(recipes.get(recipe.id()))&&recipeAvailable(recipe)
+                &&recipe.businesses().contains(b.kind)
+                &&b.population-Math.min(0,recipe.populationDelta())>=recipe.minimumPopulation()
+                &&b.workers.stream().anyMatch(e->e.role==recipe.role()&&paid(e));
+    }
     public BusinessView business(String id) { Business b=businesses.get(id);return b==null?null:view(b); }
     public CitizenView citizen(UUID id) { Citizen c=citizens.get(id);return c==null?null:view(c); }
     public List<BusinessView> businesses(){return businesses.values().stream().map(this::view).toList();}

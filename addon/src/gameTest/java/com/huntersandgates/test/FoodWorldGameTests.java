@@ -7,6 +7,7 @@ import com.huntersandgates.food.world.FoodProductionSites;
 import com.huntersandgates.food.FoodRuntime;
 import com.huntersandgates.food.FoodSavedData;
 import com.huntersandgates.food.FoodSettings;
+import com.huntersandgates.food.FoodLivestockCustody;
 import com.huntersandgates.food.economy.FoodCatalog;
 import com.huntersandgates.food.economy.FoodEconomy;
 import java.util.ArrayList;
@@ -357,16 +358,42 @@ public final class FoodWorldGameTests {
     }
 
     @GameTest(template = "food_site", timeoutTicks = 40)
-    public static void foodLivestockHarvestConsumesOnePersistentAnimalAndDoesNotRespawnIt(GameTestHelper helper) {
+    public static void foodLegacyLivestockCannotAcquireCustodyOrRespawnFromProjectedCounts(GameTestHelper helper) {
         var level = helper.getLevel(); var plan = single(helper, "LIVESTOCK"); place(helper, plan);
         var site = plan.sites().getFirst();
-        helper.assertTrue(FoodProductionSites.synchronizePopulation(level, site, 9, true) == 9, "The one-time funded foundation must materialize nine real animals across cows, chickens and pigs");
-        var ids = FoodProductionSites.animals(level, site).stream().map(net.minecraft.world.entity.Entity::getUUID).toList();
+        var legacy = new ArrayList<net.minecraft.world.entity.Mob>();
         var harvest = FoodCatalog.recipes().stream().filter(r -> r.id().equals("huntersgates:herd_harvest")).findFirst().orElseThrow();
-        helper.assertTrue(FoodProductionSites.commitProduction(level, site, harvest) && FoodProductionSites.population(level, site) == 8, "A meat job must physically consume one of its finite reserved animals");
-        helper.assertTrue(!FoodProductionSites.commitProduction(level, site, harvest), "The native minimum breeding population must stop a second unfunded harvest");
-        helper.assertTrue(FoodProductionSites.synchronizePopulation(level, site, 9, false) == 8, "Missing established animals cannot be recreated from a stale projection count");
-        helper.assertTrue(FoodProductionSites.animals(level, site).stream().allMatch(a -> ids.contains(a.getUUID())), "Remaining animals must retain their original persisted identities");
+        try {
+            // Explicit legacy-body setup is not a commissioning grant. The
+            // normal eight-founder and finite-breeder proof uses the original
+            // published owner in FoodLivestockCustodyGameTests.
+            for (int i = 0; i < 4; i++) {
+                var cow = net.minecraft.world.entity.EntityType.COW.create(level);
+                helper.assertTrue(cow != null, "The native cow entity type must exist");
+                var point = site.livestockPens().getFirst();
+                cow.setPos(point.getX() + .5, point.getY(), point.getZ() + .5);
+                cow.setPersistenceRequired();
+                cow.getPersistentData().putBoolean(FoodLivestockCustody.STOCK_KEY, true);
+                cow.getPersistentData().putString(FoodLivestockCustody.SITE_KEY, site.id());
+                helper.assertTrue(level.addFreshEntity(cow), "Unmigrated legacy animals remain intact");
+                legacy.add(cow);
+            }
+            var ids = legacy.stream().map(net.minecraft.world.entity.Entity::getUUID).toList();
+            var detached = new FoodSavedData();
+            detached.settings(new FoodSettings(true, detached.settings().hunger()));
+            helper.assertTrue(!FoodLivestockCustody.found(level, detached, site)
+                            && !detached.hasLivestockRoster(site.id()),
+                    "A detached ledger and tagged bodies cannot census themselves into an original founding grant");
+            helper.assertTrue(!FoodProductionSites.commitProduction(level, site, harvest)
+                            && !FoodProductionSites.commitProduction(level, detached, site, harvest),
+                    "Neither the obsolete mutable API nor an unknown owner can consume legacy animals");
+            helper.assertTrue(FoodProductionSites.synchronizePopulation(level, site, 9, true) == 4
+                            && FoodProductionSites.synchronizePopulation(level, site, 0, false) == 4,
+                    "Projected counts cannot create replacement animals or delete existing legacy survivors");
+            helper.assertTrue(legacy.stream().allMatch(animal -> animal.isAlive() && level.getEntity(animal.getUUID()) == animal)
+                            && FoodProductionSites.observedAnimals(level, site).stream().map(net.minecraft.world.entity.Entity::getUUID).toList().containsAll(ids),
+                    "All four original native UUIDs remain present without acquiring productive custody");
+        } finally { legacy.forEach(net.minecraft.world.entity.Entity::discard); }
         helper.succeed();
     }
 

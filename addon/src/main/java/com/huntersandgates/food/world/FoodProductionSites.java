@@ -1,16 +1,16 @@
 package com.huntersandgates.food.world;
 
 import com.huntersandgates.food.economy.FoodCatalog;
+import com.huntersandgates.food.FoodLivestockCustody;
+import com.huntersandgates.food.FoodRuntime;
+import com.huntersandgates.food.FoodSavedData;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Cod;
 import net.minecraft.world.entity.animal.Salmon;
@@ -21,13 +21,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Physical production counterpart. Each commit follows the economy's already-paid input reservation. */
 public final class FoodProductionSites {
-    private static final String STOCK_KEY = "huntersgates_food_livestock";
-    private static final String SITE_KEY = "huntersgates_food_site";
     private FoodProductionSites() {}
 
     /** Native growth, harvest and animal custody must be observed; input escrow alone is not their output. */
@@ -65,6 +62,9 @@ public final class FoodProductionSites {
 
     /** Return false without a world edit when native plants/animals cannot satisfy a completed job. */
     public static boolean commitProduction(ServerLevel level, FoodDistrictPlan.Site site, FoodCatalog.Recipe recipe) {
+        return commitProduction(level,null,site,recipe);
+    }
+    public static boolean commitProduction(ServerLevel level,FoodSavedData owner,FoodDistrictPlan.Site site,FoodCatalog.Recipe recipe){
         requireThread(level);
         if (!ready(level, site)) return false;
         if (recipe.id().equals("huntersgates:food_water_fill"))
@@ -74,33 +74,34 @@ public final class FoodProductionSites {
             return level.getBlockState(site.floorOrigin().offset(12, 1, 14)).is(Blocks.WATER_CAULDRON);
         if (site.kind().equals("LIVESTOCK") || site.kind().equals("FISHERY")) {
             if (recipe.id().equals("huntersgates:food_kelp")) return harvestKelp(level, site, recipe);
-            if (population(level, site) < recipe.minimumPopulation()) return false;
+            if(!FoodLivestockCustody.productionAllowed(level,owner,site)
+                    ||!owner.economy().hasProductionReservation(site.id(),recipe)
+                    ||population(level,owner,site)<recipe.minimumPopulation())return false;
             if (recipe.populationDelta() > 0) {
                 Class<? extends Mob> species;
                 if (recipe.id().equals("huntersgates:herd_breeding")) species = Cow.class;
                 else if (recipe.id().equals("huntersgates:poultry_breeding")) species = Chicken.class;
                 else if (recipe.id().equals("huntersgates:pig_breeding")) species = Pig.class;
                 else {
-                    long cod = animals(level, site).stream().filter(Cod.class::isInstance).count();
-                    long salmon = animals(level, site).stream().filter(Salmon.class::isInstance).count();
+                    long cod = animals(level,owner,site).stream().filter(Cod.class::isInstance).count();
+                    long salmon = animals(level,owner,site).stream().filter(Salmon.class::isInstance).count();
                     species = cod >= 2 && (cod <= salmon || salmon < 2) ? Cod.class : Salmon.class;
                 }
-                if (animals(level, site).stream().filter(species::isInstance).count() < 2) return false;
-                return addPopulation(level, site, recipe.populationDelta(), species) == recipe.populationDelta();
+                if (animals(level,owner,site).stream().filter(species::isInstance).count() < 2) return false;
+                return FoodLivestockCustody.breed(level,owner,site,recipe,species);
             }
             if (recipe.populationDelta() < 0) {
                 Class<? extends Mob> species = recipe.id().equals("huntersgates:herd_harvest") ? Cow.class
                         : recipe.id().equals("huntersgates:poultry_harvest") ? Chicken.class
                         : recipe.id().equals("huntersgates:pig_harvest") ? Pig.class
                         : recipe.id().equals("huntersgates:salmon_harvest") ? Salmon.class : Cod.class;
-                var animals = animals(level, site).stream().filter(species::isInstance).toList();
+                var animals = animals(level,owner,site).stream().filter(species::isInstance).toList();
                 int count = -recipe.populationDelta();
                 if (animals.size() < count + 2) return false;
-                // No item drops: the same finite animal reservation produces the ledger's meat/fish exactly once.
-                animals.stream().limit(count).forEach(Mob::discard);
+                return FoodLivestockCustody.harvest(level,owner,site,recipe,animals.stream().limit(count).toList());
             }
-            if (recipe.id().equals("huntersgates:dairy")) return animals(level, site).stream().filter(Cow.class::isInstance).count() >= 2;
-            if (recipe.id().equals("huntersgates:eggs")) return collectNativeEggs(level, site, recipe.outputs().getOrDefault("minecraft:egg", 0));
+            if (recipe.id().equals("huntersgates:dairy")) return animals(level,owner,site).stream().filter(Cow.class::isInstance).count() >= 2;
+            if (recipe.id().equals("huntersgates:eggs")) return collectNativeEggs(level,owner,site,recipe.outputs().getOrDefault("minecraft:egg", 0));
             return true;
         }
         if (site.cropPlots().isEmpty()) return true;
@@ -163,8 +164,8 @@ public final class FoodProductionSites {
         }
         return true;
     }
-    private static boolean collectNativeEggs(ServerLevel level, FoodDistrictPlan.Site site, int needed) {
-        if (needed < 1 || animals(level, site).stream().filter(Chicken.class::isInstance).count() < 2) return false;
+    private static boolean collectNativeEggs(ServerLevel level,FoodSavedData owner,FoodDistrictPlan.Site site,int needed) {
+        if (needed < 1 || animals(level,owner,site).stream().filter(Chicken.class::isInstance).count() < 2) return false;
         var eggs = level.getEntitiesOfClass(ItemEntity.class, site.bounds(), e -> e.isAlive() && e.getItem().is(Items.EGG));
         if (eggs.stream().mapToInt(e -> e.getItem().getCount()).sum() < needed) return false;
         int remaining = needed;
@@ -179,56 +180,30 @@ public final class FoodProductionSites {
 
     /** Native animals are finite, persistent identities; read only already loaded entities. */
     public static int population(ServerLevel level, FoodDistrictPlan.Site site) { return animals(level, site).size(); }
+    public static int population(ServerLevel level,FoodSavedData owner,FoodDistrictPlan.Site site){
+        return FoodLivestockCustody.canObserve(level,owner,site)?animals(level,owner,site).size():-1;
+    }
     public static List<Mob> animals(ServerLevel level, FoodDistrictPlan.Site site) {
+        return animals(level,FoodRuntime.existingData(level.getServer()),site);
+    }
+    public static List<Mob> animals(ServerLevel level,FoodSavedData owner,FoodDistrictPlan.Site site){
+        var observed=observedAnimals(level,site);
+        if(owner==null||!owner.healthy()||!owner.hasLivestockRoster(site.id()))return observed;
+        FoodLivestockCustody.reconcile(level,owner,site,observed);
+        return observed.stream().filter(a->a.isAlive()&&FoodLivestockCustody.owns(owner,level,site.id(),a)).toList();
+    }
+    /** Observation alone grants neither ownership nor permission to found or harvest a herd. */
+    public static List<Mob> observedAnimals(ServerLevel level,FoodDistrictPlan.Site site){
         if (!FoodDistrictBuilder.fullyLoaded(level,site)) return List.of();
         return level.getEntitiesOfClass(Mob.class, site.bounds().inflate(2), animal -> animal.isAlive()
-                && animal.getPersistentData().getBoolean(STOCK_KEY) && animal.getPersistentData().getString(SITE_KEY).equals(site.id()))
+                && FoodLivestockCustody.isStock(animal)&&animal.getPersistentData().getString(FoodLivestockCustody.SITE_KEY).equals(site.id()))
                 .stream().sorted(Comparator.comparing(a -> a.getUUID().toString())).toList();
     }
-    /** Call only for a recorded founding grant or confirmed offscreen births, never for a missing established animal. */
+    /** Legacy callers can observe bodies, but cannot grant native identities or remove arbitrary survivors. */
     public static int synchronizePopulation(ServerLevel level, FoodDistrictPlan.Site site, int expected, boolean allowIncrease) {
         requireThread(level);
         if (expected < 0 || expected > 32) throw new IllegalArgumentException("Invalid native herd size");
-        var current = animals(level, site);
-        if (current.size() > expected) current.stream().skip(expected).forEach(Mob::discard);
-        else if (allowIncrease && current.size() < expected) addPopulation(level, site, expected - current.size());
         return population(level, site);
-    }
-    private static int addPopulation(ServerLevel level, FoodDistrictPlan.Site site, int count) {
-        return addPopulation(level, site, count, null);
-    }
-    private static int addPopulation(ServerLevel level, FoodDistrictPlan.Site site, int count, Class<? extends Mob> forcedSpecies) {
-        if (count < 1 || count > 32 || population(level, site) + count > 32 || !ready(level, site)) return 0;
-        boolean fish = site.kind().equals("FISHERY");
-        if (!fish && !site.kind().equals("LIVESTOCK")) return 0;
-        var additions = new ArrayList<Mob>();
-        long primary = animals(level, site).stream().filter(a -> fish ? a instanceof Cod : a instanceof Cow).count();
-        long secondary = animals(level, site).stream().filter(a -> fish ? a instanceof Salmon : a instanceof Chicken).count();
-        long tertiary = animals(level, site).stream().filter(Pig.class::isInstance).count();
-        for (int i = 0; i < count; i++) {
-            int selected = forcedSpecies != null ? (forcedSpecies == Cow.class || forcedSpecies == Cod.class ? 0 : forcedSpecies == Pig.class ? 2 : 1)
-                    : !fish && tertiary < primary && tertiary < secondary ? 2 : primary <= secondary ? 0 : 1;
-            Mob animal = fish ? (selected == 0 ? new Cod(EntityType.COD, level) : new Salmon(EntityType.SALMON, level))
-                    : (selected == 0 ? new Cow(EntityType.COW, level) : selected == 1 ? new Chicken(EntityType.CHICKEN, level) : new Pig(EntityType.PIG, level));
-            if (selected == 0) primary++; else if (selected == 1) secondary++; else tertiary++;
-            BlockPos point = fish ? site.floorOrigin().offset(selected == 0 ? 4 : 12, 0, 9 + i % 2)
-                    : site.livestockPens().get(selected);
-            animal.setPos(point.getX() + .5, point.getY() + (fish ? .15 : 0), point.getZ() + .5);
-            animal.setPersistenceRequired(); animal.getPersistentData().putBoolean(STOCK_KEY, true);
-            animal.getPersistentData().putString(SITE_KEY, site.id());
-            if (animal instanceof AbstractFish aquatic) aquatic.setFromBucket(true);
-            if (!level.noCollision(animal)) return 0;
-            additions.add(animal);
-        }
-        int added = 0;
-        for (Mob animal : additions) {
-            if (!level.addFreshEntity(animal)) {
-                // A failed all-or-nothing native birth must not leave a partial herd behind an uncommitted job.
-                additions.subList(0, added).forEach(Mob::discard); return 0;
-            }
-            added++;
-        }
-        return added;
     }
     private static void requireThread(ServerLevel level) {
         if (!level.getServer().isSameThread()) throw new IllegalStateException("Food production must run on the server thread");

@@ -42,10 +42,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -157,9 +160,11 @@ public final class FoodRuntime {
                     saved.economy.relocateBusiness(site.id(),position(level,site.counter()));
                     var business=saved.economy.business(site.id());
                     for(var employee:business.workers())saved.economy.setCitizenPosition(employee.id(),position(level,site.entrance()));
-                    if(business.population()>0){
-                        FoodProductionSites.synchronizePopulation(level,site,business.population(),true);
-                        saved.livestockFounded.add(site.id());
+                    if(business.population()>0&&!saved.livestockFounded.contains(site.id())){
+                        if(!FoodLivestockCustody.found(level,saved,site)){
+                            saved.notice="Food district is waiting for original livestock custody and loaded entity sections.";
+                            saved.setDirty();return;
+                        }
                     }
                     plantFounders(server,saved,level,site);
                     NativeKitchenEquipment.commission(level,site);
@@ -211,8 +216,14 @@ public final class FoodRuntime {
         for(var business:saved.economy.businesses()){
             if(business.kind()!=FoodEconomy.BusinessKind.LIVESTOCK&&business.kind()!=FoodEconomy.BusinessKind.FISHERY)continue;
             var s=site(saved,business.id());var level=level(server,business.position().dimension());
-            if(s!=null&&level!=null&&FoodDistrictBuilder.ready(level,s)&&saved.livestockFounded.contains(s.id()))
-                saved.economy.observePopulation(s.id(),FoodProductionSites.population(level,s));
+            // An unmigrated legacy herd has no qualified identity census.
+            // Missing authority is not an observation that its animals died.
+            if(s!=null&&level!=null&&saved.healthy()&&saved.hasLivestockRoster(s.id())
+                    &&FoodDistrictBuilder.ready(level,s)&&saved.livestockFounded.contains(s.id())
+                    &&FoodLivestockCustody.canObserve(level,saved,s)){
+                int observed=FoodProductionSites.population(level,saved,s);
+                if(observed>=0)saved.economy.observePopulation(s.id(),observed);
+            }
         }
     }
     public static String commission(ServerPlayer player,String district){
@@ -396,8 +407,20 @@ public final class FoodRuntime {
                 if(s==null||level==null||!NativeFoodCatalog.isCurrentNativePlan(level,recipe))return false;
                 if(anyLoaded(level,s)&&!NativeKitchenEquipment.canProcess(level,s,recipe))return false;
             }
-            return s!=null&&level!=null&&(!anyLoaded(level,s)||FoodProductionSites.commitProduction(level,s,recipe));
+            return s!=null&&level!=null&&(!anyLoaded(level,s)||FoodProductionSites.commitProduction(level,saved,s,recipe));
         }
+    }
+    /** Healthy existing ownership also protects a disabled controller. */
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void rejectRetiredLivestock(EntityJoinLevelEvent event){
+        if(FoodLivestockCustody.rejectStaleJoin(event.getEntity()))event.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void recheckLivestockAdmission(EntityJoinLevelEvent event){
+        if(!event.isCanceled()&&FoodLivestockCustody.rejectStaleJoin(event.getEntity()))event.setCanceled(true);
+    }
+    @SubscribeEvent public static void livestockLeft(EntityLeaveLevelEvent event){
+        FoodLivestockCustody.retireKilled(event.getEntity());
     }
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract event){
         if(event.getEntity() instanceof ServerPlayer player&&enabled(player.getServer())&&FoodWorldActors.isFoodActor(event.getTarget())){

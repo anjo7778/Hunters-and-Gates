@@ -1,0 +1,8 @@
+{
+  "execution_head": "873b462c92112775f69389ed7e5d1cd66af5e5b1",
+  "prerequisite_commit": "911e029f5ec877eacf4a6e351077e6baa38b5f96",
+  "execution_tree": "d697bdcec93d9bedda6287e9365dffaf0af15194",
+  "bundle_sha256": "3f303bff37d33564ece5ae99e96db15bc7de0459197a80774cc014d1459ba6aa",
+  "bundle_size": 415055,
+  "purpose": "Preserve exact local executed commits when authenticated API publication creates a new commit with identical reviewed file tree"
+}

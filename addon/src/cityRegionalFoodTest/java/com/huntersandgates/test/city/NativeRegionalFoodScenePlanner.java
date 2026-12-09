@@ -26,7 +26,10 @@ final class NativeRegionalFoodScenePlanner {
     // This is a subdivision of the existing1024-query budget, not a second
     // allowance. Leave256 observations for the selected city's full plan.
     private static final int DISCOVERY_RADIUS=4096,SURVEY_QUERY_LIMIT=768;
-    private static final Set<String> SURVEY_CONTEXTS=Set.of("HighriseContext","MidriseContext","LowriseContext");
+    // ConstructionContext inherits the original completed-building branch,
+    // which can contain actual surface parking and StoreBuildingLot shops.
+    private static final Set<String> SURVEY_CONTEXTS=Set.of(
+            "HighriseContext","MidriseContext","LowriseContext","ConstructionContext");
     private static final long DISCOVERY_MILLIS=120_000L;
     private static final int[][] DIRECTIONS={{-1,0},{1,0},{0,-1},{0,1}};
     private static final BlockPos DISCOVERY_ANCHOR=new BlockPos(4096,0,0);

@@ -45,6 +45,9 @@ public final class MunicipalSupplyIntake {
     }
     private static int demand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
                               List<ItemStack> stock,ItemStack held,String item){
+        return Math.max(0,target(level,state,source,stock,item)-MunicipalRawSupply.count(stock,held.getItem()));
+    }
+    static int target(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,List<ItemStack> stock,String item){
         int finished=0,inputTarget=0,inspected=0;
         for(var job:state.repairs.values()){
             if(++inspected>256)break;
@@ -69,7 +72,33 @@ public final class MunicipalSupplyIntake {
         int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
         target=Math.max(target,MunicipalWorkshopAssets.intakeDemand(level,state,source,item));
         target=Math.max(target,MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
-        return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
+        return target;
+    }
+    static long unitPrice(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
+        long unit=RepairMaterialPolicy.intakePrice(item);
+        if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
+        if(unit<=0&&(CityDevelopment.intakeDemand(level,state,source,item)>0
+                ||MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0))unit=CityDevelopment.intakePrice(item);
+        if(unit<=0&&source.municipalWorkshopAutonomy()&&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0)
+            unit=MunicipalWorkshopProduction.intakePrice(item);
+        if(unit<=0&&source.municipalMaterialProcessing()&&item.equals("minecraft:quartz_block"))unit=2;
+        return unit;
+    }
+    /** Same finite demand/price/reserve as voluntary terminal intake. The
+     * freight owner must supply a real source stack and native road custody. */
+    static Quote inboundQuote(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,ItemStack offered){
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan)||!enabled(plan)||state.reconstructionCommit
+                ||source==null||!source.municipalDistrictSupplier()||plan.repairSupplier(source.site()).filter(source::equals).isEmpty()
+                ||!level.hasChunkAt(source.terminal())||!level.getBlockState(source.terminal()).is(Blocks.LECTERN)
+                ||offered.isEmpty()||offered.getCount()>offered.getMaxStackSize()||!MunicipalRepairSupply.matches(offered,offered.getItem()))return unavailable("No original municipal intake demand.");
+        var barrel=MunicipalRepairSupply.storage(level,state,source);if(barrel==null)return unavailable("Original native stock container unavailable.");
+        String item=BuiltInRegistries.ITEM.getKey(offered.getItem()).toString();long unit=unitPrice(level,state,source,item);
+        if(unit<=0)return unavailable("No current funded material recipe.");
+        int needed=demand(level,state,source,MunicipalRawSupply.snapshot(barrel),offered,item);
+        long budget=Math.max(0,state.publicBalance(source.countryId())-100);
+        int count=(int)Math.min(Math.min(16,offered.getCount()),Math.min(needed,budget/unit));
+        return count<1?unavailable("No current funded material quantity."):new Quote(true,item,count,count*unit,"Original municipal material demand.");
     }
     private static Sale prepare(ServerPlayer player,String facility){
         return prepare(player,facility,false);
@@ -98,13 +127,7 @@ public final class MunicipalSupplyIntake {
         if(barrel==null)return null;
         var held=player.getMainHandItem();
         if(held.isEmpty()||held.getCount()>held.getMaxStackSize()||!MunicipalRepairSupply.matches(held,held.getItem()))return null;
-        String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();long unit=RepairMaterialPolicy.intakePrice(item);
-        if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
-        if(unit<=0&&(CityDevelopment.intakeDemand(level,state,source,item)>0
-                ||MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0))unit=CityDevelopment.intakePrice(item);
-        if(unit<=0&&source.municipalWorkshopAutonomy()&&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0)
-            unit=MunicipalWorkshopProduction.intakePrice(item);
-        if(unit<=0&&source.municipalMaterialProcessing()&&item.equals("minecraft:quartz_block"))unit=2;
+        String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();long unit=unitPrice(level,state,source,item);
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);
         int needed=emergency&&held.is(Items.LECTERN)?Math.max(0,1-MunicipalRawSupply.count(before,held.getItem()))

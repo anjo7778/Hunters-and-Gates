@@ -290,6 +290,13 @@ public final class TransportService {
         return request(server,buyer,ActorKind.HUNTER,origin,destination,Purpose.FREIGHT,maximumFare,parcel.toString(),EnumSet.of(Mode.FREIGHT_ROAD));
     }
 
+    /** Exact public material order; no caller-supplied cargo or account. */
+    public static TripResult requestMunicipalFreight(MinecraftServer server,UUID buyer,String origin,String destination,UUID parcel,long maximumFare){
+        if(maximumFare<0||!com.huntersandgates.citylife.MunicipalRegionalSupply.dispatchCandidate(server,buyer,origin,destination,parcel))
+            return fail("No original public material purchase admits this booking.");
+        return request(server,buyer,ActorKind.PUBLIC,origin,destination,Purpose.FREIGHT,maximumFare,parcel.toString(),EnumSet.of(Mode.FREIGHT_ROAD));
+    }
+
     public static TripResult requestPassengerTrip(ServerPlayer player,String origin,String destination,Set<Mode> modes,long maximumFare) {
         if(modes==null||modes.isEmpty())return fail("Choose at least one passenger transport mode.");
         Set<Mode> accepted=EnumSet.copyOf(modes);accepted.removeAll(EnumSet.of(Mode.WALK,Mode.CAR,Mode.FREIGHT_ROAD,Mode.FREIGHT_RAIL,Mode.FREIGHT_WATER,Mode.FREIGHT_AIR));
@@ -394,8 +401,8 @@ public final class TransportService {
                 // All medical dispatch movement and both arrivals belong to the physical road owner.
                 continue;
             }
-            if(trip.purpose()==Purpose.FREIGHT&&trip.actor().kind()==ActorKind.HUNTER){
-                // Regional market custody has no elapsed-time delivery lane.
+            if(trip.purpose()==Purpose.FREIGHT&&(trip.actor().kind()==ActorKind.HUNTER||trip.actor().kind()==ActorKind.PUBLIC)){
+                // Regional market and public material custody have no elapsed-time delivery lane.
                 state.holdObserved(id,cycle);continue;
             }
             if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
@@ -446,7 +453,7 @@ public final class TransportService {
         CountryServer.requireThread(server);var state=state(server);var trip=state==null?null:state.trip(tripId);
         var route=trip==null?null:state.route(trip.currentRoute());if(route==null||nativeMode(route.mode()))return java.util.Optional.empty();
         var path=roadPath(server.overworld(),route);if(path==null)return java.util.Optional.empty();
-        if(trip.actor().kind()==ActorKind.HUNTER&&trip.purpose()==Purpose.FREIGHT)
+        if((trip.actor().kind()==ActorKind.HUNTER||trip.actor().kind()==ActorKind.PUBLIC)&&trip.purpose()==Purpose.FREIGHT)
             return RoadTrafficServer.marketFreightPosition(server.overworld(),state,trip,path);
         var at=path.sample(Math.min(Math.max(0,path.distance()-1),trip.elapsed()*(double)path.distance()/Math.max(1,route.duration())),2);
         return java.util.Optional.of(new Vec3(at.x(),at.y(),at.z()));

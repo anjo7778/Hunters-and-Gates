@@ -92,7 +92,7 @@ public final class RoadTrafficServer {
     private RoadTrafficServer() {}
 
     private record FreightResume(CompoundTag data,Vec3 position,float yaw,double progress){}
-    private static boolean marketFreight(Trip trip){return trip!=null&&trip.actor().kind()==ActorKind.HUNTER&&trip.purpose()==Purpose.FREIGHT;}
+    private static boolean marketFreight(Trip trip){return trip!=null&&(trip.actor().kind()==ActorKind.HUNTER||trip.actor().kind()==ActorKind.PUBLIC)&&trip.purpose()==Purpose.FREIGHT;}
     private static UUID marketFreightVehicle(Trip trip){return UUID.nameUUIDFromBytes(("fleet:"+trip.id()+":"+trip.leg()).getBytes(StandardCharsets.UTF_8));}
 
     /** Native body escrow, not an elapsed estimate, owns a paused physical

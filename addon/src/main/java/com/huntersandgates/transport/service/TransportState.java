@@ -387,7 +387,7 @@ public final class TransportState {
         List<Trip> occupants=passengers(vehicleId);if(occupants.size()!=1)return false;
         Trip shipment=occupants.getFirst();Route route=routes.get(shipment.currentRoute());
         if(shipment.purpose!=Purpose.FREIGHT||(shipment.actor.kind!=ActorKind.PLAYER&&shipment.actor.kind!=ActorKind.GUILD
-                &&shipment.actor.kind!=ActorKind.HUNTER)||shipment.cargo.isBlank()
+                &&shipment.actor.kind!=ActorKind.HUNTER&&shipment.actor.kind!=ActorKind.PUBLIC)||shipment.cargo.isBlank()
                 ||route==null||route.mode!=Mode.FREIGHT_ROAD||!shipment.id.equals(vehicle.trip))return false;
         return interruptPhysicalTrips(vehicle,occupants,cycle,vehicle.garage,VehicleStatus.PARKED,nativeData);
     }
@@ -491,7 +491,7 @@ public final class TransportState {
     public void advanceOffscreen(UUID id, long cycle) {
         Trip trip = trips.get(id);
         if (changes == Long.MAX_VALUE || trip == null || trip.terminal() || trip.materialized || trip.actor.kind == ActorKind.PLAYER && trip.purpose != Purpose.FREIGHT || cycle <= trip.lastCycle) return;
-        if(trip.purpose==Purpose.FREIGHT&&trip.actor.kind==ActorKind.HUNTER)return;
+        if(trip.purpose==Purpose.FREIGHT&&(trip.actor.kind==ActorKind.HUNTER||trip.actor.kind==ActorKind.PUBLIC))return;
         Route route = routes.get(trip.currentRoute());
         if(route!=null&&route.mode==Mode.CAR&&route.id.startsWith("owned/")&&reservedOwnedVehicle(trip)==null)return;
         if (!available(route)) {

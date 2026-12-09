@@ -413,6 +413,7 @@ public final class CityLifeState {
         String returnFacility;
         Integer guildCrystalRank;
         UUID commerceLot;
+        MunicipalPurchase municipal;
         Parcel(UUID id,UUID sender,UUID recipient,String origin,String destination,String item,long cycle){
             this(id,sender,recipient,origin,destination,item,cycle,null);
         }
@@ -428,13 +429,32 @@ public final class CityLifeState {
         public boolean guildOwned(){return guildCrystalRank!=null;}
         public boolean commerceOwned(){return commerceLot!=null;}
         public UUID commerceLot(){return commerceLot;}
+        public boolean municipalOwned(){return municipal!=null;}
         public Integer guildCrystalRank(){return guildCrystalRank;}
         public boolean recovering(){return recovery!=null&&status==ParcelStatus.IN_TRANSIT;}
         public ParcelRecovery recovery(){return recovery;}
         public String collectionFacility(){
-            if(status==ParcelStatus.RETURNED||status==ParcelStatus.CLAIMED&&returnFacility!=null)return returnFacility==null?origin:returnFacility;
+            if(status==ParcelStatus.RETURNED||status==ParcelStatus.CLAIMED&&returnFacility!=null)return returnFacility==null?transportOrigin():returnFacility;
             return destination;
         }
+        public String transportOrigin(){return municipal==null?origin:municipal.stop;}
+    }
+
+    /** Purchase commitment inside the original parcel, with no copied item or
+     * alternate public account. A recovered carrier may retry from its actual
+     * reached stop while the original vendor and exact purchase price remain. */
+    public static final class MunicipalPurchase {
+        final int country;
+        final long price;
+        long escrow,lastAttemptTick=-1;
+        String stop;
+        MunicipalPurchase(int country,long price,String stop){
+            if(country<0||country>=32||price<1||price>MAX_MONEY)throw new IllegalArgumentException("Invalid municipal purchase");
+            this.country=country;this.price=price;escrow=price;this.stop=key(stop);
+        }
+        public int country(){return country;}public long price(){return price;}public long escrow(){return escrow;}
+        public String stop(){return stop;}public long lastAttemptTick(){return lastAttemptTick;}
+        public UUID actor(){return new UUID(0,country+1);}
     }
 
     /** A transport attachment to the native Hunter/operation, never another Hunter or raid record. */
@@ -788,6 +808,7 @@ public final class CityLifeState {
         for (Business b : businesses.values()) total = Math.addExact(total, b.cash);
         for(var project:developments())total=Math.addExact(total,project.escrow);
         for(var housing:housingReservations())total=Math.addExact(total,housing.heldGold());
+        for(var parcel:parcels.values())if(parcel.municipal!=null)total=Math.addExact(total,parcel.municipal.escrow);
         return total;
     }
     /** Each actual completed work day pays once, from an existing funded employer. */

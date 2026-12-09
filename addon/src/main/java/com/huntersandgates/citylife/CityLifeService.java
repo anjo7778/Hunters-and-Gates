@@ -202,7 +202,7 @@ public final class CityLifeService {
             restockReadyBusiness(level,state,plan,shop.facility,cycle);
         }
         if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
-            CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
+            CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);MunicipalRegionalSupply.advance(server,state,cycle);}
         TrainingService.tick(server, state);
         HunterCityTravel.advance(server,nativeData,state,cycle,work);
         state.changed(); // Cursors and actual entity locations are part of the same checkpoint.

@@ -216,13 +216,21 @@ public final class CityLifeCodec {
             }
             put(s.repairs,job.id,job);
         }
-        int parcelBytes=0;Set<UUID> activeCommerceCargo=new HashSet<>();
+        int parcelBytes=0;Set<UUID> activeCommerceCargo=new HashSet<>();Set<String> activeMunicipalCargo=new HashSet<>();
         for(JsonElement raw:array(root,"parcels",512)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility","guildCrystalRank","commerceLot"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
+            JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility","guildCrystalRank","commerceLot","municipal"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
             String item=primitiveString(row.get("item"));if(item.length()>65_536)throw invalid();parcelBytes=Math.addExact(parcelBytes,item.getBytes(StandardCharsets.UTF_8).length);
             if(parcelBytes>8*1024*1024)throw invalid();
             Parcel parcel=new Parcel(uuid(row,"id"),uuid(row,"sender"),uuid(row,"recipient"),text(row,"origin",128,false),text(row,"destination",128,false),item.isEmpty()?"{}":item,number(row,"openedCycle",0,Long.MAX_VALUE));
             parcel.item=item;parcel.trip=uuid(row,"trip");parcel.status=enumeration(row,"status",ParcelStatus.class);parcel.completedCycle=number(row,"completedCycle",-1,Long.MAX_VALUE);
+            if(row.has("municipal")){
+                var purchase=object(row.get("municipal"));fields(purchase,"country","price","escrow","stop","lastAttemptTick");
+                var order=new MunicipalPurchase(integer(purchase,"country",0,31),number(purchase,"price",1,CityLifeState.MAX_MONEY),text(purchase,"stop",128,false));
+                order.escrow=number(purchase,"escrow",0,order.price);order.lastAttemptTick=number(purchase,"lastAttemptTick",-1,Long.MAX_VALUE);parcel.municipal=order;
+                if(schema!=2||row.has("commerceLot")||row.has("guildCrystalRank")||!parcel.sender.equals(order.actor())||!parcel.recipient.equals(order.actor())
+                        ||order.escrow!=(parcel.status==ParcelStatus.CLAIMED?0:order.price)
+                        ||parcel.status!=ParcelStatus.CLAIMED&&!activeMunicipalCargo.add(parcel.destination))throw invalid();
+            }
             if(row.has("commerceLot")){
                 parcel.commerceLot=uuid(row,"commerceLot");
                 if(!item.isEmpty()||row.has("guildCrystalRank")||!parcel.sender.equals(parcel.recipient)
@@ -456,6 +464,14 @@ public final class CityLifeCodec {
                     ||s.properties.get(parcel.origin).country==s.properties.get(parcel.destination).country)
                 ||parcel.guildOwned()&&(!s.properties.get(parcel.destination).kind.equals("RESOURCE_DEPOT")
                 ||s.properties.get(parcel.origin).country!=s.properties.get(parcel.destination).country))throw invalid();
+        for(Parcel parcel:s.parcels.values())if(parcel.municipalOwned()){
+            var target=s.property(parcel.destination);var source=s.property(parcel.origin);var stop=s.property(parcel.municipal.stop);
+            if(s.municipalDistricts.isEmpty()||!source.kind.equals("WORKSHOP")||!target.kind.equals("WORKSHOP")
+                    ||source.country==target.country||target.country!=parcel.municipal.country||s.district(target.id)==null||s.district(source.id)==null
+                    ||!s.district(target.id).supplier.equals(target.id)||!s.district(source.id).supplier.equals(source.id)
+                    ||s.business(source.id)==null||s.business(target.id)==null||stop==null
+                    ||!stop.id.equals(source.id)&&!stop.kind.equals("GARAGE"))throw invalid();
+        }
         Set<UUID> hunterViews=new HashSet<>(),hunterTrips=new HashSet<>();
         for(HunterJourney journey:s.hunterJourneys.values()){
             if(journey.view!=null&&!hunterViews.add(journey.view)||journey.trip!=null&&!hunterTrips.add(journey.trip))throw invalid();

@@ -83,7 +83,7 @@ public final class CityFreightService {
                 &&parcel.id.equals(lot.roadFreight.parcel())&&parcel.origin.equals(lot.roadFreight.origin())?lot:null;
     }
     private static TransportState.ActorKind parcelActor(Parcel parcel){
-        return parcel.commerceOwned()?TransportState.ActorKind.HUNTER:parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER;
+        return parcel.municipalOwned()?TransportState.ActorKind.PUBLIC:parcel.commerceOwned()?TransportState.ActorKind.HUNTER:parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER;
     }
 
     /** Releases the exact regional lot only after the original native ticket
@@ -224,6 +224,7 @@ public final class CityFreightService {
             if(state.parcelCursor>=parcels.size())state.parcelCursor=0;
             var parcel=parcels.get(state.parcelCursor++);update(server,state,parcel,cycle);
             if(parcel.guildOwned())unloadGuildCrystals(server,state,parcel,cycle);
+            if(parcel.municipalOwned())MunicipalRegionalSupply.complete(server,state,parcel,cycle);
         }
         boolean removed=state.parcels.entrySet().removeIf(e->e.getValue().status==ParcelStatus.CLAIMED&&cycle-e.getValue().completedCycle>30);if(removed)state.changed();
     }
@@ -232,12 +233,13 @@ public final class CityFreightService {
     public static boolean carriesParcel(MinecraftServer server,TransportState.Trip trip){
         if(trip==null||trip.terminal()||trip.purpose()!=TransportState.Purpose.FREIGHT
                 ||(trip.actor().kind()!=TransportState.ActorKind.PLAYER&&trip.actor().kind()!=TransportState.ActorKind.GUILD
-                    &&trip.actor().kind()!=TransportState.ActorKind.HUNTER))return false;
+                    &&trip.actor().kind()!=TransportState.ActorKind.HUNTER&&trip.actor().kind()!=TransportState.ActorKind.PUBLIC))return false;
         var state=CityLifeService.state(server);if(state==null)return false;
         try{
             var parcel=state.parcel(UUID.fromString(trip.cargo()));
             return parcel!=null&&parcel.status==ParcelStatus.IN_TRANSIT&&parcel.recovery==null
-                    &&(parcel.commerceOwned()?commerceLot(server,parcel)!=null:!parcel.item.isEmpty())
+                    &&(parcel.municipalOwned()?MunicipalRegionalSupply.carries(server,state,parcel)
+                        &&trip.origin().equals(parcel.transportOrigin())&&trip.destination().equals(parcel.destination):parcel.commerceOwned()?commerceLot(server,parcel)!=null:!parcel.item.isEmpty())
                     &&trip.id().equals(parcel.trip)&&trip.actor().id().equals(parcel.sender)
                     &&trip.actor().kind()==parcelActor(parcel);
         }catch(IllegalArgumentException malformed){return false;}
@@ -317,7 +319,7 @@ public final class CityFreightService {
 
     public static Outcome claim(ServerPlayer actor,UUID id){
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
-        if(parcel==null||parcel.guildOwned()||parcel.commerceOwned())return CityLifeService.fail("Parcel not found.");
+        if(parcel==null||parcel.guildOwned()||parcel.commerceOwned()||parcel.municipalOwned())return CityLifeService.fail("Parcel not found.");
         update(actor.server,state,parcel,CityLifeService.cycle(actor.server));
         UUID recipient=parcel.status==ParcelStatus.RETURNED?parcel.sender:parcel.recipient;
         String terminal=parcel.collectionFacility();
@@ -334,7 +336,7 @@ public final class CityFreightService {
     }
     public static Outcome cancel(ServerPlayer actor,UUID id){
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
-        if(parcel==null||parcel.guildOwned()||parcel.commerceOwned()||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
+        if(parcel==null||parcel.guildOwned()||parcel.commerceOwned()||parcel.municipalOwned()||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
         var trip=TransportService.trip(actor.server,parcel.trip);
         if(trip==null||trip.status()!=TransportState.Status.WAITING&&trip.status()!=TransportState.Status.BOARDING||trip.elapsed()>0||trip.leg()>0)
             return CityLifeService.fail("This cargo has already departed and must reach its next safe terminal.");

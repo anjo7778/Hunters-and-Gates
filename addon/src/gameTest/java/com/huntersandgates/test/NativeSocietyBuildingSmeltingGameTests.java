@@ -219,6 +219,7 @@ public final class NativeSocietyBuildingSmeltingGameTests {
                 if(level.getGameTime()-blockedAt>=40){seller.player.getInventory().setItem(9,stock.removeItem(1,64));stock.setChanged();freed=true;capture("actual_capacity_returned");}
             }
             if((level.getGameTime()-started)%20==0)capture("ordinary");if(cargo()==0)return;
+            capture("pickup_candidate");
             h.assertTrue(project!=null&&read(project,"cargoItem").equals(spec.id())&&cargo()+count(stock,spec.product())==spec.outputs()
                     &&count(stock,spec.raw())==0&&furnace.getItem(0).isEmpty()&&furnace.getItem(2).isEmpty()&&smelts==spec.inputs()&&cookTicks>=200L*spec.inputs()
                     &&(spec.product()==spec.intermediate()||count(stock,spec.intermediate())==0)&&loaded&&lit&&walked>5
@@ -418,7 +419,9 @@ public final class NativeSocietyBuildingSmeltingGameTests {
             if(force||!values.equals(previousEconomy)){var row=new LinkedHashMap<String,Object>();row.put("event",event);row.put("tick",level.getGameTime());row.put("observed",values);if(economyTrace.size()==256)economyTrace.removeFirst();economyTrace.add(row);previousEconomy=values;}
         }
         private void capture(String event)throws ReflectiveOperationException{
-            var row=new LinkedHashMap<String,Object>();row.put("event",event);row.put("tick",level.getGameTime());row.put("body",body==null?List.of():List.of(body.getX(),body.getY(),body.getZ()));row.put("stock",describe(stock));row.put("machine",describe(furnace));row.put("cargo",cargo());row.put("cook_ticks",cookTicks);row.put("smelts",smelts);row.put("paid",paid);row.put("accounts",accounts());trace.add(row);
+            var row=new LinkedHashMap<String,Object>();row.put("event",event);row.put("tick",level.getGameTime());row.put("body",body==null?List.of():List.of(body.getX(),body.getY(),body.getZ()));row.put("stock",describe(stock));row.put("machine",describe(furnace));row.put("cargo",cargo());row.put("cargo_item",project==null?"":read(project,"cargoItem"));
+            row.put("walked",walked);row.put("capacity_released",freed);row.put("native_loaded",loaded);row.put("native_fuel_observed",lit);
+            row.put("locker_attended",body!=null&&(boolean)present.invoke(null,level,body,source,MunicipalRepairSupply.locker(source)));row.put("cook_ticks",cookTicks);row.put("smelts",smelts);row.put("paid",paid);row.put("accounts",accounts());trace.add(row);
         }
         private String diagnostics(){return NativeFixtureReadiness.describe(level,chunks,source==null?72:source.groundY()+1,setupStarted)+"/mode="+mode+"/material="+spec.id()+"/body="+(body==null?"absent":body.position())+"/stock="+describe(stock)+"/furnace="+describe(furnace)+"/smelts="+smelts+"/cookTicks="+cookTicks+"/walked="+walked+"/callback="+callbackFired;}
         @Override public void close(){

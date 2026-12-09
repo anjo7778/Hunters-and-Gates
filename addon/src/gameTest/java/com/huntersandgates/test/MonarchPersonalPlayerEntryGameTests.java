@@ -68,6 +68,12 @@ public final class MonarchPersonalPlayerEntryGameTests {
                         helper.assertTrue(now<=deadline+20,"Ordinary native maintenance must expire the attempt within its existing cadence");return;
                     }
                     var returned=visits.state().visits().get(visit.instance());
+                    // Player maintenance retires the journal during the entity
+                    // tick; the private room owner returns it at server post.
+                    // Observe both real callbacks without triggering cleanup.
+                    if(returned.status()!=MonarchSoloTrialState.Status.CLOSED){
+                        helper.assertTrue(now<=deadline+21,"Automatic room closure follows the native player expiry tick");return;
+                    }
                     helper.assertTrue(current.status()==AuthorityLedger.AttemptStatus.ABANDONED&&current.endedAt()>deadline
                             &&current.endedAt()<=deadline+20&&!MonarchAuthorityTrials.observing(actor)
                             &&returned.status()==MonarchSoloTrialState.Status.CLOSED&&!returned.victory()

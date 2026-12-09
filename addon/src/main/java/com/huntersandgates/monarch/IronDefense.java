@@ -41,6 +41,12 @@ public final class IronDefense {
         return new IronDefense(actor, level, lease);
     }
     public static boolean countering() { return COUNTERING.get(); }
+    /** The ordinary weapon decision may use this exact, still-unspent native impact. */
+    public boolean awaitingCounter(LivingEntity attacker){
+        return live()&&MonarchIronDevelopment.has(actor,MonarchIronDevelopment.TEMPERED_COUNTER)
+                &&hostile(attacker,IronDefenseRules.COUNTER_RANGE)
+                &&impacts.available(attacker.getUUID(),level.getGameTime());
+    }
     private boolean live() {
         return !closed && actor.level() == level && PowerRuntime.ownsIronDefense(actor, lease, this);
     }

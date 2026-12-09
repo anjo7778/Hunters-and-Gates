@@ -278,7 +278,7 @@ public final class NativeSocietyPowerBridge {
         if(skill.kind()==HunterSkillLibrary.Kind.TAUNT
                 &&(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)||healthPercent(hunter)<=50)
                 &&nativeTauntProtectsParty(hunter))return true;
-        if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter))return switch(skill.kind()){
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(hunter))return switch(skill.kind()){
             case DEFENSE,BUFF,TAUNT->false;default->true;
         };
         var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
@@ -366,7 +366,7 @@ public final class NativeSocietyPowerBridge {
         // independently paid trial abilities until their own objective opens.
         // Emergency recovery/guard and ordinary native fallback still win.
         var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
-        boolean waitingForMelee=com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter);
+        boolean waitingForMelee=com.huntersandgates.monarch.MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(hunter);
         boolean holdingDefense=com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter);
         // A live trial's next paid action may compete in this offensive slot
         // as soon as its actual native and ability cooldowns permit. The extra

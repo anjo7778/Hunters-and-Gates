@@ -380,7 +380,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                             actor.getBoundingBox().inflate(48),enemy->enemy.isAlive()&&personal.id().toString().equals(enemy.getPersistentData().getString(
                                 net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.INSTANCE_TAG))).isEmpty(),
                             "The original guardian opens only after all four original vanguard enemies die");
-                if(java.util.Set.of("creation","evolution","judgment").contains(monarch)&&(helper.getTick()-started)%100==0)
+                if(java.util.Set.of("creation","evolution","judgment","iron_body").contains(monarch)&&(helper.getTick()-started)%100==0)
                     com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_CAST_READINESS monarch={} elapsed={} {}",monarch,helper.getTick()-started,readiness());
                 if(monarch.equals("void")&&(helper.getTick()-started)%20==0){
                     var tag=actor.getPersistentData();var current=actor.getTarget();
@@ -416,13 +416,13 @@ public final class NativeSocietyMonarchSoloGameTests {
         }
         String readiness(){
             var plan=MonarchAuthorityTrials.npcCastPlan(actor);String id=plan.preferredAbility().orElse("");
-            var a=com.huntersandgates.platform.PowerCatalog.get().abilities().get(id);if(a==null)return "preferred="+id+" plan="+plan;
+            var a=com.huntersandgates.platform.PowerCatalog.get().abilities().get(id);if(a==null)return "weaponFollowUp="+MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(actor)+" preferred="+id+" plan="+plan;
             try{
                 var bridge=com.huntersandgates.society.NativeSocietyPowerBridge.class;
                 var useful=bridge.getDeclaredMethod("useful",HunterEntity.class,com.huntersandgates.platform.PowerCatalog.Ability.class);useful.setAccessible(true);
                 var budget=bridge.getDeclaredMethod("allowsAuthorityBudget",HunterEntity.class,com.huntersandgates.platform.PowerCatalog.Ability.class,MonarchAuthorityProof.NpcCastPlan.class);budget.setAccessible(true);
                 var state=NativePowerStorage.state(actor).orElseThrow();var target=actor.getTarget();var tag=actor.getPersistentData();
-                return "paidForm="+MonarchAuthorityTrials.paidManifestationAwaitingHit(actor)+" preferred="+id+" owned="+com.huntersandgates.society.NativeSocietyPowerBridge.canUseAbility(actor,a)
+                return "weaponFollowUp="+MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(actor)+" paidForm="+MonarchAuthorityTrials.paidManifestationAwaitingHit(actor)+" preferred="+id+" owned="+com.huntersandgates.society.NativeSocietyPowerBridge.canUseAbility(actor,a)
                         +" ready="+state.ready(id,server.overworld().getGameTime())+" budget="+budget.invoke(null,actor,a,plan)
                         +" useful="+(target!=null&&target.isAlive()?useful.invoke(null,actor,a):false)
                         +" fatigue="+profile().combatFatigue+" physicalFatigue="+tag.getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE)

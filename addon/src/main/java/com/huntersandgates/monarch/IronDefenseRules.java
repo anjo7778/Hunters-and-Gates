@@ -38,6 +38,12 @@ public final class IronDefenseRules {
         return impact == null ? 0 : impact.amount();
     }
 
+    /** Read-only readiness: inspecting an impact cannot consume, renew or recreate it. */
+    public boolean available(UUID aggressor,long tick){
+        var impact=impacts.get(aggressor);
+        return tick>=0&&tick>=observedTick&&impact!=null&&tick<impact.until()&&impact.amount()>0;
+    }
+
     public void tick(long tick) { advance(tick); }
     public void forget(UUID aggressor) { impacts.remove(aggressor); }
     public Set<UUID> aggressors() { return Set.copyOf(impacts.keySet()); }

@@ -187,6 +187,26 @@ public final class MonarchAuthorityTrials {
                 &&receipt.level()==session.level&&receipt.castSession().equals(session.castSession)
                 &&receipt.tick()>session.localStart&&receipt.paidAmount()>0&&!receipt.borrowed();
     }
+    /** An original paid counter must get a native weapon opportunity before an
+     * unrelated custom cast consumes its short impact window. No new impact,
+     * payment, target, movement intent or successful attack is supplied here. */
+    public static boolean paidNativeWeaponAwaitingHit(LivingEntity actor){
+        if(paidManifestationAwaitingHit(actor))return true;
+        var session=SESSIONS.get(actor);
+        if(!(actor instanceof HunterEntity)||session==null||!MonarchSoloTrials.active(actor)||!live(session,false))return false;
+        var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
+        var next=MonarchAuthorityProof.next(attempt).orElse(null);
+        if(next==null||!MonarchTechniques.IRON_REBUKE.equals(next.ability())||!next.kinds().contains(Kind.CONTROL)
+                ||!next.sameCast()||next.castReference()<0)return false;
+        var guarded=MonarchAuthorityProof.objectiveFact(attempt,next.castReference());
+        if(guarded==null||!(session.level.getEntity(guarded.target()) instanceof LivingEntity aggressor))return false;
+        var lease=PowerRuntime.paidIronCounterLease(actor,aggressor);
+        var receipt=lease==null?null:NativeCastCommits.paidReceipt(actor,lease).orElse(null);
+        return receipt!=null&&receipt.eventId().equals(guarded.nativeCast())&&receipt.holder().equals(session.holder)
+                &&receipt.actorId().equals(actor.getUUID())&&receipt.level()==session.level
+                &&receipt.castSession().equals(session.castSession)&&receipt.tick()>session.localStart
+                &&receipt.paidAmount()>0&&!receipt.borrowed();
+    }
     /** A candidate choosing a defensive lesson may hold ordinary attacks until
      * real incoming harm or its paid guard is observed. Native movement,
      * defensive reactions, damage and guard probability remain unchanged. */

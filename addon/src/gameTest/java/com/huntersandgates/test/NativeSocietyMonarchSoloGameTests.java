@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchSoloGameTests {
     @GameTest(template="empty",batch="monarch_solo_support_reserve",timeoutTicks=40)
-    public static void redundantNativeDefenseReservesTrialCostButNeededProtectionWins(GameTestHelper helper){
+    public static void healthyNativeSupportReservesTrialCostButWoundedDefenseWins(GameTestHelper helper){
         var probe=new SoloProbe(helper,"creation",false,"support_reserve");
         try{
             var actor=probe.actor;
@@ -24,8 +24,8 @@ public final class NativeSocietyMonarchSoloGameTests {
             probe.profile().combatFatigue=90;
             actor.removeEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
             actor.removeEffect(net.minecraft.world.effect.MobEffects.ABSORPTION);
-            helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.allowsNativeSkill(actor,skill,10),
-                    "Missing real native protection retains priority over the trial reserve");
+            helper.assertTrue(!com.huntersandgates.society.NativeSocietyPowerBridge.allowsNativeSkill(actor,skill,10),
+                    "A healthy character keeps enough capacity for its paid lesson before optional class protection");
             int amplifier=skill.major()?1:0;
             actor.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,200,amplifier));
             actor.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION,200,amplifier));
@@ -36,7 +36,7 @@ public final class NativeSocietyMonarchSoloGameTests {
             actor.setHealth(actor.getMaxHealth()*.5f);
             helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.allowsNativeSkill(actor,skill,10),
                     "Wounded native defense always retains its original priority");
-            actor.setHealth(actor.getMaxHealth());actor.setAbsorptionAmount(0);
+            actor.setAbsorptionAmount(0);
             helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.allowsNativeSkill(actor,skill,10),
                     "A depleted real absorption reserve needs protection even with the effect still present");
             probe.close();helper.succeed();

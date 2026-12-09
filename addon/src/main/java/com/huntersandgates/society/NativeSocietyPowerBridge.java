@@ -267,15 +267,19 @@ public final class NativeSocietyPowerBridge {
             case HEAL, GROUP_HEAL, STEALTH, ESCAPE -> { return true; }
             case DEFENSE, BUFF -> {
                 if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)
-                        ||nativeSupportNeedsRefresh(hunter,skill))return true;
+                        ||healthPercent(hunter)<=50)return true;
             }
             default -> { }
         }
-        if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter))return true;
+        if(skill.kind()==HunterSkillLibrary.Kind.TAUNT
+                &&(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)||healthPercent(hunter)<=50)
+                &&nativeTauntProtectsParty(hunter))return true;
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter))return switch(skill.kind()){
+            case DEFENSE,BUFF,TAUNT->false;default->true;
+        };
         var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         var preferred = plan.budgetAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
         if (preferred == null || !canUseAbility(hunter, preferred)) return true;
-        if(skill.kind()==HunterSkillLibrary.Kind.TAUNT&&nativeTauntProtectsParty(hunter))return true;
         var currentProfile = profile(hunter);
         int currentCost=currentProfile==null?0:fatigueCost(currentProfile,preferred.cost());
         int followUpCost=currentProfile==null?0:authorityFollowUpCost(hunter,plan,currentProfile,preferred);
@@ -283,34 +287,6 @@ public final class NativeSocietyPowerBridge {
                 nativeFatigue(hunter.getPersistentData(), -1), nativeCost,
                 currentCost+followUpCost+authorityMovementAllowance(plan,currentProfile,currentCost,followUpCost)
                     +manifestationExecutionCost(hunter,currentProfile,preferred));
-    }
-
-    /** The pinned native defense grants resistance and absorption; its buff
-     * grants speed and strength. Only a healthy, already fully covered solo
-     * actor may budget a redundant refresh as an optional action. */
-    public static boolean nativeSupportNeedsRefresh(HunterEntity hunter,HunterSkillLibrary.Skill skill){
-        if(hunter==null||skill==null||healthPercent(hunter)<=50)return true;
-        var current=profile(hunter);if(current==null)return true;
-        int horizon=globalDelay(current);
-        if(skill.kind()==HunterSkillLibrary.Kind.DEFENSE){
-            int amplifier=skill.major()?1:0;
-            return !covers(hunter,net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,horizon,amplifier)
-                    ||!covers(hunter,net.minecraft.world.effect.MobEffects.ABSORPTION,horizon,amplifier)
-                    ||hunter.getAbsorptionAmount()<=0;
-        }
-        if(skill.kind()!=HunterSkillLibrary.Kind.BUFF)return true;
-        var allies=hunter.level().getEntitiesOfClass(HunterEntity.class,hunter.getBoundingBox().inflate(15),
-                ally->ally.isAlive()&&GateEntryManager.areRaidAllies(hunter,ally));
-        if(allies.size()>16)return true;
-        if(!allies.contains(hunter))allies.add(hunter);
-        return allies.stream().anyMatch(ally->!covers(ally,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,horizon,0)
-                ||!covers(ally,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,horizon,0));
-    }
-
-    private static boolean covers(LivingEntity actor,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
-                                  int horizon,int amplifier){
-        var active=actor.getEffect(effect);
-        return active!=null&&active.getAmplifier()>=amplifier&&(active.isInfiniteDuration()||active.getDuration()>horizon);
     }
 
     /** A healthy actor can walk toward an offensive destination while recovering
@@ -346,8 +322,7 @@ public final class NativeSocietyPowerBridge {
      * crowded situations retain native support priority. This observes threat,
      * never changes targets or authorizes an attack. */
     public static boolean nativeTauntProtectsParty(HunterEntity hunter){
-        if(!eligible(hunter)||healthPercent(hunter)<=50
-                ||!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)&&!hunter.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)
+        if(!eligible(hunter)||healthPercent(hunter)<=50||!hunter.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)
                 ||!(hunter.getTarget() instanceof net.minecraft.world.entity.Mob target)||target.getTarget()!=hunter)return true;
         var threats=com.huntersandgates.platform.PowerTargets.hostiles(hunter,16,17);
         if(threats.size()>=17)return true;
@@ -476,8 +451,8 @@ public final class NativeSocietyPowerBridge {
      * for the cheapest original melee skill and its normal global wait rather
      * than paying a form at exhaustion and immediately retreating. */
     private static int manifestationExecutionCost(HunterEntity hunter,SocietyHunterProfile profile,PowerCatalog.Ability ability){
-        if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)
-                ||ability.steps().stream().noneMatch(s->s.type()==PowerCatalog.Operator.TRANSFORMATION))return 0;
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.requiredManifestedHit(hunter)
+                .filter(ability.id()::equals).isEmpty())return 0;
         int strike=HunterSkillLibrary.skillsFor(profile).stream().filter(s->switch(s.kind()){
                     case STRIKE,HEAVY_STRIKE,DASH_STRIKE->true;default->false;
                 }).mapToInt(s->com.huntersandgates.society.mixin.NativeCombatCostInvoker.hg$cost(profile,s))
@@ -571,7 +546,7 @@ public final class NativeSocietyPowerBridge {
      * spend a live trial's reserved capacity ahead of its required action. */
     private static boolean emergencyCast(HunterEntity hunter,PowerCatalog.Ability ability){
         int priority=tacticalPriority(hunter,ability);
-        return priority>=200||priority>0&&healthPercent(hunter)<=50;
+        return priority>0&&(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)||priority>=200||healthPercent(hunter)<=50);
     }
 
     private static boolean recoveryAbility(PowerCatalog.Ability ability){

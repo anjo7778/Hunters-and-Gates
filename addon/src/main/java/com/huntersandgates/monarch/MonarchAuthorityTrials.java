@@ -169,14 +169,19 @@ public final class MonarchAuthorityTrials {
         var reference=MonarchAuthorityProof.objectiveFact(attempt,next.targetReference());
         return reference==null?Optional.empty():Optional.of(new MonarchAuthorityProof.NpcTargetRule(reference.target(),next.sameTarget()));
     }
-    /** The current original paid form needs a real native melee hit, not a second payment. */
-    public static boolean paidManifestationAwaitingHit(LivingEntity actor){
+    /** Read the current personal lesson, never infer a melee requirement from an armor buff. */
+    public static Optional<String> requiredManifestedHit(LivingEntity actor){
         var session=SESSIONS.get(actor);
-        if(session==null||!MonarchSoloTrials.active(actor)||!live(session,false))return false;
+        if(session==null||!MonarchSoloTrials.active(actor)||!live(session,false))return Optional.empty();
         var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
         var next=MonarchAuthorityProof.next(attempt).orElse(null);
-        if(next==null||!next.kinds().contains(Kind.TRANSFORMATION))return false;
-        var lease=PowerRuntime.paidMonarchManifestationLease(actor,next.ability());
+        return next!=null&&next.kinds().contains(Kind.TRANSFORMATION)?Optional.of(next.ability()):Optional.empty();
+    }
+    /** The current original paid form needs a real native melee hit, not a second payment. */
+    public static boolean paidManifestationAwaitingHit(LivingEntity actor){
+        var ability=requiredManifestedHit(actor).orElse(null);if(ability==null)return false;
+        var session=SESSIONS.get(actor);
+        var lease=PowerRuntime.paidMonarchManifestationLease(actor,ability);
         var receipt=lease==null?null:NativeCastCommits.paidReceipt(actor,lease).orElse(null);
         return receipt!=null&&receipt.holder().equals(session.holder)&&receipt.actorId().equals(actor.getUUID())
                 &&receipt.level()==session.level&&receipt.castSession().equals(session.castSession)

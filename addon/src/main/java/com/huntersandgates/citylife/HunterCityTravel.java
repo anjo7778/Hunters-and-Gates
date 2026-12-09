@@ -249,8 +249,20 @@ public final class HunterCityTravel {
             actor.getMoveControl().setWantedPosition(destination.x,destination.y,destination.z,1.05);return;
         }
         if(navigation.isDone()||level.getGameTime()%10==0){
-            if(precise)navigation.moveTo(destination.x,destination.y,destination.z,0,1.05);
-            else navigation.moveTo(destination.x,destination.y,destination.z,1.05);
+            boolean admitted=precise?navigation.moveTo(destination.x,destination.y,destination.z,0,1.05)
+                    :navigation.moveTo(destination.x,destination.y,destination.z,1.05);
+            if(admitted&&precise&&actor instanceof net.minecraft.world.entity.npc.Villager villager
+                    &&!villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)){
+                var brain=villager.getBrain();var intent=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);
+                if(intent!=null&&!intent.getTarget().currentBlockPosition().equals(boarding)){
+                    // The admitted work route supersedes an earlier idle/home
+                    // walk. Keep native Brain, schedules, panic and physics;
+                    // its next MoveToTargetSink must not reinstall stale intent.
+                    brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+                    if(brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH).orElse(null)!=navigation.getPath())
+                        brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH);
+                }
+            }
         }
     }
     /** Preserve the original same-height centering. A construction villager

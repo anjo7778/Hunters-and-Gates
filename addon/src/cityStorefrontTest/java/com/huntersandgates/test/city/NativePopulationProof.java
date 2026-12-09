@@ -277,7 +277,7 @@ public final class NativePopulationProof {
             for(var candidate:workshopCandidates){
                 var lot=provider.peekLot(level,candidate.chunk()).orElseThrow();
                 require(provider.nativeStorefrontLot(lot)&&lot.nativeType().equals(candidate.lotClass())
-                        &&lot.interior().equals(candidate.interior()),"Loaded original workshop metadata changed");
+                        &&lot.interior().equals(Objects.toString(candidate.interior(),"")),"Loaded original workshop metadata changed");
                 var row=new LinkedHashMap<String,Object>();row.put("chunk",List.of(lot.chunk().x,lot.chunk().z));
                 row.put("type",lot.nativeType());row.put("interior",lot.interior());attempted.add(row);
                 var equipped=tryFurnishBuilding(lot,FacilityKind.WORKSHOP,true);

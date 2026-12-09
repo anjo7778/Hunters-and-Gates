@@ -15,7 +15,7 @@ import net.neoforged.neoforge.gametest.*;
 public final class NativeSocietyMonarchSoloGameTests {
     @GameTest(template="empty",batch="monarch_solo_owned_equipment_return",timeoutTicks=100)
     public static void originalOwnedArmorAndWeaponKeepTheirWearAcrossActualSoloReturns(GameTestHelper helper){
-        var probe=new SoloProbe(helper,"creation",false);
+        var probe=new SoloProbe(helper,"creation",false,"owned_return");
         var before=new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack>(net.minecraft.world.entity.EquipmentSlot.class);
         for(var slot:java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
                 net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET))before.put(slot,probe.actor.getItemBySlot(slot).copy());
@@ -57,7 +57,7 @@ public final class NativeSocietyMonarchSoloGameTests {
     }
     @GameTest(template="empty",batch="monarch_solo_actual_death",timeoutTicks=100)
     public static void actualCandidateDeathClosesItsPersonalReservationWithoutAwardOrReplacement(GameTestHelper helper){
-        var probe=new SoloProbe(helper,"creation",false);
+        var probe=new SoloProbe(helper,"creation",false,"actual_death");
         try{
             var instance=MonarchSoloTrials.instance(probe.actor);
             probe.actor.hurt(probe.actor.damageSources().genericKill(),Float.MAX_VALUE);
@@ -127,7 +127,8 @@ public final class NativeSocietyMonarchSoloGameTests {
         HunterEntity actor;boolean closed;long started,partialFinished=-1,returnedAt=-1;java.util.UUID partialInstance;
         com.huntersandgates.power.NativeCastCommits.Subscription watch;HunterEntity watched;long refreshWatch;
         final java.util.Map<java.util.UUID,com.huntersandgates.power.NativeCastCommits.Receipt> payments=new java.util.LinkedHashMap<>();
-        SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney){
+        SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney){this(helper,monarch,completeJourney,"");}
+        SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney,String scenario){
             this.helper=helper;this.monarch=monarch;this.family=MonarchRoster.byId(monarch).orElseThrow().npcFamilyId();this.completeJourney=completeJourney;server=helper.getLevel().getServer();original=PowerPolicyServer.policy(server);
             originalAuthority=PowerPolicyServer.authorityLedger(server).settings();
             if(completeJourney){var ledger=PowerPolicyServer.authorityLedger(server);PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),ledger,
@@ -138,10 +139,10 @@ public final class NativeSocietyMonarchSoloGameTests {
                     new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.TRANSCENDENT)));
             PowerPolicyServer.update(server,PowerPolicyServer.revision(server),new PowerPolicy(families,original.playerPools(),original.npcPools(),original.npcMastery(),original.playerStart(),
                     new MonarchRules(MonarchRules.Mode.LIVING_WORLD,false,0)));
-            String role=switch(monarch){case "iron_body","creation","evolution"->"Tanker";default->"Fighter";};
+            String role=switch(monarch){case "iron_body","creation"->"Tanker";default->"Fighter";};
             // Native personality, skill selection and awakening investment derive from this
             // stable test-character ID. Re-running a case must not silently test another build.
-            var characterId=java.util.UUID.nameUUIDFromBytes(("huntersgates:solo_fixture:"+monarch+":"+completeJourney).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            var characterId=java.util.UUID.nameUUIDFromBytes(("huntersgates:solo_fixture:"+monarch+":"+completeJourney+(scenario.isEmpty()?"":":"+scenario)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
             fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId(family).orElseThrow(),"S",role,characterId);actor=fixture.hunter;body=actor.getUUID();holder=MonarchDisclosure.holder(actor);
             try{
                 NativeSocietyMonarchFixtures.qualify(helper,actor,monarch);prepareEarlierKit();actor.setNoGravity(false);actor.setHealth(actor.getMaxHealth());
@@ -338,6 +339,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                     var commerce=SocietyServices.state(server).commerce();var field=com.huntersandgates.society.commerce.CommerceState.class.getDeclaredField("lots");field.setAccessible(true);
                     var lots=(java.util.Map<?,?>)field.get(commerce);for(var id:initialGear)lots.remove(id);com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld()).setDirty();
                 }catch(ReflectiveOperationException error){throw new AssertionError("Cannot retire exact disposable expedition items",error);}
+                net.solocraft.util.VesselClaimSavedData.get(server.overworld()).release(holder.id());
                 fixture.close();
             }finally{PowerPolicyServer.update(server,PowerPolicyServer.revision(server),original);
                 var ledger=PowerPolicyServer.authorityLedger(server);PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),ledger,ledger.withSettings(originalAuthority));}}

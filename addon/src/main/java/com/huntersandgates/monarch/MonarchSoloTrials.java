@@ -115,7 +115,13 @@ public final class MonarchSoloTrials {
             createEncounter(instance,"vanguard",false);createEncounter(instance,"sovereign",true);
             state=data.state();data.update(state,state.transition(visit.instance(),Status.PREPARING,Status.ACTIVE,false));
             String message=MonarchAuthorityTrials.beginAdmitted(moved,stage);
-            if(!MonarchAuthorityTrials.observing(moved))throw new IllegalStateException(message);
+            if(!MonarchAuthorityTrials.observing(moved)){
+                var current=data.state().visits().get(visit.instance());
+                com.mojang.logging.LogUtils.getLogger().error("Personal admission rejected instance={} active={} registered={} holder={} expected={} inside={} completed={} alive={} removed={}",
+                        visit.instance(),current.status(),level.getEntity(visit.body())==moved,AuthorityFragmentCustody.holder(moved),visit.holder(),
+                        MonarchSoloTrialLayout.inside(visit.slot(),moved.getX(),moved.getY(),moved.getZ()),instance.completed(),moved.isAlive(),moved.isRemoved());
+                throw new IllegalStateException(message);
+            }
             spawn(run,"vanguard",false);server.overworld().getDataStorage().save();return message;
         }catch(RuntimeException rejected){
             com.mojang.logging.LogUtils.getLogger().error("Personal Monarch trial admission failed; return journal retained",rejected);

@@ -11,7 +11,7 @@ from verify_monarch_solo_trial import require, derived, load, REALM
 from verify_monarch_authority_expedition import field, rows, records, uid, fact
 
 # objective, ability, maximum gap, optional target/cast relation (index, same), self patient
-# The table is independent of runtime source parsing and applies only to v6.
+# The table is independent of runtime source parsing and applies to v6 and Complete Evolution v7.
 def goal(name, ability, gap=600, target=None, cast=None, patient=False):
     return name, ability, gap, target, cast, patient
 

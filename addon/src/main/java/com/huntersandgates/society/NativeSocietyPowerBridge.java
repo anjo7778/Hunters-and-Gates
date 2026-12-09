@@ -281,7 +281,8 @@ public final class NativeSocietyPowerBridge {
         int followUpCost=currentProfile==null?0:authorityFollowUpCost(hunter,plan,currentProfile,preferred);
         return currentProfile != null && plan.allowsNativeOffense(
                 nativeFatigue(hunter.getPersistentData(), -1), nativeCost,
-                currentCost+followUpCost+authorityMovementAllowance(plan,currentProfile,currentCost,followUpCost));
+                currentCost+followUpCost+authorityMovementAllowance(plan,currentProfile,currentCost,followUpCost)
+                    +manifestationExecutionCost(hunter,currentProfile,preferred));
     }
 
     /** The pinned native defense grants resistance and absorption; its buff
@@ -336,7 +337,8 @@ public final class NativeSocietyPowerBridge {
         int cost = fatigueCost(currentProfile, preferred.cost());
         int follow = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
         return !plan.allowsNativeOffense(fatigue, 2,
-                cost + follow + authorityMovementAllowance(plan, currentProfile, cost, follow));
+                cost + follow + authorityMovementAllowance(plan, currentProfile, cost, follow)
+                    +manifestationExecutionCost(hunter,currentProfile,preferred));
     }
 
     /** Repeating a taunt against an already self-focused enemy is optional only
@@ -344,7 +346,8 @@ public final class NativeSocietyPowerBridge {
      * crowded situations retain native support priority. This observes threat,
      * never changes targets or authorizes an attack. */
     public static boolean nativeTauntProtectsParty(HunterEntity hunter){
-        if(!eligible(hunter)||healthPercent(hunter)<=50||!hunter.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)
+        if(!eligible(hunter)||healthPercent(hunter)<=50
+                ||!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)&&!hunter.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)
                 ||!(hunter.getTarget() instanceof net.minecraft.world.entity.Mob target)||target.getTarget()!=hunter)return true;
         var threats=com.huntersandgates.platform.PowerTargets.hostiles(hunter,16,17);
         if(threats.size()>=17)return true;
@@ -465,7 +468,8 @@ public final class NativeSocietyPowerBridge {
         }
         return plan.allowsOptionalCast(ability.id(), false,
                 nativeFatigue(hunter.getPersistentData(), -1), fatigueCost(currentProfile, ability.cost()),
-                preferredCost+followUpCost+authorityMovementAllowance(plan,currentProfile,preferredCost,followUpCost));
+                preferredCost+followUpCost+authorityMovementAllowance(plan,currentProfile,preferredCost,followUpCost)
+                    +manifestationExecutionCost(hunter,currentProfile,preferred));
     }
 
     /** A paid form still needs an ordinary native attack. Keep enough capacity

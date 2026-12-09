@@ -175,14 +175,18 @@ public final class NativeOreTrialLiveProbe {
                 boolean overlap=false;
                 for(var view:registry.views()){
                     var instance=registry.getInstance(view.id()).orElseThrow();
-                    // Conservatively exclude other instance rooms even across dimensions,
-                    // as the existing upper-gallery fixture does.
-                    for(var room:instance.rooms()){
-                        var b=room.bounds();
-                        if(low.getX()<=b.max().getX()+SITE_ENCOUNTER_MARGIN&&high.getX()>=b.min().getX()-SITE_ENCOUNTER_MARGIN
-                                &&low.getY()<=b.max().getY()+SITE_ENCOUNTER_MARGIN&&high.getY()>=b.min().getY()-SITE_ENCOUNTER_MARGIN
-                                &&low.getZ()<=b.max().getZ()+SITE_ENCOUNTER_MARGIN&&high.getZ()>=b.min().getZ()-SITE_ENCOUNTER_MARGIN){
-                            com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_NEAR_ROOM rank={} origin={} instance={} dungeon={} bounds={}",
+                    // A room-only lease check misses native corridors and occupied
+                    // volumes. Residents can also move between floors, so reserve
+                    // the horizontal encounter footprint across all native heights.
+                    // Keep the existing conservative exclusion across dimensions.
+                    var footprint=new ArrayList<DungeonInstanceSavedData.Bounds>();
+                    for(var room:instance.rooms())footprint.add(room.bounds());
+                    footprint.addAll(instance.carvedConnections());
+                    footprint.addAll(instance.occupiedVolumes());
+                    for(var b:footprint){
+                        if(low.getX()<=(long)b.max().getX()+SITE_ENCOUNTER_MARGIN&&high.getX()>=(long)b.min().getX()-SITE_ENCOUNTER_MARGIN
+                                &&low.getZ()<=(long)b.max().getZ()+SITE_ENCOUNTER_MARGIN&&high.getZ()>=(long)b.min().getZ()-SITE_ENCOUNTER_MARGIN){
+                            com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_NEAR_NATIVE_FOOTPRINT rank={} origin={} instance={} dungeon={} bounds={}",
                                 f.trial.rank(),candidate,instance.id(),instance.dungeonId(),b);
                             overlap=true;break;
                         }
@@ -190,7 +194,7 @@ public final class NativeOreTrialLiveProbe {
                     if(overlap)break;
                 }
                 if(overlap){
-                    com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_REJECT rank={} attempt={} origin={} reason=existing_native_room",f.trial.rank(),attempt+1,candidate);
+                    com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_REJECT rank={} attempt={} origin={} reason=existing_native_footprint",f.trial.rank(),attempt+1,candidate);
                     continue;
                 }
                 int cx=low.getX()>>4,cz=low.getZ()>>4,lastX=high.getX()>>4,lastZ=high.getZ()>>4;

@@ -17,9 +17,14 @@ public final class NativeSocietyMonarchDisclosureGameTests {
         hunter.setCustomName(net.minecraft.network.chat.Component.literal("[S] Legacy Hunter • Monarch Lv. 42 • [Example]"));
         hunter.getPersistentData().putString(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_DISPLAY_NAME,
                 "[S] Legacy Hunter • Monarch Lv. 42 • [Example]");
+        NativeSocietyPresentationBridge.hideUnverifiedMonarchLabel(hunter);
+        helper.assertTrue(hunter.getCustomName().getString().equals("[S] Legacy Hunter • [Example]"),"Privacy projection itself preserves the ordinary name, rank and guild");
+        hunter.setCustomName(net.minecraft.network.chat.Component.literal("[S] Legacy Hunter • Monarch Lv. 42 • [Example]"));
+        hunter.getPersistentData().putString(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_DISPLAY_NAME,
+                "[S] Legacy Hunter • Monarch Lv. 42 • [Example]");
         helper.getLevel().addFreshEntity(hunter);
         try{
-            helper.assertTrue(hunter.getCustomName().getString().equals("[S] Legacy Hunter • [Example]"),"Actual join removes only the generated secret title before tracking");
+            helper.assertTrue(hunter.getCustomName()==null||!hunter.getCustomName().getString().contains("Monarch"),"Actual native appearance and join never publish the saved secret title");
             helper.assertTrue(!hunter.getPersistentData().getString(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_DISPLAY_NAME).contains("Monarch"),"Saved display cache cannot restore the stale secret");
             helper.assertTrue(MonarchDisclosure.identity(hunter).isEmpty(),"A copied label never grants identity or disclosure");
         }finally{hunter.discard();}
@@ -62,6 +67,20 @@ public final class NativeSocietyMonarchDisclosureGameTests {
                 helper.assertTrue(MonarchDisclosure.inspect(newcomer.player,fixture.hunter).equals(MonarchDisclosure.UNDISCLOSED),"Concealed NPC is unknown to a new observer");
                 helper.assertTrue(NativePowerStorage.state(fixture.hunter).orElseThrow().equals(nativePower)
                         &&MonarchNativeAccess.identity(fixture.hunter).filter(definition.id()::equals).isPresent(),"Privacy never mutates powers, resources or real native identity");
+                var profile=(com.nexshey.huntersociety.data.SocietyHunterProfile)fixture.profile;
+                int ambition=profile.ambition,discipline=profile.discipline;
+                float health=fixture.hunter.getHealth();
+                try{
+                    profile.ambition=90;profile.discipline=10;fixture.hunter.setTarget(fixture.target);
+                    fixture.hunter.setHealth(fixture.hunter.getMaxHealth()*.4f);
+                    NativeSocietyMonarchAccess.considerDisclosure(fixture.hunter);
+                    helper.assertTrue(!MonarchDisclosure.displayed(server,owner,definition.id()),"A manual conceal choice overrides autonomous display");
+                    MonarchDisclosure.choose(fixture.hunter,false,false);
+                    NativeSocietyMonarchAccess.considerDisclosure(fixture.hunter);
+                    helper.assertTrue(MonarchDisclosure.displayed(server,owner,definition.id()),"An ambitious NPC can voluntarily reveal under an actual hostile threat");
+                    fixture.hunter.setHealth(fixture.hunter.getMaxHealth());NativeSocietyMonarchAccess.considerDisclosure(fixture.hunter);
+                    helper.assertTrue(!MonarchDisclosure.displayed(server,owner,definition.id()),"An autonomous NPC can suppress display again after the immediate pressure ends");
+                }finally{profile.ambition=ambition;profile.discipline=discipline;fixture.hunter.setHealth(health);}
                 NativeSocietyMonarchFixtures.release(fixture.hunter);
             }
         }

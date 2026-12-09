@@ -10,7 +10,7 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class MonarchDisclosureGameTests {
     @GameTest(template="empty",timeoutTicks=60)
-    public static void everyPlayerMonarchConcealsRevealsAndRetainsLocalWitnesses(GameTestHelper helper){
+    public static void everyPlayerMonarchConcealsRevealsAndRetainsLocalWitnesses(GameTestHelper helper)throws com.mojang.brigadier.exceptions.CommandSyntaxException{
         try(var actor=TestHunters.awakened(helper);var witness=TestHunters.awakened(helper);var stranger=TestHunters.awakened(helper)){
             witness.player.teleportTo(actor.player.getX()+2,actor.player.getY(),actor.player.getZ());
             stranger.player.teleportTo(actor.player.getX()+100,actor.player.getY(),actor.player.getZ());
@@ -21,9 +21,14 @@ public final class MonarchDisclosureGameTests {
                 actor.state().JOB=vessel.hasLegacyJobId()?vessel.legacyJobId():net.solocraft.api.vessel.VesselRegistry.CUSTOM_VESSEL_LEGACY_MIRROR;
                 helper.assertTrue(MonarchNativeAccess.identity(actor.player).filter(definition.id()::equals).isPresent(),"Actual native identity for "+definition.id());
                 helper.assertTrue(MonarchDisclosure.inspect(witness.player,actor.player).equals(MonarchDisclosure.UNDISCLOSED),"Awakening does not disclose "+definition.id());
-                helper.assertTrue(MonarchDisclosure.choose(actor.player,true,true).isEmpty(),"Holder can reveal");
+                var source=actor.player.createCommandSourceStack().withPermission(0);
+                helper.assertTrue(actor.player.server.getCommands().getDispatcher().execute("huntermonarch identity reveal",source)==1,"Ordinary player can reveal their own identity through the real command");
                 helper.assertTrue(MonarchDisclosure.inspect(witness.player,actor.player).contains(definition.name()),"Visible witness recognizes actual identity");
-                helper.assertTrue(MonarchDisclosure.choose(actor.player,false,true).isEmpty(),"Holder can conceal again");
+                helper.assertTrue(actor.player.server.getCommands().getDispatcher().execute("huntermonarch identity conceal",source)==1,"Ordinary player can conceal again through the real command");
+                boolean denied=false;
+                try{actor.player.server.getCommands().getDispatcher().execute("huntermonarch identity npc "+witness.player.getStringUUID()+" reveal",source);}
+                catch(com.mojang.brigadier.exceptions.CommandSyntaxException expected){denied=true;}
+                helper.assertTrue(denied,"Ordinary players cannot change someone else's disclosure through the NPC administration branch");
                 helper.assertTrue(MonarchDisclosure.inspect(witness.player,actor.player).contains("previously witnessed"),"Concealment cannot erase a witness");
                 stranger.player.teleportTo(actor.player.getX()+3,actor.player.getY(),actor.player.getZ());
                 helper.assertTrue(MonarchDisclosure.inspect(stranger.player,actor.player).equals(MonarchDisclosure.UNDISCLOSED),"Uninformed late observer stays uninformed");

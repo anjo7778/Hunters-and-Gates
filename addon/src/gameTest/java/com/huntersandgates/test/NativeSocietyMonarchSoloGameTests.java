@@ -13,6 +13,35 @@ import net.neoforged.neoforge.gametest.*;
 /** Earned identity/mastery are explicit prerequisites; admission and body return use production owners. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchSoloGameTests {
+    @GameTest(template="empty",batch="monarch_solo_support_reserve",timeoutTicks=40)
+    public static void redundantNativeDefenseReservesTrialCostButNeededProtectionWins(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"creation",false,"support_reserve");
+        try{
+            var actor=probe.actor;
+            var skill=com.nexshey.huntersociety.combat.HunterSkillLibrary.skillsFor(probe.profile()).stream()
+                    .filter(s->s.kind()==com.nexshey.huntersociety.combat.HunterSkillLibrary.Kind.DEFENSE).findFirst().orElseThrow();
+            actor.getPersistentData().putInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE,90);
+            probe.profile().combatFatigue=90;
+            actor.removeEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+            actor.removeEffect(net.minecraft.world.effect.MobEffects.ABSORPTION);
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.allowsNativeSkill(actor,skill,10),
+                    "Missing real native protection retains priority over the trial reserve");
+            int amplifier=skill.major()?1:0;
+            actor.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,200,amplifier));
+            actor.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION,200,amplifier));
+            var power=NativePowerStorage.state(actor).orElseThrow();int fatigue=probe.profile().combatFatigue;
+            helper.assertTrue(!com.huntersandgates.society.NativeSocietyPowerBridge.allowsNativeSkill(actor,skill,10)
+                            &&power.equals(NativePowerStorage.state(actor).orElseThrow())&&fatigue==probe.profile().combatFatigue,
+                    "A redundant refresh leaves the actual resources and paid trial action untouched");
+            actor.setHealth(actor.getMaxHealth()*.5f);
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.allowsNativeSkill(actor,skill,10),
+                    "Wounded native defense always retains its original priority");
+            actor.setHealth(actor.getMaxHealth());actor.setAbsorptionAmount(0);
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.allowsNativeSkill(actor,skill,10),
+                    "A depleted real absorption reserve needs protection even with the effect still present");
+            probe.close();helper.succeed();
+        }catch(Throwable failure){probe.close();throw failure;}
+    }
     @GameTest(template="empty",batch="monarch_solo_owned_equipment_return",timeoutTicks=100)
     public static void originalOwnedArmorAndWeaponKeepTheirWearAcrossActualSoloReturns(GameTestHelper helper){
         var probe=new SoloProbe(helper,"creation",false,"owned_return");

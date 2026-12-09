@@ -27,7 +27,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 // tick. An immediate assertion leaked the disposable fixture's
                 // claim before the asynchronous check could close it.
                 var enemies=((net.minecraft.server.level.ServerLevel)actor.level()).getEntitiesOfClass(net.minecraft.world.entity.monster.Vindicator.class,
-                        actor.getBoundingBox().inflate(32),e->instance.toString().equals(e.getPersistentData().getString("slr_dungeon_instance")));
+                        actor.getBoundingBox().inflate(32),e->instance.toString().equals(e.getPersistentData().getString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.INSTANCE_TAG)));
                 if(enemies.size()!=4){if(helper.getTick()>40)helper.fail("The four original native trial opponents must join the loaded query index");return;}
                 enemies.forEach(e->e.setNoAi(true));
                 if(helper.getTick()%20!=1)return;

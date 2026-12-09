@@ -2,7 +2,35 @@
 
 Development continuation of gameplay checkpoint `63f0eea8932fe1deea49540da3be3ca94ce022a8`, cumulative in PR326. PR321 remains the preserved predecessor. This record describes this feature's behavior and evidence; it does not certify the entire city or authorize production activation.
 
-The route-policy, residence-retirement and native final-approach follow-up after `a73d90bd3fac18996d3b76f038113326a97ee439` has passed its current-source local gates: **25 exact native cases, 41 reader controls and the full build with 1,067 JUnit tests**. The tested software-source aggregate is `e44fc2334cb380ba29287bfbc5d8c144a1febef5c94562adff468f447a2b3859` across 3,918 files. **The separate two-JVM residence gate and actual generated-building fresh/reopen gate remain pending.** Earlier results and failed attempts remain attributed to their own source below.
+**Residence shutdown/reopen is verified; functional generated-building acceptance is not complete.** The original natural construction attempt exceeded its unchanged twenty-minute bound during bootstrap, so its fresh result failed and natural reopen did not run. The isolated warm-cache recovery described below is awaiting its native outcome. Earlier source-specific results and failures remain preserved in the historical sections.
+
+## Current acceptance — 2026-12-09
+
+The published feature head is [`87f78ac512ac81edf79f664da4c58b2450a2c140`](https://github.com/anjo7778/Hunters-and-Gates/commit/87f78ac512ac81edf79f664da4c58b2450a2c140), tree `e8448592bf9db2a70bc965cdc56dc5583843e596`. All 3,918 software inputs have aggregate SHA-256 `47f8b05dabaf07e3ec0436e9f947f7717dec7cd6af3f37399506c6dfa02053c6`. The PR merge checkout `4e3925a1b733a0aa2f6836f2a3deee2d35e49269` differs only by its merge commit: GitHub comparison reports no changed files. The [2026-12-09 evidence index](../evidence/functional-buildings-20261209/README.md) binds the original artifacts, digests, independent readers and current CI audit.
+
+| Acceptance scope | Recorded result |
+| --- | --- |
+| Original residence checkpoint/resume | **Passed** on exact `87f78ac`, in [run 48232256775](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232256775). The unchanged independent reader accepted the original stopped evidence and produced output byte-identical to the hosted reader. |
+| Original natural fresh construction/functional trial | **Failed:** `elapsed_ms=1236380` against `1200000`. Startup reported `Done (1216.959s)` before the first ordinary observation rejected the expired budget. No completed facilities or registered functional households were present. |
+| Original natural saved-world reopen | **Not executed.** The strict fresh reader rejected the failed receipt; no successful full fresh-world copy or natural reopen followed. |
+| PR rendered passenger journeys | **Passed**, including the original independent reader: 1,377 checks, 58 screenshots, seven passenger journeys and same-world reload in [job 148058902779](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/job/148058902779). The separate push journey failure remains failed. |
+| New functional/residence/template component holders in broad PR CI | All **16 cases passed in each of three original cohorts**. The complete cohorts still failed: build 4/1,169; city-only prerequisite 5/1,210; native-modern 6/1,285. These are failure counts, not omitted cases or full-suite passes. |
+| Isolated recovery workflow controls | **30 controls passed**, including restoration from the original ZIP and rejection of altered bytes, metadata, manifests, paths, markers, world/configuration additions and wrong-branch use. This validates workflow input handling; it is not native gameplay. |
+| Isolated warm-cache recovery | [Run 48368346990](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48368346990) was **queued at the recorded publication snapshot**. No native completion result is recorded here. |
+
+The residence reader verifies twelve original households, twenty-four original people/beds, twelve barrels, the original 1,000,000-gold ledger, player data and household item components. Both phases saved normally in distinct JVMs using the same original world. Each retired twenty-four sleeping transient views, released forty-eight bed halves and twenty-four HOME tickets, and saved zero duplicate civilian bodies. The original 2,048 MiB heap, 300-second process bounds, 240 native ticks and twenty stable sleeping ticks remain unchanged. This is a declared residence fixture, not natural generation or crash-atomicity evidence.
+
+The natural failure retains its original Level.Load clock, 6,144 MiB heap, seed and Tellus preload controls 1/1. The saved world has `Time=1` and `DayTime=1`, with no completed infrastructure or registered properties, households, civilians or businesses. The unchanged original reader rejects it. Slow bootstrap is observed; the available evidence does not establish a unique network, CPU or disk cause. A normal native save and Gradle exit zero do not override the failed receipt.
+
+The broad CI audit reads the original ZIPs and native XML, with GitHub byte counts and SHA-256 digests verified. Its failures concern inherited citylife construction/movement, custody-fixture interference candidates, municipal section readiness and bucket-return movement. The failing test-holder files are unchanged from the gameplay base, but shared lifecycle changes still require causal regression assessment. The separate NPC native acquisition passed; its actual `legacy-city-provider` manifest is rejected by the shared acquisition reader's narrower profile expression. The audit records that source mismatch without inventing the unavailable CI traceback or changing the failed job. See the [current CI audit](../evidence/functional-buildings-20261209/current-ci-audit.md) for exact cases and ownership.
+
+### Isolated warm-cache recovery — native outcome pending
+
+The workflow-only recovery was published as [`aeb5d8cedfd6526d43c76313885fd7a543e037c6`](https://github.com/anjo7778/Hunters-and-Gates/commit/aeb5d8cedfd6526d43c76313885fd7a543e037c6) on `proof/functional-buildings-warm-cache-20261209`. Its workflow SHA-256 is `868a631c67216a8c7e5ffc97a6a3f0637e5ae9fc81ae1c838904bed0ccd957f1`; all 3,918 software inputs retain the `47f8b05d…` aggregate above.
+
+The recovery restores only the exact external `tellus/cache/` inputs from original artifact 16255105429: 27,988 files, 328,510,030 bytes and 808 directories. All seventy native absence markers are preserved, consisting of **56 elevation `.missing` files and 14 world-cover `missing-v1` files**. The first local control attempt had counted only the elevation suffix; the corrected control counts both original native representations and passed. No marker, cache age, world, configuration, owner, result or receipt is synthesized or reused as fresh-world evidence.
+
+The cache-only preflight binds immutable file/directory manifests, bytes, modes and nanosecond timestamps. It retains the original memory/disk checks, exact native runtime, process limits, Level.Load clock, complete fresh-world copy, original-world reopen and all independent readers. The isolated branch avoids starting or cancelling the broad feature-branch workflows. This is a **declared warm external-cache trial**. Even a later successful result would not erase the original cold-start failure or establish cold-start performance. The [recovery control record](../evidence/functional-buildings-20261209/warm-cache-workflow-controls.json) is separate from native execution acceptance.
 
 ## Institutional reception and passenger desks
 
@@ -12,7 +40,7 @@ The existing bus terminal, railway station, metro station, ferry terminal and ai
 
 Public terminal quotes and ordinary player personal bookings now use `TransportState.publicPassengerRoute`, the existing public-route identity predicate also used by registered-phone booking. The itinerary search excludes rescue, charter, owned-vehicle, owned-walk and private medical services even when those records offer a cheaper or faster route with a passenger mode. Such services remain registered for their original owners. The separate registered-phone endpoint, exact-itinerary and road-readiness checks retain their existing behavior.
 
-The passenger regression registers private competitors alongside the public ferry. With the public route closed, the real Travel page must offer no public ticket and a purchase must preserve funds and create no trip. Reopening the public route must display its actual seven-gold fare despite the private competitors. These route-policy assertions passed in the current-source 25-case native selection, together with the original paid booking/refund checks.
+The passenger regression registers private competitors alongside the public ferry. With the public route closed, the real Travel page must offer no public ticket and a purchase must preserve funds and create no trip. Reopening the public route must display its actual seven-gold fare despite the private competitors. These route-policy assertions passed in the earlier 25-case native selection, together with the original paid booking/refund checks.
 
 Indoor access requires the exact authored lectern, loaded blocks, the original construction owner's ready facility, eligible nearby player, and existing property permission. Passenger desks remain separate from civilian work counters. Existing staff assignment, roles, service permissions, inventory, balances, construction and transport remain authoritative. Existing `CityCounterActivity` directs an already assigned employee to its admitted counter; no extra staff or services are created.
 
@@ -32,7 +60,7 @@ The original apartment registration creates twelve two-person households. The ol
 
 An existing resident walks through native navigation to a supported position beside the assigned bed. Only a settled resident at its actual home, with no pending trip or destination, may sleep. Admission checks native bedtime, a complete unoccupied authored bed, loaded surrounding cells, a supported bedside, physical proximity and visibility. Native sleeping owns pose and bed occupancy. The native villager sleep entry point also checks assigned-bed admission for tagged city civilians, so vanilla bed discovery cannot bypass it. Ordinary villagers keep their original behavior.
 
-The intermediate native run exposed a final-approach defect: the native path finished with the resident still overlapping the bed edge at a height of 9/16 of a block, and residence steering did not continue the approach inside its one-block arrival tolerance. The strict sleep-height guard below half a block correctly denied admission. The follow-up uses native `MoveControl` for the short remaining approach to the supported bedside center, retaining native collision, gravity, movement speed, crossing permission and the strict sleep guard. `residentWalksOffTheNativeBedEdgeBeforeItsStrictSleepAdmission` adds a focused regression; the original walking assertion and its 240-tick budget remain unchanged. Both the original walking case and this bed-edge regression passed in the current-source 25-case selection.
+The intermediate native run exposed a final-approach defect: the native path finished with the resident still overlapping the bed edge at a height of 9/16 of a block, and residence steering did not continue the approach inside its one-block arrival tolerance. The strict sleep-height guard below half a block correctly denied admission. The follow-up uses native `MoveControl` for the short remaining approach to the supported bedside center, retaining native collision, gravity, movement speed, crossing permission and the strict sleep guard. `residentWalksOffTheNativeBedEdgeBeforeItsStrictSleepAdmission` adds a focused regression; the original walking assertion and its 240-tick budget remain unchanged. Both the original walking case and this bed-edge regression passed in the earlier 25-case selection.
 
 Departure, lost property admission, injury/hostile conditions, missing furniture and native view retirement release residence activity. Bed use grants no health, currency or items. Storage is ordinary Minecraft block-entity inventory under the existing building property rules; the new unit association is not a second inventory or a new per-unit permission system.
 
@@ -52,7 +80,7 @@ Three new native cases specify the lifecycle acceptance:
 | Actual ticket retirement | Remove the fixture's real tickets at an ordinary tick boundary; observe the asleep resident's native leave while its head is unavailable but the original unsaved `FULL` holder remains; require both bed halves free before terrain unload, actual native retirement, and released halves in both saved chunks without reacquiring terrain. |
 | Loaded head with unavailable neighbors | Retain only the head's original `FULL` chunk while neighboring terrain becomes unavailable; a pending departure must release both bed halves and the HOME ticket, restore standing pose at the same position and leave the loaded-chunk count unchanged. |
 
-These cases preserve the original biography, eleven-point test health and funded money. They use the shared native readiness preparation and a bounded 240-tick gameplay interval. All three passed in the current-source 25-case selection.
+These cases preserve the original biography, eleven-point test health and funded money. They use the shared native readiness preparation and a bounded 240-tick gameplay interval. All three passed in the earlier 25-case selection.
 
 The two ticket fixtures publish their explicitly declared endpoint sleeper and change only their own forced/temporary-read tickets at an ordinary `ServerTickEvent.Pre` boundary, without an observer's PLAYER tickets. The partial-boundary fixture retains its original head `FULL` ticket. This corrects fixture interference with the native transition being observed; it does not suppress the production view owner, change section visibility in those ticket cases, advance time or relax the wake and retirement assertions. The intermediate boundary failure reported a compound precondition, so its output did not establish which individual condition failed. The successful fresh run subsequently observed the required original sleeping body, retained head and unavailable neighbor together before testing wake.
 
@@ -72,7 +100,7 @@ The fresh rain-policy fixture now compares rain admission between plans using th
 
 The declared GameTest fixtures explicitly place original template blocks and use the original saved-data services. Their setup is not natural generation or construction evidence. Endpoint placement is labeled component setup; the separate walking case observes ordinary native ticks without teleporting the resident after setup. The identity fixture's Society serialization remains a same-process check. The lifecycle cases add actual native chunk/entity saves, while the standalone residence gate below requires a genuinely separate JVM. These are distinct acceptance scopes.
 
-The following table describes assertion scopes. The source-specific execution record below distinguishes passing local component checks from the two still-pending standalone fresh/reopen gates.
+The following table describes assertion scopes. The current acceptance record above distinguishes component checks, the verified original residence restart, the failed natural fresh attempt and the still-required natural reopen.
 
 | Coverage | Required assertion |
 | --- | --- |
@@ -88,7 +116,9 @@ The following table describes assertion scopes. The source-specific execution re
 | Two-JVM residence gate | Normal shutdown begins with twenty-four original sleepers, native chunk/section retirement releases their beds and POI claims before saving, and same-world new-process loading preserves households, wallets, v6 rooms and native barrel components; the original runtime republishes each canonical resident once. |
 | Opt-in generated-building trial | The existing real native construction owner generates the selected originally unready facilities, the ordinary Society cursor registers their original property/population, and actual saved native cells and owners survive the same-world new-server reopen. |
 
-### Separate two-JVM residence gate — execution pending
+### Separate two-JVM residence gate — original execution verified
+
+The exact `87f78ac` checkpoint/resume pair passed its original hosted reader and the unchanged independent replay. The following contract remains unchanged; the [original native verification](../evidence/functional-buildings-20261209/original-native-verification.json) records source, artifact and reader provenance.
 
 `tools/run_residence_restart.py` reuses the prepared ordinary dedicated development-restart runtime and explicitly selects only `ResidenceRestartServer`. It requires one exact clean committed source across two JVMs, distinct process identities, normal native shutdown and the same actual world directory. The four other restart observers are disabled. The preparation manifest binds the source, compiled classes, original runtime JARs and canonical launch arguments.
 
@@ -100,7 +130,9 @@ The resume JVM loads the original Society and infrastructure SavedData, forced-c
 
 Prepare the existing `prepareDevelopmentRestartRun` and `prepareDevelopmentRestartEnvironment` tasks in the pinned profile, then invoke `python tools/run_residence_restart.py --source <exact-40-character-commit> --java <java-21-executable>`. The independent reader accepts `python tools/verify_residence_restart.py <host-result.json> --source <same-commit>`. Neither a same-process serialization roundtrip nor a fabricated stop receipt can qualify this gate. It does not claim natural generation, a completed walking journey or crash atomicity.
 
-### Opt-in actual generated-building trial — execution pending
+### Opt-in actual generated-building trial — original fresh attempt failed
+
+The original `87f78ac` fresh attempt exceeded its existing clock during bootstrap and was correctly rejected; natural reopen remains unqualified. The pending isolated recovery is a new declared warm-cache attempt, with the same contract below.
 
 The existing full native construction run can enable `-PcityFunctionalBuildingProof=true` alongside `-PcityConstructionProof=true` and its existing construction profile. This opt-in requires the original Society runtime. `NativeFunctionalBuildingTrial`, called by `CityConstructionNativeProbe`, adds observations without replacing the ordinary construction checks, production defaults or the existing twenty-minute native construction bound.
 
@@ -134,11 +166,11 @@ The prior `a73d90bd3fac18996d3b76f038113326a97ee439` push [rendered-client job](
 
 The prior rendered-cities lane also remains failed overall: `existingHouseholdFundsEntireHouseAndActuallyMovesIntoIt` exhausted its unchanged 23,999-tick construction window at cursor 74, and rendering was skipped after native preflight failure. That existing household construction blocker was not repaired or rerun by this scoped local selection. The optional-holder and rain-contract corrections above do not establish acceptance of that whole lane.
 
-### Current follow-up execution status
+### Historical follow-up execution — 2026-12-08 snapshot
 
-The publication candidate's local gates passed on the unchanged 3,918-file software-source snapshot `e44fc2334cb380ba29287bfbc5d8c144a1febef5c94562adff468f447a2b3859`. The source remained unchanged during each gate and was independently rehashed against the tested manifest before publication. The [current validation record](../evidence/functional-buildings-20261208/continuation-local/validation.json) retains the source attribution, gate receipts, reader-control summary and changed-file hashes.
+At this earlier follow-up checkpoint, the local gates passed on the unchanged 3,918-file software-source snapshot `e44fc2334cb380ba29287bfbc5d8c144a1febef5c94562adff468f447a2b3859`. The source remained unchanged during each gate and was independently rehashed against the tested manifest before publication. The [historical follow-up validation record](../evidence/functional-buildings-20261208/continuation-local/validation.json) retains the source attribution, gate receipts, reader-control summary and changed-file hashes.
 
-| Current-source local gate | Recorded result |
+| Local gate on that source | Recorded result |
 | --- | --- |
 | Production, client and GameTest compilation | Passed in the original full-pack/city/transport/Society profile; runtime isolation linked 293 holders. |
 | Construction observer compilation | Passed with the original construction profile; this is compilation only, not execution of the natural fresh/reopen gate. |
@@ -149,12 +181,13 @@ The publication candidate's local gates passed on the unchanged 3,918-file softw
 
 The [native audit](../evidence/functional-buildings-20261208/continuation-local/native-audit.json) and [complete native XML](../evidence/functional-buildings-20261208/continuation-local/native-results.xml) record exact selection and outcomes. The [full-build audit](../evidence/functional-buildings-20261208/continuation-local/full-build-audit.json) retains all unit-suite results. The successful native run used a 2,048 MiB host heap with no CPU override and no gameplay-budget changes; host OOM-counter changes are recorded with process attribution unavailable.
 
-**Pending:** the residence gate's actual two-JVM normal shutdown/reopen execution and the opt-in generated-building gate's actual fresh/reopen execution, each on the exact published candidate source. Completed passenger journeys, rendered city/residence review and whole-city integration are separate acceptance scopes and are not supplied by these local results.
+**At that checkpoint:** actual residence shutdown/reopen and generated-building fresh/reopen execution were still pending. The 2026-12-09 acceptance record above supersedes those pending labels with the later exact-source residence pass, natural failure and separately completed PR journey. It does not transfer later execution results to this earlier software snapshot.
 
 ## Remaining acceptance boundaries
 
 - Generic native CityWorld lots provide geometry metadata. They are not automatically admitted properties, staffed businesses or commissioned construction. That integration has its own owner and is not replaced here with a parallel commissioning registry.
-- The private-route selection, native final-approach and chunk-retirement corrections passed their exact current-source local native regressions. This is scoped component validation; it does not substitute for the two standalone fresh/reopen gates or combined integration.
-- The two-JVM residence and opt-in actual generated-building gates are now available, but their exact-source successful fresh/reopen receipts remain required. Their separate scopes do not provide completed player/NPC passenger journeys, native rendered city/residence review or whole-city acceptance.
+- The private-route selection, native final-approach and chunk-retirement corrections have scoped native component evidence, and the original two-JVM residence pair is independently verified. Natural functional-building fresh/reopen acceptance remains incomplete.
+- The original natural attempt failed its unchanged clock. The isolated warm-cache recovery still requires successful new source-bound native receipts and all original readers. Its result cannot replace cold-start performance evidence.
+- The completed PR passenger journey has its own source-bound runtime and reader pass. Broad current-source construction, municipal and shared acquisition-reader failures remain failed; component successes and a passing journey do not close them or certify whole-city acceptance.
 - Generic CityWorld commissioning, broader physical services and integration acceptance remain with their existing owners. Preserve the original generation, native travel, rendered city and reopen requirements and their budgets.
 - Reconcile with the accepted integration source and concurrent citylife, recovery, economy, power and development work. Keep the development PR unmerged until required combined acceptance. No production release, main merge or managed preview activation is authorized by this feature record.

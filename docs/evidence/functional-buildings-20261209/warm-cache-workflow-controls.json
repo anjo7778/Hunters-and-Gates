@@ -1,0 +1,192 @@
+{
+  "cache_bytes": 328510030,
+  "cache_directories": 808,
+  "cache_files": 27988,
+  "checks": [
+    {
+      "name": "all original native commands and reader steps unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "original runner timeout and exact software/native bindings unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "isolated proof trigger and read-only repository permissions",
+      "status": "passed"
+    },
+    {
+      "name": "every shell step passes bash syntax validation",
+      "status": "passed"
+    },
+    {
+      "name": "original archive restores only pinned external files and directories",
+      "status": "passed"
+    },
+    {
+      "name": "exact restored input revalidates without any world or configuration",
+      "status": "passed"
+    },
+    {
+      "name": "reject extra world directory",
+      "rejection": "Extra or changed cache-only directory",
+      "status": "passed"
+    },
+    {
+      "name": "reject extra configuration directory",
+      "rejection": "Extra or changed cache-only directory",
+      "status": "passed"
+    },
+    {
+      "name": "reject extra native marker",
+      "rejection": "Warm input bytes, file modes or timestamps changed",
+      "status": "passed"
+    },
+    {
+      "name": "reject extra unrecorded cache file",
+      "rejection": "Warm input bytes, file modes or timestamps changed",
+      "status": "passed"
+    },
+    {
+      "name": "reject changed external bytes",
+      "rejection": "Warm input bytes, file modes or timestamps changed",
+      "status": "passed"
+    },
+    {
+      "name": "reject coordinated cache and mutable file-manifest rewrite",
+      "rejection": "Cache file manifest differs from pinned original",
+      "status": "passed"
+    },
+    {
+      "name": "reject altered file permissions",
+      "rejection": "Warm input bytes, file modes or timestamps changed",
+      "status": "passed"
+    },
+    {
+      "name": "reject altered nanosecond timestamp",
+      "rejection": "Warm input bytes, file modes or timestamps changed",
+      "status": "passed"
+    },
+    {
+      "name": "reject missing original native missing-marker",
+      "rejection": "Warm input bytes, file modes or timestamps changed",
+      "status": "passed"
+    },
+    {
+      "name": "reject coordinated noncache directory and directory-manifest rewrite",
+      "rejection": "",
+      "status": "passed"
+    },
+    {
+      "name": "reject symbolic external input",
+      "path_normalized_for_publication": true,
+      "rejection": "Linked native evidence: tellus/cache/linked-input",
+      "status": "passed"
+    },
+    {
+      "name": "reject restoration over an existing live directory",
+      "rejection": "Warm trial must begin without any live directory",
+      "status": "passed"
+    },
+    {
+      "name": "reject warm verification on the original cold branch",
+      "rejection": "Warm input requires the exact isolated proof branch",
+      "status": "passed"
+    },
+    {
+      "name": "reject warm restoration on the original cold branch",
+      "rejection": "",
+      "status": "passed"
+    },
+    {
+      "name": "reject archive path '../world'",
+      "rejection": "Noncanonical archive path",
+      "status": "passed"
+    },
+    {
+      "name": "reject archive path '/absolute'",
+      "rejection": "Noncanonical archive path",
+      "status": "passed"
+    },
+    {
+      "name": "reject archive path 'tellus/cache/../world'",
+      "rejection": "Noncanonical archive path",
+      "status": "passed"
+    },
+    {
+      "name": "reject archive path 'tellus\\\\cache'",
+      "rejection": "Invalid archive path",
+      "status": "passed"
+    },
+    {
+      "name": "reject archive path 'tellus//cache'",
+      "rejection": "Noncanonical archive path",
+      "status": "passed"
+    },
+    {
+      "name": "reject archive path './cache'",
+      "rejection": "Noncanonical archive path",
+      "status": "passed"
+    },
+    {
+      "name": "reject duplicate JSON keys",
+      "rejection": "Duplicate JSON key: origin",
+      "status": "passed"
+    },
+    {
+      "name": "original cache and manifests remain exact after all controls",
+      "status": "passed"
+    },
+    {
+      "name": "all 3918 production, test and reader inputs remain byte-identical",
+      "status": "passed"
+    },
+    {
+      "name": "workflow stayed fixed throughout validation",
+      "status": "passed"
+    }
+  ],
+  "controls_passed": 30,
+  "elapsed_seconds": 46.82719582199934,
+  "origin": {
+    "archive_bytes": 307898455,
+    "archive_file_bytes": 351441483,
+    "archive_files": 28116,
+    "archive_sha256": "77086ae4a7778e6e0644c19ba74564d0e8e33b1ad1b9810e10eafefe7eee12cb",
+    "artifact_bytes": 318059643,
+    "artifact_id": 16255105429,
+    "artifact_sha256": "fcb4f942258b9b7f8ee33e1e4d4f6af136af822c49d11a6f5e442f2468edcf41",
+    "cache_bytes": 328510030,
+    "cache_directories": 808,
+    "cache_files": 27988,
+    "cache_manifest_sha256": "b11d5f46f90241bac1b6f62e1580c14bf6220e38f7b82155d3717d7276c6d67d",
+    "directory_manifest_sha256": "e5a97f0a11919d975a129b676a4936956e438ebd59fb005f6977352171d662dd",
+    "elevation_missing_markers": 56,
+    "missing_markers": 70,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "run_id": 48232256775,
+    "source": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+    "worldcover_missing_markers": 14
+  },
+  "projection": {
+    "omitted": "Only the host-specific temporary path in the symbolic-link rejection was normalized; no acceptance result or limit was changed.",
+    "original_validation_sha256": "2a823f5857a96f580c8ae0f0b84f44e5069f4af2b62b9b16b4fb96458e06c6c4"
+  },
+  "publication": {
+    "branch": "proof/functional-buildings-warm-cache-20261209",
+    "native_execution_qualified": false,
+    "native_outcome": null,
+    "run_id": 48368346990,
+    "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48368346990",
+    "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+    "source_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+    "status_at_publication_snapshot": "queued"
+  },
+  "schema": 1,
+  "scope": "workflow external-input restoration and rejection controls; no native gameplay execution",
+  "software_count": 3918,
+  "software_sha256": "47f8b05dabaf07e3ec0436e9f947f7717dec7cd6af3f37399506c6dfa02053c6",
+  "source_parent": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+  "status": "passed",
+  "workflow_sha256": "868a631c67216a8c7e5ffc97a6a3f0637e5ae9fc81ae1c838904bed0ccd957f1"
+}

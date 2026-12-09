@@ -1,0 +1,137 @@
+{
+  "archive_integrity": {
+    "complete-natural-run": {
+      "archive": "complete-natural-run.tar.gz",
+      "archive_bytes": 307898455,
+      "archive_sha256": "77086ae4a7778e6e0644c19ba74564d0e8e33b1ad1b9810e10eafefe7eee12cb",
+      "cache_bytes": 328510030,
+      "cache_elevation_missing_markers": 56,
+      "cache_files": 27988,
+      "cache_native_missing_markers_total": 70,
+      "cache_worldcover_missing_v1_markers": 14,
+      "extracted_cache_files": 0,
+      "extracted_file_bytes": 22931453,
+      "extracted_files": 128,
+      "verified_every_file_byte_hash_mode_and_nanosecond_mtime": true,
+      "verified_file_bytes": 351441483,
+      "verified_files": 28116
+    },
+    "residence-native-pair": {
+      "archive": "residence-native-pair.tar.gz",
+      "archive_bytes": 3695249,
+      "archive_sha256": "b8265249217886aaaa863c1cd428b86343808b4e08a2957e586ab8bb1559b5e3",
+      "cache_bytes": 0,
+      "cache_files": 0,
+      "extracted_cache_files": 0,
+      "extracted_file_bytes": 14110657,
+      "extracted_files": 171,
+      "verified_every_file_byte_hash_mode_and_nanosecond_mtime": true,
+      "verified_file_bytes": 14110657,
+      "verified_files": 171
+    }
+  },
+  "natural": {
+    "correctly_rejected_failed_result": true,
+    "elapsed_ms": 1236380,
+    "functional_buildings": {},
+    "independent_reader": "tools/verify_city_construction_native.py",
+    "native_startup_seconds": 1216.959,
+    "original_budget_ms": 1200000,
+    "reader_exit": 1,
+    "reader_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/tools/verify_city_construction_native.py",
+    "rejection": "Missing, failed or stale native construction evidence",
+    "reopen_executed": false,
+    "saved_world_observation": {
+      "businesses": 0,
+      "civilians": 0,
+      "completed_facilities_or_chunks": 0,
+      "day_time": 1,
+      "households": 0,
+      "properties": 0,
+      "time": 1,
+      "world_files": 97
+    },
+    "status": "failed",
+    "successful_fresh_copy": false
+  },
+  "new_native_execution": false,
+  "new_world_or_cache_generated": false,
+  "original_artifact": {
+    "before_after_equal": true,
+    "bytes": 318059643,
+    "id": 16255105429,
+    "sha256": "fcb4f942258b9b7f8ee33e1e4d4f6af136af822c49d11a6f5e442f2468edcf41",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232256775/artifacts/16255105429"
+  },
+  "original_run_id": 48232256775,
+  "original_run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232256775",
+  "projection": {
+    "omitted": "Host-specific absolute paths and complete per-file maps; original artifacts retain the native owners. Marker fields distinguish the 56 elevation and 14 world-cover files.",
+    "original_local_summary_sha256": "45d17f537426257cd913a34553ea845338df9ac00988a1e5ae12be7d8afd1ee8"
+  },
+  "residence": {
+    "independent_reader": "tools/verify_residence_restart.py",
+    "matches_original_hosted_reader_bytes": true,
+    "original_absolute_world_path_resolved_by_temporary_readonly_alias": true,
+    "reader_exit": 0,
+    "reader_output_file": "original-residence-reader.json",
+    "reader_output_sha256": "a7f155d740b9d177a2ae644754f2b632ae8fa54dcf2c8f758c89d54efac2babb",
+    "reader_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/tools/verify_residence_restart.py",
+    "receipt_and_evidence_modified": false,
+    "result": {
+      "automatic_shutdown_of_sleepers": true,
+      "canonical_people": 24,
+      "checkpoint": {
+        "native_barrels": 12,
+        "native_component_papers": 3,
+        "native_owner_files": 20,
+        "native_playerdata": true,
+        "native_released_bed_halves": 48,
+        "native_released_home_tickets": 24,
+        "native_saved_civilian_bodies": 0,
+        "native_v6_rooms": true
+      },
+      "crash_atomicity": false,
+      "households": 12,
+      "money": 1000000,
+      "native_barrels": 12,
+      "native_beds": 24,
+      "natural_generation": false,
+      "new_jvm": true,
+      "normal_saved_stop": true,
+      "prepared": {
+        "compiled_files": 5079,
+        "native_jars": 15,
+        "sha256": "9d7940156dff8d74721630853ed6cdfcad85c8099d5eb3e4a4266fdae7e527a8",
+        "source_files": 3090
+      },
+      "resume": {
+        "native_barrels": 12,
+        "native_component_papers": 3,
+        "native_owner_files": 20,
+        "native_playerdata": true,
+        "native_released_bed_halves": 48,
+        "native_released_home_tickets": 24,
+        "native_saved_civilian_bodies": 0,
+        "native_v6_rooms": true
+      },
+      "run": "d88ae559-2d81-488e-bc3c-f58616231a99",
+      "same_world": true,
+      "source": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+      "stable_native_sleep_ticks_each_phase": 20,
+      "transient_views_retired_each_phase": 24,
+      "walking_journey": false
+    },
+    "status": "passed",
+    "temporary_alias_removed": true
+  },
+  "schema": 1,
+  "scope": "Independent read of original stopped native evidence; no new Minecraft execution.",
+  "software_inputs": {
+    "before_after_unchanged": true,
+    "files": 3918,
+    "sha256": "47f8b05dabaf07e3ec0436e9f947f7717dec7cd6af3f37399506c6dfa02053c6"
+  },
+  "source": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+  "source_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/87f78ac512ac81edf79f664da4c58b2450a2c140"
+}

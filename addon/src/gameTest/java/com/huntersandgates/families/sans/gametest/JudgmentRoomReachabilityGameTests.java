@@ -195,6 +195,10 @@ public final class JudgmentRoomReachabilityGameTests {
                 if(room()==5){colossusWaitTicks++;observeColossus(s,mobs);}
                 return;
             }
+            if(room()==4&&!readinessReported){
+                readinessReported=true;
+                LOGGER.info("JUDGMENT_SOUL_NATIVE actual first readiness: elapsed={}, {}",p.level().getGameTime()-started,readiness());
+            }
             if(room()==3){
                 spaceReadyTicks++;
                 if(spaceFirstReady<0){spaceFirstReady=p.level().getGameTime();LOGGER.info("JUDGMENT_SPACE_NATIVE actual first readiness: {}",readiness());}

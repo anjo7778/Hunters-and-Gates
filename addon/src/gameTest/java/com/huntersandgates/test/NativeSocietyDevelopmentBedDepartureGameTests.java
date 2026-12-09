@@ -93,6 +93,15 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
             if(closed)return;
             if(body==null){
                 body=EntityType.VILLAGER.create(level);h.assertTrue(body!=null,"The native body exists once");body.setPersistenceRequired();
+                // This component starts with an awake native body leaving a
+                // bed. Use the real initial sleep/wake lifecycle before its
+                // sole declared placement; keep ordinary Brain and gravity.
+                body.startSleeping(head);
+                h.assertTrue(body.isSleeping(),"The declared initial body uses the actual native bed lifecycle");
+                body.stopSleeping();
+                h.assertTrue(!body.isSleeping()&&body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.LAST_WOKEN).orElse(-1L)==level.getGameTime(),
+                        "The initial native waking receipt establishes an awake departure without assigning world time or disabling AI");
+                proof.put("initial_native_wake_tick",level.getGameTime());
                 initial=new Vec3(head.getX()+.428492879,head.getY()+.5625,head.getZ()+1.1572221753);
                 body.setPos(initial);previous=initial;started=level.getGameTime();
                 h.assertTrue(level.addFreshEntity(body),"Only initial declared setup places the actual native body");
@@ -178,9 +187,15 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
             }finally{blocker.discard();blocker=null;}
         }
         boolean safe(BlockPos pos)throws ReflectiveOperationException{return (Boolean)safe.invoke(null,level,pos,body);}
-        void observe(String stage){if(body!=null&&trace.size()<202)trace.add(Map.of("stage",stage,"tick",level.getGameTime(),
-                "position",List.of(body.getX(),body.getY(),body.getZ()),"grounded",body.onGround(),"path",path(body.getNavigation().getPath()),
-                "move_wanted",body.getMoveControl().hasWanted(),"wanted",List.of(body.getMoveControl().getWantedX(),body.getMoveControl().getWantedY(),body.getMoveControl().getWantedZ())));}
+        void observe(String stage){if(body!=null&&trace.size()<202){
+            var frame=new LinkedHashMap<String,Object>();frame.put("stage",stage);frame.put("tick",level.getGameTime());frame.put("day_time",level.getDayTime());
+            frame.put("position",List.of(body.getX(),body.getY(),body.getZ()));frame.put("grounded",body.onGround());frame.put("path",path(body.getNavigation().getPath()));
+            frame.put("move_wanted",body.getMoveControl().hasWanted());frame.put("wanted",List.of(body.getMoveControl().getWantedX(),body.getMoveControl().getWantedY(),body.getMoveControl().getWantedZ()));
+            frame.put("sleeping",body.isSleeping());frame.put("pose",body.getPose().name());
+            frame.put("home",body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).map(Object::toString).orElse("none"));
+            frame.put("walk_target",body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).map(w->w.getTarget().currentBlockPosition().toShortString()).orElse("none"));
+            trace.add(frame);
+        }}
         String diagnostic(){return NativeFixtureReadiness.describe(level,chunks,head.getY(),setupStarted)+"/body="+(body==null?"none":body.position())
                 +"/admitted="+admitted+"/walked="+walked+"/largest_step="+largestStep;}
         @Override public void close(){

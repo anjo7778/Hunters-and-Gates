@@ -1,4 +1,4 @@
-# Functional Building finish continuation — 2026-12-09
+# Functional Building finish continuation â€” 2026-12-09
 
 Status: baseline recovery in progress; not accepted, not merge ready.
 
@@ -77,3 +77,14 @@ builds, copied runtime JARs, temporary data, worlds and evidence are on
 through the existing cache. Java21 is the existing Test Studio runtime.
 Original test clocks and assertions are retained. No incomplete native run
 counts as a pass.
+
+
+## Additional finite control provenance before import
+
+The exact bed-departure control from owner commit
+`e236431a1c46a838ae80a6855fc485277b65d2ec` supplies an actual initial native
+sleep/wake receipt before its one declared body placement. This establishes
+the awake departure required by that component, with no clock edit, disabled
+AI, later relocation or changed bound. Its earlier owner-added observations
+retain Brain/home/pose/day data. Only this exact Java control file is imported
+from that source; its freight/economy changes are outside this integration.

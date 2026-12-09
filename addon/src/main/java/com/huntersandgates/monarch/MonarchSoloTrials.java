@@ -213,7 +213,7 @@ public final class MonarchSoloTrials {
             data.update(state,state.transition(visit.instance(),visit.status(),Status.RETURNING,committed));state=data.state();visit=state.visits().get(visit.instance());
         }
         if(!actor.isAlive()&&actor.isDeadOrDying()){
-            if(actor instanceof HunterEntity hunter)com.huntersandgates.society.NativeSocietyMonarchAccess.holdSolo(hunter,visit.instance(),false);
+            if(actor instanceof HunterEntity hunter&&!com.huntersandgates.society.NativeSocietyMonarchAccess.releaseSolo(hunter,visit.holder(),visit.instance()))return;
             state=data.state();data.update(state,state.transition(visit.instance(),Status.RETURNING,Status.CLOSED,visit.victory()));
             retireNativeInstance(server,visit);server.overworld().getDataStorage().save();return;
         }
@@ -237,7 +237,7 @@ public final class MonarchSoloTrials {
         }
         if(returned instanceof HunterEntity hunter){
             if(rescued)com.huntersandgates.society.NativeSocietyMonarchAccess.checkpointSafeReturn(hunter);
-            com.huntersandgates.society.NativeSocietyMonarchAccess.holdSolo(hunter,visit.instance(),false);
+            if(!com.huntersandgates.society.NativeSocietyMonarchAccess.releaseSolo(hunter,visit.holder(),visit.instance()))return;
         }
         if(rescued&&returned instanceof ServerPlayer player)player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                 "Your return point was unsafe. You returned near world spawn."));

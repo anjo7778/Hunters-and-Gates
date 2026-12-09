@@ -138,7 +138,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                     new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.TRANSCENDENT)));
             PowerPolicyServer.update(server,PowerPolicyServer.revision(server),new PowerPolicy(families,original.playerPools(),original.npcPools(),original.npcMastery(),original.playerStart(),
                     new MonarchRules(MonarchRules.Mode.LIVING_WORLD,false,0)));
-            String role=switch(monarch){case "iron_body"->"Tanker";default->"Fighter";};
+            String role=switch(monarch){case "iron_body","creation","evolution"->"Tanker";default->"Fighter";};
             // Native personality, skill selection and awakening investment derive from this
             // stable test-character ID. Re-running a case must not silently test another build.
             var characterId=java.util.UUID.nameUUIDFromBytes(("huntersgates:solo_fixture:"+monarch+":"+completeJourney).getBytes(java.nio.charset.StandardCharsets.UTF_8));
@@ -177,7 +177,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 var commerce=SocietyServices.state(server).commerce();
                 var field=com.huntersandgates.society.commerce.CommerceState.class.getDeclaredField("lots");field.setAccessible(true);
                 @SuppressWarnings("unchecked") var lots=(java.util.Map<java.util.UUID,com.huntersandgates.society.commerce.CommerceState.Lot>)field.get(commerce);
-                for(String id:java.util.List.of("huntersgates:regeneration_ring","huntersgates:lifeweaver_pendant",
+                for(String id:java.util.List.of("huntersgates:regeneration_ring","huntersgates:lifeweaver_pendant","huntersgates:mana_heart",
                         "huntersgates:aetherium_vanguard_helmet","huntersgates:aetherium_vanguard_chestplate",
                         "huntersgates:aetherium_vanguard_leggings","huntersgates:aetherium_vanguard_boots")){
                     var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));

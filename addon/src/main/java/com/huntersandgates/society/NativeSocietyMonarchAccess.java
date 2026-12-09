@@ -91,6 +91,29 @@ public final class NativeSocietyMonarchAccess {
         }
         var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
     }
+    /** Release by the saved original owner even after the active presence has died.
+     * Unknown or changed reservations remain untouched for recovery; no profile is recreated. */
+    public static boolean releaseSolo(HunterEntity hunter,com.huntersandgates.policy.PowerHolder holder,UUID instance){
+        if(hunter==null||hunter.getServer()==null||!hunter.getServer().isSameThread()||holder==null||!holder.npc())return false;
+        var journal=com.huntersandgates.monarch.MonarchSoloTrialSavedData.get(hunter.getServer());
+        var visit=journal.state().visits().get(instance);
+        if(!journal.healthy()||visit==null||!visit.holder().equals(holder)||!visit.body().equals(hunter.getUUID()))return false;
+        var data=cachedOwner(hunter.getServer());if(data==null)return false;
+        var profile=data.getHunterProfile(holder.id());
+        if(profile!=null){
+            if(!((Object)profile instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier carrier))return false;
+            var tag=carrier.hg$getSoloTrial();
+            if(tag!=null){
+                if(!(tag instanceof CompoundTag saved)||!saved.hasUUID("instance")||!instance.equals(saved.getUUID("instance"))
+                        ||!saved.hasUUID("body")||!hunter.getUUID().equals(saved.getUUID("body")))return false;
+                carrier.hg$setSoloTrial(null);data.setDirty();
+            }
+        }
+        var physical=hunter.getPersistentData();
+        if(physical.hasUUID("huntersgates_solo_trial")&&instance.equals(physical.getUUID("huntersgates_solo_trial")))
+            physical.remove("huntersgates_solo_trial");
+        return true;
+    }
     public static void checkpointSolo(HunterEntity hunter){
         var profile=profile(hunter);if(profile==null||!soloHeld(profile))return;
         double x=profile.presenceX,y=profile.presenceY,z=profile.presenceZ;float yaw=profile.presenceYaw;

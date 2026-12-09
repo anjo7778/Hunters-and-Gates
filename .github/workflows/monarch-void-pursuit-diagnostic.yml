@@ -85,9 +85,17 @@ jobs:
         run: |
           python - <<'PY'
           import xml.etree.ElementTree as E
+          from collections import Counter
           report=E.parse('addon/build/gametest-without-society/gametest-results.xml')
           names=[c.get('name') for c in report.iter('testcase')]
-          assert len(names)>=633 and len(names)==len(set(names))
+          # Native XML uses the template as classname and loses the owning
+          # family class. Eleven separately registered family journeys therefore
+          # share two method labels. Reject every other repeated label, and
+          # require all eleven original family cases rather than deduplicating.
+          counts=Counter(names)
+          expected_repeats={'allsixstagesareearnedthroughauthorednativeoutcomes':8,
+              'allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows':3}
+          assert len(names)>=633 and {name:n for name,n in counts.items() if n>1}==expected_repeats
           assert {'allsevengenericplayertrialsadmitonlytheiroriginalplayerandpreserveresources','nativejobtrialrejectspartydamageandforgedattemptownership'}<=set(names)
           assert not any(list(report.iter(k)) for k in ('failure','error','skipped','disabled'))
           print('Verified full Society-absent native cases:',len(names))

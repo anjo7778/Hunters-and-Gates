@@ -52,6 +52,7 @@ final class RenderedMunicipalCommissioning {
     private long refillEntry=-1,refillDeadline,refillWallStart,refillJobsTick=-1,refillEligibleTick=-1;
     private List<CityLifeState.RepairJob> originalRefills=List.of();
     private List<Map<String,Object>> originalRefillIdentities=List.of();
+    private List<String> originalRefillIds=List.of();
     private final List<Map<String,Object>> refillProgress=new ArrayList<>();
 
     RenderedMunicipalCommissioning(BooleanSupplier active,BiConsumer<ServerPlayer,ChunkPos> explore){this.active=active;this.explore=explore;}
@@ -136,6 +137,7 @@ final class RenderedMunicipalCommissioning {
             require(originalRefills.size()<=MunicipalWaterFixtures.OPERATING_CISTERNS,"Original refill job observation is unbounded");
             if(!originalRefills.isEmpty()){
                 originalRefillIdentities=originalRefills.stream().map(RenderedMunicipalCommissioning::repairIdentity).toList();refillJobsTick=tick;jobsJustLatched=true;
+                originalRefillIds=originalRefills.stream().map(job->job.id().toString()).toList();
             }
         }
         for(var job:originalRefills)require(state.repairs().stream().anyMatch(current->current==job),"Original pending refill owner was replaced");
@@ -146,7 +148,7 @@ final class RenderedMunicipalCommissioning {
             require(refillProgress.size()<1203,"Original native refill schedule observation bound exceeded");
             var row=new LinkedHashMap<String,Object>();row.put("game_tick",tick);row.put("day_tick",level.getDayTime());row.put("cycle",cycle);
             row.putAll(nativeSchedule(player));row.put("entry_tick",refillEntry);row.put("deadline_tick",refillDeadline);
-            row.put("wall_elapsed_millis",(now-refillWallStart)/1_000_000L);row.put("jobs",originalRefillIdentities);
+            row.put("wall_elapsed_millis",(now-refillWallStart)/1_000_000L);row.put("job_ids",originalRefillIds);
             refillProgress.add(Map.copyOf(row));
         }
         if(eligible)refillEligibleTick=tick;publish();
@@ -416,7 +418,7 @@ final class RenderedMunicipalCommissioning {
         result.put("observer_anchor_requests",observerAnchorRequests);
         result.put("observer_follow",followDiagnostic);
         result.put("observer_meter_requests",observerMeterRequests);result.put("observer_supply",supplyDiagnostic);
-        var schedule=new LinkedHashMap<String,Object>();schedule.put("policy","native_society_refill_eligibility_v1");schedule.put("native_cycle_ticks",SOCIETY_CYCLE_TICKS);
+        var schedule=new LinkedHashMap<String,Object>();schedule.put("policy","native_society_refill_eligibility_v2");schedule.put("native_cycle_ticks",SOCIETY_CYCLE_TICKS);
         schedule.put("stall_timeout_millis",240_000);schedule.put("entry_tick",refillEntry);schedule.put("deadline_tick",refillDeadline);
         schedule.put("first_jobs_tick",refillJobsTick);schedule.put("original_jobs",originalRefillIdentities);schedule.put("eligible_tick",refillEligibleTick);
         schedule.put("progress",List.copyOf(refillProgress));result.put("refill_schedule",Map.copyOf(schedule));

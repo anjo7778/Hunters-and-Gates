@@ -64,6 +64,7 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
         Map<ServerLevel,Object> activeRoads;Object previousRoads;
         TestHunters observer;Villager body;Vec3 previousPosition;
         long cycleWaitStarted=-1,started=-1,repaired=-1,initialPayrollCycle=-1;
+        long initialLastSimulationTick=-1,initialCycleRemaining=-1;
         long originalAccountGold,originalGold,originalExternalInflow,originalExternalOutflow,originalTransportSettlement;
         long treasury,supplierValue,allStockValue,sales;
         double walked,largestStep;int roadSamples;
@@ -193,7 +194,19 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
                         &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(level.getServer())&&society.data.isWorldAgeInitialized(),
                 NATIVE_CYCLE_TICKS+JOURNEY_TICKS+121,
                 ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);}
+        long cycleRemaining(){
+            long now=level.getGameTime(),last=society.data.getLastSimulationTick();
+            return last<0||last>now?0:Math.max(0,NATIVE_CYCLE_TICKS-(now-last));
+        }
         void publish()throws ReflectiveOperationException{
+            // Freshly observed damage matures on the next actual native cycle.
+            // Check that original movement/service window before publishing
+            // duty or settling its initial wage; do not add another wait.
+            initialLastSimulationTick=society.data.getLastSimulationTick();initialCycleRemaining=cycleRemaining();
+            if(initialCycleRemaining<=JOURNEY_TICKS+120)
+                com.mojang.logging.LogUtils.getLogger().error("HG_EQUIPMENT_JOURNEY_INITIAL_CYCLE_WINDOW {}",diagnostics());
+            helper.assertTrue(initialCycleRemaining>JOURNEY_TICKS+120,
+                    "Original damage maturity leaves the complete existing movement/service window inside its next native Society cycle");
             field(worker,"routine",CityLifeState.Routine.WORKING);field(worker,"lastRoutineSlot",level.getGameTime()/6_000);
             // This authored WALK scenario declares its initial fare budget only
             // after settling the employee's real current-cycle wage. Declaring
@@ -366,9 +379,14 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
             row.put("trip",worker==null||worker.trip()==null?"":worker.trip().toString());row.put("location",worker==null?"":worker.location());
             row.put("treasury",state.publicBalance(0));row.put("sales",company==null?0:company.totalSales());row.put("company_cash",company==null?0:company.cash());
             row.put("worker_gold",worker==null?0:worker.gold());row.put("company_wages",company==null?0:company.totalWages());row.put("initial_payroll_cycle",initialPayrollCycle);
+            row.put("initial_last_simulation_tick",initialLastSimulationTick);row.put("initial_cycle_remaining",initialCycleRemaining);
+            row.put("last_simulation_tick",society.data.getLastSimulationTick());row.put("cycle_remaining",cycleRemaining());
             row.put("source_barrels",count(sourceStock,Items.BARREL));row.put("source_furnaces",count(sourceStock,Items.FURNACE));trace.add(row);
         }
         private String diagnostics(){return "body="+(body==null?"none":body.position())+"/job="+(job==null?"none":job.cursor()+"/"+job.restored())
+                +"/startedTick="+started+"/tick="+level.getGameTime()+"/initialCycle="+initialPayrollCycle+"/cycle="+CityLifeService.cycle(level.getServer())
+                +"/initialLastSimulationTick="+initialLastSimulationTick+"/initialCycleRemaining="+initialCycleRemaining
+                +"/lastSimulationTick="+society.data.getLastSimulationTick()+"/cycleRemaining="+cycleRemaining()
                 +"/cargo="+(job==null?"none":job.repairCargo())+"/walked="+walked+"/recent="+trace.subList(Math.max(0,trace.size()-3),trace.size());}
         @Override public void close(){
             if(closed)return;closed=true;

@@ -1,12 +1,15 @@
 """Synthetic independent-reader controls only; never native acceptance evidence."""
 from copy import deepcopy
+import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from uuid import UUID
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_municipal_commissioning as gate
+from verify_city_smoke import _invalid_constant, _read_file, _unique_object
 
 
 def synthetic():
@@ -74,7 +77,7 @@ def synthetic():
                                   "last_simulation_tick": 24000 if tick == 24000 else 0, "initial_world_day": 0,
                                   "do_daylight_cycle": False, "mob_griefing": True,
                                   "world_age_initialized": True, "entry_tick": 140, "deadline_tick": 24140,
-                                  "wall_elapsed_millis": (tick - 140) * 50, "jobs": [] if tick == 140 else [deepcopy(pending_refill)]})
+                                  "wall_elapsed_millis": (tick - 140) * 50, "job_ids": [] if tick == 140 else [pending_refill["id"]]})
     burn["furnaces"][0].update(lit=True, burn_time=1500, cook_time=100)
     burn["generation"].update(burning_mask=1, active_mask=1)
     filled["clean"][0] = 3
@@ -99,7 +102,7 @@ def synthetic():
     commissioning = {"schema": 1, "policy": gate.POLICY, "infrastructure": "a" * 64, "source": source, "supplier": supplier,
                      "shop": shop, "hospital": hospital, "residences": [home], "original_residents": [operator],
                      "original_operators": [operator], "entry": initial, "latest": latest,
-                     "refill_schedule": {"policy": "native_society_refill_eligibility_v1", "native_cycle_ticks": 24000,
+                     "refill_schedule": {"policy": "native_society_refill_eligibility_v2", "native_cycle_ticks": 24000,
                                          "stall_timeout_millis": 240000, "entry_tick": 140, "deadline_tick": 24140,
                                          "first_jobs_tick": 160, "eligible_tick": 24000, "original_jobs": [deepcopy(pending_refill)],
                                          "progress": schedule_progress},
@@ -127,6 +130,41 @@ def synthetic():
             "canonical_sha256": "d" * 64, "normalization": "exact_authored_v5_residential_lit_only", "lamp_state_history": history}
     return {"status": "passed", "error": None, "world": {"identities": {"facilities": "a" * 64}},
             "municipal_commissioning": commissioning, "services": {"purchased_property": residence["id"]}, "facilities": {residence["id"]: scan}}
+
+
+def synthetic_full_refill_window():
+    """Maximum accepted parser envelope, not a claimed native sampling trace."""
+    def shift(value):
+        if type(value) is dict:
+            return {key: item + 100 if key in {"last_simulation_tick", "settling_since"}
+                    or key == "game_tick" and item >= 24000 else shift(item) for key, item in value.items()}
+        if type(value) is list:
+            return [shift(item) for item in value]
+        return value
+    # Keep the existing custody, service and lamp observations after eligibility,
+    # while placing a full native cycle between the entry and final sample.
+    result = shift(synthetic())
+    value = result["municipal_commissioning"]
+    schedule = value["refill_schedule"]
+    original = schedule["original_jobs"][0]
+    jobs = []
+    for index, x in enumerate((8, 10, 12, 14, 22), 4):
+        job = deepcopy(original)
+        job["id"] = str(UUID(int=index))
+        job["blocks"][0]["position"][0] = x
+        jobs.append(job)
+    start, first_jobs, deadline = 100, 110, 24100
+    # The reader permits 1,203 samples; this exercises that exact bound without
+    # claiming that every accepted sample spacing is produced by the live loop.
+    ticks = sorted([*range(start, deadline + 1, 20), 110, 130])
+    schedule.update(entry_tick=start, deadline_tick=deadline, first_jobs_tick=first_jobs,
+                    eligible_tick=deadline, original_jobs=jobs, progress=[
+        {"game_tick": tick, "day_tick": 0, "cycle": 2 if tick == deadline else 1,
+         "last_simulation_tick": deadline if tick == deadline else start, "initial_world_day": 0,
+         "do_daylight_cycle": False, "mob_griefing": True, "world_age_initialized": True,
+         "entry_tick": start, "deadline_tick": deadline, "wall_elapsed_millis": (tick - start) * 50,
+         "job_ids": [job["id"] for job in jobs] if tick >= first_jobs else []} for tick in ticks])
+    return result
 
 
 class MunicipalCommissioningControls(unittest.TestCase):
@@ -198,7 +236,97 @@ class MunicipalCommissioningControls(unittest.TestCase):
         self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["original_jobs"][0].update(facility="f/0/1/government/0"))
 
     def test_refill_pending_identity_cannot_change_during_wait(self):
-        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][-1]["jobs"][0].update(id=str(UUID(int=99))))
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][-1]["job_ids"].__setitem__(0, str(UUID(int=99))))
+
+    def test_refill_references_bind_every_original_in_recorded_order(self):
+        result = synthetic_full_refill_window()
+        self.assertEqual(gate.validate(result)["paid_municipal_services"], 2)
+        refs = result["municipal_commissioning"]["refill_schedule"]["progress"][-1]["job_ids"]
+        for bad in (refs[:-1], [*refs[:-1], refs[0]], list(reversed(refs)),
+                    [str(UUID(int=99)), *refs[1:]], {"ids": refs}):
+            with self.subTest(refs=bad):
+                changed = deepcopy(result)
+                changed["municipal_commissioning"]["refill_schedule"]["progress"][-1]["job_ids"] = bad
+                with self.assertRaisesRegex(ValueError, "pending job references changed"):
+                    gate.validate(changed)
+
+    def test_refill_references_cannot_be_omitted(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][1].pop("job_ids"))
+
+    def test_refill_references_cannot_appear_before_original_latch(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][0].update(job_ids=[str(UUID(int=4))]))
+
+    def test_refill_references_cannot_disappear_after_original_latch(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][1].update(job_ids=[]))
+
+    def test_refill_v2_rejects_inline_and_mixed_identity_rows(self):
+        for index, remove_refs in ((0, False), (1, False), (1, True)):
+            with self.subTest(index=index, remove_refs=remove_refs):
+                result = synthetic()
+                schedule = result["municipal_commissioning"]["refill_schedule"]
+                row = schedule["progress"][index]
+                row["jobs"] = deepcopy(schedule["original_jobs"]) if index else []
+                if remove_refs:
+                    row.pop("job_ids")
+                with self.assertRaisesRegex(ValueError, "mixed inline identities"):
+                    gate.validate(result)
+
+    def test_refill_legacy_inline_policy_does_not_qualify_as_v2(self):
+        result = synthetic()
+        schedule = result["municipal_commissioning"]["refill_schedule"]
+        schedule["policy"] = "native_society_refill_eligibility_v1"
+        for row in schedule["progress"]:
+            row["jobs"] = deepcopy(schedule["original_jobs"]) if row.pop("job_ids") else []
+        with self.assertRaisesRegex(ValueError, "Original native refill cadence"):
+            gate.validate(result)
+
+    def test_maximum_refill_window_fits_unchanged_full_report_file_budget(self):
+        # All inputs remain synthetic metadata controls, never framebuffer or
+        # generated-world acceptance evidence. Include the whole current report.
+        from test_modern_evidence import SOURCE, synthetic_report
+        from test_modern_journeys import synthetic as synthetic_journeys
+        import verify_modern_journeys as journeys
+        result = synthetic_report()
+        municipal, travel = synthetic_full_refill_window(), synthetic_journeys()
+        result.update(fixture="modern_complete", fixture_total_limit_millis=4_500_000,
+                      municipal_commissioning=municipal["municipal_commissioning"],
+                      journeys=travel["journeys"], native_journey_observations=travel["native_journey_observations"])
+        result["municipal_commissioning"]["infrastructure"] = result["world"]["identities"]["facilities"]
+        result["services"].update(travel["services"])
+        result["reload"]["native_fleet"] = result["services"]["native_fleet_saved"][:]
+        residence = result["services"]["purchased_property"]
+        scan = result["facilities"][residence]
+        scan.update(municipal["facilities"][residence])
+        bounds = scan["bounds"]
+        scan["chunks"] = (bounds[3] // 16 - bounds[0] // 16 + 1) * (bounds[5] // 16 - bounds[2] // 16 + 1)
+        schedule = result["municipal_commissioning"]["refill_schedule"]
+        self.assertEqual(len(schedule["original_jobs"]), 5)
+        self.assertEqual(len(schedule["progress"]), 1203)
+        self.assertEqual(schedule["eligible_tick"] - schedule["entry_tick"], 24000)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "result.json"
+            path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+            parsed = json.loads(_read_file(path, 64, 2_000_000), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+            self.assertEqual(journeys.foundation.validate(parsed, SOURCE, 9)["facilities"], 8)
+            self.assertEqual(gate.validate(parsed)["paid_municipal_services"], 2)
+            self.assertEqual(journeys.validate_journeys(parsed)["passenger_journeys"], 7)
+            # Show that the previous repeated-record encoding overflows this
+            # same report boundary, rather than testing only a nested object.
+            for row in schedule["progress"]:
+                row["jobs"] = schedule["original_jobs"] if row.pop("job_ids") else []
+            path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid evidence file size"):
+                _read_file(path, 64, 2_000_000)
+
+    def test_maximum_refill_sample_limit_remains_unchanged(self):
+        result = synthetic_full_refill_window()
+        progress = result["municipal_commissioning"]["refill_schedule"]["progress"]
+        extra = deepcopy(progress[5])
+        extra.update(game_tick=150, wall_elapsed_millis=2500)
+        progress.append(extra)
+        progress.sort(key=lambda row: row["game_tick"])
+        with self.assertRaisesRegex(ValueError, "Native refill progress is absent or unbounded"):
+            gate.validate(result)
 
     def test_refill_can_only_fill_exact_original_cistern(self):
         self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["original_jobs"][0]["blocks"][0].update(position=[9, 72, 16]))
@@ -212,7 +340,7 @@ class MunicipalCommissioningControls(unittest.TestCase):
     def test_missing_pending_jobs_do_not_delay_frozen_entry(self):
         result = synthetic()
         schedule = result["municipal_commissioning"]["refill_schedule"]
-        self.assertEqual(schedule["progress"][0]["jobs"], [])
+        self.assertEqual(schedule["progress"][0]["job_ids"], [])
         self.assertGreater(schedule["first_jobs_tick"], schedule["entry_tick"])
         self.assertEqual(gate.validate(result)["paid_municipal_services"], 2)
 

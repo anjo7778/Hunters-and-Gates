@@ -168,7 +168,7 @@ def native_carrier(observation, identity):
 
 def refill_schedule(value, cohort, entry, latest):
     schedule = mapping(value.get("refill_schedule"), "Original native refill eligibility observation")
-    require(schedule.get("policy") == "native_society_refill_eligibility_v1"
+    require(schedule.get("policy") == "native_society_refill_eligibility_v2"
             and schedule.get("native_cycle_ticks") == 24000 and schedule.get("stall_timeout_millis") == 240000,
             "Original native refill cadence or wall stall limit changed.")
     start = integer(schedule.get("entry_tick"), entry["game_tick"], latest["game_tick"], "Actual first refill schedule sample")
@@ -194,6 +194,7 @@ def refill_schedule(value, cohort, entry, latest):
         require(point in cisterns and point not in cells and block.get("block") == "minecraft:water_cauldron"
                 and block.get("properties") == {"level": "3"}, "Refill moved outside its original authored clean cistern.")
         cells.add(point)
+    job_ids = [job["id"] for job in jobs]
     progress = schedule.get("progress")
     require(type(progress) is list and 1 <= len(progress) <= 1203, "Native refill progress is absent or unbounded.")
     require(progress[0].get("game_tick") == start and progress[0].get("wall_elapsed_millis") == 0
@@ -218,9 +219,10 @@ def refill_schedule(value, cohort, entry, latest):
             require(last - previous["last_simulation_tick"] >= 24000 * (cycle - previous["cycle"])
                     and last >= previous["game_tick"], "Refill maturity bypassed the original native Society cadence.")
         if index:
-            require(tick > previous["game_tick"] or sample.get("jobs") != previous.get("jobs"), "Duplicate native progress refreshed a stall timer.")
-        present = sample.get("jobs")
-        require(present == (jobs if tick >= first_jobs else []), "Original pending job identities changed during native waiting.")
+            require(tick > previous["game_tick"] or sample.get("job_ids") != previous.get("job_ids"), "Duplicate native progress refreshed a stall timer.")
+        present = sample.get("job_ids")
+        require("jobs" not in sample and type(present) is list and present == (job_ids if tick >= first_jobs else []),
+                "Original pending job references changed during native waiting or mixed inline identities.")
         if present and not latched:
             require(tick == first_jobs and all(job["observed_cycle"] <= cycle for job in jobs), "Pending job observation was backdated or belongs to a future cycle.")
             latched = True

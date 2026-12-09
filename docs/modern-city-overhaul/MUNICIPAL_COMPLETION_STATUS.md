@@ -97,6 +97,17 @@ two original consumers' power and water fixtures. Attempts use the existing
 have live service in the same fresh observation after exploration. The paid
 counter checks and original physical witnesses remain unchanged.
 
+The refill schedule report now uses nested policy
+`native_society_refill_eligibility_v2`: complete immutable job identities and
+cistern records appear once, and each native progress row carries their exact
+ordered IDs. The independent reader rejects missing, changed, duplicated,
+reordered, premature or disappearing references, and rejects legacy or mixed
+inline encoding. Native owner identity, cadence, custody and payment checks
+remain intact. A complete synthetic maximum-window report with five jobs and
+1,203 samples occupies 1,136,966 pretty-printed bytes, within the unchanged
+2,000,000-byte file limit; repeating the full records produces 4,149,175 bytes
+and fails that same reader. These are parser controls, not rendered evidence.
+
 ### Native loading for active districts
 
 The generated source, workshop and hospital have a separate availability issue:
@@ -210,6 +221,24 @@ the wallet during work or changes production route selection. Every observed
 journey tick must remain inside that actual initial paid cycle. All original
 walking, custody, payment, conservation and native movement checks remain.
 
+The later complete native run exposed a different initial timing assumption:
+the local plant journey began at game tick 456,000, then the observed Society
+cycle changed from 21 to 22 within its first 200 ticks. Its actual wage ledger
+recorded 90 while the unchanged one-cycle assertion required 45. Society's
+24,000-tick cycle is anchored to its own last simulation tick; the 6,000-tick
+routine boundary does not guarantee that payroll stays in one cycle.
+
+Initial admission now also requires the entire original gameplay window to fit
+before `lastSimulationTick + 24,000`. The local plant retains 1,200 gameplay
+ticks; the presence components retain their original 1,200, 60 and 120 ticks.
+Each records its initial native cycle/phase and asserts that cycle throughout.
+These are read-only checks inside the existing thirty-second readiness bound;
+no gameplay window, wage assertion, clock or payroll behavior is changed.
+The equipment fixture deliberately waits for damage maturity on a later native
+cycle. Its initial publication instead checks that the existing 2,520-tick
+movement/service allowance fits that newly observed cycle, without adding a
+wait or extending its original total deadline.
+
 ### Finite-supply boundary
 
 Source review also identifies a finite-allocation risk that the generated replay
@@ -226,7 +255,7 @@ and no stock is seeded or regenerated to conceal that boundary.
 
 Production, client and GameTest compilation has passed under the full city and
 transport profile. The latest client compilation includes the actual world-rule
-observations and bounded meter exploration. All 46 commissioning-reader, 15 complete-inventory, 31 modern-journey
+observations and bounded meter exploration. All 54 commissioning-reader, 15 complete-inventory, 31 modern-journey
 and 21 restart-reader controls pass; the existing five separate-JVM watchdog checks
 also pass. These reader controls
 are evidence-parser checks, not Minecraft gameplay.
@@ -242,7 +271,9 @@ a second fresh `cleanTest :build compileClientTestJava --no-build-cache` passed
 on the full city-and-transport profile. It again executed all 1,067 JUnit cases
 in 257 suites with zero failures/errors/skips, exited zero in 45.26 seconds, and
 retained identical hashes for all 3,635 source/build inputs throughout execution.
-This is the current full-build result; native and rendered gates remain distinct.
+This build includes the final production corrections. The subsequent compact
+report and initial-cycle fixture edits have their separate checks below; native
+and rendered gates remain distinct.
 
 The first fresh scoped native run executed exactly four cases: the two new
 priority cases passed and the two journey cases failed for the observed reasons
@@ -270,7 +301,7 @@ clocks. Native release is checked within a bounded wait; that observation alone
 does not distinguish explicit removal from the native ticket timeout.
 This successful run predates the added distant-worker presence correction.
 
-The final scoped diagnostic executed twelve exact native cases and passed all
+A scoped diagnostic executed twelve exact native cases and passed all
 twelve with zero failures/errors/skips. It includes the previous eight, three
 distant-presence/retirement controls, and the unchanged occupied-furnace material
 return control. Preparation and native exits were zero; native execution took
@@ -299,10 +330,64 @@ starting stance. Their source, native worlds, logs and original XML are retained
 No result was relabeled, no gameplay clock was advanced, and no assertion or
 deadline was relaxed to obtain the successful fresh result.
 
+### Complete present-profile run at `a311a877`
+
+The committed full gate at `a311a87716b050d601e24a9831716226c13add66`, tree
+`7203795ba6495c30da905d0211095325249881f4`, completed its exact 1,285-case
+inventory within the original deadline: 1,283 passed and two failed, with zero
+errors/skips or missing/extra cases. Preparation exited zero in 13.27 seconds;
+the native JVM exited two in 1,381.65 seconds without timeout. Source, compiled
+inventory, runtime pins, all launcher files, original/copied XML and native
+write timestamps were independently checked before any later source edit.
+This is a complete failed run, not an acceptance pass. Original XML SHA-256:
+`a940137bd68734a3967d149072033000221fe56e849f6511eb0d197f3eee5522`.
+
+The municipal failure was the local plant's combined fee/one-wage assertion;
+the recorded native-cycle transition and 90-gold wages motivated the initial
+window correction above. The log does not contain every final financial operand,
+so no complete reconstruction of each compound term is claimed. The other failure,
+`firstcertificaterequiresrealpaidcombatandpersistsafterdismissal`, requires the
+same live Colossus throughout its existing challenge. Immediately preceding logs
+show the test player killed by a native Society hunter. That is evidence of
+outside combat during the fixture, without proving its complete causal chain.
+No unrelated power behavior or test has been modified by this continuation.
+
+The original full-run world and compiled GameTest classes are retained separately.
+Subsequent fixture timing and compact-report edits require their own validation;
+they do not change or relabel this source-specific result.
+
+### Follow-up cycle-window and report checks
+
+After the cycle-window and compact-report edits, full city-and-transport client
+and GameTest compilation exited zero in 16.59 seconds, with all 3,635 source/build
+inputs unchanged. The 54 commissioning, 15 complete-inventory, 31 journey and
+21 restart-reader controls passed again: 121 controls in total.
+
+A fresh twelve-case diagnostic then passed the same exact case multiset with
+zero failures/errors/skips. Preparation exited zero in 11.21 seconds; native
+execution exited zero in 106.63 seconds without timeout. All 3,520 native source
+inputs, 5,099 compiled inputs, six launch files and fifteen pinned runtime JARs
+matched their retained hashes. Original/copied XML bytes and the native write
+interval were independently checked. Original XML SHA-256:
+`86a1d3fcafcf0dd6b20bb71cd06dc0888717dde0c59639c287f6af14665522e1`.
+
+The local plant started at tick 99 with `lastSimulationTick=98`, cycle one, and
+23,999 ticks remaining in that cycle. Its unchanged final exact-money assertion
+passed with one 45-gold wage. The departure component's eight-tick boundary wait
+and twenty-tick refill both remained within its original 120-tick work window.
+The equipment case observed damage in cycle one, waited for actual cycle two,
+then published at tick 24,099 with `lastSimulationTick=24,098`. It reopened both
+original shells at tick 24,821, with the same one-wage checkpoint and 16 in sales.
+Thus its new initial-phase check retained the original native maturity wait.
+
+This diagnostic validates those twelve authored components only. It does not
+qualify the complete current-source inventory, restart, absence or generated-world
+client gates, and it does not turn the failed `a311a877` run into a pass.
+
 The original generated artifact also establishes a separate production loading
 problem. Its plant furnace is at `(304,72,97)`, supplier locker at
-`(422,72,-196)`, and hospital entrance at `(319,72,-56)`. The 293-block separation
-to the supplier and 153-block separation to the hospital cannot retain native
+`(422,72,-196)`, and hospital entrance at `(319,72,-56)`. The 293-block Z-axis
+gap to the supplier and 153-block Z-axis gap to the hospital cannot retain native
 plant ticking at the existing five-chunk simulation distance. The cold artifact
 records the actual furnaces as loaded but not ticking. Plant admission, source
 mining authorization and generation all correctly require actual native machine

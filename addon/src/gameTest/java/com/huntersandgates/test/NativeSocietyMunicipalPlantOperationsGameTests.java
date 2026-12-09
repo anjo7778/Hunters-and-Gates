@@ -219,9 +219,10 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
     }
 
     private static final class Journey {
-        private static final int GAMEPLAY_TICKS=1_200,ROUTINE_SLOT_TICKS=6_000;
+        private static final int GAMEPLAY_TICKS=1_200,ROUTINE_SLOT_TICKS=6_000,NATIVE_CYCLE_TICKS=24_000;
         final GameTestHelper helper;final PlantFixture f;
         long started=-1,treasury,total,workerGold,companyCash,sales,wages,declaredSlot;Vec3 previous;double walked,largestStep;
+        long initialCycle=-1,initialLastSimulationTick=-1,initialCycleRemaining=-1;
         boolean firstFilterCompleted;
         final EnumSet<MunicipalPlantCustody.Work> carried=EnumSet.noneOf(MunicipalPlantCustody.Work.class);
         final Set<MunicipalPlantCustody.Job> deliveries=Collections.newSetFromMap(new IdentityHashMap<>());
@@ -230,16 +231,22 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         void start(){NativeFixtureReadiness.run(helper,"finite_plant_operator_walk",
                 ()->NativeFixtureReadiness.ready(f.level,f.chunks,81)
                         &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(f.level.getServer())
-                        &&f.utilities.original.data.isWorldAgeInitialized()&&slotRemaining()>GAMEPLAY_TICKS,GAMEPLAY_TICKS,
+                        &&f.utilities.original.data.isWorldAgeInitialized()&&slotRemaining()>GAMEPLAY_TICKS
+                        &&cycleRemaining()>GAMEPLAY_TICKS,GAMEPLAY_TICKS,
                 ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},f::close,
                 this::diagnostic);}
         // This component declares an initial on-duty engineer at the plant,
         // without an inter-property commute fixture. Admit that publication
         // after the original bootstrap initializes payroll's native cycle and
-        // its unchanged local-work window fits in the observed native routine
-        // slot. Waiting remains inside the original 30-second
+        // its unchanged local-work window fits in both the observed routine
+        // slot and the actual native Society cycle. Their boundaries need not
+        // align. Waiting remains inside the original 30-second
         // readiness bound and setup backstop; no clock or active duty is reset.
         long slotRemaining(){return ROUTINE_SLOT_TICKS-Math.floorMod(f.level.getGameTime(),ROUTINE_SLOT_TICKS);}
+        long cycleRemaining(){
+            long now=f.level.getGameTime(),last=f.utilities.original.data.getLastSimulationTick();
+            return last<0||last>now?0:Math.max(0,NATIVE_CYCLE_TICKS-(now-last));
+        }
         String diagnostic(){
             var banks=new ArrayList<String>();for(int bank=0;bank<3;bank++){
                 var furnace=f.furnace(bank);var nativeState=furnace.saveWithoutMetadata(f.level.registryAccess());
@@ -251,6 +258,8 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                     +"/trip="+f.worker.trip()+"/slot="+routineSlot(f.worker)+"/declaredSlot="+declaredSlot
                     +"/bootstrap="+com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(f.level.getServer())
                     +"/worldAgeInitialized="+f.utilities.original.data.isWorldAgeInitialized()+"/cycle="+CityLifeService.cycle(f.level.getServer())
+                    +"/initialCycle="+initialCycle+"/initialLastSimulationTick="+initialLastSimulationTick+"/initialCycleRemaining="+initialCycleRemaining
+                    +"/lastSimulationTick="+f.utilities.original.data.getLastSimulationTick()+"/cycleRemaining="+cycleRemaining()
                     +"/startedTick="+started+"/slotRemaining="+slotRemaining()+"/stock="+count(f.stock,Items.OAK_LOG)+","+count(f.stock,Items.COAL)+","+count(f.stock,Items.CHARCOAL)
                     +"/filter="+count(f.filter,Items.CHARCOAL)+"/banks="+banks+"/burningSeen="+burningBanks
                     +"/deliveries="+deliveries.size()+"/treasury="+f.state.publicBalance(0)+"/workerGold="+f.worker.gold()
@@ -260,6 +269,10 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
             if(started<0){
                 helper.assertTrue(slotRemaining()>GAMEPLAY_TICKS,
                         "Initial local-duty publication retains the full original gameplay window before the next native routine boundary");
+                helper.assertTrue(cycleRemaining()>GAMEPLAY_TICKS,
+                        "Initial local-duty publication retains the full original one-wage window before the next native Society cycle");
+                initialCycle=CityLifeService.cycle(f.level.getServer());initialLastSimulationTick=f.utilities.original.data.getLastSimulationTick();
+                initialCycleRemaining=cycleRemaining();
                 // These declared finite inputs are the only local stock.
                 f.stock.setItem(0,new ItemStack(Items.OAK_LOG,3));f.stock.setItem(1,new ItemStack(Items.COAL,3));
                 f.stock.setItem(2,new ItemStack(Items.CHARCOAL));f.stock.setChanged();
@@ -267,8 +280,11 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 for(var company:f.state.businesses())f.state.restock(company.facility(),CityLifeService.cycle(f.level.getServer()));
                 started=f.level.getGameTime();declaredSlot=routineSlot(f.worker);previous=f.body.position();treasury=f.state.publicBalance(0);total=f.state.totalGold();
                 workerGold=f.worker.gold();var company=f.state.business(f.employer.id());companyCash=company.cash();sales=company.totalSales();
-                wages=company.totalWages();return;
+                wages=company.totalWages();com.mojang.logging.LogUtils.getLogger().info("HG_PLANT_JOURNEY_START {}",diagnostic());return;
             }
+            boolean sameCycle=CityLifeService.cycle(f.level.getServer())==initialCycle;
+            if(!sameCycle)com.mojang.logging.LogUtils.getLogger().error("HG_PLANT_JOURNEY_CYCLE_MISMATCH {}",diagnostic());
+            helper.assertTrue(sameCycle,"The original one-wage local plant window remains inside its initially observed native Society cycle");
             helper.assertTrue(f.body.isAlive()&&f.level.getEntity(f.worker.id())==f.body,"The original engineer remains the unique native worker");
             double distance=f.body.position().distanceTo(previous);walked+=distance;largestStep=Math.max(largestStep,distance);previous=f.body.position();
             remember(f.job());f.tick();var job=f.job();remember(job);

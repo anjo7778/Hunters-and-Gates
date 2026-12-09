@@ -87,11 +87,12 @@ public final class NativeSocietyMunicipalPresenceGameTests {
 
         Journey(GameTestHelper helper)throws Exception { h=helper;f=new Fixture(helper); }
         void start() {
-            NativeFixtureReadiness.run(h,"distant_municipal_worker_presence",f::ready,1200,
+            NativeFixtureReadiness.run(h,"distant_municipal_worker_presence",()->f.ready(1200),1200,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},
                     f::close,this::diagnostic);
         }
         void step()throws ReflectiveOperationException {
+            f.requireCycle(1200);
             if(started<0) {
                 h.assertTrue(f.level.getEntity(f.worker.id())==null&&f.job()==null,
                         "A distant resident begins without a manually created body or manufactured plant custody");
@@ -204,12 +205,12 @@ public final class NativeSocietyMunicipalPresenceGameTests {
         boolean ran;
         Guards(GameTestHelper helper)throws Exception { h=helper;f=new Fixture(helper); }
         void start() {
-            NativeFixtureReadiness.run(h,"distant_municipal_presence_guards",f::ready,60,
+            NativeFixtureReadiness.run(h,"distant_municipal_presence_guards",()->f.ready(60),60,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},
                     f::close,f::diagnostic);
         }
         void step()throws ReflectiveOperationException {
-            if(ran)return;ran=true;f.declareDuty();f.state.density(1);
+            if(ran)return;f.requireCycle(60);ran=true;f.declareDuty();f.state.density(1);
             f.stock().setItem(0,new ItemStack(Items.CHARCOAL));f.stock().setChanged();
             MunicipalPlantOperations.advance(f.level,f.state,f.plan,CityLifeService.cycle(f.level.getServer()));
             h.assertTrue(f.job()!=null&&f.job().count()==0&&f.job().phase()==MunicipalPlantCustody.Phase.PICKUP,
@@ -266,11 +267,12 @@ public final class NativeSocietyMunicipalPresenceGameTests {
         long departureTick,total,treasury,gold,cash,wages,sales;
         RepairDeparture(GameTestHelper helper)throws Exception { h=helper;f=new Fixture(helper); }
         void start() {
-            NativeFixtureReadiness.run(h,"distant_municipal_global_repair",()->f.ready()&&CityLifeService.cycle(f.level.getServer())>0,120,
+            NativeFixtureReadiness.run(h,"distant_municipal_global_repair",()->f.ready(120)&&CityLifeService.cycle(f.level.getServer())>0,120,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},
                     f::close,()->"departed="+departed+"/departure_tick="+departureTick+"/repair="+(repair==null?"none":repair.cursor()+":"+repair.restored())+"/"+f.diagnostic());
         }
         void step()throws ReflectiveOperationException {
+            f.requireCycle(120);
             if(!departed) {
                 if(f.level.getGameTime()%20!=0)return;
                 long now=f.level.getGameTime(),cycle=CityLifeService.cycle(f.level.getServer());
@@ -337,6 +339,7 @@ public final class NativeSocietyMunicipalPresenceGameTests {
     }
 
     private static final class Fixture implements AutoCloseable {
+        private static final int NATIVE_CYCLE_TICKS=24_000;
         private static final TicketType<ChunkPos> FULL_ONLY=TicketType.create("huntersgates_municipal_presence_test_full",Comparator.comparingLong(ChunkPos::toLong));
         final GameTestHelper h;
         final NativeSocietyCityLifeGameTests.Fixture original;
@@ -351,6 +354,7 @@ public final class NativeSocietyMunicipalPresenceGameTests {
         final Method loading,materialize;
         TestHunters observer;
         boolean prepared,closed;
+        long gameplayStarted=-1,initialCycle=-1,initialLastSimulationTick=-1,initialCycleRemaining=-1;
 
         Fixture(GameTestHelper helper)throws Exception {
             h=helper;original=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=original.level;state=original.state;
@@ -405,7 +409,7 @@ public final class NativeSocietyMunicipalPresenceGameTests {
             }
             level.setBlock(position,block,3);
         }
-        boolean ready() {
+        boolean ready(int gameplayTicks) {
             if(!prepared) {
                 if(!full())return false;
                 h.assertTrue(cold()&&MunicipalUtilityLoading.leases(level).isEmpty(),"Remote municipal owners start FULL-only, with no native simulation or municipal presence");
@@ -414,7 +418,24 @@ public final class NativeSocietyMunicipalPresenceGameTests {
             invoke(loading,null,level,state,plan);
             return NativeFixtureReadiness.ready(level,expected,81)
                     &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(level.getServer())
-                    &&original.data.isWorldAgeInitialized()&&6_000-Math.floorMod(level.getGameTime(),6_000)>1_200;
+                    &&original.data.isWorldAgeInitialized()&&6_000-Math.floorMod(level.getGameTime(),6_000)>1_200
+                    &&cycleRemaining()>gameplayTicks;
+        }
+        long cycleRemaining() {
+            long now=level.getGameTime(),last=original.data.getLastSimulationTick();
+            return last<0||last>now?0:Math.max(0,NATIVE_CYCLE_TICKS-(now-last));
+        }
+        void requireCycle(int gameplayTicks) {
+            if(gameplayStarted<0) {
+                h.assertTrue(cycleRemaining()>gameplayTicks,
+                        "The declared presence component fits its original gameplay window before the next native Society cycle");
+                gameplayStarted=level.getGameTime();initialCycle=CityLifeService.cycle(level.getServer());
+                initialLastSimulationTick=original.data.getLastSimulationTick();initialCycleRemaining=cycleRemaining();
+                com.mojang.logging.LogUtils.getLogger().info("HG_DISTANT_MUNICIPAL_INITIAL_WINDOW gameplay_ticks={} {}",gameplayTicks,diagnostic());
+            }
+            boolean sameCycle=CityLifeService.cycle(level.getServer())==initialCycle;
+            if(!sameCycle)com.mojang.logging.LogUtils.getLogger().error("HG_DISTANT_MUNICIPAL_CYCLE_MISMATCH {}",diagnostic());
+            h.assertTrue(sameCycle,"The original presence component remains inside its initially observed native Society cycle");
         }
         void declareDuty()throws ReflectiveOperationException {
             h.assertTrue(level.getEntity(worker.id())==null&&worker.trip()==null,"Initial fixture duty never replaces an existing body or transport journey");
@@ -472,6 +493,9 @@ public final class NativeSocietyMunicipalPresenceGameTests {
         boolean cold() { return expected.stream().noneMatch(k->level.isPositionEntityTicking(new ChunkPos(k).getMiddleBlockPosition(81))); }
         String diagnostic() {
             var job=job();return "tick="+level.getGameTime()+"/full="+full()+"/cold="+cold()+"/leases="+MunicipalUtilityLoading.leases(level)
+                    +"/gameplayStarted="+gameplayStarted+"/initialCycle="+initialCycle+"/initialLastSimulationTick="+initialLastSimulationTick
+                    +"/initialCycleRemaining="+initialCycleRemaining+"/cycle="+CityLifeService.cycle(level.getServer())
+                    +"/lastSimulationTick="+original.data.getLastSimulationTick()+"/cycleRemaining="+cycleRemaining()
                     +"/job="+(job==null?"none":job.work()+":"+job.phase()+":"+job.count())+"/location="+worker.location()
                     +"/routine="+worker.routine()+"/trip="+worker.trip()+"/native="+nativeOwners();
         }

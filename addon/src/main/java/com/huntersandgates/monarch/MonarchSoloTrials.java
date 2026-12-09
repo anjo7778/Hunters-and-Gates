@@ -24,12 +24,14 @@ import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.*;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
 import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
 import net.solocraft.entity.HunterEntity;
+import net.solocraft.entity.Portal12Entity;
 import static com.huntersandgates.monarch.MonarchSoloTrialState.*;
 
 /** Actual single-owner chambers using the native instance, encounter, spawn and damage owners. */
@@ -138,6 +140,8 @@ public final class MonarchSoloTrials {
             var result=DungeonMobLevelAdapter.spawnExact(run.level,boss?EntityType.RAVAGER:EntityType.VINDICATOR,BlockPos.containing(point(position)),180,spec);
             if(!result.succeeded())throw new IllegalStateException(result.message());
             var mob=result.mob();mob.setPersistenceRequired();encounter.trackMob(mob.getUUID());run.mobs.add(mob.getUUID());
+            com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_SOLO_ORIGINAL_SPAWN instance={} body={} encounter={} marker={} role={} level={} type={}",
+                    instance.id(),mob.getUUID(),key,marker,spec.role(),result.appliedLevel(),net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()));
             if(boss)run.boss=mob.getUUID();mob.setTarget(run.actor);
         }
     }
@@ -208,7 +212,7 @@ public final class MonarchSoloTrials {
         if(!actor.isAlive()&&actor.isDeadOrDying()){
             if(actor instanceof HunterEntity hunter)com.huntersandgates.society.NativeSocietyMonarchAccess.holdSolo(hunter,visit.instance(),false);
             state=data.state();data.update(state,state.transition(visit.instance(),Status.RETURNING,Status.CLOSED,visit.victory()));
-            server.overworld().getDataStorage().save();return;
+            retireNativeInstance(server,visit);server.overworld().getDataStorage().save();return;
         }
         if(actor.isRemoved()||!actor.isAlive())return;
         LivingEntity returned=actor;
@@ -226,7 +230,28 @@ public final class MonarchSoloTrials {
         }
         if(returned instanceof HunterEntity hunter)com.huntersandgates.society.NativeSocietyMonarchAccess.holdSolo(hunter,visit.instance(),false);
         state=data.state();data.update(state,state.transition(visit.instance(),Status.RETURNING,Status.CLOSED,visit.victory()));
+        retireNativeInstance(server,visit);
         server.overworld().getDataStorage().save();
+    }
+    private static void retireNativeInstance(MinecraftServer server,Visit visit){
+        var data=MonarchSoloTrialSavedData.get(server);var saved=data.state().visits().get(visit.instance());
+        if(!data.healthy()||saved==null||saved.status()!=Status.CLOSED)return;
+        var owner=DungeonInstanceSavedData.get(server);var instance=owner.getInstance(visit.instance()).orElse(null);
+        if(instance!=null&&instance.dungeonId().equals(DUNGEON)&&instance.dimension().equals(DIMENSION))owner.remove(visit.instance());
+        var realm=server.getLevel(DIMENSION);if(realm==null)return;
+        int x=MonarchSoloTrialLayout.origin(visit.slot());
+        for(var portal:realm.getEntitiesOfClass(Portal12Entity.class,new AABB(x,80,0,x+32,93,32),
+                entity->visit.instance().toString().equals(entity.getPersistentData().getString("slr_dungeon_instance"))))portal.discard();
+    }
+    /** These chambers return through their saved owner, never a party portal. The original
+     * instance ID authenticates both late boss portals and an old portal loaded on recovery. */
+    @SubscribeEvent(priority=EventPriority.HIGHEST) public static void nativeExitPortal(EntityJoinLevelEvent event){
+        if(!(event.getEntity() instanceof Portal12Entity portal)||!(event.getLevel() instanceof ServerLevel level)
+                ||!level.dimension().equals(DIMENSION))return;
+        String raw=portal.getPersistentData().getString("slr_dungeon_instance");UUID instance;
+        try{instance=UUID.fromString(raw);if(!instance.toString().equals(raw))return;}catch(IllegalArgumentException invalid){return;}
+        var data=MonarchSoloTrialSavedData.get(level.getServer());
+        if(data.healthy()&&data.state().visits().containsKey(instance))event.setCanceled(true);
     }
     private static void focus(Run run){
         if(!(run.actor instanceof HunterEntity hunter))return;

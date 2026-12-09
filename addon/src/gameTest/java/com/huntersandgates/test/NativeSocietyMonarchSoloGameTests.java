@@ -62,6 +62,8 @@ public final class NativeSocietyMonarchSoloGameTests {
                         helper.getTick()-started,actor.getHealth(),actor.getMaxHealth(),actor.getTarget(),MonarchAuthorityTrials.describe(actor),
                         ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.stage()!=AuthorityLedger.Stage.ATTUNED).toList());
                 observePayments();
+                helper.assertTrue(ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.stage()!=AuthorityLedger.Stage.ATTUNED).count()<=12,
+                        "The diagnostic campaign has a finite twelve-attempt budget; repeated admission failures must be fixed");
                 if(progress.stage()==AuthorityLedger.Stage.COMPLETE){
                     helper.assertTrue(completeJourney&&MonarchAuthorityTrials.completeQualified(actor)&&!actor.level().dimension().equals(MonarchSoloTrials.DIMENSION),
                             "The same original NPC earns Complete and actually returns");

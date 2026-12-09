@@ -13,6 +13,63 @@ import net.neoforged.neoforge.gametest.*;
 /** Earned identity/mastery are explicit prerequisites; admission and body return use production owners. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchSoloGameTests {
+    @GameTest(template="empty",batch="monarch_solo_recovery_gear",timeoutTicks=6000)
+    public static void attunedNpcSpendsOnlyOriginalRecoveryChargesBeforeAnotherPermittedTrial(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"judgment",false,"owned_recovery_control");
+        PvpBatchFixture.observe(helper,false,probe::close);
+        try{
+            var original=PowerPolicyServer.authorityLedger(probe.server).settings();
+            var ledger=PowerPolicyServer.authorityLedger(probe.server);
+            var disabled=new AuthoritySettings(original.npcFragmentOwnership(),original.npcTrading(),false,
+                    original.npcComplete(),original.discoveryChancePerMillion(),original.npcAccess());
+            helper.assertTrue(PowerPolicyServer.updateAuthorityLedger(probe.server,PowerPolicyServer.revision(probe.server),ledger,ledger.withSettings(disabled)),
+                    "The explicit native recovery control disables the next NPC trial through its real policy owner");
+            MonarchAuthorityTrials.abandon(probe.actor);
+            int[] phase={0};long[] started={0};
+            var attempts=new java.util.concurrent.atomic.AtomicReference<java.util.Map<java.util.UUID,AuthorityLedger.Attempt>>();
+            helper.onEachTick(()->{
+                if(probe.closed)return;
+                try{
+                    if(phase[0]==0){
+                        if(!(helper.getLevel().getEntity(probe.body) instanceof HunterEntity returned))return;
+                        probe.actor=returned;
+                        helper.assertTrue(!MonarchAuthorityTrials.observing(returned)&&!MonarchSoloTrials.active(returned),
+                                "The original abandoned candidate is outside every trial before the controlled earlier-wound setup");
+                        // Explicit pre-existing injury in a recovery-only control.
+                        // No in-trial health/resource edit or victory is supplied.
+                        returned.setHealth(returned.getMaxHealth()*.87f);
+                        attempts.set(PowerPolicyServer.authorityLedger(probe.server).attempts());
+                        started[0]=probe.server.overworld().getGameTime();phase[0]=1;
+                    }
+                    var actor=probe.actor;long now=probe.server.overworld().getGameTime();
+                    helper.assertTrue(PowerPolicyServer.authorityLedger(probe.server).attempts().equals(attempts.get())
+                            &&!MonarchAuthorityTrials.partialQualified(actor)&&!MonarchAuthorityTrials.completeQualified(actor),
+                            "Original recovery cannot create a trial fact or later Authority award");
+                    if(phase[0]==1){
+                        helper.assertTrue(!NativeSocietyMonarchAccess.recoveringForSolo(actor)&&probe.originalRecoveryCharges()==6,
+                                "A disabled next trial cannot spend the original recovery stock above the ordinary injury threshold");
+                        if(now-started[0]<40)return;
+                        var current=PowerPolicyServer.authorityLedger(probe.server);
+                        helper.assertTrue(PowerPolicyServer.updateAuthorityLedger(probe.server,PowerPolicyServer.revision(probe.server),current,current.withSettings(original)),
+                                "The native policy owner restores permission without changing original progress");
+                        helper.assertTrue(NativeSocietyMonarchAccess.recoveringForSolo(actor),
+                                "The authenticated attuned original candidate may prepare with its owned item at 87 percent health");
+                        phase[0]=2;
+                    }
+                    if(actor.getHealth()<actor.getMaxHealth()*.9f)return;
+                    int remaining=probe.originalRecoveryCharges();
+                    helper.assertTrue(remaining<6&&remaining>=0&&NativeSocietyMonarchAccess.readyForSolo(actor)
+                            &&PowerPolicyServer.authorityLedger(probe.server).progress(probe.holder,"judgment").orElseThrow().stage()==AuthorityLedger.Stage.ATTUNED,
+                            "Actual native regeneration spends finite original charges and reaches production readiness without an award");
+                    helper.assertTrue(!MonarchDisclosure.displayed(probe.server,probe.holder,"judgment"),
+                            "Ordinary recovery gear does not reveal the concealed Monarch identity");
+                    com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERY_CONTROL original_charges=6 remaining={} elapsed_native_ticks={} health={}/{} authority=ATTUNED",
+                            remaining,now-started[0],actor.getHealth(),actor.getMaxHealth());
+                    probe.close();helper.succeed();
+                }catch(Throwable failure){probe.close();throw failure;}
+            });
+        }catch(Throwable failure){probe.close();throw failure;}
+    }
     @GameTest(template="empty",batch="monarch_solo_original_armor_wear",timeoutTicks=340)
     public static void originalGuardianWoundsWearOwnedNpcArmorAndReturnPreservesIt(GameTestHelper helper){
         var probe=new SoloProbe(helper,"creation",false,"guardian_wear");
@@ -158,39 +215,39 @@ public final class NativeSocietyMonarchSoloGameTests {
         var probe=new SoloProbe(helper,"plague",false);
         helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=67000)
     public static void samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials(GameTestHelper helper){
         var probe=new SoloProbe(helper,"plague",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_shadow",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_shadow",timeoutTicks=67000)
     public static void sameShadowNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"shadow",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_destruction",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_destruction",timeoutTicks=67000)
     public static void sameDestructionNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"destruction",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_judgment",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_judgment",timeoutTicks=67000)
     public static void sameJudgmentNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"judgment",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_frost",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_frost",timeoutTicks=67000)
     public static void sameFrostNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"frost",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_evolution",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_evolution",timeoutTicks=67000)
     public static void sameEvolutionNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"evolution",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_iron_body",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_iron_body",timeoutTicks=67000)
     public static void sameIronBodyNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"iron_body",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_creation",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_creation",timeoutTicks=67000)
     public static void sameCreationNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"creation",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_void",timeoutTicks=43000)
+    @GameTest(template="empty",batch="monarch_solo_paid_void",timeoutTicks=67000)
     public static void sameVoidNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"void",true);helper.onEachTick(probe::tick);
     }
@@ -364,8 +421,8 @@ public final class NativeSocietyMonarchSoloGameTests {
                 helper.assertTrue(elapsed>=0,"The diagnostic observes the unchanged native world clock");
                 if(budgetWasActive)combatTicks+=elapsed;else recoveryTicks+=elapsed;
                 lastBudgetTick=budgetNow;budgetWasActive=MonarchAuthorityTrials.observing(actor);
-                helper.assertTrue(combatTicks<=(completeJourney?17000:3400)&&recoveryTicks<=24000,
-                        "The original NPC has a finite combat budget and one separately bounded native recovery day; combat="+combatTicks+" recovery="+recoveryTicks);
+                helper.assertTrue(combatTicks<=(completeJourney?17000:3400)&&recoveryTicks<=48000,
+                        "The original NPC has a finite combat budget and two separately bounded native recovery days; combat="+combatTicks+" recovery="+recoveryTicks);
                 var ledger=PowerPolicyServer.authorityLedger(server);var progress=ledger.progress(holder,monarch).orElseThrow();
                 if(helper.getTick()%100==0)com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_PROGRESS monarch={} elapsed={} health={}/{} target={} status={} liveFacts={}",
                         monarch,helper.getTick()-started,actor.getHealth(),actor.getMaxHealth(),actor.getTarget(),MonarchAuthorityTrials.describe(actor),

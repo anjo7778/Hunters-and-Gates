@@ -62,6 +62,8 @@ public final class MonarchSoloSafetyGameTests {
     private static void probe(GameTestHelper helper,boolean attack){
         var scene=new MonarchAuthorityAdmissionGameTests.Scene(helper);
         LivingEntity[] foreign={null};boolean[] finished={false};
+        boolean[] verified={false};
+        var observedFailure=new java.util.concurrent.atomic.AtomicReference<Throwable>();
         var observer=new java.util.concurrent.atomic.AtomicReference<java.util.function.Consumer<net.neoforged.neoforge.event.tick.ServerTickEvent.Post>>();
         Runnable cleanup=()->{
             if(finished[0])return;finished[0]=true;
@@ -90,7 +92,7 @@ public final class MonarchSoloSafetyGameTests {
             // Observe actual server post ticks, after the room owner, rather
             // than losing a later helper callback during a dimension transfer.
             java.util.function.Consumer<net.neoforged.neoforge.event.tick.ServerTickEvent.Post> tick=event->{
-                if(finished[0]||event.getServer()!=actor.server)return;
+                if(finished[0]||verified[0]||observedFailure.get()!=null||event.getServer()!=actor.server)return;
                 try{
                     if(foreign[0]==null){
                         var guard=originals.stream().map(realm::getEntity).filter(e->e instanceof LivingEntity&&e.isAlive())
@@ -119,16 +121,23 @@ public final class MonarchSoloSafetyGameTests {
                     var progress=PowerPolicyServer.authorityLedger(actor.server).progress(scene.holder(),"evolution").orElseThrow();
                     helper.assertTrue(progress.stage()==AuthorityLedger.Stage.ATTUNED&&!MonarchAuthorityTrials.partialQualified(actor)
                             &&!MonarchAuthorityTrials.completeQualified(actor),"Foreign help neither refunds the original fragment nor grants Authority");
-                    cleanup.run();
-                    helper.succeed();
+                    verified[0]=true;
                 }catch(Throwable failure){
-                    try{cleanup.run();}catch(Throwable close){failure.addSuppressed(close);}
-                    helper.testInfo.fail(failure);
+                    observedFailure.set(failure);
                 }
             };
             observer.set(tick);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,false,
                     net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class,tick);
+            // Vanilla notifies batch listeners from GameTestInfo.tick after a
+            // test finishes there. Completing directly in server post skips
+            // that owner and leaves the next batch pending indefinitely.
+            helper.onEachTick(()->{
+                if(finished[0])return;
+                var failure=observedFailure.get();
+                if(failure!=null){cleanup.run();throw new IllegalStateException("Native foreign-boundary observation failed",failure);}
+                if(verified[0]){cleanup.run();helper.succeed();}
+            });
         }catch(Throwable failure){cleanup.run();throw failure;}
     }
 }

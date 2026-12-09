@@ -581,13 +581,19 @@ public final class MonarchAuthorityTrials {
         var header=MonarchAuthorityProof.headerFact(attempt);
         return MonarchAuthorityProof.solo(attempt)&&header!=null&&header.encounter().equals(visit.instance())&&visit.body().equals(header.target());
     }
-    static void abandonInterrupted(net.minecraft.server.MinecraftServer server,PowerHolder holder){
-        if(!PowerPolicyServer.authorityHealthy(server))return;
+    static boolean abandonInterrupted(net.minecraft.server.MinecraftServer server,PowerHolder holder){
+        if(!PowerPolicyServer.authorityHealthy(server))return false;
         for(var attempt:List.copyOf(PowerPolicyServer.authorityLedger(server).attempts().values())){
             if(!attempt.holder().equals(holder)||attempt.stage()==Stage.ATTUNED||attempt.status()!=AttemptStatus.ACTIVE)continue;
             var ledger=PowerPolicyServer.authorityLedger(server);long revision=PowerPolicyServer.revision(server);
-            PowerPolicyServer.updateAuthorityLedger(server,revision,ledger,ledger.abandonAttempt(attempt.id(),server.overworld().getGameTime()));
+            long now=server.overworld().getGameTime();var fragment=ledger.fragments().get(attempt.fragment());
+            // A restored world clock can precede the saved attempt. Keep the
+            // original reservation pending until native time catches up; never
+            // invent a terminal timestamp or discard unsettled custody.
+            if(now<attempt.startedAt()||fragment==null||fragment.reservation()!=null)return false;
+            if(!PowerPolicyServer.updateAuthorityLedger(server,revision,ledger,ledger.abandonAttempt(attempt.id(),now)))return false;
         }
+        return true;
     }
     static boolean soloDefeat(MonarchSoloTrials.Terminal proof) {
         if(proof==null||!proof.valid())return false;

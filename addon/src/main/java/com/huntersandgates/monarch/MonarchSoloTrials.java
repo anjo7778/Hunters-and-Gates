@@ -240,7 +240,7 @@ public final class MonarchSoloTrials {
         if(visit==null||visit.status()==Status.CLOSED)return;
         if(visit.status()!=Status.RETURNING){
             boolean committed=visit.status()==Status.ACTIVE&&MonarchAuthorityTrials.committedSoloAward(server,visit);
-            if(!committed)MonarchAuthorityTrials.abandonInterrupted(server,visit.holder());
+            if(!committed&&!MonarchAuthorityTrials.abandonInterrupted(server,visit.holder()))return;
             data.update(state,state.transition(visit.instance(),visit.status(),Status.RETURNING,committed));state=data.state();visit=state.visits().get(visit.instance());
         }
         if(!actor.isAlive()&&actor.isDeadOrDying()){

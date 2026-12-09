@@ -199,8 +199,9 @@ public final class MonarchAuthorityTrials {
         if(next==null||!MonarchTechniques.IRON_REBUKE.equals(next.ability())||!next.kinds().contains(Kind.CONTROL)
                 ||!next.sameCast()||next.castReference()<0)return false;
         var guarded=MonarchAuthorityProof.objectiveFact(attempt,next.castReference());
-        if(guarded==null||!(session.level.getEntity(guarded.target()) instanceof LivingEntity aggressor))return false;
-        var lease=PowerRuntime.paidIronCounterLease(actor,aggressor);
+        if(guarded==null||guarded.target()==null||guarded.nativeCast()==null
+                ||!(session.level.getEntity(guarded.target()) instanceof LivingEntity aggressor))return false;
+        var lease=PowerRuntime.paidIronCounterLease(actor,aggressor,guarded.nativeCast());
         var receipt=lease==null?null:NativeCastCommits.paidReceipt(actor,lease).orElse(null);
         return receipt!=null&&receipt.eventId().equals(guarded.nativeCast())&&receipt.holder().equals(session.holder)
                 &&receipt.actorId().equals(actor.getUUID())&&receipt.level()==session.level

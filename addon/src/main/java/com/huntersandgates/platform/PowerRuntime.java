@@ -173,11 +173,12 @@ public final class PowerRuntime {
                 &&ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease&&state.ironDefense==source);
     }
     /** Return only the paid original Rebuke with a live impact against this actual aggressor. */
-    public static PowerEngine.StepLease paidIronCounterLease(LivingEntity actor,LivingEntity aggressor){
-        if(actor==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return null;
+    public static PowerEngine.StepLease paidIronCounterLease(LivingEntity actor,LivingEntity aggressor,UUID paidCast){
+        if(actor==null||paidCast==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return null;
         for(var state:ACTIVE.getOrDefault(actor,List.of()))
             if(state.nativePaid&&state.ironDefense!=null&&valid(actor,state,level.getGameTime())
-                    &&state.ironDefense.awaitingCounter(aggressor))return state.lease;
+                    &&state.ironDefense.awaitingCounter(aggressor)
+                    &&NativeCastCommits.paidReceipt(actor,state.lease).filter(receipt->paidCast.equals(receipt.eventId())).isPresent())return state.lease;
         return null;
     }
     public static boolean ownsArmyAuthority(LivingEntity actor,PowerEngine.StepLease lease,MonarchArmyAuthority source){

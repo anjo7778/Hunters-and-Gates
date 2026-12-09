@@ -409,6 +409,46 @@ public final class FoodWorldGameTests {
         helper.succeed();
     }
 
+    /** Authored captured-pose component, without any shipment, account or
+     * claimed generated-world acceptance. Only native navigation may move. */
+    @GameTest(template="food_site",timeoutTicks=1000)
+    public static void foodBlockedCachedWaypointReplansFromTheActualWarehouseInterior(GameTestHelper helper){
+        var level=helper.getLevel();var plan=single(helper,"WAREHOUSE");place(helper,plan);
+        var site=plan.sites().getFirst();var base=site.floorOrigin();
+        // The retained generated scene has continuous original ground outside
+        // this building. Author only that fixture ground, preserving all of
+        // the original warehouse walls, furnishings, doorway and service lane.
+        for(int x=-4;x<=23;x++)for(int z=-4;z<=23;z++){
+            var pos=base.offset(x,0,z);if(level.getBlockState(pos).isAir())level.setBlock(pos,Blocks.SMOOTH_STONE.defaultBlockState(),2);
+        }
+        var start=base.offset(15,1,15);var dock=site.loadingDock();UUID id=UUID.randomUUID();
+        var spawned=FoodWorldActors.ensureOnce(level,id,"Retained-route courier",site.id(),"DRIVER",start,true);
+        helper.assertTrue(spawned.created()&&spawned.actor()!=null,"One declared original native body starts inside the captured warehouse corner");
+        var actor=spawned.actor();var initial=actor.position();var tags=actor.getPersistentData();
+        var blocked=base.offset(18,1,21);
+        helper.assertTrue(FoodDistrictBuilder.walkable(level,blocked),"The old waypoint is on real clear ground beyond the unchanged warehouse wall");
+        tags.putString("huntersgates_food_route_target",plan.fingerprint()+":"+dock.asLong());
+        tags.putLongArray("huntersgates_food_route",new long[]{blocked.asLong()});tags.putInt("huntersgates_food_route_index",0);
+        final net.minecraft.world.phys.Vec3[] previous={initial};final double[] walked={0};final boolean[] replanned={false};
+        helper.testInfo.addListener(new GameTestListener(){
+            public void testStructureLoaded(GameTestInfo t){}
+            public void testPassed(GameTestInfo t,GameTestRunner r){actor.discard();}
+            public void testFailed(GameTestInfo t,GameTestRunner r){actor.discard();}
+            public void testAddedForRerun(GameTestInfo a,GameTestInfo b,GameTestRunner r){actor.discard();}
+        });
+        helper.succeedWhen(()->{
+            var status=FoodWorldActors.moveAlongDistrict(level,id,plan,dock,1.7);
+            double step=actor.position().distanceTo(previous[0]);
+            helper.assertTrue(step<=1.5&&level.getEntity(id)==actor&&actor.isAlive(),"All recovery movement retains one actual UUID/body and ordinary continuous native steps");
+            previous[0]=actor.position();walked[0]+=step;
+            var points=tags.getLongArray("huntersgates_food_route");
+            if(points.length!=1||points[0]!=blocked.asLong())replanned[0]=true;
+            helper.assertTrue(status==FoodWorldActors.Status.ARRIVED,"The original courier must recover its native dock approach; "+routeDiagnostics(actor));
+            helper.assertTrue(replanned[0]&&walked[0]>8&&actor.distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(dock))<=1.7*1.7,
+                    "Only an actual replanned native walk and final dock position authorize arrival");
+        });
+    }
+
     @GameTest(template = "food_street", timeoutTicks = 1400)
     public static void foodLongDeliveryWalksServiceLanesAndWaitsAtPhysicalRoadBlock(GameTestHelper helper) {
         var level = helper.getLevel();

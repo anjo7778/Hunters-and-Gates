@@ -189,6 +189,9 @@ final class NativeGeneratedFoodSupplyTrial implements AutoCloseable {
         var business=city==null?null:city.business(retail.id());
         var row=new LinkedHashMap<String,Object>();row.put("retail",retail.id());row.put("ready",InfrastructureServer.isReady(level,retail.id()));
         row.put("registered",business!=null);row.put("supplier",supplier==null?"":supplier);row.put("journeys",journeys.size());
+        row.put("observed_journeys",journeys.values().stream().map(j->Map.of("sequence",j.manifest.sequence(),"driver",j.driver,
+                "samples",j.samples,"walked",j.walked,"arrived",j.arrived,"paid",j.paid,"returned",j.returned,
+                "last_position",j.last==null?"absent":j.last.position().toString())).toList());
         row.put("observer_chunks_prepared",observerCursor);row.put("observer_chunks_total",observerChunks.size());
         row.put("pending",food==null||food.economy().pendingCitySupply(retail.id())==null?"":food.economy().pendingCitySupply(retail.id()).toString());
         if(city!=null)row.put("demand",city.foodSupplyDemand(retail.id()));
@@ -198,6 +201,9 @@ final class NativeGeneratedFoodSupplyTrial implements AutoCloseable {
             row.put("drivers",source.workers().stream().filter(w->w.role()==FoodEconomy.WorkerRole.DRIVER).map(w->{
                 var body=FoodWorldActors.loaded(level,w.id());
                 return Map.of("id",w.id(),"on_duty",w.onDuty(),"body",body==null?"absent":body.position().toString(),
+                        "last_path",body==null?-1:body.getPersistentData().getLong("huntersgates_food_last_path"),
+                        "last_progress",body==null?-1:body.getPersistentData().getLong("huntersgates_food_last_progress"),
+                        "waypoint",body==null?"absent":body.getPersistentData().getInt("huntersgates_food_route_index")+"/"+body.getPersistentData().getLongArray("huntersgates_food_route").length,
                         "shipments",food.economy().shipments().stream().filter(s->s.courier().equals(w.id())).toList());
             }).toList());
         }

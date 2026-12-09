@@ -202,6 +202,14 @@ public final class FoodWorldActors {
         tag.putInt("huntersgates_food_route_index", index);
         if (index >= route.length) return move(level, actorId, destination, radius);
         Status leg = move(level, actorId, BlockPos.of(route[index]), Math.min(radius, 1.3));
+        if(leg==Status.BLOCKED&&!actor.getBrain().isActive(Activity.PANIC)&&tag.contains(LAST_PROGRESS)
+                &&level.getGameTime()-tag.getLong(LAST_PROGRESS)>200){
+            // A partial native path can leave the body inside a different
+            // building from the cached corridor leg. Replan that transient
+            // itinerary from its actual pose; retain the original endpoint,
+            // native navigation, progress clock, cargo and arrival predicate.
+            tag.remove("huntersgates_food_route_target");tag.remove("huntersgates_food_route");tag.remove("huntersgates_food_route_index");
+        }
         // Reaching an intermediate waypoint never authorizes the delivery at the final destination.
         return leg == Status.ARRIVED ? Status.MOVING : leg;
     }

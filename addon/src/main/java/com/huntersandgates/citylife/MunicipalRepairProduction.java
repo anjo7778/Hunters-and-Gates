@@ -180,6 +180,7 @@ final class MunicipalRepairProduction {
         for(var project:state.developments()){
             if(!project.supplier.equals(source.id()))continue;
             String product=developmentProduct(level,state,project);
+            demand=Math.max(demand,MunicipalRawSupply.materialInputTarget(level,state,source,product,offered));
             var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
             var stock=MunicipalRepairSupply.storage(level,state,source);
             if(spec==null||stock==null||!spec.input.equals(offered)

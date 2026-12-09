@@ -54,6 +54,7 @@ public final class MunicipalSupplyIntake {
                     ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
+            desired=Math.max(desired,MunicipalRawSupply.materialInputTarget(level,state,source,d.item(),item));
             if(d.item().equals("minecraft:water_bucket")&&MunicipalWaterSupply.bucketNeeded(level,state,source)){
                 if(item.equals("minecraft:bucket"))desired=1;
                 else if(item.equals("minecraft:iron_ingot"))desired=3;
@@ -103,6 +104,7 @@ public final class MunicipalSupplyIntake {
                 ||MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0))unit=CityDevelopment.intakePrice(item);
         if(unit<=0&&source.municipalWorkshopAutonomy()&&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0)
             unit=MunicipalWorkshopProduction.intakePrice(item);
+        if(unit<=0&&source.municipalMaterialProcessing()&&item.equals("minecraft:quartz_block"))unit=2;
         if(unit<=0)return null;
         var before=MunicipalRawSupply.snapshot(barrel);
         int needed=emergency&&held.is(Items.LECTERN)?Math.max(0,1-MunicipalRawSupply.count(before,held.getItem()))

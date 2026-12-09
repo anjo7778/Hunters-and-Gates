@@ -55,6 +55,25 @@ public final class NativeSocietyMunicipalTimingGameTests {
         run.start();
     }
 
+    @GameTest(template="empty",batch="huntersgates_material_smelting_stone",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+1_201)
+    public static void finiteStoneReallySmeltsBeforeNativeSlabCraftingAndPickup(GameTestHelper helper)throws Exception{
+        new Work(helper,true,Material.STONE_SLAB).start();
+    }
+    @GameTest(template="empty",batch="huntersgates_material_smelting_quartz",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+1_201)
+    public static void finiteQuartzReallySmeltsBeforeOriginalRepairPickup(GameTestHelper helper)throws Exception{
+        new Work(helper,true,Material.QUARTZ).start();
+    }
+    private enum Material {
+        STONE_SLAB(Items.STONE,Items.SMOOTH_STONE,Items.SMOOTH_STONE_SLAB,2,5),
+        QUARTZ(Items.QUARTZ_BLOCK,Items.SMOOTH_QUARTZ,Items.SMOOTH_QUARTZ,0,0);
+        final Item raw,cooked,product;final int initialCooked,remaining;
+        Material(Item raw,Item cooked,Item product,int initialCooked,int remaining){
+            this.raw=raw;this.cooked=cooked;this.product=product;this.initialCooked=initialCooked;this.remaining=remaining;
+        }
+    }
+
     private static final class Work implements AutoCloseable {
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture fixture;
@@ -68,6 +87,7 @@ public final class NativeSocietyMunicipalTimingGameTests {
         final List<Long> chunks=new ArrayList<>();
         final List<ChunkPos> forced=new ArrayList<>();
         final boolean smelt,griefing;
+        final Material material;
         final long money,setupStarted=System.nanoTime();
         TestHunters observer;
         Villager body;
@@ -76,9 +96,15 @@ public final class NativeSocietyMunicipalTimingGameTests {
         boolean closed;
 
         Work(GameTestHelper helper,boolean smelt)throws Exception{
+            this(helper,smelt,null);
+        }
+        Work(GameTestHelper helper,boolean smelt,Material material)throws Exception{
             this.helper=helper;this.smelt=smelt;
-            fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true,
-                    InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,true,FacilityKind.GOVERNMENT);
+            this.material=material;
+            fixture=material==null?new NativeSocietyCityLifeGameTests.Fixture(helper,true,
+                    InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,true,FacilityKind.GOVERNMENT)
+                    :new NativeSocietyCityLifeGameTests.Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,
+                            InfrastructurePlan.MATERIAL_PROCESSING_TEMPLATE_POLICY,FacilityKind.GOVERNMENT);
             level=fixture.level;
             griefing=level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
             source=InfrastructureServer.planFor(level).orElseThrow().repairSupplier().orElseThrow();
@@ -104,20 +130,26 @@ public final class NativeSocietyMunicipalTimingGameTests {
                 helper.assertTrue(stock!=null&&furnace!=null,"Actual authored workshop stock and furnace exist");
                 stock.clearContent();furnace.clearContent();
                 stock.setItem(0,new ItemStack(Items.IRON_PICKAXE));
-                if(smelt){
+                if(material!=null){
+                    if(material.initialCooked>0)stock.setItem(1,new ItemStack(material.cooked,material.initialCooked));
+                    stock.setItem(2,new ItemStack(material.raw));stock.setItem(3,new ItemStack(Items.COAL));
+                }else if(smelt){
                     // Five real ingots plus one real raw ore require exactly one
                     // native cook cycle before the ordinary six-ingot bars recipe.
                     stock.setItem(1,new ItemStack(Items.IRON_INGOT,5));
                     stock.setItem(2,new ItemStack(Items.RAW_IRON));
                     stock.setItem(3,new ItemStack(Items.COAL));
                 }
-                var target=smelt?fixture.shop:InfrastructureServer.planFor(level).orElseThrow()
+                var target=material==Material.STONE_SLAB?InfrastructureServer.planFor(level).orElseThrow()
+                        .powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow()
+                        :smelt?fixture.shop:InfrastructureServer.planFor(level).orElseThrow()
                         .powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
-                var material=smelt?Blocks.IRON_BARS:Blocks.REDSTONE_BLOCK;
-                var damaged=smelt?MunicipalWaterFixtures.cells(target).stream()
-                        .filter(c->c.block()==material).findFirst().orElseThrow().position()
+                var block=material==null?smelt?Blocks.IRON_BARS:Blocks.REDSTONE_BLOCK
+                        :net.minecraft.world.level.block.Block.byItem(material.product);
+                var damaged=material!=null?originalMaterial(target,block):smelt?MunicipalWaterFixtures.cells(target).stream()
+                        .filter(c->c.block()==block).findFirst().orElseThrow().position()
                         :MunicipalPowerFixtures.cells(target).stream()
-                            .filter(c->c.block()==material).findFirst().orElseThrow().position();
+                            .filter(c->c.block()==block).findFirst().orElseThrow().position();
                 var destinationLocker=MunicipalRepairSupply.locker(target);
                 // Source-stage work requires observed outstanding damage and
                 // the original destination inventory. Keep both disposable
@@ -126,7 +158,8 @@ public final class NativeSocietyMunicipalTimingGameTests {
                 level.setBlock(destinationLocker,ModernFacilityTemplates.block(target,
                         destinationLocker.getX(),destinationLocker.getY(),destinationLocker.getZ()),3);
                 ((BarrelBlockEntity)level.getBlockEntity(destinationLocker)).clearContent();
-                level.setBlock(damaged,material.defaultBlockState(),3);
+                level.setBlock(damaged,material==null?block.defaultBlockState():ModernFacilityTemplates.block(target,
+                        damaged.getX(),damaged.getY(),damaged.getZ()),3);
                 CityReconstruction.observe(level,List.of(damaged));
                 level.setBlock(damaged,Blocks.AIR.defaultBlockState(),3);
                 job=state.repairs().stream().filter(j->j.facility().equals(target.id())&&!j.complete()).findFirst().orElseThrow();
@@ -152,7 +185,7 @@ public final class NativeSocietyMunicipalTimingGameTests {
         }
 
         void start(){
-            NativeFixtureReadiness.run(helper,smelt?"municipal_native_smelting":"municipal_native_mining",
+            NativeFixtureReadiness.run(helper,material!=null?"municipal_native_material_"+material.name():smelt?"municipal_native_smelting":"municipal_native_mining",
                     ()->NativeFixtureReadiness.ready(level,chunks,source.groundY()+1),1_200,()->{
                         try{step();}catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
                     },this::close,this::diagnostics);
@@ -182,18 +215,26 @@ public final class NativeSocietyMunicipalTimingGameTests {
                 helper.assertTrue(firstOre-started>=60,"No original ore settles before sixty actually elapsed native ticks");
             }
             if(!furnace.getItem(0).isEmpty()&&firstLoaded<0)firstLoaded=now;
-            if((!furnace.getItem(2).isEmpty()||count(Items.IRON_INGOT)>5||job.repairCargo()!=null)&&smelt&&firstOutput<0){
+            if((!furnace.getItem(2).isEmpty()||(material==null?count(Items.IRON_INGOT)>5:count(material.cooked)>material.initialCooked)
+                    ||job.repairCargo()!=null)&&smelt&&firstOutput<0){
                 firstOutput=now;
                 helper.assertTrue(firstLoaded>=0&&firstOutput-firstLoaded>=199,
                         "Actual native furnace output follows its ordinary two-hundred-tick recipe, without setting cook time");
             }
             if(job.repairCargo()==null)return;
-            String product=smelt?"minecraft:iron_bars":"minecraft:redstone_block";
+            String product=material!=null?net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(material.product).toString()
+                    :smelt?"minecraft:iron_bars":"minecraft:redstone_block";
             helper.assertTrue(job.repairCargo().item().equals(product)&&job.repairCargo().carrier().equals(worker.id()),
                     "The original courier collects one actual manufactured product after walking through the workshop");
             helper.assertTrue(body.position().distanceToSqr(initial)>36&&fixture.state.totalGold()==money,
                     "Worker physically left the entrance; extraction, processing and unpaid collection mint no money");
-            if(smelt){
+            if(material!=null){
+                helper.assertTrue(firstOutput>=0&&count(material.product)==material.remaining&&count(material.raw)==0
+                                &&(material.product==material.cooked||count(material.cooked)==0)
+                                &&furnace.getItem(0).isEmpty()&&furnace.getItem(2).isEmpty()
+                                &&fixture.state.municipalOreMask(source.id())==0&&stock.getItem(0).getDamageValue()==0,
+                        "The one original raw block cooks natively; exact native output and crafting yield remain once in stock/cargo without mining or synthetic material grants");
+            }else if(smelt){
                 helper.assertTrue(firstOutput>=0&&count(Items.IRON_BARS)==15&&count(Items.IRON_INGOT)==0
                                 &&count(Items.RAW_IRON)==0&&furnace.getItem(0).isEmpty()&&furnace.getItem(2).isEmpty(),
                         "Six actual ingots produce sixteen bars: one in original custody and fifteen in native stock");
@@ -204,6 +245,14 @@ public final class NativeSocietyMunicipalTimingGameTests {
         }
 
         int count(Item item){int count=0;for(int i=0;i<stock.getContainerSize();i++)if(stock.getItem(i).is(item))count+=stock.getItem(i).getCount();return count;}
+        BlockPos originalMaterial(InfrastructurePlan.Facility facility,net.minecraft.world.level.block.Block block){
+            var box=facility.footprint();
+            for(int y=facility.minimumY();y<=facility.maximumY();y++)for(int z=box.minZ();z<=box.maxZ();z++)for(int x=box.minX();x<=box.maxX();x++){
+                var original=ModernFacilityTemplates.block(facility,x,y,z);
+                if(original!=null&&original.is(block))return new BlockPos(x,y,z);
+            }
+            throw new IllegalStateException("Original material is absent from this declared template: "+block);
+        }
         void keepLoaded(BlockPos position){
             var chunk=new ChunkPos(position);
             if(!chunks.contains(chunk.toLong()))chunks.add(chunk.toLong());

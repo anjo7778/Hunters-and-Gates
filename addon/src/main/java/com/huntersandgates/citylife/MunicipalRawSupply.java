@@ -116,9 +116,30 @@ final class MunicipalRawSupply {
         if(!source.municipalOreSupplier()||!level.hasChunkAt(pos)||!level.getBlockState(pos).is(Blocks.FURNACE))return null;
         return level.getBlockEntity(pos) instanceof FurnaceBlockEntity f&&!f.isRemoved()?f:null;
     }
-    private static Item ingot(Item raw){return raw==Items.RAW_IRON?Items.IRON_INGOT:raw==Items.RAW_COPPER?Items.COPPER_INGOT:Items.AIR;}
-    private static boolean recipe(ServerLevel level,Item raw){
-        Item result=ingot(raw);
+    private static Item smelted(InfrastructurePlan.Facility source,Item raw){
+        if(raw==Items.RAW_IRON)return Items.IRON_INGOT;
+        if(raw==Items.RAW_COPPER)return Items.COPPER_INGOT;
+        if(source.municipalMaterialProcessing()){
+            if(raw==Items.STONE)return Items.SMOOTH_STONE;
+            if(raw==Items.QUARTZ_BLOCK)return Items.SMOOTH_QUARTZ;
+        }
+        return Items.AIR;
+    }
+    private record MaterialInput(Item raw,Item result,int need){}
+    /** Only the current finished block or its one registered slab/stair
+     * prerequisite. No recursive search, sand grant or future-job demand. */
+    private static MaterialInput materialInput(InfrastructurePlan.Facility source,String product){
+        if(!source.municipalMaterialProcessing()||product==null)return null;
+        var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+        String required=spec==null?product:spec.input;int need=spec==null?1:spec.inputCount;
+        return switch(required){
+            case "minecraft:smooth_stone"->new MaterialInput(Items.STONE,Items.SMOOTH_STONE,need);
+            case "minecraft:smooth_quartz"->new MaterialInput(Items.QUARTZ_BLOCK,Items.SMOOTH_QUARTZ,need);
+            default->null;
+        };
+    }
+    private static boolean recipe(ServerLevel level,InfrastructurePlan.Facility source,Item raw){
+        Item result=smelted(source,raw);
         if(result==Items.AIR)return false;
         var input=new SingleRecipeInput(new ItemStack(raw));
         var holder=level.getServer().getRecipeManager().getRecipeFor(RecipeType.SMELTING,input,level).orElse(null);
@@ -127,11 +148,13 @@ final class MunicipalRawSupply {
         return r.matches(input,level)&&ItemStack.matches(output,new ItemStack(result))
                 &&r.getCookingTime()>0&&r.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty);
     }
-    private static boolean safeMachine(ServerLevel level,FurnaceBlockEntity f){
+    private static boolean safeMachine(ServerLevel level,InfrastructurePlan.Facility source,FurnaceBlockEntity f){
         var input=f.getItem(0);var fuel=f.getItem(1);var output=f.getItem(2);
-        return (input.isEmpty()||ingot(input.getItem())!=Items.AIR&&MunicipalRepairSupply.matches(input,input.getItem())&&recipe(level,input.getItem()))
+        return (input.isEmpty()||smelted(source,input.getItem())!=Items.AIR&&MunicipalRepairSupply.matches(input,input.getItem())&&recipe(level,source,input.getItem()))
                 &&(fuel.isEmpty()||MunicipalRepairSupply.matches(fuel,Items.COAL))
-                &&(output.isEmpty()||(output.is(Items.IRON_INGOT)||output.is(Items.COPPER_INGOT))&&MunicipalRepairSupply.matches(output,output.getItem()));
+                &&(output.isEmpty()||(output.is(Items.IRON_INGOT)||output.is(Items.COPPER_INGOT)
+                        ||source.municipalMaterialProcessing()&&(output.is(Items.SMOOTH_STONE)||output.is(Items.SMOOTH_QUARTZ)))
+                        &&MunicipalRepairSupply.matches(output,output.getItem()));
     }
     /** Read-only priority; actual output collection precedes feeding, and an
      * in-progress native furnace never acquires another item type. */
@@ -142,27 +165,47 @@ final class MunicipalRawSupply {
             product="minecraft:bucket";
         }
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
+        var material=materialInput(source,product);
         var barrel=MunicipalRepairSupply.storage(level,state,source);
-        if(spec==null||barrel==null)return null;
+        if(spec==null&&material==null||barrel==null)return null;
         var stock=snapshot(barrel);
-        Item required=BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.input));
-        int missing=spec.inputCount-count(stock,required);
+        if(material!=null&&count(stock,BuiltInRegistries.ITEM.get(ResourceLocation.parse(product)))>0)return null;
+        Item required=material==null?BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.input)):material.result();
+        int missing=(material==null?spec.inputCount:material.need())-count(stock,required);
         if(missing<=0)return null;
         if(required==Items.REDSTONE)return mineTask(level,state,source,stock,Resource.REDSTONE);
         Resource resource=required==Items.IRON_INGOT?Resource.IRON:required==Items.COPPER_INGOT?Resource.COPPER:null;
-        if(resource==null||!recipe(level,resource.drop))return null;
+        Item raw=material==null?resource==null?Items.AIR:resource.drop:material.raw();
+        if(raw==Items.AIR||!recipe(level,source,raw))return null;
         var f=furnace(level,source);var pos=MunicipalOreYard.furnace(source);
-        if(f==null||!safeMachine(level,f))return null;
+        if(f==null||!safeMachine(level,source,f))return null;
         var output=f.getItem(2);var input=f.getItem(0);var fuel=f.getItem(1);
         boolean lit=level.getBlockState(pos).getValue(AbstractFurnaceBlock.LIT);
-        if(!output.isEmpty())return insert(new ArrayList<>(stock),output)?new Task(Kind.FURNACE,pos,null,resource.drop,missing):null;
+        if(!output.isEmpty())return insert(new ArrayList<>(stock),output)?new Task(Kind.FURNACE,pos,null,raw,missing):null;
         if(!input.isEmpty()){
-            if(lit||!fuel.isEmpty()||count(stock,Items.COAL)>0)return new Task(Kind.FURNACE,pos,null,resource.drop,missing);
+            if(lit||!fuel.isEmpty()||count(stock,Items.COAL)>0)return new Task(Kind.FURNACE,pos,null,raw,missing);
             return mineTask(level,state,source,stock,Resource.COAL);
         }
-        if(count(stock,resource.drop)==0)return mineTask(level,state,source,stock,resource);
+        if(count(stock,raw)==0)return resource==null?null:mineTask(level,state,source,stock,resource);
         if(!lit&&fuel.isEmpty()&&count(stock,Items.COAL)==0)return mineTask(level,state,source,stock,Resource.COAL);
-        return new Task(Kind.FURNACE,pos,null,resource.drop,missing);
+        return new Task(Kind.FURNACE,pos,null,raw,missing);
+    }
+    /** Standing voluntary intake for this actual missing native recipe.
+     * Inputs already cooking and matching output are counted before quoting. */
+    static int materialInputTarget(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product,String offered){
+        var material=materialInput(source,product);if(material==null)return 0;
+        var barrel=MunicipalRepairSupply.storage(level,state,source);var f=furnace(level,source);
+        if(barrel==null||f==null||!safeMachine(level,source,f)||!recipe(level,source,material.raw()))return 0;
+        var stock=snapshot(barrel);
+        var finished=BuiltInRegistries.ITEM.get(ResourceLocation.parse(product));
+        if(count(stock,finished)>0)return 0;
+        int cooking=MunicipalRepairSupply.matches(f.getItem(0),material.raw())?f.getItem(0).getCount():0;
+        int cooked=MunicipalRepairSupply.matches(f.getItem(2),material.result())?f.getItem(2).getCount():0;
+        int missing=Math.max(0,material.need()-count(stock,material.result())-cooking-cooked);
+        if(BuiltInRegistries.ITEM.getKey(material.raw()).toString().equals(offered))return missing;
+        if(offered.equals("minecraft:coal")&&(missing>0||cooking>0)
+                &&!level.getBlockState(MunicipalOreYard.furnace(source)).getValue(AbstractFurnaceBlock.LIT)&&f.getItem(1).isEmpty())return 1;
+        return 0;
     }
     private static boolean assigned(ServerLevel level,CityLifeState state,CityRepairProcurement.Destination d,
                                     InfrastructurePlan.Facility source,Civilian worker){
@@ -224,7 +267,7 @@ final class MunicipalRawSupply {
      * Do not set cook progress, spawn an ingot or claim absent output. */
     private static boolean furnaceWork(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Task task){
         var barrel=MunicipalRepairSupply.storage(level,state,source);var f=furnace(level,source);
-        if(barrel==null||f==null||!safeMachine(level,f))return false;
+        if(barrel==null||f==null||!safeMachine(level,source,f))return false;
         var before=snapshot(barrel);var after=new ArrayList<>(before);
         var input=f.getItem(0).copy();var fuel=f.getItem(1).copy();var output=f.getItem(2).copy();
         if(!output.isEmpty()){
@@ -234,7 +277,7 @@ final class MunicipalRawSupply {
             boolean lit=level.getBlockState(task.position()).getValue(AbstractFurnaceBlock.LIT);
             boolean addFuel=!lit&&fuel.isEmpty();
             int load=input.isEmpty()?Math.min(Math.min(8,task.need()),count(before,task.raw())):0;
-            if(load==0&&input.isEmpty()||load>0&&!recipe(level,task.raw()))return false;
+            if(load==0&&input.isEmpty()||load>0&&!recipe(level,source,task.raw()))return false;
             if(!addFuel&&load==0)return false; // Native cooking is already underway.
             if(addFuel&&!remove(after,Items.COAL,1))return false;
             if(load>0&&!remove(after,task.raw(),load))return false;

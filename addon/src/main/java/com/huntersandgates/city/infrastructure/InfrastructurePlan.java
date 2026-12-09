@@ -35,6 +35,7 @@ public final class InfrastructurePlan {
     public static final String WORKSHOP_ASSET_TEMPLATE_POLICY="modern_furnished_v5_workshop_assets";
     public static final String WORKSHOP_AUTONOMY_TEMPLATE_POLICY="modern_furnished_v6_workshop_autonomy";
     public static final String STORAGE_RECOVERY_TEMPLATE_POLICY="modern_furnished_v7_storage_recovery";
+    public static final String MATERIAL_PROCESSING_TEMPLATE_POLICY="modern_furnished_v8_material_processing";
     public static final String FOOD_TEMPLATE_POLICY="modern_food_district_v2",FOOD_RETAIL_TEMPLATE_POLICY="modern_food_retail_v1";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
@@ -87,7 +88,7 @@ public final class InfrastructurePlan {
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
                             ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
                             ||WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId)||WORKSHOP_AUTONOMY_TEMPLATE_POLICY.equals(templateId)
-                            ||STORAGE_RECOVERY_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
+                            ||STORAGE_RECOVERY_TEMPLATE_POLICY.equals(templateId)||MATERIAL_PROCESSING_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth());
             if(!(nativeValid||retailValid||legacyValid)||!facing.getAxis().isHorizontal()||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
@@ -107,7 +108,8 @@ public final class InfrastructurePlan {
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWaterSupplier();}
         public boolean municipalWaterSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalRainWaterSupplier();}
         public boolean municipalRainWaterSupplier(){return RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWorkshopAssetRepair();}
-        public boolean municipalStorageRecovery(){return STORAGE_RECOVERY_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalMaterialProcessing(){return MATERIAL_PROCESSING_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalStorageRecovery(){return STORAGE_RECOVERY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialProcessing();}
         public boolean municipalWorkshopAutonomy(){return WORKSHOP_AUTONOMY_TEMPLATE_POLICY.equals(templateId)||municipalStorageRecovery();}
         public boolean municipalWorkshopAssetRepair(){return WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId)||municipalWorkshopAutonomy();}
         public int countryId(){return site.countryId();}
@@ -379,6 +381,17 @@ public final class InfrastructurePlan {
         if(supplier==null)return base;
         var enrolled=base.facilities.stream().map(f->!f.equals(supplier)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
                 f.groundY(),f.facing(),STORAGE_RECOVERY_TEMPLATE_POLICY,f.rooms())).toList();
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
+    }
+
+    /** Fresh-only finite native furnace processing. Old supplier lineages
+     * retain their exact recipe and input-intake capabilities. */
+    public InfrastructurePlan withMaterialProcessing(){
+        var base=withWorkshopStorageRecovery();
+        var supplier=base.repairSupplier().filter(f->STORAGE_RECOVERY_TEMPLATE_POLICY.equals(f.templateId())).orElse(null);
+        if(supplier==null)return base;
+        var enrolled=base.facilities.stream().map(f->!f.equals(supplier)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
+                f.groundY(),f.facing(),MATERIAL_PROCESSING_TEMPLATE_POLICY,f.rooms())).toList();
         return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
     }
 

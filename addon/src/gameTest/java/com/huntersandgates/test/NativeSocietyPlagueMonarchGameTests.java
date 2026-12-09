@@ -58,6 +58,29 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyPlagueMonarchGameTests {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
+    @GameTest(template="empty",batch="huntersgates_plague_spread_geometry",timeoutTicks=40)
+    public static void plagueSpreadContactKeepsItsThreeBlockAndSightLimits(GameTestHelper helper) {
+        var origin=helper.spawn(EntityType.ZOMBIE,new BlockPos(2,3,2));
+        var candidate=helper.spawn(EntityType.ZOMBIE,new BlockPos(5,3,2));
+        origin.setNoAi(true);candidate.setNoAi(true);
+        var wall=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        try{
+            helper.assertTrue(MonarchFields.withinPlagueSpreadReach(origin,candidate),"Actual three-block contact is inclusive");
+            candidate.setPos(candidate.getX()+.01,candidate.getY(),candidate.getZ());
+            helper.assertTrue(!MonarchFields.withinPlagueSpreadReach(origin,candidate),"Contact never expands past three blocks");
+            candidate.setPos(origin.getX()+2,origin.getY(),origin.getZ());
+            helper.assertTrue(!MonarchFields.withinPlagueSpreadReach(origin,origin),"A carrier cannot transmit to itself");
+            for(int y=3;y<=5;y++){
+                var at=helper.absolutePos(new BlockPos(3,y,2));wall.put(at,helper.getLevel().getBlockState(at));
+                helper.getLevel().setBlockAndUpdate(at,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            }
+            helper.assertTrue(!MonarchFields.withinPlagueSpreadReach(origin,candidate),"A loaded wall still blocks contact");
+        }finally{
+            origin.discard();candidate.discard();wall.forEach((at,state)->helper.getLevel().setBlockAndUpdate(at,state));
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch="huntersgates_monarch_brood_step",timeoutTicks=140)
     public static void paidBroodCrossesASupportedCarpetStepToItsActualTarget(GameTestHelper helper) {
         broodCrossesSupportedObstacle(helper,false);

@@ -1399,11 +1399,13 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 if(originalLairDistance==null)prepareOriginalRoomRoute();
                 int playerRoom=originalRouteRoom(hunter.player.position()),bodyRoom=originalRouteRoom(raidBody.position());
                 helper.assertTrue(playerRoom>=0&&bodyRoom>=0,"Both original party actors remain on the registered room graph: "+status());
-                int current=originalLairDistance[playerRoom]>=originalLairDistance[bodyRoom]?playerRoom:bodyRoom;
-                int next=current==originalLairRoom?current:originalRoomGraph.get(current).stream()
-                        .filter(index->originalLairDistance[index]>=0&&originalLairDistance[index]<originalLairDistance[current])
-                        .min(Comparator.comparingInt(index->originalLairDistance[index])).orElseThrow();
-                bossRouteProbe="rooms:"+playerRoom+"/"+bodyRoom+",next:"+next+",distance:"+originalLairDistance[current];
+                int destination=originalRouteDestination(playerRoom,bodyRoom);
+                var distance=originalDistancesTo(destination);
+                int current=distance[playerRoom]>=distance[bodyRoom]?playerRoom:bodyRoom;
+                int next=current==destination?current:originalRoomGraph.get(current).stream()
+                        .filter(index->distance[index]>=0&&distance[index]<distance[current])
+                        .min(Comparator.comparingInt(index->distance[index])).orElseThrow();
+                bossRouteProbe="rooms:"+playerRoom+"/"+bodyRoom+",next:"+next+",distance:"+distance[current]+",destination:"+destination;
                 var nextBounds=originalRoomBounds.get(next);
                 Vec3 center=new Vec3((nextBounds.min().getX()+nextBounds.max().getX())*.5,hunter.player.getY(),
                         (nextBounds.min().getZ()+nextBounds.max().getZ())*.5);
@@ -1485,6 +1487,18 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             return a.min().getX()<=b.max().getX()&&a.max().getX()>=b.min().getX()
                     &&a.min().getY()<=b.max().getY()&&a.max().getY()>=b.min().getY()
                     &&a.min().getZ()<=b.max().getZ()&&a.max().getZ()>=b.min().getZ();
+        }
+        int originalRouteDestination(int playerRoom,int bodyRoom){return originalLairRoom;}
+        int[] originalDistancesTo(int destination){
+            var distance=new int[originalRoomBounds.size()];Arrays.fill(distance,-1);
+            var queue=new ArrayDeque<Integer>();queue.add(destination);distance[destination]=0;
+            while(!queue.isEmpty()){
+                int room=queue.removeFirst();
+                for(int adjacent:originalRoomGraph.get(room))if(distance[adjacent]<0){
+                    distance[adjacent]=distance[room]+1;queue.add(adjacent);
+                }
+            }
+            return distance;
         }
         void prepareOriginalRoomRoute(){
             helper.assertTrue(instance.rooms().size()<=512&&instance.carvedConnections().size()<=2048,"Original native room graph remains bounded");
@@ -1621,6 +1635,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
     /** One live world/profile, one consumed fragment and two actual native public raids. */
     private static final class PlagueCompleteFixture extends PlagueAuthorityFixture {
         int expedition=1,nativeRecoveryDays;
+        final Set<Integer> completeVisitedRooms=new HashSet<>();
+        int completeExplorationDestination=-1;
         boolean returning,returnRequested,firstReturnObserved,completeSaved;
         long returnStarted;
         long winsBeforeFirstRaid,lossesBeforeFirstRaid,raidsBeforeFirstRaid,publicSuccessesBeforeFirstRaid;
@@ -1660,6 +1676,34 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             var current=PowerPolicyServer.authorityLedger(server).settings();var rules=new LinkedHashMap<>(current.npcAccess());
             var previous=rules.get("plague");rules.put("plague",new AuthoritySettings.NpcRule(previous.fragments(),previous.trading(),true,true));
             setAuthority(new AuthoritySettings(current.npcFragmentOwnership(),current.npcTrading(),true,true,current.discoveryChancePerMillion(),rules));
+        }
+        @Override int originalRouteDestination(int playerRoom,int bodyRoom){
+            if(expedition!=2||prefixProven)return super.originalRouteDestination(playerRoom,bodyRoom);
+            if(playerRoom==bodyRoom)completeVisitedRooms.add(playerRoom);
+            if(completeExplorationDestination<0||completeVisitedRooms.contains(completeExplorationDestination)){
+                var distance=originalDistancesTo(playerRoom);
+                completeExplorationDestination=java.util.stream.IntStream.range(0,distance.length).boxed()
+                        .filter(room->distance[room]>=0&&!completeVisitedRooms.contains(room))
+                        .min(Comparator.<Integer>comparingInt(room->distance[room]).thenComparingInt(Integer::intValue))
+                        .orElse(originalLairRoom);
+            }
+            if(home.getGameTime()%100==0){
+                var row=new LinkedHashMap<String,Object>();
+                row.put("world_tick",home.getGameTime());row.put("visited",completeVisitedRooms);
+                row.put("destination",completeExplorationDestination);
+                row.put("original_hostiles",originalHostiles.stream().filter(this::actualHostile).limit(64).map(body->{
+                    var enemy=new LinkedHashMap<String,Object>();enemy.put("body",body.getStringUUID());
+                    enemy.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+                    enemy.put("infectable",MonarchFields.infectable(body));
+                    enemy.put("ticking",dungeon.isPositionEntityTicking(body.blockPosition()));
+                    enemy.put("actor_los",PowerCombat.hasLoadedLineOfSight(raidBody,body));
+                    enemy.put("no_ai",body instanceof net.minecraft.world.entity.Mob mob&&mob.isNoAi());
+                    enemy.put("nearest_original_distance_squared",originalHostiles.stream().filter(this::actualHostile)
+                            .filter(other->other!=body).mapToDouble(body::distanceToSqr).min().orElse(-1));return enemy;
+                }).toList());
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_COMPLETE_EXPLORATION {}",new GsonBuilder().create().toJson(row));
+            }
+            return completeExplorationDestination;
         }
         @Override LivingEntity originalObjectiveTarget(Attempt a){
             if(expedition==2&&a!=null){

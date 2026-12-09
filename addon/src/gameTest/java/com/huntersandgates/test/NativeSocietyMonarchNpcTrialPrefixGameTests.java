@@ -1199,7 +1199,6 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             && NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                     "The original paid sequence remains live through the same native boss expedition: "+status().substring(0,Math.min(700,status().length())));
             nextAction="original boss and native altar window";
-            updateOriginalCover();
             boolean nativeCasterPosition=ordinaryMeleeRefused&&"Mage".equalsIgnoreCase(finderProfile.hunterClass)
                     &&lair.bounds().contains(hunter.player.blockPosition());
             if ((!lair.bounds().contains(raidBody.blockPosition()) || !lair.bounds().contains(hunter.player.blockPosition()))
@@ -1213,6 +1212,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 offerOriginalTransitCombat();
                 return;
             }
+            updateOriginalCover();
             lastBossRouteProgress=now;
             raidBody.setTarget(boss);
             refreshPlannerWatch();

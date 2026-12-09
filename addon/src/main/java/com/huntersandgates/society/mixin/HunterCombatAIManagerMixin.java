@@ -26,6 +26,18 @@ public abstract class HunterCombatAIManagerMixin {
     private static int finalFatigueCost(SocietyHunterProfile profile, HunterSkillLibrary.Skill skill) {
         throw new AssertionError();
     }
+    @WrapOperation(method="tickEntity(Lnet/solocraft/entity/HunterEntity;)V",
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/combat/HunterSkillLibrary;skillsFor(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Ljava/util/List;"),require=1)
+    private static java.util.List<HunterSkillLibrary.Skill> huntersgates$fundedNativeChoices(SocietyHunterProfile profile,
+            Operation<java.util.List<HunterSkillLibrary.Skill>> original,HunterEntity hunter){
+        var choices=original.call(profile);
+        if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter))return choices;
+        // Let the original utility/range/accuracy owner choose among funded
+        // actions. Rejecting only its highest-scored action after selection
+        // otherwise selects that same blocked action forever, including while
+        // an already paid form needs an ordinary melee attack.
+        return choices.stream().filter(skill->NativeSocietyPowerBridge.allowsNativeSkill(hunter,skill,finalFatigueCost(profile,skill))).toList();
+    }
     @Inject(method = "tickEntity(Lnet/solocraft/entity/HunterEntity;)V",
             at = @At(value = "INVOKE", target =
                     "Lcom/nexshey/huntersociety/combat/HunterSkillLibrary;skillsFor("

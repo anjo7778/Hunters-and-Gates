@@ -68,6 +68,10 @@ public final class MonarchSoloTrials {
     }
     public static UUID instance(LivingEntity actor){var run=run(actor);return run==null?null:run.visit.instance();}
     public static boolean active(LivingEntity actor){var run=run(actor);return run!=null&&!run.returning&&authenticated(run,false);}
+    static boolean originalOpponentDamage(LivingEntity actor,net.minecraft.world.damagesource.DamageSource source){
+        var run=run(actor);var enemy=source.getEntity();
+        return run!=null&&!run.returning&&authenticated(run,false)&&enemy!=null&&enemy.level()==run.level&&run.mobs.contains(enemy.getUUID());
+    }
     public static DungeonInstanceSavedData.Instance admitted(LivingEntity actor,UUID id,boolean terminal){
         var run=run(actor);
         return run!=null&&run.visit.instance().equals(id)&&!run.returning&&authenticated(run,terminal)

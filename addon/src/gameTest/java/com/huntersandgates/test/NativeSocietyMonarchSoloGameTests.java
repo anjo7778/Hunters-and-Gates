@@ -320,7 +320,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                     return;
                 }
                 helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided "+monarch+" candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
-                if(java.util.Set.of("creation","evolution").contains(monarch)&&(helper.getTick()-started)%100==0)
+                if(java.util.Set.of("creation","evolution","judgment").contains(monarch)&&(helper.getTick()-started)%100==0)
                     com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_CAST_READINESS monarch={} elapsed={} {}",monarch,helper.getTick()-started,readiness());
                 if(monarch.equals("void")&&(helper.getTick()-started)%20==0){
                     var tag=actor.getPersistentData();var current=actor.getTarget();

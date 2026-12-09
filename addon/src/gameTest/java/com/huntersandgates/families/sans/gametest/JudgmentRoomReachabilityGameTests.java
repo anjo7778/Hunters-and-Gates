@@ -87,6 +87,9 @@ public final class JudgmentRoomReachabilityGameTests {
         String lastColossusDiagnostic="before readiness";
         final Map<Integer,Long> colossusPhaseAt=new LinkedHashMap<>();
         final Deque<String> colossusTrace=new ArrayDeque<>();
+        final Deque<String> soulMeleeTrace=new ArrayDeque<>();
+        int soulIncomingObservations;
+        String lastSoulIncoming="none";
         final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> damageObserver=this::observeDamage;
         final Set<Integer> phases=new HashSet<>();
         Room(GameTestHelper h,int checkpoint){this(h,checkpoint,false);}
@@ -144,7 +147,8 @@ public final class JudgmentRoomReachabilityGameTests {
             h.onEachTick(()->{if(!closed)guard(this::tick);});
             int deadline=(advanced?new int[]{1800,1600,1400,1200,2400,2600,4000}:new int[]{1800,1000,3000,700,1000,1800})[checkpoint];
             h.runAfterDelay(deadline-10,()->{if(!closed){String report=JudgmentHallTestAccess.status(p)
-                    +"; last action wait="+lastActionWait+"; health="+p.getHealth()+"; last damage="+damageForReport()+"; "+readiness();
+                    +"; last action wait="+lastActionWait+"; health="+p.getHealth()+"; last damage="+damageForReport()+"; "+readiness()
+                    +(room()==4?"; original Soul melee="+soulMeleeTrace:"");
                 close();h.fail("Native room did not complete within its bounded fixture: "+report);}});
         });}
         JudgmentSessionTestAccess session(){return (JudgmentSessionTestAccess)JudgmentHallTestAccess.sessions().get(f.player.getServer());}
@@ -349,6 +353,14 @@ public final class JudgmentRoomReachabilityGameTests {
                             +", cooldown="+AbilityCooldowns.remainingTicks(f.player,"huntersgates","shortcut")+", latest="+latestSpaceEvent():"");
         }
         void observeDamage(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre event){
+            if(room()==4&&event.getSource().getEntity()==f.player&&event.getEntity() instanceof Mob target){
+                var s=session();
+                if(s!=null&&s.enemies().get(target.getUUID())==target){
+                    soulIncomingObservations++;
+                    lastSoulIncoming="target="+target.getUUID()+", source="+event.getSource().getMsgId()
+                        +", actualPreDamage="+event.getNewDamage()+", hp="+target.getHealth();
+                }
+            }
             if(event.getEntity()!=f.player)return;
             var p=f.player;var aggressor=event.getSource().getEntity();
             lastDamage="source="+event.getSource().getMsgId()+", aggressor="+(aggressor==null?"none":aggressor.getName().getString())
@@ -521,7 +533,18 @@ public final class JudgmentRoomReachabilityGameTests {
         void attack(List<Mob> mobs,long now){
             if(mobs.isEmpty()||now-attackAt<12)return;attackAt=now;
             var target=mobs.stream().filter(m->!(m instanceof JudgmentColossus)).findFirst().orElse(mobs.getFirst());
-            line(target,target instanceof JudgmentColossus?3.8:1.8);float before=target.getHealth();f.player.attack(target);
+            line(target,target instanceof JudgmentColossus?3.8:1.8);float before=target.getHealth();
+            float nativeCharge=f.player.getAttackStrengthScale(.5F);int incomingBefore=soulIncomingObservations;f.player.attack(target);
+            if(room()==4){
+                var p=f.player;var action=EpicFightCapabilities.getServerPlayerPatch(p).getEntityState();
+                soulMeleeTrace.addLast("+"+(now-started)+": target="+target.getUUID()+", hp="+before+"->"+target.getHealth()
+                    +", nativeHurtTicks="+target.invulnerableTime+", playerHurtTicks="+p.invulnerableTime
+                    +", targetDistance="+p.distanceTo(target)+", nativeCharge="+nativeCharge
+                    +", hand="+p.getMainHandItem()+", attacking="+action.attacking()+", inaction="+action.inaction()
+                    +", hurt="+action.hurt()+", canUseSkill="+action.canUseSkill()
+                    +", incomingPre="+incomingBefore+"->"+soulIncomingObservations+", lastIncoming="+lastSoulIncoming);
+                while(soulMeleeTrace.size()>12)soulMeleeTrace.removeFirst();
+            }
             if(room()==5){
                 colossusAttackAttempts++;double reduction=Math.max(0,before-target.getHealth());
                 if(reduction>0)colossusDamagingAttacks++;colossusHealthReduction+=reduction;

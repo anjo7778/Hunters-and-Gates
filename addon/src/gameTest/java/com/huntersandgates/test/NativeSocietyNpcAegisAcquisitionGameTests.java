@@ -1579,11 +1579,19 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
                 ordinaryMeleeRefused=true;countFightDisposition("initial_refusal_exercised");return;
             }
-            // Select the admitted boss for its real open melee window. While
-            // its shield is closed, leave the native helper's target selection
-            // and defensive AI free to handle the original encounter's adds.
-            // Forcing the invulnerable boss every tick suppresses that defense.
-            if(DivineAltars.isOpen(god)&&raidBody.getTarget()!=boss){
+            // Keep this controlled fight in its original room. Native defense
+            // may retain a real original hostile already inside that room while
+            // the shield is closed. Following a hallway target instead can pull
+            // the boss far enough to raise its next real altar beyond the room.
+            // The original player room/reach/ray predicates still decide access.
+            boolean roomDefense=false;
+            if(!DivineAltars.isOpen(god)&&raidBody.getTarget()!=null&&raidBody.getTarget()!=boss){
+                var facts=entrantTarget(raidBody.getTarget(),true).facts();roomDefense=true;
+                for(String key:List.of("pre_boss_altar_defense","nonboss","current_finder_target","alive","exact_loaded",
+                        "entity_ticking","same_lair","native_hostile","instance_matches","origin_encounter_present","origin_marker_unique"))
+                    roomDefense&=Boolean.TRUE.equals(facts.get(key));
+            }
+            if(!roomDefense&&raidBody.getTarget()!=boss){
                 var prior=raidBody.getTarget();
                 if(++nativeTargetSelections<=8)LogUtils.getLogger().info("HG_NPC_NATIVE_TARGET_SELECTION selection={} game_time={} helper={} previous_target={} previous_type={} previous_position={} original_boss={} boss_position={} altar_open={}",
                     nativeTargetSelections,now,raidBody.position(),prior==null?"none":prior.getStringUUID(),

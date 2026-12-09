@@ -588,6 +588,17 @@ wukongProvider.tasks.named('sourcesJar').configure { dependsOn prepareWukongProv
 def wukongRuntimeJar = wukongProvider.tasks.named('jar', Jar)
 def wukongSourcesJar = wukongProvider.tasks.named('sourcesJar', Jar)
 
+// Configure only this caller's disposable test environment. The reviewed
+// standalone staff rebuild kit and all native compilation inputs stay intact.
+wukongProvider.tasks.named('prepareClientSmokeEnvironment').configure {
+    doLast {
+        def directory = wukongProvider.layout.buildDirectory.dir('client-test-world').get().asFile
+        def earlyDisplayConfig = new File(directory, 'config/fml.toml')
+        earlyDisplayConfig.parentFile.mkdirs()
+        earlyDisplayConfig.setText('earlyWindowControl = false\n', 'UTF-8')
+    }
+}
+
 neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
@@ -1419,6 +1430,13 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             directory.mkdirs()
         }
         prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
+        // The disposable native client owns its real render window. The
+        // optional mod-loading preview can encounter an unavailable union
+        // filesystem before Minecraft starts and leave that preview hung.
+        def earlyDisplayConfig = new File(directory, 'config/fml.toml')
+        earlyDisplayConfig.parentFile.mkdirs()
+        def earlyDisplayLines = earlyDisplayConfig.exists() ? earlyDisplayConfig.readLines('UTF-8').findAll { !it.trim().startsWith('earlyWindowControl') } : []
+        earlyDisplayConfig.setText(earlyDisplayLines.join('\n') + '\nearlyWindowControl = false\n', 'UTF-8')
         copy {
             from layout.buildDirectory.dir('city-pack-fixture')
             include 'HG-City-Architecture.zip', 'HG-City-Roads.zip'

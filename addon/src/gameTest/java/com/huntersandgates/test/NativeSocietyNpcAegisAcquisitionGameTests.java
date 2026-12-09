@@ -573,10 +573,40 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
                 for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
             retained.addAll(altarChunks);
+            retained.addAll(originalPostCombatTicketChunks());
             helper.assertTrue(retained.size()<=16,"The complete original entry, boss, live altar and next-move footprints fit the unchanged sixteen-ticket bound");
             for(long key:List.copyOf(tickets.keySet()))if(!retained.contains(key)&&!tickets.get(key)){
                 var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
             }
+        }
+        java.util.Set<Long> originalPostCombatTicketChunks(){
+            if(stage!=5||afterPhase!=0||core!=null||raidBody==null||!raidBody.isAlive()||raidBody.isRemoved()
+                    ||raidBody.level()!=dungeon||dungeon.getEntity(raidBody.getUUID())!=raidBody)return java.util.Set.of();
+            var chunks=new java.util.HashSet<Long>();chunks.add(raidBody.chunkPosition().toLong());
+            var target=raidBody.getTarget();
+            if(target!=null){
+                var facts=entrantTarget(target).facts();
+                boolean original=true;
+                for(String key:List.of("post_boss","nonboss","current_finder_target","alive","exact_loaded","native_hostile",
+                        "instance_matches","origin_encounter_present","origin_marker_unique"))
+                    original&=Boolean.TRUE.equals(facts.get(key));
+                if(original)chunks.add(target.chunkPosition().toLong());
+            }
+            return java.util.Set.copyOf(chunks);
+        }
+        void prepareOriginalPostCombatTickets(){
+            var chunks=originalPostCombatTicketChunks();
+            releaseOldNavigationTickets(hunter.player.chunkPosition().toLong());
+            // The native helper may chase a real same-instance hallway body.
+            // Loaded is not entity-ticking: keep only those two exact original
+            // actor chunks in the existing bounded footprint. This grants no
+            // player attack outside the lair and changes no native target/AI.
+            for(long key:chunks)if(!tickets.containsKey(key)){
+                LogUtils.getLogger().info("HG_NPC_ORIGINAL_COMBAT_CHUNK_PREPARATION game_time={} chunk={} fixture_tickets_before={}",
+                    home.getGameTime(),key,tickets.size());
+                force(ChunkPos.getX(key),ChunkPos.getZ(key));
+            }
+            // Existing native guards still await actual entity-ticking state.
         }
         java.util.Set<Long> originalAltarTicketChunks(){
             // Native altars can straddle the authored room's chunk boundary.
@@ -2392,6 +2422,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(now-stageTick>=4000)custodySnapshot(now,true);
             helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
             if(afterPhase==0){
+                prepareOriginalPostCombatTickets();
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
                 var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)
                     ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();

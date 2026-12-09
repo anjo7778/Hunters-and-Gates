@@ -91,6 +91,13 @@ public final class NativeSocietyMonarchAccess {
         }
         var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
     }
+    public static void checkpointSolo(HunterEntity hunter){
+        var profile=profile(hunter);if(profile==null||!soloHeld(profile))return;
+        double x=profile.presenceX,y=profile.presenceY,z=profile.presenceZ;float yaw=profile.presenceYaw;
+        try{com.huntersandgates.society.mixin.CityHunterPresenceInvoker.hg$save(profile,hunter,hunter.level().getGameTime());}
+        finally{profile.presenceX=x;profile.presenceY=y;profile.presenceZ=z;profile.presenceYaw=yaw;}
+        var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
+    }
 
     public static void refreshDisclosure(HunterEntity hunter) {
         var profile=profile(hunter);

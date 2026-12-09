@@ -236,8 +236,6 @@ public final class MonarchAuthorityTrials {
         if (!MonarchAuthorityProof.qualified(ledger, holder, identity, stage)) return false;
         if (stage == Stage.ATTUNED) return true;
         var progress = ledger.progress(holder, identity).orElseThrow();
-        var deposits = GateDepositLedger.get(actor.getServer());
-        if (!deposits.healthy()) return false;
         var ids = stage == Stage.COMPLETE ? List.of(progress.partial(), progress.complete()) : List.of(progress.partial());
         for (var id : ids) {
             var header = MonarchAuthorityProof.headerFact(ledger.attempts().get(id));
@@ -246,7 +244,8 @@ public final class MonarchAuthorityTrials {
                 if(!MonarchSoloTrials.retained(actor.getServer(),header.encounter(),holder,identity,attempt.stage()))return false;
                 continue;
             }
-            if (header == null || deposits.receipt(header.encounter()).filter(r -> r.nativeThreat() == 9
+            var deposits=GateDepositLedger.get(actor.getServer());
+            if (!deposits.healthy()||header == null || deposits.receipt(header.encounter()).filter(r -> r.nativeThreat() == 9
                     && r.dimension().equals(DIMENSION) && r.plannedBlocks() == GateDepositPlan.count(9)).isEmpty()) return false;
         }
         return true;
@@ -491,6 +490,23 @@ public final class MonarchAuthorityTrials {
         var session=SESSIONS.get(actor);
         return session!=null&&MonarchSoloTrials.active(actor)&&live(session,false)
                 &&MonarchAuthorityProof.readyForBoss(PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt));
+    }
+    /** Interrupted live sessions never resume. Already committed awards can finish their return journal. */
+    static boolean committedSoloAward(net.minecraft.server.MinecraftServer server,MonarchSoloTrialState.Visit visit){
+        if(!PowerPolicyServer.authorityHealthy(server))return false;
+        var ledger=PowerPolicyServer.authorityLedger(server);var progress=ledger.progress(visit.holder(),visit.monarch()).orElse(null);
+        if(progress==null||!MonarchAuthorityProof.qualified(ledger,visit.holder(),visit.monarch(),visit.stage()))return false;
+        var attempt=ledger.attempts().get(visit.stage()==Stage.PARTIAL?progress.partial():progress.complete());
+        var header=MonarchAuthorityProof.headerFact(attempt);
+        return MonarchAuthorityProof.solo(attempt)&&header!=null&&header.encounter().equals(visit.instance())&&visit.body().equals(header.target());
+    }
+    static void abandonInterrupted(net.minecraft.server.MinecraftServer server,PowerHolder holder){
+        if(!PowerPolicyServer.authorityHealthy(server))return;
+        for(var attempt:List.copyOf(PowerPolicyServer.authorityLedger(server).attempts().values())){
+            if(!attempt.holder().equals(holder)||attempt.stage()==Stage.ATTUNED||attempt.status()!=AttemptStatus.ACTIVE)continue;
+            var ledger=PowerPolicyServer.authorityLedger(server);long revision=PowerPolicyServer.revision(server);
+            PowerPolicyServer.updateAuthorityLedger(server,revision,ledger,ledger.abandonAttempt(attempt.id(),server.overworld().getGameTime()));
+        }
     }
     static boolean soloDefeat(MonarchSoloTrials.Terminal proof) {
         if(proof==null||!proof.valid())return false;

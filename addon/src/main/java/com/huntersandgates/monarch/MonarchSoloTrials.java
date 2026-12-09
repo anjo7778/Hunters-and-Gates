@@ -40,6 +40,7 @@ public final class MonarchSoloTrials {
     private static final TicketType<UUID> TICKET=TicketType.create("huntersgates_monarch_solo",UUID::compareTo);
     private static final Map<MinecraftServer,Map<UUID,Run>> RUNS=new IdentityHashMap<>();
     private static final Map<LivingEntity,Terminal> DEATHS=new IdentityHashMap<>();
+    private static final Map<MinecraftServer,Set<UUID>> RECOVERING=new IdentityHashMap<>();
     private static final class Run {
         final ServerLevel level;final Visit visit;final LivingEntity actor;
         final Set<ChunkPos> chunks=new HashSet<>();final Set<UUID> mobs=new HashSet<>();
@@ -134,7 +135,7 @@ public final class MonarchSoloTrials {
             String marker=key+"_"+index++;encounter.addMarker(marker,boss?"boss":"elite",BlockPos.containing(point(position)));
             var spec=new DungeonMobLevelAdapter.SpawnSpec(instance.id().toString(),key,marker,
                     boss?DungeonMobLevelAdapter.MobRole.BOSS:DungeonMobLevelAdapter.MobRole.ELITE,instance.effectiveLevel(),instance.id().toString(),0);
-            var result=DungeonMobLevelAdapter.spawnExact(run.level,boss?EntityType.RAVAGER:EntityType.HUSK,BlockPos.containing(point(position)),180,spec);
+            var result=DungeonMobLevelAdapter.spawnExact(run.level,boss?EntityType.RAVAGER:EntityType.VINDICATOR,BlockPos.containing(point(position)),180,spec);
             if(!result.succeeded())throw new IllegalStateException(result.message());
             var mob=result.mob();mob.setPersistenceRequired();encounter.trackMob(mob.getUUID());run.mobs.add(mob.getUUID());
             if(boss)run.boss=mob.getUUID();mob.setTarget(run.actor);
@@ -174,10 +175,13 @@ public final class MonarchSoloTrials {
         if(visit!=null&&(visit.status()==Status.ACTIVE||visit.status()==Status.PREPARING))
             data.update(state,state.transition(visit.instance(),visit.status(),Status.RETURNING,victory));
         server.overworld().getDataStorage().save();
-        recover(server,data.state().visits().get(run.visit.instance()),run.actor);
-        for(UUID id:run.mobs){var mob=run.level.getEntity(id);if(mob!=null&&!mob.isRemoved())mob.discard();}
-        DungeonInstanceSavedData.get(run.level).getInstance(run.visit.instance()).ifPresent(i->i.setCompleted(true));
-        tickets(run,false);runs(server).remove(run.visit.instance());
+        try{recover(server,data.state().visits().get(run.visit.instance()),run.actor);}
+        finally{
+            for(UUID id:run.mobs){var mob=run.level.getEntity(id);if(mob!=null&&!mob.isRemoved())mob.discard();}
+            DEATHS.values().removeIf(t->t.run==run);
+            DungeonInstanceSavedData.get(run.level).getInstance(run.visit.instance()).ifPresent(i->i.setCompleted(true));
+            tickets(run,false);runs(server).remove(run.visit.instance());
+        }
     }
     private static LivingEntity move(LivingEntity actor,ServerLevel level,Vec3 at,float yaw,float pitch){
         actor.stopRiding();
@@ -194,7 +198,11 @@ public final class MonarchSoloTrials {
         if(visit==null||actor==null||!actor.isAlive()||actor.isRemoved())return;
         var data=MonarchSoloTrialSavedData.get(server);var state=data.state();visit=state.visits().get(visit.instance());
         if(visit==null||visit.status()==Status.CLOSED)return;
-        if(visit.status()!=Status.RETURNING){data.update(state,state.transition(visit.instance(),visit.status(),Status.RETURNING,false));state=data.state();visit=state.visits().get(visit.instance());}
+        if(visit.status()!=Status.RETURNING){
+            boolean committed=visit.status()==Status.ACTIVE&&MonarchAuthorityTrials.committedSoloAward(server,visit);
+            if(!committed)MonarchAuthorityTrials.abandonInterrupted(server,visit.holder());
+            data.update(state,state.transition(visit.instance(),visit.status(),Status.RETURNING,committed));state=data.state();visit=state.visits().get(visit.instance());
+        }
         LivingEntity returned=actor;
         if(actor.level().dimension().equals(DIMENSION)){
             var home=visit.home();var destination=server.getLevel(ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(home.dimension())));
@@ -212,6 +220,16 @@ public final class MonarchSoloTrials {
         state=data.state();data.update(state,state.transition(visit.instance(),Status.RETURNING,Status.CLOSED,visit.victory()));
         server.overworld().getDataStorage().save();
     }
+    private static void focus(Run run){
+        if(!(run.actor instanceof HunterEntity hunter))return;
+        var rule=MonarchAuthorityTrials.npcCastPlan(hunter).targetRule().orElse(null);var current=hunter.getTarget();
+        if(current!=null&&current.isAlive()&&run.mobs.contains(current.getUUID())&&(rule==null||rule.matches(current.getUUID())))return;
+        var target=run.mobs.stream().map(run.level::getEntity).filter(e->e instanceof LivingEntity).map(e->(LivingEntity)e)
+                .filter(e->e.isAlive()&&!e.isRemoved()&&(rule==null||rule.matches(e.getUUID()))
+                    &&com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,e)&&PowerCombat.hasLoadedLineOfSight(hunter,e))
+                .min(Comparator.comparingDouble(hunter::distanceToSqr)).orElse(null);
+        if(target!=null)hunter.setTarget(target);
+    }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         var server=event.getServer();
         for(var run:List.copyOf(runs(server).values())){
@@ -221,21 +239,36 @@ public final class MonarchSoloTrials {
                     MonarchSoloTrialLayout.origin(run.visit.slot())+31,92,31),e->e!=run.actor&&!run.mobs.contains(e.getUUID())&&!summons.contains(e));
             if(!outsiders.isEmpty()){finish(run,false);continue;}
             if(run.boss==null&&MonarchAuthorityTrials.readyForSoloBoss(run.actor))spawn(run,"sovereign",true);
+            if(server.getTickCount()%10==0)focus(run);
             for(UUID id:run.mobs)if(run.level.getEntity(id) instanceof Mob mob&&mob.isAlive()&&mob.getTarget()==null)mob.setTarget(run.actor);
+            if(server.getTickCount()%20==0&&run.actor instanceof HunterEntity hunter)com.huntersandgates.society.NativeSocietyMonarchAccess.checkpointSolo(hunter);
         }
         if(server.getTickCount()%20==0){
             var data=MonarchSoloTrialSavedData.get(server);if(!data.healthy())return;
             for(var visit:List.copyOf(data.state().visits().values()))if(visit.open()&&!runs(server).containsKey(visit.instance())){
+                if(visit.holder().npc())recoveryTickets(server,visit,true);
                 LivingEntity actor=null;
                 for(var level:server.getAllLevels())if(level.getEntity(visit.body()) instanceof LivingEntity living){actor=living;break;}
-                if(actor!=null)recover(server,visit,actor);
+                if(actor!=null){recover(server,visit,actor);if(data.state().visits().get(visit.instance()).status()==Status.CLOSED)recoveryTickets(server,visit,false);}
             }
+        }
+    }
+    private static void recoveryTickets(MinecraftServer server,Visit visit,boolean add){
+        var level=server.getLevel(DIMENSION);if(level==null)return;
+        var held=RECOVERING.computeIfAbsent(server,s->new HashSet<>());
+        if(add?!held.add(visit.instance()):!held.remove(visit.instance()))return;
+        int origin=MonarchSoloTrialLayout.origin(visit.slot());
+        for(int x=origin>>4;x<=(origin+31)>>4;x++)for(int z=0;z<2;z++){
+            var chunk=new ChunkPos(x,z);
+            if(add){level.getChunkSource().addRegionTicket(TICKET,chunk,2,visit.instance());level.getChunk(x,z);}
+            else level.getChunkSource().removeRegionTicket(TICKET,chunk,2,visit.instance());
         }
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void foreignAid(LivingIncomingDamageEvent event){
         var victim=event.getEntity();if(!(victim.level() instanceof ServerLevel level)||!level.dimension().equals(DIMENSION))return;
         var source=event.getSource().getEntity();
         for(var run:List.copyOf(runs(level.getServer()).values()))if(run.mobs.contains(victim.getUUID())){
+            if(source!=null&&run.mobs.contains(source.getUUID())&&source.level()==level)return;
             if(source==null&&event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MAGIC)
                     &&PowerRuntime.ownsLiveStatus(run.actor,victim,net.minecraft.world.effect.MobEffects.POISON))return;
             if(source!=run.actor&&!PowerRuntime.liveOwnedSummons(run.actor).contains(source)){event.setCanceled(true);finish(run,false);}return;
@@ -256,5 +289,5 @@ public final class MonarchSoloTrials {
     @SubscribeEvent public static void broken(BlockEvent.BreakEvent event){if(event.getLevel() instanceof ServerLevel level&&level.dimension().equals(DIMENSION))event.setCanceled(true);}
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){leave(event.getEntity());}
     @SubscribeEvent public static void stopping(ServerStoppingEvent event){for(var run:List.copyOf(runs(event.getServer()).values()))finish(run,false);}
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event){RUNS.remove(event.getServer());DEATHS.keySet().removeIf(e->e.getServer()==event.getServer());}
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){RUNS.remove(event.getServer());RECOVERING.remove(event.getServer());DEATHS.keySet().removeIf(e->e.getServer()==event.getServer());}
 }

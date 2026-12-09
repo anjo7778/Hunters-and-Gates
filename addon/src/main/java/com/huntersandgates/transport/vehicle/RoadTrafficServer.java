@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
+import com.huntersandgates.citylife.CityGrowthRoadTransfer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.RoadVehicleRoute;
@@ -182,14 +183,15 @@ public final class RoadTrafficServer {
                         < Math.pow(AutomobilityAdapter.parkingApproach(auto) + 2, 2);
             boolean finalTaxiApproach = brakingWindow && route.mode() == Mode.TAXI
                     && state.passengers(registration.id()).stream().anyMatch(passenger ->
-                        passenger.actor().kind() == ActorKind.CIVILIAN && passenger.leg() + 1 == passenger.routes().size());
+                        passenger.actor().kind() == ActorKind.CIVILIAN && passenger.leg() + 1 == passenger.routes().size()
+                                ||CityGrowthRoadTransfer.follows(state,passenger));
             if (brakingWindow && !finalTaxiApproach) {
                 AutomobilityAdapter.halt(auto);
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
             }
             // The braking margin is not a civilian's completed arrival. This
-            // final taxi leg follows its existing lane to a checked endpoint
+            // final or growth-transfer taxi leg follows its existing lane to a checked endpoint
             // that leaves the actual native front on original pavement.
             var target = finalTaxiApproach ? drive.path.sample(Math.max(0, drive.path.distance() - 2), 2)
                     : lookAhead(drive.path, progress, auto);
@@ -563,8 +565,14 @@ public final class RoadTrafficServer {
         if(owned)state.captureVehicle(vehicleId,AutomobilityAdapter.captureParked(auto).toString(),arriving.odometer(),arriving.condition(),arriving.status());
         List<Entity> originalPassengers=List.copyOf(auto.getPassengers());
         var civilianArrivals=new java.util.LinkedHashMap<Entity,CityLifeService.NativeRoadArrival>();
+        var growthTransfers=new java.util.LinkedHashMap<Entity,CityGrowthRoadTransfer>();
         for(Entity passenger:originalPassengers){
             Trip ticket=ticketForPassenger(level,tickets,passenger);
+            if(CityGrowthRoadTransfer.follows(state,ticket)){
+                var handoff=CityGrowthRoadTransfer.prepare(level,state,ticket,auto,passenger);
+                if(handoff==null)return;
+                growthTransfers.put(passenger,handoff);continue;
+            }
             if(ticket==null||ticket.actor().kind()!=ActorKind.CIVILIAN||ticket.leg()+1!=ticket.routes().size())continue;
             var handoff=CityLifeService.prepareRoadArrival(level,state,ticket,auto,passenger);
             if(handoff==null)return;
@@ -575,14 +583,18 @@ public final class RoadTrafficServer {
         // the original active vehicle intact; materializeCivilian reboards any
         // already-detached same bodies on the next ordinary tick.
         for(var handoff:civilianArrivals.values())if(!handoff.dismount())return;
-        if(!civilianArrivals.isEmpty()&&(!tickets.equals(state.passengers(vehicleId))||!state.canArriveTogether(vehicleId,cycle)
-                ||!originalPassengers.stream().filter(p->!civilianArrivals.containsKey(p)).toList().equals(auto.getPassengers())
-                ||civilianArrivals.values().stream().anyMatch(h->!h.readyToComplete())))return;
+        for(var handoff:growthTransfers.values())if(!handoff.dismount())return;
+        if((!civilianArrivals.isEmpty()||!growthTransfers.isEmpty())&&(!tickets.equals(state.passengers(vehicleId))||!state.canArriveTogether(vehicleId,cycle)
+                ||!originalPassengers.stream().filter(p->!civilianArrivals.containsKey(p)&&!growthTransfers.containsKey(p)).toList().equals(auto.getPassengers())
+                ||civilianArrivals.values().stream().anyMatch(h->!h.readyToComplete())
+                ||growthTransfers.values().stream().anyMatch(h->!h.readyToComplete())))return;
         for(Trip ticket:tickets)if(!state.arrivePhysical(ticket.id(),vehicleId,cycle))throw new IllegalStateException("Preflighted shared arrival changed on the server thread");
         // The completion owner above is pure state mutation: no native callback
         // intervenes between the final preflight and this exact receipt join.
         for(var handoff:civilianArrivals.values())if(!handoff.complete(cycle))
             throw new IllegalStateException("Preflighted native civilian arrival changed on the server thread");
+        for(var handoff:growthTransfers.values())if(!handoff.complete(cycle))
+            throw new IllegalStateException("Preflighted native growth transfer changed on the server thread");
         if(crew!=null){
             CityMedicalResponse.crewDismounted(level,trip,crew,crewExit);
             CityMedicalResponse.releaseDispatchCrew(level.getServer(),trip,true);

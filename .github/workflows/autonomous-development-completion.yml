@@ -1,0 +1,166 @@
+name: Autonomous development completion focused checks
+
+on:
+  push:
+    branches: [feature/autonomous-development-completion-20261208]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autonomous-development-completion-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeout_minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: jvm
+            timeout_minutes: 35
+          - group: new_native
+            timeout_minutes: 35
+          - group: growth_native
+            timeout_minutes: 35
+          - group: regression_native
+            timeout_minutes: 35
+          - group: optional_absence
+            timeout_minutes: 35
+          - group: growth_journey
+            timeout_minutes: 70
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record exact candidate and fetch pinned dependencies
+        run: |
+          set -euo pipefail
+          python tools/verify_autonomous_development.py manifest --expected-commit "$GITHUB_SHA" --output test-results/autonomous-development-completion/source.json
+          python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run selected checks in their isolated runtime
+        env:
+          CASE_GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          mkdir -p test-results/autonomous-development-completion
+          if [[ "$CASE_GROUP" != jvm ]]; then
+            TEST_FILTER="$(python tools/verify_autonomous_development.py filter "$CASE_GROUP")"
+          else
+            python -B -m unittest discover -s tests -p test_growth_journey_evidence.py
+            python -B -m unittest discover -s tests -p test_development_restart_evidence.py
+            python -B -m unittest discover -s tests -p test_growth_restart_evidence.py
+          fi
+          (
+            cd addon
+            if [[ "$CASE_GROUP" == jvm ]]; then
+              ./gradlew --no-daemon --max-workers=2 --no-parallel -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=false -PcityProviderPreview=false :test :verifyGameTestRuntimeIsolation
+            else
+              WITHOUT_SOCIETY=false
+              if [[ "$CASE_GROUP" == optional_absence ]]; then WITHOUT_SOCIETY=true; fi
+              ./gradlew --no-daemon --max-workers=2 --no-parallel -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true "-PwithoutSociety=$WITHOUT_SOCIETY" -PcityProviderPreview=false "-PgameTestFilter=$TEST_FILTER" :verifyGameTestRuntimeIsolation :runGameTestServer
+            fi
+          ) 2>&1 | tee test-results/autonomous-development-completion/run.log
+      - name: Verify exact passing XML and unchanged source
+        env:
+          CASE_GROUP: ${{ matrix.group }}
+        run: |
+          python tools/verify_autonomous_development.py verify "$CASE_GROUP" --manifest test-results/autonomous-development-completion/source.json --output test-results/autonomous-development-completion/verification.json
+          if [[ "$CASE_GROUP" == growth_journey ]]; then
+            python tools/verify_growth_journey.py \
+              --xml addon/build/gametest-world/gametest-results.xml \
+              --receipt addon/build/gametest-world/growth-journey-evidence/automatic-annex-development.json \
+              --manifest test-results/autonomous-development-completion/source.json \
+              --output test-results/autonomous-development-completion/growth-journey-verification.json
+          fi
+      - name: Preserve original evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: autonomous-development-completion-${{ matrix.group }}-${{ github.sha }}
+          path: |
+            test-results/autonomous-development-completion/
+            addon/build/test-results/test/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/
+            addon/build/gametest-world/growth-journey-evidence/
+            addon/build/gametest-without-society/gametest-results.xml
+            addon/build/gametest-without-society/logs/
+          retention-days: 14
+
+  growth-restart:
+    name: Automatic annex native save and reopen
+    runs-on: ubuntu-latest
+    # Original 30-minute checkpoint and 5-minute resume caps, plus preparation.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record exact source and prepare the original dedicated runtime
+        run: |
+          set -euo pipefail
+          mkdir -p test-results/autonomous-growth-restart
+          python tools/verify_autonomous_development.py manifest --expected-commit "$GITHUB_SHA" --output test-results/autonomous-growth-restart/source.json
+          python tools/fetch_addon_dependencies.py --full-pack
+          (
+            cd addon
+            ./gradlew --no-daemon --max-workers=2 --no-parallel \
+              -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
+              -PwithoutSociety=false -PcityProviderPreview=false \
+              :prepareDevelopmentRestartRun :prepareDevelopmentRestartEnvironment \
+              :verifyGameTestRuntimeIsolation
+          ) 2>&1 | tee test-results/autonomous-growth-restart/preparation.log
+      - name: Run the original normal-time host with the explicit annex scenario
+        run: |
+          set -euo pipefail
+          python tools/run_development_restart.py --scenario growth --source "$GITHUB_SHA" 2>&1 | tee test-results/autonomous-growth-restart/runner.log
+      - name: Independently verify both exact-source native process receipts
+        if: always()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          reports = list(Path('addon/build/development-restart/runs').glob('*/host-result.json'))
+          if len(reports) != 1:
+              raise SystemExit(f'Exactly one original annex host report is required; found {len(reports)}')
+          subprocess.run([sys.executable, 'tools/verify_development_restart.py', '--report', str(reports[0]),
+                          '--source', os.environ['GITHUB_SHA'], '--output',
+                          'test-results/autonomous-growth-restart/verification.json'], check=True)
+          PY
+      - name: Preserve actual native worlds and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: autonomous-growth-restart-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            test-results/autonomous-growth-restart/
+            addon/build/development-restart/runs/
+            addon/build/development-restart/prepared-source.json
+            addon/build/moddev/developmentRestartRunVmArgs.txt
+            addon/build/moddev/developmentRestartRunProgramArgs.txt
+          if-no-files-found: error
+          retention-days: 14

@@ -103,16 +103,30 @@ final class CityWorkCargoRecovery {
     private static Cargo observedCargo(ServerLevel level,CityLifeState state,Civilian person){
         var held=cargo(state,person);if(held!=null||!state.reconstructionCommit)return held;
         if(person==null||state.civilian(person.id)!=person)return null;
-        for(var job:state.repairs.values())if(person.id.equals(job.repairWorker)
-                ||job.repairCargo!=null&&person.id.equals(job.repairCargo.carrier()))return null;
+        Cargo reservedRepair=null;
+        for(var job:state.repairs.values()){
+            if(job.repairCargo!=null&&person.id.equals(job.repairCargo.carrier()))return null;
+            var receipt=job.repairPayment;
+            if(receipt!=null&&person.id.equals(receipt.carrier())){
+                if(reservedRepair!=null||!job.writing||!person.id.equals(job.repairWorker)
+                        ||!CityPropertyRepairFunding.managed(job)||job.complete()||receipt.cursor()!=job.cursor
+                        ||!receipt.item().equals(CityPropertyRepairFunding.itemFor(job,job.blocks.get(job.cursor).block()))
+                        ||job.repairEscrow<=0||job.repairEscrow!=CityPropertyRepairFunding.invoice(receipt.item()))return null;
+                // The payment is not physical custody. Keep its original
+                // immutable identity solely to recognize a proven rollback
+                // restoring that very item after the native callback ends.
+                reservedRepair=new Cargo(job,receipt,null,receipt.supplier(),receipt.item(),1,receipt.cursor());
+            }else if(person.id.equals(job.repairWorker))return null;
+        }
         DevelopmentProject assigned=null;
         for(var project:state.developments())if(person.id.equals(project.worker)){
-            if(assigned!=null||project.cargoCount!=0||!project.cargoItem.isEmpty()||project.commissioned)return null;
+            if(reservedRepair!=null||assigned!=null||project.cargoCount!=0||!project.cargoItem.isEmpty()||project.commissioned)return null;
             assigned=project;
         }
-        if(assigned==null)return null;
+        if(reservedRepair==null&&assigned==null)return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||!plan.fingerprint().equals(state.infrastructureFingerprint()))return null;
+        if(reservedRepair!=null)return reservedRepair;
         var target=plan.facility(assigned.facility).orElse(null);if(target==null)return null;
         var steps=DevelopmentBlueprint.steps(target);int index=assigned.repairIndex>=0?assigned.repairIndex:assigned.cursor;
         if(index<0||index>=steps.size())return null;
@@ -252,12 +266,18 @@ final class CityWorkCargoRecovery {
         try{
             person.workCargoDeath=null;
             if(cargo.repair!=null){
-                var repair=cargo.repair;var original=cargo.material;repair.repairCargo=null;
+                var repair=cargo.repair;var original=cargo.material;
+                boolean invoice=repair.repairEscrow>0;
+                if(invoice)CityPropertyRepairFunding.committed(state,repair);else repair.repairCargo=null;
                 return transfer(level,drop,accepted->{
                     if(accepted){
+                        if(invoice)CityPropertyRepairFunding.settle(state,repair,false);
                         if(original.item().equals("minecraft:bucket"))repair.bucketReturn=false;
                         CityRepairCrew.release(level,state,repair);
-                    }else{repair.repairCargo=original;person.workCargoDeath=proof;}
+                    }else{
+                        if(invoice)CityPropertyRepairFunding.rollback(state,repair);else repair.repairCargo=original;
+                        person.workCargoDeath=proof;
+                    }
                 });
             }
             var project=cargo.project;boolean originalReturn=project.cargoReturn;

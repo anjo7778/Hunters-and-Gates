@@ -152,12 +152,16 @@ public final class RoadConstructionPlan {
     }
 
     private final Snapshot snapshot;
+    private final Map<String,AccessSpur> accessById;
     private final Map<SiteKey, Integer> cityGrades;
     private final Map<Integer, List<Indexed>> horizontal, vertical;
     private final Map<Integer, List<Vertex>> junctions;
 
     private RoadConstructionPlan(Snapshot snapshot) {
         this.snapshot = snapshot;
+        var access=new HashMap<String,AccessSpur>();
+        for(var spur:snapshot.access())if(access.putIfAbsent(spur.id(),spur)!=null)throw new IllegalArgumentException("Duplicate original road access owner");
+        accessById=Map.copyOf(access);
         var grades = new TreeMap<SiteKey, Integer>(); snapshot.cityGrades().forEach(g -> grades.put(g.city(), g.groundY()));
         cityGrades = Map.copyOf(grades);
         var h = new HashMap<Integer, List<Indexed>>(); var v = new HashMap<Integer, List<Indexed>>();
@@ -345,6 +349,18 @@ public final class RoadConstructionPlan {
     }
 
     public Snapshot snapshot() { return snapshot; }
+    public Optional<AccessSpur> access(String facility){return Optional.ofNullable(accessById.get(facility));}
+    /** Original bounded driveway membership, including its authored shoulders.
+     * This is not nearest-city inference or an expansion of the saved road. */
+    public boolean accessSurface(String facility,int x,int z){
+        var access=accessById.get(facility);if(access==null)return false;int padding=HALF_WIDTH+SHOULDER;
+        for(int i=1;i<access.waypoints().size();i++){
+            var a=access.waypoints().get(i-1);var b=access.waypoints().get(i);
+            if(x>=Math.min(a.x(),b.x())-padding&&x<=Math.max(a.x(),b.x())+padding
+                    &&z>=Math.min(a.z(),b.z())-padding&&z<=Math.max(a.z(),b.z())+padding)return surface(x,z).isPresent();
+        }
+        return false;
+    }
     public String fingerprint() { return snapshot.fingerprint(); }
     public OptionalInt cityGrade(int country, int city) {
         Integer value = cityGrades.get(new SiteKey(country, city));

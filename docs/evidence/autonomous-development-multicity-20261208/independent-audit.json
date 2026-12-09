@@ -1,0 +1,45 @@
+{
+  "combined": {
+    "names": [
+      "overlappingdamageretainsonependingclaimandallowslaterdamage",
+      "largeincidentretainslaternativeclaimsacrossreload",
+      "twocityhousingsettlesseparateoriginaldeedswithoutnewresidents",
+      "independentcityconstructionkeepslocaladmissionworkersandcarriedstock",
+      "realdemandfundsattendedconstructionandcannotreplayoroverwrite",
+      "freshautonomouscohortspreservereservationsandlocalsupply",
+      "autonomouscohortrejectsmissingorforeignsupplier",
+      "multipledevelopmentreceiptssurvivesavewithoutgrantingotherlots",
+      "secondcityrepaircollectsandreturnsonlyitsoriginalnativestock",
+      "twocityengineersmineindependentfiniteinputsduringthesamenativeticks",
+      "independentcivicfeedsneversharecapacityordamageacrosssites",
+      "paidnativehousecommissionsettlestheexistingdeedwithoutspawningoccupants",
+      "foreignbedheadretainsoneinputwithoutfeeorreplacementdemand",
+      "attendedbedconsumesonerealinputforbothoriginalnativehalves"
+    ],
+    "exact": true,
+    "nonpassing": [],
+    "sha256": "57cd5b24af0abb0aa1f77a4e1f1ebcefd249c2fb75237ccd57b609a80e287876"
+  },
+  "optional": {
+    "names": [
+      "autonomouscohortrejectsmissingorforeignsupplier",
+      "freshautonomouscohortspreservereservationsandlocalsupply",
+      "multipledevelopmentreceiptssurvivesavewithoutgrantingotherlots"
+    ],
+    "exact": true,
+    "nonpassing": [],
+    "sha256": "08062817966e37ce9a2c6f6c6abc2e840c506b5eba75e4048890129925066b67"
+  },
+  "jvm": {
+    "suites": 255,
+    "cases": 1077,
+    "nonpassing": []
+  },
+  "source": {
+    "files": 3620,
+    "changed": [],
+    "missing": [],
+    "new_paths": [],
+    "snapshot_sha256": "f8a3aad17b37461b25311d82481252f5e82afd8301fe9e1d474c6cd6612b1c41"
+  }
+}

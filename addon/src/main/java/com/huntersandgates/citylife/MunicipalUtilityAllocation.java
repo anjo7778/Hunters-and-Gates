@@ -22,9 +22,16 @@ final class MunicipalUtilityAllocation {
     static boolean servesAll(int capacity,List<Request> requests,boolean housingCohort){
         return allocate(capacity,requests,housingCohort).served().size()==requests.size();
     }
+    static boolean servesAll(int capacity,List<Request> requests,boolean housingCohort,boolean expansion){
+        return allocate(capacity,requests,housingCohort,expansion).served().size()==requests.size();
+    }
     static Result allocate(int capacity,List<Request> requests){return allocate(capacity,requests,false);}
     static Result allocate(int capacity,List<Request> requests,boolean housingCohort){
-        if(capacity<0||capacity>6||requests.size()>(housingCohort?4:3))throw new IllegalArgumentException("Invalid utility allocation bound");
+        return allocate(capacity,requests,housingCohort,false);
+    }
+    static Result allocate(int capacity,List<Request> requests,boolean housingCohort,boolean expansion){
+        int connections=(housingCohort?4:3)+(expansion?com.huntersandgates.city.infrastructure.InfrastructurePlan.MAX_GROWTH_LOTS_PER_SITE:0);
+        if(capacity<0||capacity>6||requests.size()>connections||expansion&&!housingCohort)throw new IllegalArgumentException("Invalid utility allocation bound");
         int remaining=capacity;Set<String> seen=new HashSet<>(),served=new HashSet<>();
         for(var request:requests){
             if(!seen.add(request.facility()))throw new IllegalArgumentException("Duplicate utility connection");

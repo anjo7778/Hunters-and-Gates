@@ -6,6 +6,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class MunicipalUtilityAllocationTest {
+    @Test void additionalDistrictConnectionsNeverIncreaseTheirSourcesSixRealUnits(){
+        var requests=List.of(new MunicipalUtilityAllocation.Request("supermarket",2),
+                new MunicipalUtilityAllocation.Request("restaurant",2),new MunicipalUtilityAllocation.Request("shop0",1),
+                new MunicipalUtilityAllocation.Request("house0",1),new MunicipalUtilityAllocation.Request("shop1",1),
+                new MunicipalUtilityAllocation.Request("house2",1));
+        var existing=MunicipalUtilityAllocation.allocate(6,requests,true,true);
+        assertEquals(6,existing.allocated());assertEquals(Set.of("supermarket","restaurant","shop0","house0"),existing.served());
+        assertFalse(MunicipalUtilityAllocation.servesAll(6,requests,true,true),"New reservations cannot consume capacity already serving original buildings");
+        assertThrows(IllegalArgumentException.class,()->MunicipalUtilityAllocation.allocate(6,requests,true),"Legacy finite cohort bounds remain exact");
+        assertThrows(IllegalArgumentException.class,()->MunicipalUtilityAllocation.allocate(7,requests,true,true),"An extension flag cannot manufacture source capacity");
+    }
     @Test void developmentAdmissionRequiresCapacityForEveryExistingAndProspectiveConsumer(){
         var water=List.of(new MunicipalUtilityAllocation.Request("supermarket",1),
                 new MunicipalUtilityAllocation.Request("restaurant",2),new MunicipalUtilityAllocation.Request("shop",1));

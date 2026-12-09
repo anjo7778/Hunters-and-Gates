@@ -17,10 +17,12 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -55,7 +57,7 @@ public final class RoadConstructionServer {
         if (!Level.OVERWORLD.equals(level.dimension()) || (WorldCityServer.usesNativeProvider(level)?!providerConstruction:!LostCitiesIntegration.available()))
             throw new IllegalStateException("Road construction requires the reviewed city runtime in the Overworld");
         var graph = RoadNetworkServer.planFor(level).orElseThrow(); var geometry = WorldCityServer.planFor(level).orElseThrow();
-        var terrain = WorldCityServer.terrainFor(level).orElseThrow(); var infrastructure = InfrastructureServer.planFor(level).orElseThrow();
+        var terrain = WorldCityServer.terrainFor(level).orElseThrow(); var infrastructure = InfrastructureServer.planFor(level).orElseThrow().generationPlan();
         var factory = new SavedData.Factory<RoadConstructionSavedData>(RoadConstructionSavedData::unreadableFile, RoadConstructionSavedData::load, null);
         var saved = level.getDataStorage().get(factory, RoadConstructionSavedData.NAME);
         boolean fileExists = Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(RoadConstructionSavedData.NAME + ".dat"));
@@ -82,6 +84,29 @@ public final class RoadConstructionServer {
         RoadFurnitureServer.initialize(level, plan, furniture);
     }
     public static Optional<RoadConstructionPlan> planFor(ServerLevel level) { return Optional.ofNullable(ACTIVE.get(level)).map(Active::plan); }
+    public record OriginalSurface(String fingerprint,String palette,int country,int city,BlockState state){}
+    /** Read-only original surface authority. A loaded generated chunk and its
+     * saved completion must both prove the frozen plan. This never surveys
+     * replacement terrain, builds a road or extends its original receipt. */
+    public static Optional<OriginalSurface> originalSurface(ServerLevel level,BlockPos position){
+        return originalSurface(level,position,null);
+    }
+    public static Optional<OriginalSurface> originalSurface(ServerLevel level,BlockPos position,String accessOwner){
+        CountryServer.requireThread(level.getServer());var active=ACTIVE.get(level);
+        if(active==null||!level.getWorldBorder().isWithinBounds(position)||level.isOutsideBuildHeight(position))return Optional.empty();
+        int x=position.getX(),z=position.getZ();var column=active.plan.surface(x,z).orElse(null);
+        if(column==null||column.floorY()!=position.getY()||!active.data.completed(x>>4,z>>4))return Optional.empty();
+        var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);
+        if(chunk==null||!chunk.hasData(CHUNK_PROOF)||!active.plan.fingerprint().equals(chunk.getData(CHUNK_PROOF)))return Optional.empty();
+        var site=WorldCityServer.planFor(level).flatMap(p->p.cityAtChunk(x>>4,z>>4)).orElse(null);
+        var furniture=RoadFurnitureServer.planFor(level).orElse(null);
+        if(furniture==null)return Optional.empty();
+        var access=accessOwner==null?null:active.plan.access(accessOwner).filter(a->active.plan.accessSurface(accessOwner,x,z)).orElse(null);
+        if(site==null&&access==null)return Optional.empty();
+        var original=RoadFurnitureGeneration.surface(active.plan,furniture,position,active.palette.surface(column,x,z));
+        return Optional.of(new OriginalSurface(active.plan.fingerprint(),active.palette.policy(),site!=null?site.countryId():access.city().countryId(),
+                site!=null?site.cityId():access.city().cityId(),original));
+    }
     public static Optional<RoadConstructionSavedData> checkpointFor(ServerLevel level) {
         CountryServer.requireThread(level.getServer()); return Optional.ofNullable(ACTIVE.get(level)).map(Active::data);
     }

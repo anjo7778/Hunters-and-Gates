@@ -99,20 +99,32 @@ final class MunicipalRepairProduction {
         }
         return List.copyOf(after);
     }
-    /** At most one native batch for an already selected work product. The
-     * only prerequisite edge is final oak recipe -> planks -> actual oak log;
-     * it cannot inspect later work, recurse, or invent missing raw stock. */
+    /** At most one native batch for the already selected work product. The
+     * original repair recipes retain their priority; construction extends
+     * them only through the closed, bounded native material catalog. */
     private static Batch nextBatch(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
+        if(product==null)return null;
         var direct=prepare(level,state,source,product);if(direct!=null)return direct;
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
-        if(spec!=RepairProductionPlan.Recipe.OAK_STAIRS&&spec!=RepairProductionPlan.Recipe.OAK_PLATE
-                &&spec!=RepairProductionPlan.Recipe.CRAFTING_TABLE)return null;
-        if(nativeResult(level,spec).isEmpty())return null;
-        var stock=MunicipalRepairSupply.storage(level,state,source);if(stock==null)return null;
+        var stock=MunicipalRepairSupply.storage(level,state,source);
+        if(stock==null||!station(level,source))return null;
         var held=MunicipalRawSupply.snapshot(stock);
-        if(MunicipalRawSupply.count(held,item(spec.product))>0
-                ||MunicipalRawSupply.count(held,Items.OAK_PLANKS)>=spec.inputCount)return null;
-        return prepare(level,state,source,RepairProductionPlan.Recipe.OAK_PLANKS.product,true);
+        String preparation=MunicipalConcreteSupply.preparationProduct(level,state,source,product,held);
+        if(!product.equals(preparation))return nextBatch(level,state,source,preparation);
+        if(spec==RepairProductionPlan.Recipe.OAK_STAIRS||spec==RepairProductionPlan.Recipe.OAK_PLATE
+                ||spec==RepairProductionPlan.Recipe.CRAFTING_TABLE){
+            if(!nativeResult(level,spec).isEmpty()&&MunicipalRawSupply.count(held,item(spec.product))==0
+                    &&MunicipalRawSupply.count(held,Items.OAK_PLANKS)<spec.inputCount){
+                var planks=prepare(level,state,source,RepairProductionPlan.Recipe.OAK_PLANKS.product,true);
+                if(planks!=null)return planks;
+            }
+        }
+        // Existing reserved workshops use their original native bench. Only
+        // a fresh construction policy owns the separate concrete work cell.
+        if(MunicipalConstructionRecipes.concrete(item(product))&&!source.municipalConstructionWorkshop())return null;
+        var step=MunicipalConstructionRecipes.firstStep(level,product,held);
+        return step!=null&&step.kind()==MunicipalConstructionRecipes.Kind.CRAFT
+                ?new Batch(stock,step.before(),step.after()):null;
     }
     static boolean available(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
         return nextBatch(level,state,source,product)!=null;
@@ -155,11 +167,11 @@ final class MunicipalRepairProduction {
         if(state.reconstructionCommit||demand==null||source==null||worker==null||!workerAtBench(level,state,source,worker))return false;
         var job=demand.job();
         return job.repairCargo==null&&worker.id.equals(job.repairWorker)
-                &&source.equals(CityRepairProcurement.supplier(level,state))
+                &&source.equals(CityRepairProcurement.supplier(level,state,job))
                 &&demand.equals(CityRepairProcurement.destination(level,state,job))
                 &&CityRepairProcurement.needsWork(level,demand)&&!CityRepairProcurement.alreadySupplied(level,state,demand)
                 &&MunicipalRepairSelection.ready(level,demand.facility(),job)
-                &&CityRepairProcurement.payable(state,demand.facility(),state.business(source.id()),demand.item());
+                &&CityRepairProcurement.payable(state,demand,state.business(source.id()));
     }
     /** Server-owned demand, original engineer and actual bench attendance.
      * Paired repairs use their existing native work predicate too. */
@@ -483,7 +495,7 @@ final class MunicipalRepairProduction {
      * No stock or work credit changes during assignment. */
     static boolean requestWorkshopHardware(ServerLevel level,CityLifeState state,RepairJob job){
         if(!state.reconstructionCommit)return false;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         boolean recipeReady=workshopHardwareBatch(level,state,job,source)!=null;
         if(!recipeReady&&workshopReservoirRawTask(level,state,job,source)==null)return false;
         var company=state.business(source.id());
@@ -497,7 +509,7 @@ final class MunicipalRepairProduction {
     }
     static CityRepairProcurement.Approach workshopHardwareApproach(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return null;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         if(!localWorkshopEngineer(state,job,source,worker))return null;
         if(workshopHardwareBatch(level,state,job,source)!=null)
             return new CityRepairProcurement.Approach(source,workshopHardwareRequired(level,state,job,source)==Items.CRAFTING_TABLE
@@ -507,7 +519,7 @@ final class MunicipalRepairProduction {
     }
     static boolean workshopHardwareDuty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return false;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         if(!localWorkshopEngineer(state,job,source,worker))return false;
         var batch=workshopHardwareBatch(level,state,job,source);
         if(batch==null){
@@ -527,7 +539,7 @@ final class MunicipalRepairProduction {
      * a tick cannot advance the existing finite mining attendance counter. */
     static void workshopRawAttendance(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(state.reconstructionCommit)return;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         if(!localWorkshopEngineer(state,job,source,worker)||workshopHardwareBatch(level,state,job,source)!=null)return;
         var raw=workshopReservoirRawTask(level,state,job,source);
         if(raw!=null&&workerAtPoint(level,state,source,worker,raw.position()))
@@ -563,11 +575,17 @@ final class MunicipalRepairProduction {
         for(var project:state.developments()){
             if(!project.supplier.equals(source.id()))continue;
             String product=developmentProduct(level,state,project);
-            var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
             var stock=MunicipalRepairSupply.storage(level,state,source);
-            if(spec==null||stock==null||!spec.input.equals(offered)
-                    ||MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),item(spec.product))>0)continue;
-            demand=Math.max(demand,spec.inputCount);
+            if(product==null||stock==null)continue;
+            var held=MunicipalRawSupply.snapshot(stock);
+            if(MunicipalRawSupply.count(held,item(product))>0)continue;
+            // Existing intake callers subtract actual held stock from this
+            // standing total. Keep that contract while the shared consumer
+            // map exposes shortages directly for bounded freight planning.
+            var withoutOffered=new ArrayList<>(held);var offeredItem=item(offered);
+            MunicipalRawSupply.remove(withoutOffered,offeredItem,MunicipalRawSupply.count(held,offeredItem));
+            var required=MunicipalConcreteSupply.ingredientNeeds(level,state,source,product,withoutOffered).getOrDefault(offered,0);
+            demand=Math.max(demand,required);
         }
         return demand;
     }

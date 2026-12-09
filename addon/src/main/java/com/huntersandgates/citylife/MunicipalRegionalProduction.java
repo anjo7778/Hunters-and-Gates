@@ -27,6 +27,8 @@ public final class MunicipalRegionalProduction {
     private static List<Item> demands(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
         if(state==null||state.reconstructionCommit||!level.getServer().isSameThread()
                 ||level!=level.getServer().overworld()||!MunicipalPowerService.bound(state,plan))return List.of();
+        // Regional donors retain their saved original primary workshop;
+        // additional local cohorts do not acquire another city's reserves.
         var source=plan.repairSupplier().orElse(null);
         if(source==null||!source.municipalWorkshopAssetRepair()||state.publicBalance(source.countryId())<=100
                 ||state.parcels.values().stream().anyMatch(p->p.destination.equals(source.id())&&p.status!=ParcelStatus.CLAIMED
@@ -111,7 +113,7 @@ public final class MunicipalRegionalProduction {
                 ||!person.location.equals(person.workplace)||!CityRepairCrew.incidentFree(state,person)
                 ||CityDevelopment.assigned(state,person)||CityRepairProcurement.carriedJob(state,person)!=null
                 ||CityMedicalResponse.reserved(level.getServer(),state,person))return null;
-        if(state.housing!=null&&state.housing.purchased&&!state.housing.occupied&&state.housing.members.contains(person.id))return null;
+        if(state.housingReservations().stream().anyMatch(h->h.purchased&&!h.occupied&&h.members.contains(person.id)))return null;
         var f=plan.facility(person.workplace).orElse(null);
         var company=state.business(person.workplace);
         return f!=null&&f.regionalRecoveryDonor()&&plan.municipalFreightOrigin(f)
@@ -178,7 +180,9 @@ public final class MunicipalRegionalProduction {
     static void advance(ServerLevel level,CityLifeState state){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var required=demands(level,state,plan);
-        if(required.isEmpty()){MunicipalRegionalStoneSupply.stopped(level);MunicipalTimberSupply.stopRegional(level);return;}
+        if(required.isEmpty()){
+            MunicipalTimberSupply.stopRegional(level);advanceConstruction(level,state,plan);return;
+        }
         for(var type:required)for(var f:plan.regionalRecoveryDonors()){
             var barrel=MunicipalStorageRecovery.donorStock(level,state,f);
             var point=workpoint(level,f,type);
@@ -243,6 +247,26 @@ public final class MunicipalRegionalProduction {
         MunicipalRegionalStoneSupply.stopped(level);
         MunicipalTimberSupply.stopRegional(level);
     }
+    /** The existing local clerk and finite stone owner are reused only
+     * after original hardware recovery yields. No new labor or stock owner. */
+    private static void advanceConstruction(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
+        if(plan!=null)for(var f:plan.regionalRecoveryDonors()){
+            var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
+            if(demand==null)continue;
+            var barrel=MunicipalStorageRecovery.donorStock(level,state,f);if(barrel==null)continue;
+            var before=MunicipalRawSupply.snapshot(barrel);
+            var point=MunicipalRegionalStoneSupply.constructionTask(level,f,before,demand);if(point==null)continue;
+            var company=state.business(f.id());if(company==null)continue;
+            for(var id:company.employees){
+                var person=state.civilian(id);if(!f.equals(donor(level,state,plan,person)))continue;
+                var body=CityLifeService.transitBody(level,id);
+                if(!CityRepairCrew.present(level,body,f,point)||body.isOnFire()||body.isInWater())continue;
+                MunicipalRegionalStoneSupply.workConstruction(level,state,demand,f,person,body,barrel,before,point);
+                return;
+            }
+        }
+        MunicipalRegionalStoneSupply.stopped(level);
+    }
     /** Existing native worksite navigation, no teleport or forced loading. */
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian person,Villager body){
         if(state==null||body==null||!body.isAlive()||body.isRemoved()||body.isPassenger()
@@ -252,10 +276,14 @@ public final class MunicipalRegionalProduction {
         var f=donor(level,state,plan,person);
         if(f==null)return false;
         var required=demands(level,state,plan);
-        if(required.isEmpty())return false;
         var barrel=MunicipalStorageRecovery.donorStock(level,state,f);
         if(barrel==null)return false;
         var before=MunicipalRawSupply.snapshot(barrel);
+        if(required.isEmpty()){
+            var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
+            var point=MunicipalRegionalStoneSupply.constructionTask(level,f,before,demand);
+            return point!=null&&CityRepairCrew.navigate(level,person,body,f,point);
+        }
         for(var type:required){
             var point=workpoint(level,f,type);
             if(point==null)continue;

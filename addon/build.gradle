@@ -1045,6 +1045,8 @@ tasks.register('prepareDevelopmentRestartEnvironment') {
         sources.addAll(sourceSets.gameTest.allSource.files)
         sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
                        file('../tools/run_development_restart.py'), file('../tools/verify_development_restart.py'),
+                       file('../tests/test_development_restart_evidence.py'), file('../tests/test_growth_restart_evidence.py'),
+                       file('../tools/verify_growth_journey.py'), file('../tests/test_growth_journey_evidence.py'),
                        file('../tools/run_repair_restart.py'), file('../tools/verify_repair_restart.py'),
                        file('../tests/test_repair_restart_evidence.py'),
                        file('../tools/run_confirmed_cargo_restart.py'), file('../tools/verify_confirmed_cargo_restart.py'),

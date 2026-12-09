@@ -22,6 +22,9 @@ public final class InfrastructureGeneration {
     }
     /** Shared production writer; detached native ProtoChunks exercise its exact transactions in acceptance tests. */
     public static void build(ChunkAccess chunk,InfrastructurePlan plan){
+        // Appended runtime districts are entirely material-backed. They never
+        // enter the original FEATURES writer, even in a later generated chunk.
+        plan=plan.generationPlan();
         if(chunk.getPersistedStatus().isOrAfter(ChunkStatus.FEATURES))throw new IllegalStateException("Existing completed chunks cannot receive a new facility");
         var facilities=plan.atChunk(chunk.getPos().x,chunk.getPos().z);if(facilities.isEmpty())return;
         if(chunk.hasData(InfrastructureServer.CHUNK_PROOF)){
@@ -122,6 +125,7 @@ public final class InfrastructureGeneration {
         var b=facility.footprint();
         for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
             var column=new BlockPos(x,facility.groundY(),z);if(!level.hasChunkAt(column))return false;
+            if(facility.municipalExpansionLot()&&!InfrastructureGrowthPlanner.nativeSoil(level,column.below()))return false;
             for(int y=facility.minimumY();y<=facility.maximumY();y++){
                 var p=new BlockPos(x,y,z);var original=ModernFacilityTemplates.block(facility,x,y,z);
                 var wanted=DevelopmentBlueprint.initialCell(facility,p)?original:expected.getOrDefault(p,Blocks.AIR.defaultBlockState());
@@ -181,6 +185,7 @@ public final class InfrastructureGeneration {
             for(var cell:step.cells()){
                 var p=cell.position();var original=ModernFacilityTemplates.block(facility,p.getX(),p.getY(),p.getZ());
                 if(original==null||!original.equals(cell.state())||DevelopmentBlueprint.initialCell(facility,p)
+                        ||facility.municipalExpansionLot()&&!InfrastructureGrowthPlanner.nativeSoil(level,new BlockPos(p.getX(),facility.groundY()-1,p.getZ()))
                         ||com.huntersandgates.citylife.TrainingService.blocksAt(level,p)
                         ||com.huntersandgates.tournament.TournamentService.protectedBlock(level,p)
                         ||!level.hasChunkAt(p)||!level.getWorldBorder().isWithinBounds(p)||!level.getBlockState(p).isAir()

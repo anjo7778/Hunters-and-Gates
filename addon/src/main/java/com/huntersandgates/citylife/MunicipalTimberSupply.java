@@ -8,6 +8,7 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.tournament.TournamentService;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -34,8 +35,8 @@ final class MunicipalTimberSupply {
     record Task(Kind kind,BlockPos position){}
     private record Work(CityLifeState state,Object demand,UUID worker,String donor,Task task,BlockState block,
                         ItemStack axe,MunicipalOrePolicy.Work progress){}
-    private static final WeakHashMap<ServerLevel,Work> WORK=new WeakHashMap<>();
-    private static final WeakHashMap<ServerLevel,Work> REGIONAL_WORK=new WeakHashMap<>();
+    private static final WeakHashMap<ServerLevel,LinkedHashMap<String,Work>> WORK=new WeakHashMap<>();
+    private static final WeakHashMap<ServerLevel,LinkedHashMap<String,Work>> REGIONAL_WORK=new WeakHashMap<>();
     private record RegionalDemand(UUID job,int cursor,Item product){}
     private MunicipalTimberSupply(){}
 
@@ -224,10 +225,11 @@ final class MunicipalTimberSupply {
     }
     private static boolean perform(ServerLevel level,CityLifeState state,Object demand,InfrastructurePlan.Facility donor,
                                    Civilian worker,BarrelBlockEntity stock,Task task,Item product,
-                                   WeakHashMap<ServerLevel,Work> attendance){
+                                   WeakHashMap<ServerLevel,LinkedHashMap<String,Work>> attendance){
         var body=CityLifeService.transitBody(level,worker.id);
+        var active=attendance.computeIfAbsent(level,ignored->new LinkedHashMap<>());
         if(task==null||!CityRepairCrew.present(level,body,donor,task.position())||body.isOnFire()||body.isInWater()){
-            var old=attendance.get(level);if(old!=null&&old.state()==state&&old.worker().equals(worker.id))attendance.remove(level);
+            var old=active.get(donor.id());if(old!=null&&old.state()==state&&old.worker().equals(worker.id))active.remove(donor.id());
             return false;
         }
         var before=MunicipalRawSupply.snapshot(stock);
@@ -236,13 +238,13 @@ final class MunicipalTimberSupply {
             var path=MunicipalRepairProduction.timberToolPath(level,before);
             if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished(),product)
                     ||MunicipalRepairSupply.storage(level,state,donor)!=stock||!MunicipalRawSupply.unchanged(stock,before))return false;
-            attendance.remove(level);state.reconstructionCommit=true;
+            active.remove(donor.id());state.reconstructionCommit=true;
             try{MunicipalRawSupply.commit(stock,before,path.first());return true;}
             finally{try{changed(level,state);}finally{state.reconstructionCommit=false;}}
         }
         if(task.kind()==Kind.PLANT){
             int slot=ordinarySlot(before,Items.OAK_SAPLING);if(slot<0)return false;
-            attendance.remove(level);state.reconstructionCommit=true;
+            active.remove(donor.id());state.reconstructionCommit=true;
             try{
                 var required=new MunicipalRepairSupply.Required(Items.OAK_SAPLING,Blocks.OAK_SAPLING.defaultBlockState());
                 var unit=MunicipalRepairUnit.resolve(donor,task.position(),required.replacement());
@@ -251,7 +253,13 @@ final class MunicipalTimberSupply {
             }finally{try{changed(level,state);}finally{state.reconstructionCommit=false;}}
         }
         int slot=axeSlot(before);if(slot<0)return false;
-        var axe=before.get(slot);var block=level.getBlockState(task.position());var old=attendance.get(level);long now=level.getGameTime();
+        var axe=before.get(slot);var block=level.getBlockState(task.position());long now=level.getGameTime();
+        if(!active.containsKey(donor.id())&&active.size()>=InfrastructurePlan.MAX_MUNICIPAL_SITES){
+            active.entrySet().removeIf(e->e.getValue().state()!=state||now<e.getValue().progress().last()
+                    ||now-e.getValue().progress().last()>MunicipalOrePolicy.MAX_GAP);
+            if(active.size()>=InfrastructurePlan.MAX_MUNICIPAL_SITES)return false;
+        }
+        var old=active.get(donor.id());
         if(old!=null&&old.state()==state&&!old.worker().equals(worker.id)&&now>=old.progress().last()
                 &&now-old.progress().last()<=MunicipalOrePolicy.MAX_GAP)return false;
         var progress=MunicipalOrePolicy.observe(old!=null&&old.state()==state&&old.demand().equals(demand)
@@ -259,9 +267,9 @@ final class MunicipalTimberSupply {
                 &&old.block().equals(block)&&ItemStack.matches(old.axe(),axe)?old.progress():null,now);
         if(old==null||old.progress().last()!=now)body.swing(InteractionHand.MAIN_HAND);
         if(!progress.complete()){
-            attendance.put(level,new Work(state,demand,worker.id,donor.id(),task,block,axe.copy(),progress));return false;
+            active.put(donor.id(),new Work(state,demand,worker.id,donor.id(),task,block,axe.copy(),progress));return false;
         }
-        attendance.remove(level);var pos=task.position();
+        active.remove(donor.id());var pos=task.position();
         if(!cellSafe(level,donor,pos)||!level.getEntities((Entity)null,new AABB(pos),
                 e->e instanceof LivingEntity||e.canBeCollidedWith()).isEmpty())return false;
         var drops=Block.getDrops(block,level,pos,null,body,axe);

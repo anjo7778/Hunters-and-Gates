@@ -23,6 +23,8 @@ public final class ModernFacilityTemplates {
         var power=MunicipalPowerFixtures.block(f,x,h,z);if(power!=null)return power;
         var water=MunicipalWaterFixtures.block(f,x,h,z);if(water!=null)return water;
         var reservoir=MunicipalWaterReservoir.block(f,x,h,z);if(reservoir!=null)return reservoir;
+        var construction=MunicipalConstructionYard.block(f,x,h,z);if(construction!=null)return construction;
+        if(f.municipalExpansionLot()&&x==4&&h==1&&z==d-4)return Blocks.BARREL.defaultBlockState();
         var timber=MunicipalTimberYard.block(f,x,h,z);if(timber!=null)return timber;
         var cane=MunicipalRegionalCaneYard.block(f,x,h,z);if(cane!=null)return cane;
         // A distinct finite regional public reserve, outside the utility cohort.

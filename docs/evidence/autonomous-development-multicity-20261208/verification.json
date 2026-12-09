@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "b514b435871853de1fe4eb8676ce31f3127b3fbc",
+  "source_binding": "Local candidate was uncommitted during execution; final and initial source hash snapshots plus build/tool/dependency input manifest are preserved in raw-evidence.tar.gz. Publication must match those source hashes.",
+  "final_source_files": 3620,
+  "source_changes_after_final_freeze": [],
+  "source_changes_between_initial_and_final_native": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMultiCitySupplyGameTests.java"
+  ],
+  "runtime": {
+    "java": "21.0.13.1+2",
+    "gradle": "9.2.1",
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "cityProviderPreview": false,
+    "present_linked_holders": 304,
+    "optional_absence_linked_holders": 187,
+    "holders_are_not_execution_counts": true
+  },
+  "results": {
+    "full_jvm": {
+      "status": "passed",
+      "cases": 1077,
+      "xml_files": 255,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "logs/multicity-jvm-1.log",
+      "final_invocation": "UP-TO-DATE, not a second execution"
+    },
+    "final_combined_native": {
+      "status": "passed",
+      "cases": 14,
+      "new_cases": 8,
+      "regressions": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "native-final.xml"
+    },
+    "optional_absence_native": {
+      "status": "passed",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "optional-absence.xml"
+    },
+    "prior_native": {
+      "status": "failed",
+      "cases": 14,
+      "passed": 13,
+      "failures": 1,
+      "xml": "prior-native-failed.xml",
+      "failure": "Concurrent mining fixture omitted full destination chunk retention and normal worker visibility prerequisites. Production unchanged; native test clock and assertions retained."
+    },
+    "corrected_mining": {
+      "status": "passed",
+      "cases": 1,
+      "xml": "corrected-mining.xml",
+      "both_workers_elapsed_native_ticks": 60,
+      "unchanged_work_bound_native_ticks": 90
+    }
+  },
+  "qualification_limits": [
+    "Component fixtures author endpoints, stock and worker positions.",
+    "Codec round trips and ordinary saved shutdown are not a separate-process world rejoin.",
+    "No whole generated-city, self-sufficient supply, broader disaster recovery, rendered or performance acceptance.",
+    "No hosted workflow success is asserted by this local receipt."
+  ],
+  "failed_world_archive": {
+    "sha256": "d89a5a4fefc3c3da706c25eb9e10c17ca02e4564ddfcde1a7b33aeda9fdf35a3",
+    "bytes": 5733106,
+    "included_in_git": false,
+    "preservation": "Original local failed-world archive retained; this compact publication contains its original XML, logs and source hashes."
+  },
+  "artifacts": {
+    "corrected-mining.xml": {
+      "bytes": 286,
+      "sha256": "51dfdc236da31fe9f5baebc9503c6e0a03fc2c916990b9c742e9a3a814beb958"
+    },
+    "independent-audit.json": {
+      "bytes": 1762,
+      "sha256": "19682651270283226c4abc6bdd3d74a5c09d26ec77f427831ca8a065c4ff0e2a"
+    },
+    "native-final.xml": {
+      "bytes": 1872,
+      "sha256": "57cd5b24af0abb0aa1f77a4e1f1ebcefd249c2fb75237ccd57b609a80e287876"
+    },
+    "optional-absence.xml": {
+      "bytes": 510,
+      "sha256": "08062817966e37ce9a2c6f6c6abc2e840c506b5eba75e4048890129925066b67"
+    },
+    "prior-native-failed.xml": {
+      "bytes": 2085,
+      "sha256": "901fd34d02a89b79bd67a7a9adb4c5fb16ef64aea9492da237d88b2e4a2685aa"
+    },
+    "raw-evidence.tar.gz": {
+      "bytes": 666852,
+      "sha256": "84035dc85465ef699eff9eeb9b156ef8a694f1327a8c61d6e526dfa14755791a"
+    }
+  }
+}

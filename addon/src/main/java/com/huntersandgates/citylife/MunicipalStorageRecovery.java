@@ -32,7 +32,7 @@ final class MunicipalStorageRecovery {
         if(!level.getServer().isSameThread()||level!=level.getServer().overworld()
                 ||!MunicipalPowerService.bound(state,plan)
                 ||!source.municipalWorkshopAssetRepair()||!MunicipalSupplyIntake.enabled(plan)
-                ||plan.repairSupplier().filter(source::equals).isEmpty()
+                ||plan.repairSupplier(source.site()).filter(source::equals).isEmpty()
                 ||!InfrastructureServer.isReady(level,source.id()))return false;
         var property=state.property(source.id());
         return property!=null&&property.owner().equals(CityLifeState.Owner.publicOwner(source.countryId()))
@@ -64,7 +64,7 @@ final class MunicipalStorageRecovery {
                 ||TrainingService.active(player)||player.distanceToSqr(Vec3.atCenterOf(pos))>8*8)return false;
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return false;
-        var source=plan.repairSupplier().orElse(null);
+        var source=plan.at(pos.getX(),pos.getY(),pos.getZ()).filter(InfrastructurePlan.Facility::municipalRepairSupplier).orElse(null);
         if(state.reconstructionCommit||source==null||!originalOwner(level,state,plan,source)||!originalCell(level,source,pos)
                 ||!CityLifeService.mayUse(player,pos,false))return false;
         var snapshot=event.getBlockSnapshot();
@@ -85,7 +85,7 @@ final class MunicipalStorageRecovery {
 
     /** One independent original locker record, never a generic material order. */
     static boolean claim(RepairJob job){
-        return job!=null&&job.work==RepairWork.RESTORE_BLOCK&&job.blocks.size()==1
+        return job!=null&&job.funding==null&&job.roadTarget==null&&job.work==RepairWork.RESTORE_BLOCK&&job.blocks.size()==1
                 &&job.blocks.getFirst().block().equals("minecraft:barrel")&&!job.bucketReturn&&!job.supportState();
     }
     static boolean cargo(RepairJob job){
@@ -101,7 +101,7 @@ final class MunicipalStorageRecovery {
     static boolean reserveCargo(RepairJob job){return cargo(job)||timberCargo(job);}
     private static InfrastructurePlan.Facility workshop(ServerLevel level,CityLifeState state,RepairJob job){
         if(!claim(job)||state.repairs.get(job.id)!=job)return null;
-        var source=CityRepairProcurement.supplier(level,state);
+        var source=CityRepairProcurement.supplier(level,state,job);
         if(source==null||!source.municipalWorkshopAssetRepair()||!source.id().equals(job.facility))return null;
         var p=job.blocks.getFirst().position();
         return MunicipalRepairSupply.locker(source).equals(new BlockPos(p.x(),p.y(),p.z()))?source:null;
@@ -166,7 +166,7 @@ final class MunicipalStorageRecovery {
         // The saved municipal cohort is bounded to five facilities. Keep
         // existing government spare priority, then other real finished
         // stock, then a complete recipe at an intact original retail bench.
-        var donors=plan.powerFacilities().stream().filter(f->donorIdentity(level,state,job,f.id())!=null)
+        var donors=plan.powerFacilities(workshop(level,state,job).site()).stream().filter(f->donorIdentity(level,state,job,f.id())!=null)
                 .sorted(java.util.Comparator.comparing((InfrastructurePlan.Facility f)->retailDonor(f))
                         .thenComparing(InfrastructurePlan.Facility::id)).toList();
         for(var f:donors)if(spare(donorStock(level,state,f))>=0)return f;
@@ -177,7 +177,7 @@ final class MunicipalStorageRecovery {
     private static InfrastructurePlan.Facility timberSite(ServerLevel level,CityLifeState state,RepairJob job){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||workshop(level,state,job)==null)return null;
-        return plan.powerFacilities().stream().filter(f->f.municipalTimberSupplier()
+        return plan.powerFacilities(workshop(level,state,job).site()).stream().filter(f->f.municipalTimberSupplier()
                 &&donorIdentity(level,state,job,f.id())!=null).findFirst().orElse(null);
     }
     private static int ironNeed(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility timber){
@@ -204,7 +204,7 @@ final class MunicipalStorageRecovery {
                                                           InfrastructurePlan.Facility timber,int missing){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||timber==null||missing<=0||missing>3)return null;
-        var donors=plan.powerFacilities().stream().filter(f->!f.equals(timber)
+        var donors=plan.powerFacilities(timber.site()).stream().filter(f->!f.equals(timber)
                 &&!f.kind().name().equals("SUPERMARKET")&&donorIdentity(level,state,job,f.id())!=null)
                 .sorted(java.util.Comparator.comparing((InfrastructurePlan.Facility f)->retailDonor(f))
                         .thenComparing(InfrastructurePlan.Facility::id)).toList();
@@ -225,7 +225,7 @@ final class MunicipalStorageRecovery {
         if(plan==null||target(level,state,job)==null||job.repairCargo!=null)return null;
         var timber=timberSite(level,state,job);
         if(!seedNeed(level,state,job,timber))return null;
-        return plan.powerFacilities().stream().filter(f->!f.equals(timber)
+        return plan.powerFacilities(timber.site()).stream().filter(f->!f.equals(timber)
                 &&!f.kind().name().equals("SUPERMARKET")&&donorIdentity(level,state,job,f.id())!=null)
                 .sorted(java.util.Comparator.comparing((InfrastructurePlan.Facility f)->retailDonor(f))
                         .thenComparing(InfrastructurePlan.Facility::id))

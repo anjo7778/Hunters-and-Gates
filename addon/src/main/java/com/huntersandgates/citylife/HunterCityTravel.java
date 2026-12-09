@@ -132,6 +132,7 @@ public final class HunterCityTravel {
                     var destination=InfrastructureServer.facility(level,route.destination()).orElse(null);
                     HunterEntity body=view(level,p,j);
                     Vec3 current=body==null?new Vec3(p.presenceX,p.presenceY,p.presenceZ):body.position();
+                    if(body==null){var transfer=CityGrowthRoadTransfer.unobservedOrigin(level,transport,trip);if(transfer!=null)current=transfer;}
                     if(body==null&&trip.elapsed()>0)current=TransportService.currentRoadPosition(level.getServer(),trip.id()).orElse(current);
                     if(body==null&&nearPlayer(level,current,96))body=spawn(level,p,j,current);
                     if(body!=null&&!body.isPassenger()&&destination!=null&&InfrastructureServer.isReady(level,destination.id())

@@ -24,7 +24,7 @@ public final class CityReconstruction {
     private CityReconstruction() {}
     public static void observe(ServerLevel level,List<BlockPos> threatened){
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(state==null||plan==null)return;
+        if(!MunicipalPowerService.bound(state,plan))return;
         MunicipalPowerService.invalidateThreatened(level,state,plan,threatened);
         MunicipalWaterService.invalidateThreatened(level,state,plan,threatened);
         if(state.repairs.size()>=256)return;
@@ -40,10 +40,37 @@ public final class CityReconstruction {
             }
         }
         Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();
+        Map<String,RepairFunding> funding=new LinkedHashMap<>();
+        Map<String,List<RepairBlock>> roadGroups=new LinkedHashMap<>();
+        Map<String,RoadRepairTarget> roads=new LinkedHashMap<>();
+        Map<String,Map<Position,RepairBlock>> privateStorage=new LinkedHashMap<>();
         Map<String,RepairBlock> storageClaims=new LinkedHashMap<>();int inspected=0;
         for(BlockPos pos:threatened){
             if(++inspected>512)break;if(!level.hasChunkAt(pos))continue;
-            var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);if(facility==null)continue;
+            var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);
+            if(facility==null){
+                var road=CityOriginalRepair.roadObservation(level,state,plan,pos);if(road==null)continue;
+                var proof=road.proof();var source=road.source();
+                var position=new Position(pos.getX(),pos.getY(),pos.getZ());
+                if(outstanding.getOrDefault(source.id(),java.util.Set.of()).contains(position))continue;
+                var blocks=roadGroups.computeIfAbsent(source.id(),ignored->new ArrayList<>());
+                if(blocks.stream().noneMatch(b->b.position().equals(position)))blocks.add(record(pos,proof.state()));
+                roads.put(source.id(),new RoadRepairTarget(proof.fingerprint(),proof.palette(),proof.country(),proof.city()));continue;
+            }
+            if(CityOriginalRepair.commissioned(state,facility)){
+                var property=state.property(facility.id());if(property==null||property.renter!=null)continue;
+                var actual=level.getBlockState(pos);var original=CityOriginalRepair.observed(level,state,facility,pos,actual);
+                if(original==null)continue;
+                var canonical=CityOriginalRepair.canonical(pos,actual);var claim=record(canonical,original);
+                if(outstanding.getOrDefault(facility.id(),java.util.Set.of()).contains(claim.position()))continue;
+                funding.put(facility.id(),new RepairFunding(property.owner,property.version));
+                if(original.is(net.minecraft.world.level.block.Blocks.BARREL)){
+                    privateStorage.computeIfAbsent(facility.id(),ignored->new LinkedHashMap<>()).putIfAbsent(claim.position(),claim);continue;
+                }
+                var blocks=groups.computeIfAbsent(facility.id(),ignored->new ArrayList<>());
+                if(blocks.stream().noneMatch(b->b.position().equals(claim.position())))blocks.add(claim);
+                continue;
+            }
             // Finite public ore is stock, never a repairable construction asset.
             if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null
                     ||com.huntersandgates.city.infrastructure.MunicipalRegionalStoneYard.cell(facility,pos)
@@ -81,17 +108,35 @@ public final class CityReconstruction {
             var job=new RepairJob(UUID.randomUUID(),entry.getKey(),List.of(entry.getValue()),cycle);
             state.repairs.put(job.id,job);state.changed();
         }
+        privateLockers:
+        for(var entry:privateStorage.entrySet())for(var block:entry.getValue().values()){
+            if(state.repairs.size()>=256)break privateLockers;
+            var job=new RepairJob(UUID.randomUUID(),entry.getKey(),List.of(block),cycle);job.funding=funding.get(entry.getKey());
+            state.repairs.put(job.id,job);state.changed();
+        }
         // Keep the original bounded job and save codec. Large incidents
         // can create several jobs for a facility instead of losing records.
         groupJobs:
         for(var entry:groups.entrySet()){
+            if(funding.containsKey(entry.getKey()))entry.getValue().sort(java.util.Comparator.comparingInt((RepairBlock b)->b.position().y())
+                    .thenComparingInt(b->b.position().z()).thenComparingInt(b->b.position().x()));
             for(var batch:observationBatches(entry.getValue())){
                 if(state.repairs.size()>=256)break groupJobs;
-                var job=new RepairJob(UUID.randomUUID(),entry.getKey(),batch,cycle);
+                var job=new RepairJob(UUID.randomUUID(),entry.getKey(),batch,cycle);job.funding=funding.get(entry.getKey());
                 state.repairs.put(job.id,job);state.changed();
             }
         }
-        if(!groups.isEmpty()||!storageClaims.isEmpty())SocietyServices.changed(level.getServer());
+        roadJobs:
+        for(var entry:roadGroups.entrySet())for(var batch:observationBatches(entry.getValue())){
+            if(state.repairs.size()>=256)break roadJobs;
+            var job=new RepairJob(UUID.randomUUID(),entry.getKey(),batch,cycle);job.roadTarget=roads.get(entry.getKey());
+            state.repairs.put(job.id,job);state.changed();
+        }
+        if(!groups.isEmpty()||!storageClaims.isEmpty()||!privateStorage.isEmpty()||!roadGroups.isEmpty())SocietyServices.changed(level.getServer());
+    }
+    private static RepairBlock record(BlockPos position,BlockState state){
+        Map<String,String> properties=new java.util.TreeMap<>();state.getValues().forEach((key,value)->properties.put(key.getName(),propertyValue(key,value)));
+        return new RepairBlock(new Position(position.getX(),position.getY(),position.getZ()),BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),properties);
     }
     /** Preserve observed order within each job, keeping both original iron
      * door halves and their supporting floor together across job boundaries.
@@ -155,6 +200,13 @@ public final class CityReconstruction {
             if(job.work==RepairWork.WATER_REFILL){
                 inspected++;written+=MunicipalWaterMaintenance.advance(level,state,job,cycle);continue;
             }
+            if(CityOriginalRepair.managed(job)){
+                int before=job.restored;var progress=CityOriginalRepair.advance(level,state,job,cycle,budget-inspected);
+                inspected+=progress.inspected();written+=progress.written();
+                if(job.restored>before||job.complete())CityHistoryRuntime.repair(level,state.property(job.facility),job,cycle);
+                continue;
+            }
+            if(CityRepairProcurement.hasConstructionWork(state,job)){inspected++;continue;}
             var property=state.property(job.facility);var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
             int restoredBefore=job.restored;
             if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null){
@@ -263,7 +315,9 @@ public final class CityReconstruction {
             if(job.restored>restoredBefore||job.complete())
                 CityHistoryRuntime.repair(level,property,job,cycle);
         }
-        state.repairs.entrySet().removeIf(e->e.getValue().complete()&&!e.getValue().bucketReturn&&e.getValue().repairCargo==null&&cycle-e.getValue().observedCycle>30);
+        state.repairs.entrySet().removeIf(e->e.getValue().complete()&&!e.getValue().bucketReturn&&e.getValue().repairCargo==null
+                &&e.getValue().repairPayment==null&&e.getValue().repairEscrow==0
+                &&state.constructionWorks.values().stream().noneMatch(w->e.getKey().equals(w.repairJob))&&cycle-e.getValue().observedCycle>30);
         return written;
     }
     /** Exact current native work item; no client supplies its block, position or price. */
@@ -271,6 +325,7 @@ public final class CityReconstruction {
                          Business company,int headCursor,int cursor,BlockPos position,BlockState original) {}
     static SponsorTarget sponsorTarget(ServerLevel level,CityLifeState state,RepairJob job,long cycle) {
         if(state.reconstructionCommit||job==null||job.writing||job.work!=RepairWork.RESTORE_BLOCK||state.repairs.get(job.id)!=job||job.complete()||cycle<=job.observedCycle)return null;
+        if(CityOriginalRepair.managed(job))return null;
         var property=state.property(job.facility);
         var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
         if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null||

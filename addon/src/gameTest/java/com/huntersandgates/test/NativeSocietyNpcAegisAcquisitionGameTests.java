@@ -573,10 +573,40 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
                 for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
             retained.addAll(altarChunks);
+            retained.addAll(originalPostCombatTicketChunks());
             helper.assertTrue(retained.size()<=16,"The complete original entry, boss, live altar and next-move footprints fit the unchanged sixteen-ticket bound");
             for(long key:List.copyOf(tickets.keySet()))if(!retained.contains(key)&&!tickets.get(key)){
                 var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
             }
+        }
+        java.util.Set<Long> originalPostCombatTicketChunks(){
+            if(stage!=5||afterPhase!=0||core!=null||raidBody==null||!raidBody.isAlive()||raidBody.isRemoved()
+                    ||raidBody.level()!=dungeon||dungeon.getEntity(raidBody.getUUID())!=raidBody)return java.util.Set.of();
+            var chunks=new java.util.HashSet<Long>();chunks.add(raidBody.chunkPosition().toLong());
+            var target=raidBody.getTarget();
+            if(target!=null){
+                var facts=entrantTarget(target).facts();
+                boolean original=true;
+                for(String key:List.of("post_boss","nonboss","current_finder_target","alive","exact_loaded","native_hostile",
+                        "instance_matches","origin_encounter_present","origin_marker_unique"))
+                    original&=Boolean.TRUE.equals(facts.get(key));
+                if(original)chunks.add(target.chunkPosition().toLong());
+            }
+            return java.util.Set.copyOf(chunks);
+        }
+        void prepareOriginalPostCombatTickets(){
+            var chunks=originalPostCombatTicketChunks();
+            releaseOldNavigationTickets(hunter.player.chunkPosition().toLong());
+            // The native helper may chase a real same-instance hallway body.
+            // Loaded is not entity-ticking: keep only those two exact original
+            // actor chunks in the existing bounded footprint. This grants no
+            // player attack outside the lair and changes no native target/AI.
+            for(long key:chunks)if(!tickets.containsKey(key)){
+                LogUtils.getLogger().info("HG_NPC_ORIGINAL_COMBAT_CHUNK_PREPARATION game_time={} chunk={} fixture_tickets_before={}",
+                    home.getGameTime(),key,tickets.size());
+                force(ChunkPos.getX(key),ChunkPos.getZ(key));
+            }
+            // Existing native guards still await actual entity-ticking state.
         }
         java.util.Set<Long> originalAltarTicketChunks(){
             // Native altars can straddle the authored room's chunk boundary.
@@ -1549,10 +1579,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
                 ordinaryMeleeRefused=true;countFightDisposition("initial_refusal_exercised");return;
             }
-            // This controlled actor is fighting the original admitted boss while
-            // the entrant handles altars; retain that real opponent through the
-            // native target API without replacing or pausing any native goal.
-            if(raidBody.getTarget()!=boss){
+            // Select the admitted boss for its real open melee window. While
+            // its shield is closed, leave the native helper's target selection
+            // and defensive AI free to handle the original encounter's adds.
+            // Forcing the invulnerable boss every tick suppresses that defense.
+            if(DivineAltars.isOpen(god)&&raidBody.getTarget()!=boss){
                 var prior=raidBody.getTarget();
                 if(++nativeTargetSelections<=8)LogUtils.getLogger().info("HG_NPC_NATIVE_TARGET_SELECTION selection={} game_time={} helper={} previous_target={} previous_type={} previous_position={} original_boss={} boss_position={} altar_open={}",
                     nativeTargetSelections,now,raidBody.position(),prior==null?"none":prior.getStringUUID(),
@@ -2391,6 +2422,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(now-stageTick>=4000)custodySnapshot(now,true);
             helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
             if(afterPhase==0){
+                prepareOriginalPostCombatTickets();
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
                 var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)
                     ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();
@@ -2784,6 +2816,23 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("stage_wall_elapsed_nanos",System.nanoTime()-custodyDiagnosticStarted);
             row.put("original_instance",instance.id().toString());row.put("original_drop",String.valueOf(originalDrop));
             row.put("player",custodyEntity(hunter.player));row.put("raid_body",custodyEntity(raidBody));
+            if(afterPhase>0){
+                row.put("home_body",custodyEntity(homeBody));row.put("home_game_time",home.getGameTime());
+                row.put("ward_used_at",usedAt);row.put("world_cooldown_ready_at",readyAt);
+                if(homeBody!=null){
+                    var ward=homeBody.getEffect(MobEffects.ABSORPTION);
+                    row.put("home_ward_present",ward!=null);row.put("home_ward_duration",ward==null?0:ward.getDuration());
+                    row.put("home_absorption",homeBody.getAbsorptionAmount());
+                    row.put("home_body_entity_ticking",home.isPositionEntityTicking(homeBody.blockPosition()));
+                }
+                row.put("native_simulation_cycle",civic.data.getSimulationCycle());
+                if(frame!=null){
+                    row.put("frame_status",frame.status.name());row.put("frame_last_action_cycle",frame.lastActionCycle);
+                    row.put("frame_owned_since_cycle",frame.ownedSinceCycle);row.put("frame_ends_cycle",frame.endsCycle);
+                    row.put("frame_accessory_slot",frame.accessorySlot);row.put("frame_accessory_selected_at",frame.accessorySelectedAt);
+                }
+                if(alternative!=null){row.put("alternative_status",alternative.status.name());row.put("alternative_accessory_slot",alternative.accessorySlot);}
+            }
             row.put("drop",custodyEntity(custodyObservedDrop));
             if(custodyObservedDrop!=null){
                 var item=custodyObservedDrop.getItem();

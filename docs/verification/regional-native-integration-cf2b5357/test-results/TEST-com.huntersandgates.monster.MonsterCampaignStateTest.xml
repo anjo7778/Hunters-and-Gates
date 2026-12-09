@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.MonsterCampaignStateTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:30.194Z" hostname="0b90cb3e02d9" time="0.102">
+  <properties/>
+  <testcase name="exactNativeCensus()" classname="com.huntersandgates.monster.MonsterCampaignStateTest" time="0.001"/>
+  <testcase name="occupationAndWithdrawal()" classname="com.huntersandgates.monster.MonsterCampaignStateTest" time="0.007"/>
+  <testcase name="finiteRecruitment()" classname="com.huntersandgates.monster.MonsterCampaignStateTest" time="0.006"/>
+  <testcase name="fractionalCoreDamage()" classname="com.huntersandgates.monster.MonsterCampaignStateTest" time="0.005"/>
+  <testcase name="projectedExceptionalIdentity()" classname="com.huntersandgates.monster.MonsterCampaignStateTest" time="0.002"/>
+  <testcase name="sameSpeciesDiplomacy()" classname="com.huntersandgates.monster.MonsterCampaignStateTest" time="0.005"/>
+  <testcase name="terrainAndCodecBounds()" classname="com.huntersandgates.monster.MonsterCampaignStateTest" time="0.007"/>
+  <testcase name="coreSurvivorsAndExceptionalIdentity()" classname="com.huntersandgates.monster.MonsterCampaignStateTest" time="0.068"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

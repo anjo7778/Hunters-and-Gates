@@ -242,7 +242,8 @@ public final class NativeRegionalFoodProof {
                 // Existing parking-only 49-chunk acceptance is unchanged.
                 chunks.addAll(selection.chunks());probeChunks=List.copyOf(chunks);physicalProbes.addAll(chunks);
                 require(!chunks.isEmpty()&&chunks.size()<=MAX_CHUNKS&&new HashSet<>(chunks).size()==chunks.size(),
-                        "No bounded native metadata neighborhood contains a chargeable endpoint and road probe");stage=1;
+                        Objects.toString(selection.observations().get("failure"),
+                                "No bounded native metadata neighborhood contains a chargeable endpoint and road probe"));stage=1;
             }else if(stage==1){
                 if(cursor==chunks.size()){
                     if(chunks.stream().anyMatch(c->!level.areEntitiesLoaded(c.toLong())||!level.isPositionEntityTicking(c.getMiddleBlockPosition(80))))return;
@@ -398,7 +399,13 @@ public final class NativeRegionalFoodProof {
         observations.put("measured_scene_cases",accepted);observations.put("measured_scene_budget_rejections",budgetRejected);
         observations.put("measured_scene_rejections",Map.of("road",roadRejected,"last_mile",lastMileRejected,"protected_native_footprint",protectedRejected));
         require(physicalChunkQueries>0,"Original native physical chunk observation hook was not executed");
-        require(!measuredScenes.isEmpty(),"No actual native endpoint/road/door combination and complete Food/navigation union fits the retained144-chunk scene budget");
+        if(measuredScenes.isEmpty()){
+            String failedStage=!budgetRejected.isEmpty()?"scene_union_budget":protectedRejected>0?"protected_native_footprint":lastMileRejected>0?"last_mile_distance":"native_road";
+            observations.put("measured_scene_failure_stage",failedStage);
+            throw new IllegalStateException("Native endpoint selection failed at "+failedStage+" before Food commissioning: road_rejections="+roadRejected
+                    +", last_mile_rejections="+lastMileRejected+", protected_native_footprint_rejections="+protectedRejected
+                    +", scene_budget_rejections="+budgetRejected.size()+", explicitly_loaded_chunks="+chunks.size()+", charged_query_chunks="+physicalProbes.size());
+        }
         checks.add("native_endpoints_observed_before_scene_allocation");
         probeChunks=List.copyOf(physicalProbes);
         int necessary=required.size(),alreadyLoaded=chunks.size();

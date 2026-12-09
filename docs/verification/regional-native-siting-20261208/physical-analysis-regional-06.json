@@ -1,0 +1,480 @@
+{
+  "axis_aligned_road_lower_bounds": [
+    {
+      "axis_aligned_minimum_distance": 127,
+      "destination_endpoint_index": 3,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 0
+    },
+    {
+      "axis_aligned_minimum_distance": 126,
+      "destination_endpoint_index": 4,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 0
+    },
+    {
+      "axis_aligned_minimum_distance": 130,
+      "destination_endpoint_index": 5,
+      "necessarily_exceeds_128": true,
+      "source_endpoint_index": 0
+    },
+    {
+      "axis_aligned_minimum_distance": 123,
+      "destination_endpoint_index": 6,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 0
+    },
+    {
+      "axis_aligned_minimum_distance": 128,
+      "destination_endpoint_index": 3,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 1
+    },
+    {
+      "axis_aligned_minimum_distance": 127,
+      "destination_endpoint_index": 4,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 1
+    },
+    {
+      "axis_aligned_minimum_distance": 131,
+      "destination_endpoint_index": 5,
+      "necessarily_exceeds_128": true,
+      "source_endpoint_index": 1
+    },
+    {
+      "axis_aligned_minimum_distance": 124,
+      "destination_endpoint_index": 6,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 1
+    },
+    {
+      "axis_aligned_minimum_distance": 124,
+      "destination_endpoint_index": 3,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 2
+    },
+    {
+      "axis_aligned_minimum_distance": 123,
+      "destination_endpoint_index": 4,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 2
+    },
+    {
+      "axis_aligned_minimum_distance": 127,
+      "destination_endpoint_index": 5,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 2
+    },
+    {
+      "axis_aligned_minimum_distance": 120,
+      "destination_endpoint_index": 6,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 2
+    },
+    {
+      "axis_aligned_minimum_distance": 127,
+      "destination_endpoint_index": 0,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 3
+    },
+    {
+      "axis_aligned_minimum_distance": 128,
+      "destination_endpoint_index": 1,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 3
+    },
+    {
+      "axis_aligned_minimum_distance": 124,
+      "destination_endpoint_index": 2,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 3
+    },
+    {
+      "axis_aligned_minimum_distance": 126,
+      "destination_endpoint_index": 0,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 4
+    },
+    {
+      "axis_aligned_minimum_distance": 127,
+      "destination_endpoint_index": 1,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 4
+    },
+    {
+      "axis_aligned_minimum_distance": 123,
+      "destination_endpoint_index": 2,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 4
+    },
+    {
+      "axis_aligned_minimum_distance": 130,
+      "destination_endpoint_index": 0,
+      "necessarily_exceeds_128": true,
+      "source_endpoint_index": 5
+    },
+    {
+      "axis_aligned_minimum_distance": 131,
+      "destination_endpoint_index": 1,
+      "necessarily_exceeds_128": true,
+      "source_endpoint_index": 5
+    },
+    {
+      "axis_aligned_minimum_distance": 127,
+      "destination_endpoint_index": 2,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 5
+    },
+    {
+      "axis_aligned_minimum_distance": 123,
+      "destination_endpoint_index": 0,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 6
+    },
+    {
+      "axis_aligned_minimum_distance": 124,
+      "destination_endpoint_index": 1,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 6
+    },
+    {
+      "axis_aligned_minimum_distance": 120,
+      "destination_endpoint_index": 2,
+      "necessarily_exceeds_128": false,
+      "source_endpoint_index": 6
+    }
+  ],
+  "charged_distinct_physical_query_chunks": 48,
+  "claim_limit": "No tested pair qualifies. The fixture sampled only road-near offsets7,8,4,11; the result does not exhaust every possible interior service point or every other accepted city. A different scene still requires all original physical gates.",
+  "complete_food_preflight_count": 0,
+  "completed_deliveries": 0,
+  "distinct_parking_lots": 2,
+  "explicit_loaded_probe_chunks": 45,
+  "maximum_distinct_chunks": 144,
+  "measured_case_count": 0,
+  "nearest_door_distances": [
+    {
+      "distance": 35.369478367654786,
+      "distance_squared": 1251.0,
+      "endpoint_index": 0,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-31",
+      "nearest_observed_doorway": [
+        2639,
+        76,
+        -506
+      ],
+      "nearest_store": "native-storefront/7c213c0f5accdcb8622c1108c752feaf4386af2508eb87357ef2833fa3273844",
+      "service": [
+        2670,
+        75.0,
+        -489
+      ]
+    },
+    {
+      "distance": 35.86084215408221,
+      "distance_squared": 1286.0,
+      "endpoint_index": 1,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-31",
+      "nearest_observed_doorway": [
+        2639,
+        76,
+        -506
+      ],
+      "nearest_store": "native-storefront/7c213c0f5accdcb8622c1108c752feaf4386af2508eb87357ef2833fa3273844",
+      "service": [
+        2670,
+        75.0,
+        -488
+      ]
+    },
+    {
+      "distance": 34.02939905434711,
+      "distance_squared": 1158.0,
+      "endpoint_index": 2,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-31",
+      "nearest_observed_doorway": [
+        2639,
+        76,
+        -506
+      ],
+      "nearest_store": "native-storefront/7c213c0f5accdcb8622c1108c752feaf4386af2508eb87357ef2833fa3273844",
+      "service": [
+        2670,
+        75.0,
+        -492
+      ]
+    },
+    {
+      "distance": 31.0322412983658,
+      "distance_squared": 963.0,
+      "endpoint_index": 3,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+      "nearest_observed_doorway": [
+        2614,
+        76,
+        -512
+      ],
+      "nearest_store": "native-storefront/74b583e37b1a39730cccf7971944bb9efec42235204bdbcce08b5932d953ea0a",
+      "service": [
+        2583,
+        75.0,
+        -511
+      ]
+    },
+    {
+      "distance": 30.033314835362415,
+      "distance_squared": 902.0,
+      "endpoint_index": 4,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+      "nearest_observed_doorway": [
+        2614,
+        76,
+        -512
+      ],
+      "nearest_store": "native-storefront/74b583e37b1a39730cccf7971944bb9efec42235204bdbcce08b5932d953ea0a",
+      "service": [
+        2584,
+        75.0,
+        -511
+      ]
+    },
+    {
+      "distance": 34.02939905434711,
+      "distance_squared": 1158.0,
+      "endpoint_index": 5,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+      "nearest_observed_doorway": [
+        2614,
+        76,
+        -512
+      ],
+      "nearest_store": "native-storefront/74b583e37b1a39730cccf7971944bb9efec42235204bdbcce08b5932d953ea0a",
+      "service": [
+        2580,
+        75.0,
+        -511
+      ]
+    },
+    {
+      "distance": 27.03701166919155,
+      "distance_squared": 731.0,
+      "endpoint_index": 6,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+      "nearest_observed_doorway": [
+        2614,
+        76,
+        -512
+      ],
+      "nearest_store": "native-storefront/74b583e37b1a39730cccf7971944bb9efec42235204bdbcce08b5932d953ea0a",
+      "service": [
+        2587,
+        75.0,
+        -511
+      ]
+    }
+  ],
+  "observed_endpoint_variants": 7,
+  "observed_storefronts": 4,
+  "ordered_endpoint_pairs": 24,
+  "original_rejections": {
+    "last_mile": 80,
+    "protected_native_footprint": 0,
+    "road": 4
+  },
+  "physical_chunk_query_callbacks": 26436,
+  "physical_parking_attempts": 8,
+  "queried_chunks_outside_explicit_probe": [
+    [
+      163,
+      -35
+    ],
+    [
+      165,
+      -35
+    ],
+    [
+      168,
+      -35
+    ]
+  ],
+  "query_scope": "Query accounting retains every attempted original getChunkNow coordinate. Three query coordinates were outside the explicitly loaded45-chunk probe; no claim that they were loaded is made.",
+  "registered_infrastructure": false,
+  "report_sha256": "2ad17a89695e5a2d8b1ef24bca5904eb83bacf06b577ec56df6fee5dfcc74c55",
+  "resource_observations": {
+    "cgroup_memory_fields_unavailable": true,
+    "first_mem_available_kib": 5611468,
+    "gradle_launch_heap": "512MiB, explicitly overriding the repository 2GiB Gradle default",
+    "last_sample_java_processes": [],
+    "launch_elapsed_seconds": 186.05994993700006,
+    "launcher_exit_code": 0,
+    "minimum_mem_available_kib": 2960936,
+    "native_observed_hwm_kib": 1770292,
+    "native_profile_heap": "4GiB unchanged",
+    "native_signal_or_nonzero_exit_recorded": false,
+    "original_samples_sha256": "e92cb831463b2711af32b90ffbd3ec5cebe1032fc07054335b0d7575f530a0e3",
+    "samples": 187,
+    "scope": "Read-only one-second observations in the actual launch PID namespace; no hard resource limit or signal cause is inferred."
+  },
+  "road_failure_limit": "The original report combines missing and out-of-range paths. It does not retain each returned path or native failure reason. Independently, exactly four directed pairs already require at least130 or131 axis-aligned blocks, exceeding128; the other20 pairs reached all four measured last-mile checks.",
+  "saved_boundary_column_diagnostic": {
+    "columns": [
+      {
+        "at": [
+          2587,
+          75,
+          -511
+        ],
+        "distance_to_closest_observed_door": 27.03701166919155,
+        "saved_original_blocks": [
+          {
+            "block": "minecraft:dirt",
+            "y": 73
+          },
+          {
+            "block": "minecraft:cyan_terracotta",
+            "y": 74
+          },
+          {
+            "block": "minecraft:air",
+            "y": 75
+          },
+          {
+            "block": "minecraft:air",
+            "y": 76
+          },
+          {
+            "block": "minecraft:air",
+            "y": 77
+          }
+        ]
+      },
+      {
+        "at": [
+          2588,
+          75,
+          -511
+        ],
+        "distance_to_closest_observed_door": 26.038433132583073,
+        "saved_original_blocks": [
+          {
+            "block": "minecraft:dirt",
+            "y": 73
+          },
+          {
+            "block": "minecraft:white_concrete",
+            "y": 74
+          },
+          {
+            "block": "minecraft:air",
+            "y": 75
+          },
+          {
+            "block": "minecraft:air",
+            "y": 76
+          },
+          {
+            "block": "minecraft:air",
+            "y": 77
+          }
+        ]
+      },
+      {
+        "at": [
+          2589,
+          75,
+          -511
+        ],
+        "distance_to_closest_observed_door": 25.03996805109783,
+        "saved_original_blocks": [
+          {
+            "block": "minecraft:dirt",
+            "y": 73
+          },
+          {
+            "block": "minecraft:cyan_terracotta",
+            "y": 74
+          },
+          {
+            "block": "minecraft:black_concrete",
+            "y": 75
+          },
+          {
+            "block": "minecraft:blue_concrete",
+            "y": 76
+          },
+          {
+            "block": "minecraft:air",
+            "y": 77
+          }
+        ]
+      },
+      {
+        "at": [
+          2590,
+          75,
+          -511
+        ],
+        "distance_to_closest_observed_door": 24.041630560342615,
+        "saved_original_blocks": [
+          {
+            "block": "minecraft:dirt",
+            "y": 73
+          },
+          {
+            "block": "minecraft:cyan_terracotta",
+            "y": 74
+          },
+          {
+            "block": "minecraft:black_concrete",
+            "y": 75
+          },
+          {
+            "block": "minecraft:blue_concrete",
+            "y": 76
+          },
+          {
+            "block": "minecraft:air",
+            "y": 77
+          }
+        ]
+      },
+      {
+        "at": [
+          2591,
+          75,
+          -511
+        ],
+        "distance_to_closest_observed_door": 23.043437243605826,
+        "saved_original_blocks": [
+          {
+            "block": "minecraft:dirt",
+            "y": 73
+          },
+          {
+            "block": "minecraft:grass_block",
+            "y": 74
+          },
+          {
+            "block": "minecraft:snow",
+            "y": 75
+          },
+          {
+            "block": "minecraft:air",
+            "y": 76
+          },
+          {
+            "block": "minecraft:air",
+            "y": 77
+          }
+        ]
+      }
+    ],
+    "interpretation": "The closer x2591 boundary has original grass and snow, not admitted native parking pavement and clear headroom. The x2589/x2590 cells contain original decorative-car blocks. No blocks were changed. These are saved-block diagnostics, not fresh NativeParkingObservation approvals.",
+    "original_region": "world/region/r.5.-1.mca",
+    "original_region_sha256": "ae755703e3800bf85b5848cf08d7652f2d9ebd87ecdd91d5bbb76797b99268fd"
+  },
+  "scene_budget_rejection_count": 0,
+  "scope": "Actual endpoint receipts plus read-only arithmetic and stopped-region diagnostics. No district commissioning or freight delivery occurred.",
+  "source": "854adce44bc3e0972a466435549ed466aa014413"
+}

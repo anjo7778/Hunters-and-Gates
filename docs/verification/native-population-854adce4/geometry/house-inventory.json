@@ -1,0 +1,967 @@
+{
+  "scope": "Read-only stopped original block-state inventory; not a native shape, reachability or admission assertion",
+  "source": "854adce44bc3e0972a466435549ed466aa014413",
+  "chunk": [
+    76,
+    -51
+  ],
+  "street_level_hint": 64,
+  "observer_door_scan": [
+    65,
+    72
+  ],
+  "region": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon/build/city-population-native-native-population-04/world/region/r.2.-2.mca",
+  "region_sha256": "9032175d0bb7f197ac26bb8117f099806be519ebeba74f8d3dc7af6deb08fd1c",
+  "doors": [
+    {
+      "position": [
+        1230,
+        65,
+        -811
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "lower",
+          "powered": "false",
+          "facing": "west",
+          "open": "false"
+        },
+        "Name": "minecraft:jungle_door"
+      },
+      "neighbors": [
+        {
+          "delta": [
+            0,
+            -1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            0
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "upper",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:jungle_door"
+          }
+        },
+        {
+          "delta": [
+            0,
+            2,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:glass"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:glass"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        }
+      ]
+    },
+    {
+      "position": [
+        1224,
+        65,
+        -810
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "lower",
+          "powered": "false",
+          "facing": "east",
+          "open": "false"
+        },
+        "Name": "minecraft:warped_door"
+      },
+      "neighbors": [
+        {
+          "delta": [
+            0,
+            -1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            0
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "upper",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "delta": [
+            0,
+            2,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        }
+      ]
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -808
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "lower",
+          "powered": "false",
+          "facing": "south",
+          "open": "false"
+        },
+        "Name": "minecraft:warped_door"
+      },
+      "neighbors": [
+        {
+          "delta": [
+            0,
+            -1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            0
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "upper",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "delta": [
+            0,
+            2,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        }
+      ]
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -808
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "lower",
+          "powered": "false",
+          "facing": "south",
+          "open": "false"
+        },
+        "Name": "minecraft:warped_door"
+      },
+      "neighbors": [
+        {
+          "delta": [
+            0,
+            -1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            0
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "upper",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "delta": [
+            0,
+            2,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        }
+      ]
+    },
+    {
+      "position": [
+        1224,
+        65,
+        -806
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "lower",
+          "powered": "false",
+          "facing": "east",
+          "open": "false"
+        },
+        "Name": "minecraft:warped_door"
+      },
+      "neighbors": [
+        {
+          "delta": [
+            0,
+            -1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            0
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "upper",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "delta": [
+            0,
+            2,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        }
+      ]
+    },
+    {
+      "position": [
+        1230,
+        65,
+        -805
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "lower",
+          "powered": "false",
+          "facing": "west",
+          "open": "false"
+        },
+        "Name": "minecraft:jungle_door"
+      },
+      "neighbors": [
+        {
+          "delta": [
+            0,
+            -1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            0
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "upper",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:jungle_door"
+          }
+        },
+        {
+          "delta": [
+            0,
+            2,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta"
+          }
+        },
+        {
+          "delta": [
+            1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:glass"
+          }
+        },
+        {
+          "delta": [
+            0,
+            0,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:glass"
+          }
+        },
+        {
+          "delta": [
+            1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            -1,
+            1,
+            0
+          ],
+          "state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            1
+          ],
+          "state": {
+            "Name": "minecraft:glass"
+          }
+        },
+        {
+          "delta": [
+            0,
+            1,
+            -1
+          ],
+          "state": {
+            "Name": "minecraft:glass"
+          }
+        }
+      ]
+    },
+    {
+      "position": [
+        1230,
+        66,
+        -811
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "upper",
+          "powered": "false",
+          "facing": "west",
+          "open": "false"
+        },
+        "Name": "minecraft:jungle_door"
+      }
+    },
+    {
+      "position": [
+        1224,
+        66,
+        -810
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "upper",
+          "powered": "false",
+          "facing": "east",
+          "open": "false"
+        },
+        "Name": "minecraft:warped_door"
+      }
+    },
+    {
+      "position": [
+        1222,
+        66,
+        -808
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "upper",
+          "powered": "false",
+          "facing": "south",
+          "open": "false"
+        },
+        "Name": "minecraft:warped_door"
+      }
+    },
+    {
+      "position": [
+        1226,
+        66,
+        -808
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "upper",
+          "powered": "false",
+          "facing": "south",
+          "open": "false"
+        },
+        "Name": "minecraft:warped_door"
+      }
+    },
+    {
+      "position": [
+        1224,
+        66,
+        -806
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "upper",
+          "powered": "false",
+          "facing": "east",
+          "open": "false"
+        },
+        "Name": "minecraft:warped_door"
+      }
+    },
+    {
+      "position": [
+        1230,
+        66,
+        -805
+      ],
+      "state": {
+        "Properties": {
+          "hinge": "left",
+          "half": "upper",
+          "powered": "false",
+          "facing": "west",
+          "open": "false"
+        },
+        "Name": "minecraft:jungle_door"
+      }
+    }
+  ],
+  "beds": [
+    {
+      "position": [
+        1222,
+        65,
+        -804
+      ],
+      "state": {
+        "Properties": {
+          "part": "foot",
+          "facing": "south",
+          "occupied": "false"
+        },
+        "Name": "minecraft:yellow_bed"
+      }
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -803
+      ],
+      "state": {
+        "Properties": {
+          "part": "head",
+          "facing": "south",
+          "occupied": "false"
+        },
+        "Name": "minecraft:yellow_bed"
+      }
+    }
+  ]
+}

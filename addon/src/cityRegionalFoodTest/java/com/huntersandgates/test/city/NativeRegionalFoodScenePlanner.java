@@ -7,6 +7,8 @@ import com.huntersandgates.transport.service.RoadVehicleRoute;
 import java.util.*;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
+import me.daddychurchill.CityWorld.worldgen.CitySites;
+import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -19,6 +21,8 @@ import net.minecraft.world.entity.Mob;
  * those original physical checks remain. This planner edits no blocks. */
 final class NativeRegionalFoodScenePlanner {
     private static final int MAX_LOTS=16,MAX_QUERIES=1024,MAX_CASES=64;
+    private static final int DISCOVERY_RADIUS=4096,CACHED_SITE_RANK=1;
+    private static final long DISCOVERY_MILLIS=120_000L;
     private static final int[][] DIRECTIONS={{-1,0},{1,0},{0,-1},{0,1}};
     private static final BlockPos DISCOVERY_ANCHOR=new BlockPos(4096,0,0);
     record Selection(List<ChunkPos> chunks,ChunkPos source,ChunkPos destination,
@@ -34,8 +38,9 @@ final class NativeRegionalFoodScenePlanner {
     }
     private final ServerLevel level;
     private final Map<ChunkPos,Optional<LotInfo>> metadata=new LinkedHashMap<>();
+    private final Map<String,Object> observations=new LinkedHashMap<>();
     private final Set<Long> relativeColumns=new LinkedHashSet<>();
-    private int additionalQueries;
+    private int additionalQueries,cachedSiteReads,lotQueries;
     private NativeRegionalFoodScenePlanner(ServerLevel level){
         this.level=level;
         for(var placement:FoodSavedData.createPlan("regional_native",BlockPos.ZERO).placements()){
@@ -45,8 +50,28 @@ final class NativeRegionalFoodScenePlanner {
     static Selection discover(ServerLevel level){return new NativeRegionalFoodScenePlanner(level).discover();}
     private Selection discover(){
         if(level.getServer().isSameThread())throw new IllegalStateException("Native metadata discovery must remain off the server thread");
-        var center=CityWorldAPI.nearestCity(level,DISCOVERY_ANCHOR,4096,120_000L).orElseThrow();
+        observations.put("scope","original metadata ranking only; physical approval remains mandatory; no terrain edits");
+        observations.put("seed",level.getSeed());
+        observations.put("discovery_anchor",List.of(DISCOVERY_ANCHOR.getX(),DISCOVERY_ANCHOR.getY(),DISCOVERY_ANCHOR.getZ()));
+        observations.put("nearest_city_radius",DISCOVERY_RADIUS);observations.put("nearest_city_budget_ms",DISCOVERY_MILLIS);
+        observations.put("lot_search_radius",512);observations.put("maximum_parking_lots",MAX_LOTS);
+        observations.put("maximum_storefront_lots",MAX_LOTS);observations.put("maximum_candidate_cases",MAX_CASES);
+        observations.put("maximum_additional_metadata_queries",MAX_QUERIES);
+        observations.put("additional_query_accounting","one shared1024 budget for read-only cached-site lookups and later original lotAt queries; no separate per-city budget");
+        try{return discoverBounded();}
+        catch(Exception failure){
+            observations.put("failure",failure.toString());recordQueryCounts();
+            return new Selection(List.of(),null,null,null,Map.copyOf(observations));
+        }
+    }
+    private Selection discoverBounded(){
+        var nearest=CityWorldAPI.nearestCity(level,DISCOVERY_ANCHOR,DISCOVERY_RADIUS,DISCOVERY_MILLIS)
+                .orElseThrow(()->new IllegalStateException("Original nearest-city discovery returned no accepted city within4096"));
+        observations.put("original_nearest_city_center",List.of(nearest.getX(),nearest.getY(),nearest.getZ()));
+        var center=nextCachedCity(nearest);
+        observations.put("native_city_center",List.of(center.getX(),center.getY(),center.getZ()));
         var parking=CityWorldAPI.findLots(level,center,l->l.lotClass().equals("ParkingLot")&&!l.isSchematic(),512,MAX_LOTS,60_000L);
+        observations.put("parking_query_count",1);observations.put("parking_chunks",parking.stream().map(p->coordinates(p.chunk())).toList());
         // Spend the same single bounded storefront query around an original
         // parking lot. A city-center query can exhaust its16 results on stores
         // too far from every returned parking lot before reaching the relevant
@@ -57,6 +82,9 @@ final class NativeRegionalFoodScenePlanner {
                         .thenComparingInt(p->p.chunk().x).thenComparingInt(p->p.chunk().z))
                 .orElseThrow().chunk().getMiddleBlockPosition(center.getY());
         var shops=CityWorldAPI.findLots(level,storefrontAnchor,l->l.lotClass().equals("StoreBuildingLot")&&l.isShop(),512,MAX_LOTS,60_000L);
+        observations.put("storefront_query_count",1);observations.put("storefront_chunks",shops.stream().map(s->coordinates(s.chunk())).toList());
+        observations.put("storefront_search_anchor",List.of(storefrontAnchor.getX(),storefrontAnchor.getY(),storefrontAnchor.getZ()));
+        observations.put("storefront_search_policy","one original query centered on the deterministic medoid of the original parking lots");
         for(var lot:shops)metadata.put(lot.chunk(),Optional.of(lot));
         for(var lot:parking)metadata.put(lot.chunk(),Optional.of(lot));
         if(shops.isEmpty()||parking.size()<2)throw new IllegalStateException("Bounded native metadata has no source parking and receiving parking/storefront");
@@ -138,19 +166,8 @@ final class NativeRegionalFoodScenePlanner {
             row.put("occupied_native_columns",candidate.occupiedColumns);row.put("unknown_columns",candidate.unknownColumns);
             row.put("original_native_types",candidate.nativeTypes);row.put("initial_probe_chunks",candidate.chunks.size());rows.add(row);
         }
-        var observations=new LinkedHashMap<String,Object>();
-        observations.put("scope","original metadata ranking only; physical approval remains mandatory; no terrain edits");
-        observations.put("seed",level.getSeed());
-        observations.put("discovery_anchor",List.of(DISCOVERY_ANCHOR.getX(),DISCOVERY_ANCHOR.getY(),DISCOVERY_ANCHOR.getZ()));
-        observations.put("native_city_center",List.of(center.getX(),center.getY(),center.getZ()));
-        observations.put("storefront_search_anchor",List.of(storefrontAnchor.getX(),storefrontAnchor.getY(),storefrontAnchor.getZ()));
-        observations.put("storefront_search_policy","one original query centered on the deterministic medoid of the original parking lots");
-        observations.put("nearest_city_radius",4096);observations.put("lot_search_radius",512);
-        observations.put("maximum_parking_lots",MAX_LOTS);observations.put("maximum_storefront_lots",MAX_LOTS);
-        observations.put("maximum_additional_metadata_queries",MAX_QUERIES);observations.put("additional_metadata_queries",additionalQueries);
+        recordQueryCounts();
         observations.put("complete_normal_footprint_columns",relativeColumns.size());
-        observations.put("parking_chunks",parking.stream().map(p->coordinates(p.chunk())).toList());
-        observations.put("storefront_chunks",shops.stream().map(s->coordinates(s.chunk())).toList());
         observations.put("last_mile_metadata_gate",Map.of("maximum_walk",24,"parking_box_expansion",0,"storefront_box_expansion",1,
                 "scope","horizontal lower bound from declared road-adjacent service candidates to the exterior doorway box; actual native service and doorway approval remains mandatory"));
         observations.put("source_side_observations",sourceSides);
@@ -159,10 +176,72 @@ final class NativeRegionalFoodScenePlanner {
         var chosen=candidates.getFirst();
         return new Selection(chosen.chunks,chosen.source,chosen.destination,chosen.storefront,observations);
     }
+    /** Snapshot only verdicts the original discovery already cached. A cache
+     * miss is retained as a miss; it never triggers judging, planning or a
+     * chunk request. The next actual accepted center is chosen once, before
+     * the one parking query and one storefront query are spent. */
+    private BlockPos nextCachedCity(BlockPos nearest){
+        if(!(level.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator generator))
+            throw new IllegalStateException("Regional discovery requires the original CityWorld generator");
+        var sites=generator.citySites();
+        if(sites==null||sites.cell()<160)throw new IllegalStateException("Original cached city-site grid is unavailable or unbounded");
+        int cell=sites.cell();
+        int minX=Math.floorDiv(DISCOVERY_ANCHOR.getX()-DISCOVERY_RADIUS,cell),maxX=Math.floorDiv(DISCOVERY_ANCHOR.getX()+DISCOVERY_RADIUS,cell);
+        int minZ=Math.floorDiv(DISCOVERY_ANCHOR.getZ()-DISCOVERY_RADIUS,cell),maxZ=Math.floorDiv(DISCOVERY_ANCHOR.getZ()+DISCOVERY_RADIUS,cell);
+        observations.put("cached_site_selection_policy","zero-based rank1 among already accepted centers within the unchanged discovery circle, ordered by squared anchor distance then centerX and centerZ");
+        observations.put("selected_cached_site_rank",CACHED_SITE_RANK);observations.put("original_site_cell_size",cell);
+        observations.put("cached_site_cell_bounds",List.of(minX,minZ,maxX,maxZ));
+        var reads=new ArrayList<Map<String,Object>>();observations.put("cached_site_verdict_reads",reads);
+        var accepted=new LinkedHashMap<Long,CitySites.Site>();
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+            spendQuery();cachedSiteReads++;
+            var verdict=sites.knownVerdictAt(x*cell,z*cell);var row=new LinkedHashMap<String,Object>();
+            row.put("cell",List.of(x,z));row.put("query_block",List.of(x*cell,z*cell));row.put("known",verdict!=null);
+            if(verdict!=null){
+                row.put("refusals",Objects.toString(verdict.refusals(),""));var site=verdict.site();row.put("accepted",site!=null);
+                if(site!=null){
+                    row.put("site",siteReceipt(site));long distance=siteDistanceSquared(site);
+                    boolean inBounds=distance<=(long)DISCOVERY_RADIUS*DISCOVERY_RADIUS;
+                    row.put("anchor_distance_squared",distance);row.put("inside_discovery_radius",inBounds);
+                    if(inBounds)accepted.putIfAbsent(key(site.centreX(),site.centreZ()),site);
+                }
+            }
+            reads.add(row);
+        }
+        var ranked=new ArrayList<>(accepted.values());
+        ranked.sort(Comparator.comparingLong(NativeRegionalFoodScenePlanner::siteDistanceSquared)
+                .thenComparingInt(CitySites.Site::centreX).thenComparingInt(CitySites.Site::centreZ));
+        var rankedRows=new ArrayList<Map<String,Object>>();
+        for(int rank=0;rank<ranked.size();rank++)rankedRows.add(Map.of("rank",rank,"site",siteReceipt(ranked.get(rank)),
+                "anchor_distance_squared",siteDistanceSquared(ranked.get(rank))));
+        observations.put("ranked_cached_accepted_sites",rankedRows);recordQueryCounts();
+        if(ranked.size()<=CACHED_SITE_RANK)
+            throw new IllegalStateException("The unchanged nearest-city search did not cache a second accepted center within4096; no new city was judged or queried");
+        var selected=ranked.get(CACHED_SITE_RANK);
+        var center=new BlockPos(selected.centreX(),selected.level()+1,selected.centreZ());
+        if(center.equals(nearest))throw new IllegalStateException("Cached rank1 equals the original nearest city; no different city may be invented");
+        observations.put("selected_cached_site",siteReceipt(selected));
+        return center;
+    }
+    private static long siteDistanceSquared(CitySites.Site site){
+        long dx=(long)site.centreX()-DISCOVERY_ANCHOR.getX(),dz=(long)site.centreZ()-DISCOVERY_ANCHOR.getZ();
+        return dx*dx+dz*dz;
+    }
+    private static Map<String,Object> siteReceipt(CitySites.Site site){
+        return Map.of("center",List.of(site.centreX(),site.level()+1,site.centreZ()),"level",site.level(),
+                "radius",site.radius(),"districts",site.districts(),"water",site.water(),"near",site.near());
+    }
+    private void spendQuery(){
+        if(additionalQueries>=MAX_QUERIES)throw new IllegalStateException("Native regional metadata search exceeded its shared1024-query bound");
+        additionalQueries++;
+    }
+    private void recordQueryCounts(){
+        observations.put("additional_metadata_queries",additionalQueries);observations.put("cached_site_reads",cachedSiteReads);
+        observations.put("original_lot_metadata_queries",lotQueries);
+    }
     private Optional<LotInfo> lot(ChunkPos cp){
         var known=metadata.get(cp);if(known!=null)return known;
-        if(additionalQueries>=MAX_QUERIES)throw new IllegalStateException("Native regional metadata search exceeded its declared1024-query bound");
-        additionalQueries++;var observed=CityWorldAPI.lotAt(level,cp.getMiddleBlockPosition(64));metadata.put(cp,observed);return observed;
+        spendQuery();lotQueries++;var observed=CityWorldAPI.lotAt(level,cp.getMiddleBlockPosition(64));metadata.put(cp,observed);return observed;
     }
     private Map<ChunkPos,Integer> columns(BlockPos origin){
         var result=new LinkedHashMap<ChunkPos,Integer>();

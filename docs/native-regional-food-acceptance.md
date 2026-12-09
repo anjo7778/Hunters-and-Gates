@@ -17,8 +17,9 @@ replace the district with a warehouse-only NBT record.
 
 Scene selection first reads at most 16 original parking lots and 16 original
 storefront lots within the existing 512-block native metadata search. At most
-64 source-side cases and 1,024 additional metadata lookups rank complete normal
-district footprints, preferring native nature lots over occupied lots. The
+64 source-side cases and one shared 1,024-query allowance for cached city-site
+reads and additional original lot lookups rank complete normal district
+footprints, preferring native nature lots over occupied lots. The
 report retains these scores and the selected scene. Metadata grants no
 construction or transport approval. A small, declared physical endpoint and
 road probe is loaded first; every probed chunk remains charged to the same
@@ -29,10 +30,23 @@ each source before additional variants of an earlier pair. No generated
 building, road or terrain is cleared by this search.
 
 The current search uses seed 9 and the fixed anchor `(4096, 0, 0)`, with the
-same 4,096-block nearest-city radius. The report records the anchor and native
-city center. This selects a different original neighborhood after the two
-preserved runs near `(0, 0, 0)` rejected the occupied coastal footprint; it does
-not reroll the seed, replace generated blocks or expand an acceptance limit.
+same 4,096-block nearest-city radius and 120-second discovery budget. After
+that one original discovery call returns, the fixture reads only its already
+cached `CitySites.knownVerdictAt` results. Unknown and refused cells remain
+unknown and refused; this step never judges another site or loads a chunk.
+Actual accepted centers inside the same discovery circle are ordered by
+squared distance from the anchor, then X and Z. The next scene uses zero-based
+rank 1. If no second cached accepted center exists, the fixture records that
+failure without another discovery call. Its Y coordinate is the original
+site level plus one, matching the original nearest-city API.
+
+The report preserves every cache read, including misses and original refusal
+reasons, the ordered accepted sites, selected rank and center, and the
+original nearest center. Both cached reads and later `lotAt` calls consume
+the same 1,024-query allowance. Only one original 16-result parking query
+within 512 blocks and one original 16-result storefront query around that
+parking cluster are then made. The seed, anchor, physical scene bounds and
+original generated blocks remain unchanged.
 
 The same 144 chunks must also contain the original navigation search regions.
 Both short-walk adapters require 40 blocks around the actual body and eight
@@ -160,6 +174,12 @@ failure receipt when site selection fails before infrastructure commissioning.
 A passed qualification still requires every original owner and all three
 checkpoint copies. A normal server exit or successful Gradle task alone is
 not a native acceptance pass.
+
+Failed endpoint selection reports its furthest observed rejection stage:
+native road, measured last-mile distance, protected native footprint, or
+scene-union budget. It retains every category's counts and distinguishes
+explicitly loaded chunks from charged query coordinates. An earlier road or
+door-distance failure is not labeled as a scene-capacity failure.
 
 The Python tests in `tests/test_native_regional_food.py` are rejection
 controls for the checker. Their synthetic dictionaries are never native

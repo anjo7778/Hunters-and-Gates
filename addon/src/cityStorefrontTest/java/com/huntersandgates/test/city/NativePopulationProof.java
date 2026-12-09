@@ -47,7 +47,8 @@ import net.neoforged.neoforge.network.registration.NetworkRegistry;
  * empty supported interior cells. The original owners alone found, hire,
  * publish, walk and pay residents. No test calls employ/payWork, changes a
  * person, spawns a resident, teleports a worker or manufactures an arrival. */
-final class NativePopulationProof {
+public final class NativePopulationProof {
+    private static NativePopulationProof active;
     private static final Gson JSON=new GsonBuilder().setPrettyPrinting().create();
     private static final List<Direction> HORIZONTAL=List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST);
     private static final String WITNESS="huntersgates:population_probe_body_witness";
@@ -55,8 +56,10 @@ final class NativePopulationProof {
     private record Neighborhood(LotInfo home,LotInfo police,LotInfo workshop){}
     private record Furnished(NativeStorefrontEndpoint endpoint,Map<BlockPos,BlockState> before,Map<BlockPos,BlockState> placed){}
     private static final class Walk {
-        final UUID person;UUID marker;Vec3 first,last,restorePosition;double distance;boolean pending,paid;long firstTick,paidTick,previousPaid=-1;String workplace="",job="";
-        final List<Map<String,Object>> samples=new ArrayList<>();
+        final UUID person;UUID marker;Vec3 first,last,restorePosition;double distance,maximumStep;boolean pending,paid;long firstTick,paidTick,previousPaid=-1;String workplace="",job="";
+        final List<Map<String,Object>> samples=new ArrayList<>(),publications=new ArrayList<>(),bodyObservations=new ArrayList<>();
+        Map<String,Object> arrival=Map.of();
+        int publicationCount;
         Walk(UUID person){this.person=person;}
     }
     private final String phase=System.getProperty("huntersgates.storefrontPhase","");
@@ -73,11 +76,30 @@ final class NativePopulationProof {
     private MinecraftServer server;private ServerLevel level;private CityGenerationProvider provider;
     private CompletableFuture<?> pending;private Neighborhood neighborhood;private JsonObject previous,stopped;
     private NativeStorefrontEndpoint home,police,workshop;
-    private String infrastructure,rootHash,registryHash;private int stage,cursor;private long started,walkingStarted,lastProgress;private boolean finished,passed;
+    private String infrastructure,rootHash,registryHash;private int stage,cursor,untrackedPublications;private long started,walkingStarted,lastProgress;private boolean finished,passed;
     NativePopulationProof(){
         require(Set.of("fresh","reopen").contains(phase),"Native population phase must be fresh/reopen");
         require(source.matches("[a-f0-9]{40}"),"Native population evidence requires its exact source commit");
+        active=this;
         NeoForge.EVENT_BUS.addListener(this::started);NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::stopped);
+    }
+    /** Read-only RETURN observation. Publication is never travel credit and
+     * this callback changes no original person, entity, result or position. */
+    public static void observeOriginalPublication(ServerLevel level,CityLifeState.Civilian person,BlockPos spawn,Villager body){
+        var proof=active;
+        if(proof==null||proof.finished||proof.level!=level||body==null)return;
+        var walk=proof.walks.get(person.id());
+        if(walk==null){proof.untrackedPublications++;return;}
+        walk.publicationCount++;
+        if(walk.publications.size()>=2)return;
+        var position=person.position();var row=new LinkedHashMap<String,Object>();
+        row.put("person",person.id().toString());row.put("entity",body.getUUID().toString());row.put("tick",level.getGameTime());
+        row.put("saved_cell",position==null?List.of():List.of(position.x(),position.y(),position.z()));
+        row.put("spawn_cell",point(spawn));row.put("position",point(body.position()));row.put("loaded_bodies",loadedBodies(level,person.id()));
+        walk.publications.add(row);
+    }
+    private static int loadedBodies(ServerLevel level,UUID person){
+        int count=0;for(var body:level.getAllEntities())if(body.isAlive()&&body.getUUID().equals(person))count++;return count;
     }
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
     private void started(ServerStartedEvent event){
@@ -345,27 +367,45 @@ final class NativePopulationProof {
         }
     }
     private void observeWalks(){
+        require(untrackedPublications==0,"Original population published an untracked resident");
         var rows=JSON.fromJson(CityLifeCodec.encode(city()),JsonObject.class).getAsJsonArray("civilians");
         for(var walk:walks.values()){
             var person=city().civilian(walk.person);require(person!=null&&person.home().equals(home.facilityId())&&person.trip()==null,"Original resident identity/home changed or native passenger ticket was admitted");
             var row=java.util.stream.StreamSupport.stream(rows.spliterator(),false).map(JsonElement::getAsJsonObject).filter(r->r.get("id").getAsString().equals(person.id().toString())).findFirst().orElseThrow();
             long paid=row.get("lastPaidCycle").getAsLong();var actual=level.getEntity(person.id());
+            int loaded=loadedBodies(level,person.id());
+            require(walk.bodyObservations.size()<12_000,"Native body observations escaped the original commute tick bound");
+            walk.bodyObservations.add(Map.of("tick",level.getGameTime(),"entity",actual==null?"":actual.getUUID().toString(),"loaded_bodies",loaded));
+            require(loaded==(actual==null?0:1),"Original worker body duplicated or differs from the native visible lookup");
             if(actual==null){require(walk.marker==null&&paid==walk.previousPaid,"Original walking body disappeared or offscreen work paid a resident");continue;}
             require(actual instanceof Villager&&actual.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG),"Actual resident body is not the original CityLife publication");
             var body=(Villager)actual;
             if(walk.marker==null){
+                require(walk.publicationCount==1&&walk.publications.size()==1,"Original worker lacks one successful original publication observation");
+                var publication=walk.publications.getFirst();
+                var spawn=(List<?>)publication.get("spawn_cell");var published=(List<?>)publication.get("position");
+                var saved=(List<?>)publication.get("saved_cell");
+                require(publication.get("person").equals(person.id().toString())&&publication.get("entity").equals(person.id().toString())
+                        &&publication.get("loaded_bodies").equals(1)
+                        &&((Number)published.get(0)).doubleValue()==((Number)spawn.get(0)).doubleValue()+.5
+                        &&((Number)published.get(1)).doubleValue()==((Number)spawn.get(1)).doubleValue()
+                        &&((Number)published.get(2)).doubleValue()==((Number)spawn.get(2)).doubleValue()+.5,
+                        "Original worker publication changed its UUID, native cell or exact position");
+                if(phase.equals("reopen"))require(saved.equals(spawn)&&walk.restorePosition!=null
+                        &&walk.restorePosition.equals(new Vec3(((Number)published.get(0)).doubleValue(),((Number)published.get(1)).doubleValue(),((Number)published.get(2)).doubleValue())),
+                        "Cold original worker was not published at its exact primary saved observed cell");
                 if(phase.equals("fresh"))require(home.footprint().contains(body.getBlockX(),body.getBlockZ())||body.distanceToSqr(Vec3.atBottomCenterOf(home.door()))<=16,"Original resident first appeared away from its home");
                 else require(walk.restorePosition!=null&&body.position().distanceTo(walk.restorePosition)<1.5,"Cold original person appeared away from the exact saved actual position");
                 require(!body.getPersistentData().hasUUID(WITNESS),"Unexpected previous diagnostic body witness");walk.marker=UUID.randomUUID();body.getPersistentData().putUUID(WITNESS,walk.marker);
                 walk.first=body.position();walk.firstTick=level.getGameTime();
-            }else require(body.getPersistentData().hasUUID(WITNESS)&&walk.marker.equals(body.getPersistentData().getUUID(WITNESS)),"Original worker body was silently replaced");
-            if(walk.last!=null){double moved=body.position().distanceTo(walk.last);require(moved<3,"Original local worker jumped instead of navigating: "+moved);walk.distance+=moved;}
+            }else require(walk.publicationCount==1&&body.getPersistentData().hasUUID(WITNESS)&&walk.marker.equals(body.getPersistentData().getUUID(WITNESS)),"Original worker body was silently replaced or republished");
+            if(walk.last!=null){double moved=body.position().distanceTo(walk.last);require(moved<3,"Original local worker jumped instead of navigating: "+moved);walk.distance+=moved;walk.maximumStep=Math.max(walk.maximumStep,moved);}
             walk.last=body.position();walk.workplace=person.workplace();walk.job=person.job().name();
             if(walk.previousPaid>=0)require(paid==walk.previousPaid,"Cold original employee replayed its already-paid cycle");
             if(!person.destination().isEmpty()){
                 walk.pending=true;require(paid==-1&&person.location().equals(home.facilityId()),"Pending original commute received a wage or advanced its saved location");
             }
-            if(level.getGameTime()%20==0&&walk.samples.size()<128){
+            if((walk.samples.isEmpty()||level.getGameTime()%20==0)&&walk.samples.size()<128){
                 var sample=new LinkedHashMap<String,Object>();sample.put("tick",level.getGameTime());sample.put("position",point(body.position()));
                 sample.put("location",person.location());sample.put("destination",person.destination());sample.put("routine",person.routine().name());sample.put("paid_cycle",paid);
                 sample.put("walk_target",body.getBrain().getMemory(MemoryModuleType.WALK_TARGET).map(target->
@@ -382,6 +422,10 @@ final class NativePopulationProof {
                         ||employer.footprint().contains(body.getBlockX(),body.getBlockZ())&&body.getY()>=employer.minimumY()&&body.getY()<=employer.maximumY())
                         &&city().business(person.workplace()).employees().contains(person.id())&&city().business(person.workplace()).totalWages()>0,"Original salary lacks the same body's observed local walk and workplace arrival");
                 walk.paid=true;walk.paidTick=level.getGameTime();
+                walk.arrival=Map.ofEntries(Map.entry("tick",walk.paidTick),Map.entry("entity",body.getUUID().toString()),Map.entry("position",point(body.position())),
+                        Map.entry("workplace",person.workplace()),Map.entry("ready",InfrastructureServer.isReady(level,employer.id())),Map.entry("loaded_bodies",loaded),
+                        Map.entry("location",person.location()),Map.entry("destination",person.destination()),Map.entry("routine",person.routine().name()),
+                        Map.entry("paid_cycle",paid),Map.entry("employer_total_wages",city().business(person.workplace()).totalWages()));
             }
         }
         conserve();
@@ -405,7 +449,9 @@ final class NativePopulationProof {
     private CompoundTag registry(){return PrimarySavedDataCheckpoint.read(world().resolve("data/"+NativeStorefrontSavedData.NAME+".dat"),4*1024*1024).orElseThrow();}
     private List<Map<String,Object>> walkRows(){return walks.values().stream().map(w->{var row=new LinkedHashMap<String,Object>();row.put("person",w.person.toString());row.put("body_witness",w.marker==null?null:w.marker.toString());
         row.put("workplace",w.workplace);row.put("job",w.job);row.put("first_position",w.first==null?null:point(w.first));row.put("last_position",w.last==null?null:point(w.last));
-        row.put("actual_distance",w.distance);row.put("pending_observed",w.pending);row.put("paid",w.paid);row.put("first_tick",w.firstTick);row.put("paid_tick",w.paidTick);row.put("samples",w.samples);return (Map<String,Object>)row;}).toList();}
+        row.put("actual_distance",w.distance);row.put("pending_observed",w.pending);row.put("paid",w.paid);row.put("first_tick",w.firstTick);row.put("paid_tick",w.paidTick);row.put("samples",w.samples);
+        row.put("publication_count",w.publicationCount);row.put("publications",w.publications);row.put("body_observations",w.bodyObservations);
+        row.put("maximum_step",w.maximumStep);row.put("arrival",w.arrival);return (Map<String,Object>)row;}).toList();}
     private void progress(){
         lastProgress=System.nanoTime();
         try{Files.writeString(directory.resolve("population-progress.json"),JSON.toJson(Map.of("phase",phase,"source",source,"stage",stage,"chunks_loaded",cursor,"chunks_declared",chunks.size(),"metadata",inventory,"walks",walkRows(),"metadata_search",metadataSearch,"metadata_elapsed_ms",metadataMillis,"metadata_bounds",metadataBounds))+"\n");}

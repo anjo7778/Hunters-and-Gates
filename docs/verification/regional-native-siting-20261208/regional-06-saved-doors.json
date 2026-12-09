@@ -1,0 +1,501 @@
+{
+  "doors": [
+    {
+      "door": [
+        2614,
+        76,
+        -511
+      ],
+      "lot": [
+        163,
+        -32
+      ],
+      "outward_candidates": [
+        {
+          "closest_observed_service": [
+            2587,
+            75.0,
+            -511
+          ],
+          "distance": 27.03701166919155,
+          "entrance": [
+            2614,
+            76,
+            -512
+          ],
+          "inside": {
+            "column": [
+              2614,
+              -510
+            ],
+            "roof_blocks": [
+              [
+                78,
+                "minecraft:air"
+              ],
+              [
+                79,
+                "minecraft:purpur_block"
+              ],
+              [
+                80,
+                "minecraft:air"
+              ],
+              [
+                81,
+                "minecraft:air"
+              ],
+              [
+                82,
+                "minecraft:soul_wall_torch"
+              ],
+              [
+                83,
+                "minecraft:purpur_block"
+              ],
+              [
+                84,
+                "minecraft:air"
+              ]
+            ]
+          },
+          "outer_vertical": [
+            [
+              75,
+              "minecraft:purpur_block"
+            ],
+            [
+              76,
+              "minecraft:air"
+            ],
+            [
+              77,
+              "minecraft:air"
+            ],
+            [
+              78,
+              "minecraft:air"
+            ]
+          ],
+          "outward": "north"
+        },
+        {
+          "closest_observed_service": [
+            2587,
+            75.0,
+            -511
+          ],
+          "distance": 27.03701166919155,
+          "entrance": [
+            2614,
+            76,
+            -510
+          ],
+          "inside": {
+            "column": [
+              2614,
+              -512
+            ],
+            "roof_blocks": [
+              [
+                78,
+                "minecraft:air"
+              ],
+              [
+                79,
+                "minecraft:purpur_block"
+              ],
+              [
+                80,
+                "minecraft:air"
+              ],
+              [
+                81,
+                "minecraft:air"
+              ],
+              [
+                82,
+                "minecraft:air"
+              ],
+              [
+                83,
+                "minecraft:purpur_block"
+              ],
+              [
+                84,
+                "minecraft:air"
+              ]
+            ]
+          },
+          "outer_vertical": [
+            [
+              75,
+              "minecraft:purpur_block"
+            ],
+            [
+              76,
+              "minecraft:air"
+            ],
+            [
+              77,
+              "minecraft:air"
+            ],
+            [
+              78,
+              "minecraft:air"
+            ]
+          ],
+          "outward": "south"
+        }
+      ],
+      "state": {
+        "Name": "minecraft:bamboo_door",
+        "Properties": {
+          "facing": "south",
+          "half": "lower",
+          "hinge": "left",
+          "open": "false",
+          "powered": "false"
+        }
+      }
+    },
+    {
+      "door": [
+        2617,
+        76,
+        -498
+      ],
+      "lot": [
+        163,
+        -32
+      ],
+      "outward_candidates": [
+        {
+          "closest_observed_service": [
+            2587,
+            75.0,
+            -511
+          ],
+          "distance": 32.32645975048923,
+          "entrance": [
+            2617,
+            76,
+            -499
+          ],
+          "inside": {
+            "column": [
+              2617,
+              -497
+            ],
+            "roof_blocks": [
+              [
+                78,
+                "minecraft:air"
+              ],
+              [
+                79,
+                "minecraft:purpur_block"
+              ],
+              [
+                80,
+                "minecraft:air"
+              ],
+              [
+                81,
+                "minecraft:air"
+              ],
+              [
+                82,
+                "minecraft:air"
+              ],
+              [
+                83,
+                "minecraft:purpur_block"
+              ],
+              [
+                84,
+                "minecraft:air"
+              ]
+            ]
+          },
+          "outer_vertical": [
+            [
+              75,
+              "minecraft:purpur_block"
+            ],
+            [
+              76,
+              "minecraft:air"
+            ],
+            [
+              77,
+              "minecraft:air"
+            ],
+            [
+              78,
+              "minecraft:air"
+            ]
+          ],
+          "outward": "north"
+        },
+        {
+          "closest_observed_service": [
+            2587,
+            75.0,
+            -511
+          ],
+          "distance": 33.12099032335839,
+          "entrance": [
+            2617,
+            76,
+            -497
+          ],
+          "inside": {
+            "column": [
+              2617,
+              -499
+            ],
+            "roof_blocks": [
+              [
+                78,
+                "minecraft:air"
+              ],
+              [
+                79,
+                "minecraft:purpur_block"
+              ],
+              [
+                80,
+                "minecraft:air"
+              ],
+              [
+                81,
+                "minecraft:air"
+              ],
+              [
+                82,
+                "minecraft:air"
+              ],
+              [
+                83,
+                "minecraft:purpur_block"
+              ],
+              [
+                84,
+                "minecraft:air"
+              ]
+            ]
+          },
+          "outer_vertical": [
+            [
+              75,
+              "minecraft:purpur_block"
+            ],
+            [
+              76,
+              "minecraft:air"
+            ],
+            [
+              77,
+              "minecraft:air"
+            ],
+            [
+              78,
+              "minecraft:air"
+            ]
+          ],
+          "outward": "south"
+        }
+      ],
+      "state": {
+        "Name": "minecraft:bamboo_door",
+        "Properties": {
+          "facing": "north",
+          "half": "lower",
+          "hinge": "left",
+          "open": "false",
+          "powered": "false"
+        }
+      }
+    },
+    {
+      "door": [
+        2638,
+        76,
+        -506
+      ],
+      "lot": [
+        164,
+        -32
+      ],
+      "outward_candidates": [
+        {
+          "closest_observed_service": [
+            2670,
+            75.0,
+            -492
+          ],
+          "distance": 35.86084215408221,
+          "entrance": [
+            2637,
+            76,
+            -506
+          ],
+          "inside": {
+            "column": [
+              2639,
+              -506
+            ],
+            "roof_blocks": [
+              [
+                78,
+                "minecraft:oak_wall_hanging_sign"
+              ],
+              [
+                79,
+                "minecraft:purpur_block"
+              ],
+              [
+                80,
+                "minecraft:air"
+              ],
+              [
+                81,
+                "minecraft:air"
+              ],
+              [
+                82,
+                "minecraft:air"
+              ],
+              [
+                83,
+                "minecraft:purpur_block"
+              ],
+              [
+                84,
+                "minecraft:air"
+              ]
+            ]
+          },
+          "outer_vertical": [
+            [
+              75,
+              "minecraft:purpur_block"
+            ],
+            [
+              76,
+              "minecraft:air"
+            ],
+            [
+              77,
+              "minecraft:air"
+            ],
+            [
+              78,
+              "minecraft:air"
+            ]
+          ],
+          "outward": "west"
+        },
+        {
+          "closest_observed_service": [
+            2670,
+            75.0,
+            -492
+          ],
+          "distance": 34.02939905434711,
+          "entrance": [
+            2639,
+            76,
+            -506
+          ],
+          "inside": {
+            "column": [
+              2637,
+              -506
+            ],
+            "roof_blocks": [
+              [
+                78,
+                "minecraft:air"
+              ],
+              [
+                79,
+                "minecraft:purpur_block"
+              ],
+              [
+                80,
+                "minecraft:air"
+              ],
+              [
+                81,
+                "minecraft:air"
+              ],
+              [
+                82,
+                "minecraft:air"
+              ],
+              [
+                83,
+                "minecraft:purpur_block"
+              ],
+              [
+                84,
+                "minecraft:air"
+              ]
+            ]
+          },
+          "outer_vertical": [
+            [
+              75,
+              "minecraft:purpur_block"
+            ],
+            [
+              76,
+              "minecraft:air"
+            ],
+            [
+              77,
+              "minecraft:air"
+            ],
+            [
+              78,
+              "minecraft:oak_wall_hanging_sign"
+            ]
+          ],
+          "outward": "east"
+        }
+      ],
+      "state": {
+        "Name": "minecraft:bamboo_door",
+        "Properties": {
+          "facing": "west",
+          "half": "lower",
+          "hinge": "left",
+          "open": "false",
+          "powered": "false"
+        }
+      }
+    }
+  ],
+  "original_region": "world/region/r.5.-1.mca",
+  "original_region_sha256": "ae755703e3800bf85b5848cf08d7652f2d9ebd87ecdd91d5bbb76797b99268fd",
+  "scan": {
+    "cells": 4096,
+    "chunks": [
+      [
+        163,
+        -32
+      ],
+      [
+        164,
+        -32
+      ]
+    ],
+    "maximum_y": 82,
+    "minimum_y": 75,
+    "native_eligibility_claim": false
+  },
+  "scope": "Read-only saved original block states, not native eligibility approval",
+  "source": "854adce44bc3e0972a466435549ed466aa014413"
+}

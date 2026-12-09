@@ -183,6 +183,81 @@
         -488
       ],
       "unique_tested_district_origins": 0
+    },
+    {
+      "absent_owners": [
+        "data/huntersgates_infrastructure.dat"
+      ],
+      "additional_metadata_queries": 87,
+      "charged_query_chunks": 48,
+      "checks": [
+        "cold_observation_requested_no_chunks_or_tickets"
+      ],
+      "completed_deliveries": 0,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "explicit_chunks": 45,
+      "gradle_reported_build_success": true,
+      "launch_elapsed_seconds": 186.05994993700006,
+      "maximum_chunks": 144,
+      "maximum_parking_observations": 64,
+      "measured_scene_budget_rejections": 0,
+      "measured_scene_rejections": {
+        "last_mile": 80,
+        "protected_native_footprint": 0,
+        "road": 4
+      },
+      "native_city_center": [
+        2656,
+        75,
+        -576
+      ],
+      "native_pair_checks": 24,
+      "native_stop_receipt_present": true,
+      "observed_parking_endpoints": 7,
+      "observed_storefronts": 4,
+      "original_memory_samples_sha256": "e92cb831463b2711af32b90ffbd3ec5cebe1032fc07054335b0d7575f530a0e3",
+      "original_owner_hash_count": 11,
+      "original_report_sha256": "2ad17a89695e5a2d8b1ef24bca5904eb83bacf06b577ec56df6fee5dfcc74c55",
+      "original_runtime_log_sha256": "740b29cce737e4a484ef58c15dd2248e5eeb36dcf7b12940f753d19cd41bc568",
+      "original_source_manifest_sha256": "cd2f73dfbfdfbce19eb7165d5ffa9e22f6fa20a6790835ef2b0d145208574a06",
+      "original_world_path": "addon/build/city-regional-food-native-regional-06/world",
+      "parking_observations": 8,
+      "process_id": 154,
+      "qualification": "failed_actual_endpoint_last_mile_selection",
+      "recorded_preflight_rejections": 0,
+      "regional_custody_count": 0,
+      "resource_observations": {
+        "cgroup_memory_fields_unavailable": true,
+        "first_mem_available_kib": 5611468,
+        "gradle_launch_heap": "512MiB, explicitly overriding the repository 2GiB Gradle default",
+        "last_sample_java_processes": [],
+        "launch_elapsed_seconds": 186.05994993700006,
+        "launcher_exit_code": 0,
+        "minimum_mem_available_kib": 2960936,
+        "native_observed_hwm_kib": 1770292,
+        "native_profile_heap": "4GiB unchanged",
+        "native_signal_or_nonzero_exit_recorded": false,
+        "original_samples_sha256": "e92cb831463b2711af32b90ffbd3ec5cebe1032fc07054335b0d7575f530a0e3",
+        "samples": 187,
+        "scope": "Read-only one-second observations in the actual launch PID namespace; no hard resource limit or signal cause is inferred."
+      },
+      "retained_original_owner_copies": [
+        "data/hunter_society.dat",
+        "data/huntersgates_food_economy.dat"
+      ],
+      "run": "regional-06",
+      "run_id": "9dc50c85-98a2-4b17-b577-8d3ad02608dc",
+      "session": "fc57e24d-00e9-4c6d-a83e-0c6315b4a4ab",
+      "source": "854adce44bc3e0972a466435549ed466aa014413",
+      "stage": 2,
+      "started_utc": "2026-12-09T03:10:23.511151644Z",
+      "status": "failed",
+      "stopped_status": "failed",
+      "unique_tested_district_origins": 0
     }
   ],
   "schema": 1,

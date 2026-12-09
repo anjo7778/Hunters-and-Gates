@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.integration.IntegrationTickMetricsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:30.033Z" hostname="0b90cb3e02d9" time="0.003">
+  <properties/>
+  <testcase name="sessionsAreIndependentAndOverflowDoesNotWrap()" classname="com.huntersandgates.integration.IntegrationTickMetricsTest" time="0.001"/>
+  <testcase name="completedWindowExcludesCurrentAndDoesNotInventMissingDomains()" classname="com.huntersandgates.integration.IntegrationTickMetricsTest" time="0.001"/>
+  <testcase name="gapWrapAndResetNeverRetainStaleMeasurements()" classname="com.huntersandgates.integration.IntegrationTickMetricsTest" time="0.0"/>
+  <testcase name="cityQueuesKeepExistingCapsAndMinimumProgress()" classname="com.huntersandgates.integration.IntegrationTickMetricsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

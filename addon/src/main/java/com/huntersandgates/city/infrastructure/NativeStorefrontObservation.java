@@ -288,20 +288,26 @@ public final class NativeStorefrontObservation {
                     &&Math.abs(cp.x-b.lot.chunk().x)+Math.abs(cp.z-b.lot.chunk().z)<=1){
                 var lot=b.provider.peekLot(level,cp).orElse(null);
                 if(lot!=null&&cp.equals(lot.chunk())&&(cp.equals(b.lot.chunk())?lot.equals(b.lot):lot.road())){
-                    for(int y=Math.min(level.getMaxBuildHeight()-3,feetY-1);y>=Math.max(level.getMinBuildHeight()+1,feetY-4);y--){
-                        var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
-                        if(state.isAir())continue;
-                        if(state.hasBlockEntity()||!state.getFluidState().isEmpty())break;
-                        if(!cp.equals(b.lot.chunk())&&!streetMaterials.test(state))continue;
-                        var boxes=state.getCollisionShape(chunk,at).toAabbs();if(boxes.size()!=1)continue;var shape=boxes.getFirst();
-                        int top=(int)Math.round(shape.maxY*16);
-                        if(shape.minX!=0||shape.minY!=0||shape.minZ!=0||shape.maxX!=1||shape.maxZ!=1||top<1||top>16||Math.abs(shape.maxY-top/16.0)>1e-7)continue;
-                        // A complete native floor over a basement is valid
-                        // pedestrian support; do not demand two solid layers.
-                        if(!chunk.getBlockState(at.above()).isAir()||!chunk.getBlockState(at.above(2)).isAir())continue;
-                        var s=new StringBuilder("native_storefront_column_v1\n").append(lot.id()).append('\n');
-                        for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
-                        result=new NativeParkingEndpoint.Column(x,z,y*16+top,InfrastructurePlan.hash(s.toString()));break;
+                    // Preserve the original lower-support choice and receipt.
+                    // Only a failed lower scan may inspect the higher native
+                    // sidewalk already allowed by the connector's step bound.
+                    for(int pass=0;pass<2&&result==null;pass++){
+                        int firstY=pass==0?feetY-1:feetY,lastY=pass==0?feetY-4:feetY;
+                        for(int y=Math.min(level.getMaxBuildHeight()-3,firstY);y>=Math.max(level.getMinBuildHeight()+1,lastY);y--){
+                            var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
+                            if(state.isAir())continue;
+                            if(state.hasBlockEntity()||!state.getFluidState().isEmpty())break;
+                            if(!cp.equals(b.lot.chunk())&&!streetMaterials.test(state))continue;
+                            var boxes=state.getCollisionShape(chunk,at).toAabbs();if(boxes.size()!=1)continue;var shape=boxes.getFirst();
+                            int top=(int)Math.round(shape.maxY*16);
+                            if(shape.minX!=0||shape.minY!=0||shape.minZ!=0||shape.maxX!=1||shape.maxZ!=1||top<1||top>16||Math.abs(shape.maxY-top/16.0)>1e-7)continue;
+                            // A complete native floor over a basement is valid
+                            // pedestrian support; do not demand two solid layers.
+                            if(!chunk.getBlockState(at.above()).isAir()||!chunk.getBlockState(at.above(2)).isAir())continue;
+                            var s=new StringBuilder("native_storefront_column_v1\n").append(lot.id()).append('\n');
+                            for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
+                            result=new NativeParkingEndpoint.Column(x,z,y*16+top,InfrastructurePlan.hash(s.toString()));break;
+                        }
                     }
                 }
             }

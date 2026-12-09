@@ -1,0 +1,157 @@
+{
+  "source": "854adce44bc3e0972a466435549ed466aa014413",
+  "run": "native-population-04",
+  "qualification": "failed_actual_native_home_observation",
+  "failure": "java.lang.IllegalStateException: Actual native HouseLot at [76, -51] lacks the required complete reachable ground-floor furniture and road access",
+  "native_process_stopped_normally": true,
+  "launcher_exit_code": 0,
+  "elapsed_seconds": 189.81682507300138,
+  "reopen_admitted": false,
+  "declared_scene_chunks": 143,
+  "load_boundary": "The original failure stack reached furnish after the unchanged stage1 all-declared-chunks/entity-loaded guard; the periodically written progress file predates those loads.",
+  "metadata_elapsed_ms": 3629,
+  "qualified_doors": 0,
+  "admitted_properties": 0,
+  "original_households": 0,
+  "original_civilians": 0,
+  "observed_walks": 0,
+  "paid_wages": 0,
+  "original_initial_capital": 0,
+  "source_inputs": 3036,
+  "compiled_inputs": 5044,
+  "runtime_artifacts": 18,
+  "resource_samples": 191,
+  "memory_by_role": {
+    "other-java": {
+      "pids": [
+        22
+      ],
+      "peak_rss_kib": 115100,
+      "max_observed_hwm_kib": 115100
+    },
+    "gradle-daemon": {
+      "pids": [
+        59
+      ],
+      "peak_rss_kib": 753320,
+      "max_observed_hwm_kib": 753320
+    },
+    "native-devlaunch": {
+      "pids": [
+        152
+      ],
+      "peak_rss_kib": 1628404,
+      "max_observed_hwm_kib": 1628616
+    }
+  },
+  "minimum_mem_available_kib": 1991664,
+  "maximum_sampling_millis": 18.67588100139983,
+  "sampling_failures": [],
+  "cgroup_memory_available": false,
+  "memory_limits": "PIDs and /proc memory are those visible in the launch tool namespace. RSS can include shared pages. One-second observations and VmHWM can miss the final interval before a kill. MemAvailable is not a process limit; no signal cause is inferred.",
+  "original_world": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon/build/city-population-native-native-population-04/world",
+  "retained_payloads": [
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon/build/city-population-native-native-population-04/population-fresh.json",
+      "retained": "population-fresh.json",
+      "original_sha256": "9363f2c97264294cf59ddafda9541e8c28d7599dc8de994a848be93775fa8927",
+      "retained_sha256": "9363f2c97264294cf59ddafda9541e8c28d7599dc8de994a848be93775fa8927"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon/build/city-population-native-native-population-04/population-fresh-stopped.json",
+      "retained": "population-fresh-stopped.json",
+      "original_sha256": "87eeae093fa43cc837dc005992a8a132387b69def188e7ac724357e075f7a181",
+      "retained_sha256": "87eeae093fa43cc837dc005992a8a132387b69def188e7ac724357e075f7a181"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon/build/city-population-native-native-population-04/population-progress.json",
+      "retained": "population-progress.json",
+      "original_sha256": "5328a66e484217cec491fb1133cf15493bd1b3f65597efdf8b4933e7ff4334be",
+      "retained_sha256": "5328a66e484217cec491fb1133cf15493bd1b3f65597efdf8b4933e7ff4334be"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon/build/city-population-native-native-population-04/population-source.json",
+      "retained": "population-source.json.gz",
+      "original_sha256": "df14681211cfe2b289e1660d378759c37ca69e781f70bec30de622f26e15ceef",
+      "retained_sha256": "3f92b1e351c8c424b06438da4ac9edbec5a1a0ec303e907761f8a6748dc22338"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/native-population-04-fresh-854adce4.log",
+      "retained": "native-runtime.log.gz",
+      "original_sha256": "9aaaea1d8697fb310cff62653bc4f41f6a192450a60eb3722442235ad944068d",
+      "retained_sha256": "a14ef133cd1b8d622d796fc8e4288f3c888cb5d41d13497c9e06a6b2366d5e87"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/native-population-04-fresh-854adce4-memory.jsonl",
+      "retained": "native-memory.jsonl.gz",
+      "original_sha256": "fb139eb9265712257c3c8f7c007f12629703711574ba30ff1e0cd2a50ea8c7b5",
+      "retained_sha256": "189971f81acbdf6d5b9fd22bdc29c8129bce86d2623a5bdf4f2e45796726627b"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/native-population-04-fresh-854adce4-launch.json",
+      "retained": "launch.json",
+      "original_sha256": "6cb1efb5a8d687caee1f9e873da235d7af2e4b8610d0c7d369fd27374ac399c9",
+      "retained_sha256": "6cb1efb5a8d687caee1f9e873da235d7af2e4b8610d0c7d369fd27374ac399c9"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/native-population-04-preserved-prior.json",
+      "retained": "preserved-prior.json",
+      "original_sha256": "30877d04761bd42499e536e6aa2f4970fe5948c70dad51f566a0d234e0cb881c",
+      "retained_sha256": "30877d04761bd42499e536e6aa2f4970fe5948c70dad51f566a0d234e0cb881c"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/monitor_native_run.py",
+      "retained": "launcher-inputs/monitor_native_run.py",
+      "original_sha256": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8",
+      "retained_sha256": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+      "retained": "launcher-inputs/run_regional_gradle.py",
+      "original_sha256": "6e4e40195c88437323fce9410c38d7338510cd046b492b4281c6205f83dbc838",
+      "retained_sha256": "6e4e40195c88437323fce9410c38d7338510cd046b492b4281c6205f83dbc838"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+      "retained": "launcher-inputs/declared-artifacts.init.gradle",
+      "original_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+      "retained_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon/build/city-population-native-native-population-04/population-original-owners/fresh/hunter_society.dat",
+      "retained": "original-owners/hunter_society.dat",
+      "original_sha256": "b914e9bc27fa8eaa4b8b899eee41f65b1fb5e981dc9274c802e0c5e082d5621a",
+      "retained_sha256": "b914e9bc27fa8eaa4b8b899eee41f65b1fb5e981dc9274c802e0c5e082d5621a"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon/build/city-population-native-native-population-04/population-original-owners/fresh/huntersgates_city_provider.dat",
+      "retained": "original-owners/huntersgates_city_provider.dat",
+      "original_sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308",
+      "retained_sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/population04-geometry/bed-candidate-diagnostic.json",
+      "retained": "geometry/bed-candidate-diagnostic.json",
+      "original_sha256": "55c706796e5390b3b697d989b2d4d53616cf5840fa56e088e9690dfacf3f3aa6",
+      "retained_sha256": "55c706796e5390b3b697d989b2d4d53616cf5840fa56e088e9690dfacf3f3aa6"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/population04-geometry/east-sidewalk.json",
+      "retained": "geometry/east-sidewalk.json",
+      "original_sha256": "d91ff9d551e37b4ebb5ca3a1363da81b308a48f4365425f14296decc59953e65",
+      "retained_sha256": "d91ff9d551e37b4ebb5ca3a1363da81b308a48f4365425f14296decc59953e65"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/population04-geometry/house-inventory.json",
+      "retained": "geometry/house-inventory.json",
+      "original_sha256": "23fd4aef204fb97c3cbfcc23a8c149fdcece12602790038a4ca31dcb2d9eb6a2",
+      "retained_sha256": "23fd4aef204fb97c3cbfcc23a8c149fdcece12602790038a4ca31dcb2d9eb6a2"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/population04-geometry/house-rooms.json",
+      "retained": "geometry/house-rooms.json",
+      "original_sha256": "7caa536e3055e0c00171f38cee7e1da1de40c507ebff294055bb183192952ffe",
+      "retained_sha256": "7caa536e3055e0c00171f38cee7e1da1de40c507ebff294055bb183192952ffe"
+    }
+  ]
+}

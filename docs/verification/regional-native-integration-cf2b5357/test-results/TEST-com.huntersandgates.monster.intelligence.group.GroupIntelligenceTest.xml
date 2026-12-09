@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.intelligence.group.GroupIntelligenceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:33.869Z" hostname="0b90cb3e02d9" time="0.188">
+  <properties/>
+  <testcase name="maxGroupCapacity()" classname="com.huntersandgates.monster.intelligence.group.GroupIntelligenceTest" time="0.178"/>
+  <testcase name="localCommunicationAndProvenance()" classname="com.huntersandgates.monster.intelligence.group.GroupIntelligenceTest" time="0.005"/>
+  <testcase name="commandAndCapabilityLimits()" classname="com.huntersandgates.monster.intelligence.group.GroupIntelligenceTest" time="0.002"/>
+  <testcase name="boundedGroupPersistenceAndReplay()" classname="com.huntersandgates.monster.intelligence.group.GroupIntelligenceTest" time="0.0"/>
+  <testcase name="messengerCannotKnowFutureHomeReports()" classname="com.huntersandgates.monster.intelligence.group.GroupIntelligenceTest" time="0.002"/>
+  <system-out><![CDATA[Saturated intelligence group checkpoint: 1785860 bytes
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

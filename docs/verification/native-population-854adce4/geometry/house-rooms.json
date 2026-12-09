@@ -1,0 +1,2144 @@
+{
+  "scope": "Read-only original saved block-state columns; no native voxel-shape or provider-road verdict",
+  "outside_columns": [
+    {
+      "position": [
+        1229,
+        65,
+        -811
+      ],
+      "column": [
+        [
+          63,
+          "minecraft:dirt"
+        ],
+        [
+          64,
+          "minecraft:polished_diorite"
+        ],
+        [
+          65,
+          "minecraft:air"
+        ],
+        [
+          66,
+          "minecraft:air"
+        ],
+        [
+          67,
+          "minecraft:air"
+        ],
+        [
+          68,
+          "minecraft:gray_concrete"
+        ],
+        [
+          69,
+          "minecraft:air"
+        ],
+        [
+          70,
+          "minecraft:air"
+        ],
+        [
+          71,
+          "minecraft:air"
+        ],
+        [
+          72,
+          "minecraft:air"
+        ],
+        [
+          73,
+          "minecraft:air"
+        ]
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -811
+      ],
+      "column": [
+        [
+          63,
+          "minecraft:dirt"
+        ],
+        [
+          64,
+          "minecraft:grass_block"
+        ],
+        [
+          65,
+          "minecraft:air"
+        ],
+        [
+          66,
+          "minecraft:air"
+        ],
+        [
+          67,
+          "minecraft:air"
+        ],
+        [
+          68,
+          "minecraft:air"
+        ],
+        [
+          69,
+          "minecraft:air"
+        ],
+        [
+          70,
+          "minecraft:air"
+        ],
+        [
+          71,
+          "minecraft:air"
+        ],
+        [
+          72,
+          "minecraft:air"
+        ],
+        [
+          73,
+          "minecraft:air"
+        ]
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -811
+      ],
+      "column": [
+        [
+          63,
+          "minecraft:dirt"
+        ],
+        [
+          64,
+          "roads:asphalt"
+        ],
+        [
+          65,
+          "minecraft:stone_slab"
+        ],
+        [
+          66,
+          "minecraft:air"
+        ],
+        [
+          67,
+          "minecraft:air"
+        ],
+        [
+          68,
+          "minecraft:air"
+        ],
+        [
+          69,
+          "minecraft:air"
+        ],
+        [
+          70,
+          "minecraft:air"
+        ],
+        [
+          71,
+          "minecraft:air"
+        ],
+        [
+          72,
+          "minecraft:air"
+        ],
+        [
+          73,
+          "minecraft:air"
+        ]
+      ]
+    },
+    {
+      "position": [
+        1233,
+        65,
+        -811
+      ],
+      "column": [
+        [
+          63,
+          "minecraft:dirt"
+        ],
+        [
+          64,
+          "roads:asphalt"
+        ],
+        [
+          65,
+          "minecraft:stone_slab"
+        ],
+        [
+          66,
+          "minecraft:air"
+        ],
+        [
+          67,
+          "minecraft:air"
+        ],
+        [
+          68,
+          "minecraft:air"
+        ],
+        [
+          69,
+          "minecraft:air"
+        ],
+        [
+          70,
+          "minecraft:air"
+        ],
+        [
+          71,
+          "minecraft:air"
+        ],
+        [
+          72,
+          "minecraft:air"
+        ],
+        [
+          73,
+          "minecraft:air"
+        ]
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -805
+      ],
+      "column": [
+        [
+          63,
+          "minecraft:dirt"
+        ],
+        [
+          64,
+          "minecraft:polished_diorite"
+        ],
+        [
+          65,
+          "minecraft:air"
+        ],
+        [
+          66,
+          "minecraft:air"
+        ],
+        [
+          67,
+          "minecraft:air"
+        ],
+        [
+          68,
+          "minecraft:gray_concrete"
+        ],
+        [
+          69,
+          "minecraft:air"
+        ],
+        [
+          70,
+          "minecraft:air"
+        ],
+        [
+          71,
+          "minecraft:air"
+        ],
+        [
+          72,
+          "minecraft:air"
+        ],
+        [
+          73,
+          "minecraft:air"
+        ]
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -805
+      ],
+      "column": [
+        [
+          63,
+          "minecraft:dirt"
+        ],
+        [
+          64,
+          "minecraft:grass_block"
+        ],
+        [
+          65,
+          "minecraft:air"
+        ],
+        [
+          66,
+          "minecraft:air"
+        ],
+        [
+          67,
+          "minecraft:air"
+        ],
+        [
+          68,
+          "minecraft:air"
+        ],
+        [
+          69,
+          "minecraft:air"
+        ],
+        [
+          70,
+          "minecraft:air"
+        ],
+        [
+          71,
+          "minecraft:air"
+        ],
+        [
+          72,
+          "minecraft:air"
+        ],
+        [
+          73,
+          "minecraft:air"
+        ]
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -805
+      ],
+      "column": [
+        [
+          63,
+          "minecraft:dirt"
+        ],
+        [
+          64,
+          "roads:asphalt"
+        ],
+        [
+          65,
+          "minecraft:stone_slab"
+        ],
+        [
+          66,
+          "minecraft:air"
+        ],
+        [
+          67,
+          "minecraft:air"
+        ],
+        [
+          68,
+          "minecraft:air"
+        ],
+        [
+          69,
+          "minecraft:air"
+        ],
+        [
+          70,
+          "minecraft:air"
+        ],
+        [
+          71,
+          "minecraft:air"
+        ],
+        [
+          72,
+          "minecraft:air"
+        ],
+        [
+          73,
+          "minecraft:air"
+        ]
+      ]
+    },
+    {
+      "position": [
+        1233,
+        65,
+        -805
+      ],
+      "column": [
+        [
+          63,
+          "minecraft:dirt"
+        ],
+        [
+          64,
+          "roads:asphalt"
+        ],
+        [
+          65,
+          "minecraft:stone_slab"
+        ],
+        [
+          66,
+          "minecraft:air"
+        ],
+        [
+          67,
+          "minecraft:air"
+        ],
+        [
+          68,
+          "minecraft:air"
+        ],
+        [
+          69,
+          "minecraft:air"
+        ],
+        [
+          70,
+          "minecraft:air"
+        ],
+        [
+          71,
+          "minecraft:air"
+        ],
+        [
+          72,
+          "minecraft:air"
+        ],
+        [
+          73,
+          "minecraft:air"
+        ]
+      ]
+    }
+  ],
+  "empty_headroom_cells": [
+    {
+      "position": [
+        1216,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1220,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1224,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1230,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -816
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1220,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1224,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1230,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -815
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1220,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1224,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1230,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -814
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1220,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1224,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1230,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -813
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -812
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -812
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -812
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -811
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -811
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -811
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1220,
+        65,
+        -811
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -811
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -811
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -811
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -811
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -811
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -811
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -810
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -810
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -810
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -810
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -810
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -810
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -810
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -810
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -810
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -810
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -809
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -809
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1220,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -809
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -809
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -808
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -808
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -808
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -807
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -807
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -807
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -807
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -807
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -807
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -807
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -807
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -807
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -807
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -807
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -806
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -806
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -806
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -806
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -806
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -806
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -806
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -806
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -806
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -806
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -806
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -806
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -805
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -805
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -805
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -805
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -805
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -805
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -805
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -805
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -805
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -805
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -804
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -804
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -804
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -804
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -804
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        67,
+        "minecraft:wall_torch"
+      ]
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -804
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -804
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -804
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -804
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -804
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -803
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -803
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -803
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -803
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -803
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -803
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -803
+      ],
+      "floor": "minecraft:polished_diorite",
+      "first_roof": [
+        68,
+        "minecraft:gray_concrete"
+      ]
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -803
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -802
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -802
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -802
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -802
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -802
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1216,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1217,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1218,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1219,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1220,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1221,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1222,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1223,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1224,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1225,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1226,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1227,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1228,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1229,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1230,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    },
+    {
+      "position": [
+        1231,
+        65,
+        -801
+      ],
+      "floor": "minecraft:grass_block",
+      "first_roof": null
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 {
-  "README.md": "d602a4543a85677ef11c6414e7230f90263eb2a63453549f7342af450efded51",
+  "README.md": "00879797756e7287ecf4a928f19d564d9b1831748cd8e294fb2bf24e9306d353",
   "metadata-analysis-regional-04.json": "9cddaa4d69967b2d0f00bd0d41c5564cbc0e942badbc4ee5f58d57afc53d59d4",
   "metadata-analysis-regional-05.json": "b618dae73649c704b190e5574e842dd45356dc45c40c10828466a8511f96557b",
   "original-region-digests.json": "0daada99aa8bbb726b9fb90e278210d18a32bd158c173fad90350344e8d68aa3",
+  "physical-analysis-regional-06.json": "b19498ed3da5f7a8eb9b19ad301d4e7c6260be06c1498548faf0020342ddcb6c",
   "regional-02-report.json": "afb527a76047f1c1b1b2b49e16d39b1fd2db04ee680e2d71ff18e926ba7f6575",
   "regional-02-runtime.log.gz": "8119d4f9b8895438bd883562924b72c02287f39ef7ca6d3c91a3fa54eec429a3",
   "regional-02-source.json.gz": "b98845b4f60298418df010a074d161bc309302fac9f90b460b2731c5baa59132",
@@ -18,6 +19,16 @@
   "regional-05-runtime.log.gz": "b785abebca9a619ab854e56e5dd3bc9eafe7b8098ec44df5b9c354a9c7d9daac",
   "regional-05-source.json.gz": "a2046f34e4291c2b0ed391cc5c6a89f6b989367845c28d5fb8d461dd1621176c",
   "regional-05-stopped.json": "003f88ae0e0401bf333fba81606369c8afa608c43a6d58b342a4f69d09b82529",
+  "regional-06-launch.json": "263cbaeb78957ac2ba61b035da86cdd3b5206f22a50897b978e24ad442113657",
+  "regional-06-memory.jsonl.gz": "1b47557b8fca0d7c1364eb1ff66383097b53f20d761bbcb72d840a4a8f68eb79",
+  "regional-06-original-artifacts.init.gradle": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+  "regional-06-original-launcher.py": "6e4e40195c88437323fce9410c38d7338510cd046b492b4281c6205f83dbc838",
+  "regional-06-original-sampler.py": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8",
+  "regional-06-report.json": "2ad17a89695e5a2d8b1ef24bca5904eb83bacf06b577ec56df6fee5dfcc74c55",
+  "regional-06-runtime.log.gz": "33d138cd8016f109fb2b02b8c025bed817e058a07f8df62eae33da872231cb3a",
+  "regional-06-saved-doors.json": "16927baf05760b0b617e0431219ddbb5a1d5ebb4c636961f07ac94db8c68a450",
+  "regional-06-source.json.gz": "25ee01f7b6396e27e0c3783bccced408cc2bccafa4e8ea178c8f7205b575fd0e",
+  "regional-06-stopped.json": "6bf7edfa201bdbd93fe66b23451774e011f3a35692f09ac80eb0bc1a05ae6a5f",
   "siting-analysis.json": "9a5846f152e9a79b531022f8e7e165b7281747f1eb816338810d0a75eb09f217",
-  "summary.json": "079beeeb2218ac3b2d4f152e8b9f73d0cf2d05d9032eeab9152609f2d351de96"
+  "summary.json": "d3e427681021408503ef5c60ebc39852df1ccbc79554dd4f80de58396867262a"
 }

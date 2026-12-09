@@ -455,7 +455,8 @@ public final class MonsterIntelligenceRuntime {
             Vec3 destination=destinations.get(entry.last.action());
             if(destination!=null&&tick-entry.lastCommand>=8&&(!entry.movement.pending(tick)||entry.last.action()==Action.DODGE)) {
                 if(warning!=null)NativeAttackOutcomes.attempted(mob,warning.event(),entry.last.action());
-                entry.movement.order(destination,tick,16);entry.lastCommand=tick;
+                entry.movement.order(destination,tick,16,entry.last.action()==Action.SEARCH&&target!=null
+                        &&target.getUUID().equals(entry.seenTargetBody)?target.getUUID():null);entry.lastCommand=tick;
             }
         }
         saved.touch(identity(mob),tick);

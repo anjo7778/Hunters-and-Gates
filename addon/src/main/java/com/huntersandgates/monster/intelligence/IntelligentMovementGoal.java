@@ -1,6 +1,7 @@
 package com.huntersandgates.monster.intelligence;
 
 import java.util.EnumSet;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -12,6 +13,7 @@ final class IntelligentMovementGoal extends Goal {
     static final int SEARCH_RANGE=12, LOADED_RADIUS=SEARCH_RANGE+10;
     private final Mob mob;
     private Vec3 destination;
+    private UUID searchTarget;
     private long until,issued;
     private Path ownedPath;
     private boolean running;
@@ -19,12 +21,17 @@ final class IntelligentMovementGoal extends Goal {
     private String lastStart="none";
     IntelligentMovementGoal(Mob mob) { this.mob=mob;setFlags(EnumSet.of(Flag.MOVE)); }
     void order(Vec3 destination,long now,int duration) {
+        order(destination,now,duration,null);
+    }
+    void order(Vec3 destination,long now,int duration,UUID searchTarget) {
+        this.searchTarget=searchTarget;
         this.destination=destination;issued=now;until=now+duration;orders=Math.min(Integer.MAX_VALUE-1,orders)+1;
         if(running)start();
     }
     boolean pending(long now) { return destination!=null&&now<=until; }
     @Override public boolean canUse() {
         return destination!=null&&mob.level().getGameTime()<=until&&mob.level().getGameTime()>=issued
+                &&!searchTargetReacquired()
                 &&!MonsterIntelligenceRuntime.movementLocked(mob)
                 &&MonsterIntelligenceRuntime.safeDestination(mob,destination);
     }
@@ -48,7 +55,15 @@ final class IntelligentMovementGoal extends Goal {
     }
     @Override public void stop() {
         if(ownedPath!=null&&mob.getNavigation().getPath()==ownedPath)mob.getNavigation().stop();
-        ownedPath=null;destination=null;running=false;
+        ownedPath=null;destination=null;searchTarget=null;running=false;
+    }
+    private boolean searchTargetReacquired() {
+        var target=mob.getTarget();
+        // Search owns a remembered point only while its actual subject remains
+        // unseen. Finish on genuine reacquisition without waiting for the next
+        // scheduled brain decision, so ordinary native pursuit can resume.
+        return searchTarget!=null&&target!=null&&searchTarget.equals(target.getUUID())
+                &&MonsterIntelligenceRuntime.canSee(mob,target);
     }
     void cancel() { stop(); }
     String diagnostics() {

@@ -12,6 +12,30 @@ WORLD='gametest-monarch-npc-plague-complete'
 EVIDENCE='monarch-npc-plague-complete-evidence.json'
 MANIFEST='monarch-npc-trial-prefix-source.json'
 
+def native_return(returned,holder,instance,body):
+    require(type(returned) is dict and returned.get('holder')==holder
+            and returned.get('instance')==instance and returned.get('retired_body')==body
+            and returned.get('original_body_retired') is True,'Missing original native return observation')
+    for counter in ('wins','losses','raids','public_successes'):
+        before,after=returned.get(counter+'_before'),returned.get(counter+'_after')
+        require(type(before) is int and type(after) is int and 0<=before<2**63-1
+                and after==before+(0 if counter=='losses' else 1),'The native return did not record exactly one real successful raid: '+counter)
+
+def native_rest(rest,holder,first_body,second_body):
+    require(type(rest) is dict and rest.get('resource_fields_written') is False and rest.get('cooldowns_reset') is False,
+            'Native recovery cannot reset resource fields or cooldowns')
+    start,ready=rest.get('started_at'),rest.get('ready_at')
+    require(type(start) is int and type(ready) is int and 0<=start<ready<2**63,'Missing elapsed native recovery')
+    bodies,before,after=(rest.get(k) for k in ('original_profiles_and_canonical_bodies','fatigue_before','observed_native_fatigue'))
+    require(type(bodies) is dict and len(bodies)==8 and holder.split(':')[-1] in bodies
+            and type(before) is dict and type(after) is dict and set(before)==set(after)==set(bodies),
+            'Native recovery must observe all eight original party profiles')
+    for profile,body in bodies.items():identity(profile);identity(body)
+    require(len(set(bodies.values()))==8 and not ({first_body,second_body}&set(bodies.values())),
+            'Recovery replaced an original raid body or reused a canonical home body')
+    require(all(type(value) is int and 0<=value<=100 for value in before.values())
+            and all(type(value) is int and value==0 for value in after.values()),'Native fatigue did not recover before the later expedition')
+
 def receipt(row,marker,source):
     require(type(row.get('schema')) is int and row['schema']==1 and (row.get('status'),row.get('test'),row.get('scope'))==
             ('pass',TEST,'native_npc_plague_two_original_expeditions'),'Wrong combined native journey receipt')
@@ -23,14 +47,8 @@ def receipt(row,marker,source):
             and row['direct_ability_calls']==0,'Supplied trial proof or selected-ability bypass')
     partial=row.get('first_partial_award');require(type(partial) is dict,'Missing actually earned first Partial')
     verify_receipt(partial,marker,source,expected_test=TEST)
-    returned=row.get('first_native_return_observation')
-    require(type(returned) is dict and returned.get('holder')==row.get('holder')
-            and returned.get('instance')==row.get('first_instance') and returned.get('retired_body')==row.get('first_body')
-            and returned.get('original_body_retired') is True,'Missing original native return observation')
-    for counter in ('wins','losses','raids','public_successes'):
-        before,after=returned.get(counter+'_before'),returned.get(counter+'_after')
-        require(type(before) is int and type(after) is int and 0<=before<2**63-1
-                and after==before+(0 if counter=='losses' else 1),'The native return did not record exactly one real successful raid: '+counter)
+    native_return(row.get('first_native_return_observation'),row.get('holder'),row.get('first_instance'),row.get('first_body'))
+    native_rest(row.get('native_home_rest'),row.get('holder'),row.get('first_body'),row.get('second_body'))
     for key,original in (('holder','holder'),('fragment','fragment'),('partial_attempt','attempt'),
                          ('first_instance','instance'),('first_body','original_body')):
         require(row.get(key)==partial[original],'The later journey replaced the first '+key)
@@ -110,6 +128,8 @@ def saved_journey(row,first_raw,final_raw,outcomes):
     require(field(earned,'holder',8)==row['holder'] and field(earned,'monarch',8)=='plague' and field(earned,'stage',8)=='COMPLETE'
             and field(earned,'status',8)=='COMPLETED' and uid(earned,'fragment')==row['fragment']
             and field(earned,'started_at',4)>field(old,'ended_at',4),'The later native attempt did not follow the first award')
+    require(field(old,'ended_at',4)<=row['native_home_rest']['started_at']<row['native_home_rest']['ready_at']
+            <field(earned,'started_at',4),'The native recovery did not occur between the actual earned stages')
     facts=frozen(earned);header=facts.get(row['complete_attempt']);used=set()
     require(header is not None and header['objective']=='authority_plague_complete/expedition_infection_v2'
             and header['target']==row['second_body'] and header['encounter']==row['second_instance'] and header['native_cast'] is None
@@ -156,6 +176,9 @@ def verify(directory,repository,source):
     for suite in report.iter('testsuite'):
         require(all(suite.get(k,'0')=='0' for k in ('failures','errors','skipped','disabled')),'Native journey suite reports failure or skip')
     row=document(directory/EVIDENCE,2*1024*1024);outcomes=receipt(row,marker,source)
+    require(document(directory/'npc-plague-first-native-return.json',128*1024)==row['first_native_return_observation']
+            and document(directory/'npc-plague-native-home-rest.json',128*1024)==row['native_home_rest'],
+            'Final journey rewrote the observed native return or home recovery')
     continuations=saved_journey(row,bounded(directory/'npc-plague-after-partial-world-policy.dat',8*1024*1024),
                                bounded(directory/'npc-plague-after-complete-world-policy.dat',8*1024*1024),outcomes)
     first_damage=verify_brood_damage(directory,row['first_partial_award']['ordered_prefix']['ordered_paid_outcomes'][1])

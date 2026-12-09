@@ -25,6 +25,11 @@ def model():
     row['first_native_return_observation']=dict(holder=row['holder'],instance=row['first_instance'],retired_body=row['first_body'],
         original_body_retired=True,wins_before=5,wins_after=6,losses_before=0,losses_after=0,
         raids_before=6,raids_after=7,public_successes_before=0,public_successes_after=1)
+    profiles=[row['holder'].split(':')[-1]]+[ident(200+i) for i in range(1,8)]
+    row['native_home_rest']=dict(started_at=210,ready_at=250,
+        original_profiles_and_canonical_bodies={profile:ident(300+i) for i,profile in enumerate(profiles)},
+        fatigue_before={profile:88 for profile in profiles},observed_native_fatigue={profile:0 for profile in profiles},
+        resource_fields_written=False,cooldowns_reset=False)
     outcomes=[]
     for i,(ability,cast,target,payment,tick) in enumerate((
             ('domain',30,40,310,320),('domain',30,41,310,330),
@@ -88,6 +93,18 @@ class CompleteReceiptTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.check(row)
         row,_,_=model();del row['first_native_return_observation']
         with self.assertRaises(ValueError):self.check(row)
+    def test_rejects_resource_resets_and_unobserved_native_recovery(self):
+        for key,value in (('resource_fields_written',True),('cooldowns_reset',True),('ready_at',210),('started_at',True)):
+            row,_,_=model();row['native_home_rest'][key]=value
+            with self.assertRaises(ValueError):self.check(row)
+        for mutation in ('unrecovered','missing','reused','raid_body','foreign_holder'):
+            row,_,_=model();rest=row['native_home_rest'];profiles=list(rest['fatigue_before'])
+            if mutation=='unrecovered':rest['observed_native_fatigue'][profiles[0]]=1
+            elif mutation=='missing':del rest['fatigue_before'][profiles[0]]
+            elif mutation=='reused':rest['original_profiles_and_canonical_bodies'][profiles[1]]=rest['original_profiles_and_canonical_bodies'][profiles[0]]
+            elif mutation=='raid_body':rest['original_profiles_and_canonical_bodies'][profiles[0]]=row['first_body']
+            else:del rest['original_profiles_and_canonical_bodies'][profiles[0]]
+            with self.assertRaises(ValueError):self.check(row)
     def test_rejects_reused_instance_body_and_attempt(self):
         for key,value in (('second_instance','first_instance'),('second_body','first_body'),('complete_attempt','partial_attempt')):
             row,_,_=model();row[key]=row[value]
@@ -115,6 +132,10 @@ class CompleteSavedJourneyTests(unittest.TestCase):
              patch('verify_monarch_npc_complete.read_nbt',side_effect=lambda raw:root(before if raw==b'first' else final)):
             return saved_journey(row,b'first',b'final',row['second_ordered_prefix']['ordered_paid_outcomes'])
     def test_accepts_two_synthetic_awards_with_one_consumption(self):self.assertEqual(self.verify(*model()),0)
+    def test_rejects_recovery_outside_the_two_actual_earned_stages(self):
+        for start,ready in ((199,250),(210,300),(210,301)):
+            row,before,final=model();row['native_home_rest'].update(started_at=start,ready_at=ready)
+            with self.assertRaises(ValueError):self.verify(row,before,final)
     def test_rejects_rewritten_first_award(self):
         row,before,final=model();final['attempts'].value[1].value['ended_at']=Nbt(4,201)
         with self.assertRaises(ValueError):self.verify(row,before,final)

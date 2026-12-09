@@ -333,7 +333,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 var useful=bridge.getDeclaredMethod("useful",HunterEntity.class,com.huntersandgates.platform.PowerCatalog.Ability.class);useful.setAccessible(true);
                 var budget=bridge.getDeclaredMethod("allowsAuthorityBudget",HunterEntity.class,com.huntersandgates.platform.PowerCatalog.Ability.class,MonarchAuthorityProof.NpcCastPlan.class);budget.setAccessible(true);
                 var state=NativePowerStorage.state(actor).orElseThrow();var target=actor.getTarget();var tag=actor.getPersistentData();
-                return "preferred="+id+" owned="+com.huntersandgates.society.NativeSocietyPowerBridge.canUseAbility(actor,a)
+                return "paidForm="+MonarchAuthorityTrials.paidManifestationAwaitingHit(actor)+" preferred="+id+" owned="+com.huntersandgates.society.NativeSocietyPowerBridge.canUseAbility(actor,a)
                         +" ready="+state.ready(id,server.overworld().getGameTime())+" budget="+budget.invoke(null,actor,a,plan)
                         +" useful="+(target!=null&&target.isAlive()?useful.invoke(null,actor,a):false)
                         +" fatigue="+profile().combatFatigue+" physicalFatigue="+tag.getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE)

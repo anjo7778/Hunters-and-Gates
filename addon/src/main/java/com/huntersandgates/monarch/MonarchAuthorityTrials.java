@@ -168,6 +168,19 @@ public final class MonarchAuthorityTrials {
         var reference=MonarchAuthorityProof.objectiveFact(attempt,next.targetReference());
         return reference==null?Optional.empty():Optional.of(new MonarchAuthorityProof.NpcTargetRule(reference.target(),next.sameTarget()));
     }
+    /** The current original paid form needs a real native melee hit, not a second payment. */
+    public static boolean paidManifestationAwaitingHit(LivingEntity actor){
+        var session=SESSIONS.get(actor);
+        if(session==null||!MonarchSoloTrials.active(actor)||!live(session,false))return false;
+        var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
+        var next=MonarchAuthorityProof.next(attempt).orElse(null);
+        if(next==null||!next.kinds().contains(Kind.TRANSFORMATION))return false;
+        var lease=PowerRuntime.paidMonarchManifestationLease(actor,next.ability());
+        var receipt=lease==null?null:NativeCastCommits.paidReceipt(actor,lease).orElse(null);
+        return receipt!=null&&receipt.holder().equals(session.holder)&&receipt.actorId().equals(actor.getUUID())
+                &&receipt.level()==session.level&&receipt.castSession().equals(session.castSession)
+                &&receipt.tick()>session.localStart&&receipt.paidAmount()>0&&!receipt.borrowed();
+    }
     static String entryBlocker(LivingEntity actor,Stage stage) {
         if(stage!=Stage.PARTIAL&&stage!=Stage.COMPLETE)return "Choose partial or complete.";
         var admitted=admission(actor,stage);if(admitted==null)return denied(actor);

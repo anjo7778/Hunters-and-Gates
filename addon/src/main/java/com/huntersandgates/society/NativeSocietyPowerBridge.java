@@ -267,6 +267,7 @@ public final class NativeSocietyPowerBridge {
             case HEAL, GROUP_HEAL, DEFENSE, BUFF, STEALTH, ESCAPE -> { return true; }
             default -> { }
         }
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter))return true;
         var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         var preferred = plan.budgetAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
         if (preferred == null || !canUseAbility(hunter, preferred)) return true;
@@ -351,6 +352,7 @@ public final class NativeSocietyPowerBridge {
         // independently paid trial abilities until their own objective opens.
         // Emergency recovery/guard and ordinary native fallback still win.
         var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        boolean waitingForMelee=com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter);
         // A live trial's next paid action may compete in this offensive slot
         // as soon as its actual native and ability cooldowns permit. The extra
         // custom/native alternation delay must not hand its capacity to a
@@ -365,6 +367,7 @@ public final class NativeSocietyPowerBridge {
                 Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalScore(profile,situation,ability)).reversed());
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
+                .filter(ability -> !waitingForMelee || tacticalPriority(hunter,ability)>0)
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
                 .filter(ability -> !nativeTurn || authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent())
                 .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),tacticalPriority(hunter,ability)>0))

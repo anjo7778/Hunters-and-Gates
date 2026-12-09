@@ -246,7 +246,8 @@ public final class CityLifeService {
         settleRoutineTrip(server,state,person,plan,cycle,now/6_000);
         if(person.routine==Routine.RECOVERING&&person.trip==null&&person.recoveryUntil>=0&&person.recoveryUntil<=cycle){
             var clinic=state.business(person.location);var property=state.property(person.location);
-            if(clinic!=null&&property!=null&&Set.of("HOSPITAL","CLINIC").contains(property.kind)&&clinic.cash<=CityLifeState.MAX_MONEY-8){
+            if(clinic!=null&&property!=null&&Set.of("HOSPITAL","CLINIC").contains(property.kind)&&clinic.cash<=CityLifeState.MAX_MONEY-8
+                    &&MunicipalServiceAccess.available(server,person.location,true,true)){
                 boolean paid=person.gold>=8;
                 if(paid)person.gold-=8;
                 else if(state.publicBalance(person.country)>=8){state.publicFunds.put(person.country,state.publicBalance(person.country)-8);paid=true;}
@@ -1066,6 +1067,7 @@ public final class CityLifeService {
         if(facility==null||property==null||clinic==null||property.owner.kind()!=OwnerKind.PUBLIC||
                 property.renter!=null||property.locked||property.country!=incident.country||
                 !Set.of("HOSPITAL","CLINIC").contains(property.kind)||
+                !MunicipalServiceAccess.available(player.server,incident.hospital,true,true)||
                 clinic.cash>CityLifeState.MAX_MONEY-8||state.externalInflow>CityLifeState.MAX_MONEY-8)return null;
         for(UUID id:incident.affected){
             var person=state.civilian(id);

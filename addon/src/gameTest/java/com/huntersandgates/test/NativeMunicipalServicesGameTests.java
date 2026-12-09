@@ -95,11 +95,80 @@ public final class NativeMunicipalServicesGameTests {
             h.assertTrue(CityLifeService.medicalCare(patient.player,clinic.id()).ok()&&patient.player.getHealth()>health
                     &&PlayerGuildFunds.balance(patient.player)==wallet-CityMedicalResponse.FARE&&state.totalGold()==total+CityMedicalResponse.FARE,"Restored original native hardware admits exactly one real funded medical treatment");
             h.assertTrue(!CityLifeService.medicalCare(patient.player,clinic.id()).ok(),"The original daily treatment guard remains authoritative");
+            // Ordinary civilian materialization requires a genuinely logged-in
+            // nearby observer; an unjoined test player cannot retain its body.
+            patient.observeNativePresences();
+            patient.player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            civilianCare(h,owner,patient.player,plan,clinic,government);
             var bytes=owner.data.save(new CompoundTag(),level.registryAccess());var decoded=NativeSocietyCityLifeGameTests.load(bytes,level.registryAccess());
             h.assertTrue(((SocietyServicesCarrier)(Object)decoded).hg$getQuarantinedServices()==null
                     &&bytes.get("huntersgates_society_services").equals(decoded.save(new CompoundTag(),level.registryAccess()).get("huntersgates_society_services")),"The complete original native owner keeps expanded observations and actual settlement exactly");
         }
         h.succeed();
+    }
+    private static void civilianCare(GameTestHelper h,NativeSocietyCityLifeGameTests.Fixture owner,
+            net.minecraft.server.level.ServerPlayer sponsor,InfrastructurePlan plan,
+            InfrastructurePlan.Facility clinic,InfrastructurePlan.Facility government)throws Exception{
+        var level=owner.level;var state=owner.state;long cycle=CityLifeService.cycle(level.getServer());
+        var person=state.civilians().stream().filter(c->c.country()==clinic.countryId()).findFirst().orElseThrow();
+        state.density(4);
+        field(person,"location",clinic.id());field(person,"destination","");field(person,"trip",null);
+        field(person,"routine",CityLifeState.Routine.RECOVERING);field(person,"health",8);field(person,"recoveryUntil",cycle);
+        field(person,"lastRoutineSlot",com.huntersandgates.integration.WorldClockDomains.routines(level.getGameTime(),level.getDayTime()).pollSlot());
+        var pos=new BlockPos(clinic.footprint().minX()+6,clinic.groundY()+1,clinic.footprint().minZ()+6);
+        for(int x=0;x<=4;x++)for(int y=0;y<=2;y++)level.setBlock(pos.offset(x,y,0),Blocks.AIR.defaultBlockState(),3);
+        // Declared stationary account/health component; no native journey is claimed here.
+        var body=net.minecraft.world.entity.EntityType.VILLAGER.create(level);
+        body.setUUID(person.id());body.setNoAi(true);body.setNoGravity(true);
+        body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+        body.setPos(Vec3.atBottomCenterOf(pos));body.setHealth(8);
+        h.assertTrue(level.addFreshEntity(body),"The exact original civilian has one actual loaded patient body");
+        sponsor.setPos(Vec3.atBottomCenterOf(pos.offset(3,0,0)));
+        var process=CityLifeService.class.getDeclaredMethod("processPerson",net.minecraft.server.MinecraftServer.class,
+                CityLifeState.class,CityLifeState.Civilian.class,long.class,long.class,InfrastructurePlan.class);process.setAccessible(true);
+        var valve=MunicipalWaterFixtures.cells(clinic).getFirst();
+        long gold=person.gold(),treasury=state.publicBalance(person.country()),cash=state.business(clinic.id()).cash(),total=state.totalGold();
+        try{
+            level.setBlock(valve.position(),Blocks.AIR.defaultBlockState(),3);
+            process.invoke(null,level.getServer(),state,person,cycle,level.getGameTime(),plan);
+            h.assertTrue(!body.isRemoved()&&level.getEntity(person.id())==body&&person.health()==8&&body.getHealth()==8&&person.gold()==gold&&state.publicBalance(person.country())==treasury
+                    &&state.business(clinic.id()).cash()==cash&&state.totalGold()==total,"Ordinary civilian care cannot charge the patient or treasury or heal during a real clinic water loss");
+            author(level,clinic,valve.position());
+            process.invoke(null,level.getServer(),state,person,cycle,level.getGameTime(),plan);
+            h.assertTrue(person.health()==12&&body.getHealth()==12&&person.gold()==gold-8&&state.publicBalance(person.country())==treasury
+                    &&state.business(clinic.id()).cash()==cash+8&&state.totalGold()==total,"Restoration admits the original eight-gold patient transfer without creating city money: health="+person.health()+"/"+body.getHealth()
+                    +", gold="+person.gold()+"/"+(gold-8)+", treasury="+state.publicBalance(person.country())+"/"+treasury+", clinic="+state.business(clinic.id()).cash()+"/"+(cash+8)
+                    +", total="+state.totalGold()+"/"+total+", routine="+person.routine()+", power="+MunicipalPowerService.reading(level.getServer(),clinic.id())+", water="+MunicipalWaterService.reading(level.getServer(),clinic.id()));
+            process.invoke(null,level.getServer(),state,person,cycle,level.getGameTime(),plan);
+            h.assertTrue(person.health()==12&&person.gold()==gold-8,"The existing recovery deadline still prevents duplicate ordinary treatment");
+            field(person,"routine",CityLifeState.Routine.SHELTERED);field(person,"recoveryUntil",cycle);
+            var incident=state.reportIncident(UUID.randomUUID(),CityLifeState.IncidentKind.FIRE,person.country(),person.city(),"municipal-care-component",
+                    new CityLifeState.Position(pos.getX(),pos.getY(),pos.getZ()),cycle);
+            field(incident,"hospital",clinic.id());field(incident,"status",CityLifeState.IncidentStatus.RESPONDING);
+            var affected=incident.getClass().getDeclaredField("affected");affected.setAccessible(true);
+            @SuppressWarnings("unchecked") var ids=(Set<UUID>)affected.get(incident);ids.add(person.id());
+            var prepare=CityLifeService.class.getDeclaredMethod("aidTarget",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,CityLifeState.Incident.class,long.class);prepare.setAccessible(true);
+            var target=prepare.invoke(null,sponsor,state,incident,cycle);
+            h.assertTrue(target!=null,"The actual arrived civilian is eligible while both services are intact");
+            var pay=CityLifeService.class.getDeclaredMethod("sponsorCivilianCare",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,target.getClass(),long.class);pay.setAccessible(true);
+            long wallet=PlayerGuildFunds.balance(sponsor);cash=state.business(clinic.id()).cash();total=state.totalGold();
+            for(var cell:MunicipalPowerFixtures.cells(government))if(cell.block()==Blocks.REDSTONE_BLOCK)level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+            h.assertTrue(prepare.invoke(null,sponsor,state,incident,cycle)==null&&!(boolean)pay.invoke(null,sponsor,state,target,cycle)
+                    &&body.getHealth()==12&&person.health()==12&&PlayerGuildFunds.balance(sponsor)==wallet&&person.gold()==gold-8
+                    &&state.publicBalance(person.country())==treasury&&state.business(clinic.id()).cash()==cash&&state.totalGold()==total,
+                    "A stale sponsored target rechecks actual source loss before taking any wallet or changing patient health");
+            for(var cell:MunicipalPowerFixtures.cells(government))if(cell.block()==Blocks.REDSTONE_BLOCK)author(level,government,cell.position());
+            h.assertTrue((boolean)pay.invoke(null,sponsor,state,target,cycle)&&body.getHealth()==16&&person.health()==16
+                    &&person.routine()==CityLifeState.Routine.SHELTERED&&PlayerGuildFunds.balance(sponsor)==wallet-8&&person.gold()==gold-8
+                    &&state.publicBalance(person.country())==treasury&&state.business(clinic.id()).cash()==cash+8&&state.totalGold()==total+8,
+                    "Restored sponsored care transfers exactly its native eight-gold fee and retains evacuation shelter ownership");
+            h.assertTrue(!(boolean)pay.invoke(null,sponsor,state,target,cycle)&&PlayerGuildFunds.balance(sponsor)==wallet-8,"The original recovery guard also prevents a duplicate sponsor debit");
+        }finally{body.discard();}
+    }
+    private static void field(Object target,String name,Object value)throws Exception{
+        var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
     }
     private static void author(net.minecraft.server.level.ServerLevel level,InfrastructurePlan.Facility f,BlockPos pos){
         var block=ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());

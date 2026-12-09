@@ -2,9 +2,15 @@
 import argparse, gzip, hashlib, json, shutil, tempfile
 from pathlib import Path
 from verify_monarch_solo_matrix import audit, require
+from verify_monarch_solo_trial import load
+from verify_monarch_authority_expedition import field, rows, records, fact
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("run",type=Path);p.add_argument("--output",type=Path);a=p.parse_args();source=a.run.resolve();audit(source);checked=[]
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("run",type=Path);p.add_argument("--output",type=Path);a=p.parse_args();source=a.run.resolve();baseline=audit(source);checked=[]
+    winning=baseline["campaigns"][0]["stages"][0]
+    authority=field(load(source/"actual-native-save/huntersgates_world_powers.dat"),"authority_v1",10)
+    original=records(rows(authority,"attempts"),"id")[winning["attempt"]]
+    required_debit=next(fact(f)["native_cast"] for f in rows(original,"facts") if fact(f)["native_cast"] is not None)
     def edit_json(path,edit):
         data=json.loads(path.read_text(encoding="utf8"));edit(data);path.write_text(json.dumps(data),encoding="utf8")
     def dirty(run):edit_json(run/"launch.json",lambda d:d.update(diff="altered uncommitted source"))
@@ -12,12 +18,12 @@ def main():
     def wrong_source(run):edit_json(run/"actual-native-save/capture.json",lambda d:d.update(source="0"*40))
     def missing_save(run):edit_json(run/"actual-native-save/capture.json",lambda d:d.update(files=d["files"][1:]))
     def missing_debit(run):
-        path=run/"gradle.log";lines=path.read_text(encoding="utf8").splitlines();first=next(l for l in lines if "HG_SOLO_NATIVE_PAYMENT" in l);event=first.split(" event=",1)[1].split()[0]
+        path=run/"gradle.log";lines=path.read_text(encoding="utf8").splitlines();event=required_debit
         path.write_text("\n".join(l for l in lines if not ("HG_SOLO_NATIVE_PAYMENT" in l and " event="+event+" " in l)),encoding="utf8")
     def wrong_payer(run):
         path=run/"gradle.log";raw=path.read_text(encoding="utf8");raw=raw.replace("HG_SOLO_NATIVE_PAYMENT holder=NATIVE_HUNTER:","HG_SOLO_NATIVE_PAYMENT holder=PLAYER:");path.write_text(raw,encoding="utf8")
     def missing_spawn(run):
-        path=run/"gradle.log";lines=path.read_text(encoding="utf8").splitlines();index=next(i for i,l in enumerate(lines) if "HG_MONARCH_SOLO_ORIGINAL_SPAWN" in l);del lines[index];path.write_text("\n".join(lines),encoding="utf8")
+        path=run/"gradle.log";lines=path.read_text(encoding="utf8").splitlines();index=next(i for i,l in enumerate(lines) if "HG_MONARCH_SOLO_ORIGINAL_SPAWN" in l and " instance="+winning["instance"]+" " in l);del lines[index];path.write_text("\n".join(lines),encoding="utf8")
     def relabeled_protocol(run):
         path=run/"actual-native-save/huntersgates_world_powers.dat";raw=gzip.decompress(path.read_bytes());require(b"solo_expedition_v6" in raw,"No original protocol")
         path.write_bytes(gzip.compress(raw.replace(b"solo_expedition_v6",b"solo_expedition_v5"),mtime=0))

@@ -13,6 +13,34 @@ import net.neoforged.neoforge.gametest.*;
 /** Earned identity/mastery are explicit prerequisites; admission and body return use production owners. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchSoloGameTests {
+    @GameTest(template="empty",batch="monarch_solo_original_armor_wear",timeoutTicks=340)
+    public static void originalGuardianWoundsWearOwnedNpcArmorAndReturnPreservesIt(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"creation",false,"guardian_wear");
+        var actor=probe.actor;actor.setNoAi(true);
+        var slots=java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET);
+        var enemies=((net.minecraft.server.level.ServerLevel)actor.level()).getEntitiesOfClass(net.minecraft.world.entity.monster.Vindicator.class,
+                actor.getBoundingBox().inflate(32));
+        helper.assertTrue(enemies.size()==4,"The actual original native trial opponents exist");enemies.forEach(e->e.setNoAi(true));
+        helper.onEachTick(()->{
+            try{
+                if(helper.getTick()%20!=1)return;
+                int before=slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum();float health=actor.getHealth();
+                actor.hurt(actor.damageSources().mobAttack(enemies.getFirst()),40);
+                if(actor.getHealth()>=health){if(helper.getTick()>300)helper.fail("An original guardian must actually wound the controlled native candidate");return;}
+                helper.assertTrue(slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum()>before,
+                        "Real guardian harm creates actual owned armor wear rather than a supplied repair target");
+                var worn=new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack>(net.minecraft.world.entity.EquipmentSlot.class);
+                for(var slot:slots)worn.put(slot,actor.getItemBySlot(slot).copy());
+                MonarchAuthorityTrials.abandon(actor);var returned=(HunterEntity)helper.getLevel().getEntity(probe.body);
+                helper.assertTrue(returned!=null,"The original actually wounded body returns");probe.actor=returned;
+                for(var slot:slots)helper.assertTrue(net.minecraft.world.item.ItemStack.matches(worn.get(slot),returned.getItemBySlot(slot)),
+                        "Return preserves the native combat wear and original owned token in "+slot);
+                helper.assertTrue(!MonarchAuthorityTrials.partialQualified(returned),"Armor wear alone grants no Authority award");
+                probe.close();helper.succeed();
+            }catch(Throwable failure){probe.close();throw failure;}
+        });
+    }
     @GameTest(template="empty",batch="monarch_solo_support_reserve",timeoutTicks=40)
     public static void healthyNativeSupportReservesTrialCostButWoundedDefenseWins(GameTestHelper helper){
         var probe=new SoloProbe(helper,"creation",false,"support_reserve");

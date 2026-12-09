@@ -28,17 +28,7 @@ public final class MonarchCommands {
                 .then(Commands.literal("status").executes(c -> status(c.getSource())))
                 .then(Commands.literal("roster").executes(c -> roster(c.getSource())))
                 .then(Commands.literal("inspect").executes(c -> inspect(c.getSource())))
-                .then(Commands.literal("identity").executes(c->identity(c.getSource(),null))
-                        .then(Commands.literal("status").executes(c->identity(c.getSource(),null)))
-                        .then(Commands.literal("conceal").executes(c->identity(c.getSource(),false)))
-                        .then(Commands.literal("reveal").executes(c->identity(c.getSource(),true)))
-                        .then(Commands.literal("npc").requires(s->s.hasPermission(2))
-                                .then(Commands.argument("hunter",EntityArgument.entity())
-                                        .then(Commands.literal("status").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),null)))
-                                        .then(Commands.literal("conceal").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),false)))
-                                        .then(Commands.literal("reveal").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),true)))
-                                        .then(Commands.literal("automatic").executes(c->npcAutomatic(c.getSource(),EntityArgument.getEntity(c,"hunter")))))))
-                )
+                .then(identityCommands())
                 .then(Commands.literal("development").executes(c -> development(c.getSource())))
                 .then(Commands.literal("army").executes(c -> army(c.getSource()))
                         .then(Commands.literal("formation").then(Commands.argument("formation", StringArgumentType.word())
@@ -134,6 +124,18 @@ public final class MonarchCommands {
         return 1;
     }
 
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> identityCommands(){
+        var selected=Commands.argument("hunter",EntityArgument.entity());
+        selected.then(Commands.literal("status").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),null)));
+        selected.then(Commands.literal("conceal").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),false)));
+        selected.then(Commands.literal("reveal").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),true)));
+        selected.then(Commands.literal("automatic").executes(c->npcAutomatic(c.getSource(),EntityArgument.getEntity(c,"hunter"))));
+        return Commands.literal("identity").executes(c->identity(c.getSource(),null))
+                .then(Commands.literal("status").executes(c->identity(c.getSource(),null)))
+                .then(Commands.literal("conceal").executes(c->identity(c.getSource(),false)))
+                .then(Commands.literal("reveal").executes(c->identity(c.getSource(),true)))
+                .then(Commands.literal("npc").requires(source->source.hasPermission(2)).then(selected));
+    }
     private static int identity(CommandSourceStack source,Boolean reveal)throws CommandSyntaxException {
         var player=source.getPlayerOrException();
         if(reveal!=null){var denial=MonarchDisclosure.choose(player,reveal,true);

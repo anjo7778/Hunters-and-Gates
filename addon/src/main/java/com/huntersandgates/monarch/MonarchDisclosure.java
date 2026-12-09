@@ -70,6 +70,9 @@ public final class MonarchDisclosure {
         return next.knows(id,witness);
     }
     public static String inspect(ServerPlayer observer,LivingEntity actor){
+        if(observer==null||actor==null||observer.level()!=actor.level()||!observer.isAlive()||!actor.isAlive()
+                ||observer.isSpectator()||actor.isSpectator()||actor.isInvisible()||observer.distanceToSqr(actor)>12*12
+                ||!PowerCombat.hasLoadedLineOfSight(observer,actor))return UNDISCLOSED;
         observe(observer,actor);
         var id=identity(actor).orElse(null);
         if(id==null||!known(actor.getServer(),holder(observer),id.holder(),id.monarch()))return UNDISCLOSED;

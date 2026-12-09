@@ -1077,9 +1077,9 @@ public final class PowerSettingsScreen extends Screen {
         MonarchIdentityRow(){
             super("Your Monarch identity");
             boolean connected=minecraft!=null&&minecraft.getConnection()!=null;
-            button("Conceal identity","Suppress public identity disclosure; previous witnesses remember",()->request("conceal"),connected);
-            button("Reveal identity","Declare your earned identity to nearby visible witnesses",()->request("reveal"),connected);
-            button("Check status","Read your private disclosure status from the server",()->request("status"),connected);
+            button("Conceal","Suppress public identity disclosure; previous witnesses remember",()->request("conceal"),connected);
+            button("Reveal","Declare your earned identity to nearby visible witnesses",()->request("reveal"),connected);
+            button("Status","Read your private disclosure status from the server",()->request("status"),connected);
         }
         private void request(String choice){
             if(minecraft!=null&&minecraft.getConnection()!=null)minecraft.getConnection().sendCommand("huntermonarch identity "+choice);

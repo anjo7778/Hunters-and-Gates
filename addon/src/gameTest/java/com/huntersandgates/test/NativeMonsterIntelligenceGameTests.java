@@ -1055,6 +1055,12 @@ public final class NativeMonsterIntelligenceGameTests {
                     facts.put("observer", "health=" + observer.getHealth() + " alive=" + observer.isAlive()
                             + " removed=" + observer.isRemoved() + " position=" + observer.position()
                             + " velocity=" + observer.getDeltaMovement() + " controlled=" + PowerOperations.movementControlled(observer));
+                    var damage=observer.getLastDamageSource();
+                    var attacker=damage==null?null:damage.getEntity();
+                    var direct=damage==null?null:damage.getDirectEntity();
+                    facts.put("last_damage",damage==null?"none":"kind="+damage.getMsgId()
+                            +" attacker="+(attacker==null?"none":attacker.getType()+"/"+attacker.getUUID()+"/"+attacker.position())
+                            +" direct="+(direct==null?"none":direct.getType()+"/"+direct.getUUID()+"/"+direct.position()));
                     facts.put("navigation", MonsterIntelligenceRuntime.movementDiagnostics(observer));
                     facts.put("decision", "tick=" + MonsterIntelligenceRuntime.lastDecisionTick(observer)
                             + " value=" + MonsterIntelligenceRuntime.lastDecision(observer));

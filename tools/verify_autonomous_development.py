@@ -33,11 +33,33 @@ REGRESSION_NATIVE = (
     "largeincidentretainslaternativeclaimsacrossreload",
     "overlappingdamageretainsonependingclaimandallowslaterdamage",
 )
+GROWTH_NATIVE = (
+    "constructionyardskeeplegacygeometryandregionalbindings",
+    "appendeddistrictspersistwithoutchangingfrozengenerationorgrantingcompletion",
+    "districtownershipcollisionandactualblueprintboundsremainstrict",
+    "nativeroadproofandoccupiedlandgatetheexactunfundedreservation",
+    "closedcatalogverifieseverynativeconstructionrecipewithoutcreatingstock",
+    "completefiniterecipepathsrejectmissingmodifiedandblockedinputs",
+    "concreteusesfinitecisternpowderandsavedoriginalsuppliercustody",
+    "constructionglassusesrealnativefurnacetimeandfinitefuel",
+    "originaldoorupperrepairfeedsfinitenativefurnacewithitslowerhalfintact",
+    "civilianownerpaysoriginalhomewallandlockerwithactualcarriedmaterials",
+    "changeddeedreturnsoriginalunpaidrepaircargowithouttouchingforeignownerblocks",
+    "privatebedmutationretainsnativematerialandchargesnolaboracrossstrictsave",
+    "fundednativerepairdeathpublishesonlyitsactuallyrolledbackmaterial",
+    "originalannexroadrequiresnativeproofactualcargoandsamecountryrepairinvoice",
+    "actualrecipeshortagebuysonlyitsfiniteinputandrejectsstalequotes",
+    "existingpublicfreightcarriesoneexactrawinputparcelandcannotunloadearly",
+    "commissionedgrowthlotrequiresitssavedroadandrealoriginalresidentarrival",
+    "nativeroaddismountretainstheoriginalbodybeforeitssavedgrowthwalkingleg",
+    "nativehunterroadtransferkeepsitsoriginalprofilejourneybodyandcarrieditems",
+)
 NATIVE_GROUPS = {
     "new_native": NEW_NATIVE,
+    "growth_native": GROWTH_NATIVE,
     "regression_native": REGRESSION_NATIVE,
-    "optional_absence": NEW_NATIVE[:3],
-    "combined_native": NEW_NATIVE + REGRESSION_NATIVE,
+    "optional_absence": NEW_NATIVE[:3] + GROWTH_NATIVE[:3],
+    "combined_native": NEW_NATIVE + GROWTH_NATIVE + REGRESSION_NATIVE,
 }
 JVM_REQUIRED = {
     "CityDevelopmentSitesStateTest": (
@@ -66,6 +88,34 @@ JVM_REQUIRED = {
         "changedPropertyHoldsExistingEscrowAndCannotOverwritePermissions",
         "malformedHouseholdEscrowIdentityAndPrematureCommissioningAreRejected",
         "residentialUtilityObservationRequiresTheNewCommissionedReceipt",
+    ),
+    "CityGrowthStateTest": (
+        "canonicalOrdinalsPreserveTheOriginalPopulatedHouseAndRejectForeignSources",
+        "growthProofsBindProjectAndDeedWhileLegacyEncodingStaysOptional",
+        "eightCombinedShopAndHouseExtensionsAreOnePerSiteBudgetAcrossReload",
+        "twoTenantMovesRebaseOnlyTheKnownGuestDepartureAcrossSave",
+        "anExternalOriginVersionChangeStillHoldsTheRemainingOriginalFamily",
+    ),
+    "CityConstructionWorkStateTest": (
+        "eachInterruptedMaterialStageSurvivesWithTheSameOwnerAndNoAccountChange",
+        "receiptCannotChangeProjectSupplierBatchCursorOrIdentity",
+        "idleWaterOwnershipRetainsNoPhantomProductAndLegacySavesHaveNoExtension",
+        "originalRepairReceiptCannotTurnIntoAnotherRecordedBlockOrAnotherJob",
+        "everyPaidBlueprintMaterialHasBoundedIntakeAndFreightWithoutOpenCatalogFallback",
+    ),
+    "CityPropertyRepairFundingTest": (
+        "actualOwnerInvoiceIsHeldAcrossCallbackSaveAndPaidToOriginalSupplierOnlyOnce",
+        "deedChangeRefundsOriginalPayerAndRestoresTheSameActualCargo",
+        "interruptedWriteConsumesOneRealMaterialWithoutInventingLaborOrRefundingAnItem",
+        "playerOwnershipDeathRentalAndMissingFundsNeverDebitAConvenientTreasury",
+        "callbackOverflowRetainsReservedMoneyAndActualRollbackCargoUntilOriginalRefundFits",
+        "malformedInvoiceDuplicateCustodyAndWrongSupplierAreRejectedByTheOriginalCodec",
+        "roadInvoiceUsesItsOriginalCountryAndCannotBecomePrivateMoney",
+    ),
+    "com.huntersandgates.transport.service.GrowthWalkingStateTest": (
+        "elapsedTimeAndAFullObservedEstimateCannotFinishAnExpansionWalk",
+        "emergencyCopiesKeepNativeArrivalAndClosuresKeepTheOriginalTicket",
+        "expansionLinkCannotMasqueradeAsFreightVehicleOrPaidService",
     ),
 }
 SOURCE_PATHS = (
@@ -130,7 +180,7 @@ def verify(group: str, results: Path) -> dict:
         identities = [(case.get("classname"), case.get("name")) for case in cases]
         require(len(identities) == len(set(identities)), "Duplicate JVM testcase identities")
         for suite, expected in JVM_REQUIRED.items():
-            qualified = "com.huntersandgates.citylife." + suite
+            qualified = suite if "." in suite else "com.huntersandgates.citylife." + suite
             selected = [case.get("name", "").removesuffix("()") for case in cases if case.get("classname") == qualified]
             require(len(selected) == len(expected) and set(selected) == set(expected),
                     f"Missing or unexpected cases in {suite}: {selected}")

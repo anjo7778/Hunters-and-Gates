@@ -41,6 +41,9 @@ public final class TransportState {
             if (roadEdges.size() > 512 || new LinkedHashSet<>(roadEdges).size() != roadEdges.size())
                 throw new IllegalArgumentException("Invalid road references");
             roadEdges.forEach(TransportState::identifier);
+            if(growthWalkId(id)&&(mode!=Mode.WALK||fare!=0||distance>192
+                    ||roadEdges.isEmpty()||!roadEdges.getFirst().matches("growth/[0-9a-f]{64}")))
+                throw new IllegalArgumentException("Invalid expansion walking link");
             if(MedicalPickup.privateRoute(id)||MedicalPickup.endpoint(origin)||MedicalPickup.endpoint(destination)){
                 if(!MedicalPickup.validRouteId(id)||MedicalPickup.endpoint(origin)==MedicalPickup.endpoint(destination)
                         ||MedicalPickup.parse(MedicalPickup.endpoint(origin)?origin:destination)==null
@@ -52,6 +55,8 @@ public final class TransportState {
             return new Route(id, origin, destination, mode, country, distance, fare, duration, interval, next, proof, roadEdges);
         }
     }
+    private static boolean growthWalkId(String id){return id.startsWith("road/growth-walk/")||id.startsWith("rescue/road/growth-walk/");}
+    public static boolean growthWalk(Route route){return route!=null&&growthWalkId(route.id());}
     public static final String MEDICAL_DISPATCH="medical_dispatch_v1";
     public static final String STAFFED_DISPATCH="medical_dispatch_v2/";
     public static String medicalCrewManifest(UUID clinician){
@@ -419,6 +424,9 @@ public final class TransportState {
                     trip.refundable, null, false, -1)); changed(); return;
         }
         if (cycle < trip.departureCycle) return;
+        // A new lot's saved pedestrian link is an observed native journey.
+        // Unloaded residents cannot finish this last leg from an estimate.
+        if(growthWalk(route)){holdObserved(id,cycle);return;}
         long elapsed = Math.min(route.duration, trip.elapsed + Math.min(10_000, cycle - Math.max(trip.lastCycle, trip.departureCycle)));
         if (elapsed >= route.duration) completeLeg(trip, route, cycle);
         else { trips.put(id, copy(trip, trip.leg, Status.TRAVELLING, trip.departureCycle, cycle, elapsed, trip.refundable, null, false, -1)); changed(); }
@@ -560,7 +568,7 @@ public final class TransportState {
         if(trip==null||!trip.actor.equals(actor)||trip.terminal()||trip.materialized||route==null||route.mode!=Mode.WALK
                 ||elapsed<0||now<trip.lastCycle||now<trip.departureCycle||!available(route))return false;
         long next=Math.clamp(elapsed,trip.elapsed,Math.max(0,route.duration-1));
-        if(next==trip.elapsed&&now==trip.lastCycle)return true;
+        if(next==trip.elapsed&&now==trip.lastCycle&&trip.status==Status.TRAVELLING)return true;
         trips.put(id,copy(trip,trip.leg,Status.TRAVELLING,trip.departureCycle,now,next,trip.refundable,null,false,-1));changed();return true;
     }
 

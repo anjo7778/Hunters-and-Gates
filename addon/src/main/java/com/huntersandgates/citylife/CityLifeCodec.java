@@ -31,6 +31,7 @@ public final class CityLifeCodec {
         root.addProperty("personCursor", s.personCursor); root.addProperty("incidentCursor", s.incidentCursor); root.addProperty("density", s.density);
         root.addProperty("businessCursor",s.businessCursor);
         if(s.developmentCursor!=0)root.addProperty("developmentCursor",s.developmentCursor);
+        if(s.cityGrowthCursor!=0)root.addProperty("cityGrowthCursor",s.cityGrowthCursor);
         root.addProperty("parcelCursor",s.parcelCursor);
         root.addProperty("hunterCursor",s.hunterCursor);
         root.add("properties", JSON.toJsonTree(s.properties.values())); root.add("civilians", JSON.toJsonTree(s.civilians.values()));
@@ -47,7 +48,9 @@ public final class CityLifeCodec {
                     .forEach(entry->ordered.add(entry.getKey(),entry.getValue()));
             block.add("properties",ordered);
         }
+        for(var repair:repairs){var row=repair.getAsJsonObject();if(row.get("repairEscrow").getAsLong()==0)row.remove("repairEscrow");}
         root.add("repairs",repairs);
+        if(!s.constructionWorks.isEmpty())root.add("constructionWorks",JSON.toJsonTree(s.constructionWorks.values()));
         if(s.development!=null)root.add("development",JSON.toJsonTree(s.development));
         if(s.housingDevelopment!=null)root.add("housingDevelopment",JSON.toJsonTree(s.housingDevelopment));
         if(!s.additionalDevelopments.isEmpty())root.add("additionalDevelopments",JSON.toJsonTree(s.additionalDevelopments.values()));
@@ -93,7 +96,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","additionalMunicipalOre","development","housingDevelopment","housing","additionalDevelopments","additionalHousing","developmentCursor"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","additionalMunicipalOre","development","housingDevelopment","housing","additionalDevelopments","additionalHousing","developmentCursor","constructionWorks","cityGrowthCursor"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -106,6 +109,7 @@ public final class CityLifeCodec {
         s.incidentCursor = integer(root, "incidentCursor", 0, CityLifeState.MAX_INCIDENTS);
         s.businessCursor=integer(root,"businessCursor",0,CityLifeState.MAX_BUSINESSES);
         s.developmentCursor=root.has("developmentCursor")?integer(root,"developmentCursor",0,CityLifeState.MAX_DEVELOPMENTS):0;
+        s.cityGrowthCursor=root.has("cityGrowthCursor")?integer(root,"cityGrowthCursor",0,CityLifeState.MAX_DEVELOPMENT_SITES-1):0;
         s.parcelCursor=integer(root,"parcelCursor",0,512);
         s.hunterCursor=integer(root,"hunterCursor",0,512);
         s.density = integer(root, "density", 0, 64);
@@ -183,7 +187,7 @@ public final class CityLifeCodec {
             put(s.trainingSessions,reservation.actor(),reservation);
         }
         for(JsonElement raw:array(root,"repairs",256)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn"),"id","facility","blocks","observedCycle","cursor","restored");
+            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","funding","roadTarget","repairEscrow","repairPayment"),"id","facility","blocks","observedCycle","cursor","restored");
             java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
             for(JsonElement value:array(row,"blocks",128)){
                 JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
@@ -193,6 +197,16 @@ public final class CityLifeCodec {
             RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK);
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
             job.bucketReturn=row.has("bucketReturn")&&flag(row,"bucketReturn");
+            job.repairEscrow=row.has("repairEscrow")?number(row,"repairEscrow",0,CityLifeState.MAX_MONEY):0;
+            if(row.has("funding")){
+                var funding=object(row.get("funding"));fields(funding,"owner","propertyVersion");
+                var owner=object(funding.get("owner"));fields(owner,"kind","id");
+                job.funding=new RepairFunding(new Owner(enumeration(owner,"kind",OwnerKind.class),uuid(owner,"id")),number(funding,"propertyVersion",0,Long.MAX_VALUE));
+            }
+            if(row.has("roadTarget")){
+                var road=object(row.get("roadTarget"));fields(road,"fingerprint","palette","country","city");
+                job.roadTarget=new RoadRepairTarget(text(road,"fingerprint",64,false),text(road,"palette",128,false),integer(road,"country",0,31),integer(road,"city",0,8));
+            }
             if(job.bucketReturn&&(job.work!=RepairWork.WATER_REFILL||!job.complete()))throw invalid();
             job.supportIndex=row.has("supportIndex")?integer(row,"supportIndex",-1,blocks.size()-1):-1;
             if(row.has("paidAhead"))for(var value:array(row,"paidAhead",128)){
@@ -207,6 +221,11 @@ public final class CityLifeCodec {
                 var cargo=object(row.get("repairCargo"));fields(cargo,"supplier","carrier","item","cursor");
                 job.repairCargo=new RepairCargo(text(cargo,"supplier",128,false),uuid(cargo,"carrier"),
                         text(cargo,"item",128,false),integer(cargo,"cursor",0,blocks.size()-1));
+            }
+            if(row.has("repairPayment")){
+                var payment=object(row.get("repairPayment"));fields(payment,"supplier","carrier","item","cursor");
+                job.repairPayment=new RepairCargo(text(payment,"supplier",128,false),uuid(payment,"carrier"),
+                        text(payment,"item",128,false),integer(payment,"cursor",0,blocks.size()-1));
             }
             put(s.repairs,job.id,job);
         }
@@ -291,8 +310,16 @@ public final class CityLifeCodec {
             put(s.additionalDevelopments,project.facility,project);
         }
         if(root.has("housing"))s.housing=housing(object(root.get("housing")));
-        if(root.has("additionalHousing"))for(var raw:array(root,"additionalHousing",CityLifeState.MAX_DEVELOPMENT_SITES)){
+        if(root.has("additionalHousing"))for(var raw:array(root,"additionalHousing",CityLifeState.MAX_HOUSING_RESERVATIONS)){
             var h=housing(object(raw));put(s.additionalHousing,h.facility,h);
+        }
+        if(root.has("constructionWorks"))for(var raw:array(root,"constructionWorks",CityLifeState.MAX_DEVELOPMENT_SITES)){
+            var row=object(raw);optionalFields(row,Set.of("worker","repairJob"),"supplier","waterOwned","target","product","openedCycle","workIndex","phase");
+            var work=new ConstructionWork(text(row,"supplier",128,false));
+            work.waterOwned=flag(row,"waterOwned");work.target=text(row,"target",128,true);work.product=text(row,"product",128,true);
+            work.openedCycle=number(row,"openedCycle",-1,Long.MAX_VALUE);work.workIndex=integer(row,"workIndex",-1,DevelopmentPolicy.MAX_STEPS-1);
+            work.worker=optionalUuid(row,"worker");work.repairJob=optionalUuid(row,"repairJob");work.phase=enumeration(row,"phase",ConstructionWork.Phase.class);
+            put(s.constructionWorks,work.supplier,work);
         }
         validate(s); return s;
     }
@@ -302,22 +329,22 @@ public final class CityLifeCodec {
         row.add("contributions",contributions);return row;
     }
     private static HousingReservation housing(JsonObject row){
-            fields(row,"household","origin","facility","originVersion","openedCycle","price","members","contributions","purchased","occupied","deedVersion","occupancyCycle");
+            optionalFields(row,Set.of("reservationFingerprint"),"household","origin","facility","originVersion","openedCycle","price","members","contributions","purchased","occupied","deedVersion","occupancyCycle");
             var members=new ArrayList<UUID>();for(var member:array(row,"members",4))members.add(UUID.fromString(member.getAsString()));
             var contributions=new LinkedHashMap<UUID,Long>();for(var raw:array(row,"contributions",4)){
                 var entry=object(raw);fields(entry,"member","amount");put(contributions,uuid(entry,"member"),number(entry,"amount",1,CityLifeState.price("HOUSE")));
             }
             var h=new HousingReservation(uuid(row,"household"),text(row,"origin",128,false),text(row,"facility",128,false),
-                    number(row,"originVersion",0,Long.MAX_VALUE),number(row,"openedCycle",0,Long.MAX_VALUE),members,contributions);
+                    number(row,"originVersion",0,Long.MAX_VALUE),number(row,"openedCycle",0,Long.MAX_VALUE),members,contributions,row.has("reservationFingerprint")?text(row,"reservationFingerprint",64,false):null);
             if(number(row,"price",h.price,h.price)!=h.price)throw invalid();
             h.purchased=flag(row,"purchased");h.occupied=flag(row,"occupied");h.deedVersion=number(row,"deedVersion",-1,Long.MAX_VALUE);h.occupancyCycle=number(row,"occupancyCycle",-1,Long.MAX_VALUE);return h;
     }
     private static DevelopmentProject development(JsonObject row,boolean housing){
-        optionalFields(row,Set.of("worker","repairIndex","cargoReturn","demandHousehold"),"facility","supplier","anchor","observedSales","openedCycle","steps","cursor","cargoCount","escrow","lastBuildTick","cargoItem","commissioned");
+        optionalFields(row,Set.of("worker","repairIndex","cargoReturn","demandHousehold","reservationFingerprint"),"facility","supplier","anchor","observedSales","openedCycle","steps","cursor","cargoCount","escrow","lastBuildTick","cargoItem","commissioned");
         var household=optionalUuid(row,"demandHousehold");if(housing!=(household!=null))throw invalid();
         var project=new DevelopmentProject(text(row,"facility",128,false),text(row,"supplier",128,false),text(row,"anchor",128,false),
                 number(row,"observedSales",housing?0:DevelopmentPolicy.SALES_THRESHOLD,housing?0:CityLifeState.MAX_MONEY),
-                number(row,"openedCycle",0,Long.MAX_VALUE),integer(row,"steps",1,DevelopmentPolicy.MAX_STEPS),household);
+                number(row,"openedCycle",0,Long.MAX_VALUE),integer(row,"steps",1,DevelopmentPolicy.MAX_STEPS),household,row.has("reservationFingerprint")?text(row,"reservationFingerprint",64,false):null);
         project.cursor=integer(row,"cursor",0,project.steps);project.repairIndex=row.has("repairIndex")?integer(row,"repairIndex",-1,Math.max(-1,project.cursor-1)):-1;project.cargoCount=integer(row,"cargoCount",0,DevelopmentPolicy.MAX_CARGO);
         project.escrow=number(row,"escrow",0,DevelopmentPolicy.commitment(project.steps,housing));project.lastBuildTick=number(row,"lastBuildTick",-1,Long.MAX_VALUE);
         project.cargoItem=text(row,"cargoItem",128,true);project.worker=optionalUuid(row,"worker");project.commissioned=flag(row,"commissioned");project.cargoReturn=row.has("cargoReturn")&&flag(row,"cargoReturn");return project;
@@ -375,39 +402,67 @@ public final class CityLifeCodec {
         }
         Set<UUID> repairCrew=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
-            if(!s.properties.containsKey(job.facility))throw invalid();
+            var property=s.property(job.facility);
+            if(property==null||job.repairEscrow<0||job.repairEscrow>CityLifeState.MAX_MONEY
+                    ||job.repairEscrow>0&&job.funding==null&&job.roadTarget==null
+                    ||job.funding!=null&&job.roadTarget!=null)throw invalid();
+            if(job.funding!=null&&(job.work!=RepairWork.RESTORE_BLOCK||job.funding.propertyVersion()>property.version
+                    ||s.development(job.facility)==null||!s.development(job.facility).commissioned
+                    ||job.funding.owner().kind()==OwnerKind.PLAYER&&job.repairEscrow>0
+                    ||job.funding.owner().kind()==OwnerKind.CIVILIAN&&!s.civilians.containsKey(job.funding.owner().id())
+                    ||job.funding.owner().kind()==OwnerKind.PUBLIC&&!job.funding.owner().equals(Owner.publicOwner(property.country))))throw invalid();
+            if(job.roadTarget!=null&&(!property.kind.equals("WORKSHOP")||s.business(property.id)==null
+                    ||job.roadTarget.country()!=property.country||job.roadTarget.city()!=property.city
+                    ||job.work!=RepairWork.RESTORE_BLOCK||job.bucketReturn||job.supportState()))throw invalid();
+            if(job.repairPayment!=null&&(job.repairEscrow==0||job.repairCargo!=null))throw invalid();
+            if(job.repairEscrow>0){
+                var payment=job.repairPayment!=null?job.repairPayment:job.repairCargo;
+                var supplier=payment==null?null:s.property(payment.supplier());
+                if(payment==null||supplier==null||!supplier.kind.equals("WORKSHOP")||s.business(supplier.id)==null
+                        ||supplier.country!=property.country||supplier.city!=property.city
+                        ||!supplier.id.equals("f/"+supplier.country+"/"+supplier.city+"/workshop/0")
+                        ||!s.civilians.containsKey(payment.carrier())||payment.cursor()!=job.workIndex()
+                        ||!payment.item().equals(CityPropertyRepairFunding.itemFor(job,job.blocks.get(payment.cursor()).block()))
+                        ||CityPropertyRepairFunding.invoice(payment.item())<=0
+                        ||job.repairEscrow!=CityPropertyRepairFunding.invoice(payment.item())
+                        ||job.work!=RepairWork.RESTORE_BLOCK||job.bucketReturn)throw invalid();
+            }
             if(job.bucketReturn&&!s.property(job.facility).kind.equals("GOVERNMENT"))throw invalid();
             if(job.repairWorker!=null&&(job.complete()&&!job.bucketReturn||!s.civilians.containsKey(job.repairWorker)||!repairCrew.add(job.repairWorker)))throw invalid();
         }
         Set<UUID> materialCarriers=new HashSet<>();
         for(RepairJob job:s.repairs.values())if(job.repairCargo!=null){
             var cargo=job.repairCargo;var source=s.property(cargo.supplier());var destination=s.property(job.facility);
-            boolean storage=RepairMaterialPolicy.reserveCargoItem(cargo.item());
+            boolean storage=job.funding==null&&job.roadTarget==null&&RepairMaterialPolicy.reserveCargoItem(cargo.item());
             if(source==null||(storage?!RepairMaterialPolicy.reserveDonorKind(source.kind)||!destination.kind.equals("WORKSHOP")
                     ||job.work!=RepairWork.RESTORE_BLOCK||job.blocks.size()!=1||cargo.cursor()!=0
                     ||!job.blocks.getFirst().block().equals("minecraft:barrel")||job.bucketReturn||job.supportState()
                     ||RepairMaterialPolicy.timberReserveItem(cargo.item())&&source.kind.equals("SUPERMARKET")
                     :!source.kind.equals("WORKSHOP")||s.business(source.id)==null)
                     ||source.country!=destination.country||source.city!=destination.city
-                    ||source.id.equals(destination.id)||!s.civilians.containsKey(cargo.carrier())
+                    ||source.id.equals(destination.id)&&job.roadTarget==null||!s.civilians.containsKey(cargo.carrier())
                     ||cargo.cursor()>job.cursor&&cargo.cursor()!=job.supportIndex||cargo.cursor()>=job.blocks.size()
                     ||job.paidAhead.contains(cargo.cursor())
-                    ||!storage&&!cargo.item().equals(job.bucketReturn?"minecraft:bucket":job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":RepairMaterialPolicy.itemFor(job.blocks.get(cargo.cursor()).block()))
+                    ||!storage&&!cargo.item().equals(job.bucketReturn?"minecraft:bucket":job.work==RepairWork.WATER_REFILL?"minecraft:water_bucket":CityPropertyRepairFunding.itemFor(job,job.blocks.get(cargo.cursor()).block()))
                     ||!materialCarriers.add(cargo.carrier())
                     ||job.repairWorker!=null&&!job.repairWorker.equals(cargo.carrier())
                     ||repairCrew.contains(cargo.carrier())&&!cargo.carrier().equals(job.repairWorker))throw invalid();
         }
-        if(s.developmentCursor<0||s.developmentCursor>CityLifeState.MAX_DEVELOPMENTS
+        if(s.cityGrowthCursor<0||s.cityGrowthCursor>=CityLifeState.MAX_DEVELOPMENT_SITES
+                ||s.developmentCursor<0||s.developmentCursor>CityLifeState.MAX_DEVELOPMENTS
                 ||s.developments().size()>CityLifeState.MAX_DEVELOPMENTS
-                ||s.housingReservations().size()>CityLifeState.MAX_DEVELOPMENT_SITES
+                ||s.housingReservations().size()>CityLifeState.MAX_HOUSING_RESERVATIONS
                 ||s.development!=null&&s.development.housing()||s.housingDevelopment!=null&&!s.housingDevelopment.housing()
                 ||s.additionalDevelopments.values().stream().anyMatch(p->p.housing()?s.housingDevelopment==null:s.development==null)
                 ||!s.additionalHousing.isEmpty()&&s.housing==null)throw invalid();
         Set<UUID> developmentWorkers=new HashSet<>();Set<String> developmentFacilities=new HashSet<>();
+        Map<String,Integer> growthCounts=new LinkedHashMap<>();
         for(var project:s.developments()){var supplier=s.property(project.supplier);var anchor=s.property(project.anchor);
             if(!developmentFacilities.add(project.facility)||supplier==null||!supplier.kind.equals("WORKSHOP")||s.business(supplier.id)==null||anchor==null
                     ||anchor.country!=supplier.country||anchor.city!=supplier.city
-                    ||!project.facility.equals("f/"+supplier.country+"/"+supplier.city+(project.housing()?"/house/0":"/shop/0"))
+                    ||!DevelopmentSiteIdentity.matches(project.facility,project.housing(),supplier.country,supplier.city)
+                    ||!DevelopmentSiteIdentity.reservation(project.facility,project.reservationFingerprint)
+                    ||project.reservationFingerprint!=null&&!supplier.id.equals("f/"+supplier.country+"/"+supplier.city+"/workshop/0")
                     ||project.cargoReturn&&(project.cargoCount==0||project.repairIndex<0)
                     ||project.cargoCount>project.steps-project.cursor+(project.repairIndex>=0?1:0)||project.cargoItem.isEmpty()!=(project.cargoCount==0)||project.cargoCount>0&&(DevelopmentPolicy.price(project.cargoItem)<=0||project.worker==null)
                     ||project.worker!=null&&(!s.civilians.containsKey(project.worker)||repairCrew.contains(project.worker)||materialCarriers.contains(project.worker)||!developmentWorkers.add(project.worker))
@@ -416,11 +471,12 @@ public final class CityLifeCodec {
                     ||s.property(project.facility)==null||(!project.housing()&&s.business(project.facility)==null)
                     ||!s.property(project.facility).kind.equals(project.housing()?"HOUSE":"SHOP")
                     ||s.property(project.facility).country!=supplier.country||s.property(project.facility).city!=supplier.city))throw invalid();
+            if(project.reservationFingerprint!=null&&growthCounts.merge(supplier.country+":"+supplier.city,1,Integer::sum)>DevelopmentSiteIdentity.ADDITIONAL_LOTS_PER_SITE)throw invalid();
             if(!project.commissioned&&s.property(project.facility)!=null)throw invalid();
             if(project.housing()){
                 var reservation=s.housing(project.facility);
                 if(reservation==null||!s.commissionedDevelopment(supplier.country,supplier.city)
-                        ||!project.demandHousehold.equals(reservation.household)||project.commissioned!=reservation.purchased)throw invalid();
+                        ||!project.demandHousehold.equals(reservation.household)||!java.util.Objects.equals(project.reservationFingerprint,reservation.reservationFingerprint)||project.commissioned!=reservation.purchased)throw invalid();
             }
         }
         var housingFacilities=new HashSet<String>();var housingHouseholds=new HashSet<UUID>();var housingMembers=new HashSet<UUID>();
@@ -428,7 +484,8 @@ public final class CityLifeCodec {
             var family=s.households.get(h.household);var origin=s.property(h.origin);var destination=s.property(h.facility);var project=s.development(h.facility);
             if(!housingFacilities.add(h.facility)||!housingHouseholds.add(h.household)||h.members.stream().anyMatch(id->!housingMembers.add(id))
                     ||family==null||origin==null||!origin.kind.equals("APARTMENT")||h.originVersion>origin.version
-                    ||!s.commissionedDevelopment(origin.country,origin.city)||!h.facility.equals("f/"+origin.country+"/"+origin.city+"/house/0")
+                    ||!s.commissionedDevelopment(origin.country,origin.city)||!DevelopmentSiteIdentity.matches(h.facility,true,origin.country,origin.city)
+                    ||!DevelopmentSiteIdentity.reservation(h.facility,h.reservationFingerprint)
                     ||project!=null&&(!project.housing()||s.property(project.supplier).country!=origin.country||s.property(project.supplier).city!=origin.city)
                     ||!family.members().equals(h.members)||!family.home().equals(h.occupied?h.facility:h.origin)
                     ||h.occupied&&!h.purchased||h.occupied!=(h.occupancyCycle>=0)||h.occupancyCycle>=0&&h.occupancyCycle<h.openedCycle
@@ -444,10 +501,33 @@ public final class CityLifeCodec {
         var utilityKinds=new LinkedHashMap<String,Set<String>>();
         for(String id:utilityIds){
             var p=s.property(id);var kinds=utilityKinds.computeIfAbsent(p.country+":"+p.city,key->new HashSet<>());
-            if(!kinds.add(p.kind)||p.kind.equals("HOUSE")&&!s.housingObservation(id)
+            if(!kinds.add(s.utilityObservationKind(p))||p.kind.equals("HOUSE")&&!s.housingObservation(id)
                     ||kinds.size()>s.utilityObservationLimit(p.country,p.city))throw invalid();
         }
         if(utilityKinds.size()>CityLifeState.MAX_DEVELOPMENT_SITES)throw invalid();
+        if(s.constructionWorks.size()>CityLifeState.MAX_DEVELOPMENT_SITES)throw invalid();
+        for(var work:s.constructionWorks.values()){
+            var supplier=s.property(work.supplier);
+            if(supplier==null||!supplier.kind.equals("WORKSHOP")||s.business(supplier.id)==null
+                    ||!supplier.id.equals("f/"+supplier.country+"/"+supplier.city+"/workshop/0"))throw invalid();
+            if(work.phase==ConstructionWork.Phase.IDLE){
+                if(!work.target.isEmpty()||!work.product.isEmpty()||work.openedCycle!=-1||work.workIndex!=-1||work.worker!=null||work.repairJob!=null)throw invalid();
+            }else{
+                if(work.workIndex<0||!work.waterOwned||work.worker==null||!s.civilians.containsKey(work.worker)
+                        ||s.civilian(work.worker).country!=supplier.country||s.civilian(work.worker).city!=supplier.city
+                        ||!Set.of("minecraft:white_concrete","minecraft:gray_concrete","minecraft:yellow_concrete").contains(work.product))throw invalid();
+                if(work.repairJob==null){
+                    var project=s.development(work.target);
+                    if(project==null||!project.supplier.equals(work.supplier)||project.openedCycle!=work.openedCycle||work.workIndex>=project.steps)throw invalid();
+                }else{
+                    var job=s.repairs.get(work.repairJob);var property=job==null?null:s.property(job.facility);
+                    if(job==null||property==null||!job.facility.equals(work.target)||job.observedCycle!=work.openedCycle
+                            ||job.work!=RepairWork.RESTORE_BLOCK||work.workIndex>=job.blocks.size()
+                            ||property.country!=supplier.country||property.city!=supplier.city
+                            ||!work.product.equals(CityPropertyRepairFunding.itemFor(job,job.blocks.get(work.workIndex).block())))throw invalid();
+                }
+            }
+        }
         for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination)
                 ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility)
                 ||parcel.guildOwned()&&(!s.properties.get(parcel.destination).kind.equals("RESOURCE_DEPOT")

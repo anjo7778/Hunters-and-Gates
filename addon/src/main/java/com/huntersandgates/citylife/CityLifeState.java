@@ -20,8 +20,9 @@ public final class CityLifeState {
     public static final int MAX_INCIDENTS = 512;
     public static final int MAX_REPORTS = 1_024;
     public static final int MAX_DEVELOPMENT_SITES = 288;
-    public static final int MAX_DEVELOPMENTS = MAX_DEVELOPMENT_SITES * 2;
-    public static final int MAX_UTILITY_OBSERVATIONS = MAX_DEVELOPMENT_SITES * 5;
+    public static final int MAX_DEVELOPMENTS = MAX_DEVELOPMENT_SITES * (2 + DevelopmentSiteIdentity.ADDITIONAL_LOTS_PER_SITE);
+    public static final int MAX_HOUSING_RESERVATIONS = MAX_DEVELOPMENT_SITES * (1 + DevelopmentSiteIdentity.ADDITIONAL_LOTS_PER_SITE);
+    public static final int MAX_UTILITY_OBSERVATIONS = MAX_DEVELOPMENT_SITES * (5 + DevelopmentSiteIdentity.ADDITIONAL_LOTS_PER_SITE);
     public static final long MAX_MONEY = 1_000_000_000_000_000L;
     public static final Set<String> RESIDENTIAL = Set.of("APARTMENT", "HOUSE", "PENTHOUSE", "MANSION", "ISLAND_ESTATE");
     public static final Set<String> PURCHASABLE = Set.of("APARTMENT", "HOUSE", "PENTHOUSE", "MANSION", "ISLAND_ESTATE", "GARAGE", "HANGAR", "HELIPAD", "TRAINING_CENTER", "LABORATORY");
@@ -262,11 +263,39 @@ public final class CityLifeState {
     public record RepairCargo(String supplier,UUID carrier,String item,int cursor){
         public RepairCargo {
             key(supplier);Objects.requireNonNull(carrier);
-            if((RepairMaterialPolicy.price(item)<=0&&!"minecraft:bucket".equals(item)&&!RepairMaterialPolicy.reserveCargoItem(item))
+            if((CityPropertyRepairFunding.materialPrice(item)<=0&&!"minecraft:bucket".equals(item)&&!RepairMaterialPolicy.reserveCargoItem(item))
                     ||cursor<0||cursor>=128
-                    ||("minecraft:bucket".equals(item)||RepairMaterialPolicy.reserveCargoItem(item))&&cursor!=0)
+                    ||("minecraft:bucket".equals(item)||RepairMaterialPolicy.timberReserveItem(item))&&cursor!=0)
                 throw new IllegalArgumentException("Invalid repair cargo");
         }
+    }
+    /** The observed owner/version owns a private repair invoice even if the
+     * current deed later changes. Runtime authorization is rechecked before work. */
+    public record RepairFunding(Owner owner,long propertyVersion) {
+        public RepairFunding { Objects.requireNonNull(owner);nonnegative(propertyVersion); }
+    }
+    /** A road repair keeps the original surface proof, not a fabricated property. */
+    public record RoadRepairTarget(String fingerprint,String palette,int country,int city) {
+        public RoadRepairTarget {
+            if(fingerprint==null||!fingerprint.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Invalid original road identity");
+            palette=text(palette,128);geography(country,city);
+            if(!Set.of("legacy_concrete_half_steps_v2","roads_2_0_layered_half_steps_v1").contains(palette))
+                throw new IllegalArgumentException("Unsupported original road palette");
+        }
+    }
+    /** One physically processed concrete unit. This receipt owns only stock
+     * actually removed from its original workshop or its exact native work cell. */
+    public static final class ConstructionWork {
+        public enum Phase { IDLE, POWDER, BLOCK, COLLECTED }
+        final String supplier;
+        boolean waterOwned;
+        String target="",product="";
+        long openedCycle=-1;
+        UUID worker,repairJob;
+        int workIndex=-1;
+        Phase phase=Phase.IDLE;
+        ConstructionWork(String supplier){this.supplier=key(supplier);}
+        public String supplier(){return supplier;}public Phase phase(){return phase;}
     }
     public static final class RepairJob {
         final UUID id;
@@ -284,10 +313,14 @@ public final class CityLifeState {
         transient boolean writing;
         UUID repairWorker;
         RepairCargo repairCargo;
+        RepairCargo repairPayment;
         // One empty container physically produced by this completed refill.
         // Before pickup it remains in the original native worksite locker;
         // afterward the existing repairCargo holds it until actual return.
         boolean bucketReturn;
+        RepairFunding funding;
+        RoadRepairTarget roadTarget;
+        long repairEscrow;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work){
             this.id=Objects.requireNonNull(id);this.facility=key(facility);this.blocks=List.copyOf(blocks);nonnegative(cycle);observedCycle=cycle;
@@ -301,7 +334,11 @@ public final class CityLifeState {
         public boolean complete(){return cursor==blocks.size();}
         public UUID repairWorker(){return repairWorker;}
         public RepairCargo repairCargo(){return repairCargo;}
+        public RepairCargo repairPayment(){return repairPayment;}
         public boolean bucketReturn(){return bucketReturn;}
+        public RepairFunding funding(){return funding;}
+        public RoadRepairTarget roadTarget(){return roadTarget;}
+        public long repairEscrow(){return repairEscrow;}
         public RepairWork work(){return work;}
         public int supportIndex(){return supportIndex;}
         public Set<Integer> paidAhead(){return Set.copyOf(paidAhead);}
@@ -344,6 +381,7 @@ public final class CityLifeState {
         final String facility,supplier,anchor;
         final long observedSales,openedCycle;
         final UUID demandHousehold;
+        final String reservationFingerprint;
         final int steps;
         int cursor,cargoCount,repairIndex=-1;
         long escrow,lastBuildTick=-1;
@@ -354,7 +392,12 @@ public final class CityLifeState {
             this(facility,supplier,anchor,sales,cycle,steps,null);
         }
         DevelopmentProject(String facility,String supplier,String anchor,long sales,long cycle,int steps,UUID household){
+            this(facility,supplier,anchor,sales,cycle,steps,household,null);
+        }
+        DevelopmentProject(String facility,String supplier,String anchor,long sales,long cycle,int steps,UUID household,String reservationFingerprint){
             this.facility=key(facility);this.supplier=key(supplier);this.anchor=key(anchor);this.demandHousehold=household;
+            if(reservationFingerprint!=null&&!reservationFingerprint.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Invalid growth reservation proof");
+            this.reservationFingerprint=reservationFingerprint;
             if(facility.equals(supplier)||facility.equals(anchor)||sales>MAX_MONEY
                     ||(household==null?sales<DevelopmentPolicy.SALES_THRESHOLD:sales!=0))
                 throw new IllegalArgumentException("Invalid development demand or endpoints");
@@ -363,6 +406,7 @@ public final class CityLifeState {
         }
         public boolean housing(){return demandHousehold!=null;}
         public UUID demandHousehold(){return demandHousehold;}
+        public String reservationFingerprint(){return reservationFingerprint;}
         public String facility(){return facility;}public String supplier(){return supplier;}public String anchor(){return anchor;}
         public int cursor(){return cursor;}public int steps(){return steps;}public int repairIndex(){return repairIndex;}public long escrow(){return escrow;}
         public long observedSales(){return observedSales;}public UUID worker(){return worker;}public boolean commissioned(){return commissioned;}
@@ -373,16 +417,23 @@ public final class CityLifeState {
     public static final class HousingReservation {
         final UUID household;
         final String origin,facility;
-        final long originVersion,openedCycle,price;
+        final String reservationFingerprint;
+        long originVersion;
+        final long openedCycle,price;
         final List<UUID> members;
         final Map<UUID,Long> contributions;
         boolean purchased,occupied;
         long deedVersion=-1,occupancyCycle=-1;
         HousingReservation(UUID household,String origin,String facility,long originVersion,long cycle,List<UUID> members,Map<UUID,Long> contributions){
+            this(household,origin,facility,originVersion,cycle,members,contributions,null);
+        }
+        HousingReservation(UUID household,String origin,String facility,long originVersion,long cycle,List<UUID> members,Map<UUID,Long> contributions,String reservationFingerprint){
             this.household=Objects.requireNonNull(household);this.origin=key(origin);this.facility=key(facility);
+            if(!DevelopmentSiteIdentity.reservation(facility,reservationFingerprint))throw new IllegalArgumentException("Invalid housing reservation proof");
+            this.reservationFingerprint=reservationFingerprint;
             nonnegative(originVersion);nonnegative(cycle);this.originVersion=originVersion;this.openedCycle=cycle;this.price=CityLifeState.price("HOUSE");
             this.members=List.copyOf(members);this.contributions=new LinkedHashMap<>(contributions);
-            if(origin.equals(facility)||!facility.matches("f/[0-9]{1,2}/[0-9]/house/0")
+            if(origin.equals(facility)||!facility.matches("f/[0-9]{1,2}/[0-9]/house/(0|[2-9])")
                     ||members.isEmpty()||members.size()>4||Set.copyOf(members).size()!=members.size()
                     ||contributions.isEmpty()||contributions.size()>4||!members.containsAll(contributions.keySet()))throw new IllegalArgumentException("Invalid housing demand");
             long total=0;for(var entry:contributions.entrySet()){
@@ -502,6 +553,8 @@ public final class CityLifeState {
     int facilityCursor, personCursor, incidentCursor, businessCursor, parcelCursor, hunterCursor;
     int density = 24;
 
+    int cityGrowthCursor;
+    final LinkedHashMap<String,ConstructionWork> constructionWorks=new LinkedHashMap<>();
     public CityLifeState() {}
     public long changes() { return changes; }
     public String infrastructureFingerprint() { return infrastructureFingerprint; }
@@ -532,10 +585,16 @@ public final class CityLifeState {
         var source=property(project.supplier);var anchor=property(project.anchor);
         if(source==null||!source.kind.equals("WORKSHOP")||business(source.id)==null||anchor==null
                 ||anchor.country!=source.country||anchor.city!=source.city
-                ||!project.facility.equals("f/"+source.country+"/"+source.city+(project.housing()?"/house/0":"/shop/0")))return false;
+                ||!DevelopmentSiteIdentity.matches(project.facility,project.housing(),source.country,source.city)
+                ||!DevelopmentSiteIdentity.reservation(project.facility,project.reservationFingerprint)
+                ||project.reservationFingerprint!=null&&!source.id.equals("f/"+source.country+"/"+source.city+"/workshop/0"))return false;
+        if(project.reservationFingerprint!=null&&developments().stream().filter(p->p.reservationFingerprint!=null)
+                .filter(p->{var f=property(p.supplier);return f!=null&&f.country==source.country&&f.city==source.city;}).count()
+                >=DevelopmentSiteIdentity.ADDITIONAL_LOTS_PER_SITE)return false;
         if(project.housing()){
             var reservation=housing(project.facility);
             if(reservation==null||!project.demandHousehold.equals(reservation.household)
+                    ||!Objects.equals(project.reservationFingerprint,reservation.reservationFingerprint)
                     ||!commissionedDevelopment(source.country,source.city))return false;
             if(housingDevelopment==null)housingDevelopment=project;else additionalDevelopments.put(project.facility,project);
         }else if(development==null)development=project;else additionalDevelopments.put(project.facility,project);
@@ -581,14 +640,21 @@ public final class CityLifeState {
         return housingReservations().stream().filter(h->h.members.contains(member)).findFirst().orElse(null);
     }
     int utilityObservationLimit(){return MAX_UTILITY_OBSERVATIONS;}
-    int utilityObservationLimit(int country,int city){return housingObservation("f/"+country+"/"+city+"/house/0")?5:4;}
+    int utilityObservationLimit(int country,int city){
+        int original=housingObservation("f/"+country+"/"+city+"/house/0")?5:4;
+        return original+(int)developments().stream().filter(p->p.commissioned&&p.reservationFingerprint!=null)
+                .filter(p->{var f=property(p.facility);return f!=null&&f.country==country&&f.city==city;}).count();
+    }
+    boolean growthObservation(String id){var project=development(id);return project!=null&&project.commissioned
+            &&project.reservationFingerprint!=null&&DevelopmentSiteIdentity.reservation(id,project.reservationFingerprint);}
+    String utilityObservationKind(Property property){return growthObservation(property.id)?property.id:property.kind;}
     boolean housingObservation(String id){var project=development(id);return project!=null&&project.housing()&&project.commissioned;}
     private boolean utilityObservationAvailable(String facility){
         var target=property(facility);var ids=new LinkedHashSet<>(powerObservations.keySet());ids.addAll(waterObservations.keySet());ids.add(facility);
         if(ids.size()>MAX_UTILITY_OBSERVATIONS)return false;
         var local=ids.stream().map(this::property).filter(p->p!=null&&p.country==target.country&&p.city==target.city).toList();
         return local.size()<=utilityObservationLimit(target.country,target.city)
-                &&local.stream().map(p->p.kind).distinct().count()==local.size();
+                &&local.stream().map(this::utilityObservationKind).distinct().count()==local.size();
     }
 
     /** -1 means no retained physical observation, not an intact connection. */
@@ -720,26 +786,39 @@ public final class CityLifeState {
     /** Reserve existing household savings, without changing its current home,
      * members, location, deed or the public construction budget. */
     boolean reserveHousing(Household household,String facility,int country,int city,long cycle){
+        return reserveHousing(household,facility,country,city,cycle,null);
+    }
+    boolean housingPossible(Household household,String facility,int country,int city,String reservationFingerprint){
+        return housingContributions(household,facility,country,city,reservationFingerprint)!=null;
+    }
+    private Map<UUID,Long> housingContributions(Household household,String facility,int country,int city,String reservationFingerprint){
         if(reconstructionCommit||housing(facility)!=null||development(facility)!=null||!commissionedDevelopment(country,city)
-                ||housingReservations().size()>=MAX_DEVELOPMENT_SITES
-                ||household==null||properties.containsKey(facility)||!facility.equals("f/"+country+"/"+city+"/house/0")
-                ||!publicFunds.containsKey(country)||cycle<0||!household.equals(households.get(household.id())))return false;
+                ||housingReservations().size()>=MAX_HOUSING_RESERVATIONS
+                ||household==null||properties.containsKey(facility)||!DevelopmentSiteIdentity.matches(facility,true,country,city)
+                ||!DevelopmentSiteIdentity.reservation(facility,reservationFingerprint)
+                ||!publicFunds.containsKey(country)||!household.equals(households.get(household.id())))return null;
         if(housingReservations().stream().anyMatch(h->h.household.equals(household.id())
-                ||h.members.stream().anyMatch(household.members()::contains)))return false;
+                ||h.members.stream().anyMatch(household.members()::contains)))return null;
         var origin=properties.get(household.home());
         if(origin==null||!origin.kind.equals("APARTMENT")||origin.country!=country||origin.city!=city
                 ||origin.owner.kind()!=OwnerKind.CIVILIAN||household.members().contains(origin.owner.id())
                 ||origin.renter!=null||origin.version==Long.MAX_VALUE||!origin.guests.containsAll(household.members())
                 ||households.values().stream().filter(h->h.home().equals(origin.id)).count()<2
-                ||properties.values().stream().anyMatch(p->RESIDENTIAL.contains(p.kind)&&p.owner.kind()==OwnerKind.CIVILIAN&&household.members().contains(p.owner.id())))return false;
+                ||properties.values().stream().anyMatch(p->RESIDENTIAL.contains(p.kind)&&p.owner.kind()==OwnerKind.CIVILIAN&&household.members().contains(p.owner.id())))return null;
         var contributions=new LinkedHashMap<UUID,Long>();long remaining=price("HOUSE");
         for(UUID id:household.members().stream().sorted().toList()){
             var member=civilians.get(id);if(member==null||member.health<=0||!member.household.equals(household.id())
-                    ||!member.home.equals(origin.id)||member.country!=country||member.city!=city)return false;
+                    ||!member.home.equals(origin.id)||member.country!=country||member.city!=city)return null;
             long value=Math.min(remaining,Math.max(0,member.gold-100));if(value>0){contributions.put(id,value);remaining-=value;}
         }
-        if(remaining!=0)return false;
-        var demand=new HousingReservation(household.id(),origin.id,facility,origin.version,cycle,household.members(),contributions);
+        return remaining==0?Map.copyOf(contributions):null;
+    }
+    boolean reserveHousing(Household household,String facility,int country,int city,long cycle,String reservationFingerprint){
+        if(cycle<0)return false;
+        var contributions=housingContributions(household,facility,country,city,reservationFingerprint);
+        if(contributions==null)return false;
+        var origin=properties.get(household.home());
+        var demand=new HousingReservation(household.id(),origin.id,facility,origin.version,cycle,household.members(),contributions,reservationFingerprint);
         for(var contribution:contributions.entrySet())civilians.get(contribution.getKey()).gold-=contribution.getValue();
         if(housing==null)housing=demand;else additionalHousing.put(facility,demand);
         changed();return true;
@@ -784,7 +863,14 @@ public final class CityLifeState {
         }
         for(UUID id:family.members())civilians.get(id).home=property.id;
         households.put(family.id(),new Household(family.id(),property.id,family.members()));
-        origin.guests.removeAll(family.members());origin.version++;reservation.occupied=true;reservation.occupancyCycle=cycle;changed();return true;
+        // This known household departure changes the apartment's guest set.
+        // Preserve other already validated household applications on that same
+        // unchanged deed; unrelated owner/permission mutations remain holds.
+        var siblings=housingReservations().stream().filter(other->other!=reservation&&!other.occupied
+                &&other.origin.equals(origin.id)&&housingApplicantIntact(other)).toList();
+        origin.guests.removeAll(family.members());origin.version++;
+        for(var other:siblings)other.originVersion=origin.version;
+        reservation.occupied=true;reservation.occupancyCycle=cycle;changed();return true;
     }
 
     public boolean spendCivilian(UUID id, long amount) {
@@ -808,6 +894,7 @@ public final class CityLifeState {
         for (long balance : publicFunds.values()) total = Math.addExact(total, balance);
         for (Civilian c : civilians.values()) total = Math.addExact(total, c.gold);
         for (Business b : businesses.values()) total = Math.addExact(total, b.cash);
+        for(var job:repairs.values())total=Math.addExact(total,job.repairEscrow);
         for(var project:developments())total=Math.addExact(total,project.escrow);
         for(var reservation:housingReservations())total=Math.addExact(total,reservation.heldGold());
         return total;

@@ -97,7 +97,8 @@ public final class MunicipalWaterService {
                 &&MunicipalPowerService.commissioned(level,state,f)&&state.municipalWaterObservation(f.id())==1)
                 .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id))
                 .map(f->new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f.kind()))).toList();
-        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests,plan.powerFacilities(facility.site()).stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
+        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests,plan.powerFacilities(facility.site()).stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot),
+                plan.powerFacilities(facility.site()).stream().anyMatch(InfrastructurePlan.Facility::municipalExpansionLot));
         Status status;
         if(facility.kind()==FacilityKind.GOVERNMENT)status=capacity==0?Status.SOURCE_OFFLINE:Status.SOURCE_ONLINE;
         else if(!MunicipalPowerService.commissioned(level,state,facility)||state.municipalWaterObservation(id)<0)status=Status.CONNECTION_PENDING;

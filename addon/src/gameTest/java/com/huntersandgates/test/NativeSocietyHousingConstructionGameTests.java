@@ -104,7 +104,7 @@ public final class NativeSocietyHousingConstructionGameTests {
             h.assertTrue(CityLifeCodec.decode(CityLifeCodec.encode(f.state)).housing().purchased(),"Commissioned and not-yet-occupied ownership survives its save boundary");
         }h.succeed();
     }
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final NativeSocietyCityLifeGameTests.Fixture original;final ServerLevel level;final CityLifeState state;
         final InfrastructurePlan.Facility target,source,shop;final InfrastructureSavedData saved;final DevelopmentProject project;
         final Civilian worker;final Business company;final BarrelBlockEntity stock;final List<DevelopmentBlueprint.Step> steps;

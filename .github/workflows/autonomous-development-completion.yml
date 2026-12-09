@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [jvm, new_native, regression_native, optional_absence]
+        group: [jvm, new_native, growth_native, regression_native, optional_absence]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:

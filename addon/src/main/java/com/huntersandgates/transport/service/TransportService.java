@@ -59,9 +59,16 @@ public final class TransportService {
         var from = facilities.facility(origin).orElse(null); var to = facilities.facility(destination).orElse(null);
         if (from == null || to == null) return unavailable("Both stops must belong to the saved infrastructure plan.");
         if (!state.options().internationalTravel() && from.countryId() != to.countryId()) return unavailable("International public travel is currently closed by the world policy.");
-        ensureRoadServices(server.overworld(), state, from, to);
+        state.trimUnusedRoadServices();
+        var roadFrom=GrowthWalking.ensure(server.overworld(),state,facilities,from);
+        var roadTo=GrowthWalking.ensure(server.overworld(),state,facilities,to);
+        if(roadFrom==null||roadTo==null)return unavailable("The new lot's completed walking entrance is not available.");
+        ensureRoadServices(server.overworld(), state, roadFrom, roadTo);
         long cycle = clock(server);
-        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes);
+        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes,
+                r->!TransportState.growthWalk(r)||((from.municipalExpansionLot()&&(r.origin().equals(origin)||r.destination().equals(origin))
+                    ||to.municipalExpansionLot()&&(r.origin().equals(destination)||r.destination().equals(destination)))
+                    &&GrowthWalking.ready(server.overworld(),r)),TransportState.MAX_LEGS);
         if (routes.isEmpty()) return unavailable("No verified operational service connects those entrances yet.");
         long total = 0, arrival = cycle, departure = TransportState.departure(cycle, routes.getFirst().interval());
         for (Route route : routes) { total = Math.addExact(total, route.fare()); arrival = TransportState.departure(arrival, route.interval()) + route.duration(); }
@@ -455,6 +462,7 @@ public final class TransportService {
         if(trip==null||!trip.actor().equals(actor)||route==null||route.mode()!=Mode.WALK)return false;
         var destination=InfrastructureServer.facility(server.overworld(),route.destination()).orElse(null);
         if(destination==null||!InfrastructureServer.isReady(server.overworld(),destination.id()))return false;
+        if(TransportState.growthWalk(route)&&!GrowthWalking.ready(server.overworld(),route))return false;
         net.minecraft.world.entity.Entity entity=null;
         if(actor.kind()==ActorKind.PLAYER)entity=server.getPlayerList().getPlayer(actor.id());
         else if(actor.kind()==ActorKind.CIVILIAN){var candidate=server.overworld().getEntity(actor.id());if(candidate!=null&&candidate.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))entity=candidate;}
@@ -532,6 +540,7 @@ public final class TransportService {
     }
 
     public static RoadVehicleRoute.Path roadPath(ServerLevel level, Route route) {
+        if(TransportState.growthWalk(route))return null;
         var geometry = geometry(level); if (geometry == null) return null;
         var existing = geometry.paths.get(route.id()); if (existing != null) return existing;
         var from = InfrastructureServer.facility(level, route.origin()).orElse(null);
@@ -555,8 +564,8 @@ public final class TransportService {
     }
 
     private static void ensureRoadServices(ServerLevel level, TransportState state, InfrastructurePlan.Facility from, InfrastructurePlan.Facility to) {
+        if(from.id().equals(to.id()))return;
         var geometry = geometry(level); if (geometry == null) return;
-        state.trimUnusedRoadServices();
         var path = geometry.router.route(point(from), point(to), state.closedRoadEdges()).orElse(null);
         if (path == null || path.references().size() > 512) return;
         List<Mode> modes = new ArrayList<>(List.of(Mode.TAXI, Mode.FREIGHT_ROAD));

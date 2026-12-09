@@ -76,7 +76,7 @@ final class MunicipalWaterSupply {
                 ||CityRepairProcurement.alreadySupplied(level,state,demand)
                 ||MunicipalRepairSupply.storage(level,state,demand.facility())==null
                 ||!MunicipalRepairSelection.ready(level,demand.facility(),job)
-                ||!CityRepairProcurement.payable(state,demand.facility(),company,demand.item())
+                ||!CityRepairProcurement.payable(state,demand,company)
                 ||!worker.id.equals(job.repairWorker)||state.civilian(worker.id)!=worker
                 ||worker.job!=Job.ENGINEER||worker.health<16||worker.recoveryUntil>=0
                 ||worker.trip!=null||!worker.destination.isEmpty()||worker.routine!=Routine.WORKING

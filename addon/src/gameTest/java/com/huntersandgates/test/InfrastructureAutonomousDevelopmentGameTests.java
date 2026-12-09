@@ -23,6 +23,38 @@ public final class InfrastructureAutonomousDevelopmentGameTests {
     private InfrastructureAutonomousDevelopmentGameTests(){}
 
     @GameTest(template="empty",timeoutTicks=600)
+    public static void constructionYardsKeepLegacyGeometryAndRegionalBindings(GameTestHelper h){
+        var legacy=original().withAutonomousDevelopment();var fresh=legacy.withConstructionWorkshops();
+        h.assertTrue(!fresh.fingerprint().equals(legacy.fingerprint())
+                &&fresh.withConstructionWorkshops().fingerprint().equals(fresh.fingerprint())
+                &&fresh.repairSupplier().orElseThrow().id().equals(legacy.repairSupplier().orElseThrow().id())
+                &&fresh.regionalRecoveryDonors().equals(legacy.regionalRecoveryDonors()),
+                "Explicit fresh yard selection retains its original regional supplier and is idempotent");
+        for(var before:legacy.facilities()){
+            var after=fresh.facility(before.id()).orElseThrow();
+            h.assertTrue(before.kind()==after.kind()&&before.site().equals(after.site())&&before.footprint().equals(after.footprint())
+                    &&before.groundY()==after.groundY()&&before.facing()==after.facing()&&before.rooms().equals(after.rooms()),
+                    "Construction processing never moves an existing reservation: "+before.id());
+            if(before.municipalRepairSupplier()){
+                h.assertTrue(!before.municipalConstructionWorkshop()&&after.municipalConstructionWorkshop(),
+                        "Only explicitly selected fresh workshop policies acquire the processing yard");
+                var basin=MunicipalConstructionYard.water(after);var work=MunicipalConstructionYard.work(after);
+                h.assertTrue(ModernFacilityTemplates.block(after,basin.getX(),basin.getY(),basin.getZ()).isAir()
+                        &&ModernFacilityTemplates.block(after,work.getX(),work.getY(),work.getZ()).isAir(),
+                        "The fresh native basin is dry and no finished material is generated");
+            }else h.assertTrue(before.equals(after),"Unrelated facility policies remain exact");
+        }
+        for(var selected:List.of(legacy,fresh)){
+            var saved=InfrastructureSavedData.create(selected);var tag=saved.save(new CompoundTag(),h.getLevel().registryAccess());
+            var copy=InfrastructureSavedData.load(tag,h.getLevel().registryAccess());
+            h.assertTrue(copy.healthy()&&copy.plan().fingerprint().equals(selected.fingerprint())
+                    &&fresh.withSavedTemplatePolicies(copy.plan()).fingerprint().equals(selected.fingerprint()),
+                    "Both old and new processing policies reopen without retrofitting saved cells");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=600)
     public static void freshAutonomousCohortsPreserveReservationsAndLocalSupply(GameTestHelper h){
         var original=original();var expanded=original.withAutonomousDevelopment();
         h.assertTrue(expanded.repairSuppliers().size()>1&&expanded.repairSuppliers().size()<=InfrastructurePlan.MAX_MUNICIPAL_SITES,

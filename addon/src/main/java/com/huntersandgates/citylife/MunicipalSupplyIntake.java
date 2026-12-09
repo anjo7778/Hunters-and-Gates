@@ -67,6 +67,7 @@ public final class MunicipalSupplyIntake {
         int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
         target=Math.max(target,MunicipalWorkshopAssets.intakeDemand(level,state,source,item));
         target=Math.max(target,MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
+        target=Math.max(target,CityConstructionSupply.intakeTarget(level,state,source,stock,item));
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
     /** Exact current ordinary material demand, with no payment. Freight
@@ -86,7 +87,8 @@ public final class MunicipalSupplyIntake {
         String item=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         // Existing ordinary intake policy or exact current workshop hardware;
         // no arbitrary storage, damaged-slot replacement or speculative stock.
-        if(RepairMaterialPolicy.intakePrice(item)<=0&&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)<=0)return null;
+        if(RepairMaterialPolicy.intakePrice(item)<=0&&ConstructionSupplyPolicy.price(item)<=0
+                &&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)<=0)return null;
         if(demand(level,state,source,before,stack,item)<stack.getCount())return null;
         return receivingSlot(barrel,before,stack);
     }
@@ -134,6 +136,9 @@ public final class MunicipalSupplyIntake {
         if(unit<=0&&item.equals("minecraft:bucket")&&source.municipalWaterSupplier())unit=6;
         if(unit<=0&&(CityDevelopment.intakeDemand(level,state,source,item)>0
                 ||MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0))unit=CityDevelopment.intakePrice(item);
+        if(unit<=0&&!emergency&&(MunicipalRepairProduction.developmentInputDemand(level,state,source,item)>0
+                ||CityConstructionSupply.intakeTarget(level,state,source,before,item)>0))
+            unit=ConstructionSupplyPolicy.price(item);
         int needed=emergency?emergencyHardware?Math.max(0,1-MunicipalRawSupply.count(before,held.getItem())):0
                 :demand(level,state,source,before,held,item);
         boolean exactIngredient=false;

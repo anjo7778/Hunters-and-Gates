@@ -36,6 +36,32 @@ public final class InfrastructureServer {
     public static Optional<InfrastructurePlan.Facility> facility(ServerLevel level,String id){return planFor(level).flatMap(p->p.facility(id));}
     public static boolean isReady(ServerLevel level,String id){var data=ACTIVE.get(level);return data!=null&&data.ready(id)&&com.huntersandgates.citylife.CityDevelopment.serviceReady(level,id);}
     public static Optional<InfrastructureSavedData> checkpointFor(ServerLevel level){CountryServer.requireThread(level.getServer());return Optional.ofNullable(ACTIVE.get(level));}
+    /** Reserve one bounded loaded roadside extension after the city owner has
+     * admitted demand, funds, workers and real utility capacity. This writes
+     * only the land manifest: every native building cell still needs stock. */
+    public static Optional<InfrastructurePlan.GrowthReservation> reserveLoaded(ServerLevel level,
+            com.huntersandgates.transport.RoadNetworkPlan.SiteKey site,FacilityKind kind){
+        return previewGrowth(level,site,kind).flatMap(reservation->reserveLoaded(level,reservation));
+    }
+    /** Advance only the bounded search cursor; reserve no land or property.
+     * The city owner can price this exact material blueprint before commit. */
+    public static Optional<InfrastructurePlan.GrowthReservation> previewGrowth(ServerLevel level,
+            com.huntersandgates.transport.RoadNetworkPlan.SiteKey site,FacilityKind kind){
+        CountryServer.requireThread(level.getServer());var saved=ACTIVE.get(level);
+        if(saved==null||!saved.healthy()||saved.plan().repairSupplier(site).filter(InfrastructurePlan.Facility::municipalConstructionWorkshop).isEmpty())return Optional.empty();
+        var before=saved.plan();var search=InfrastructureGrowthPlanner.searchLoaded(level,before,site,kind,saved.growthSearchCursor(site,kind));
+        if(ACTIVE.get(level)!=saved||saved.plan()!=before)return Optional.empty();
+        saved.growthSearchCursor(site,kind,search.nextCursor());
+        return search.reservation();
+    }
+    /** Commit only the exact reviewed proposal, with a fresh native preflight.
+     * A competing reservation or changed site never changes its identity. */
+    public static Optional<InfrastructurePlan.GrowthReservation> reserveLoaded(ServerLevel level,InfrastructurePlan.GrowthReservation expected){
+        CountryServer.requireThread(level.getServer());var saved=ACTIVE.get(level);
+        if(saved==null||expected==null||!saved.healthy()||!InfrastructureGrowthPlanner.admissible(level,saved.plan(),expected))return Optional.empty();
+        try{saved.reserveGrowth(expected);return Optional.of(expected);}
+        catch(IllegalArgumentException stale){return Optional.empty();}
+    }
     /** Called exactly once by the full-world activation coordinator, before spawn generation. */
     public static void initialize(ServerLevel level,boolean freshAuthorized){
         CountryServer.requireThread(level.getServer());ACTIVE.remove(level);
@@ -60,6 +86,7 @@ public final class InfrastructureServer {
                     .withEmergencyTimber()
                     .withRegionalRecoveryCane()
                     .withAutonomousDevelopment()
+                    .withConstructionWorkshops()
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
             planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
             var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,planned,countries.state().countries(),terrain);
@@ -74,14 +101,15 @@ public final class InfrastructureServer {
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
             expected=expected.withIslands(saved.plan().islands(),saved.plan().omissions().stream().filter(o->o.kind()==FacilityKind.ISLAND_ESTATE).map(InfrastructurePlan.Omission::site).toList());
             expected=expected.withSavedTemplatePolicies(saved.plan());
-            if(!expected.fingerprint().equals(saved.plan().fingerprint()))throw new IllegalStateException("Infrastructure checkpoint does not match frozen world policy");
+            if(!expected.fingerprint().equals(saved.plan().fingerprint())||!expected.growthFingerprint().equals(saved.plan().growthFingerprint()))
+                throw new IllegalStateException("Infrastructure checkpoint does not match frozen world policy");
         }
         ACTIVE.put(level,saved);
     }
     @SubscribeEvent public static void chunkLoaded(ChunkEvent.Load event){
         if(!(event.getLevel() instanceof ServerLevel level))return;
         var data=ACTIVE.get(level);if(data==null)return;var chunk=event.getChunk();
-        if(chunk.getPersistedStatus().isBefore(net.minecraft.world.level.chunk.status.ChunkStatus.FEATURES)||!data.plan().reservesChunk(chunk.getPos().x,chunk.getPos().z)||!chunk.hasData(CHUNK_PROOF))return;
+        if(chunk.getPersistedStatus().isBefore(net.minecraft.world.level.chunk.status.ChunkStatus.FEATURES)||!data.plan().generationPlan().reservesChunk(chunk.getPos().x,chunk.getPos().z)||!chunk.hasData(CHUNK_PROOF))return;
         if(!data.plan().fingerprint().equals(chunk.getData(CHUNK_PROOF)))return;
         // Chunk-load callbacks may precede FULL. Queue only immutable facts and never request a neighbor.
         int x=chunk.getPos().x,z=chunk.getPos().z;

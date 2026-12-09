@@ -1,5 +1,10 @@
 # Independent city construction: local verification
 
+**Historical evidence for the candidate published at `a2fa55eaa2f412c76f5ec1fed5efe42e203a6fdd`.**
+The later [growth, construction-supply and original-repair evidence](../autonomous-growth-20261208/README.md)
+records a different, separately tested source. These original results and raw
+artifacts remain unchanged; they do not qualify that continuation.
+
 These are component results for the multi-site candidate based on
 `b514b435871853de1fe4eb8676ce31f3127b3fbc`, recorded on 2026-12-08.
 The candidate was an uncommitted isolated worktree during these runs.
@@ -41,17 +46,20 @@ The single corrected rerun and the final complete selected set both passed.
 
 ## Rechecking the compact evidence
 
-From the repository root, extract the archive into a temporary directory, then
-run the tracked reader against those original XML files:
+From the repository root, extract the archive into `/tmp/multicity-evidence`,
+then use the reader from this historical revision. The current reader includes
+additional required cases and must not be used to relabel this smaller set:
 
 ```bash
-python tools/verify_autonomous_development.py verify jvm --results /tmp/multicity-evidence/junit
-python tools/verify_autonomous_development.py verify combined_native --results docs/evidence/autonomous-development-multicity-20261208/native-final.xml
-python tools/verify_autonomous_development.py verify optional_absence --results docs/evidence/autonomous-development-multicity-20261208/optional-absence.xml
+git show a2fa55eaa2f412c76f5ec1fed5efe42e203a6fdd:tools/verify_autonomous_development.py > /tmp/multicity-evidence/verify_autonomous_development.py
+python /tmp/multicity-evidence/verify_autonomous_development.py verify jvm --results /tmp/multicity-evidence/junit
+python /tmp/multicity-evidence/verify_autonomous_development.py verify combined_native --results docs/evidence/autonomous-development-multicity-20261208/native-final.xml
+python /tmp/multicity-evidence/verify_autonomous_development.py verify optional_absence --results docs/evidence/autonomous-development-multicity-20261208/optional-absence.xml
 ```
 
-The focused workflow performs clean exact-commit runs in four independent
-jobs. This local receipt makes no assertion about their hosted outcome.
+At that revision, the focused workflow performed clean exact-commit runs in
+four independent jobs. This local receipt makes no assertion about their
+hosted outcome.
 
 ## What the results establish
 

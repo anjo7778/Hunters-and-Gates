@@ -31,7 +31,8 @@ public final class CityHousingDemand {
                 // All applicants share this lot. If it cannot open now,
                 // leave every original wallet intact and retry normally.
                 if(!CityDevelopment.housingOpeningReady(level,state,plan,target))break;
-                if(state.reserveHousing(family,target.id(),target.countryId(),target.cityId(),cycle))break;
+                if(state.reserveHousing(family,target.id(),target.countryId(),target.cityId(),cycle,
+                        plan.growthReservation(target.id()).map(InfrastructurePlan.GrowthReservation::fingerprint).orElse(null)))break;
             }
         }
         var demand=state.housing(target.id());
@@ -73,7 +74,9 @@ public final class CityHousingDemand {
     }
     static List<String> status(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){
         var plan=InfrastructureServer.planFor(level).orElse(null);if(!MunicipalPowerService.bound(state,plan))return List.of();
-        var house=plan.powerFacilities(viewed.site()).stream().filter(InfrastructurePlan.Facility::municipalHousingLot).findFirst().orElse(null);
+        var house=viewed.municipalHousingLot()?viewed:plan.powerFacilities(viewed.site()).stream().filter(InfrastructurePlan.Facility::municipalHousingLot)
+                .sorted(Comparator.comparing((InfrastructurePlan.Facility f)->{var h=state.housing(f.id());return h!=null&&h.occupied;})
+                    .thenComparing(InfrastructurePlan.Facility::id)).findFirst().orElse(null);
         if(house==null||!viewed.site().equals(house.site()))return List.of();
         var demand=state.housing(house.id());
         if(demand==null)return List.of("Reserved home: requires an eligible household with "+CityLifeState.price("HOUSE")+" gold of available savings.",

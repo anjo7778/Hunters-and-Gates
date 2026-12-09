@@ -1,5 +1,10 @@
 # Independent city construction
 
+**Historical implementation record for `a2fa55eaa2f412c76f5ec1fed5efe42e203a6fdd`.**
+The later [growth, construction-supply and original-repair implementation](AUTONOMOUS_GROWTH_CONSTRUCTION_REPAIR.md)
+has its own source-bound evidence. The behavior, bounds and limitations below
+describe this earlier revision and are not a qualification of the continuation.
+
 Implementation and qualification record, 2026-12-08. This change builds on
 PR #325 (`b514b435871853de1fe4eb8676ce31f3127b3fbc`). It is an isolated
 development candidate, not full city acceptance or installed-pack activation.

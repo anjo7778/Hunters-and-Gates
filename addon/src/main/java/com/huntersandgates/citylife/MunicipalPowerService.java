@@ -111,7 +111,8 @@ public final class MunicipalPowerService {
         var requests=ordered.stream().filter(consumer->commissioned(level,state,consumer)
                 &&state.municipalPowerObservation(consumer.id())==1)
                 .map(consumer->new MunicipalUtilityAllocation.Request(consumer.id(),MunicipalPowerFixtures.demand(consumer.kind()))).toList();
-        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests,plan.powerFacilities(facility.site()).stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
+        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests,plan.powerFacilities(facility.site()).stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot),
+                plan.powerFacilities(facility.site()).stream().anyMatch(InfrastructurePlan.Facility::municipalExpansionLot));
         Status status;
         if(facility.kind()==FacilityKind.GOVERNMENT)status=capacity==0?Status.SOURCE_OFFLINE:Status.SOURCE_ONLINE;
         else if(!commissioned(level,state,facility)||state.municipalPowerObservation(id)<0)status=Status.CONNECTION_PENDING;

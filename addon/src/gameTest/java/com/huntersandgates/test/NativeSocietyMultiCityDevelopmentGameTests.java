@@ -137,6 +137,9 @@ public final class NativeSocietyMultiCityDevelopmentGameTests {
         final ServerLevel level;final CityLifeState state;final InfrastructurePlan plan;final InfrastructureSavedData saved;
         final List<Villager> bodies=new ArrayList<>();final List<Civilian> workers=new ArrayList<>();
         Fixture(GameTestHelper h)throws Exception{
+            this(h,false);
+        }
+        Fixture(GameTestHelper h,boolean construction)throws Exception{
             original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             try{
                 int x=1_300_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getX(),1000)*256;
@@ -153,7 +156,8 @@ public final class NativeSocietyMultiCityDevelopmentGameTests {
                     facilities.add(facility(city,FacilityKind.HOUSE,dx+64,z+48,policy));
                 }
                 var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
-                plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),facilities,List.of(),List.of());
+                var declared=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),facilities,List.of(),List.of());
+                plan=construction?declared.withConstructionWorkshops():declared;
                 saved=InfrastructureSavedData.create(plan);original.active.put(level,saved);state.bind(plan.fingerprint());state.density(0);
                 for(var facility:plan.facilities()){
                     var b=facility.footprint();

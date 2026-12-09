@@ -85,7 +85,7 @@ final class MunicipalStorageRecovery {
 
     /** One independent original locker record, never a generic material order. */
     static boolean claim(RepairJob job){
-        return job!=null&&job.work==RepairWork.RESTORE_BLOCK&&job.blocks.size()==1
+        return job!=null&&job.funding==null&&job.roadTarget==null&&job.work==RepairWork.RESTORE_BLOCK&&job.blocks.size()==1
                 &&job.blocks.getFirst().block().equals("minecraft:barrel")&&!job.bucketReturn&&!job.supportState();
     }
     static boolean cargo(RepairJob job){

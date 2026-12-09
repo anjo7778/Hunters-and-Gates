@@ -158,6 +158,7 @@ public final class CityLifeService {
         if(city.density()==0)return true;
         var level=server.overworld();Entity actual=level.getEntity(person.id);
         Vec3 point=actual!=null?actual.position():person.position!=null?new Vec3(person.position.x()+.5,person.position.y(),person.position.z()+.5):null;
+        if(actual==null){var transfer=CityGrowthRoadTransfer.unobservedOrigin(level,transport,ticket);if(transfer!=null)point=transfer;}
         if(actual==null&&ticket.elapsed()>0)point=com.huntersandgates.transport.service.TransportService.currentRoadPosition(server,tripId).orElse(point);
         if(point==null){var origin=InfrastructureServer.facility(level,ticket.origin()).orElse(null);if(origin==null)return false;point=Vec3.atBottomCenterOf(origin.entrance());}
         return !HunterCityTravel.nearPlayer(level,point,96);
@@ -339,7 +340,8 @@ public final class CityLifeService {
             if(ticket!=null&&!ticket.terminal()&&!ticket.materialized()&&route!=null
                     &&route.mode()==com.huntersandgates.transport.service.TransportState.Mode.WALK){
                 var origin=plan.facility(route.origin()).orElse(null);
-                BlockPos spawn=person.position==null?origin==null?null:origin.entrance():new BlockPos(person.position.x(),person.position.y(),person.position.z());
+                var transfer=CityGrowthRoadTransfer.unobservedOrigin(level,transport,ticket);
+                BlockPos spawn=transfer!=null?BlockPos.containing(transfer):person.position==null?origin==null?null:origin.entrance():new BlockPos(person.position.x(),person.position.y(),person.position.z());
                 if(ticket.elapsed()>0){var progress=com.huntersandgates.transport.service.TransportService.currentRoadPosition(server,person.trip).orElse(null);if(progress!=null)spawn=BlockPos.containing(progress);}
                 active.removeIf(id->!knownView(level,id));
                 if(spawn!=null&&active.size()<state.density&&HunterCityTravel.nearPlayer(level,Vec3.atBottomCenterOf(spawn),96)){

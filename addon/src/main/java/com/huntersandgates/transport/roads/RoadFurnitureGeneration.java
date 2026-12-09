@@ -19,6 +19,23 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 public final class RoadFurnitureGeneration {
     public static final int MAX_WRITES = 4096;
     private RoadFurnitureGeneration() {}
+    /** Exact already-authored surface override in the same order as build().
+     * Signs and elevated furniture are not inferred as road repair cells. */
+    static BlockState surface(RoadConstructionPlan road,RoadFurniturePlan furniture,BlockPos position,BlockState base){
+        int x=position.getX(),z=position.getZ(),y=position.getY(),cx=x>>4,cz=z>>4;var result=base;
+        for(var head:furniture.heads(cx,cz))if(head.point().x()==x&&head.point().z()==z&&head.groundY()==y)
+            result=Blocks.STONE_BRICKS.defaultBlockState();
+        for(var signal:furniture.near(cx,cz))for(var head:signal.heads()){
+            if(signal.groundY()!=y)continue;
+            for(int along=9;along<=11;along++)for(int across=-6;across<=6;across+=2){
+                var point=RoadFurniturePlan.offset(signal.junction(),head.approach(),along,across);
+                if(point.x()==x&&point.z()==z)result=Blocks.WHITE_CONCRETE.defaultBlockState();
+            }
+        }
+        for(var sign:furniture.signs(cx,cz))if(!sign.id().startsWith("junction/")&&sign.point().x()==x&&sign.point().z()==z
+                &&y>=road.surface(x,z).orElseThrow().floorY()&&y<sign.y())result=Blocks.STONE_BRICKS.defaultBlockState();
+        return result;
+    }
     public static int build(ChunkAccess chunk, RoadConstructionPlan road, RoadFurniturePlan furniture, HolderLookup.Provider registries) {
         if (!chunk.getPersistedStatus().isBefore(ChunkStatus.FEATURES)) throw new IllegalStateException("Road furniture never retrofits a generated chunk");
         int cx = chunk.getPos().x, cz = chunk.getPos().z;

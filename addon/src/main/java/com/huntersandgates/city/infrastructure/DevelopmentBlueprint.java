@@ -12,9 +12,9 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
-/** The original one-storey shop, staged on its original frozen reservation.
- * Foundation, public terminal and one empty site locker are commissioning
- * infrastructure. Every other non-air cell consumes its actual block item. */
+/** Original one-storey buildings with item-backed native installation.
+ * Legacy reservations retain their generated commissioning cells. Runtime
+ * expansion pays for its shallow foundation, terminal and empty locker too. */
 public final class DevelopmentBlueprint {
     public static final int MAX_STEPS=2048;
     public record Cell(BlockPos position,BlockState state){}
@@ -25,7 +25,7 @@ public final class DevelopmentBlueprint {
     private DevelopmentBlueprint(){}
     public static BlockPos locker(InfrastructurePlan.Facility f){return new BlockPos(f.footprint().minX()+4,f.groundY()+1,f.footprint().maxZ()-3);}
     public static boolean initialCell(InfrastructurePlan.Facility f,BlockPos p){
-        return p.getY()<=f.groundY()||p.equals(f.terminal())||p.equals(locker(f));
+        return !f.municipalExpansionLot()&&(p.getY()<=f.groundY()||p.equals(f.terminal())||p.equals(locker(f)));
     }
     public static BlockState initialBlock(InfrastructurePlan.Facility f,int x,int y,int z){
         var original=ModernFacilityTemplates.block(f,x,y,z);
@@ -37,7 +37,8 @@ public final class DevelopmentBlueprint {
         // Put the original native half-slab trim in reach before the upper
         // walls close line of sight; the top band and roof precede layer four. Slabs support this placement
         // natively; no temporary scaffold or free material is generated.
-        for(int height:new int[]{1,2,3,6,5,4})for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
+        int[] heights=f.municipalExpansionLot()?new int[]{0,1,2,3,6,5,4}:new int[]{1,2,3,6,5,4};
+        for(int height:heights)for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
             int y=f.groundY()+height;
             var p=new BlockPos(x,y,z);if(initialCell(f,p))continue;
             var expected=ModernFacilityTemplates.block(f,x,y,z);if(expected==null||expected.isAir())continue;

@@ -196,11 +196,30 @@ public final class CityFreightService {
                 }
             }
         }
+        // Funded construction now consumes actual public surplus through
+        // the same terminal booking and one-parcel custody path. It cannot
+        // turn a recipe shortage into an inventory or a simulated arrival.
+        for(var request:CityConstructionSupply.requests(level,state,to)){
+            var type=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(request.item()));
+            var origins=new ArrayList<>(plan.powerFacilities(to.site()));origins.addAll(plan.regionalRecoveryDonors());
+            for(var from:origins){
+                if(!plan.municipalFreightOrigin(from,to))continue;
+                var barrel=MunicipalStorageRecovery.donorStock(level,state,from);if(barrel==null)continue;
+                for(int slot=0;slot<barrel.getContainerSize();slot++){
+                    var held=barrel.getItem(slot);
+                    if(!MunicipalRepairSupply.matches(held,type)||held.getCount()>held.getMaxStackSize())continue;
+                    int count=Math.min(request.count(),held.getCount());if(count<1)continue;
+                    var item=new ItemStack(type,count);
+                    if(MunicipalSupplyIntake.donationPlan(level,state,to.id(),item)!=null
+                            &&bookPublicSupply(server,state,cycle,from,to,barrel,slot,item,false))return true;
+                }
+            }
+        }
         return false;
     }
 
     /** Reuse the one original parcel, public treasury and actual native
-     * source debit for both finished hardware and bounded raw leather. */
+     * source debit for finished hardware, construction inputs and raw leather. */
     private static boolean bookPublicSupply(MinecraftServer server,CityLifeState state,long cycle,
                                             InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,
                                             net.minecraft.world.level.block.entity.BarrelBlockEntity barrel,int slot,ItemStack item,boolean leather){
@@ -409,7 +428,7 @@ public final class CityFreightService {
         if(parcel.municipalPublicSupply()){
             if(stack.isEmpty()||!MunicipalRepairSupply.matches(stack,stack.getItem())
                     ||(parcel.municipalRegionalLeather()?stack.getItem()!=Items.LEATHER||stack.getCount()<1||stack.getCount()>3:
-                        stack.getCount()!=1||stack.getItem()!=Items.CRAFTING_TABLE&&stack.getItem()!=Items.FURNACE&&stack.getItem()!=Items.LECTERN)
+                        !ConstructionSupplyPolicy.freight(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),stack.getCount()))
                     ||!parcel.sender.equals(new UUID(0,from.country()+1L)))return;
             // Already public material remains public even if the original
             // demand was superseded in transit. A tow at any other terminal

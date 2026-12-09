@@ -17,6 +17,7 @@ public final class MonarchDisclosureGameTests {
             for(var definition:MonarchRoster.definitions()){
                 actor.state().vesselIdentity=definition.nativeVesselId();
                 var vessel=MonarchNativeAccess.vessel(definition).orElseThrow();
+                actor.state().vesselType=vessel.kind().legacyType();
                 actor.state().JOB=vessel.hasLegacyJobId()?vessel.legacyJobId():0;
                 helper.assertTrue(MonarchNativeAccess.identity(actor.player).filter(definition.id()::equals).isPresent(),"Actual native identity for "+definition.id());
                 helper.assertTrue(MonarchDisclosure.inspect(witness.player,actor.player).equals(MonarchDisclosure.UNDISCLOSED),"Awakening does not disclose "+definition.id());

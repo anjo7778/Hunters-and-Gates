@@ -11,6 +11,21 @@ import net.neoforged.neoforge.gametest.*;
 public final class NativeSocietyMonarchDisclosureGameTests {
     @GameTest(template="empty",batch="huntersgates_monarch_disclosure",timeoutTicks=80)
     public static void everyNpcMonarchCanChooseDisclosureWithoutChangingItsEarnedPower(GameTestHelper helper){
+        var server=helper.getLevel().getServer();
+        var policy=com.huntersandgates.policy.PowerPolicyServer.policy(server);
+        try{
+        var families=new java.util.LinkedHashMap<>(policy.families());
+        for(var definition:MonarchRoster.definitions()){
+            var rule=families.get(definition.npcFamilyId());
+            families.put(definition.npcFamilyId(),new com.huntersandgates.policy.PowerPolicy.FamilyRule(
+                    com.huntersandgates.policy.PowerPolicy.Availability.SHARED,rule.rarity(),rule.playerWeight(),rule.npcWeight(),true,false,
+                    new com.huntersandgates.policy.PowerPolicy.MasteryRule(com.huntersandgates.policy.PowerPolicy.MasteryMode.UNRESTRICTED,
+                        com.huntersandgates.policy.PowerMastery.TRANSCENDENT)));
+        }
+        // Explicit test-only NPC availability prerequisites; production world permissions are unchanged.
+        com.huntersandgates.policy.PowerPolicyServer.update(server,com.huntersandgates.policy.PowerPolicyServer.revision(server),
+                new com.huntersandgates.policy.PowerPolicy(families,policy.playerPools(),policy.npcPools(),policy.npcMastery(),policy.playerStart(),
+                        new MonarchRules(MonarchRules.Mode.LIVING_WORLD,false,1_000_000)));
         for(var definition:MonarchRoster.definitions()){
             try(var fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId(definition.npcFamilyId()).orElseThrow());
                     var witness=TestHunters.awakened(helper);var newcomer=TestHunters.awakened(helper)){
@@ -34,6 +49,7 @@ public final class NativeSocietyMonarchDisclosureGameTests {
                 NativeSocietyMonarchFixtures.release(fixture.hunter);
             }
         }
+        }finally{com.huntersandgates.policy.PowerPolicyServer.update(server,com.huntersandgates.policy.PowerPolicyServer.revision(server),policy);}
         helper.succeed();
     }
 }

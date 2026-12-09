@@ -64,6 +64,24 @@
           "structure_overrides": []
         }
       }
+    },
+    "huntersgates:monarch_trials": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "minecraft:the_void",
+          "features": false,
+          "lakes": false,
+          "layers": [
+            {
+              "block": "minecraft:bedrock",
+              "height": 1
+            }
+          ],
+          "structure_overrides": []
+        }
+      }
     }
   }
 }

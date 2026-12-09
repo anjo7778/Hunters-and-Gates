@@ -1599,6 +1599,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         long returnStarted;
         long winsBeforeFirstRaid,lossesBeforeFirstRaid,raidsBeforeFirstRaid,publicSuccessesBeforeFirstRaid;
         Map<String,Object> firstReturnObservation=Map.of();
+        final Map<UUID,HunterEntity> nativeRestBodies=new LinkedHashMap<>();
+        final Map<String,Integer> nativeRestFatigueBefore=new LinkedHashMap<>();
+        long nativeRestStarted=-1,nativeRestReady=-1;
         UUID firstInstance,firstAttempt,firstBody,firstCore;
         com.google.gson.JsonObject firstAward;
         PlagueCompleteFixture(GameTestHelper helper){super(helper);}
@@ -1727,6 +1730,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 if(chosen.presenceEntityId==null||!(home.getEntity(chosen.presenceEntityId) instanceof HunterEntity body))return false;
                 helper.assertTrue(HunterPresenceManager.profileFor(civic.data,body)==chosen&&MonarchAuthorityTrials.partialQualified(body),
                         "The actual returning canonical presence keeps its original profile and earned Partial qualification");
+                homeBody=body;
+                if(!restOriginalPartyBeforeSecondEntry(now))return false;
                 if(home.getEntity(gate.getUUID())!=null)return false;
                 openSecondOriginalGate(body,now);return false;
             }
@@ -1739,6 +1744,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             var row=new LinkedHashMap<String,Object>();
             row.put("schema",1);row.put("status","pass");row.put("test",COMPLETE_TEST);row.put("scope","native_npc_plague_two_original_expeditions");
             row.put("first_native_return_observation",firstReturnObservation);
+            row.put("native_home_rest",nativeHomeRestEvidence());
             row.put("fresh_world_run",runId.toString());row.put("source_commit",System.getenv("GITHUB_SHA"));row.put("holder",holder().key());
             row.put("original_native_class",finderProfile.hunterClass);
             row.put("fragment",originalFragment.toString());row.put("partial_attempt",firstAttempt.toString());row.put("complete_attempt",attempt().id().toString());
@@ -1755,6 +1761,48 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("second_original_boss_health",initialBossHealth);row.put("second_original_boss_max_health",initialBossMaxHealth);
             row.put("second_failed_transit_target_restorations",failedTransitTargetRestorations);
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));completeSaved=true;return true;
+        }
+        boolean restOriginalPartyBeforeSecondEntry(long now)throws Exception{
+            if(nativeRestStarted<0)nativeRestStarted=now;
+            for(var profile:profiles){
+                HunterPresenceManager.materializeNearPlayer(hunter.player,profile);
+                if(profile.presenceEntityId==null||!(home.getEntity(profile.presenceEntityId) instanceof HunterEntity canonical))return false;
+                helper.assertTrue(HunterPresenceManager.profileFor(civic.data,canonical)==profile,
+                        "Only each returning original profile's actual canonical native presence may rest");
+                var original=nativeRestBodies.putIfAbsent(profile.hunterId,canonical);
+                helper.assertTrue(original==null||original==canonical,"Native recovery retains each exact canonical home body");
+                nativeRestFatigueBefore.putIfAbsent(profile.hunterId.toString(),profile.combatFatigue);
+            }
+            boolean ready=true;
+            for(var profile:profiles){
+                var canonical=nativeRestBodies.get(profile.hunterId);var tag=canonical.getPersistentData();
+                ready&=canonical.isAlive()&&!canonical.isRemoved()&&!canonical.isNoAi()&&canonical.tickCount>0
+                        &&canonical.getTarget()==null&&tag.contains(HunterCombatAIManager.TAG_FATIGUE,net.minecraft.nbt.Tag.TAG_INT)
+                        &&tag.getInt(HunterCombatAIManager.TAG_FATIGUE)==0&&profile.combatFatigue==0;
+            }
+            var state=NativePowerStorage.state(homeBody).orElseThrow();
+            ready&=now>=state.globalReadyAt();
+            for(var ability:List.of(MonarchTechniques.PLAGUE_DOMAIN,MonarchTechniques.PLAGUE_BROOD,MonarchTechniques.PLAGUE_MANIFESTATION))
+                ready&=state.ready(ability,now);
+            if(!ready){
+                if(now%100==0)com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_NATIVE_HOME_REST {}",
+                        new GsonBuilder().create().toJson(nativeHomeRestEvidence()));
+                return false;
+            }
+            nativeRestReady=now;
+            Files.writeString(Path.of("npc-plague-native-home-rest.json"),new GsonBuilder().setPrettyPrinting().create().toJson(nativeHomeRestEvidence()));
+            return true;
+        }
+        Map<String,Object> nativeHomeRestEvidence(){
+            var bodies=new LinkedHashMap<String,String>();var fatigue=new LinkedHashMap<String,Integer>();
+            for(var profile:profiles){
+                var canonical=nativeRestBodies.get(profile.hunterId);if(canonical==null)continue;
+                bodies.put(profile.hunterId.toString(),canonical.getStringUUID());
+                fatigue.put(profile.hunterId.toString(),canonical.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE));
+            }
+            return Map.of("started_at",nativeRestStarted,"ready_at",nativeRestReady,"original_profiles_and_canonical_bodies",bodies,
+                    "fatigue_before",nativeRestFatigueBefore,"observed_native_fatigue",fatigue,
+                    "resource_fields_written",false,"cooldowns_reset",false);
         }
         void checkpointJourney(String filename)throws Exception{
             helper.assertTrue(PowerPolicyServer.checkpointAuthority(server),"The actual world Authority owner checkpoints the earned journey");

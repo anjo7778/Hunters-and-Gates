@@ -29,7 +29,7 @@ def sequences(identity, stage):
         return [goal("winter_holds",d,2400),goal("guardian_reaches",m)] if p else [goal("winter_front",d,2400),goal("winter_second_front",d,200,(0,False),(0,True)),goal("guardian_advances",m),goal("winter_mantle_strikes",m,cast=(2,True))]
     if identity=="evolution":
         a="adaptation_1";m=form(identity);pack="monarch_evolution_pack"
-        return [goal("carapace_reads",a,2400),goal("predator_answers",m,120,(0,True))] if p else [goal("carapace_reads_alone",a,2400),goal("predator_leads",m),goal("pack_follows",pack),goal("pack_reassembled",pack,target=(0,False),cast=(2,False))]
+        return [goal("carapace_reads",a,2400),goal("predator_answers",m,120,(0,True))] if p else [goal("carapace_reads_alone",a,2400),goal("predator_leads",m),goal("pack_follows",pack),goal("pack_changes_front",pack,target=(2,False),cast=(2,True))]
     if identity=="plague":
         d="monarch_plague_domain";b="monarch_plague_brood";m=form(identity)
         return [goal("colony_takes_hold_infection_v2",d,2400),goal("brood_converges",b,200,(0,True))] if p else [goal("colony_origin_infection_v2",d,2400),goal("colony_spreads_infection_v2",d,120,(0,False),(0,True)),goal("brood_reinforces",b,160,(0,True)),goal("living_colony_strikes",m,160,(1,True))]

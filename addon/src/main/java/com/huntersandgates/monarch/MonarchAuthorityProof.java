@@ -154,7 +154,7 @@ public final class MonarchAuthorityProof {
                 g("carapace_reads_alone","adaptation_1",Kind.GUARD),
                 g("predator_leads",EVOLUTION_MANIFESTATION,Kind.TRANSFORMATION).within(600),
                 g("pack_follows",EVOLUTION_PACK,Kind.SUMMON_ASSIST).within(600),
-                g("pack_reassembled",EVOLUTION_PACK,Kind.SUMMON_ASSIST).target(0,false).cast(2,false).within(600));
+                g("pack_changes_front",EVOLUTION_PACK,Kind.SUMMON_ASSIST).target(2,false).cast(2,true).within(600));
         if("judgment".equals(monarch)&&stage==Stage.PARTIAL)return List.of(
                 g("native_harm",INCOMING,Kind.HIT),
                 g("verdict_personal_response",JUDGMENT_DOMAIN,Kind.DOMAIN).within(600),

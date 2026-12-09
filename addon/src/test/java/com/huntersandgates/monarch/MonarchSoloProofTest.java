@@ -95,7 +95,8 @@ class MonarchSoloProofTest {
         var goals=MonarchAuthorityProof.soloGoals("evolution",Stage.COMPLETE);
         assertEquals("adaptation_1",goals.getFirst().ability());assertEquals(Set.of(Kind.GUARD),goals.getFirst().kinds());
         assertEquals(MonarchTechniques.EVOLUTION_PACK,goals.get(2).ability());
-        assertEquals(2,goals.getLast().castReference());assertFalse(goals.getLast().sameCast());
+        assertEquals(2,goals.getLast().castReference());assertTrue(goals.getLast().sameCast());
+        assertEquals(2,goals.getLast().targetReference());assertFalse(goals.getLast().sameTarget());
         assertFalse(MonarchAuthorityProof.qualifyingFacts(complete("evolution",Stage.COMPLETE,holder)).isEmpty());
     }
     @Test void allNinePersonalProtocolsRequireOwnedPaymentsAndRejectAnotherInstanceOrBody(){

@@ -18,7 +18,7 @@ The current personal encounter has four native Vindicator elites and one native 
 
 ## Personal proof and recovery
 
-New journals use `solo_expedition_v6`, with `solo_expedition_v7` for Complete Evolution. Stored v3–v6 journals retain their original action meanings. Historical group-assisted awards are never relabeled as solo victories. Creation rebuilds its expired guardian with a fresh paid cast and additional owned iron. Evolution proves its personal Carapace and manifested strike before deploying its pack, then pays for a fresh deployment against another original enemy. Judgment proves incoming harm, a personal Verdict response and real defensive actions; its later self-heal must come from the same paid Verdict source.
+New journals use `solo_expedition_v6`, with `solo_expedition_v7` for Complete Evolution. Stored v3–v6 journals retain their original action meanings. Historical group-assisted awards are never relabeled as solo victories. Creation rebuilds its expired guardian with a fresh paid cast and additional owned iron. Evolution proves its personal Carapace and manifested strike before deploying its pack, then requires that same paid, finite pack to assist against another original enemy. Judgment proves incoming harm, a personal Verdict response and real defensive actions; its later self-heal must come from the same paid Verdict source.
 
 A failed attempt preserves earned earlier stages and the original fragment history. Returning preserves the existing character, equipment wear, resources and cooldowns. Removed dimension-transfer bodies cannot detach the registered body's owned equipment. If the exact return point has become unsafe, recovery searches supported clear Overworld ground and updates the native NPC's physical home checkpoint.
 

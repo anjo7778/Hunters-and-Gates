@@ -2,11 +2,12 @@ name: Functional generated buildings final native proof
 
 on:
   push:
-    branches: [feature/functional-generated-buildings-passenger-desks-20261208]
+    branches: [feature/functional-generated-buildings-passenger-desks-20261208, proof/functional-buildings-warm-cache-20261209]
     paths: ['.github/workflows/functional-buildings-native-proof.yml']
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: functional-buildings-native-proof-${{ github.ref }}
@@ -38,14 +39,30 @@ jobs:
           mkdir "$PROOF_ROOT"
           cp .github/workflows/functional-buildings-native-proof.yml "$PROOF_ROOT/workflow.yml"
           cat > "$PROOF_ROOT/audit.py" <<'PY'
-          import decimal,hashlib,json,os,shutil,stat,subprocess,sys,tarfile
+          import decimal,hashlib,json,os,shutil,stat,subprocess,sys,tarfile,urllib.error,urllib.parse,urllib.request,zipfile
           from datetime import datetime,timezone
-          from pathlib import Path
+          from pathlib import Path,PurePosixPath
           ROOT=Path.cwd(); OUT=ROOT/os.environ['PROOF_ROOT']
           LIVE=ROOT/'addon/build/city-provider-native-construction'
           FRESH=OUT/'fresh-stopped'
           POOL='-Dtellus.preload.downloadThreads=1 -Dtellus.preload.downloadInFlight=1'
           GIB=1024**3
+          WARM_REF='refs/heads/proof/functional-buildings-warm-cache-20261209'
+          CACHE_ORIGIN={'repository':'anjo7778/Hunters-and-Gates','run_id':48232256775,'artifact_id':16255105429,
+                        'source':'87f78ac512ac81edf79f664da4c58b2450a2c140','artifact_bytes':318059643,
+                        'artifact_sha256':'fcb4f942258b9b7f8ee33e1e4d4f6af136af822c49d11a6f5e442f2468edcf41',
+                        'archive_bytes':307898455,'archive_sha256':'77086ae4a7778e6e0644c19ba74564d0e8e33b1ad1b9810e10eafefe7eee12cb',
+                        'archive_files':28116,'archive_file_bytes':351441483,
+                        'cache_files':27988,'cache_bytes':328510030,'missing_markers':70,
+                        'elevation_missing_markers':56,'worldcover_missing_markers':14,
+                        'cache_manifest_sha256':'b11d5f46f90241bac1b6f62e1580c14bf6220e38f7b82155d3717d7276c6d67d',
+                        'cache_directories':808,
+                        'directory_manifest_sha256':'e5a97f0a11919d975a129b676a4936956e438ebd59fb005f6977352171d662dd'}
+          CACHE_PREFIX='tellus/cache/'
+          ORIGINAL_PROOF='work/evidence/functional-buildings-native-proof/'
+
+          def input_mode():
+              return 'verified-warm-external-cache' if os.environ.get('GITHUB_REF')==WARM_REF else 'cold-external-inputs'
 
           def digest(path):
               h=hashlib.sha256()
@@ -117,7 +134,8 @@ jobs:
                    'workflow_sha256':digest(OUT/'workflow.yml'),'audit_helper_sha256':digest(OUT/'audit.py'),
                    'event_name':os.environ.get('GITHUB_EVENT_NAME'),'event_ref':os.environ.get('GITHUB_REF'),
                    'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'software_files':hashes,
-                   'software_count':len(hashes),'software_sha256':aggregate,'resources':resources()}
+                   'software_count':len(hashes),'software_sha256':aggregate,'resources':resources(),
+                   'external_input_mode':input_mode()}
               write(label+'-source.json',row)
               assert len(hashes)==3918 and aggregate==os.environ['EXPECTED_SOFTWARE_SHA'],'Tested software changed'
               assert os.environ['GITHUB_RUN_ATTEMPT']=='1','A rerun needs a separately reviewed source publication'
@@ -129,15 +147,202 @@ jobs:
               row=resources();row.update({'phase':label,'required_effective_available_bytes':12*GIB,
                                          'required_free_disk_bytes':4*GIB,'native_heap_mib':6144,
                                          'gradle_heap_mib':2048,'original_level_load_clock_ms':1200000,
-                                         'command_scoped_java_tool_options':POOL})
+                                         'command_scoped_java_tool_options':POOL,'external_input_mode':input_mode()})
               write(label+'-preflight.json',row)
               assert row['effective_available_bytes']>=12*GIB,'Insufficient measured memory headroom; keep original heaps'
               assert row['disk_free_bytes']>=4*GIB,'Insufficient initial evidence disk headroom'
               assert not row['java_processes'],'Another JVM remains; no overlapping native/build processes admitted'
               if label=='fresh':
-                  assert not LIVE.exists(),'Fresh attempt must start without a world, configuration, receipt or external cache'
+                  if input_mode()=='verified-warm-external-cache':verify_cache_seed()
+                  else:assert not LIVE.exists() and not LIVE.is_symlink(),'Fresh attempt must start without a world, configuration, receipt or external cache'
               elif label=='reopen':verify_fresh();assert (LIVE/'world/level.dat').is_file()
               elif label!='initial':raise ValueError(label)
+
+          def unique_json(raw):
+              def unique(pairs):
+                  result={}
+                  for key,value in pairs:
+                      assert key not in result,f'Duplicate JSON key: {key}'
+                      result[key]=value
+                  return result
+              return json.loads(raw,object_pairs_hook=unique)
+
+          def safe_parts(name):
+              assert isinstance(name,str) and name and '\\' not in name and '\0' not in name,'Invalid archive path'
+              parts=name.split('/')
+              assert all(part not in ('','.','..') for part in parts),'Noncanonical archive path'
+              assert not PurePosixPath(name).is_absolute(),'Absolute archive path'
+              return parts
+
+          def verify_missing_markers(names):
+              counts={'elevation':0,'worldcover':0}
+              for name in names:
+                  parts=safe_parts(name)
+                  if parts[-1].endswith('.missing'):
+                      assert len(parts)==6 and parts[:3]==['tellus','cache','elevation-mapterhorn'],'Unknown elevation marker path'
+                      assert parts[3].isdigit() and parts[4].isdigit() and parts[-1].endswith('.webp.missing')
+                      assert parts[-1].removesuffix('.webp.missing').isdigit(),'Unknown elevation tile marker'
+                      counts['elevation']+=1
+                  elif parts[-1]=='missing-v1':
+                      assert len(parts)==6 and parts[:3]==['tellus','cache','worldcover-2021-v200-range'],'Unknown worldcover marker path'
+                      tile=parts[4]
+                      assert parts[3].isalnum() and len(tile)==7 and tile[0] in 'NS' and tile[1:3].isdigit()
+                      assert tile[3] in 'EW' and tile[4:].isdigit(),'Unknown worldcover tile marker'
+                      counts['worldcover']+=1
+              assert counts=={'elevation':CACHE_ORIGIN['elevation_missing_markers'],
+                              'worldcover':CACHE_ORIGIN['worldcover_missing_markers']},'Original missing-marker families differ'
+              assert sum(counts.values())==CACHE_ORIGIN['missing_markers'],'Original missing-marker total differs'
+
+          def metadata(member):
+              assert member.mode & ~0o777==0,'Special permission bits are not external cache input'
+              ns=decimal.Decimal(member.pax_headers['mtime'])*10**9
+              assert ns.is_finite() and ns==ns.to_integral_value(),'Nonintegral nanosecond timestamp'
+              return {'mode':member.mode,'mtime_ns':int(ns)}
+
+          def directory_metadata(root):
+              result={}
+              assert root.is_dir() and not root.is_symlink(),'Missing or linked cache-only root'
+              for path in sorted(root.rglob('*')):
+                  assert not path.is_symlink(),'Linked cache-only entry'
+                  if path.is_dir():
+                      st=path.stat();result[str(path.relative_to(root))]={'mode':stat.S_IMODE(st.st_mode),'mtime_ns':st.st_mtime_ns}
+                  else:assert path.is_file() and stat.S_ISREG(path.stat().st_mode),'Special cache-only entry'
+              return result
+
+          def verify_cache_seed():
+              assert input_mode()=='verified-warm-external-cache','Warm input requires the exact isolated proof branch'
+              manifest=unique_json((OUT/'warm-input-cache-manifest.json').read_text())
+              assert manifest['origin']==CACHE_ORIGIN and manifest['external_input_mode']==input_mode()
+              assert hashlib.sha256(json.dumps(manifest['files'],sort_keys=True).encode()).hexdigest()==CACHE_ORIGIN['cache_manifest_sha256'],'Cache file manifest differs from pinned original'
+              assert len(manifest['directories'])==CACHE_ORIGIN['cache_directories']
+              assert hashlib.sha256(json.dumps(manifest['directories'],sort_keys=True).encode()).hexdigest()==CACHE_ORIGIN['directory_manifest_sha256'],'Cache directory manifest differs from pinned original'
+              assert manifest['files']==files(LIVE),'Warm input bytes, file modes or timestamps changed'
+              assert manifest['directories']==directory_metadata(LIVE),'Extra or changed cache-only directory'
+              assert all(name.startswith(CACHE_PREFIX) for name in manifest['files']),'Noncache native input'
+              assert len(manifest['files'])==CACHE_ORIGIN['cache_files']
+              assert sum(row['bytes'] for row in manifest['files'].values())==CACHE_ORIGIN['cache_bytes']
+              verify_missing_markers(manifest['files'])
+
+          def restore_external_cache(artifact):
+              # The pinned original failed artifact supplies external inputs only; its world and receipts are never restored.
+              assert input_mode()=='verified-warm-external-cache'
+              assert not LIVE.exists() and not LIVE.is_symlink(),'Warm trial must begin without any live directory'
+              assert artifact.is_file() and not artifact.is_symlink()
+              assert artifact.stat().st_size==CACHE_ORIGIN['artifact_bytes'] and digest(artifact)==CACHE_ORIGIN['artifact_sha256']
+              staging=ROOT/'addon/build/functional-warm-cache-staging'
+              staging.mkdir(parents=True,exist_ok=False)
+              with zipfile.ZipFile(artifact) as original:
+                  entries={}
+                  for entry in original.infolist():
+                      safe_parts(entry.filename.rstrip('/') if entry.is_dir() else entry.filename)
+                      assert entry.filename not in entries,'Duplicate ZIP entry'
+                      mode=entry.external_attr>>16
+                      assert not stat.S_ISLNK(mode) and stat.S_IFMT(mode) in (0,stat.S_IFREG,stat.S_IFDIR),'Linked/special ZIP entry'
+                      entries[entry.filename]=entry
+                  manifest_entry=entries[ORIGINAL_PROOF+'complete-natural-run-archive.json']
+                  descriptor=unique_json(original.read(manifest_entry))
+                  assert descriptor['archive']=='complete-natural-run.tar.gz' and descriptor['source']=='addon/build/city-provider-native-construction'
+                  assert descriptor['bytes']==CACHE_ORIGIN['archive_bytes'] and descriptor['sha256']==CACHE_ORIGIN['archive_sha256']
+                  expected=descriptor['verified_archive_files']
+                  assert len(expected)==CACHE_ORIGIN['archive_files']
+                  assert sum(row['bytes'] for row in expected.values())==CACHE_ORIGIN['archive_file_bytes']
+                  for name,row in expected.items():
+                      safe_parts(name)
+                      assert set(row)=={'bytes','sha256','mode','mtime_ns'}
+                      assert all(type(row[key]) is int for key in ('bytes','mode','mtime_ns'))
+                      assert row['bytes']>=0 and 0<=row['mode']<=0o777
+                  selected={name:row for name,row in expected.items() if name.startswith(CACHE_PREFIX)}
+                  assert hashlib.sha256(json.dumps(selected,sort_keys=True).encode()).hexdigest()==CACHE_ORIGIN['cache_manifest_sha256'],'Original cache file manifest differs'
+                  assert len(selected)==CACHE_ORIGIN['cache_files']
+                  assert sum(row['bytes'] for row in selected.values())==CACHE_ORIGIN['cache_bytes']
+                  verify_missing_markers(selected)
+                  archive_entry=entries[ORIGINAL_PROOF+descriptor['archive']]
+                  assert archive_entry.file_size==CACHE_ORIGIN['archive_bytes']
+                  class Measured:
+                      def __init__(self,stream):self.stream=stream;self.hash=hashlib.sha256();self.count=0
+                      def read(self,size=-1):
+                          block=self.stream.read(size);self.hash.update(block);self.count+=len(block);return block
+                  seen={};members=set();directories={};prior_result=None
+                  with original.open(archive_entry) as stream:
+                      measured=Measured(stream)
+                      with tarfile.open(fileobj=measured,mode='r|gz') as archive:
+                          for member in archive:
+                              parts=safe_parts(member.name)
+                              assert parts[0]=='city-provider-native-construction' and member.name not in members,'Wrong or duplicate native archive path'
+                              members.add(member.name);key='/'.join(parts[1:])
+                              assert member.isdir() or member.isfile(),'Linked/special native archive entry'
+                              row=metadata(member)
+                              admitted_directory=key in ('tellus','tellus/cache') or key.startswith(CACHE_PREFIX)
+                              if member.isdir():
+                                  if admitted_directory:
+                                      (staging/key).mkdir(parents=True,exist_ok=True);directories[key]=row
+                                  continue
+                              assert key in expected and key not in seen,'Unexpected or duplicate original file'
+                              assert member.size==expected[key]['bytes'],'Original archive file size differs'
+                              h=hashlib.sha256();count=0;target=None;receipt=[]
+                              try:
+                                  if key in selected:
+                                      destination=staging/key;destination.parent.mkdir(parents=True,exist_ok=True)
+                                      target=destination.open('xb')
+                                  with archive.extractfile(member) as source:
+                                      for block in iter(lambda:source.read(1024*1024),b''):
+                                          h.update(block);count+=len(block)
+                                          if target is not None:target.write(block)
+                                          if key=='city-construction-native-result.json':receipt.append(block)
+                              finally:
+                                  if target is not None:target.close()
+                              row.update({'bytes':count,'sha256':h.hexdigest()});seen[key]=row
+                              assert row==expected[key],'Original archive bytes, mode or timestamp differ'
+                              if key in selected:
+                                  os.chmod(destination,row['mode']);os.utime(destination,ns=(row['mtime_ns'],row['mtime_ns']))
+                              if receipt:prior_result=unique_json(b''.join(receipt))
+                      # Drain any remaining compressed bytes, including gzip trailers, before checking the complete inner archive.
+                      while measured.read(1024*1024):pass
+                      assert measured.count==CACHE_ORIGIN['archive_bytes'] and measured.hash.hexdigest()==CACHE_ORIGIN['archive_sha256']
+                  assert seen==expected,'Not every original archive file was verified'
+                  assert prior_result['source']==CACHE_ORIGIN['source'] and prior_result['status']=='failed' and prior_result['mode']=='fresh'
+                  assert len(directories)==CACHE_ORIGIN['cache_directories']
+                  assert hashlib.sha256(json.dumps(directories,sort_keys=True).encode()).hexdigest()==CACHE_ORIGIN['directory_manifest_sha256'],'Original cache directory manifest differs'
+                  assert set(directories)==set(directory_metadata(staging)),'Implicit or extra cache directory'
+                  for name,row in sorted(directories.items(),key=lambda item:len(PurePosixPath(item[0]).parts),reverse=True):
+                      directory=staging/name;os.chmod(directory,row['mode']);os.utime(directory,ns=(row['mtime_ns'],row['mtime_ns']))
+                  assert files(staging)==selected and directory_metadata(staging)==directories
+                  write('warm-original-archive.json',descriptor)
+                  write('warm-input-cache-manifest.json',{'origin':CACHE_ORIGIN,'external_input_mode':input_mode(),
+                      'cold_start_performance_evidence':False,'prior_natural_result_status':prior_result['status'],
+                      'files':selected,'directories':directories})
+              staging.rename(LIVE)
+              verify_cache_seed()
+
+          def fetch_warm_cache():
+              assert input_mode()=='verified-warm-external-cache'
+              assert os.environ['GITHUB_REPOSITORY']==CACHE_ORIGIN['repository']
+              api='https://api.github.com/repos/'+CACHE_ORIGIN['repository']+'/actions/artifacts/'+str(CACHE_ORIGIN['artifact_id'])
+              headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json',
+                       'X-GitHub-Api-Version':'2022-11-28','User-Agent':'hunters-gates-functional-cache-proof'}
+              with urllib.request.urlopen(urllib.request.Request(api,headers=headers),timeout=60) as response:
+                  artifact=unique_json(response.read())
+              assert artifact['id']==CACHE_ORIGIN['artifact_id'] and artifact['expired'] is False
+              assert artifact['size_in_bytes']==CACHE_ORIGIN['artifact_bytes']
+              assert artifact['digest']=='sha256:'+CACHE_ORIGIN['artifact_sha256']
+              assert artifact['workflow_run']['id']==CACHE_ORIGIN['run_id'] and artifact['workflow_run']['head_sha']==CACHE_ORIGIN['source']
+              write('warm-original-artifact-api.json',artifact)
+              # Never forward the GitHub bearer credential to the artifact storage redirect.
+              class NoRedirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self,*args,**kwargs):return None
+              try:
+                  urllib.request.build_opener(NoRedirect).open(urllib.request.Request(api+'/zip',headers=headers),timeout=60)
+              except urllib.error.HTTPError as error:
+                  assert error.code==302,'Expected GitHub artifact redirect';location=error.headers['Location']
+              else:raise AssertionError('GitHub artifact endpoint did not redirect')
+              url=urllib.parse.urlsplit(location)
+              assert url.scheme=='https' and url.hostname and not url.username and not url.password
+              archive=Path(os.environ['RUNNER_TEMP'])/'functional-buildings-original-16255105429.zip'
+              count=0
+              with urllib.request.urlopen(location,timeout=120) as response,archive.open('xb') as target:
+                  for block in iter(lambda:response.read(1024*1024),b''):
+                      count+=len(block);assert count<=CACHE_ORIGIN['artifact_bytes'],'Oversized original artifact';target.write(block)
+              restore_external_cache(archive)
 
           def capture_native(label,gradle_exit,tee_exit):
               # The pinned runtime logs its actual VM input arguments, including command-scoped JAVA_TOOL_OPTIONS.
@@ -251,6 +456,8 @@ jobs:
           elif command=='copy-fresh':copy_fresh()
           elif command=='verify-fresh':verify_fresh()
           elif command=='archive':archive()
+          elif command=='fetch-warm-cache':fetch_warm_cache()
+          elif command=='verify-cache-seed':verify_cache_seed()
           else:raise ValueError(command)
           PY
           python "$PROOF_ROOT/audit.py" source initial
@@ -335,6 +542,11 @@ jobs:
           assert hashlib.sha256(jar.read_bytes()).hexdigest()==row['jar_sha256']==os.environ['CITY_NATIVE_SHA']
           with open(os.environ['GITHUB_ENV'],'a') as env:env.write('CITY_NATIVE_JAR='+str(jar.resolve())+'\n')
           PY
+      - name: Restore only verified external Tellus cache inputs for the isolated warm trial
+        if: github.ref == 'refs/heads/proof/functional-buildings-warm-cache-20261209'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$PROOF_ROOT/audit.py" fetch-warm-cache
       - name: Run the original full natural construction and functional observation
         run: |
           python "$PROOF_ROOT/audit.py" source before-natural-fresh

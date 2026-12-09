@@ -116,12 +116,14 @@ public final class MonarchAuthorityProof {
         };
     }
     /** Solo facts use a new protocol; retained party awards keep their original meaning. */
-    public static String soloHeader(String monarch, Stage stage) { return prefix(monarch, stage) + "solo_expedition_v5"; }
+    public static String soloHeader(String monarch, Stage stage) { return prefix(monarch, stage) + "solo_expedition_v6"; }
+    private static String soloV5Header(String monarch,Stage stage){return prefix(monarch,stage)+"solo_expedition_v5";}
     private static String soloV4Header(String monarch,Stage stage){return prefix(monarch,stage)+"solo_expedition_v4";}
     private static String soloV3Header(String monarch,Stage stage){return prefix(monarch,stage)+"solo_expedition_v3";}
     public static boolean solo(Attempt attempt) {
         return attempt != null && attempt.stage() != Stage.ATTUNED && attempt.facts().values().stream()
                 .anyMatch(f -> f.objective().equals(soloHeader(attempt.monarch(), attempt.stage()))
+                        ||f.objective().equals(soloV5Header(attempt.monarch(),attempt.stage()))
                         ||f.objective().equals(soloV4Header(attempt.monarch(),attempt.stage()))
                         ||f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage())));
     }
@@ -146,6 +148,23 @@ public final class MonarchAuthorityProof {
     /** Personal mastery in one continuous guardian encounter. Health, source lifetime,
      * native cooldowns and owned payment remain authoritative; old v3 journals retain their choreography. */
     public static List<Goal> soloGoals(String monarch,Stage stage){
+        if("evolution".equals(monarch)&&stage==Stage.COMPLETE)return List.of(
+                g("pack_selects",EVOLUTION_PACK,Kind.SUMMON_ASSIST),
+                g("carapace_counters_alone","adaptation_1",Kind.GUARD).within(600),
+                g("predator_answers_alone",EVOLUTION_MANIFESTATION,Kind.TRANSFORMATION).within(600),
+                g("pack_reassembled",EVOLUTION_PACK,Kind.SUMMON_ASSIST).target(0,false).cast(0,false).within(600));
+        if("judgment".equals(monarch)&&stage==Stage.PARTIAL)return List.of(
+                g("native_harm",INCOMING,Kind.HIT),
+                g("verdict_personal_response",JUDGMENT_DOMAIN,Kind.DOMAIN).within(600),
+                g("bone_guard_alone",JUDGMENT_MANIFESTATION,Kind.INTERCEPT,Kind.GUARD).within(600));
+        if("judgment".equals(monarch)&&stage==Stage.COMPLETE)return List.of(
+                g("native_harm",INCOMING,Kind.HIT),
+                g("verdict_personal_response",JUDGMENT_DOMAIN,Kind.DOMAIN).within(600),
+                g("own_wounds_restored",JUDGMENT_DOMAIN,Kind.HEAL).cast(1,true).within(160),
+                g("personal_bone_guard",JUDGMENT_MANIFESTATION,Kind.INTERCEPT,Kind.GUARD).within(600));
+        return soloV5Goals(monarch,stage);
+    }
+    private static List<Goal> soloV5Goals(String monarch,Stage stage){
         if("creation".equals(monarch)&&stage==Stage.COMPLETE)return List.of(
                 g("construct_engages_alone",CREATION_CONSTRUCT,Kind.SUMMON_ASSIST),
                 g("own_equipment_restored",CREATION_WORKSHOP,Kind.REPAIR).amount(2).within(600),
@@ -197,6 +216,8 @@ public final class MonarchAuthorityProof {
         if(attempt==null)return List.of();
         if(attempt.facts().values().stream().anyMatch(f->f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage()))))
             return soloV3Goals(attempt.monarch(),attempt.stage());
+        if(attempt.facts().values().stream().anyMatch(f->f.objective().equals(soloV5Header(attempt.monarch(),attempt.stage()))))
+            return soloV5Goals(attempt.monarch(),attempt.stage());
         if(attempt.facts().values().stream().anyMatch(f->f.objective().equals(soloV4Header(attempt.monarch(),attempt.stage()))))
             return soloV4Goals(attempt.monarch(),attempt.stage());
         return solo(attempt)?soloGoals(attempt.monarch(),attempt.stage()):goals(attempt.monarch(),attempt.stage());
@@ -224,6 +245,7 @@ public final class MonarchAuthorityProof {
         var headers = attempt.facts().values().stream().filter(f ->
                 f.objective().equals(header(attempt.monarch(), attempt.stage()))
                         || f.objective().equals(soloHeader(attempt.monarch(), attempt.stage()))
+                        || f.objective().equals(soloV5Header(attempt.monarch(),attempt.stage()))
                         || f.objective().equals(soloV4Header(attempt.monarch(),attempt.stage()))
                         || f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage()))
                         || plagueBattlefieldTrial(attempt) && f.objective().equals(prefix("plague", attempt.stage()) + EXPEDITION_V1))

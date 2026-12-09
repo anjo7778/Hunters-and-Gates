@@ -105,7 +105,7 @@ public final class MonarchSoloTrials {
             var moved=move(actor,level,entry,0,0);
             if(moved==null||moved.level()!=level)throw new IllegalStateException("Original body did not enter");
             run=new Run(level,visit,moved);runs(server).put(visit.instance(),run);tickets(run,true);
-            var result=DungeonInstanceSavedData.get(level).create(visit.instance(),DUNGEON,DIMENSION,level.getSeed(),stage==Stage.PARTIAL?100:150,level.getGameTime());
+            var result=DungeonInstanceSavedData.get(level).create(visit.instance(),DUNGEON,DIMENSION,level.getSeed(),stage==Stage.PARTIAL?75:100,level.getGameTime());
             if(!result.success())throw new IllegalStateException(result.message());
             var instance=result.value();instance.setReturnPortalSuppressed(true);instance.setReturnPortalDeferred(true);
             // NPC ownership is the canonical holder, never a surrogate player participant.

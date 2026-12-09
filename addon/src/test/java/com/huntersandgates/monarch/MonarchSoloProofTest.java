@@ -35,7 +35,7 @@ class MonarchSoloProofTest {
     @Test void retainedV3JournalsUseTheirOriginalRequirementsAndCannotBeRelabeledV4(){
         for(String identity:List.of("iron_body","frost","creation")){
             var currentHeader=MonarchAuthorityProof.soloHeader(identity,Stage.COMPLETE);
-            var old=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()),currentHeader.replace("_v5","_v3"));
+            var old=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()),currentHeader.replace("_v6","_v3"));
             assertFalse(MonarchAuthorityProof.qualifyingFacts(old).isEmpty(),"The original v3 proof remains valid: "+identity);
             var facts=new LinkedHashMap<>(old.facts());var header=MonarchAuthorityProof.headerFact(old);
             facts.put(header.event(),new Fact(header.event(),currentHeader,header.encounter(),header.target(),null,header.tick()));
@@ -45,7 +45,7 @@ class MonarchSoloProofTest {
     @Test void creationRebuildNeedsANewPaidCastAndRetainedV4CannotBeRelabeled(){
         var holder=PowerHolder.nativeHunter(UUID.randomUUID());
         var header=MonarchAuthorityProof.soloHeader("creation",Stage.COMPLETE);
-        var old=complete("creation",Stage.COMPLETE,holder,header.replace("_v5","_v4"));
+        var old=complete("creation",Stage.COMPLETE,holder,header.replace("_v6","_v4"));
         assertFalse(MonarchAuthorityProof.qualifyingFacts(old).isEmpty());
         var facts=new LinkedHashMap<>(old.facts());var original=MonarchAuthorityProof.headerFact(old);
         facts.put(original.event(),new Fact(original.event(),header,original.encounter(),original.target(),null,original.tick()));
@@ -74,6 +74,16 @@ class MonarchSoloProofTest {
         assertFalse(plan.allowsNativeOffense(50,12,42));
         assertTrue(plan.allowsOptionalCast("emergency_guard",true));
         assertEquals(1,waiting.facts().size());assertFalse(MonarchAuthorityProof.readyForBoss(waiting));
+    }
+    @Test void evolutionAndJudgmentPreserveTheOldSoloChoreography(){
+        for(String identity:List.of("evolution","judgment")){
+            var current=MonarchAuthorityProof.soloHeader(identity,Stage.COMPLETE);
+            var old=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()),current.replace("_v6","_v5"));
+            assertFalse(MonarchAuthorityProof.qualifyingFacts(old).isEmpty());
+            var facts=new LinkedHashMap<>(old.facts());var header=MonarchAuthorityProof.headerFact(old);
+            facts.put(header.event(),new Fact(header.event(),current,header.encounter(),header.target(),null,header.tick()));
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(old,facts)).isEmpty());
+        }
     }
     @Test void allNinePersonalProtocolsRequireOwnedPaymentsAndRejectAnotherInstanceOrBody(){
         for(String identity:MonarchAuthorityProof.IDENTITIES)for(var holder:List.of(PowerHolder.player(UUID.randomUUID()),PowerHolder.nativeHunter(UUID.randomUUID())))

@@ -202,7 +202,8 @@ public final class NativeSocietyMonarchSoloGameTests {
         final boolean completeJourney;final AuthoritySettings originalAuthority;
         HunterEntity actor;boolean closed;long started,partialFinished=-1,returnedAt=-1;java.util.UUID partialInstance;
         long lastBudgetTick,combatTicks,recoveryTicks;boolean budgetWasActive=true;
-        java.util.UUID regenerationLot;int lastRegenerationCharges=com.huntersandgates.equipment.RegenerationRingItem.CHARGES;
+        final java.util.List<java.util.UUID> regenerationLots=new java.util.ArrayList<>(),manaHeartLots=new java.util.ArrayList<>();
+        int lastRegenerationCharges,lastManaHeartCharges;
         com.huntersandgates.power.NativeCastCommits.Subscription watch;HunterEntity watched;long refreshWatch;
         final java.util.Map<java.util.UUID,com.huntersandgates.power.NativeCastCommits.Receipt> payments=new java.util.LinkedHashMap<>();
         SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney){this(helper,monarch,completeJourney,"");}
@@ -265,9 +266,16 @@ public final class NativeSocietyMonarchSoloGameTests {
                 var commerce=SocietyServices.state(server).commerce();
                 var field=com.huntersandgates.society.commerce.CommerceState.class.getDeclaredField("lots");field.setAccessible(true);
                 @SuppressWarnings("unchecked") var lots=(java.util.Map<java.util.UUID,com.huntersandgates.society.commerce.CommerceState.Lot>)field.get(commerce);
-                for(String id:java.util.List.of("huntersgates:regeneration_ring","huntersgates:lifeweaver_pendant","huntersgates:mana_heart",
+                var supplies=new java.util.ArrayList<>(java.util.List.of("huntersgates:regeneration_ring","huntersgates:lifeweaver_pendant","huntersgates:mana_heart",
                         "huntersgates:aetherium_vanguard_helmet","huntersgates:aetherium_vanguard_chestplate",
-                        "huntersgates:aetherium_vanguard_leggings","huntersgates:aetherium_vanguard_boots")){
+                        "huntersgates:aetherium_vanguard_leggings","huntersgates:aetherium_vanguard_boots"));
+                // Two separate boss trials need a disclosed finite recovery
+                // stock. The native owner selects and spends these originals;
+                // no supply is added or refilled after the first admission.
+                if(completeJourney)for(int n=0;n<3;n++){
+                    supplies.add("huntersgates:regeneration_ring");supplies.add("huntersgates:mana_heart");
+                }
+                for(String id:supplies){
                     var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
                     var original=new net.minecraft.world.item.ItemStack(item);
                     if(monarch.equals("creation")&&item instanceof net.minecraft.world.item.ArmorItem)original.setDamageValue(64);
@@ -276,7 +284,12 @@ public final class NativeSocietyMonarchSoloGameTests {
                             com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id()),
                             (net.minecraft.nbt.CompoundTag)original.save(server.registryAccess()),"HG TEST ONLY - disclosed finite S-rank expedition supplies",0);
                     helper.assertTrue(lots.putIfAbsent(lot.id,lot)==null,"One original finite gear lot is allocated before the first trial");initialGear.add(lot.id);
-                    if(id.equals("huntersgates:regeneration_ring"))regenerationLot=lot.id;
+                    if(id.equals("huntersgates:regeneration_ring")){
+                        regenerationLots.add(lot.id);lastRegenerationCharges+=com.huntersandgates.equipment.RegenerationRingItem.CHARGES;
+                    }
+                    if(id.equals("huntersgates:mana_heart")){
+                        manaHeartLots.add(lot.id);lastManaHeartCharges+=com.huntersandgates.equipment.ManaHeartItem.CHARGES;
+                    }
                 }
                 if(completeJourney){
                     var original=new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
@@ -323,13 +336,25 @@ public final class NativeSocietyMonarchSoloGameTests {
             }
         }
         int originalRecoveryCharges(){
-            var lot=SocietyServices.state(server).commerce().lot(regenerationLot);
-            helper.assertTrue(lot!=null&&lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id())),
-                    "The original earlier recovery item retains its exact canonical owner");
-            var stack=net.minecraft.world.item.ItemStack.parseOptional(server.registryAccess(),lot.stack);
-            int remaining=com.huntersandgates.equipment.RegenerationRingItem.remaining(stack);
+            int remaining=0,mana=0;
+            for(var id:regenerationLots){
+                var lot=SocietyServices.state(server).commerce().lot(id);
+                helper.assertTrue(lot!=null&&lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id())),
+                        "Every original earlier recovery item retains its exact canonical owner");
+                var stack=net.minecraft.world.item.ItemStack.parseOptional(server.registryAccess(),lot.stack);
+                helper.assertTrue(stack.isEmpty()||stack.getItem() instanceof com.huntersandgates.equipment.RegenerationRingItem,
+                        "The original recovery lot cannot become a different supplied item");
+                remaining+=com.huntersandgates.equipment.RegenerationRingItem.remaining(stack);
+            }
+            for(var id:manaHeartLots){
+                var lot=SocietyServices.state(server).commerce().lot(id);
+                helper.assertTrue(lot!=null&&lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id())),
+                        "Every original native-resource item retains its exact canonical owner");
+                mana+=com.huntersandgates.equipment.ManaHeartItem.remaining(net.minecraft.world.item.ItemStack.parseOptional(server.registryAccess(),lot.stack));
+            }
             helper.assertTrue(remaining<=lastRegenerationCharges,"No native recovery or trial may refill the original finite item");
-            lastRegenerationCharges=remaining;return remaining;
+            helper.assertTrue(mana<=lastManaHeartCharges,"No trial may refill original native-resource items");
+            lastRegenerationCharges=remaining;lastManaHeartCharges=mana;return remaining;
         }
         void tick(){
             if(closed)return;

@@ -297,9 +297,11 @@ public final class MonarchAuthorityTrials {
         if (session == null || !live(session, false)
                 || !com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter, hunter.getTarget())) return null;
         var current = hunter.getTarget();
-        if (eligibleTrialTarget(session, hunter, current) && MonarchFields.infectable(current)) return current;
+        if (eligibleTrialTarget(session, hunter, current) && MonarchFields.infectable(current)
+                && plagueSeedHasSpreadOpportunity(hunter,current)) return current;
         return PowerTargets.hostiles(hunter, 16, 8,
-                candidate -> eligibleTrialTarget(session, hunter, candidate) && MonarchFields.infectable(candidate))
+                candidate -> eligibleTrialTarget(session, hunter, candidate) && MonarchFields.infectable(candidate)
+                        && plagueSeedHasSpreadOpportunity(hunter,candidate))
                 .stream().findFirst().orElse(null);
     }
     /** Keep an unseeded trial field available for an actual original raid carrier. */
@@ -310,7 +312,25 @@ public final class MonarchAuthorityTrials {
         var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
         if(nextPaidCastAbilityFor(session).filter(MonarchTechniques.PLAGUE_DOMAIN::equals).isEmpty()
                 &&!MonarchAuthorityProof.readyForBoss(attempt))return true;
-        return eligibleTrialTarget(session,hunter,candidate);
+        return eligibleTrialTarget(session,hunter,candidate)&&plagueSeedHasSpreadOpportunity(actor,candidate);
+    }
+    /**
+     * Complete starts with a real same-field transmission. Avoid spending its
+     * only initial seed on an isolated enemy. This loaded three-block query is
+     * advisory: enemies may move or counterplay before an actual paid pulse.
+     * Other stages and subsequent carriers keep their existing selection.
+     */
+    public static boolean plagueSeedHasSpreadOpportunity(LivingEntity actor,LivingEntity seed) {
+        var session=SESSIONS.get(actor);
+        if(!(actor instanceof HunterEntity hunter)||session==null||!session.monarch.equals("plague")
+                ||session.stage!=Stage.COMPLETE||!live(session,false))return true;
+        var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
+        if(!MonarchAuthorityProof.next(attempt).filter(MonarchAuthorityProof.goals("plague",Stage.COMPLETE).getFirst()::equals).isPresent())return true;
+        if(seed==null||!MonarchFields.infectable(seed)||seed.level()!=session.level)return false;
+        return session.level.getEntitiesOfClass(LivingEntity.class,seed.getBoundingBox().inflate(3),
+                candidate->MonarchFields.withinPlagueSpreadReach(seed,candidate)
+                        &&MonarchFields.infectable(candidate)&&eligibleTrialTarget(session,hunter,candidate))
+                .stream().findAny().isPresent();
     }
     private static Optional<String> nextPaidCastAbilityFor(Session session) {
         return MonarchAuthorityProof.nextPaidCastAbility(

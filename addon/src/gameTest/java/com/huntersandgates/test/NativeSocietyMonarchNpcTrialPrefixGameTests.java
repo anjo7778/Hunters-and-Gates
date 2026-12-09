@@ -446,6 +446,13 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("summoner_tag", tag.contains("huntersgates_summoner"));
             sample.put("burning", target.isOnFire());
             sample.put("poisoned", target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
+            sample.put("nearby_original_spread_candidates",originalHostiles.stream().filter(this::actualHostile)
+                    .filter(candidate->candidate!=target&&target.distanceToSqr(candidate)<=49)
+                    .sorted(Comparator.comparingDouble(target::distanceToSqr)).limit(8)
+                    .map(candidate->Map.of("target",candidate.getUUID().toString(),"distance_squared",target.distanceToSqr(candidate),
+                            "infectable",MonarchFields.infectable(candidate),
+                            "spread_reach",MonarchFields.withinPlagueSpreadReach(target,candidate),
+                            "actor_distance_squared",raidBody.distanceToSqr(candidate))).toList());
             var currentAttempt = attempt(); var colony = currentAttempt == null ? null : objective(currentAttempt, 0);
             sample.put("matches_colony_target", colony != null && colony.target().equals(target.getUUID()));
             if (colony != null) sample.put("colony_deadline", colony.tick() + MonarchAuthorityProof.goals(currentAttempt.monarch(), currentAttempt.stage()).get(1).maximumGap());
@@ -784,7 +791,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 return (LivingEntity)body;
             }
             if (plaguePositionTarget != null) {
-                if (actualHostile(plaguePositionTarget)) return plaguePositionTarget;
+                if (actualHostile(plaguePositionTarget)
+                        && MonarchAuthorityTrials.plagueSeedHasSpreadOpportunity(raidBody,plaguePositionTarget)) return plaguePositionTarget;
                 clearPlaguePosition("target_invalid");
             }
             // Before any colony exists, a nearer original enemy can be behind
@@ -795,6 +803,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             nextPlagueTargetSearch = now + 20;
             for (var candidate : originalHostiles.stream().filter(this::actualHostile)
                     .filter(MonarchFields::infectable)
+                    .filter(candidate->MonarchAuthorityTrials.plagueSeedHasSpreadOpportunity(raidBody,candidate))
                     .sorted(Comparator.comparingDouble(raidBody::distanceToSqr)).limit(8).toList()) {
                 plaguePositionCandidates++;
                 if (planPlaguePosition(candidate)) return candidate;

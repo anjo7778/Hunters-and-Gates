@@ -118,11 +118,17 @@ public final class MonarchFields {
         double radius=lease.step().number("radius",7);
         return PowerTargets.hostiles(actor,radius,8).stream().filter(t->actor.distanceToSqr(t)<=radius*radius).toList();
     }
+    /** Existing colony contact geometry, also used before an NPC pays for its first Complete seed. */
+    public static boolean withinPlagueSpreadReach(LivingEntity origin,LivingEntity candidate){
+        return origin!=null&&candidate!=null&&origin!=candidate&&origin.isAlive()&&candidate.isAlive()
+                &&origin.level()==candidate.level()&&origin.distanceToSqr(candidate)<=9
+                &&PowerCombat.hasLoadedLineOfSight(origin,candidate);
+    }
     private boolean transmittingCarrier(LivingEntity origin,LivingEntity candidate){
         return origin!=null&&origin!=candidate&&carriers.containsKey(origin.getUUID())
                 &&target(origin.getUUID())==origin&&!origin.isOnFire()
                 &&PowerRuntime.ownsStatus(actor,origin,MobEffects.POISON,lease)
-                &&origin.distanceToSqr(candidate)<=9&&PowerCombat.hasLoadedLineOfSight(origin,candidate);
+                &&withinPlagueSpreadReach(origin,candidate);
     }
 
     /**

@@ -164,7 +164,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 // vehicle approach, correctly holding both residents' taxis.
                 // Its supported shop interior also observes the engineer's
                 // legitimate post-construction shopping within the original
-                // 64-block view radius. Retain four stationary observers and
+                // 64-block view radius. Retain stationary observers and
                 // ordinary culling, traffic safety and independent worker duty.
                 var priorShop=ofKind(FacilityKind.SHOP);
                 customer=addViewer(priorShop.entrance().relative(priorShop.facing().getOpposite(),3));
@@ -174,6 +174,19 @@ public final class NativeSocietyHousingJourneyGameTests {
                         &&level.getBlockState(shopFeet.below()).isFaceSturdy(level,shopFeet.below(),net.minecraft.core.Direction.UP)
                         &&priorShop.usableBounds().contains(customer.player.position())&&road.surface(shopFeet.getX(),shopFeet.getZ()).isEmpty(),
                         "Post-construction shop observation starts in its original supported clear interior outside the native road");
+                // The unfiltered run reaches a west worksite stance just
+                // beyond the apartment observer's original 64-block radius.
+                // Observe from the existing workshop roof, away from all
+                // road and ground work bodies; never extend production view
+                // distance or keep an unobserved body alive artificially.
+                var roof=source.entrance().relative(source.facing().getOpposite(),3)
+                        .atY(source.groundY()+source.kind().floors()*5+1);
+                var workshopObserver=addViewer(roof);
+                helper.assertTrue(level.noCollision(workshopObserver.player,workshopObserver.player.getBoundingBox())
+                        &&level.getBlockState(roof.below()).isFaceSturdy(level,roof.below(),net.minecraft.core.Direction.UP)
+                        &&road.surface(roof.getX(),roof.getZ()).map(c->roof.getY()>=c.floorY()+5).orElse(true),
+                        "The worksite observer starts once on the original supported clear workshop roof above native traffic: floor="
+                                +level.getBlockState(roof.below())+"/feet="+level.getBlockState(roof)+"/position="+workshopObserver.player.position());
                 for (var viewer : viewers) viewer.state().golds = 100;
                 capture("prepared_original_geometry");
             } catch (Exception | Error failure) { close(); throw failure; }
@@ -997,6 +1010,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             if (observedMoney != null) row.put("last_money_boundary", observedMoney);
             row.put("native_hunter_wallet_observations", hunterWalletObservations());
             row.put("viewer_wallets", viewers.stream().map(v -> Map.of("id", v.player.getUUID(), "gold", PlayerGuildFunds.balance(v.player))).toList());
+            row.put("viewer_positions",viewers.stream().map(v->Map.of("id",v.player.getUUID(),"position",vector(v.player.position()))).toList());
             var path = body == null ? null : body.getNavigation().getPath();
             row.put("path_target", path == null ? "" : path.getTarget().toShortString());
             row.put("path_end", path == null || path.getEndNode() == null ? "" : path.getEndNode().asBlockPos().toShortString());

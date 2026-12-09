@@ -48,7 +48,15 @@ public final class NativeTransportOwnershipGameTests {
         helper.onEachTick(()->{
             if(done[0])return;
             try{
-                if(!f.ready()){helper.assertTrue(++ticks[0]<280,"Owned-vehicle fixture finishes native entity IO and enters ticking status");return;}
+                if(!f.ready()){
+                    helper.assertTrue(++ticks[0]<280,"Owned-vehicle fixture finishes native entity IO and enters ticking status");
+                    // GameTest runs without ordinary tick pacing. Let native
+                    // entity IO finish during at most one normal tick slice;
+                    // the next real entity-manager tick consumes its result.
+                    // Keep the original 280 polls and 320-tick deadline.
+                    long until=System.nanoTime()+50_000_000L;
+                    f.city.level.getServer().managedBlock(()->f.ready()||System.nanoTime()>=until);return;
+                }
                 transactions(helper,f);done[0]=true;f.close();helper.succeed();
             }catch(Exception|Error error){done[0]=true;f.close();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
         });
@@ -60,6 +68,10 @@ public final class NativeTransportOwnershipGameTests {
         // this synchronous transaction test; never change production admission.
         var activeField=ModernWorldServer.class.getDeclaredField("ACTIVE");activeField.setAccessible(true);
         var modern=(Map<net.minecraft.server.level.ServerLevel,Boolean>)activeField.get(null);
+        // Native chunk workers can observe this scoped activation while
+        // completing already queued chunks. Install its real failure owner
+        // first, as ordinary modern-world activation does.
+        ModernGenerationQuarantine.initialize(f.city.level);
         Boolean previous=modern.put(f.city.level,true);
         try{transactionsActive(h,f);}
         finally{if(previous==null)modern.remove(f.city.level);else modern.put(f.city.level,previous);}

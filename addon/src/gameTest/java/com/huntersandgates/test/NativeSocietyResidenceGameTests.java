@@ -189,9 +189,30 @@ public final class NativeSocietyResidenceGameTests {
             var body=progress.body;
             helper.assertTrue(fixture.base.level.getEntity(person.id())==body&&body.isAlive(),"The original body remains canonical throughout its native walk");
             if(progress.departing){
-                if(body.isSleeping())return;
-                helper.assertTrue(!fixture.base.level.getBlockState(assigned.bed()).getValue(BedBlock.OCCUPIED)
-                        &&!body.getBrain().hasMemoryValue(MemoryModuleType.HOME),"Ordinary entity ticks wake the departing resident and free the original bed");
+                // The first physical cleanup cadence after departure is the
+                // observation boundary. Native wake/HOME acquisition may occur
+                // between cadences; never wait for a later lucky clean poll.
+                int cleanupTick=(progress.nativeStart/10+1)*10;
+                if(body.tickCount<cleanupTick)return;
+                var bedState=fixture.base.level.getBlockState(assigned.bed());
+                boolean originalBed=bedState.getBlock() instanceof BedBlock;
+                boolean occupied=originalBed&&bedState.getValue(BedBlock.OCCUPIED);
+                var homeMemory=body.getBrain().getMemory(MemoryModuleType.HOME);
+                var poi=fixture.base.level.getPoiManager();
+                boolean nativeHome=poi.existsAtPosition(PoiTypes.HOME,assigned.bed());
+                int freeTickets=nativeHome?poi.getFreeTickets(assigned.bed()):-1;
+                String diagnostic="/departure_native_tick="+progress.nativeStart+"/cleanup_native_tick="+cleanupTick
+                        +"/native_tick="+body.tickCount+"/game_tick="+fixture.base.level.getGameTime()+"/day_tick="+fixture.base.level.getDayTime()
+                        +"/sleep="+body.isSleeping()+"/sleep_pos="+body.getSleepingPos()+"/pose="+body.getPose()+"/body="+body.position()
+                        +"/bed="+bedState+"/occupied="+occupied+"/home="+homeMemory+"/poi_present="+nativeHome+"/poi_free="+freeTickets
+                        +"/body_health="+body.getHealth()+"/person_health="+person.health()+"/routine="+person.routine()
+                        +"/destination="+person.destination()+"/trip="+person.trip();
+                helper.assertTrue(body.tickCount==cleanupTick,"Observe the first scheduled ordinary residence cleanup without skipping a boundary"+diagnostic);
+                helper.assertTrue(!body.isSleeping()&&originalBed&&!occupied&&homeMemory.isEmpty(),
+                        "Ordinary entity ticks wake the departing resident and free the original bed"+diagnostic);
+                helper.assertTrue(nativeHome&&freeTickets==1&&body.getHealth()==20&&person.health()==20,
+                        "The same ordinary cleanup releases the original native bed ticket and preserves actual health"+diagnostic);
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RESIDENCE_DEPARTURE{}",diagnostic);
                 progress.complete=true;return;
             }
             if(!body.isSleeping()){
@@ -202,7 +223,7 @@ public final class NativeSocietyResidenceGameTests {
                     "Elapsed native ticks move the resident more than a block before native bedtime positioning; setup is not counted as walking");
             helper.assertTrue(body.getHealth()==20&&person.health()==20,"Ordinary home activity preserves actual health");
             set(person,"routine",CityLifeState.Routine.COMMUTING);set(person,"destination","pending-workplace");
-            progress.departing=true;
+            progress.nativeStart=body.tickCount;progress.departing=true;
         });
     }
 

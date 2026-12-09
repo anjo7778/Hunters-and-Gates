@@ -90,6 +90,7 @@ public final class RenderedModernTransitJourneys {
         volatile UUID ticket;
         volatile CityTerminalNetwork.Snapshot ticketReply;
         volatile long charterAircraft;
+        volatile CharterSetup charterSetup;
         CompletableFuture<PrivateAirService.Offer> charterOfferPending;
         long charterOfferObservedAt, charterOfferCount;
         int charterOfferSamples;
@@ -290,7 +291,7 @@ public final class RenderedModernTransitJourneys {
         });
         if(ride.charter){
             ui.uiActionOnPreparedPage("buy actual "+ride.name+" ticket",a->a.verb().equals("charter_buy")
-                    &&a.target().equals(ride.destination.id()),reply->ride.ticketReply=reply);
+                    &&a.target().equals(ride.destination.id())&&a.value().startsWith(ride.charterAircraft+":"),reply->ride.ticketReply=reply);
         }else ui.uiAction("buy actual "+ride.name+" ticket",a->a.verb().equals("ticket")&&a.target().equals(ride.destination.id())
                 &&a.value().startsWith(ride.filter+":"),reply->ride.ticketReply=reply);
         h.serverAction("verify one paid "+ride.name+" ticket",p->{
@@ -316,7 +317,9 @@ public final class RenderedModernTransitJourneys {
             if(!ride.charter)require(trip.routes().equals(ride.routes.stream().map(Route::id).toList()),"The displayed native itinerary changed before purchase");
             ride.ticket=trip.id();ride.paid=trip.paid();ride.after=PlayerGuildFunds.balance(p);ride.startTick=p.serverLevel().getGameTime();
             require(ride.paid>0&&ride.before-ride.after==ride.paid,"Native ticket did not debit the exact shared-wallet fare");
-            if(ride.charter){ride.charterAircraft=PrivateAirService.charteredAircraft(state.route(trip.currentRoute()));require(ride.charterAircraft!=0,"Purchased ticket has no exact charter aircraft");}
+            if(ride.charter){long paidAircraft=PrivateAirService.charteredAircraft(state.route(trip.currentRoute()));require(paidAircraft!=0&&paidAircraft==ride.charterAircraft,"Purchased ticket changed the exact quoted charter aircraft");
+                require(ride.charterSetup!=null&&ride.charterSetup.aircraft()==paidAircraft,"Charter waiting pose belongs to another native aircraft");
+            }
         });
         h.capture(ride.name+"_ticket",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);
         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
@@ -349,14 +352,17 @@ public final class RenderedModernTransitJourneys {
             // foot, then let supported walking and actual open doors decide entry.
             // This setup occurs before the journey; no actor is relocated aboard.
             if (ride.charter) {
-                // Buying requires the original terminal. Its actual open-door
-                // window is already running when the customer leaves that UI.
-                // Set up this independent journey on the existing landward
-                // platform, three blocks back from the boarding point, rather
-                // than at the stair foot 26 blocks from the actual doorway.
-                // This is outside the aircraft: boarding still requires normal
-                // forward input, the native platform check and a real open door.
-                var feet=stop.boarding().north(3);var position=Vec3.atBottomCenterOf(feet);
+                // The nominal boarding marker can be at the opposite stairway
+                // when the real aircraft is reversed. Retain the supported,
+                // outside-door waiting pose observed for the exact quoted body.
+                // This remains pre-journey setup, never native boarding.
+                var setup=ride.charterSetup;
+                require(setup!=null&&setup.aircraft()==ride.charterAircraft,"The quoted native charter has no matching outside-door setup");
+                var position=setup.feet();var feet=BlockPos.containing(position);
+                require(position.distanceToSqr(Vec3.atBottomCenterOf(stop.boarding()))<64*64
+                                &&position.distanceToSqr(setup.door())>=2.5*2.5
+                                &&position.distanceToSqr(setup.door())<=4.5*4.5,
+                        "Charter setup must remain outside the real door on this original platform");
                 require(p.serverLevel().hasChunkAt(feet)
                                 &&p.serverLevel().getBlockState(feet.below()).getBlock() instanceof org.mtr.block.PlatformHelper
                                 &&p.serverLevel().noCollision(new AABB(position.add(-.3,0,-.3),position.add(.3,1.8,.3))),
@@ -364,6 +370,7 @@ public final class RenderedModernTransitJourneys {
                 viewpoint=position;
                 h.receipt(ride.name+"_air_waiting_pose",Map.of("setup_only",true,"standoff",point(viewpoint),
                         "boarding_pad",point(Vec3.atBottomCenterOf(stop.boarding())),"landward_offset_blocks",3,
+                        "native_door",point(setup.door()),"native_aircraft",Long.toString(setup.aircraft()),
                         "support","mtr:platform","boarding_requires_native_open_door",true));
             } else if (airMode(ride)) {
                 var facility = stop.facility();var bounds = facility.footprint();
@@ -1205,6 +1212,54 @@ public final class RenderedModernTransitJourneys {
                 }).toList());
         return Map.copyOf(facts);
     }
+    private record CharterSetup(long aircraft,Vec3 door,Vec3 feet) {}
+
+    /** Read-only pre-journey geometry from the same native body/model/door
+     * predicates used for boarding. Never moves a body, opens a door,
+     * requests terrain or grants riding; the server rechecks loaded support. */
+    private CharterSetup charterWaitingPose(Ride ride,long aircraft){
+        if(mc.player==null||mc.level==null)return null;
+        var leg=ride.legs.getFirst();var candidates=new ArrayList<CharterSetup>();
+        for(VehicleExtension vehicle:MinecraftClientData.getInstance().vehicles){
+            var extra=vehicle.vehicleExtraData;
+            if(vehicle.getId()!=aircraft||vehicle.isMoving()||extra.getDoorMultiplier()<=0
+                    ||!vehicle.persistentVehicleData.checkCanOpenDoors()
+                    ||extra.getThisPlatformId()!=leg.originPlatform||extra.getNextPlatformId()!=leg.destinationPlatform
+                    ||extra.getThisRouteId()!=leg.nativeRoute&&extra.getNextRouteId()!=leg.nativeRoute)continue;
+            var cars=vehicle.getVehicleCarsAndPositions();
+            for(int index=0;index<cars.size();index++){
+                var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
+                for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
+                    poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}
+                var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);
+                final int car=index;
+                CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),pair.left().getVehicleId(),resource->{
+                    var model=resource.left();if(!model.getId().equals(pair.left().getVehicleId()))return;
+                    var cache=model.getCachedVehicleResource(car,cars.size());if(cache==null)return;
+                    for(AABB box:cache.doorways){
+                        if(!RenderVehicleHelper.canOpenDoors(box,pose,ignored->{}))continue;
+                        var local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);
+                        var door=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                        for(var direction:List.of(net.minecraft.core.Direction.NORTH,net.minecraft.core.Direction.EAST,
+                                net.minecraft.core.Direction.SOUTH,net.minecraft.core.Direction.WEST)){
+                            var block=BlockPos.containing(door).relative(direction,3);var feet=Vec3.atBottomCenterOf(block);
+                            double distance=feet.distanceToSqr(door);
+                            if(distance<2.5*2.5||distance>4.5*4.5
+                                    ||Math.abs(feet.y-Vec3.atBottomCenterOf(leg.origin.boarding()).y)>.02
+                                    ||feet.distanceToSqr(Vec3.atBottomCenterOf(leg.origin.boarding()))>=64*64
+                                    ||!mc.level.hasChunkAt(block)
+                                    ||!(mc.level.getBlockState(block.below()).getBlock() instanceof org.mtr.block.PlatformHelper)
+                                    ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,feet,mc.player.getBbWidth(),mc.player.getBbHeight()))continue;
+                            candidates.add(new CharterSetup(aircraft,door,feet));
+                        }
+                    }
+                });
+            }
+        }
+        return candidates.stream().min(Comparator.comparingDouble(candidate->candidate.feet().distanceToSqr(
+                Vec3.atBottomCenterOf(leg.origin.boarding())))).orElse(null);
+    }
+
     private boolean charterOffer(Ride ride) {
         Leg leg=ride.legs.getFirst();leg.boardingStep="wait for a real empty charter aircraft with open doors";
         // This is the same native open-door window needed to board. Begin the
@@ -1225,7 +1280,8 @@ public final class RenderedModernTransitJourneys {
             }
             if(offer.available()&&ui.preparedActionReady(action->action.verb().equals("charter_buy")
                     &&action.target().equals(ride.destination.id())&&action.value().startsWith(offer.aircraft()+":"))){
-                ride.charterAircraft=offer.aircraft();return true;
+                var setup=charterWaitingPose(ride,offer.aircraft());
+                if(setup!=null){ride.charterAircraft=offer.aircraft();ride.charterSetup=setup;return true;}
             }
         }
         // Refresh the real prepared menu during the existing wait, rather than

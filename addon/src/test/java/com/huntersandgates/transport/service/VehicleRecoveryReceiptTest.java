@@ -3,7 +3,9 @@ package com.huntersandgates.transport.service;
 import com.huntersandgates.transport.roads.NativeStreetCorridor;
 import com.huntersandgates.transport.roads.NativeStreetStrip;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -56,6 +58,36 @@ final class VehicleRecoveryReceiptTest {
         assertThrows(IllegalArgumentException.class,()->VehicleRecoveryReceipt.decode(foreign));
         var broken=original.copy();broken.getList("references",Tag.TAG_STRING).removeLast();
         assertThrows(IllegalArgumentException.class,()->VehicleRecoveryReceipt.decode(broken));
+    }
+    private static TransportState.Vehicle recoveryVehicle(VehicleRecoveryReceipt.Job job,TransportState.VehicleStatus status,int attachment){
+        var body=new CompoundTag();body.putInt("declaredAttachment",attachment);
+        body.put("HuntersGatesRecovery",VehicleRecoveryReceipt.encode(job));
+        return new TransportState.Vehicle(job.vehicle(),new TransportState.Actor(TransportState.ActorKind.PUBLIC,new UUID(0,8)),
+                "huntersgates:freight_truck",job.destination(),status,new UUID(0,9),null,null,-1,0,true,Set.of(),42,90,body.toString());
+    }
+    private static VehicleRecoveryReceipt.Job progress(VehicleRecoveryReceipt.Job job,long elapsed,long last,long paid,UUID incident){
+        return new VehicleRecoveryReceipt.Job(job.vehicle(),job.road(),job.destination(),job.country(),paid,job.duration(),
+                elapsed,last,job.generation(),job.references(),incident,job.nativeRoad());
+    }
+    @Test void onlyEarlierProgressOfTheExactFundedTowMayBeCheckpointedBeforeFoodHandoff(){
+        var pending=nativeJob(new UUID(0,3));var complete=progress(pending,pending.duration(),120,pending.paid(),pending.incident());
+        var live=recoveryVehicle(complete,TransportState.VehicleStatus.STORED,7);
+        var saved=recoveryVehicle(pending,TransportState.VehicleStatus.RECOVERING,7);
+        assertTrue(VehicleRecoveryReceipt.canCheckpointCompletion(live,saved,pending.incident(),pending.generation()));
+        assertFalse(VehicleRecoveryReceipt.canCheckpointCompletion(live,null,pending.incident(),pending.generation()));
+        assertFalse(VehicleRecoveryReceipt.canCheckpointCompletion(live,live,pending.incident(),pending.generation()));
+        assertFalse(VehicleRecoveryReceipt.canCheckpointCompletion(live,recoveryVehicle(pending,TransportState.VehicleStatus.PARKED,7),pending.incident(),pending.generation()));
+        assertFalse(VehicleRecoveryReceipt.canCheckpointCompletion(live,recoveryVehicle(pending,TransportState.VehicleStatus.RECOVERING,8),pending.incident(),pending.generation()));
+        assertFalse(VehicleRecoveryReceipt.canCheckpointCompletion(live,saved,new UUID(0,4),pending.generation()));
+        assertFalse(VehicleRecoveryReceipt.canCheckpointCompletion(live,saved,pending.incident(),pending.generation()+1));
+        for(var conflict:List.of(progress(pending,3,100,43,pending.incident()),
+                progress(pending,3,100,42,new UUID(0,4)),progress(pending,3,120,42,pending.incident()),
+                progress(pending,14,100,42,pending.incident()))){
+            assertFalse(VehicleRecoveryReceipt.canCheckpointCompletion(live,recoveryVehicle(conflict,TransportState.VehicleStatus.RECOVERING,7),
+                    pending.incident(),pending.generation()));
+        }
+        assertFalse(VehicleRecoveryReceipt.canCheckpointCompletion(recoveryVehicle(pending,TransportState.VehicleStatus.STORED,7),
+                saved,pending.incident(),pending.generation()));
     }
     @Test void narrowOrUnmeasuredNativeRoutesCannotAuthorizeSavedRecovery(){
         var narrow=path(2);

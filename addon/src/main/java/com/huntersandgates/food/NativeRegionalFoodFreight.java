@@ -748,7 +748,21 @@ public final class NativeRegionalFoodFreight {
                 &&sameTicket(predecessor,disk.transport().trip(predecessor.id()))
                 &&!predecessor.equals(disk.transport().trip(predecessor.id()))){c.checkpoint.saveSociety();return;}
         var terminal=VehicleRecoveryService.completedIncidentDestination(c.level,recovery.vehicle(),recovery.incident(),recovery.generation()).orElse(null);
-        if(terminal==null||!RegionalSupplyRoute.parking(terminal))return;
+        if(terminal==null||!RegionalSupplyRoute.parking(terminal)
+                ||predecessor==null||predecessor.status()!=TransportState.Status.CANCELLED
+                ||predecessor.materialized()||predecessor.vehicle()!=null
+                ||!matches(s,predecessor)||!predecessor.equals(disk.transport().trip(predecessor.id())))return;
+        // Do not publish a Food terminal until the actual original completed
+        // tow exists in Society's independently read primary. Only a verified
+        // earlier funded progress of this exact job may be checkpointed here.
+        var completed=c.transport.vehicle(recovery.vehicle());
+        var savedCompleted=disk.transport().vehicle(recovery.vehicle());
+        if(completed==null)return;
+        if(!completed.equals(savedCompleted)){
+            if(VehicleRecoveryService.canCheckpointCompletedIncident(completed,savedCompleted,recovery.incident(),recovery.generation()))
+                c.checkpoint.saveSociety();
+            return;
+        }
         if(recovery.terminal().isEmpty()){update(c,s,s.with(s.phase(),s.driverLeg(),recovery.at(terminal),s.carrier()));return;}
         if(!terminal.equals(recovery.terminal()))return;
         if(terminal.equals(s.route().destinationParking())){

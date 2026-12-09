@@ -379,11 +379,20 @@ public final class VehicleRecoveryService {
     /** Exact completed receipt used by the original parcel escrow. A parked
      * body, paid pickup, partial timer or another native generation cannot
      * release goods at a remote terminal. */
+    /** Called only after actual native completed-destination observation.
+     * The original Society primary may advance its own older funded receipt,
+     * but a missing, conflicting or already replaced vehicle is not repair authority. */
+    public static boolean canCheckpointCompletedIncident(TransportState.Vehicle live,TransportState.Vehicle saved,UUID incident,long generation){
+        return VehicleRecoveryReceipt.canCheckpointCompletion(live,saved,incident,generation);
+    }
+
     public static Optional<String> completedIncidentDestination(ServerLevel level,UUID vehicleId,UUID incident,long generation){
         CountryServer.requireThread(level.getServer());var state=TransportService.state(level.getServer());
         var vehicle=state==null?null:state.vehicle(vehicleId);
         if(vehicle==null||vehicle.status()!=VehicleStatus.STORED||vehicle.trip()!=null||generation<1||incident==null
-                ||level.getEntity(vehicle.entityId())!=null)return Optional.empty();
+                ||level.getEntity(vehicle.entityId())!=null
+                ||!(level instanceof com.huntersandgates.mixin.NativeEntitySectionsAccessor access)
+                ||access.huntersgates$nativeEntitySections().isLoaded(vehicle.entityId()))return Optional.empty();
         try{
             var body=TagParser.parseTag(vehicle.nativeData());var job=decode(body.getCompound(KEY));
             if(!vehicleId.equals(job.vehicle())||!incident.equals(job.incident())||generation!=job.generation()

@@ -533,7 +533,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     &&admittedParty.party().equals(hunter.player.getPersistentData().getUUID("hs_active_gate_party_id")),
                 "Controlled navigation retains the exact original live native helper and admitted party: "+status());
             var delta=position.subtract(hunter.player.position());double distance=delta.length();
-            if(distance<.001)return true;
+            // Collision-qualified ground recovery can require a sub-millimetre
+            // downward projection. Apply every nonzero bounded segment so the
+            // original micrometre support predicate can actually be satisfied.
+            if(distance==0)return true;
             long now=home.getGameTime();if(lastNavigationTick==now){
                 if(stage==5&&afterPhase==0)custodyNavigationWait="already_moved_this_tick";
                 return false;

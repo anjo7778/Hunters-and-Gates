@@ -1,6 +1,6 @@
 # Functional generated buildings — 2026-12-09 evidence
 
-**The original residence restart is verified; natural generated-building fresh/reopen acceptance remains incomplete.** This record preserves the original natural timeout and the current failed broad CI cohorts. The isolated warm-cache workflow has passing input-handling controls and a queued publication snapshot, not a qualified native outcome.
+**Residence restart, cleanup, scoped component cases and passenger journeys are verified; natural fresh/reopen acceptance remains incomplete.** The first warm trial generated the required buildings within the original clock but failed a stale reservation-template check. The narrow reader correction is published; its replacement run was queued at the snapshot below. This record preserves both failed attempts and the failed broad CI cohorts.
 
 ## Source and scope
 
@@ -15,7 +15,9 @@ These files are compact evidence projections. Original hosted artifacts retain t
 | [original-native-verification.json](original-native-verification.json) | Original ZIP and both inner-archive digests/counts; unchanged source map; independent residence acceptance and natural rejection; original saved-world observations. |
 | [original-residence-reader.json](original-residence-reader.json) | Exact independent passing reader output, byte-identical to the original hosted output. |
 | [current-ci-audit.md](current-ci-audit.md) and [current-ci-audit.json](current-ci-audit.json) | Original native XML failure messages, case counts, artifact/XML digests, job timestamps, code sources, ownership and inference limits for three failed broad cohorts. |
-| [warm-cache-workflow-controls.json](warm-cache-workflow-controls.json) | Thirty passing restoration/rejection controls, exact original cache bindings, workflow digest and isolated publication/run identity. Native outcome remains pending. |
+| [warm-cache-workflow-controls.json](warm-cache-workflow-controls.json) | Thirty passing restoration/rejection controls, exact original cache bindings, workflow digest and original publication snapshot. These controls qualify input handling only. |
+| [recovery-native-verification.json](recovery-native-verification.json) | Full warm-artifact integrity, residence and construction passes, independent fresh functional acceptance, the original reservation rejection and skipped reopen. |
+| [reservation-reader-fix-validation.json](reservation-reader-fix-validation.json) | The exact supported-policy correction, seven passing reader tests, separately labeled old-receipt diagnostic, unchanged game/runtime scope and queued replacement identity. |
 
 ## Original native outcome
 
@@ -33,7 +35,7 @@ The [PR journey job](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/
 
 ## Original artifact identities
 
-The first four ZIPs below were independently downloaded and rehashed against GitHub. The journey artifact identity is recorded from GitHub metadata; its pass is attributed to the original hosted job and reader.
+The original native ZIP, three CI ZIPs and warm recovery ZIP below were independently downloaded and rehashed against GitHub. The journey artifact identity is recorded from GitHub metadata; its pass is attributed to the original hosted job and reader.
 
 | Original artifact | ZIP bytes | SHA-256 |
 | --- | ---: | --- |
@@ -42,11 +44,24 @@ The first four ZIPs below were independently downloaded and rehashed against Git
 | [PR rendered-cities — 16254459852](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/artifacts/16254459852) | 40532 | `239c803a185ade1f335b9c1d0f55d18398d02797c0ea0fe4c1f8b8e2f94a79a2` |
 | [PR build — 16254593895](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/artifacts/16254593895) | 3736680 | `43b6f1a4c872fefccd16e6275cbef6e5b9adeb46e6751297e73971b447e5b1fe` |
 | [PR rendered journeys — 16258493993](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/artifacts/16258493993) | 19057729 | `2f501b634f6f9184f22ecea7489816b0c484618a9d42d25116709c801da96311` |
+| [Warm recovery — 16317394747](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48368346990/artifacts/16317394747) | 331190299 | `c1eb9373201dd3d8a97e2d30554e1ccbd69be8a85dc57483f05b45fcfb538ad5` |
 
-## Isolated recovery publication — native outcome pending
+## Warm recovery execution — preserved workflow failure
 
-Workflow-only commit [`aeb5d8cedfd6526d43c76313885fd7a543e037c6`](https://github.com/anjo7778/Hunters-and-Gates/commit/aeb5d8cedfd6526d43c76313885fd7a543e037c6), on `proof/functional-buildings-warm-cache-20261209`, retains all 3,918 original software inputs. The tested workflow SHA-256 is `868a631c67216a8c7e5ffc97a6a3f0637e5ae9fc81ae1c838904bed0ccd957f1`. [Run 48368346990](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48368346990) was queued at publication; no native outcome is qualified by this record.
+Workflow-only commit [`aeb5d8cedfd6526d43c76313885fd7a543e037c6`](https://github.com/anjo7778/Hunters-and-Gates/commit/aeb5d8cedfd6526d43c76313885fd7a543e037c6), on `proof/functional-buildings-warm-cache-20261209`, retains all 3,918 original software inputs. Its workflow SHA-256 is `868a631c67216a8c7e5ffc97a6a3f0637e5ae9fc81ae1c838904bed0ccd957f1`. [Run 48368346990](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48368346990) finished **failed**, with the full original evidence retained in artifact 16317394747.
 
-The thirty controls exercised actual original-ZIP cache-only restoration and rejected mutations to bytes, modes, timestamps, manifests, paths and native markers, along with world/configuration additions and wrong-branch use. The corrected marker control includes both original native representations. Runtime commands, clock, resources, limits and independent readers remain unchanged. These controls qualify input handling only.
+The residence pair and independent reader passed again. Natural execution stopped normally with a passing native receipt at **300,737 ms**, within the unchanged **1,200,000-ms** bound. The original construction reader passed all six checks. An independent replay of the unchanged functional reader accepted the actual apartment, house, bus terminal and training center: **four facilities, thirteen households, twenty-six civilians, sixty-seven fixture cells and twenty FULL chunks**. These observations establish the fresh generated buildings and original Society ownership, without supplying a missing reopen.
 
-A successful later warm-cache trial would still need original-source-bound native fresh/reopen receipts and every existing reader. It would be declared warm external-cache evidence, preserving the original cold-start failure and making no cold-start performance or whole-city completion claim. See the [feature acceptance record](../../modern-city-overhaul/FUNCTIONAL_GENERATED_BUILDINGS.md) for behavior, historical execution and remaining integration boundaries.
+The hosted reservation reader failed before the hosted functional reader and full fresh-world copy. Its combined error was `Native reservation cannot grant unfunded property or retail`; only the template comparison failed. The original saved shop `f/0/2/shop/0` has production-supported `modern_furnished_v5_housing_infill`, while that reader recognized only the older v4 development policy. Actual saved owners and the observation agree that the shop is deferred and land-ready, with **no active service, property registration, business registration or superstructure**. This failure did not demonstrate premature commissioning or an unfunded grant. Both reopen steps were skipped. The [recovery verification](recovery-native-verification.json) preserves the hosted failure separately from independent reader outcomes.
+
+The thirty earlier controls exercised actual original-ZIP cache-only restoration and rejected mutations to bytes, modes, timestamps, manifests, paths and native markers, along with world/configuration additions and wrong-branch use. The corrected marker control includes both original native representations. Those controls qualify input handling, not native acceptance.
+
+## Published reader correction — replacement native pair pending
+
+Commit [`e5edef15a006ea3b51c53696796d35e81044efcf`](https://github.com/anjo7778/Hunters-and-Gates/commit/e5edef15a006ea3b51c53696796d35e81044efcf), tree `187de1b26236491f93bb812caeca5da0e9745074`, corrects only the reservation reader, its existing test file and the workflow source pin. With Society, the exact permitted shop policies are `modern_furnished_v4_development` and `modern_furnished_v5_housing_infill`; without Society, only `modern_furnished_v4_structural_repair` is permitted. Every existing ownership, readiness, funding, geometry, plan, successful-stop and exact reopen-identity requirement remains. Unknown policies, wrong-owner policies and a policy change across reopen are rejected.
+
+All **seven focused reader test cases passed**. A separately labeled diagnostic using the corrected reader accepted the unchanged `aeb5d8c` receipt. That diagnostic does not relabel its failed CI run, fabricate the missing fresh copy or establish reopen. The [reader-fix validation](reservation-reader-fix-validation.json) records the diagnostic and independent scope review.
+
+The new 3,918-file software aggregate is `1782317a7768e9b3490ebd7b3e9ca0203f8390079f2a8204b85c4b46bfd272f3`. Only the reader and test differ; **3,916 other software inputs are unchanged**, including all game code and native observers. The workflow differs only in the expected software digest and now has SHA-256 `cbb8ad5ddf04cf9a4e06d041e10374948620b32e43be4fdb9955cd9a59b43b1a`. Its embedded helpers, original cache pins, runtime commands, resources and clocks remain unchanged.
+
+Replacement [run 48376251838](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48376251838), attempt 1 on exact `e5edef15`, was **queued at 18:42:49 UTC on 2026-12-09**. Complete fresh/readers/copy/reopen acceptance remains pending. PR326 remains draft at `87f78ac`; the correction is published on the isolated proof branch. A later warm-cache pass would preserve the original cold-start failure and make no cold-start performance or whole-city completion claim. See the [feature acceptance record](../../modern-city-overhaul/FUNCTIONAL_GENERATED_BUILDINGS.md) for behavior, historical execution and remaining integration boundaries.

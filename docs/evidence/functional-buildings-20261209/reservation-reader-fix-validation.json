@@ -1,0 +1,159 @@
+{
+  "accepted_shop_policies": {
+    "policy_change_across_reopen_allowed": false,
+    "society_absent": [
+      "modern_furnished_v4_structural_repair"
+    ],
+    "society_present": [
+      "modern_furnished_v4_development",
+      "modern_furnished_v5_housing_infill"
+    ]
+  },
+  "new_native_execution_by_controls_or_diagnostic": false,
+  "old_artifact_diagnostic": {
+    "exit": 0,
+    "native_reopen_executed": false,
+    "original_ci_outcome": "failure",
+    "original_ci_pass_claim": false,
+    "original_receipt_sha256": "d0c9ab9064f8ec24ff610e3d0b769d209b6b4a3d512287bfe2a5400a8fdc2b30",
+    "original_receipt_unchanged": true,
+    "original_run_id": 48368346990,
+    "original_source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+    "reader": "tools/verify_city_development_reservation.py",
+    "reader_sha256": "bc7b3c31943df16bcfcc56e9993bb94d23e3cfbfed684506f0ffa17a258c9819",
+    "stdout_sha256": "4829b5ee233eeeaa7c525329fffbacae34c79edd73ba5a4ba36e9bc5e2b825c8"
+  },
+  "prior_failed_attempt_record": "recovery-native-verification.json",
+  "projection": {
+    "inputs": [
+      {
+        "bytes": 2982,
+        "report": "reader-fix-review.json",
+        "sha256": "215abca103cceaa1667acfad888f7a4719bf201f166b8421806aa78ae0429bf0"
+      },
+      {
+        "bytes": 1543,
+        "report": "reader-fix-validation.json",
+        "sha256": "20c58b82576dfc6b584b8e149bbfc1e7eb6cd0c31aa95006feb9dec92f07ee32"
+      },
+      {
+        "bytes": 1622,
+        "report": "reader-fix-unit-controls.log",
+        "sha256": "8a1faf5ff231d16d6530c7652dcf5e24210e675f0a56b1612fd85b4379b24004"
+      },
+      {
+        "bytes": 104,
+        "report": "reader-fix-diagnostic.log",
+        "sha256": "4829b5ee233eeeaa7c525329fffbacae34c79edd73ba5a4ba36e9bc5e2b825c8"
+      }
+    ],
+    "normalization": [
+      "Omitted host-specific diagnostic receipt path and absolute local checkout metadata.",
+      "Retained original report/log hashes, changed-source identities, control outcomes and exact source/workflow bindings.",
+      "Publication and queued-run identity added from the parent agent GitHub observations; the queued state is explicitly timestamped."
+    ]
+  },
+  "publication": {
+    "branch": "proof/functional-buildings-warm-cache-20261209",
+    "commit_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/e5edef15a006ea3b51c53696796d35e81044efcf",
+    "feature_pr": 326,
+    "feature_pr_head_unchanged": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+    "source": "e5edef15a006ea3b51c53696796d35e81044efcf",
+    "tree": "187de1b26236491f93bb812caeca5da0e9745074"
+  },
+  "replacement_run_snapshot": {
+    "attempt": 1,
+    "id": 48376251838,
+    "native_fresh_reopen_acceptance": "pending",
+    "observed_at_utc": "2026-12-09T18:42:49Z",
+    "source": "e5edef15a006ea3b51c53696796d35e81044efcf",
+    "status": "queued",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48376251838"
+  },
+  "retained_invariants": [
+    "Actual optional owner, deferred policy and service readiness agree.",
+    "Deferred land has no property or business registration and no superstructure.",
+    "Finite geometry, native chunk uniqueness, original plan and block hashes remain mandatory.",
+    "Native source, successful normal stop and fresh/reopen mode remain mandatory.",
+    "Reopen preserves the exact original reservation and original fresh-result bytes."
+  ],
+  "schema": 1,
+  "scope": "Reader controls, immutable old-evidence diagnostic and source-scope review. These results do not relabel the failed original CI run or establish natural reopen.",
+  "source_review": {
+    "basis_native_source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+    "candidate_software_sha256": "1782317a7768e9b3490ebd7b3e9ca0203f8390079f2a8204b85c4b46bfd272f3",
+    "changed_software_files": {
+      "tests/test_city_development_reservation_evidence.py": {
+        "after": "298d0f520a90f40e8b2772ed9208dae188ff367d180aca169f08ccc16845e560",
+        "before": "9d6b6fcdd84291431ba4dd967af53a1378498cf3d5c608a005cf9db58f99ef14"
+      },
+      "tools/verify_city_development_reservation.py": {
+        "after": "bc7b3c31943df16bcfcc56e9993bb94d23e3cfbfed684506f0ffa17a258c9819",
+        "before": "e5d0f94af0a4dc98205ec4f965a7cfcfa0c58bbe2a4990c94d1db61c5e45fe2b"
+      }
+    },
+    "old_software_sha256": "47f8b05dabaf07e3ec0436e9f947f7717dec7cd6af3f37399506c6dfa02053c6",
+    "reader_semantic_review": {
+      "exact_v5_housing_infill_policy_added": true,
+      "existing_exact_v4_development_policy_retained": true,
+      "existing_test_file_expanded_with_both_valid_lineages_wrong_owner_unknown_policy_and_cross_reopen_policy_rejection": true,
+      "finance_property_business_readiness_geometry_hash_and_owner_constraints_retained": true,
+      "only_changed_function": "reservation",
+      "production_authority": "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructurePlan.java: Facility.municipalDevelopmentLot() admits DEVELOPMENT_TEMPLATE_POLICY and municipalHousingPilot() for SHOP",
+      "unknown_and_wrong_owner_policy_rejection_retained": true,
+      "verify_and_reopen_identity_functions_ast_unchanged": true,
+      "without_society_policy_remains_exact_v4_structural_repair": true
+    },
+    "reviewed_utc": "2026-12-09T18:37:56.398875+00:00",
+    "software_file_count": 3918,
+    "source_paths_added": [],
+    "source_paths_removed": [],
+    "status": "PASSED_INDEPENDENT_READER_FIX_SCOPE_REVIEW",
+    "unchanged_source_categories": {
+      "addon_source_and_build_inputs": 3614,
+      "all_other_software_files": 3916,
+      "build_gradle_and_wrapper_inputs": 8,
+      "java_sources": 1978,
+      "other_verifier_scripts": 39
+    },
+    "workflow": {
+      "after_sha256": "cbb8ad5ddf04cf9a4e06d041e10374948620b32e43be4fdb9955cd9a59b43b1a",
+      "before_sha256": "868a631c67216a8c7e5ffc97a6a3f0637e5ae9fc81ae1c838904bed0ccd957f1",
+      "embedded_helper_ast_identical": true,
+      "embedded_helper_sha256": "a367bdf07f9b7016044d88385afed2da6f52fca51dd0a8d070f30b9fa2218fb2",
+      "embedded_helper_source_byte_identical": true,
+      "only_expected_software_sha_line_changed": true,
+      "original_cache_pins_resources_budgets_runtime_arguments_readers_sequence_unchanged": true
+    },
+    "working_tree_changed_paths": [
+      ".github/workflows/functional-buildings-native-proof.yml",
+      "tests/test_city_development_reservation_evidence.py",
+      "tools/verify_city_development_reservation.py"
+    ]
+  },
+  "status": "READER_FIX_VALIDATED_NATIVE_REPLACEMENT_PENDING",
+  "unit_controls": {
+    "cases": 7,
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "tests.test_city_development_reservation_evidence"
+    ],
+    "coverage": [
+      "Both supported deferred SHOP template lineages.",
+      "Unfunded service/property/business/superstructure rejected for both lineages.",
+      "Unknown and wrong-owner policies rejected.",
+      "Absent-owner placeholders rejected.",
+      "Wrong plan and duplicate chunks rejected.",
+      "Changed template/blocks/original receipt rejected across reopen.",
+      "Unstopped, stale or failed native receipts rejected."
+    ],
+    "exit": 0,
+    "log": "reader-fix-unit-controls.log",
+    "stdout_sha256": "8a1faf5ff231d16d6530c7652dcf5e24210e675f0a56b1612fd85b4379b24004",
+    "utc": "2026-12-09T18:37:32.802645+00:00"
+  }
+}

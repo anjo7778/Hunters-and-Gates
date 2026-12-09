@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.city.ui.CityTerminalAccess;
 import com.huntersandgates.citylife.*;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.test.MunicipalObserverFollowPolicy;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
@@ -56,6 +57,8 @@ final class RenderedMunicipalCommissioning {
     private final Map<String,Object> witnesses=new LinkedHashMap<>(),services=new LinkedHashMap<>();
     private final List<Map<String,Object>> observations=new ArrayList<>(),ready=new ArrayList<>();
     private final List<Map<String,Object>> vehicleHistory=new ArrayList<>();
+    private final MunicipalObserverFollowPolicy observerPolicy=new MunicipalObserverFollowPolicy();
+    private final List<Map<String,Object>> observerReacquisitions=new ArrayList<>();
     private Map<String,Object> entry=Map.of(),latest=Map.of();
     private Map<String,Object> followDiagnostic=Map.of(),supplyDiagnostic=Map.of(),currentOperatorTrips=Map.of();
     private Map<String,Object> vehicleDiagnostic=Map.of();
@@ -441,7 +444,43 @@ final class RenderedMunicipalCommissioning {
         diagnostic.put("standing_search_performed",false);diagnostic.put("loaded_standing_found",false);
         diagnostic.put("deferred_ground",false);diagnostic.put("deferred_ground_reason","");
         boolean near=!player.isSpectator()&&player.distanceToSqr(anchor)<20*20;diagnostic.put("within_follow_radius",near);
-        if(near){followDiagnostic=Map.copyOf(diagnostic);publish();return;}
+        diagnostic.put("observer_native_loading",loading(level,player.blockPosition()));
+        diagnostic.put("observer_last_section",player.getLastSectionPos().toString());
+        diagnostic.put("observer_camera_is_player",player.getCamera()==player);
+        if(near){
+            // Distance alone is not native readiness. In the original failed
+            // run the exact taxi stopped ticking one chunk from its observer,
+            // even though its chunk was loaded and the distance manager said
+            // it was eligible. Reacquire ordinary supported observer ground
+            // in that same native chunk once, then measure the real outcome.
+            // No worker, vehicle, route, ticket, deadline or milestone changes.
+            if(vehicle!=null&&body!=null&&body.getVehicle()==vehicle&&player.isAlive()
+                    &&!player.isRemoved()&&!player.isPassenger()&&player.getCamera()==player){
+                var at=vehicle.blockPosition();var observer=player.blockPosition();
+                boolean loaded=level.hasChunkAt(at)&&level.areEntitiesLoaded(new ChunkPos(at).toLong());
+                boolean ticking=level.isPositionEntityTicking(at);
+                boolean distanceTicking=level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(new ChunkPos(at).toLong());
+                if(observerPolicy.admit(vehicle.getUUID(),true,true,loaded,ticking,distanceTicking,
+                        observer.getX(),observer.getZ(),at.getX(),at.getZ())){
+                    require(active.getAsBoolean(),"Municipal observer reacquisition outlived its original deadline");
+                    var point=sameChunkStanding(level,player,vehicle);
+                    var attempt=new LinkedHashMap<String,Object>();
+                    attempt.put("game_tick",level.getGameTime());attempt.put("vehicle",vehicle.getUUID().toString());
+                    attempt.put("trip",ticket.id().toString());attempt.put("worker",worker.id().toString());
+                    attempt.put("vehicle_native_ticks",vehicle.tickCount);
+                    attempt.put("vehicle_position",vector(vehicle.position()));attempt.put("observer_before",vector(player.position()));
+                    attempt.put("vehicle_loading_before",loading(level,at));attempt.put("distance_manager_ticking",distanceTicking);
+                    attempt.put("standing",point==null?List.of():vector(point));attempt.put("relocated",point!=null);
+                    if(point!=null){
+                        player.setGameMode(GameType.SURVIVAL);
+                        player.teleportTo(level,point.x,point.y,point.z,player.getYRot(),0);observerMoves++;
+                    }
+                    observerReacquisitions.add(Map.copyOf(attempt));
+                    diagnostic.put("observer_reacquisition",Map.copyOf(attempt));
+                }
+            }
+            followDiagnostic=Map.copyOf(diagnostic);publish();return;
+        }
         var point=standing(level,anchor);diagnostic.put("standing_search_performed",true);
         var requested=new ArrayList<List<Integer>>();
         if(point==null&&anchorKind.equals("original_live_vehicle")&&vehicle!=null&&canWaitOnExistingGround(player,vehicle)){
@@ -622,6 +661,31 @@ final class RenderedMunicipalCommissioning {
         return null;
     }
 
+    /** Search only the original loaded, supported chunk beside the actual car.
+     * A failed search consumes the same bounded attempt, without loading more
+     * chunks or manufacturing vehicle movement. Avoid the car's forward lane. */
+    private static Vec3 sameChunkStanding(ServerLevel level,ServerPlayer player,Entity vehicle){
+        var center=vehicle.blockPosition();var chunk=new ChunkPos(center);var heading=vehicle.getLookAngle();
+        var border=level.getWorldBorder();
+        for(int radius:new int[]{4,8,12})for(int dx:new int[]{-radius,0,radius})for(int dz:new int[]{-radius,0,radius}){
+            if(dx==0&&dz==0||Math.abs(dx*heading.z-dz*heading.x)<3)continue;
+            for(int dy=3;dy>=-6;dy--){
+                var pos=center.offset(dx,dy,dz);
+                if(!new ChunkPos(pos).equals(chunk)||!level.hasChunkAt(pos)||!border.isWithinBounds(pos))continue;
+                var point=Vec3.atBottomCenterOf(pos).add(0,.05,0);
+                var bounds=player.getBoundingBox().move(point.subtract(player.position()));
+                if(bounds.minY<level.getMinBuildHeight()||bounds.maxY>level.getMaxBuildHeight()
+                        ||bounds.minX<border.getMinX()||bounds.maxX>border.getMaxX()
+                        ||bounds.minZ<border.getMinZ()||bounds.maxZ>border.getMaxZ()
+                        ||vehicle.getBoundingBox().inflate(2).intersects(bounds))continue;
+                var terrain=new LoadedGround(level);
+                if(terrain.getBlockState(pos.below()).isFaceSturdy(terrain,pos.below(),net.minecraft.core.Direction.UP)
+                        &&terrain.noCollision(player,bounds)&&!terrain.containsLiquid(bounds)&&terrain.available)return point;
+            }
+        }
+        return null;
+    }
+
     /** Native ground shapes may read neighbors. Every such read stays in
      * completed loaded chunks; any unavailable cell invalidates this candidate. */
     private static final class LoadedGround implements CollisionGetter {
@@ -660,6 +724,7 @@ final class RenderedMunicipalCommissioning {
         result.put("observer_anchor_requests",observerAnchorRequests);
         result.put("observer_follow",followDiagnostic);
         result.put("observer_vehicle_history",List.copyOf(vehicleHistory));
+        result.put("observer_reacquisitions",List.copyOf(observerReacquisitions));
         result.put("current_operator_trips",currentOperatorTrips);
         result.put("observer_meter_requests",observerMeterRequests);result.put("observer_supply",supplyDiagnostic);
         var schedule=new LinkedHashMap<String,Object>();schedule.put("policy","native_society_refill_eligibility_v2");schedule.put("native_cycle_ticks",SOCIETY_CYCLE_TICKS);

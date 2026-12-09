@@ -1,0 +1,9 @@
+# Municipal observer native-readiness diagnostic candidate
+
+Base: `e22bd1f831d613474b2db020f5e36981478c37ea` (draft PR #327). This is an isolated test candidate, not combined-city acceptance.
+
+The original hosted generated-journey artifact 16336418353 stopped during finite extraction. The original taxi retained its original civilian passenger, moved 249.519/385 blocks, then had native tickCount 1688 for all 32 retained samples. Its loaded chunk [23,-7] reported native entity ticking false despite distance manager range true; the observer was in adjacent chunk [23,-6] and within the original follow radius. The archived playerTracking value lists player passengers, not the actual nearby observer, so it cannot demonstrate missing player tracking. Neither the root cause nor successful recovery has been proved.
+
+The new disposable observer attempts ordinary safe supported ground in the same already-loaded native vehicle chunk only when the original passenger is aboard, the vehicle is loaded, native entity ticking is false, distance ticking is true, and the observer is close but in a different chunk. Each vehicle/chunk gets at most one attempt, total eight. No forced tickets, world writes, vehicle relocation, changed routes, synthetic progress, altered deadlines, or new acceptance exceptions. Safe ground checks are loaded-only. The original acceptance reader is unchanged. Record each attempted relocation (including missing safe ground) and subsequent original native movement separately. If the original journey still fails, preserve its failure; a policy test is not acceptance.
+
+The standalone Java policy passed 23 assertions locally. Full mod compilation and native/rendered qualification have not run on this candidate yet. The prior combined local municipal/reconstruction/building/freight candidate is not included; it must be recovered independently. No main merge, managed activation, or release is authorized by this diagnostic.

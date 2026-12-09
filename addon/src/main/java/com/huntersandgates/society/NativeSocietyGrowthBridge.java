@@ -131,11 +131,16 @@ public final class NativeSocietyGrowthBridge {
             if (!state.hunterId().equals(profile.hunterId)) throw new IllegalArgumentException("Growth identity mismatch");
             carrier(profile).hg$setGrowth(state);
             carrier(profile).hg$setQuarantinedGrowth(null);
-            // The native loader has restored its core fields. This detached
-            // character is not yet authenticated by a published owner, and
-            // its other extension records have not all been read. Restore
-            // growth here without recalculating native economy/progression;
-            // the existing bounded owner sweep applies live projections.
+            // A detached record cannot authenticate its saved Monarch boost.
+            // Keep that power boundary, but do not refresh a native economy
+            // cache merely because unchanged growth was decoded. The bounded
+            // published-owner sweep still restores authenticated projections.
+            if(onServerThread()){
+                long awakening=profile.awakeningPower,ceiling=profile.powerCeiling;
+                projectPower(profile);
+                if(profile.awakeningPower!=awakening||profile.powerCeiling!=ceiling)
+                    HunterProgressionRules.recalculatePower(profile);
+            }
         } catch (RuntimeException invalid) {
             // Native SavedData catches load exceptions and can recreate the
             // entire society. Never let one extension record trigger that path.

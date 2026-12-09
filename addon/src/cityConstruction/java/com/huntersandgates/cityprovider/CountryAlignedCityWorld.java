@@ -34,7 +34,21 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
                 ? Optional.of(new CountryAlignedCityWorld(city.externalConstruction())) : Optional.empty());
         });
     }
-    @Override public String policy(){return "huntersgates:country-aligned-cityworld/v2/native-7.3.1+hg.civilization.2/"+(construction?"infrastructure/"+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY+"/generation_region_biomes_v1/"+CityWorldTellusLifecycle.POLICY+(Boolean.getBoolean("huntersgates.cityGeographicCandidate")?"/geographic_"+com.huntersandgates.country.CountryGeography.CATALOGUE_SHA256+"/paired_native_column_v1/zoning_radius_v1":""):"cities");}
+    @Override public String policy(){return policyIdentity(construction,Boolean.getBoolean("huntersgates.cityGeographicCandidate"));}
+    /** Keep legacy identities byte-for-byte; bind the complete opt-in policy with a bounded full digest. */
+    public static String policyIdentity(boolean construction,boolean geographic){
+        String legacy="huntersgates:country-aligned-cityworld/v2/native-7.3.1+hg.civilization.2/"+
+                (construction?"infrastructure/"+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY+
+                        "/generation_region_biomes_v1/"+CityWorldTellusLifecycle.POLICY:"cities");
+        if(!geographic)return legacy;
+        if(!construction)throw new IllegalStateException("Geographic policy requires full native construction");
+        String manifest=legacy+"\n"+com.huntersandgates.country.CountryGeography.CATALOGUE_SHA256+
+                "\npaired_original_column_v2\nzoning_radius_v1";
+        try{
+            return "huntersgates:geographic-cityworld/v1/"+HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(manifest.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        }catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
+    }
     @Override public boolean fullInfrastructure(ServerLevel level){return construction;}
     @Override public java.util.Optional<java.util.List<com.huntersandgates.country.CountryModel.Country>> initialCountries(ServerLevel level,long seed,com.huntersandgates.country.CountryConfig config){
         if(!Boolean.getBoolean("huntersgates.cityGeographicCandidate"))return java.util.Optional.empty();

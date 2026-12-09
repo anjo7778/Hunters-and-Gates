@@ -58,13 +58,34 @@ public final class NativeTellusLifecycleGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",timeoutTicks=100)
-    public static void pinnedNativeColumnModeInvokerLinksWithoutChangingItsState(GameTestHelper h){
-        var terrain=decode(h,false);
-        h.assertTrue((Object)terrain instanceof com.huntersandgates.cityprovider.mixin.TellusColumnModeAccess,"Required typed original native column-mode invoker must link");
-        var access=(com.huntersandgates.cityprovider.mixin.TellusColumnModeAccess)(Object)terrain;
-        boolean before=access.hg$isFastSpawnMode();
-        h.assertTrue(before==access.hg$isFastSpawnMode(),"A native read cannot replace or change its original special spawn mode");h.succeed();
+    @GameTest(template="formation_arena",timeoutTicks=200)
+    public static void geographicTerrainPairMatchesOriginalNativeColumns(GameTestHelper h){
+        var terrain=(EarthChunkGenerator)decode(h,false);
+        var height=net.minecraft.world.level.LevelHeightAccessor.create(terrain.getMinY(),terrain.getGenDepth());
+        var random=h.getLevel().getChunkSource().randomState();
+        var paired=new com.huntersandgates.cityprovider.PairedTellusTerrain(terrain,height,random);
+        int x=(int)Math.floor(com.yucareux.tellus.worldgen.EarthProjection.longitudeToBlockX(terrain.settings().spawnLongitude(),terrain.settings().worldScale()));
+        int z=(int)Math.floor(com.yucareux.tellus.worldgen.EarthProjection.latToBlockZ(terrain.settings().spawnLatitude(),terrain.settings().worldScale()));
+        int loaded=h.getLevel().getChunkSource().getLoadedChunksCount();
+        for(int offset:new int[]{0,31}){
+            var actual=paired.pair(x+offset,z);
+            int floor=me.daddychurchill.CityWorld.worldgen.TellusTerrainBridge.baseHeight(terrain,x+offset,z,net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,height,random);
+            int surface=me.daddychurchill.CityWorld.worldgen.TellusTerrainBridge.baseHeight(terrain,x+offset,z,net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,height,random);
+            h.assertTrue(actual.oceanFloorHeight()==floor&&actual.surfaceHeight()==surface,"Paired actual terrain must equal both original CityWorld native column predicates");
+            h.assertTrue(paired.firstFreeY(x+offset,z,net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG)==surface,"Individual queries must also retain original terrain semantics");
+        }
+        h.assertTrue(paired.baseHeightCallsPerPair()==0&&paired.nativeColumnCallsPerPair()==1,"Exactly one original column per detached pair, no native placeholder height query");
+        h.assertTrue(h.getLevel().getChunkSource().getLoadedChunksCount()==loaded,"Detached terrain sampling cannot load chunks");
+        h.succeed();
     }
-
+    @GameTest(template="formation_arena",timeoutTicks=100)
+    public static void geographicTerrainPolicyFitsOriginalSavedOwnerWithoutChangingLegacy(GameTestHelper h){
+        String legacy=com.huntersandgates.cityprovider.CountryAlignedCityWorld.policyIdentity(true,false);
+        String geographic=com.huntersandgates.cityprovider.CountryAlignedCityWorld.policyIdentity(true,true);
+        h.assertTrue(legacy.equals("huntersgates:country-aligned-cityworld/v2/native-7.3.1+hg.civilization.2/infrastructure/"+
+                com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY+"/generation_region_biomes_v1/"+CityWorldTellusLifecycle.POLICY),"Existing construction checkpoint identity must remain byte-for-byte unchanged");
+        h.assertTrue(geographic.matches("huntersgates:geographic-cityworld/v1/[0-9a-f]{64}")&&geographic.length()<=240,"Complete geographic policy must fit the unchanged saved-owner admission bound");
+        h.assertTrue(!geographic.equals(legacy)&&geographic.equals(com.huntersandgates.cityprovider.CountryAlignedCityWorld.policyIdentity(true,true)),"Geographic policy remains distinct and deterministic");
+        h.succeed();
+    }
 }

@@ -72,19 +72,23 @@ public final class CitySupplyAdmission {
         if(maximumPayment<0||maximumPayment>CityLifeState.MAX_MONEY||!commissionedLocalRoute||position==null||driverAllowed==null
                 ||!previousComplete(liveFood,savedFood,liveCity,savedCity,destination,supplier))return null;
         var business=liveCity.business(destination);
-        long budget=Math.min(business.cash(),maximumPayment);
+        // An unsaved retailer purchase, deposit or reopening is not durable
+        // demand or funding. Use the intersection of both original owner views.
+        long budget=Math.min(maximumPayment,Math.min(business.cash(),savedCity.business(destination).cash()));
         var demand=liveCity.foodSupplyDemand(destination);
+        var savedDemand=savedCity.foodSupplyDemand(destination);
         var goods=demand.keySet().stream().sorted(Comparator.<Good>comparingInt(g->business.stock().getOrDefault(g,0))
                 .thenComparing(Good::item)).toList();
         for(var good:goods){
-            for(int quantity=demand.get(good);quantity>0;quantity--){
+            for(int quantity=Math.min(demand.get(good),savedDemand.getOrDefault(good,0));quantity>0;quantity--){
                 var offer=liveFood.quoteCitySupply(supplier,destination,position,good.item(),quantity,budget,driverAllowed);
                 // A rolled-back live sequence must not reuse an ID allocated
                 // by the saved source, even for a different destination.
                 if(offer==null||offer.manifest().payment()>budget
                         ||savedFood.citySupplyEvidence(offer.manifest())!=CitySupplyRecovery.Source.NOT_RESERVED)continue;
                 var receipt=CitySupplyCoordinator.receipt(offer.manifest());
-                if(liveCity.quoteFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY)!=FoodIntakeResult.ACCEPTED)continue;
+                if(liveCity.quoteFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY)!=FoodIntakeResult.ACCEPTED
+                        ||savedCity.quoteFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY)!=FoodIntakeResult.ACCEPTED)continue;
                 return liveFood.reserveCitySupply(offer,driverAllowed);
             }
         }

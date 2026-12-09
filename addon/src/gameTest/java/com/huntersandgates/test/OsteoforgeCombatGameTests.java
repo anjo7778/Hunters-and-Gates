@@ -321,11 +321,14 @@ public final class OsteoforgeCombatGameTests {
         BlockPos at(int x,int y,int z){return origin.offset(x,y,z);}
         void prepare(){
             var center=new ChunkPos(at(8,2,8));
+            var scene=new ArrayList<ChunkPos>();
             for(int x=center.x-1;x<=center.x+1;x++)for(int z=center.z-1;z<=center.z+1;z++){
                 long key=ChunkPos.asLong(x,z);
                 if(!level.getForcedChunks().contains(key)){level.setChunkForced(x,z,true);forced.add(key);}
                 level.getChunk(x,z);
+                scene.add(new ChunkPos(x,z));
             }
+            NativeEntityTickingPrerequisites.complete(level,scene);
             for(int x=5;x<=12;x++)for(int z=5;z<=14;z++)for(int y=1;y<=5;y++){
                 var pos=at(x,y,z);var before=level.getBlockState(pos);var placed=(y==1?Blocks.STONE:Blocks.AIR).defaultBlockState();
                 if(!before.equals(placed)){

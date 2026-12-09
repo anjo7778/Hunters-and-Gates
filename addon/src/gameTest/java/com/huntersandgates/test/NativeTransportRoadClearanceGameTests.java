@@ -73,6 +73,7 @@ public final class NativeTransportRoadClearanceGameTests {
                     }
                 live.setData(RoadConstructionServer.CHUNK_PROOF,plan.fingerprint());
             }
+            NativeEntityTickingPrerequisites.complete(level,scene);
             // Reproduce the exact captured final sample, independent of the earlier route corners.
             var sample=path.sample(209.71007907729995,2);Vec3 captured=new Vec3(sample.x(),sample.y(),sample.z());
             helper.assertTrue(captured.distanceToSqr(new Vec3(-864.2100790773,72,-343.572480230675))<1e-12,

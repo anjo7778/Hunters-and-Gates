@@ -32,7 +32,9 @@ def synthetic():
               "location": supplier["id"], "destination": "", "trip": "", "health": 20, "gold": 200,
               "last_routine_slot": 0, "last_paid_cycle": -1,
               "body": {"uuid": operator, "entity_id": 10, "position": [112, 72, 10], "alive": True}}
-    initial = {"game_tick": 100, "day_tick": 0, "cycle": 0, "source_ready": True, "supplier_ready": True,
+    initial = {"game_tick": 100, "day_tick": 0, "cycle": 1, "last_simulation_tick": 0,
+               "initial_world_day": 0, "world_age_initialized": True, "do_daylight_cycle": False, "mob_griefing": True,
+               "source_ready": True, "supplier_ready": True,
                "source_stock": inventory(6, 28), "supplier_stock": inventory(106, 12), "filter": inventory(16, 24),
                "furnaces": [inventory(16 + 2 * i, 17, "furnace", i) for i in range(3)],
                "clean": [0] * 5, "waste": [0] * 5, "yard_original_cells": [True] * 63,
@@ -49,6 +51,8 @@ def synthetic():
     def progress(tick):
         value = deepcopy(initial)
         value["game_tick"] = tick
+        if tick >= 24000:
+            value.update(cycle=2, last_simulation_tick=24000)
         value["depletion_mask"] = str((1 << 12) | (1 << 36) | (1 << 48))
         for index in (12, 36, 48):
             value["yard_original_cells"][index] = False
@@ -56,16 +60,25 @@ def synthetic():
         value["supplier_stock"]["items"][0]["damage"] = 3
         value["supplier_stock"]["items"][0]["plain"] = False
         return value
-    input_carry, fuel_carry, refill, burn, filled = [progress(tick) for tick in (120, 140, 160, 180, 200)]
+    input_carry, fuel_carry, refill, burn, filled = [progress(tick) for tick in (120, 140, 24060, 24080, 24100)]
     for observation, work, item in ((input_carry, "INPUT", "minecraft:oak_log"), (fuel_carry, "FUEL", "minecraft:coal")):
         observation["plant_jobs"] = [{"facility": source["id"], "supplier": supplier["id"], "worker": operator,
                                        "work": work, "bank": 0, "item": item, "phase": "CARRY", "count": 1}]
-    refill["repair_jobs"] = [{"id": str(UUID(int=4)), "work": "WATER_REFILL", "worker": operator,
+    pending_refill = {"id": str(UUID(int=4)), "facility": source["id"], "work": "WATER_REFILL", "observed_cycle": 1,
+                      "blocks": [{"position": [8, 72, 16], "block": "minecraft:water_cauldron", "properties": {"level": "3"}}]}
+    refill["repair_jobs"] = [{**deepcopy(pending_refill), "worker": operator,
                                "cargo": {"item": "minecraft:water_bucket", "supplier": supplier["id"], "carrier": operator}}]
+    schedule_progress = []
+    for tick in (140, 160, 24000):
+        schedule_progress.append({"game_tick": tick, "day_tick": 0, "cycle": 2 if tick == 24000 else 1,
+                                  "last_simulation_tick": 24000 if tick == 24000 else 0, "initial_world_day": 0,
+                                  "do_daylight_cycle": False, "mob_griefing": True,
+                                  "world_age_initialized": True, "entry_tick": 140, "deadline_tick": 24140,
+                                  "wall_elapsed_millis": (tick - 140) * 50, "jobs": [] if tick == 140 else [deepcopy(pending_refill)]})
     burn["furnaces"][0].update(lit=True, burn_time=1500, cook_time=100)
     burn["generation"].update(burning_mask=1, active_mask=1)
     filled["clean"][0] = 3
-    latest = progress(300)
+    latest = progress(24300)
     latest["clean"] = [3] * 5
     latest["furnaces"][0].update(lit=True, burn_time=1400, cook_time=50)
     latest["generation"].update(burning_mask=1, active_mask=1)
@@ -86,6 +99,10 @@ def synthetic():
     commissioning = {"schema": 1, "policy": gate.POLICY, "infrastructure": "a" * 64, "source": source, "supplier": supplier,
                      "shop": shop, "hospital": hospital, "residences": [home], "original_residents": [operator],
                      "original_operators": [operator], "entry": initial, "latest": latest,
+                     "refill_schedule": {"policy": "native_society_refill_eligibility_v1", "native_cycle_ticks": 24000,
+                                         "stall_timeout_millis": 240000, "entry_tick": 140, "deadline_tick": 24140,
+                                         "first_jobs_tick": 160, "eligible_tick": 24000, "original_jobs": [deepcopy(pending_refill)],
+                                         "progress": schedule_progress},
                      "sample_interval_ticks": 20, "retained_limit": 32, "observations_total": 7, "observations": [initial, latest],
                      "yard_positions": [[116 + i, 72, 11 + 4 * row] for row in range(4) for i in range(12)]
                      + [[116 + i, 72, 27] for i in range(7)] + [[120 + i, 72, 25] for i in range(8)],
@@ -96,14 +113,14 @@ def synthetic():
                          {"game_tick": tick, "entity_id": 10, "position": [x, 72, 10]} for tick, x in ((100, 100), (120, 104), (140, 108))]}},
                      "readiness": [{"phase": phase, "observation": deepcopy(latest)} for phase in
                                    ("initial generated startup", "before grocery", "before medical")],
-                     "services": {"grocery": service("grocery", shop, 240, 1000), "medical": service("medical", hospital, 260, 996)}}
+                     "services": {"grocery": service("grocery", shop, 24240, 1000), "medical": service("medical", hospital, 24260, 996)}}
     history = []
     for index, (stage, powered) in enumerate((("showcase", True), ("reopened", False))):
         cells = [{"position": [500 + x, 71 + h, z], "block": "minecraft:redstone_lamp", "lit": powered, "native_signal": False}
                  for h in range(4, 50, 5) for x in range(4, 29, 8) for z in range(4, 29, 8)]
         history.append({"stage": stage, "raw_sha256": ("c" if powered else "b") * 64, "canonical_sha256": "d" * 64,
-                        "lamps": {"facility": residence["id"], "policy": residence["policy"], "game_tick": 1000 + index * 100,
-                                  "settling_since": 960 + index * 100, "power": "SUPPLIED" if powered else "GENERATION_IDLE",
+                        "lamps": {"facility": residence["id"], "policy": residence["policy"], "game_tick": 25000 + index * 100,
+                                  "settling_since": 24960 + index * 100, "power": "SUPPLIED" if powered else "GENERATION_IDLE",
                                   "power_available": powered, "matches_live_supply": True, "cells": cells,
                                   "observer": {"uuid": customer, "spectator": True, "position": [515.5, 133, -26]}}})
     scan = {"kind": "PENTHOUSE", "bounds": residence["bounds"], "entrance": residence["entrance"], "sha256": "b" * 64,
@@ -124,6 +141,80 @@ class MunicipalCommissioningControls(unittest.TestCase):
 
     def test_failed_native_run_is_not_relabelled(self):
         self.reject(lambda r: r.update(status="failed", error="No native bank began burning"))
+
+    def test_missing_native_schedule_cannot_be_bypassed(self):
+        self.reject(lambda r: r["municipal_commissioning"].pop("refill_schedule"))
+
+    def test_refill_schedule_entry_cannot_be_refreshed_when_jobs_appear(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][1].update(entry_tick=160, deadline_tick=24160))
+
+    def test_refill_deadline_cannot_extend_past_one_native_cycle(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"].update(deadline_tick=48140))
+
+    def test_refill_maturity_cannot_bypass_unchanged_society_cycle(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][-1].update(cycle=1, last_simulation_tick=0))
+
+    def test_native_refill_cycle_cannot_be_advanced_early(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][-1].update(last_simulation_tick=23999))
+
+    def test_refill_native_game_clock_cannot_move_backwards(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][1].update(game_tick=120))
+
+    def test_refill_native_day_clock_cannot_be_reset(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][1].update(day_tick=1))
+
+    def test_native_refill_uses_game_time_with_frozen_daylight(self):
+        result = synthetic()
+        schedule = result["municipal_commissioning"]["refill_schedule"]
+        self.assertEqual({sample["day_tick"] for sample in schedule["progress"]}, {0})
+        self.assertGreater(schedule["progress"][-1]["game_tick"], schedule["progress"][0]["game_tick"])
+        self.assertEqual(gate.validate(result)["paid_municipal_services"], 2)
+
+    def test_refill_cannot_enable_daylight_to_qualify(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][1].update(do_daylight_cycle=True))
+
+    def test_later_snapshot_cannot_change_original_frozen_day(self):
+        self.reject(lambda r: r["municipal_commissioning"]["latest"].update(day_tick=1))
+
+    def test_missing_actual_daylight_rule_cannot_qualify(self):
+        self.reject(lambda r: r["municipal_commissioning"]["entry"].pop("do_daylight_cycle"))
+
+    def test_native_mining_permission_must_exist_at_cold_entry(self):
+        self.reject(lambda r: r["municipal_commissioning"]["entry"].update(mob_griefing=False))
+
+    def test_denied_native_mining_cannot_prove_finite_extraction(self):
+        self.reject(lambda r: r["municipal_commissioning"]["witnesses"]["finite_extraction"].update(mob_griefing=False))
+
+    def test_native_mining_permission_cannot_toggle_during_refill_wait(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][1].update(mob_griefing=False))
+
+    def test_unrecorded_native_mining_permission_cannot_qualify(self):
+        self.reject(lambda r: r["municipal_commissioning"]["witnesses"]["finite_extraction"].pop("mob_griefing"))
+
+    def test_native_cycle_entry_cannot_refresh_without_cycle(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][1].update(last_simulation_tick=160))
+
+    def test_refill_pending_owner_cannot_be_substituted(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["original_jobs"][0].update(facility="f/0/1/government/0"))
+
+    def test_refill_pending_identity_cannot_change_during_wait(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["progress"][-1]["jobs"][0].update(id=str(UUID(int=99))))
+
+    def test_refill_can_only_fill_exact_original_cistern(self):
+        self.reject(lambda r: r["municipal_commissioning"]["refill_schedule"]["original_jobs"][0]["blocks"][0].update(position=[9, 72, 16]))
+
+    def test_bucket_for_another_job_cannot_prove_original_refill(self):
+        self.reject(lambda r: r["municipal_commissioning"]["witnesses"]["refill_carry"]["repair_jobs"][0].update(id=str(UUID(int=99))))
+
+    def test_refill_cargo_cannot_precede_native_eligibility(self):
+        self.reject(lambda r: r["municipal_commissioning"]["witnesses"]["refill_carry"].update(game_tick=23999, last_simulation_tick=0))
+
+    def test_missing_pending_jobs_do_not_delay_frozen_entry(self):
+        result = synthetic()
+        schedule = result["municipal_commissioning"]["refill_schedule"]
+        self.assertEqual(schedule["progress"][0]["jobs"], [])
+        self.assertGreater(schedule["first_jobs_tick"], schedule["entry_tick"])
+        self.assertEqual(gate.validate(result)["paid_municipal_services"], 2)
 
     def test_status_only_cannot_replace_native_custody(self):
         self.reject(lambda r: r["municipal_commissioning"].update(witnesses={}))

@@ -63,7 +63,7 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
         BarrelBlockEntity sourceStock;BlockPos locker,furnace;
         Map<ServerLevel,Object> activeRoads;Object previousRoads;
         TestHunters observer;Villager body;Vec3 previousPosition;
-        long cycleWaitStarted=-1,started=-1,repaired=-1;
+        long cycleWaitStarted=-1,started=-1,repaired=-1,initialPayrollCycle=-1;
         long originalAccountGold,originalGold,originalExternalInflow,originalExternalOutflow,originalTransportSettlement;
         long treasury,supplierValue,allStockValue,sales;
         double walked,largestStep;int roadSamples;
@@ -81,10 +81,7 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
                 worker=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED
                         &&c.workplace().isEmpty()).findFirst().orElseThrow();
                 helper.assertTrue(state.employ(worker.id(),source.id()),"The added district uses an existing household engineer and public local workshop");
-                field(worker,"location",source.id());long before=state.totalGold(),gold=worker.gold();
-                helper.assertTrue(CityLifeService.spendCivilian(level.getServer(),worker.id(),gold)
-                                &&CityLifeService.creditPublic(level.getServer(),0,gold)&&state.totalGold()==before,
-                        "Initial zero-fare budget moves to the original treasury without creating money");
+                field(worker,"location",source.id());
                 company=state.business(source.id());locker=MunicipalRepairSupply.locker(civic);furnace=MunicipalPlantFixtures.furnace(civic,0);
                 sourceStock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));sourceStock.clearContent();
                 sourceStock.setItem(0,new ItemStack(Items.BARREL));sourceStock.setItem(1,new ItemStack(Items.FURNACE));
@@ -197,11 +194,27 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
                 NATIVE_CYCLE_TICKS+JOURNEY_TICKS+121,
                 ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);}
         void publish()throws ReflectiveOperationException{
+            field(worker,"routine",CityLifeState.Routine.WORKING);field(worker,"lastRoutineSlot",level.getGameTime()/6_000);
+            // This authored WALK scenario declares its initial fare budget only
+            // after settling the employee's real current-cycle wage. Declaring
+            // it before the native maturity wait leaves an unpaid wage that can
+            // legitimately make a TAXI affordable during the return journey.
+            // Use the original payroll owner once; do not forge its checkpoint,
+            // suppress later wages, drain the wallet during work or alter routing.
+            initialPayrollCycle=CityLifeService.cycle(level.getServer());
+            long before=state.totalGold(),goldBeforeWage=worker.gold(),cashBeforeWage=company.cash(),wagesBefore=company.totalWages();
+            helper.assertTrue(state.payWork(worker.id(),initialPayrollCycle)
+                            &&worker.gold()==goldBeforeWage+45&&company.cash()==cashBeforeWage-45
+                            &&company.totalWages()==wagesBefore+45&&state.totalGold()==before,
+                    "Declared initial duty settles exactly one finite employer wage through its original current-cycle owner");
+            long gold=worker.gold();
+            helper.assertTrue(CityLifeService.spendCivilian(level.getServer(),worker.id(),gold)
+                            &&CityLifeService.creditPublic(level.getServer(),0,gold)&&state.totalGold()==before&&worker.gold()==0,
+                    "The one initial zero-fare budget, including the settled wage, moves to the original treasury without creating money");
             var quote=TransportService.quote(level.getServer(),source.id(),civic.id(),worker.gold(),Set.of(Mode.WALK));
             helper.assertTrue(quote.available()&&quote.fare()==0&&quote.legs().size()==1
                             &&quote.legs().getFirst().mode()==Mode.WALK&&quote.legs().getFirst().verification().equals(path.fingerprint()),
                     "Existing native itinerary quotes the actually built district corridor");
-            field(worker,"routine",CityLifeState.Routine.WORKING);field(worker,"lastRoutineSlot",level.getGameTime()/6_000);
             CityReconstruction.advance(level,state,CityLifeService.cycle(level.getServer()),8);
             helper.assertTrue(worker.id().equals(job.repairWorker()),"Mature damage reserves the existing local engineer despite its missing destination locker");
             state.density(1);body=EntityType.VILLAGER.create(level);body.setUUID(worker.id());body.setPersistenceRequired();
@@ -231,6 +244,8 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
                 publish();return;
             }
             helper.assertTrue(now-started<JOURNEY_TICKS+120,"Actual engineer work exceeds its declared movement/service window: "+diagnostics());
+            helper.assertTrue(CityLifeService.cycle(level.getServer())==initialPayrollCycle,
+                    "The bounded movement journey remains inside its actual initial paid native cycle");
             helper.assertTrue(level.getEntity(worker.id())==body&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&!body.isNoAi()&&!body.isNoGravity(),
                     "One native engineer keeps normal movement, AI and gravity throughout work");
             double moved=body.position().distanceTo(previousPosition);walked+=moved;largestStep=Math.max(largestStep,moved);
@@ -248,10 +263,19 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
             }
             if(worker.trip()!=null){
                 tickets.add(worker.trip());var ticket=TransportService.trip(level.getServer(),worker.trip());
+                helper.assertTrue(ticket!=null,"Every saved engineer trip retains its original ticket: "+worker.trip());
                 var route=TransportService.state(level.getServer()).route(ticket.currentRoute());
+                helper.assertTrue(route!=null,"Every original engineer ticket retains its actual route: "+ticket.currentRoute());
+                var nativePath=TransportService.roadPath(level,route);
+                boolean offscreen=CityLifeService.mayAdvanceOffscreen(level.getServer(),ticket.id());
+                String travel="ticket="+ticket.id()+"/actor="+ticket.actor()+"/status="+ticket.status()
+                        +"/route="+route.id()+"/mode="+route.mode()+"/readiness="+route.status()
+                        +"/nativePath="+(nativePath==null?"missing":nativePath.fingerprint())+"/offscreen="+offscreen
+                        +"/paid="+ticket.paid()+"/workerGold="+worker.gold()+"/position="+body.position()
+                        +"/location="+worker.location()+"/destination="+worker.destination()+"/elapsed="+(now-started);
                 helper.assertTrue(ticket.actor().id().equals(worker.id())&&route.mode()==Mode.WALK&&route.status()==ServiceStatus.READY
-                                &&TransportService.roadPath(level,route)!=null&&!CityLifeService.mayAdvanceOffscreen(level.getServer(),ticket.id()),
-                        "Every attended journey uses actual original WALK geometry, ticket ownership and local native advancement");
+                                &&nativePath!=null&&!offscreen,
+                        "Every attended journey uses actual original WALK geometry, ticket ownership and local native advancement: "+travel);
             }
             int carriedBarrel=job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:barrel")?1:0;
             int carriedFurnace=job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:furnace")?1:0;
@@ -341,6 +365,7 @@ public final class NativeSocietyOperatingEquipmentJourneyGameTests {
             row.put("cursor",job==null?-1:job.cursor());row.put("restored",job==null?0:job.restored());row.put("cargo",job==null||job.repairCargo()==null?"":job.repairCargo().item());
             row.put("trip",worker==null||worker.trip()==null?"":worker.trip().toString());row.put("location",worker==null?"":worker.location());
             row.put("treasury",state.publicBalance(0));row.put("sales",company==null?0:company.totalSales());row.put("company_cash",company==null?0:company.cash());
+            row.put("worker_gold",worker==null?0:worker.gold());row.put("company_wages",company==null?0:company.totalWages());row.put("initial_payroll_cycle",initialPayrollCycle);
             row.put("source_barrels",count(sourceStock,Items.BARREL));row.put("source_furnaces",count(sourceStock,Items.FURNACE));trace.add(row);
         }
         private String diagnostics(){return "body="+(body==null?"none":body.position())+"/job="+(job==null?"none":job.cursor()+"/"+job.restored())

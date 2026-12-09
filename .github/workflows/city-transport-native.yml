@@ -84,7 +84,9 @@ jobs:
           # The outer 27-minute window leaves artifact-upload time within this
           # 30-minute job. It never changes a native test's tick rate or budget.
           # Preparation uses the four canonical tasks. The generated launcher's
-          # original native options are 2 GiB / four CPUs / 256 MiB direct memory.
+          # native options are an explicit 4 GiB heap with Society (2 GiB
+          # without), four CPUs and 256 MiB direct memory. Native OOM exits
+          # immediately and remains a failure; all test/host budgets are fixed.
           python -B -u tools/verify_full_native_inventory.py run \
             --source "$EXACT_SOURCE" --profile '${{ matrix.profile }}' \
             --workflow-run "$NATIVE_WORKFLOW_RUN" --output "$EVIDENCE_ROOT/gate" \

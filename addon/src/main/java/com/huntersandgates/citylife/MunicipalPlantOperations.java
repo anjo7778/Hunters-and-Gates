@@ -27,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -117,6 +118,21 @@ public final class MunicipalPlantOperations {
         var civic=plant(level,state,plan,job.facility);
         return switch(job.work){case OUTPUT->stock(level,state,civic);case FILTER->filter(level,civic);
             case INPUT,FUEL->furnace(level,civic,job.bank);};
+    }
+    /** An unavailable native endpoint is not evidence that delivered stock is
+     * unwanted. Observe only availability here; a loaded changed/protected
+     * owner or an unfunded handoff still reaches the original return checks. */
+    private static boolean destinationObserved(ServerLevel level,InfrastructurePlan plan,Job job){
+        var civic=plan.facility(job.facility).orElse(null);if(civic==null)return false;
+        boolean machine=job.work==Work.INPUT||job.work==Work.FUEL;
+        var pos=switch(job.work){case OUTPUT->MunicipalRepairSupply.locker(civic);
+            case FILTER->MunicipalWaterFixtures.filterStorage(civic);
+            case INPUT,FUEL->MunicipalPlantFixtures.furnace(civic,job.bank);};
+        for(int x:new int[]{-2,0,2})for(int z:new int[]{-2,0,2})if(!level.hasChunkAt(pos.offset(x,0,z)))return false;
+        if(machine&&(!level.areEntitiesLoaded(new ChunkPos(pos).toLong())||!level.isPositionEntityTicking(pos)
+                ||MunicipalPowerFixtures.cells(civic).stream().filter(c->c.bit()==job.bank)
+                    .anyMatch(c->!level.hasChunkAt(c.position()))))return false;
+        return true;
     }
     private static boolean sameEndpoint(ServerLevel level,Endpoint endpoint){
         return endpoint!=null&&writable(level,endpoint.position)&&endpoint.inventory instanceof BlockEntity be
@@ -261,9 +277,11 @@ public final class MunicipalPlantOperations {
         }
         return null;
     }
-    private static boolean higherPriority(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility civic){
+    private static boolean higherPriority(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility civic,long cycle){
         for(var job:state.repairs.values()){
-            if(job.complete()||job.writing||job.repairWorker!=null)continue;
+            // Match the original reconstruction owner's admission boundary:
+            // newly observed demand cannot reserve an engineer this cycle.
+            if(job.complete()||job.writing||job.repairWorker!=null||cycle<=job.observedCycle)continue;
             var f=plan.facility(job.facility).orElse(null);var property=state.property(job.facility);
             if(f==null||!f.site().equals(civic.site())||property==null||!property.owner.equals(Owner.publicOwner(property.country))
                     ||property.locked||property.renter!=null||!InfrastructureServer.isReady(level,f.id()))continue;
@@ -325,7 +343,7 @@ public final class MunicipalPlantOperations {
                 }
                 if(state.plantOperations.containsKey(civic.id())||state.plantOperations.size()>=MAX_JOBS
                         ||plant(level,state,plan,civic.id())!=civic)continue;
-                if(higherPriority(level,state,plan,civic)){yieldForPriority(level,state,civic);continue;}
+                if(higherPriority(level,state,plan,civic,cycle)){yieldForPriority(level,state,civic);continue;}
                 var task=candidate(level,state,plan,civic);if(task==null||!current(level,state,plan))continue;
                 var worker=state.civilians.values().stream().filter(c->!assigned(state,c)&&eligible(state,c,state.business(c.workplace))
                         &&employer(level,state,civic,state.business(c.workplace))&&c.trip==null&&c.destination.isEmpty()
@@ -451,6 +469,7 @@ public final class MunicipalPlantOperations {
     }
     private static void deliver(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Job job,Civilian worker){
         boolean returning=job.phase==Phase.RETURN;
+        if(!returning&&!destinationObserved(level,plan,job))return;
         var to=returning?origin(level,state,plan,job):destination(level,state,plan,job);
         if(!returning&&(!needed(level,job,to)||!payable(level,state,job,worker,job.count))){job.phase=Phase.RETURN;return;}
         if(!returning&&job.work==Work.FILTER&&count(to.inventory,job.item)+job.count>BATCH){job.phase=Phase.RETURN;return;}

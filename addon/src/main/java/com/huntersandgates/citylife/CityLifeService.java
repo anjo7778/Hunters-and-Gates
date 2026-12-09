@@ -161,9 +161,10 @@ public final class CityLifeService {
     public static void advance(MinecraftServer server, HunterSocietySavedData nativeData, CityLifeState state, long cycle, int budget) {
         CountryServer.requireThread(server);
         ServerLevel level = server.overworld(); long now = level.getGameTime();
+        var plan = InfrastructureServer.planFor(level).orElse(null);
+        MunicipalUtilityLoading.advance(level,state,plan);
         if (LAST_TICK.getOrDefault(server, -1L) == now) return;
         LAST_TICK.put(server, now);
-        var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null || !state.bind(plan.fingerprint())) return;
         if(now%20==0){
             MunicipalPowerService.refresh(level,state,plan);
@@ -198,6 +199,12 @@ public final class CityLifeService {
                 state.restock(shop.facility,cycle);
         }
         if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
+            // The person cursor may not visit this assigned worker before a
+            // global repair writer. Retire only existing managed utility views
+            // whose distant work authority has ended before that writer runs.
+            for(var id:List.copyOf(MATERIALIZED.getOrDefault(server,Set.of()))){
+                var person=state.civilian(id);if(person!=null)retireUnobservedUtilityView(level,state,person,plan);
+            }
             CityReconstruction.advance(level,state,cycle,8);
             MunicipalPlantOperations.advance(level,state,plan,cycle);
             CityFreightService.advance(server,state,cycle,8);}
@@ -219,6 +226,7 @@ public final class CityLifeService {
                                       long now, InfrastructurePlan plan) {
         if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
         if(CityMedicalResponse.reserved(server,state,person))return;
+        retireUnobservedUtilityView(server.overworld(),state,person,plan);
         if(CityRepairCrew.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if(CityDevelopment.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if(MunicipalPlantOperations.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
@@ -396,8 +404,10 @@ public final class CityLifeService {
         }
         // A visible responder is already at a real scene. The remote station
         // may unload after the worker leaves; it does not own the scene's view.
+        boolean utilityPresence=MunicipalUtilityLoading.workPresence(level,state,plan,person,
+                existing!=null?existing.position():location==null?null:Vec3.atBottomCenterOf(location.entrance()));
         if(person.trip==null&&state.density>0&&existing instanceof Villager responder&&responder.isAlive()
-                &&level.hasChunkAt(responder.blockPosition())&&HunterCityTravel.nearPlayer(level,responder.position(),64)
+                &&level.hasChunkAt(responder.blockPosition())&&(HunterCityTravel.nearPlayer(level,responder.position(),64)||utilityPresence)
                 &&(CityDisasterService.physicalResponse(level,state,person,responder)
                     ||CityRepairCrew.physicalResponse(level,state,person,responder)
                     ||MunicipalPlantOperations.physicalResponse(level,state,person,responder)
@@ -411,7 +421,7 @@ public final class CityLifeService {
         BlockPos destination = location.entrance();
         Vec3 actualPosition=existing==null?Vec3.atCenterOf(destination):existing.position();
         boolean nearby = level.players().stream().anyMatch(p -> !p.isSpectator() && p.distanceToSqr(actualPosition) <= 64 * 64);
-        if (!nearby || !level.hasChunkAt(destination)) { discardView(server, person); return; }
+        if ((!nearby&&!utilityPresence) || !level.hasChunkAt(destination)) { discardView(server, person); return; }
         if (existing instanceof Villager villager) {
             active.add(person.id);
             person.position = new Position(villager.getBlockX(), villager.getBlockY(), villager.getBlockZ());
@@ -427,8 +437,10 @@ public final class CityLifeService {
         active.removeIf(id -> !knownView(level,id));
         if (active.size() >= state.density) return;
         BlockPos spawn=person.position==null?null:new BlockPos(person.position.x(),person.position.y(),person.position.z());
-        if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null))spawn=activityPoint(level,location,person.id,null);
-        if(spawn==null)return;
+        if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null)
+                ||!nearby&&!MunicipalUtilityLoading.workPresence(level,state,plan,person,Vec3.atBottomCenterOf(spawn)))
+            spawn=activityPoint(level,location,person.id,null);
+        if(spawn==null||!nearby&&!MunicipalUtilityLoading.workPresence(level,state,plan,person,Vec3.atBottomCenterOf(spawn)))return;
         Villager villager=createView(level,person,spawn,null);
         if(villager!=null){active.add(person.id);person.position=new Position(spawn.getX(),spawn.getY(),spawn.getZ());}
     }
@@ -443,11 +455,22 @@ public final class CityLifeService {
         villager.moveTo(spawn.getX()+.5,spawn.getY(),spawn.getZ()+.5,0,0);
         return level.addFreshEntity(villager)?villager:null;
     }
+    private static boolean retireUnobservedUtilityView(ServerLevel level,CityLifeState state,Civilian person,InfrastructurePlan plan){
+        if(!MunicipalUtilityLoading.settledDuty(level,state,plan,person))return false;
+        var body=transitBody(level,person.id);
+        if(body==null||body.isPassenger()||HunterCityTravel.nearPlayer(level,body.position(),96)
+                ||MunicipalUtilityLoading.workPresence(level,state,plan,person,body.position()))return false;
+        // Preserve the original nearby/travel visibility band. A remote leased
+        // view loses work authority before pickup, delivery or mining when its
+        // actual customer leaves, without deleting its person or saved cargo.
+        discardView(level.getServer(),person);return true;
+    }
     public static void tickPhysical(Entity entity){
         if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
+        if(person!=null&&retireUnobservedUtilityView(level,state,person,InfrastructureServer.planFor(level).orElse(null)))return;
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
                 ||CityRepairCrew.physicalResponse(level,state,person,villager)
                 ||MunicipalPlantOperations.physicalResponse(level,state,person,villager)
@@ -1072,7 +1095,7 @@ public final class CityLifeService {
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
-    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld()); }
+    public static void stopped(MinecraftServer server) { MunicipalUtilityLoading.stopped(server); LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld()); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }

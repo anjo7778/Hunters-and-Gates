@@ -4,10 +4,12 @@ import com.google.gson.JsonObject;
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.city.ui.CityTerminalAccess;
 import com.huntersandgates.citylife.*;
+import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.TransportService;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.lang.reflect.Field;
 import java.util.*;
+import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,19 +18,23 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.phys.Vec3;
 
-/** Generated-world observation only. The sole writes move the disposable
- * customer to safe existing ground. Production owns every worker, assignment,
+/** Generated-world observation only. Ordinary bounded FULL exploration and
+ * relocation move the disposable customer to safe existing ground. Production owns every worker, assignment,
  * inventory, native tick, resource, payment and service transaction. */
 final class RenderedMunicipalCommissioning {
     static final String POLICY="original_generated_municipal_commissioning_v1";
     private static final int INTERVAL=20,HISTORY=32;
+    private static final long SOCIETY_CYCLE_TICKS=24_000;
     private final BooleanSupplier active;
+    private final BiConsumer<ServerPlayer,ChunkPos> explore;
     private InfrastructurePlan plan;
     private InfrastructurePlan.Facility source,supplier,shop,hospital;
     private List<InfrastructurePlan.Facility> residences=List.of();
@@ -37,14 +43,18 @@ final class RenderedMunicipalCommissioning {
     private final Map<String,Object> witnesses=new LinkedHashMap<>(),services=new LinkedHashMap<>();
     private final List<Map<String,Object>> observations=new ArrayList<>(),ready=new ArrayList<>();
     private Map<String,Object> entry=Map.of(),latest=Map.of();
-    private Map<String,Object> followDiagnostic=Map.of();
+    private Map<String,Object> followDiagnostic=Map.of(),supplyDiagnostic=Map.of();
     private volatile Map<String,Object> published=Map.of();
     private UUID followed;
-    private long lastTick=Long.MIN_VALUE,totalObservations,observerMoves;
+    private long lastTick=Long.MIN_VALUE,lastSupplyTick=Long.MIN_VALUE,totalObservations,observerMoves,observerAnchorRequests,observerMeterRequests;
     private int maximumClean;
     private String phase="unbound";
+    private long refillEntry=-1,refillDeadline,refillWallStart,refillJobsTick=-1,refillEligibleTick=-1;
+    private List<CityLifeState.RepairJob> originalRefills=List.of();
+    private List<Map<String,Object>> originalRefillIdentities=List.of();
+    private final List<Map<String,Object>> refillProgress=new ArrayList<>();
 
-    RenderedMunicipalCommissioning(BooleanSupplier active){this.active=active;}
+    RenderedMunicipalCommissioning(BooleanSupplier active,BiConsumer<ServerPlayer,ChunkPos> explore){this.active=active;this.explore=explore;}
 
     List<InfrastructurePlan.Facility> resolve(ServerPlayer player,InfrastructurePlan original,
                                              InfrastructurePlan.Facility retail,InfrastructurePlan.Facility clinic){
@@ -87,6 +97,8 @@ final class RenderedMunicipalCommissioning {
         if(!workforceReady(player))return false;
         require(entry.isEmpty(),"Municipal entry observation cannot be replaced");
         observe(player,true);entry=latest;maximumClean=0;publish();
+        require(Boolean.FALSE.equals(entry.get("do_daylight_cycle"))&&Boolean.TRUE.equals(entry.get("mob_griefing")),
+                "Original municipal startup requires its declared frozen daylight and native mining permission");
         // This is a fresh-world cold-start proof. An already changed source
         // remains useful failure evidence; it cannot be reset into a fixture.
         require(cold(entry),"Generated municipal startup was not observed cold; retained original state cannot be reset or credited retrospectively");
@@ -104,12 +116,96 @@ final class RenderedMunicipalCommissioning {
         return name.equals("plant_custody")?witnesses.keySet().containsAll(Set.of("input_carry","fuel_carry")):witnesses.containsKey(name);
     }
 
+    record RefillSchedule(long entryTick,long deadlineTick,long gameTick,long observedAtNanos,boolean eligible){}
+
+    RefillSchedule refillSchedule(ServerPlayer player){
+        var state=state(player);var level=player.serverLevel();var nativeData=SocietyServices.nativeData(player.server);
+        long tick=level.getGameTime(),now=System.nanoTime(),cycle=nativeData.getSimulationCycle();
+        require(!entry.isEmpty()&&nativeData.isWorldAgeInitialized(),"Original refill schedule requires the existing initialized native world");
+        if(refillEntry<0){
+            // Freeze at the first actual sample, even if ordinary maintenance
+            // has not yet created its jobs. Finding work never renews this bound.
+            refillEntry=tick;refillDeadline=Math.addExact(tick,SOCIETY_CYCLE_TICKS);refillWallStart=now;
+            phase="observing original refill eligibility on native Society schedule";
+        }
+        require(tick>=refillEntry&&tick<=refillDeadline,"Original refill eligibility exceeded its frozen native cycle bound");
+        boolean jobsJustLatched=false;
+        if(originalRefills.isEmpty()){
+            originalRefills=state.repairs().stream().filter(j->j.facility().equals(source.id())
+                    &&j.work()==CityLifeState.RepairWork.WATER_REFILL&&!j.complete()).sorted(Comparator.comparing(CityLifeState.RepairJob::id)).toList();
+            require(originalRefills.size()<=MunicipalWaterFixtures.OPERATING_CISTERNS,"Original refill job observation is unbounded");
+            if(!originalRefills.isEmpty()){
+                originalRefillIdentities=originalRefills.stream().map(RenderedMunicipalCommissioning::repairIdentity).toList();refillJobsTick=tick;jobsJustLatched=true;
+            }
+        }
+        for(var job:originalRefills)require(state.repairs().stream().anyMatch(current->current==job),"Original pending refill owner was replaced");
+        boolean eligible=!originalRefills.isEmpty()&&originalRefills.stream().allMatch(job->cycle>job.observedCycle());
+        observe(player,false);follow(player);
+        if(refillProgress.isEmpty()||tick-((Number)refillProgress.getLast().get("game_tick")).longValue()>=INTERVAL
+                ||jobsJustLatched||eligible){
+            require(refillProgress.size()<1203,"Original native refill schedule observation bound exceeded");
+            var row=new LinkedHashMap<String,Object>();row.put("game_tick",tick);row.put("day_tick",level.getDayTime());row.put("cycle",cycle);
+            row.putAll(nativeSchedule(player));row.put("entry_tick",refillEntry);row.put("deadline_tick",refillDeadline);
+            row.put("wall_elapsed_millis",(now-refillWallStart)/1_000_000L);row.put("jobs",originalRefillIdentities);
+            refillProgress.add(Map.copyOf(row));
+        }
+        if(eligible)refillEligibleTick=tick;publish();
+        return new RefillSchedule(refillEntry,refillDeadline,tick,now,eligible);
+    }
+
+    private static Map<String,Object> nativeSchedule(ServerPlayer player){
+        var data=SocietyServices.nativeData(player.server);
+        var rules=player.serverLevel().getGameRules();
+        return Map.of("last_simulation_tick",data.getLastSimulationTick(),"initial_world_day",data.getInitialWorldDay(),
+                "world_age_initialized",data.isWorldAgeInitialized(),"do_daylight_cycle",rules.getBoolean(GameRules.RULE_DAYLIGHT),
+                "mob_griefing",rules.getBoolean(GameRules.RULE_MOBGRIEFING));
+    }
+    private static Map<String,Object> repairIdentity(CityLifeState.RepairJob job){
+        return Map.of("id",job.id().toString(),"facility",job.facility(),"work",job.work().name(),"observed_cycle",job.observedCycle(),
+                "blocks",job.blocks().stream().map(block->Map.of("position",List.of(block.position().x(),block.position().y(),block.position().z()),
+                        "block",block.block(),"properties",block.properties())).toList());
+    }
+
     boolean supplied(ServerPlayer player,String name){
         observe(player,false);follow(player);
-        if(!available(player,shop)||!available(player,hospital)||!witnesses.keySet().containsAll(
+        if(!witnesses.keySet().containsAll(
                 Set.of("finite_extraction","input_carry","fuel_carry","refill_carry","native_burn","filled_cistern"))
                 ||walks.values().stream().noneMatch(Walk::witnessed))return false;
-        observe(player,true);require(ready.size()<3,"Municipal readiness observation bound exceeded");
+        long tick=player.serverLevel().getGameTime();
+        if(lastSupplyTick!=Long.MIN_VALUE&&tick-lastSupplyTick<INTERVAL)return false;
+        lastSupplyTick=tick;
+        var power=MunicipalPowerService.reading(player.server,source.id());var water=MunicipalWaterService.reading(player.server,source.id());
+        boolean capacity=power.available()&&water.available()
+                &&power.capacity()>=MunicipalGeneration.PUMP_UNITS+MunicipalPowerFixtures.powerDemand(shop)+MunicipalPowerFixtures.powerDemand(hospital)
+                &&water.capacity()>=MunicipalWaterFixtures.demand(shop)+MunicipalWaterFixtures.demand(hospital);
+        // Following an original worker does not keep both remote service meters
+        // loaded. Once the actual source has usable capacity, explore only the
+        // missing authored meter chunks through the unchanged shared budget.
+        // The existing sample interval bounds retries; no consumer is ticketed.
+        var chunks=new LinkedHashSet<ChunkPos>();
+        for(var facility:List.of(shop,hospital)){
+            MunicipalPowerFixtures.cells(facility).forEach(cell->chunks.add(new ChunkPos(cell.position())));
+            MunicipalWaterFixtures.cells(facility).forEach(cell->chunks.add(new ChunkPos(cell.position())));
+        }
+        require(!chunks.isEmpty()&&chunks.size()<=8,"Original municipal service meters exceeded their bounded local footprints");
+        var requested=new ArrayList<List<Integer>>();var level=player.serverLevel();
+        if(capacity)for(var chunk:chunks){
+            if(level.hasChunkAt(new BlockPos(chunk.getMinBlockX(),source.groundY(),chunk.getMinBlockZ())))continue;
+            require(active.getAsBoolean(),"Municipal meter exploration outlived its original deadline");
+            explore.accept(player,chunk);observerMeterRequests++;requested.add(List.of(chunk.x,chunk.z));
+        }
+        supplyDiagnostic=Map.of("game_tick",tick,"phase",name,"source_power",power.status().name(),"source_power_capacity",power.capacity(),
+                "source_water",water.status().name(),"source_water_capacity",water.capacity(),
+                "meter_chunks",chunks.stream().map(chunk->List.of(chunk.x,chunk.z)).toList(),"requested_chunks",List.copyOf(requested));
+        if(!capacity){publish();return false;}
+        // The accepted row itself must contain the current native burn, tanks
+        // and both consumer allocations. Earlier samples cannot qualify it.
+        observe(player,true);
+        for(String consumer:List.of("shop","hospital")){
+            var utilities=(Map<?,?>)latest.get(consumer);
+            if(!Boolean.TRUE.equals(utilities.get("power_available"))||!Boolean.TRUE.equals(utilities.get("water_available")))return false;
+        }
+        require(ready.size()<3,"Municipal readiness observation bound exceeded");
         ready.add(Map.of("phase",name,"observation",latest));phase="observed live supply: "+name;publish();return true;
     }
 
@@ -157,7 +253,7 @@ final class RenderedMunicipalCommissioning {
         }
         var repairs=new ArrayList<Map<String,Object>>();
         for(var job:state.repairs())if(job.facility().equals(source.id())&&(!job.complete()||job.repairWorker()!=null)){
-            var row=new LinkedHashMap<String,Object>();row.put("id",job.id().toString());row.put("work",job.work().name());
+            var row=new LinkedHashMap<String,Object>(repairIdentity(job));
             row.put("complete",job.complete());row.put("cursor",job.cursor());row.put("restored",job.restored());
             row.put("worker",job.repairWorker()==null?"":job.repairWorker().toString());
             var cargo=job.repairCargo();row.put("cargo",cargo==null?Map.of():Map.of("supplier",cargo.supplier(),"carrier",cargo.carrier().toString(),"item",cargo.item(),"cursor",cargo.cursor()));
@@ -185,6 +281,7 @@ final class RenderedMunicipalCommissioning {
         var reserves=new ArrayList<Boolean>();var reserveLoaded=new ArrayList<Boolean>();for(var pos:MunicipalReserveIntake.waterCells(supplier)){
             boolean loaded=level.hasChunkAt(pos);reserveLoaded.add(loaded);reserves.add(loaded&&level.getBlockState(pos).is(Blocks.WATER)&&level.getFluidState(pos).isSource());}
         var row=new LinkedHashMap<String,Object>();row.put("game_tick",tick);row.put("day_tick",level.getDayTime());row.put("cycle",CityLifeService.cycle(player.server));
+        row.putAll(nativeSchedule(player));
         row.put("source_ready",InfrastructureServer.isReady(level,source.id()));row.put("supplier_ready",InfrastructureServer.isReady(level,supplier.id()));
         row.put("source_stock",inventory(level,MunicipalRepairSupply.locker(source)));row.put("supplier_stock",inventory(level,MunicipalRepairSupply.locker(supplier)));
         row.put("filter",inventory(level,MunicipalWaterFixtures.filterStorage(source)));row.put("furnaces",List.copyOf(banks));
@@ -268,9 +365,30 @@ final class RenderedMunicipalCommissioning {
             else if(worker.trip()!=null)anchor=TransportService.currentRoadPosition(player.server,worker.trip()).orElse(anchor);
             else anchor=plan.facility(worker.location()).map(f->Vec3.atBottomCenterOf(f.entrance())).orElse(anchor);}
         if(!player.isSpectator()&&player.distanceToSqr(anchor)<20*20)return;
-        var point=standing(player.serverLevel(),anchor);
-        followDiagnostic=Map.of("worker",followed==null?"":followed.toString(),"trip",worker==null||worker.trip()==null?"":worker.trip().toString(),"anchor",vector(anchor),"loaded_standing_found",point!=null);
+        var level=player.serverLevel();var center=BlockPos.containing(anchor);
+        boolean anchorLoaded=level.hasChunkAt(center);var point=standing(level,anchor);
+        var requested=new ArrayList<List<Integer>>();
+        if(point==null){
+            // Earlier exploration did not retain these chunks. In particular,
+            // the original employee can still be at a now-unloaded home when
+            // the cold plant snapshot completes. Explore only this existing
+            // standing-search area through the caller's unchanged shared
+            // 2,048-request budget; never ticket a chunk or move the worker.
+            var chunks=new LinkedHashSet<ChunkPos>();chunks.add(new ChunkPos(center));
+            for(int z=Math.floorDiv(center.getZ()-12,16);z<=Math.floorDiv(center.getZ()+12,16);z++)
+                for(int x=Math.floorDiv(center.getX()-12,16);x<=Math.floorDiv(center.getX()+12,16);x++)chunks.add(new ChunkPos(x,z));
+            require(chunks.size()<=9,"Municipal observer search exceeded its original local radius");
+            for(var chunk:chunks){
+                if(level.hasChunkAt(new BlockPos(chunk.getMinBlockX(),center.getY(),chunk.getMinBlockZ())))continue;
+                require(active.getAsBoolean(),"Municipal observer exploration outlived its original deadline");
+                explore.accept(player,chunk);observerAnchorRequests++;requested.add(List.of(chunk.x,chunk.z));
+                point=standing(level,anchor);if(point!=null)break;
+            }
+        }
+        followDiagnostic=Map.of("worker",followed==null?"":followed.toString(),"trip",worker==null||worker.trip()==null?"":worker.trip().toString(),"anchor",vector(anchor),
+                "anchor_loaded_before",anchorLoaded,"requested_chunks",List.copyOf(requested),"loaded_standing_found",point!=null,"standing",point==null?List.of():vector(point));
         if(point==null){publish();throw new IllegalStateException("No loaded existing ground near the original municipal worker/trip; retained exact observer-anchor diagnostic");}
+        require(active.getAsBoolean(),"Municipal observer relocation outlived its original deadline");
         player.setGameMode(GameType.SURVIVAL);player.teleportTo(player.serverLevel(),point.x,point.y,point.z,player.getYRot(),0);observerMoves++;
     }
     private static Vec3 standing(ServerLevel level,Vec3 anchor){
@@ -295,7 +413,13 @@ final class RenderedMunicipalCommissioning {
         result.put("sample_interval_ticks",INTERVAL);result.put("retained_limit",HISTORY);result.put("observations_total",totalObservations);result.put("observations",List.copyOf(observations));
         result.put("entry",entry);result.put("latest",latest);result.put("witnesses",Map.copyOf(witnesses));result.put("readiness",List.copyOf(ready));result.put("services",Map.copyOf(services));
         result.put("maximum_clean_observed",maximumClean);result.put("observer_relocations",observerMoves);
+        result.put("observer_anchor_requests",observerAnchorRequests);
         result.put("observer_follow",followDiagnostic);
+        result.put("observer_meter_requests",observerMeterRequests);result.put("observer_supply",supplyDiagnostic);
+        var schedule=new LinkedHashMap<String,Object>();schedule.put("policy","native_society_refill_eligibility_v1");schedule.put("native_cycle_ticks",SOCIETY_CYCLE_TICKS);
+        schedule.put("stall_timeout_millis",240_000);schedule.put("entry_tick",refillEntry);schedule.put("deadline_tick",refillDeadline);
+        schedule.put("first_jobs_tick",refillJobsTick);schedule.put("original_jobs",originalRefillIdentities);schedule.put("eligible_tick",refillEligibleTick);
+        schedule.put("progress",List.copyOf(refillProgress));result.put("refill_schedule",Map.copyOf(schedule));
         var movement=new LinkedHashMap<String,Object>();walks.forEach((id,walk)->movement.put(id.toString(),walk.snapshot()));result.put("native_worker_movement",Map.copyOf(movement));published=Map.copyOf(result);
     }
     private static Map<String,Object> facility(InfrastructurePlan.Facility f){return Map.of("id",f.id(),"kind",f.kind().name(),"country",f.countryId(),"city",f.cityId(),"policy",f.templateId(),

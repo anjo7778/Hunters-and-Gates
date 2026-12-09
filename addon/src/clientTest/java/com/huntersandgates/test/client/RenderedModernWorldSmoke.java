@@ -204,7 +204,10 @@ public final class RenderedModernWorldSmoke {
             s.setSeed(Long.toString(seed));s.setGenerateStructures(true);s.setBonusChest(false);
             s.setWorldType(s.getNormalPresetList().stream().filter(t->t.preset()!=null&&t.preset().is(WorldPresets.NORMAL)).findFirst().orElseThrow());
             s.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
-            s.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(false,null);
+            // Native municipal mining honors this ordinary world permission.
+            // Declare it in the fresh creation draft, before any source exists;
+            // commissioning never toggles a rule to bypass a denied extraction.
+            s.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(orderProbe==null&&!FERRY_ONLY,null);
             s.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             s.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false,null);
             s.getGameRules().getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
@@ -234,7 +237,7 @@ public final class RenderedModernWorldSmoke {
         if(orderProbe!=null){planOrder();return;}
         if(FERRY_ONLY){planFerry();return;}
 
-        municipalCommissioning=new RenderedMunicipalCommissioning(watchdog::active);
+        municipalCommissioning=new RenderedMunicipalCommissioning(watchdog::active,this::exploreChunk);
         serverAction("resolve original generated municipal source, supplier and residents",p->{
             var facilities=municipalCommissioning.resolve(p,infrastructure,selected.get(FacilityKind.SUPERMARKET),selected.get(FacilityKind.HOSPITAL));
             exploration.clear();var chunks=new LinkedHashSet<ChunkPos>();
@@ -252,15 +255,21 @@ public final class RenderedModernWorldSmoke {
             var chunks=new LinkedHashSet<ChunkPos>();for(var facility:municipalCommissioning.nativeOwners()){
                 var box=facility.footprint();for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)
                     for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new ChunkPos(x,z));}
-            for(var chunk:chunks){check(++chunkRequests<=2048,"Explicit exploration exceeded the fixed fixture budget");p.serverLevel().getChunk(chunk.x,chunk.z);}
+            for(var chunk:chunks)exploreChunk(p,chunk);
             check(municipalCommissioning.prepared(p),"Original municipal owners were not ready for a cold observation");
         });
         serverAction("observe original engineers beginning generated municipal work",p->municipalCommissioning.begin(p,"initial generated startup"));
         // Each fixed milestone requires original physical work under the same
         // per-step watchdog. Concurrent consumers need not leave all tanks full,
         // and no observed progress renews an existing step's deadline.
-        for(String milestone:List.of("finite_extraction","refill_carry","filled_cistern","plant_custody","native_burn"))
+        for(String milestone:List.of("finite_extraction","refill_carry","filled_cistern","plant_custody","native_burn")){
+            // Native maintenance records demand in the current Society cycle;
+            // its original reconstruction owner admits it only in a later one.
+            // Observe that schedule separately, preserving every physical
+            // milestone's fixed wall deadline and the suite's total deadline.
+            if(milestone.equals("refill_carry"))awaitOriginalRefillSchedule();
             serverAwait("observe original municipal "+milestone,p->municipalCommissioning.milestone(p,milestone));
+        }
         serverAwait("observe native generation and live allocations for the original paid services",p->municipalCommissioning.supplied(p,"initial generated startup"));
 
         for(FacilityKind kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.AIRPORT,
@@ -548,7 +557,10 @@ public final class RenderedModernWorldSmoke {
     }
     private boolean explore(ServerPlayer p){
         ChunkPos next=exploration.poll();if(next==null)return true;
-        check(++chunkRequests<=2048,"Explicit exploration exceeded the fixed fixture budget");p.serverLevel().getChunk(next.x,next.z);return exploration.isEmpty();
+        exploreChunk(p,next);return exploration.isEmpty();
+    }
+    private void exploreChunk(ServerPlayer player,ChunkPos chunk){
+        check(++chunkRequests<=2048,"Explicit exploration exceeded the fixed fixture budget");player.serverLevel().getChunk(chunk.x,chunk.z);
     }
     private boolean verifyFacility(ServerPlayer p,FacilityKind kind){
         var f=selected.get(kind);var level=p.serverLevel();if(!InfrastructureServer.isReady(level,f.id()))return false;
@@ -633,6 +645,23 @@ public final class RenderedModernWorldSmoke {
             public boolean getAsBoolean(){if(pending==null){var server=mc.getSingleplayerServer();check(server!=null,"Integrated server absent: "+name);pending=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null,"Actual customer absent");return condition.apply(player);});return false;}
                 if(!pending.isDone())return false;boolean done=pending.join();pending=null;return done;}}
         steps.add(new Step(name,()->{},new Poll()));
+    }
+    private void awaitOriginalRefillSchedule(){
+        String name="observe original pending refill eligibility on native Society schedule";
+        class Poll implements BooleanSupplier{
+            CompletableFuture<RenderedMunicipalCommissioning.RefillSchedule> pending;
+            public boolean getAsBoolean(){
+                if(pending==null){var server=mc.getSingleplayerServer();check(server!=null,"Integrated server absent: "+name);
+                    pending=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null,"Actual customer absent");
+                        return municipalCommissioning.refillSchedule(player);});return false;}
+                if(!pending.isDone())return false;
+                var reading=pending.join();pending=null;
+                check(step!=null&&step.nativeClock&&step.name.equals(name),"Stale original refill schedule observation");
+                return watchdog.nativeProgress(stepToken,Math.multiplyExact(reading.entryTick(),50),Math.multiplyExact(reading.deadlineTick(),50),
+                        Math.multiplyExact(reading.gameTick(),50),reading.observedAtNanos())&&reading.eligible();
+            }
+        }
+        steps.add(new Step(name,()->{},new Poll(),true));
     }
     private void capture(String name,boolean gui){capture(name,gui,gui?()->mc.screen!=null:this::viewReady,true);}
     private void capture(String name,boolean gui,BooleanSupplier ready){capture(name,gui,ready,false);}

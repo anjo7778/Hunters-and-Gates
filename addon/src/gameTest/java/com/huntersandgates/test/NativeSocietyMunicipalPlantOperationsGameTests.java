@@ -219,6 +219,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
     }
 
     private static final class Journey {
+        private static final int GAMEPLAY_TICKS=1_200,ROUTINE_SLOT_TICKS=6_000;
         final GameTestHelper helper;final PlantFixture f;
         long started=-1,treasury,total,workerGold,companyCash,sales,wages,declaredSlot;Vec3 previous;double walked,largestStep;
         boolean firstFilterCompleted;
@@ -226,9 +227,19 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         final Set<MunicipalPlantCustody.Job> deliveries=Collections.newSetFromMap(new IdentityHashMap<>());
         final Set<Integer> burningBanks=new HashSet<>();
         Journey(GameTestHelper helper)throws Exception{this.helper=helper;f=new PlantFixture(helper);}
-        void start(){NativeFixtureReadiness.run(helper,"finite_plant_operator_walk",()->NativeFixtureReadiness.ready(f.level,f.chunks,81),1200,
+        void start(){NativeFixtureReadiness.run(helper,"finite_plant_operator_walk",
+                ()->NativeFixtureReadiness.ready(f.level,f.chunks,81)
+                        &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(f.level.getServer())
+                        &&f.utilities.original.data.isWorldAgeInitialized()&&slotRemaining()>GAMEPLAY_TICKS,GAMEPLAY_TICKS,
                 ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},f::close,
                 this::diagnostic);}
+        // This component declares an initial on-duty engineer at the plant,
+        // without an inter-property commute fixture. Admit that publication
+        // after the original bootstrap initializes payroll's native cycle and
+        // its unchanged local-work window fits in the observed native routine
+        // slot. Waiting remains inside the original 30-second
+        // readiness bound and setup backstop; no clock or active duty is reset.
+        long slotRemaining(){return ROUTINE_SLOT_TICKS-Math.floorMod(f.level.getGameTime(),ROUTINE_SLOT_TICKS);}
         String diagnostic(){
             var banks=new ArrayList<String>();for(int bank=0;bank<3;bank++){
                 var furnace=f.furnace(bank);var nativeState=furnace.saveWithoutMetadata(f.level.registryAccess());
@@ -237,13 +248,18 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
             return "elapsed="+(started<0?-1:f.level.getGameTime()-started)+"/job="+(f.job()==null?"none":f.job().work()+":"+f.job().phase())
                     +"/walked="+walked+"/worker="+(f.body==null?"none":f.body.position())
                     +"/routine="+f.worker.routine()+"/location="+f.worker.location()+"/destination="+f.worker.destination()
-                    +"/trip="+f.worker.trip()+"/slot="+routineSlot(f.worker)+"/stock="+count(f.stock,Items.OAK_LOG)+","+count(f.stock,Items.COAL)+","+count(f.stock,Items.CHARCOAL)
+                    +"/trip="+f.worker.trip()+"/slot="+routineSlot(f.worker)+"/declaredSlot="+declaredSlot
+                    +"/bootstrap="+com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(f.level.getServer())
+                    +"/worldAgeInitialized="+f.utilities.original.data.isWorldAgeInitialized()+"/cycle="+CityLifeService.cycle(f.level.getServer())
+                    +"/startedTick="+started+"/slotRemaining="+slotRemaining()+"/stock="+count(f.stock,Items.OAK_LOG)+","+count(f.stock,Items.COAL)+","+count(f.stock,Items.CHARCOAL)
                     +"/filter="+count(f.filter,Items.CHARCOAL)+"/banks="+banks+"/burningSeen="+burningBanks
                     +"/deliveries="+deliveries.size()+"/treasury="+f.state.publicBalance(0)+"/workerGold="+f.worker.gold()
                     +"/companyCash="+f.state.business(f.employer.id()).cash()+"/wages="+f.state.business(f.employer.id()).totalWages();
         }
         void step()throws ReflectiveOperationException{
             if(started<0){
+                helper.assertTrue(slotRemaining()>GAMEPLAY_TICKS,
+                        "Initial local-duty publication retains the full original gameplay window before the next native routine boundary");
                 // These declared finite inputs are the only local stock.
                 f.stock.setItem(0,new ItemStack(Items.OAK_LOG,3));f.stock.setItem(1,new ItemStack(Items.COAL,3));
                 f.stock.setItem(2,new ItemStack(Items.CHARCOAL));f.stock.setChanged();

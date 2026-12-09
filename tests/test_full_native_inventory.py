@@ -35,9 +35,12 @@ def evidence():
                    fresh_directory_verified=True, fresh_native_world_verified=True,
                    status="finished_pending_verification", xml_sha256=gate.sha(xml()), xml_mtime_ns=35,
                    finished_ns=50,
-                   preparation=dict(pid=1, started_ns=10, finished_ns=20, exit_code=0, timed_out=False),
-                   native=dict(pid=2, started_ns=30, finished_ns=40, exit_code=0, timed_out=False))
-    manifest = dict(**request, tree=TREE, inventory=dict(expected_names=NAMES))
+                   preparation=dict(pid=1, started_ns=10, finished_ns=20, exit_code=0, timed_out=False,
+                                    java_tool_options=""),
+                   native=dict(pid=2, started_ns=30, finished_ns=40, exit_code=0, timed_out=False,
+                               java_tool_options=gate.JAVA_OPTIONS["present"]))
+    manifest = dict(**request, tree=TREE, inventory=dict(expected_names=NAMES),
+                    launch=dict(java_tool_options=gate.JAVA_OPTIONS["present"]))
     return request, receipt, manifest
 
 
@@ -110,6 +113,22 @@ class FullNativeInventoryTest(unittest.TestCase):
     def test_missing_original_exit_is_incomplete(self):
         records = evidence(); records[1]["native"]["exit_code"] = None
         with self.assertRaisesRegex(ValueError, "original exit"):
+            self.qualify(records)
+
+    def test_missing_changed_or_wrong_profile_resource_policy_is_rejected(self):
+        for options in (None, "", gate.JAVA_OPTIONS["absent"],
+                        gate.JAVA_OPTIONS["present"].replace("-XX:+ExitOnOutOfMemoryError", ""),
+                        gate.JAVA_OPTIONS["present"].replace("-Xmx4096m", "-Xmx8192m")):
+            records = evidence()
+            # Agreement between the receipt and manifest is not sufficient:
+            # both must match the selected profile's explicit execution policy.
+            records[1]["native"]["java_tool_options"] = options
+            records[2]["launch"]["java_tool_options"] = options
+            with self.subTest(options=options), self.assertRaisesRegex(ValueError, "resource policy"):
+                self.qualify(records)
+        records = evidence()
+        records[1]["preparation"]["java_tool_options"] = gate.JAVA_OPTIONS["present"]
+        with self.assertRaisesRegex(ValueError, "resource policy"):
             self.qualify(records)
 
     def test_wrong_source_profile_workflow_or_run_is_rejected(self):

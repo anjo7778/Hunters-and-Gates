@@ -18,6 +18,7 @@ OPERATING = {"modern_furnished_v5_utilities", "modern_furnished_v5_utilities_mat
 SUPPLIERS = {"modern_furnished_v5_utility_supplier", "modern_furnished_v5_primary_supplier"}
 ITEM = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
 MAX = 2 ** 63 - 1
+REFILL_JOB_KEYS = ("id", "facility", "work", "observed_cycle", "blocks")
 
 
 def uuid(value):
@@ -86,6 +87,11 @@ def snapshot(value, cohort, operators, residences):
     integer(value.get("game_tick"), 0, MAX, "Native game tick")
     integer(value.get("day_tick"), 0, MAX, "Native day tick")
     integer(value.get("cycle"), 0, MAX, "Existing Society cycle")
+    integer(value.get("last_simulation_tick"), 0, value["game_tick"], "Existing Society last simulation tick")
+    integer(value.get("initial_world_day"), 0, MAX, "Original native world day")
+    require(value.get("world_age_initialized") is True, "Original native Society world age is not initialized.")
+    require(value.get("do_daylight_cycle") is False and value.get("mob_griefing") is True,
+            "Original commissioning did not retain its declared frozen daylight and native mining permission.")
     for key in ("source_ready", "supplier_ready"):
         require(type(value.get(key)) is bool, "Original commissioning readiness is missing.")
     for key in ("source_stock", "supplier_stock", "filter"):
@@ -160,6 +166,71 @@ def native_carrier(observation, identity):
                for worker in observation["workers"])
 
 
+def refill_schedule(value, cohort, entry, latest):
+    schedule = mapping(value.get("refill_schedule"), "Original native refill eligibility observation")
+    require(schedule.get("policy") == "native_society_refill_eligibility_v1"
+            and schedule.get("native_cycle_ticks") == 24000 and schedule.get("stall_timeout_millis") == 240000,
+            "Original native refill cadence or wall stall limit changed.")
+    start = integer(schedule.get("entry_tick"), entry["game_tick"], latest["game_tick"], "Actual first refill schedule sample")
+    deadline = integer(schedule.get("deadline_tick"), start + 24000, start + 24000, "Frozen refill native deadline")
+    eligible = integer(schedule.get("eligible_tick"), start, min(deadline, latest["game_tick"]), "Observed refill eligibility tick")
+    first_jobs = integer(schedule.get("first_jobs_tick"), start, eligible, "First original pending refill jobs")
+    jobs = schedule.get("original_jobs")
+    require(type(jobs) is list and 1 <= len(jobs) <= 5, "Original pending refill identities are absent or unbounded.")
+    source = cohort["source"]
+    cisterns = {(source["bounds"][0] + x, source["entrance"][1], source["bounds"][2] + 16) for x in (8, 10, 12, 14, 22)}
+    ids, cells = set(), set()
+    for job in jobs:
+        job = mapping(job, "Original pending native refill")
+        identity = uuid(job.get("id"))
+        require(identity not in ids and job.get("facility") == source["id"] and job.get("work") == "WATER_REFILL",
+                "Pending refill was replaced or moved to a different original owner.")
+        ids.add(identity)
+        integer(job.get("observed_cycle"), 0, MAX, "Original immutable refill maturity cycle")
+        blocks = job.get("blocks")
+        require(type(blocks) is list and len(blocks) == 1, "Native refill no longer owns exactly one original cistern.")
+        block = mapping(blocks[0], "Original refill cistern")
+        point = tuple(position(block.get("position")))
+        require(point in cisterns and point not in cells and block.get("block") == "minecraft:water_cauldron"
+                and block.get("properties") == {"level": "3"}, "Refill moved outside its original authored clean cistern.")
+        cells.add(point)
+    progress = schedule.get("progress")
+    require(type(progress) is list and 1 <= len(progress) <= 1203, "Native refill progress is absent or unbounded.")
+    require(progress[0].get("game_tick") == start and progress[0].get("wall_elapsed_millis") == 0
+            and progress[-1].get("game_tick") == eligible, "Refill schedule entry or completion was refreshed or omitted.")
+    previous, previous_wall, latched = entry, 0, False
+    for index, sample in enumerate(progress):
+        sample = mapping(sample, "Original native schedule sample")
+        tick = integer(sample.get("game_tick"), start, deadline, "Observed native refill tick")
+        day = integer(sample.get("day_tick"), 0, MAX, "Observed native day tick")
+        cycle = integer(sample.get("cycle"), previous["cycle"], MAX, "Existing native Society cycle")
+        last = integer(sample.get("last_simulation_tick"), 0, tick, "Existing native cycle entry")
+        wall = integer(sample.get("wall_elapsed_millis"), previous_wall, 4500000, "Native wait elapsed wall time")
+        require(sample.get("entry_tick") == start and sample.get("deadline_tick") == deadline,
+                "Finding work or progress refreshed the original refill bound.")
+        require(tick >= previous["game_tick"] and day == entry["day_tick"] and sample.get("do_daylight_cycle") is False
+                and sample.get("mob_griefing") is True
+                and sample.get("world_age_initialized") is True and sample.get("initial_world_day") == entry["initial_world_day"],
+                "Original native game clock, frozen day, world age or declared mining permission changed.")
+        if cycle == previous["cycle"]:
+            require(last == previous["last_simulation_tick"], "Native cycle entry was refreshed without a real Society cycle.")
+        else:
+            require(last - previous["last_simulation_tick"] >= 24000 * (cycle - previous["cycle"])
+                    and last >= previous["game_tick"], "Refill maturity bypassed the original native Society cadence.")
+        if index:
+            require(tick > previous["game_tick"] or sample.get("jobs") != previous.get("jobs"), "Duplicate native progress refreshed a stall timer.")
+        present = sample.get("jobs")
+        require(present == (jobs if tick >= first_jobs else []), "Original pending job identities changed during native waiting.")
+        if present and not latched:
+            require(tick == first_jobs and all(job["observed_cycle"] <= cycle for job in jobs), "Pending job observation was backdated or belongs to a future cycle.")
+            latched = True
+        matured = bool(present) and all(cycle > job["observed_cycle"] for job in jobs)
+        require(matured == (index == len(progress) - 1), "Eligibility was bypassed or an already eligible wait was prolonged.")
+        previous, previous_wall = sample, wall
+    require(latched, "No original pending jobs were observed before eligibility.")
+    return {job["id"]: job for job in jobs}, eligible
+
+
 def validate(result):
     require(result.get("status") == "passed" and result.get("error") is None, "Failed or diagnostic startup cannot qualify a complete rendered run.")
     value = mapping(result.get("municipal_commissioning"), "Generated municipal commissioning")
@@ -197,8 +268,12 @@ def validate(result):
     expected_yard += [[bounds[0] + 20 + i, ground + 1, bounds[2] + 25] for i in range(8)]
     expected_reserve = [[bounds[0] + x, ground - 1, bounds[2] + z] for z in (16, 18) for x in (7, 9, 11)]
     require(value["yard_positions"] == expected_yard and value["reserve_positions"] == expected_reserve, "Finite resources moved away from their exact original authored cells.")
-    read = lambda observation: snapshot(observation, cohort, set(operators), residences)
-    entry, latest = read(value.get("entry")), read(value.get("latest"))
+    entry = snapshot(value.get("entry"), cohort, set(operators), residences)
+    def read(observation):
+        observed = snapshot(observation, cohort, set(operators), residences)
+        require(observed["day_tick"] == entry["day_tick"], "Original frozen daylight clock changed after the cold observation.")
+        return observed
+    latest = read(value.get("latest"))
     require(entry["source_ready"] and entry["supplier_ready"] and entry["clean"] == [0] * 5 and entry["waste"] == [0] * 5
             and mask(entry["depletion_mask"]) == 0 and all(entry["yard_loaded_cells"]) and all(entry["yard_original_cells"])
             and all(entry["reserve_loaded_cells"]) and all(entry["reserve_source_cells"]), "Cold startup requires fully observed original dry tanks and untouched finite resources.")
@@ -230,9 +305,9 @@ def validate(result):
         require(entry["game_tick"] <= witness["game_tick"] <= latest["game_tick"], "Native operation precedes its original cold observation.")
         require(mask(witness["depletion_mask"]) & ~mask(latest["depletion_mask"]) == 0, "Saved finite depletion was reversed.")
     extraction = witnesses["finite_extraction"]
-    require(any(mask(extraction["depletion_mask"]) & (1 << i) and extraction["yard_loaded_cells"][i]
+    require(extraction.get("mob_griefing") is True and any(mask(extraction["depletion_mask"]) & (1 << i) and extraction["yard_loaded_cells"][i]
                 and not extraction["yard_original_cells"][i] for i in range(63)),
-            "Finite startup extraction requires its original saved depletion and loaded physical cell.")
+            "Finite startup extraction requires native mining permission, original saved depletion and a loaded physical cell.")
     for key, work in (("input_carry", "INPUT"), ("fuel_carry", "FUEL")):
         witness = witnesses[key]
         jobs = witness.get("plant_jobs")
@@ -251,6 +326,13 @@ def validate(result):
                 and job["cargo"].get("supplier") == cohort["supplier"]["id"] and job["cargo"].get("carrier") == job.get("worker")
                 and native_carrier(refill, job["worker"]) for job in refill.get("repair_jobs", [])), "Refill has no original living worker carrying its actual water bucket.")
     require(any(loaded and not intact for loaded, intact in zip(refill["reserve_loaded_cells"], refill["reserve_source_cells"])), "Unloaded reserve cells cannot prove finite water extraction.")
+    pending, eligible_tick = refill_schedule(value, cohort, entry, latest)
+    require(refill["game_tick"] >= eligible_tick and any(job.get("id") in pending
+            and {key: job.get(key) for key in REFILL_JOB_KEYS} == pending[job["id"]]
+            and refill["cycle"] > job["observed_cycle"] and job.get("cargo", {}).get("item") == "minecraft:water_bucket"
+            and job["cargo"].get("supplier") == cohort["supplier"]["id"] and job["cargo"].get("carrier") == job.get("worker")
+            and native_carrier(refill, job["worker"]) for job in refill.get("repair_jobs", [])),
+            "Physical refill custody did not follow eligibility of the exact original pending job.")
     burn = witnesses["native_burn"]
     require(any(bank.get("loaded") is True and bank.get("ticking") is True and bank.get("lit") is True and bank.get("burn_time", 0) > 0 for bank in burn["furnaces"]), "A lit block without native ticking BurnTime cannot prove generation.")
     require(sum(max(0, n) for n in witnesses["filled_cistern"]["clean"]) >= 3, "No original civic cistern was actually filled.")

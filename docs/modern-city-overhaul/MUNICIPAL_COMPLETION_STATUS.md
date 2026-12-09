@@ -1,0 +1,321 @@
+# Municipal services completion checks
+
+## Current scope
+
+The operating-utilities implementation is on draft PR [327](https://github.com/anjo7778/Hunters-and-Gates/pull/327).
+See [the operating scope](MUNICIPAL_OPERATING_UTILITIES.md) for finite furnace generation,
+priority power allocation, residential lamps, water and sewage settlement, attended
+supplier work, payment, and material-backed machinery recovery. This document
+records outstanding qualification; implementation and release acceptance are separate.
+
+## Recovered source and original results
+
+The starting head for this continuation is `5535dace2dd7193c4ea75bdb6c7bf1658141350b`,
+tree `9a694af065d957fac17887ab1a2fb1e4c6a9b878`. The broader workflow's synthetic
+merge `c3a742262de6b12200c222f3af53ab937866c779` has exactly that same tree. Its
+original merge-commit provenance is retained below rather than relabeled.
+
+| Gate | Original result |
+| --- | --- |
+| [Complete Society-absent native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48218190445/job/148020233638) | Passed: 698 cases, exact complete name multiset including duplicate names, zero failures/errors/skips, preparation and native exits zero. |
+| [Municipal normal process restart](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48218190495/job/148020088160) | Passed: three native JVMs, saved ticks 349 → 1,722 → 1,942, 24 stone, four finite clean-water settlements, two charcoal consumed, original cargo and wage settled once. |
+| [Complete Society-present native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48218190445/job/148020234092) | Incomplete: explicit Java heap exhaustion in native skylight storage, then the unchanged outer deadline, native exit −15 and no final XML. |
+| [Complete modern native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48218190653/job/148011477585) | Complete 1,276-case XML with two failures: municipal equipment WALK/ticket admission and Arsenal trial completion. |
+| [Rendered-city native prerequisite](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48218190653/job/148011477512) | 1,212 cases with one failed local municipal plant journey at its original 1,200-tick bound. |
+| [Generated rendered journeys](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48218190653/job/148011478224) | Failed before municipal work: the observer could not find loaded ground near the original worker's trip. |
+| [Component native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48218190653/job/148011477178) | 1,171 cases with one native battleaxe-purchase gold-conservation failure. |
+
+These are source-specific outcomes, not a combined pass. Original artifact ZIPs
+were downloaded and checked against their GitHub SHA-256 digests. The successful
+absence report was also independently parsed with the original-source qualifier;
+the restart artifact retains its raw saved owners and original qualification.
+
+## Corrections in this continuation
+
+### Actionable repair priority
+
+Plant admission previously yielded to a newly observed refill even though the
+original reconstruction owner refuses to assign that refill until a later native
+Society cycle. The plant priority check now uses that same eligibility boundary.
+An immature repair cannot block otherwise available plant work; an eligible repair
+still has priority. No repair is made eligible early and no resource is reserved
+or created merely by inspecting priority.
+
+Two new native controls compare declared current-cycle and prior-cycle repair
+records against the actual unchanged native cycle. They require exclusive worker
+reservation and exact preservation of stock, furnace state, water, wages, sales,
+public funds and saved cargo during admission.
+Both cases passed in the first fresh, scoped four-case city-and-transport run;
+the two journey failures in that same run remain recorded separately below.
+
+### Observer handoff
+
+The generated-world evidence records the cold baseline at tick 165 while the
+observer is still a spectator near spawn. At tick 167 the earlier temporary FULL
+loads have expired. The original employee is legitimately commuting; the existing
+follower cannot find safe ground because it only searches already-loaded chunks.
+
+When that search fails, the observer now performs ordinary FULL exploration within
+the same twelve-block standing-search radius, using the existing shared 2,048-request
+limit. It repeats the original safe-ground checks and moves only the disposable
+observer. It adds no force-load ticket, actor teleport, material, assignment,
+native time change or artificial arrival. Diagnostics retain the loading state,
+requested chunks and selected standing position. Full rendered replay remains
+required to establish the subsequent work and service transactions.
+
+The original Society simulation admits a cycle only after 24,000 actual game
+ticks since its previous simulation tick. A fresh refill recorded in the current
+cycle therefore cannot honestly be required to execute inside a four-minute
+physical-work step. A distinct schedule precondition now observes the original
+pending jobs becoming eligible before the existing `refill_carry` milestone.
+It freezes a 24,000-tick maximum at its first actual sample, including when the
+jobs have not yet appeared. The existing native-clock watchdog retains its
+four-minute stall limit and the entire fixture retains its 75-minute total.
+Every existing physical milestone retains its fixed four-minute wall limit.
+
+The precondition reads original job identities, their cisterns and observation
+cycles, the actual world/day clock and the native simulation's previous tick.
+It never changes any of them. Its independent reader rejects replaced jobs,
+clock resets, refreshed deadlines, premature eligibility, and refill custody
+claimed before eligibility. This is an explicitly bounded scheduled wait, not
+a change to the gameplay cadence or permission to extend failed work steps.
+
+The disposable creation draft now declares native mob mining permission before
+the world exists. The earlier draft disabled `mobGriefing`, while the original
+finite-extraction owner correctly rejects work under that rule. Production guards
+remain intact; the observer never toggles permission during commissioning. The
+original frozen daylight rule remains unchanged. Evidence records both actual
+rules and requires the day clock to stay frozen while native game ticks govern
+Society maturity. This is an explicit correction to scenario prerequisites.
+
+The supermarket and hospital also have separate native meter chunks, `(23,7)`
+and `(19,-3)` in the retained generated failure. Following the engineer cannot
+keep both consumers loaded at the original viewing distance. Readiness now waits
+for current source capacity, then explores only missing chunks containing those
+two original consumers' power and water fixtures. Attempts use the existing
+20-tick observation interval and shared exploration budget. Both consumers must
+have live service in the same fresh observation after exploration. The paid
+counter checks and original physical witnesses remain unchanged.
+
+### Native loading for active districts
+
+The generated source, workshop and hospital have a separate availability issue:
+their native machine chunks do not all fit inside the original player's
+five-chunk simulation distance. The original failure artifact supplies exact
+positions and shows loaded-but-not-ticking furnaces, as recorded below.
+
+The existing CityLife service now requests temporary native entity-ticking tickets
+for a ready original operating plant and its ready public same-city supplier while
+an actual living, non-spectator player is near that district's enrolled property
+or supplier. A matching original engineer's live trip and actual observed body can
+bridge the gap between properties. The engineer's existence or saved position
+without a nearby real player cannot sustain loading.
+
+Admission is capped at four districts and 32 ticket centers per district, with
+128 centers total. Only the two original 32-by-32 property footprints and their
+two-block work margins are admitted, within the current world border. Vanilla's
+FULL halo can cover up to 512 positions across those groups; this is not a cap on
+other player loading, native generation dependencies or pending unloads. Nearest
+actual demand, then original source ID, selects candidates deterministically.
+
+The original server owner refreshes at 20 native ticks; tickets expire after the
+native 60-tick timeout if refresh stops. Departure and invalid public ownership
+release on refresh. Authority replacement is checked before same-tick cadence
+guards, and ordinary service stop removes exact tickets from their actual levels.
+This is explicit new bounded active-district loading. It changes no forced-chunk
+save flag, render/simulation setting, furnace timer, inventory, worker, journey,
+payment or fixture deadline. The diagnostic lease list records last selected
+requests; only actual native ticking can prove machine availability.
+
+An active distant plant also needs its original assigned engineer's native body.
+The original presence owner previously discarded a settled worker outside the
+ordinary viewing radius even while an actual hospital customer retained the
+plant. Presence admission now recognizes the same bounded district lease only
+for that original employed engineer at its exact assigned source or supplier
+endpoint. It rechecks current authority, public ownership, live customer demand,
+native entity readiness, assignment/cargo, health and routine. The existing
+population limit, UUID, safe-spawn and native movement owners remain in force.
+No view is admitted for an idle employee, spectator demand or a stale lease.
+
+Settled remote municipal views lose work authority before physical pickup,
+delivery or mining callbacks after actual demand disappears. Original nearby
+views, active trips, passengers and reentrant commits retain their existing
+owners. Retiring a view preserves the person's saved location, health and exact
+material custody for an ordinary later return.
+The existing managed-view set is also checked immediately before the global
+reconstruction pass; a worker skipped by the bounded person cursor cannot grant
+that separate writer attendance after demand has ended.
+
+The fresh departure diagnostic also identified a distinct custody defect. After
+the actual worker had retired and native stock remained unchanged, the carried
+one-log delivery changed from `CARRY` to `RETURN` when its furnace ceased native
+ticking. An unavailable observation had been treated as a rejected destination.
+The correction retains that pending delivery while the required endpoint cannot
+be observed, without weakening ordinary return when an actually loaded destination
+is incompatible. It checks only native availability before the existing delivery
+decision and leaves inventories, return handling and all ownership checks intact.
+The existing native occupied-furnace return case
+is included alongside the departure regression when validating this change.
+
+### Full-suite host resources
+
+The standalone complete-native runner introduced a 2-GiB heap cap in `2271ca9e`.
+The ordinary Gradle native run model did not specify that cap; its actual maximum
+heap was not retained. The failed standalone present-profile log explicitly shows
+`OutOfMemoryError: Java heap space` before the later timeout.
+
+The present profile now has an explicit 4-GiB heap; the absence profile retains
+2 GiB. Both retain four available processors and 256 MiB of direct memory. Fatal
+heap exhaustion exits immediately with a failing native process result. The actual
+child environment is recorded and independently checked against the profile policy,
+including rejection of missing, changed or wrong-profile settings. This is new
+bounded provisioning, not a claim about measured historical memory consumption.
+
+The complete test inventory, empty filter, native clocks, individual tick limits,
+and 27-minute outer window remain unchanged. No filtered run or stitched subset
+can satisfy the complete gate. Earlier failed runs remain failed.
+
+### Native journey fixtures
+
+The local plant-loop fixture declares an initially on-duty employee and no
+inter-property commute route. Its failed run ended with the ordinary employee
+commuting to its employer after two deliveries. The earlier diagnostic did not
+retain the starting slot, so a slot rollover is a source-supported explanation,
+not a fully reconstructed historical sequence.
+
+Initial publication now requires more than the original 1,200 gameplay ticks to
+remain in the observed 6,000-tick routine slot. This wait stays inside the existing
+30-second readiness limit and setup backstop. It does not reset time, extend the
+gameplay window or force continued duty. Diagnostics record the initial slot,
+starting tick and remaining time.
+
+The first new diagnostic then completed the local physical plant loop, but its
+single-wage assertion failed: it began at native tick 63 before Society bootstrap,
+crossed the legitimate bootstrap cycle transition, and paid two distinct-cycle
+wages. Initial readiness now also requires the original guild bootstrap and native
+world-age initialization. The existing one-wage assertion is unchanged; no payroll
+or native-cycle behavior is modified.
+
+The separate district equipment journey preserves every original WALK, route,
+actor, native geometry and on-scene advancement assertion. Its expanded diagnostic
+established the actual failure in the new scoped run: on the return trip the
+engineer legitimately selected a ready TAXI route after earning the original
+45-gold wage. The initial zero-fare setup had occurred before that wage became due.
+
+The authored walking scenario now settles its initial current-cycle wage through
+the original payroll owner, proves a 45-gold employer debit and employee credit,
+then performs the existing one-time wallet-to-treasury transfer before the journey
+baseline. It never fabricates the paid-cycle checkpoint, suppresses wages, drains
+the wallet during work or changes production route selection. Every observed
+journey tick must remain inside that actual initial paid cycle. All original
+walking, custody, payment, conservation and native movement checks remain.
+
+### Finite-supply boundary
+
+Source review also identifies a finite-allocation risk that the generated replay
+must resolve. Each operating supplier begins with twelve actual coal cells,
+twelve iron cells, twelve copper cells, twelve redstone cells, seven logs and
+eight stone cells. Native plant demand is recurring smeltable-input demand; it
+does not currently reserve three iron and furnace fuel for a later water bucket.
+Plant output remains in civic storage while bucket production reads the supplier.
+Real travel and shift timing determine what remains when the first refill becomes
+eligible. No observed depletion failure is claimed from this source review alone,
+and no stock is seeded or regenerated to conceal that boundary.
+
+## Acceptance still required
+
+Production, client and GameTest compilation has passed under the full city and
+transport profile. The latest client compilation includes the actual world-rule
+observations and bounded meter exploration. All 46 commissioning-reader, 15 complete-inventory, 31 modern-journey
+and 21 restart-reader controls pass; the existing five separate-JVM watchdog checks
+also pass. These reader controls
+are evidence-parser checks, not Minecraft gameplay.
+
+The full city-and-transport build then ran fresh JUnit execution with
+`cleanTest :build compileClientTestJava --no-build-cache`: 1,067 tests across
+257 suites passed, with zero failures/errors/skips. All 3,632 source/build input
+hashes remained unchanged across that execution. This build predates the active
+district loading correction and does not qualify that later code.
+
+After the final loading, presence, cargo-retention and observer corrections,
+a second fresh `cleanTest :build compileClientTestJava --no-build-cache` passed
+on the full city-and-transport profile. It again executed all 1,067 JUnit cases
+in 257 suites with zero failures/errors/skips, exited zero in 45.26 seconds, and
+retained identical hashes for all 3,635 source/build inputs throughout execution.
+This is the current full-build result; native and rendered gates remain distinct.
+
+The first fresh scoped native run executed exactly four cases: the two new
+priority cases passed and the two journey cases failed for the observed reasons
+above. Its original world, logs, XML and source/compiled hashes are retained. That
+run is not a pass. A second fresh run of the same four exact cases passed after the
+initialization/payroll corrections: preparation and native exits zero, no timeout,
+zero failures/errors/skips, and unchanged 3,517 native source hashes, 5,086 compiled
+input hashes and six canonical launcher files. Its native process ran for
+77.94 seconds. Original XML SHA-256:
+`cea2b4338759a695a5227e9ad36b26b414eeb3efb5d9a6ed8ad243d0057f3cab`.
+The raw XML names, digest and original exits were independently rechecked.
+This is a four-case diagnostic result, not a complete-suite or generated-world pass.
+
+A third fresh native diagnostic passed all eight exact cases: those four plus
+four actual district-loading controls. Preparation and native exits were zero;
+the native process ran for 83.36 seconds with no timeout, failures, errors or
+skips. Its 3,519 native source inputs, 5,094 compiled inputs and six canonical
+launcher files remained unchanged. Original XML SHA-256:
+`c5ed546bc3a011f02049938cfec26bec0febc9dfd1661c35f2214b1a332f555b`.
+The loading controls require an actual distant customer, finite native furnace
+burn and output, cold behavior without demand, later reacquisition, rejection of
+spectator/private/locked/rented/unready demand, state and plan replacement, and
+the four-district/128-center admission bounds. They preserve original stock and
+clocks. Native release is checked within a bounded wait; that observation alone
+does not distinguish explicit removal from the native ticket timeout.
+This successful run predates the added distant-worker presence correction.
+
+The final scoped diagnostic executed twelve exact native cases and passed all
+twelve with zero failures/errors/skips. It includes the previous eight, three
+distant-presence/retirement controls, and the unchanged occupied-furnace material
+return control. Preparation and native exits were zero; native execution took
+104.66 seconds. All 3,520 native source inputs, 5,099 compiled inputs and six
+canonical launcher files remained unchanged. The full registered profile contains
+1,285 cases; the twelve-case diagnostic does not substitute for that full gate.
+Original XML SHA-256:
+`5b9f7a67e36c73b61257fbdeda38f2ad6969cb31c9e4c466e080710e5f779095`.
+Raw XML names, original exits, digest and native XML-write interval were
+independently checked.
+
+The departure/resumption component used the original presence owner and native
+AI, delivered finite charcoal, retained exact one-log cargo through customer
+absence and cold native loading, and resumed its original delivery. It completed
+in 145 game ticks, walked 11.61 blocks, and preserved the exact two work fees and
+one existing wage. The separate initially assigned refill component skipped that
+engineer in the one-person cursor and proved the global writer made no material
+or payment change after departure. Returning actual demand allowed one original
+refill at the next twenty-tick boundary, retaining its real empty bucket. These
+are authored component cases, not generated travel or generated-world acceptance.
+
+Earlier presence attempts remain failures: one rejected out-of-bounds authored
+coordinates, one found the departure custody change, and the expanded diagnostic
+both identified the exact `CARRY` → `RETURN` defect and rejected a blocked authored
+starting stance. Their source, native worlds, logs and original XML are retained.
+No result was relabeled, no gameplay clock was advanced, and no assertion or
+deadline was relaxed to obtain the successful fresh result.
+
+The original generated artifact also establishes a separate production loading
+problem. Its plant furnace is at `(304,72,97)`, supplier locker at
+`(422,72,-196)`, and hospital entrance at `(319,72,-56)`. The 293-block separation
+to the supplier and 153-block separation to the hospital cannot retain native
+plant ticking at the existing five-chunk simulation distance. The cold artifact
+records the actual furnaces as loaded but not ticking. Plant admission, source
+mining authorization and generation all correctly require actual native machine
+availability, so observer relocation alone cannot complete the generated loop.
+The district-loading and worker-presence lifecycles now have the scoped native
+evidence above. Original complete-suite, restart and generated-world gates remain
+required against the committed candidate. See the PR's current validation record
+for results obtained after this source document was frozen.
+
+Cross-lane reconciliation remains governed by
+[MUNICIPAL_INTEGRATION_RECONCILIATION.md](MUNICIPAL_INTEGRATION_RECONCILIATION.md).
+The finite local utility supply does not implement the regional economy's renewable
+production or intercity freight. Combined CityLife, recovery, functional-building,
+regional-economy and development acceptance is still necessary before promotion.
+This continuation does not merge main, publish a release, activate Test Studio,
+or modify player saves.

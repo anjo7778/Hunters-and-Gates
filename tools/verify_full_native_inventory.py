@@ -33,7 +33,16 @@ SOURCE_ROOTS = ("addon/src/gameTest/java", "addon/src/testSupport/java", "addon/
 PROFILES = {"present": "pack-cities-transport-society-legacy-city-provider-no-tacz",
             "absent": "pack-cities-transport-no-society-legacy-city-provider-no-tacz"}
 DIRECTORIES = {"present": "gametest-world", "absent": "gametest-without-society"}
-JAVA_OPTIONS = "-Xmx2048m -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m"
+# The earlier standalone launcher introduced a 2-GiB heap cap that the ordinary
+# Gradle native gate did not set. Its complete Society-present run exhausted
+# that heap in native lighting and then hung until the unchanged host deadline.
+# Provision the larger complete inventory explicitly; do not filter or split it.
+# Fatal native OOM must terminate with a real nonzero exit rather than consume
+# the remainder of the evidence window without a final report.
+JAVA_OPTIONS = {
+    "present": "-Xmx4096m -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -XX:+ExitOnOutOfMemoryError",
+    "absent": "-Xmx2048m -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -XX:+ExitOnOutOfMemoryError",
+}
 TASKS = [":prepareGameTestEnvironment", ":prepareGameTestServerRun",
          ":verifyGameTestRuntimeIsolation", ":createGameTestServerLaunchScript"]
 LAUNCH_FILES = ("runGameTestServer.sh", "gameTestServerRunClasspath.txt", "gameTestServerRunVmArgs.txt",
@@ -421,13 +430,14 @@ def launch_inventory(repo, profile, source, java):
         require(path.stat().st_size == pin["size"] and file_sha(path) == pin["sha256"], "Changed pinned runtime: " + path.name)
         natives.append({key: pin[key] for key in ("projectID", "filename", "size", "sha256")})
     return dict(files=files, vm_properties=properties, program_arguments=program,
-                java=str(java.resolve()), java_tool_options=JAVA_OPTIONS, runtime_mods=natives,
+                java=str(java.resolve()), java_tool_options=JAVA_OPTIONS[profile], runtime_mods=natives,
                 game_directory=str(game.relative_to(repo)), mod_folders=roots)
 
 
 def process(command, cwd, env, log, deadline, checkpoint):
     require(time.time() < deadline, "Outer job evidence deadline expired before process start")
-    record = dict(command=command, cwd=str(cwd), started_ns=time.time_ns(), exit_code=None, timed_out=False)
+    record = dict(command=command, cwd=str(cwd), started_ns=time.time_ns(), exit_code=None, timed_out=False,
+                  java_tool_options=env.get("JAVA_TOOL_OPTIONS", ""))
     with log.open("wb") as stream:
         child = subprocess.Popen(command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
         record["pid"] = child.pid; checkpoint(record)
@@ -487,7 +497,7 @@ def run(args):
         for name in LAUNCH_FILES: shutil.copyfile(repo / "addon/build/moddev" / name, out / "launch" / name)
         require(not (game / "world").exists() and not (game / "gametest-results.xml").exists(), "World/report existed before native launch")
         receipt["fresh_native_world_verified"] = True
-        env["JAVA_TOOL_OPTIONS"] = JAVA_OPTIONS
+        env["JAVA_TOOL_OPTIONS"] = JAVA_OPTIONS[args.profile]
         native = process(["bash", str(repo / "addon/build/moddev/runGameTestServer.sh")], repo, env,
                          out / "native.log", args.deadline, lambda row: checkpoint("native", row))
         # This is only process completion. The independent verifier decides pass.
@@ -557,6 +567,10 @@ def qualify(request, receipt, manifest, xml, source, profile, workflow_run):
         require(stage and type(stage.get("exit_code")) is int and type(stage.get("timed_out")) is bool,
                 "Preparation/native process has no original exit")
         require(type(stage.get("pid")) is int and stage["pid"] > 0 and stage["started_ns"] < stage["finished_ns"], "Unproven process lifecycle")
+    require(prep.get("java_tool_options") == ""
+            and native.get("java_tool_options") == JAVA_OPTIONS[profile]
+            and manifest.get("launch", {}).get("java_tool_options") == JAVA_OPTIONS[profile],
+            "Unrecorded or changed profile-specific native resource policy")
     require(prep["finished_ns"] <= native["started_ns"] <= receipt["xml_mtime_ns"] <= native["finished_ns"] <= receipt["finished_ns"],
             "Preparation overlapped native launch, or final XML is stale/post-exit")
     result = xml_result(xml, manifest["inventory"]["expected_names"])

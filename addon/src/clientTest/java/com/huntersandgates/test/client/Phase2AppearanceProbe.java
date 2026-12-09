@@ -58,6 +58,7 @@ final class Phase2AppearanceProbe {
     private static String comboWeapon;
     private static List<String> neutralCombo=List.of();
     private static int comboIndex;
+    private static boolean comboObservationActive;
     private static final List<String> serverChain=new ArrayList<>(),clientChain=new ArrayList<>();
 
     private Phase2AppearanceProbe() {}
@@ -267,7 +268,10 @@ final class Phase2AppearanceProbe {
         capture(mc,output,name);
         report.put(name+"_native_mesh",new Gson().toJsonTree(EpicBodyContour.audit()));
         report.put(name+"_native_mesh_before",new Gson().toJsonTree(beforeShape));
+        if(name.equals("phase2_"+comboWeapon+"_chain"))comboObservationActive=false;
     }
+
+    static boolean comboObservationActive(){return comboObservationActive;}
 
     static void contour(Minecraft mc,boolean enabled){
         try{
@@ -339,6 +343,7 @@ final class Phase2AppearanceProbe {
         if(neutralCombo.size()!=expectedLength||new HashSet<>(neutralCombo).size()!=expectedLength)
             throw new IllegalStateException("Unexpected pinned neutral chain: "+name+" "+neutralCombo);
         comboIndex=0;serverChain.clear();clientChain.clear();beginShape();
+        comboObservationActive=true;
         report.put("native_"+name+"_neutral_mapping",neutralCombo);
         var cast=patch.getSkill(SkillSlots.COMBO_ATTACKS).sendCastRequest(patch,ControlEngine.getInstance());
         if(!cast.isExecutable())throw new IllegalStateException("Native combo cast rejected: "+name);

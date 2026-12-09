@@ -7,12 +7,16 @@ public final class SansEyePulse {
 
     /** Cast ages follow the actual entity; steady presentation uses synchronized world time. */
     public record Cue(Kind kind,int argb,int age,int lifetime,int sourceId,
-                      SansEyeSettings.Side side,boolean steady) {
+                      SansEyeSettings.Side side,boolean steady,boolean interpolateAge) {
+        public Cue(Kind kind,int argb,int age,int lifetime,int sourceId,
+                   SansEyeSettings.Side side,boolean steady){
+            this(kind,argb,age,lifetime,sourceId,side,steady,true);
+        }
         public Cue(Kind kind,int argb,int age,int lifetime,int sourceId){
             this(kind,argb,age,lifetime,sourceId,SansEyeSettings.Side.LEFT,false);
         }
         public Cue withSide(SansEyeSettings.Side value){
-            return new Cue(kind,argb,age,lifetime,sourceId,value,steady);
+            return new Cue(kind,argb,age,lifetime,sourceId,value,steady,interpolateAge);
         }
         public boolean valid() {
             return kind!=null&&side!=null&&(argb>>>24)>0&&age>=0&&lifetime>0
@@ -41,7 +45,10 @@ public final class SansEyePulse {
     public static double opacity(Cue cue,double partialTick) {
         if(cue==null||!cue.valid()||!Double.isFinite(partialTick)
                 ||partialTick<0||partialTick>1)return 0;
-        double age=cue.age()+partialTick;
+        // Replicated formation-node ages do not advance at every client tick.
+        // Adding that unrelated tick's repeating partial value can make an age-0
+        // eye appear and disappear before the next native age is received.
+        double age=cue.age()+(cue.interpolateAge()?partialTick:0);
         if(age>=cue.lifetime())return 0;
         if(cue.steady())return .85+.1*Math.cos(age*.3);
         double fadeIn=Math.min(1,age/2);

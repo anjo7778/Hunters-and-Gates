@@ -91,6 +91,11 @@ public final class NativeIntelligenceClientProbe {
 
     private NativeIntelligenceClientProbe() {}
 
+    /** Read-only report scope; all original native deadlines and gates remain owners. */
+    static boolean combatObservationActive(){
+        return active&&!sweeping&&(!outcomeChecked||!screenshotCaptured);
+    }
+
     public static void installRenderAudit() {
         if (ModList.get().isLoaded("epicfight")) EpicRenderAudit.install();
     }

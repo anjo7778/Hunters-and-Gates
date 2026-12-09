@@ -4,6 +4,7 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.appearance.ClientReceiptClock;
 import com.huntersandgates.appearance.SansEyePulse;
+import com.huntersandgates.appearance.SansEyeSettings;
 import com.huntersandgates.appearance.SansEyeStateNetwork;
 import java.util.WeakHashMap;
 import com.huntersandgates.entity.PowerConstructEntity;
@@ -98,7 +99,8 @@ public final class ClientEyeCues {
         if(e instanceof PowerEffectEntity fx&&fx.style()==PowerEffectEntity.SHORTCUT&&fx.visualOwner().isPresent())
             return new SansEyePulse.Cue(SansEyePulse.Kind.SHORTCUT,fx.eyeArgb(),fx.age(),fx.lifetime(),fx.getId());
         if(e instanceof com.huntersandgates.entity.PowerFormationEntity formation&&formation.family().equals("sans")&&formation.visualOwner().isPresent())
-            return new SansEyePulse.Cue(SansEyePulse.Kind.BLASTER,formation.appearance().glowArgb(SansAppearance.Channel.EYE),formation.visualAge(),formation.visualEyeLifetime(),formation.getId());
+            return new SansEyePulse.Cue(SansEyePulse.Kind.BLASTER,formation.appearance().glowArgb(SansAppearance.Channel.EYE),
+                    formation.visualAge(),formation.visualEyeLifetime(),formation.getId(),SansEyeSettings.Side.LEFT,false,false);
         return null;
     }
 }

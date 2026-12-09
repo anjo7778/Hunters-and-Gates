@@ -273,6 +273,8 @@ public final class RenderedClientSmoke {
     private boolean captureViewApplied;
     private boolean holdNativeUse;
     private boolean holdPhaseForward;
+    private boolean phaseObservationActive;
+    private int phaseObservationSamples;
     private String galleryInput;
     private int galleryInputStart;
     private String captureSource;
@@ -2050,7 +2052,10 @@ public final class RenderedClientSmoke {
                             &&mc.screen==null&&mc.getOverlay()==null
                             &&worldFrames>=captureAfterFrames);
             familyProbe.ifPresent(probe->probe.beforeNativeInput(familyProbeHost(skill),skill));
-            action("gallery native input "+id,()->{galleryInput=id;galleryInputStart=tick;mc.options.keyHotbarSlots[0].setDown(true);});
+            action("gallery native input "+id,()->{
+                if(id.equals("intangibility_1"))phaseObservationActive=true;
+                galleryInput=id;galleryInputStart=tick;mc.options.keyHotbarSlots[0].setDown(true);
+            });
             serverAwait("gallery native cast "+id,p->{
                 if(!cooldown(p,id))return false;
                 if(galleryMaterialFixture!=null&&galleryMaterialFixture.supplied()){
@@ -2166,11 +2171,19 @@ public final class RenderedClientSmoke {
                 action("phase forward native input down",()->{holdPhaseForward=true;mc.options.keyUp.setDown(true);});
                 waitTicks("phase real movement through wall",25);
                 action("phase forward native input up",()->{holdPhaseForward=false;mc.options.keyUp.setDown(false);});
-                serverAction("phase native movement crosses solid wall",p->check(p.getZ()>3.3&&PowerOperations.phasing(p)&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Native movement did not phase through the test wall: z="+p.getZ()));
+                serverAction("phase native movement crosses solid wall",p->{
+                    LOG.info("HG_PASSIVE_PHASE_SERVER tick={} pos={} active={} noPhysics={} noGravity={} mode={}",
+                            p.serverLevel().getGameTime(),p.position(),PowerOperations.phasing(p),p.noPhysics,p.isNoGravity(),p.gameMode.getGameModeForPlayer());
+                    check(p.getZ()>3.3&&PowerOperations.phasing(p)&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Native movement did not phase through the test wall: z="+p.getZ());
+                });
                 screenshot("phase_wall_passage",-1);
                 waitTicks("phase lease expires after native movement",65);
                 serverAction("phase restores native collision and gravity",p->{check(!p.noPhysics&&!p.isNoGravity()&&!PowerOperations.phasing(p)&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Phase leaked collision, gravity or game mode");for(int x=-1;x<=1;x++)for(int y=81;y<=83;y++)p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,2),Blocks.AIR.defaultBlockState());});
-                waitFor("phase client collision restores",()->mc.player!=null&&!mc.player.noPhysics&&!mc.player.isNoGravity());
+                waitFor("phase client collision restores",()->{
+                    boolean restored=mc.player!=null&&!mc.player.noPhysics&&!mc.player.isNoGravity();
+                    if(restored)phaseObservationActive=false;
+                    return restored;
+                });
             }
             if(deferredProbe){
                 familyProbe.orElseThrow().plan(familyProbeHost(skill),skill);
@@ -4791,6 +4804,10 @@ public final class RenderedClientSmoke {
         inTick = true;
         try {
             tick++;
+            if(holdPhaseForward&&mc.player!=null&&phaseObservationSamples++<32)
+                LOG.info("HG_PASSIVE_PHASE_CLIENT tick={} pos={} active={} noPhysics={} noGravity={} forward={} input={} screen={}",
+                        tick,mc.player.position(),PowerOperations.phasing(mc.player),mc.player.noPhysics,mc.player.isNoGravity(),
+                        mc.options.keyUp.isDown(),mc.player.input.forwardImpulse,mc.screen==null?"none":mc.screen.getClass().getSimpleName());
             expireShortBeamObservation();
             if(shortBeamProgressReportDeferred&&activeShortBeamObservation==null
                     &&armedFamilyFrames.values().stream().noneMatch(ArmedFamilyFrame::casterView)){
@@ -6417,6 +6434,13 @@ public final class RenderedClientSmoke {
     }
 
     private void report(String status, String error) {
+        // Full progress serialization must not consume the original native
+        // combo continuation, phase lease or intelligence cue. Keep every
+        // per-step log, input, physical outcome and capture gate. The next normal
+        // snapshot retains all checks after each original observation completes;
+        // terminal success/failure always takes the complete original path.
+        if(status.equals("running")&&(Phase2AppearanceProbe.comboObservationActive()
+                ||phaseObservationActive||NativeIntelligenceClientProbe.combatObservationActive()))return;
         try {
             Files.createDirectories(output);
             Map<String, Object> evidence = new LinkedHashMap<>();

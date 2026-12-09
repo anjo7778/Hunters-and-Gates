@@ -26,6 +26,11 @@ import org.spongepowered.asm.mixin.Unique;
 public abstract class HunterCombatMovementManagerMixin {
     @Unique private static final String huntersgates$owner = "Lcom/nexshey/huntersociety/combat/HunterCombatMovementManager;";
     @Unique private static final String huntersgates$pace = "Lcom/nexshey/huntersociety/combat/HunterCombatMovementManager$MovementPace;";
+    @Inject(method="tryBasicAttack",at=@At("HEAD"),cancellable=true,require=1)
+    private static void huntersgates$observePersonalDefense(HunterEntity hunter,LivingEntity target,
+            SocietyHunterProfile profile,Intent intent,long now,CallbackInfo callback){
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter))callback.cancel();
+    }
 
     /** The pinned pace enum is private. Pass its actual WALK constant to both
      * original native consumers, preserving its native speed and fatigue rules. */

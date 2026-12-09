@@ -263,6 +263,10 @@ public final class NativeSocietyPowerBridge {
     /** Reserve only a live trial's next accessible paid action against unrelated native offense. */
     public static boolean allowsNativeSkill(HunterEntity hunter, HunterSkillLibrary.Skill skill, int nativeCost) {
         if (skill == null || !eligible(hunter)) return true;
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter))switch(skill.kind()){
+            case STRIKE,HEAVY_STRIKE,DASH_STRIKE,RANGED,AOE,CONTROL,ULTIMATE -> { return false; }
+            default -> { }
+        }
         switch (skill.kind()) {
             case HEAL, GROUP_HEAL, STEALTH, ESCAPE -> { return true; }
             case DEFENSE, BUFF -> {
@@ -363,6 +367,7 @@ public final class NativeSocietyPowerBridge {
         // Emergency recovery/guard and ordinary native fallback still win.
         var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         boolean waitingForMelee=com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter);
+        boolean holdingDefense=com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter);
         // A live trial's next paid action may compete in this offensive slot
         // as soon as its actual native and ability cooldowns permit. The extra
         // custom/native alternation delay must not hand its capacity to a
@@ -378,6 +383,8 @@ public final class NativeSocietyPowerBridge {
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
                 .filter(ability -> !waitingForMelee || emergencyCast(hunter,ability))
+                .filter(ability -> !holdingDefense || authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent()
+                        ||emergencyCast(hunter,ability))
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
                 .filter(ability -> !nativeTurn || authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent())
                 .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),emergencyCast(hunter,ability)))

@@ -187,6 +187,16 @@ public final class MonarchAuthorityTrials {
                 &&receipt.level()==session.level&&receipt.castSession().equals(session.castSession)
                 &&receipt.tick()>session.localStart&&receipt.paidAmount()>0&&!receipt.borrowed();
     }
+    /** A candidate choosing a defensive lesson may hold ordinary attacks until
+     * real incoming harm or its paid guard is observed. Native movement,
+     * defensive reactions, damage and guard probability remain unchanged. */
+    public static boolean awaitingPersonalDefense(LivingEntity actor){
+        var session=SESSIONS.get(actor);
+        if(session==null||!MonarchSoloTrials.active(actor)||!live(session,false))return false;
+        var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
+        var goal=MonarchAuthorityProof.next(attempt).orElse(null);
+        return goal!=null&&(goal.incoming()||goal.kinds().contains(Kind.GUARD)||goal.kinds().contains(Kind.INTERCEPT));
+    }
     static String entryBlocker(LivingEntity actor,Stage stage) {
         if(stage!=Stage.PARTIAL&&stage!=Stage.COMPLETE)return "Choose partial or complete.";
         var admitted=admission(actor,stage);if(admitted==null)return denied(actor);

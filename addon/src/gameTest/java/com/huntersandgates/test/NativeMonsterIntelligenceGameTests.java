@@ -773,7 +773,10 @@ public final class NativeMonsterIntelligenceGameTests {
         // running during the 10-tick decision interval and finite reaction delay.
         // At ten blocks, approach and a 2.5-block native attack can consume the
         // short paid beam warning before the next eligible defense decision.
-        observer.setPos(Vec3.atBottomCenterOf(center.offset(0, 0, 16)));
+        // Stay inside the unchanged native 16-block follow range. At its exact
+        // boundary, an ordinary initial sideways step lets SpiderTargetGoal
+        // clear the real target before TargetChasingGoal first admits a path.
+        observer.setPos(Vec3.atBottomCenterOf(center.offset(0, 0, 15)));
         observer.setYRot(180); observer.setYHeadRot(180); observer.setYBodyRot(180);
         // A larger fixture health pool permits checking movement even if the real
         // attack still lands; the intelligence layer must preserve this baseline.
@@ -782,6 +785,9 @@ public final class NativeMonsterIntelligenceGameTests {
         cleanup(helper, observer::discard);
         helper.assertTrue(level.addFreshEntity(observer), "The live movement observer joined the native level");
         observer.setTarget(caster.player);
+        double nativeFollowRange = observer.getAttributeValue(Attributes.FOLLOW_RANGE);
+        helper.assertTrue(observer.distanceToSqr(caster.player) < nativeFollowRange * nativeFollowRange,
+                "The ranged fixture starts inside the observer's unchanged native follow range");
         var nativePatch = EpicFightCapabilities.getEntityPatch(observer, LivingEntityPatch.class);
         helper.assertTrue(nativePatch != null && nativePatch.getOriginal() == observer,
                 "The actual cave spider retains its existing native Epic Fight action owner");
@@ -841,6 +847,8 @@ public final class NativeMonsterIntelligenceGameTests {
                 facts.put("readiness", "engaged=" + engaged + " observedWhileFacing=" + observedWhileFacing
                         + " distance=" + distance + " facing=" + facing
                         + " tracking=" + trackingCaster + " pursuit=" + nativePursuit);
+                facts.put("native_range", "followRange=" + observer.getAttributeValue(Attributes.FOLLOW_RANGE)
+                        + " distanceSquared=" + observer.distanceToSqr(caster.player));
                 facts.put("observer", "uuid=" + observer.getUUID() + " alive=" + observer.isAlive()
                         + " removed=" + observer.isRemoved() + " noAi=" + observer.isNoAi()
                         + " ground=" + observer.onGround() + " entityTick=" + observer.tickCount + " health=" + observer.getHealth()

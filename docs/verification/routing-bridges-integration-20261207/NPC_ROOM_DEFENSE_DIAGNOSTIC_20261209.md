@@ -1,0 +1,7 @@
+# Original room defense diagnostic
+
+The 715d54f original hosted cohort passes all four Windows modern acquisitions. Its fourth Windows baseline acquisition and second Linux baseline acquisition fail the unchanged 10,000-tick combat bound at 95 native altar strikes. The original artifacts are retained and SHA-256 authenticated. Final actual original altar positions lie beyond the permitted original room; the existing room, support, native reach and pick predicates remain authoritative.
+
+This follow-up retains a native defensive target during the closed shield only when the existing read-only provenance observations prove an exact, live, ticking, original hostile already inside the original room. Otherwise it gives the same controlled native helper its original boss through the existing native target API. This prevents a hallway pursuit from pulling the boss and its next native altar set away from the fixture's room. It changes no production AI, native body state, stats, attack cadence, player scope, altar placement or combat deadline. Post-boss native target selection and bounded actor-chunk readiness remain unchanged.
+
+The actual source typechecks against the pinned Minecraft and native NPC classes. All 97 original offline NPC controls pass. Fresh original hosted qualification remains required; this is a diagnostic candidate, not an acceptance pass. The implementation predecessor is 6f5be6f7169e4607fdcce99ff32d9e1a21503b3f.

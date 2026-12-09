@@ -1,6 +1,7 @@
 name: Isolated NPC acquisition input qualification
 
 on:
+  workflow_dispatch:
   push:
     branches: ['routing/npc-observation-20261208']
 

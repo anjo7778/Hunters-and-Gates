@@ -16,10 +16,27 @@ import net.solocraft.entity.HunterEntity;
 
 /** Display-only projection. Functional native rank fields remain in the pinned E..S domain. */
 public final class NativeSocietyPresentationBridge {
+    private static final java.util.regex.Pattern GENERATED_MONARCH_LABEL=java.util.regex.Pattern.compile(
+            " • (?:Monarch Lv\\. [0-9]+|(?:"+com.huntersandgates.monarch.MonarchRoster.definitions().stream()
+                    .map(d->java.util.regex.Pattern.quote(d.name())).collect(java.util.stream.Collectors.joining("|"))+ ") • Lv\\. [0-9]+)");
     private static final int MAX_SNAPSHOT_DEPTH = 16;
     private static final int MAX_SNAPSHOT_NODES = 4096;
 
     private NativeSocietyPresentationBridge() {}
+
+    /** Remove stale generated titles before entity tracking can publish an old saved nameplate. */
+    public static void hideUnverifiedMonarchLabel(HunterEntity hunter){
+        var name=hunter.getCustomName();
+        if(name!=null){
+            String original=name.getString(),hidden=GENERATED_MONARCH_LABEL.matcher(original).replaceAll("");
+            if(!hidden.equals(original))hunter.setCustomName(Component.literal(hidden).setStyle(name.getStyle()));
+        }
+        var tag=hunter.getPersistentData();
+        if(tag.contains(HunterPresenceManager.TAG_DISPLAY_NAME,Tag.TAG_STRING)){
+            String original=tag.getString(HunterPresenceManager.TAG_DISPLAY_NAME);
+            tag.putString(HunterPresenceManager.TAG_DISPLAY_NAME,GENERATED_MONARCH_LABEL.matcher(original).replaceAll(""));
+        }
+    }
 
     /** Read-only public registration, including offscreen characters; never enrolls or reassesses. */
     public static Optional<NpcGrowthProfile.PublicStatus> publicStatus(MinecraftServer server, UUID hunterId) {

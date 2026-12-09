@@ -46,6 +46,8 @@ public final class NativeSocietyHubProgressionBridge {
         try { id = UUID.fromString(raw); }
         catch (IllegalArgumentException invalid) { return; }
         if (!raw.equals(id.toString())) return;
+        row.remove(NpcHubProgressionText.LABEL_KEY);
+        row.remove(NpcHubProgressionText.SHORT_KEY);
         String label = NativeSocietyPresentationBridge.publicProgressionLabel(server, id);
         String shortLabel = NpcHubProgressionText.shortLabel(label);
         if (shortLabel.isEmpty()) return;

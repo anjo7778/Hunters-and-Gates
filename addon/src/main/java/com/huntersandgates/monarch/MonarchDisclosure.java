@@ -97,6 +97,16 @@ public final class MonarchDisclosure {
         if(actor instanceof HunterEntity hunter&&ModList.get().isLoaded("hunter_society"))
             com.huntersandgates.society.NativeSocietyMonarchAccess.refreshDisclosure(hunter);
     }
+    @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void joined(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event){
+        if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter&&ModList.get().isLoaded("hunter_society")){
+            com.huntersandgates.society.NativeSocietyPresentationBridge.hideUnverifiedMonarchLabel(hunter);
+            refresh(hunter);
+        }
+    }
+    @SubscribeEvent public static void tracking(net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking event){
+        if(event.getEntity() instanceof ServerPlayer observer&&event.getTarget() instanceof LivingEntity actor)observe(observer,actor);
+    }
     @SubscribeEvent public static void tick(EntityTickEvent.Post event){
         if(!(event.getEntity() instanceof LivingEntity actor)||actor.level().isClientSide||actor.tickCount%40!=0)return;
         if(!(actor instanceof ServerPlayer)&&!(actor instanceof HunterEntity))return;

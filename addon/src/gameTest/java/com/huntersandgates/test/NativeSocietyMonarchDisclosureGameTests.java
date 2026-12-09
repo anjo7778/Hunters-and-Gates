@@ -9,6 +9,22 @@ import net.neoforged.neoforge.gametest.*;
 /** Explicit earned-identity fixtures exercise privacy, not autonomous Authority progression. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchDisclosureGameTests {
+    @GameTest(template="empty",batch="huntersgates_monarch_disclosure_names",timeoutTicks=40)
+    public static void loadedLegacyMonarchNameplateIsScrubbedBeforePublicTracking(GameTestHelper helper){
+        var hunter=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+        helper.assertTrue(hunter!=null,"Native Hunter exists");
+        hunter.setPos(helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2)).getCenter());
+        hunter.setCustomName(net.minecraft.network.chat.Component.literal("[S] Legacy Hunter • Monarch Lv. 42 • [Example]"));
+        hunter.getPersistentData().putString(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_DISPLAY_NAME,
+                "[S] Legacy Hunter • Monarch Lv. 42 • [Example]");
+        helper.getLevel().addFreshEntity(hunter);
+        try{
+            helper.assertTrue(hunter.getCustomName().getString().equals("[S] Legacy Hunter • [Example]"),"Actual join removes only the generated secret title before tracking");
+            helper.assertTrue(!hunter.getPersistentData().getString(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_DISPLAY_NAME).contains("Monarch"),"Saved display cache cannot restore the stale secret");
+            helper.assertTrue(MonarchDisclosure.identity(hunter).isEmpty(),"A copied label never grants identity or disclosure");
+        }finally{hunter.discard();}
+        helper.succeed();
+    }
     @GameTest(template="empty",batch="huntersgates_monarch_disclosure",timeoutTicks=80)
     public static void everyNpcMonarchCanChooseDisclosureWithoutChangingItsEarnedPower(GameTestHelper helper){
         var server=helper.getLevel().getServer();

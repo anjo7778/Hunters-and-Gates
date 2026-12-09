@@ -44,9 +44,11 @@ public final class MonarchSoloTrials {
     private static final class Run {
         final ServerLevel level;final Visit visit;final LivingEntity actor;
         final Set<ChunkPos> chunks=new HashSet<>();final Set<UUID> mobs=new HashSet<>();
+        final Map<UUID,PhysicalPoison> poison=new HashMap<>();
         UUID boss;boolean returning;
         Run(ServerLevel level,Visit visit,LivingEntity actor){this.level=level;this.visit=visit;this.actor=actor;}
     }
+    private record PhysicalPoison(net.minecraft.world.effect.MobEffectInstance carrier,long until){}
     /** Callback-local death/drop capability. No command or saved entity tag can construct one. */
     public static final class Terminal {
         private final Run run;private final LivingEntity boss;private final long tick;private boolean active;
@@ -277,12 +279,30 @@ public final class MonarchSoloTrials {
         var source=event.getSource().getEntity();
         for(var run:List.copyOf(runs(level.getServer()).values()))if(run.mobs.contains(victim.getUUID())){
             if(source!=null&&run.mobs.contains(source.getUUID())&&source.level()==level)return;
+            var poison=run.poison.get(victim.getUUID());
+            if(source==null&&event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MAGIC)&&poison!=null
+                    &&level.getGameTime()<=poison.until()&&victim.getEffect(net.minecraft.world.effect.MobEffects.POISON)==poison.carrier())return;
             if(source==null&&event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MAGIC)
                     &&PowerRuntime.ownsPhysicalStatus(run.actor,victim,net.minecraft.world.effect.MobEffects.POISON))return;
             if(source!=run.actor&&!PowerRuntime.liveOwnedSummons(run.actor).contains(source)){
                 com.mojang.logging.LogUtils.getLogger().warn("Monarch solo foreign damage instance={} victim={} source={} type={}",run.visit.instance(),victim,source,event.getSource().type());
                 event.setCanceled(true);finish(run,false);
             }return;
+        }
+    }
+    /** Observe the native source of the actually installed status, including ordinary native skills.
+     * This identity authorizes only its physical tick; no Authority observation is created here. */
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void poisonAdded(MobEffectEvent.Added event){
+        var victim=event.getEntity();if(!(victim.level() instanceof ServerLevel level)||!level.dimension().equals(DIMENSION)
+                ||!event.getEffectInstance().getEffect().equals(net.minecraft.world.effect.MobEffects.POISON))return;
+        for(var run:List.copyOf(runs(level.getServer()).values()))if(run.mobs.contains(victim.getUUID())){
+            var source=event.getEffectSource();
+            com.mojang.logging.LogUtils.getLogger().info("Monarch solo native poison instance={} victim={} source={} duration={}",run.visit.instance(),victim.getUUID(),source,event.getEffectInstance().getDuration());
+            if(source==run.actor||PowerRuntime.liveOwnedSummons(run.actor).contains(source)){
+                var carrier=event.getOldEffectInstance()==null?event.getEffectInstance():event.getOldEffectInstance();
+                run.poison.put(victim.getUUID(),new PhysicalPoison(carrier,level.getGameTime()+Math.min(1200,event.getEffectInstance().getDuration())));
+            }else if(source!=null&&!run.mobs.contains(source.getUUID()))finish(run,false);
+            return;
         }
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void death(LivingDeathEvent event){

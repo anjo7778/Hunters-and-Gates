@@ -1,0 +1,18 @@
+{
+  "source_commit": "50d0c3fda11e60832bdf9285aaeb05253b90caad",
+  "source_tree": "6172624b6e75aff38b007c03c0b5ed5fe5619acb",
+  "equivalent_integrated_commit": "3890e6f7",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-PfoodTestsOnly=true",
+    "runGameTestServer"
+  ],
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-supplier-integration/addon",
+  "runtime_memory": "JDK_JAVA_OPTIONS=-Xms512m -Xmx4096m",
+  "started_at": 1796775888.001072,
+  "exit_code": 1,
+  "completed_at": 1796775955.269244
+}

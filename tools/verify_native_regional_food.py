@@ -1,0 +1,365 @@
+"""Verify the separate generated-world regional Food acceptance receipts.
+
+Checker tests are negative controls, never native delivery evidence. This
+qualification requires original compiled inputs, actual native owner NBT,
+physical movement observations and two distinct normal dedicated processes.
+It qualifies an explicitly declared original CityLife employee; it does not
+claim that native storefront registration generates a city population.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path, PurePosixPath
+import re
+import struct
+import uuid
+
+import verify_native_parking_transport as parking
+from verify_native_parking_commission import parse_json, read_nbt, tag
+
+ROOT = Path(__file__).resolve().parents[1]
+DIGEST = re.compile(r"[a-f0-9]{64}")
+PARKING = re.compile(r"native-parking/[a-f0-9]{64}")
+SETS = ("main", "cityProvider", "cityRegionalFoodTest")
+FIXED_OWNERS = {"data/huntersgates_food_economy.dat", "data/hunter_society.dat", "data/huntersgates_infrastructure.dat"}
+REQUIRED = {
+    "fresh": {"cold_observation_requested_no_chunks_or_tickets", "actual_generated_parking_and_storefront_commissioned",
+              "normal_nineteen_site_food_queue_physically_commissioned", "original_citylife_employee_materialized_and_paid_by_native_runtime",
+              "explicit_native_regional_enrollment", "native_delivery_1_original_primaries_verified",
+              "native_delivery_2_original_primaries_verified", "actual_destination_parking_headroom_closure",
+              "original_freight_held_at_real_endpoint_closure", "original_receiver_cell_saved_before_stop"},
+    "reopen": {"original_owner_bytes_verified_before_native_load", "distinct_normal_process",
+               "same_original_cargo_ticket_fare_and_vehicle_after_native_reopen", "original_physical_closure_held_after_native_reopen",
+               "exact_original_headroom_restoration", "same_original_ticket_completed_after_exact_physical_restore",
+               "original_receiver_republished_at_saved_cell"},
+}
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path: Path) -> dict:
+    require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= 8 * 1024 * 1024,
+            "Missing, linked or unbounded regional evidence: " + str(path))
+    value = parse_json(path.read_text(encoding="utf-8"))
+    require(type(value) is dict, "Regional evidence must be an object")
+    return value
+
+
+def relative(value: str) -> str:
+    require(type(value) is str and value and "\\" not in value and ":" not in value
+            and not PurePosixPath(value).is_absolute() and all(x not in ("", ".", "..") for x in value.split("/")),
+            "Invalid original checkpoint path")
+    return value
+
+
+def original(root: Path, value: str) -> Path:
+    target = root / relative(value)
+    require(target.resolve().is_relative_to(root.resolve()), "Native evidence escaped its original directory")
+    for node in (target, *target.parents):
+        require(not node.is_symlink(), "Native evidence cannot be a linked substitute")
+        if node == root:
+            break
+    return target
+
+
+def exact_uuid(value: object) -> str:
+    require(type(value) is str and str(uuid.UUID(value)) == value, "Missing canonical native UUID")
+    return value
+
+
+def number(value: object, minimum: float = 0, maximum: float = 2**63 - 1) -> float:
+    require(type(value) in (int, float) and math.isfinite(value) and minimum <= value <= maximum, "Invalid native observation number")
+    return value
+
+
+def vector(value: object) -> tuple[float, float, float]:
+    require(type(value) is list and len(value) == 3, "Missing exact native position")
+    return tuple(number(n, -30_000_000, 30_000_000) for n in value)
+
+
+def verify_inputs(directory: Path, expected_source: str) -> str:
+    tree = parking.exact_source(expected_source)
+    manifest = read(directory / "regional-food-source.json")
+    require(manifest.get("schema") == 1 and manifest.get("source") == expected_source, "Native prepared source is not exact")
+    sources = manifest.get("sources")
+    require(type(sources) is dict and 10 <= len(sources) <= 20_000, "Missing original regional source inventory")
+    mandatory = {"addon/build.gradle", "addon/dependencies.lock.json", "addon/modern-city-dependencies.lock.json", "pack.lock.json",
+                 "tools/verify_native_regional_food.py", "tools/verify_native_parking_transport.py", "tools/verify_native_parking_commission.py"}
+    require(mandatory <= sources.keys(), "Prepared native inventory omitted an original verifier or dependency contract")
+    for name, expected in sources.items():
+        require(DIGEST.fullmatch(expected) and parking.digest(original(ROOT, name)) == expected, "Native source changed: " + name)
+    compiled = manifest.get("compiled")
+    require(type(compiled) is dict and 10 <= len(compiled) <= 40_000, "Missing exact native compiled output")
+    required = {
+        "main/com/huntersandgates/food/NativeRegionalFoodFreight.class",
+        "main/com/huntersandgates/food/FoodRuntime.class",
+        "main/com/huntersandgates/transport/vehicle/RoadTrafficServer.class",
+        "main/com/huntersandgates/citylife/CityLifeService.class",
+        "cityProvider/com/huntersandgates/cityprovider/CityWorldProvider.class",
+        "cityRegionalFoodTest/com/huntersandgates/test/city/NativeRegionalFoodProof.class",
+        "cityRegionalFoodTest/com/huntersandgates/test/city/NativeRegionalFoodJourney.class",
+        "cityRegionalFoodTest/com/huntersandgates/test/city/RegionalFoodEmployeeFixture.class",
+        "cityRegionalFoodTest/com/huntersandgates/test/city/mixin/NativeFoodCommissionObservationMixin.class",
+        "cityRegionalFoodTest/com/huntersandgates/test/city/mixin/NativeRegionalCarrierObservationMixin.class",
+        "cityRegionalFoodTest/huntersgates.regional-food-test.observation.mixins.json",
+    }
+    require(required <= compiled.keys(), "The complete original native path was not compiled")
+    for name, expected in compiled.items():
+        source_set, path = relative(name).split("/", 1)
+        require(source_set in SETS and DIGEST.fullmatch(expected), "Unexpected regional compiled input")
+        candidates = [ROOT / "addon/build" / kind / source_set / path for kind in ("classes/java", "resources")]
+        found = [p for p in candidates if p.is_file()]
+        require(len(found) == 1 and parking.digest(found[0]) == expected, "Native compiled class/resource changed: " + name)
+    ordinary, provider = parking.runtime_pins()
+    runtime = manifest.get("runtime")
+    require(type(runtime) is dict, "Missing original native dependency inventory")
+    expected = {name: pin["sha256"] for name, pin in (ordinary | provider).items()}
+    built = ROOT / parking.BUILT_PROVIDER
+    expected[built.name] = parking.digest(built)
+    require(runtime == expected, "Regional acceptance must use the exact original pinned baseline and provider")
+    for name, checksum in expected.items():
+        actual = built if name == built.name else ROOT / "addon/.runtime-libs" / name
+        require(parking.digest(actual) == checksum, "Original runtime artifact changed: " + name)
+    return tree
+
+
+def java_name_uuid(value: str) -> str:
+    return str(uuid.UUID(bytes=hashlib.md5(value.encode("utf-8")).digest(), version=3))
+
+
+def freight(row: dict, origin: str, destination: str) -> tuple[str, str]:
+    require(PARKING.fullmatch(origin) and PARKING.fullmatch(destination) and origin != destination, "Missing distinct native parking identities")
+    sequence = row.get("sequence")
+    require(type(sequence) is int and 0 < sequence < 2**63, "Invalid original Food sequence")
+    require(row.get("shipment") == "shipment:" + str(sequence), "Changed original Food shipment identity")
+    position = row.get("position")
+    require(type(position) is dict and position.get("dimension") == "minecraft:overworld", "Missing original Food destination position")
+    data = bytearray()
+
+    def utf(value: str) -> None:
+        require(type(value) is str and value.isascii(), "Native freight canonical inputs must retain their original ASCII identities")
+        encoded = value.encode("utf-8")
+        require(len(encoded) <= 65535, "Unbounded original manifest")
+        data.extend(struct.pack(">H", len(encoded)));data.extend(encoded)
+
+    utf("food_freight_v1/");data.extend(struct.pack(">q", sequence))
+    for key in ("source", "destination", "commodity"):
+        utf(row[key])
+    require(type(row.get("quantity")) is int and 1 <= row["quantity"] <= 8, "Wrong finite native cargo amount")
+    require(type(row.get("invoice")) is int and 1 <= row["invoice"] <= row["quantity"] * 100_000, "Wrong finite native invoice")
+    data.extend(struct.pack(">iq", row["quantity"], row["invoice"]))
+    utf(position["dimension"])
+    for key in ("x", "y", "z"):
+        require(type(position.get(key)) is int, "Missing exact manifest coordinate")
+        data.extend(struct.pack(">i", position[key]))
+    utf(origin);utf(destination)
+    payer = java_name_uuid("huntersgates:citylife:business:" + row["destination"])
+    cargo = f"food_freight_v1/{sequence}/{payer}/{hashlib.sha256(data).hexdigest()}"
+    return cargo, java_name_uuid("huntersgates:transport:" + cargo)
+
+
+def motion(row: dict, entity: str, maximum_step: float) -> float:
+    require(type(row) is dict and exact_uuid(row.get("entity")) == entity, "Missing original native body motion")
+    observations = number(row.get("observations"), 1, 4000)
+    maximum = number(row.get("maximum_step"), 0, maximum_step)
+    require(maximum < maximum_step, "Native motion contains an unexplained relocation")
+    travelled = number(row.get("travelled"), 0, maximum_step * observations)
+    require(travelled + 1e-7 >= math.dist(vector(row.get("start")), vector(row.get("end"))), "Native path is shorter than its actual displacement")
+    return travelled
+
+
+def verify_journey(row: dict, report: dict, complete: bool) -> str:
+    require(type(row) is dict and row.get("complete") is complete, "Wrong original physical-delivery outcome")
+    require(row.get("destination") == report["store"] and row.get("receiver") == report["receiver"], "Original receiving owner changed")
+    cargo, ticket = freight(row, report["origin"], report["destination_parking"])
+    require(exact_uuid(row.get("ticket")) == ticket, "Paid ticket is not the canonical original Food manifest")
+    driver, receiver, entity = (exact_uuid(row.get(k)) for k in ("courier", "receiver", "entity"))
+    require(len({driver, receiver, entity}) == 3, "Native source, receiver and carrier must be distinct original bodies")
+    exact_uuid(row.get("vehicle"));number(row.get("fare"), 1, 1000)
+    driver_distance = motion(row.get("driver_motion"), driver, 1)
+    receiver_distance = motion(row.get("receiver_motion"), receiver, 1)
+    truck_distance = motion(row.get("truck_motion"), entity, 2)
+    require(driver_distance > 0 and truck_distance > 0, "Regional evidence requires actual first-mile and vehicle motion")
+    ticks = row.get("ticks");require(type(ticks) is dict, "Missing native causal observations")
+    for name, value in ticks.items():
+        require(type(value) is int and -1 <= value < 2**63, "Invalid physical observation tick: " + name)
+    require(ticks["admitted"] < ticks["origin_terminal"] <= ticks["truck_started"], "Truck custody preceded the actual source terminal handoff")
+    handoffs = row.get("handoffs", {});loading = handoffs.get("loading");arrival = handoffs.get("arrival")
+    require(type(loading) is dict and (type(arrival) is dict if complete else arrival is None), "Missing actual native callback observations")
+    for leg, handoff, terminal in (("loading", loading, report["origin"]), ("arrival", arrival, report["destination_parking"])):
+        if handoff is None:
+            continue
+        require(handoff.get("leg") == leg and handoff.get("ticket") == ticket and handoff.get("cargo") == cargo
+                and handoff.get("vehicle") == row["vehicle"] and handoff.get("entity") == entity
+                and handoff.get("terminal") == terminal, "Actual handoff body, manifest or endpoint was replaced")
+        generation = handoff.get("generation")
+        require(type(generation) is int and generation > 0 and handoff.get("native_registered_generation") == generation,
+                "Original handoff lacks matching live and native registered generation")
+        require(abs(number(handoff.get("h_speed"), -1, 1)) < .08
+                and number(handoff.get("berth_distance"), 0, 4) <= 4
+                and abs(math.dist(vector(handoff.get("position")), vector(handoff.get("berth"))) - handoff["berth_distance"]) < 1e-6,
+                "Original carrier handoff occurred while moving or outside its actual berth")
+    require(ticks["origin_terminal"] <= loading["tick"] <= ticks["truck_started"], "Cargo loading observation is outside the actual source handoff")
+    if complete:
+        require(loading["generation"] == arrival["generation"] and ticks["truck_started"] < arrival["tick"] <= ticks["truck_arrived"],
+                "Actual arrival callback changed native generation or causal order")
+        require(ticks["driver_returned"] > ticks["origin_terminal"] and receiver_distance > 0, "Native workers did not complete their actual legs")
+        require(ticks["truck_started"] < ticks["truck_arrived"] <= ticks["receiver_terminal"] < ticks["receiver_store"]
+                <= ticks["ready_primary_observed"] <= ticks["receiver_primary_observed"] <= ticks["source_ack_primary_observed"]
+                <= ticks["ticket_retirement_primary_observed"], "Original handoffs, receipt, acknowledgement and ticket retirement lost causal order")
+        require(truck_distance >= number(row.get("road_distance"), 24, 128) - 12, "Original truck did not physically traverse its original road")
+    else:
+        require(ticks["truck_arrived"] == ticks["receiver_terminal"] == ticks["receiver_store"] == -1
+                and ticks["receiver_primary_observed"] == ticks["source_ack_primary_observed"] == ticks["ticket_retirement_primary_observed"] == -1,
+                "Physically closed cargo acquired an arrival, receipt or retirement")
+    return cargo
+
+
+def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> None:
+    for phase, row in (("fresh", fresh), ("reopen", reopen)):
+        if row is None:
+            continue
+        require(row.get("schema") == 1 and row.get("phase") == phase and row.get("status") == "passed"
+                and row.get("failure") is None and row.get("source") == expected_source, "Missing successful exact native regional process")
+        exact_uuid(row.get("run_id"));exact_uuid(row.get("session"));exact_uuid(row.get("receiver"))
+        require(type(row.get("process_id")) is int and row["process_id"] > 0, "Missing actual native process identity")
+        require(REQUIRED[phase] <= set(row.get("checks", [])), "A required native regional observation is missing")
+        require(row.get("maximum_chunks") == 144 and row.get("maximum_parking_observations") == 64
+                and type(row.get("chunks")) is list and len(row["chunks"]) == len({tuple(c) for c in row["chunks"]}) == 144,
+                "The explicit complete-district fixture escaped its original bound")
+    observation = fresh.get("observations", {})
+    require(observation.get("full_food_plan", {}).get("sites") == 19 and observation["full_food_plan"]["placements"] > 1000,
+            "Warehouse-only construction cannot qualify the normal Food district")
+    native = observation.get("original_pre_bootstrap_approval", {})
+    require(native.get("approved") is True and native.get("commissioned") is False and native.get("bootstrap_absent") is True
+            and native.get("fingerprint") == observation["full_food_plan"]["fingerprint"]
+            and native.get("sites") == 19 and native.get("placements") == native.get("queue_cursor") == observation["full_food_plan"]["placements"],
+            "Full normal construction needs the actual original pre-bootstrap physical approval")
+    require(observation.get("employee_scope") == "declared_original_citylife_household_and_employment; native_population_generation_not_qualified"
+            and number(observation.get("employee_paid_wages"), 1) > 0, "Original employee qualification scope or actual paid work is missing")
+    deliveries = fresh.get("deliveries")
+    require(type(deliveries) is list and len(deliveries) == 2, "Fresh phase requires two genuine completed regional deliveries")
+    for row in deliveries:
+        verify_journey(row, fresh, True)
+    unfinished = fresh.get("unfinished_journey");cargo = verify_journey(unfinished, fresh, False)
+    require(len({row["sequence"] for row in [*deliveries, unfinished]}) == 3
+            and deliveries[0]["sequence"] < deliveries[1]["sequence"] < unfinished["sequence"], "Repeated demand reused a retired Food sequence")
+    closure = fresh.get("closure", {});held = closure.get("held", {})
+    require(closure.get("original") == "minecraft:air" and closure.get("closed") == "minecraft:chest"
+            and closure.get("fresh_hold_ticks") == 40 and held.get("cargo") == cargo
+            and held.get("ticket") == unfinished["ticket"] and held.get("entity") == unfinished["entity"]
+            and held.get("vehicle") == unfinished["vehicle"] and held.get("fare") == unfinished["fare"],
+            "Physical closure lacks the original cargo, fare or vehicle custody")
+    receiver = closure.get("receiver", {});cell = receiver.get("saved_cell")
+    require(receiver.get("entity") == fresh["receiver"] and receiver.get("loaded_bodies") == 1
+            and type(cell) is list and len(cell) == 3 and all(type(n) is int for n in cell)
+            and [math.floor(n) for n in vector(receiver.get("observed_position"))] == cell
+            and receiver["observed_position"] == unfinished["receiver_motion"]["end"]
+            and unfinished["ticks"]["driver_returned"] > unfinished["ticks"]["origin_terminal"],
+            "Cold closure lacks the original receiver cell or a physically returned source driver")
+    if reopen is None:
+        return
+    require(fresh["run_id"] == reopen["run_id"] and fresh["session"] != reopen["session"]
+            and fresh["process_id"] != reopen["process_id"], "Same-process reconstruction cannot qualify native restart")
+    for key in ("chunks", "infrastructure", "origin", "destination_parking", "store", "receiver", "owner", "observer", "original_native_scenes"):
+        require(fresh.get(key) == reopen.get(key), "Original native scene or owner changed across restart: " + key)
+    require(reopen.get("closure", {}).get("held") == held and reopen["closure"].get("reopen_hold_ticks") == 40,
+            "Cold native closure lost its exact ticket, paid fare or original vehicle")
+    publication = reopen.get("observations", {}).get("original_receiver_publication", {})
+    expected = [cell[0] + .5, cell[1], cell[2] + .5]
+    require(publication.get("entity") == fresh["receiver"] and publication.get("saved_cell") == cell
+            and publication.get("spawn_cell") == cell and publication.get("loaded_bodies") == 1
+            and publication.get("reserved") is True and math.dist(vector(publication.get("first")), expected) < 1e-9,
+            "Cold receiver publication changed the original UUID or used an endpoint fallback")
+    observations = number(publication.get("observations_after_publication"), 1, 4000)
+    travelled = number(publication.get("travelled_after_publication"), 0, observations)
+    require(number(publication.get("maximum_step_after_publication"), 0, 1) < 1
+            and travelled + 1e-7 >= math.dist(vector(publication.get("first")), vector(publication.get("end"))),
+            "Original receiver was relocated after publication instead of walking")
+    final = reopen.get("deliveries")
+    require(type(final) is list and len(final) == 3 and final[:2] == deliveries, "Reopen lost the two earlier physical deliveries")
+    verify_journey(final[2], reopen, True)
+    for key in ("sequence", "shipment", "ticket", "quantity", "commodity", "invoice", "fare", "vehicle", "entity", "courier", "receiver", "position"):
+        require(final[2][key] == unfinished[key], "Restored cargo was replaced or paid again: " + key)
+
+
+def verify_native_checkpoint(directory: Path, report: dict, final: bool) -> None:
+    phase = report["phase"];stopped = read(directory / f"regional-food-{phase}-stopped.json")
+    require(stopped.get("status") == "passed" and stopped.get("source") == report["source"]
+            and stopped.get("process_id") == report["process_id"] and stopped.get("session") == report["session"]
+            and stopped.get("report_sha256") == parking.digest(directory / f"regional-food-{phase}.json"), "Native stop does not bind its actual process observations")
+    copies = stopped.get("checkpoint_copies_sha256", {});owners = stopped.get("owners_sha256", {})
+    require(set(copies) == FIXED_OWNERS and FIXED_OWNERS <= owners.keys(), "Missing original Food, Society or infrastructure primary")
+    for name, checksum in copies.items():
+        require(DIGEST.fullmatch(checksum) and owners[name] == checksum
+                and parking.digest(original(directory / "checkpoints" / phase, name)) == checksum, "Copied original checkpoint bytes differ")
+    food_root = tag(read_nbt(directory / "checkpoints" / phase / "data/huntersgates_food_economy.dat", 16*1024*1024), "data", 10)
+    food = parse_json(tag(food_root, "economy", 7).decode("utf-8"))
+    require(tag(food_root, "enabled", 1) == 1 and food.get("schema") == 2, "Actual original Food primary lacks enabled regional attachments")
+    districts = [v.value for v in tag(food_root, "districts", 9)]
+    district = [d for d in districts if tag(d, "id", 8) == "regional_native"]
+    require(len(district) == 1 and tag(district[0], "commissioned", 1) == 1, "Actual Food primary lacks the normally commissioned district")
+    society = tag(read_nbt(directory / "checkpoints" / phase / "data/hunter_society.dat", 128*1024*1024), "data", 10)
+    services = tag(society, "huntersgates_society_services", 10)
+    city = parse_json(tag(services, "citylife", 7).decode("utf-8"))
+    business = [b for b in city["businesses"] if b.get("facility") == report["store"]]
+    require(len(business) == 1 and report["receiver"] in business[0]["employees"], "Original destination employee was replaced in the actual primary")
+    last = report["deliveries"][-1];receipt = business[0].get("lastFoodIntake", {})
+    require(receipt.get("shipmentSequence") == last["sequence"] and receipt.get("quantity") == last["quantity"]
+            and receipt.get("payment") == last["invoice"] and receipt.get("source") == last["source"], "Original receiver primary lacks the exact paid receipt")
+    acknowledged = food.get("citySupplyAcknowledgements", {}).get(report["store"], {})
+    require(acknowledged.get("sequence") == last["sequence"] and acknowledged.get("payment") == last["invoice"], "Original Food primary lacks the exact supplier acknowledgement")
+    trips = [t.value for t in tag(tag(services, "transport", 10), "trips", 9)]
+    original_cargo = {freight(j, report["origin"], report["destination_parking"])[0] for j in report["deliveries"]}
+    require(not any(tag(t, "cargo", 8) in original_cargo for t in trips), "An acknowledged ticket was not safely retired from the original Society primary")
+    if not final:
+        receiver = [c for c in city["civilians"] if c.get("id") == report["receiver"]]
+        cell = report["closure"]["receiver"]["saved_cell"]
+        require(len(receiver) == 1 and receiver[0].get("position") == dict(zip(("x", "y", "z"), cell)),
+                "Original CityLife primary did not retain the receiver's observed native cell")
+        pending = report["unfinished_journey"];reserved = food.get("shipments", {}).get(pending["shipment"], {})
+        attached = reserved.get("regional", {});held = report["closure"]["held"]
+        require(reserved.get("quantity") == pending["quantity"] and reserved.get("item") == pending["commodity"]
+                and reserved.get("escrow") == 0 and attached.get("phase") == "CARRIER"
+                and attached.get("receiver") == report["receiver"] and attached.get("carrier", {}).get("trip") == held["ticket"],
+                "Original Food primary lost the exact physical carrier custody during closure")
+        matching = [t for t in trips if tag(t, "cargo", 8) == held["cargo"]]
+        require(len(matching) == 1 and tag(matching[0], "paid", 4) == held["fare"]
+                and tag(matching[0], "elapsed", 4) == held["elapsed"] and tag(matching[0], "physical", 1) == 1,
+                "Original Society primary lost or duplicated closed native freight")
+
+
+def verify(directory: Path, expected_source: str, complete: bool = True) -> dict:
+    require(directory.is_dir() and not directory.is_symlink(), "Missing original regional fixture directory")
+    tree = verify_inputs(directory, expected_source)
+    fresh = read(directory / "regional-food-fresh.json")
+    reopen = read(directory / "regional-food-reopen.json") if complete else None
+    verify_reports(fresh, reopen, expected_source)
+    verify_native_checkpoint(directory, fresh, False)
+    if reopen is not None:
+        prior = read(directory / "regional-food-fresh-stopped.json")
+        require(reopen["startup_owner_sha256"] == prior["owners_sha256"], "Cold startup did not verify every exact original owner before native load")
+        verify_native_checkpoint(directory, reopen, True)
+    return {"schema": 1, "status": "passed", "source": expected_source, "source_tree": tree,
+            "completed_native_deliveries": 3 if complete else 2, "separate_process_reopen": complete,
+            "normal_food_premises": 19, "maximum_chunks": 144,
+            "employee_scope": "declared original CityLife employee; generated city population is not qualified"}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--expected-source", required=True)
+    parser.add_argument("--fresh-only", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(verify(args.directory, args.expected_source, not args.fresh_only), indent=2))
+
+
+if __name__ == "__main__":
+    main()

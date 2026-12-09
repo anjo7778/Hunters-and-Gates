@@ -56,9 +56,9 @@ public final class InfrastructurePlan {
                     &&site.equals(nativeEndpoint.site())&&footprint.equals(nativeEndpoint.footprint())
                     &&groundY==Math.floorDiv(nativeEndpoint.service().surface16(),16)-1
                     &&NativeParkingEndpoint.POLICY.equals(templateId)&&rooms!=null&&rooms.isEmpty();
-            boolean retailValid=nativeEndpoint==null&&storefront!=null&&kind==FacilityKind.SHOP&&Objects.equals(id,storefront.facilityId())
+            boolean retailValid=nativeEndpoint==null&&storefront!=null&&kind==storefront.facilityKind()&&Objects.equals(id,storefront.facilityId())
                     &&site.equals(storefront.site())&&footprint.equals(storefront.footprint())&&groundY==storefront.door().getY()-1
-                    &&facing==storefront.outward()&&NativeStorefrontEndpoint.POLICY.equals(templateId)&&rooms!=null&&rooms.isEmpty();
+                    &&facing==storefront.outward()&&storefront.policy().equals(templateId)&&rooms!=null&&rooms.isEmpty();
             boolean legacyValid=storefront==null&&nativeEndpoint==null&&id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
                     &&groundY>=0&&groundY<=255&&TEMPLATE_POLICY.equals(templateId);
             if(!(nativeValid||retailValid||legacyValid)||!facing.getAxis().isHorizontal()||rooms==null||rooms.size()>32)
@@ -107,7 +107,8 @@ public final class InfrastructurePlan {
         public int minimumY(){if(nativeStorefront())return groundY;if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)-1).min().orElseThrow();return groundY-(kind.training()?12:kind==FacilityKind.ISLAND_ESTATE?5:4);}
         public int maximumY(){if(nativeStorefront())return groundY+4;if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)+2).max().orElseThrow();return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD||kind==FacilityKind.ISLAND_ESTATE?48:Math.max(12,kind.floors()*5+8));}
         public UUID identity(){return UUID.nameUUIDFromBytes(("huntersgates:"+id).getBytes(StandardCharsets.UTF_8));}
-        public String address(){if(nativeStorefront())return storefront.retail().trade()+" storefront at "+storefront.chunkX()+", "+storefront.chunkZ()+", district "+cityId();if(nativeParking())return "Public native parking at "+nativeEndpoint.chunkX()+", "+nativeEndpoint.chunkZ()+", district "+cityId();return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
+        public String address(){if(nativeStorefront())return (storefront.use()!=null?(kind==FacilityKind.HOUSE?"Native home":"Native police service"):
+                storefront.workshop()==null?storefront.retail().trade()+" storefront":"Native workshop")+" at "+storefront.chunkX()+", "+storefront.chunkZ()+", district "+cityId();if(nativeParking())return "Public native parking at "+nativeEndpoint.chunkX()+", "+nativeEndpoint.chunkZ()+", district "+cityId();return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
     }
     public record Omission(SiteKey site,FacilityKind kind,String reason) {
         public Omission {Objects.requireNonNull(site);Objects.requireNonNull(kind);if(!Set.of("no_reserved_site","no_coastal_water","no_safe_access").contains(reason)||reason.equals("no_safe_access")&&kind!=FacilityKind.PORT)throw new IllegalArgumentException("Invalid omission");}
@@ -172,7 +173,7 @@ public final class InfrastructurePlan {
         var all=new ArrayList<>(root.facilities);var ids=new LinkedHashMap<String,Facility>();var chunks=new HashMap<Long,List<Facility>>();
         for(var e:retail){
             if(!e.providerFingerprint().equals(NativeRoadNavigation.providerFingerprint(nativeBinding)))throw new IllegalArgumentException("Foreign storefront provider");
-            all.add(new Facility(e.facilityId(),e.site(),FacilityKind.SHOP,e.footprint(),e.door().getY()-1,e.outward(),NativeStorefrontEndpoint.POLICY,List.of(),null,e));
+            all.add(new Facility(e.facilityId(),e.site(),e.facilityKind(),e.footprint(),e.door().getY()-1,e.outward(),e.policy(),List.of(),null,e));
         }
         all.sort(Comparator.comparing(Facility::id));
         for(var f:all){

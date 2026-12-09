@@ -1,7 +1,7 @@
 # Regional economy native continuation
 
 This continuation connects the original Food, CityLife and Transport owners.
-It implements regional food delivery and finite paper/book supply through
+It implements regional food delivery and finite paper, book and construction-stick supply through
 explicitly enrolled native parking routes. The prior contract and domain-test
 records remain historical evidence; a domain pass is not a native gameplay pass.
 
@@ -19,6 +19,16 @@ body at the premises. This feature creates neither employee. Reservation pauses
 the receiving employee's competing routine, transit, ordinary view replacement,
 essential staffing reassignment and scripted incident recruitment.
 
+Before reserving any source cargo, the bridge captures that employee's actual
+position and health in the original CityLife biography, completes the Society
+primary write, and independently verifies the same paid employment and observed
+cell. An uncheckpointed new job cannot become a durable Food reservation.
+CityLife's native views remain transient. After an unload or process restart,
+a reserved receiver can be republished with its original UUID only at the last
+saved observed cell, after the native entity owner has released that UUID and
+the original visibility, health and safe-position checks pass. Missing or
+blocked positions hold custody; they never cause a destination spawn.
+
 The first mile follows the Food district's existing service lanes to a saved
 transfer point, then the existing bounded local walk to origin parking. The
 road fare reserves an original business ticket. Booking alone does not load
@@ -26,18 +36,54 @@ cargo: the native road owner must publish its actual empty carrier at the
 original berth, and the source driver must still stand at the measured service
 point. Only a saved successful handoff permits departure and the driver's
 physical return along the same local connection and district lanes.
+Each handoff also requires a stopped, unoccupied native carrier, its current
+materialized ticket, and matching vehicle, ticket and positive generation in
+both the original native vehicle record and the actual body's persistent data.
 
 The original receiving employee walks from the store to destination parking.
 The actual arriving carrier waits there until that employee is present. The
 Food handoff is saved before the original road arrival retires the physical
 carrier. The original Society arrival must then be saved and independently
 read before the employee carries the same manifest back to the store.
+The employee's observed position is checkpointed before each receiving
+handoff and before final delivery. This applies even when a tow reached the
+destination under an already cancelled ticket; unchanged ticket status cannot
+substitute for saving the employee's physical progress.
 
 The source becomes ready for intake only after both actual final-mile arrival
 and the original source driver's actual return to the source dock. Ordinary
 Food WorkGate callbacks and elapsed travel clocks cannot advance regional
-custody. Missing bodies, loaded terrain, permission, intact endpoints or native
-route evidence cause a hold of the same reservation.
+custody. Missing bodies, unloaded terrain, missing permission, damaged endpoints
+or absent native route evidence cause a hold of the same reservation.
+
+## Native residents and local work
+
+[Physical home and civic admission](REGIONAL_NATIVE_POPULATION.md) connects
+fresh native neighborhoods to the original CityLife population owner. An
+eligible original house with two complete reachable beds can found one original
+household and two adults, funded by the existing country treasury. An eligible
+original city hall or courthouse can be explicitly equipped and registered for
+police service. Neither operation adopts native shopkeepers or creates a second
+population, account or incident system.
+
+Normal employment chooses an available original resident with no pending trip
+or local walk. Both the home and current premises must be within 96 blocks of
+the ready native employer in the same city; a loaded resident body must also
+be within that distance. The existing employment owner assigns the retail,
+engineering or civic job.
+
+Local commuting retains the original civilian identity, native body, saved
+position and destination. It uses actual loaded native navigation between
+registered premises. Unavailable chunks, closed doors, denied property access,
+panic, unsafe standing space or a failed path hold that walk. Arrival requires
+the body to reach the actual entrance. A later body publication uses its last
+observed position; a destination is never used to replace an absent traveler.
+Native work payment and shopping additionally require the original body at the
+ready premises, with no unfinished destination. A saved location or routine
+clock alone cannot earn a wage or complete a purchase.
+
+This local 96-block commuting bound does not change the regional cargo
+first/last-mile limit of 24 blocks or open native public passenger services.
 
 ## Primary-save order and restart
 
@@ -49,7 +95,8 @@ journal, promotes a backup or treats a copied live object as a saved receipt.
 The complete Society envelope is decoded before exposing its CityLife receipts
 and Transport tickets together.
 
-The order is source reservation and employee attachment; source primary;
+The order is original receiver biography and observed-position primary;
+source reservation and employee attachment; source primary;
 original business fare and ticket; Society primary; Food loading attachment;
 source primary; actual loading and arrival handoffs; actual receiving walk and
 source return; source-ready primary; CityLife intake and primary; source
@@ -72,9 +119,21 @@ exists. A source return is a distinct unpaid receipt, never a fabricated shop
 invoice. Ticket retirement requires both source-return primaries and absence
 of intake in both CityLife views.
 
-After a road incident, exact vehicle, incident, generation and predecessor
-identity are saved in Food before Transport can cancel the original carrier.
+After a road incident, Society first checkpoints the actual native body
+snapshot and original incident identity. Exact vehicle, incident, generation
+and predecessor identity are then saved in Food before Transport can cancel
+the original carrier. A retained cancellation retries its original Society
+save before dispatch can use it.
 The original vehicle recovery must establish its actual completed terminal.
+A funded pending regional tow must complete its Society primary write and
+independent readback before retiring the original vehicle body. Failed saving
+retains that body and the already accepted job; retry does not charge another
+fee or turn the paused interval into recovery travel.
+A hidden native entity section still owns its original vehicle. An absent
+visible lookup cannot satisfy pickup until that UUID is actually released.
+Native departure also preserves the accepted recovery snapshot and its paid
+job, including while the pending primary write is being retried; recapturing
+an ordinary live body cannot erase that job receipt.
 A new original ticket from that terminal is a canonical replacement of the
 cancelled predecessor, not another reservation or copy of the cargo. It charges
 a new service fare once. A replacement must physically load at that completed
@@ -82,6 +141,17 @@ recovery terminal. If the actual tow already ended at the original destination,
 the receiving employee can take that same cargo without reopening or charging
 the cancelled trip. Original police, workshop, funding and recovery prerequisites
 remain authoritative; an unavailable prerequisite holds custody.
+
+[Native roadside response](REGIONAL_NATIVE_ROADSIDE_RESPONSE.md) connects an
+exact empty regional PUBLIC carrier incident to one existing on-duty police
+employee at its ready same-city civic premises. The original incident owns
+that assignment. The officer physically approaches the scene and keeps its
+saved scene position across transient view restoration. This cargo-only case
+does not invent casualties, a hospital or a shelter; incidents with affected
+people retain their original care and evacuation requirements. The original
+recovery service still requires actual attendance and the conserved funded
+workshop fee. Its timed tow observes the original loaded road route; this
+feature does not introduce a physical tow-truck entity.
 
 ## Producers and recurring non-food supply
 
@@ -99,6 +169,31 @@ source; book additionally uses the original physical livestock leather source.
 Factory input priorities and warehouse targets prevent a large optional recipe
 catalog from starving these recurring supplies after founder stock runs out.
 
+Construction sticks use the actual native `minecraft:stick_from_bamboo_item` recipe:
+two bamboo for one stick. Two previously unused dirt cells in the original
+greenhouse layout can receive real bamboo saplings during new-district founding.
+The existing district layout and fingerprint do not change. Founding declares
+four working bamboo inputs and one finite seed for each eligible plot; a catalog
+reload neither plants old districts nor replenishes that allocation. Later output
+requires native bamboo growth and removes an actual highest stalk while retaining
+the root. The original greenhouse job returns its reserved working input plus
+the one harvested bamboo. The factory consumes real bamboo, and the original
+warehouse planner maintains the qualified factory input and stick stock targets.
+
+Before cane or bamboo output is credited, `FoodBlockCheckpoint` saves only the
+already loaded changed crop chunks through the original native chunk serializer,
+flushes its worker and independently reads the persisted block palettes. Exact
+consumed blocks and retained roots must match. Disabled saving refuses harvest
+before block removal. A failed write withholds output and retains the original
+job's input reservation; it can lose a harvested stalk but cannot credit stock
+while an older saved chunk can restore that same stalk.
+
+An explicitly [registered native workshop](REGIONAL_NATIVE_WORKSHOPS.md) receives
+sticks through its existing CityLife business, paid engineer and stock owner.
+Its real crafting table, furnace and anvil, loaded ground-floor access, original
+storefront identity and native road connection must remain ready. Registration
+does not install equipment or create an employee.
+
 `FoodFiniteGoodsSource` adapts that original stock, shipment, global sequence
 and receipt owner. One non-food delivery per original supplier is outstanding
 across goods and destinations. Food acknowledgements remain destination-based;
@@ -106,12 +201,16 @@ non-food acknowledgements are source-based, matching the original CityLife
 finite-goods watermark. The first successful intake atomically establishes its
 per-good binding and disables only that good's former abstract replenishment.
 
-The common finite-goods contract includes workshop and other printing goods.
-The current native route enrollment accepts food, paper and books; a contract
-entry alone does not qualify an original recurring iron, stick, ink, map or
-frame producer. Municipal construction production and native workshop
-prerequisites must be integrated and qualified before those routes can be
-advertised as operational.
+The current native route enrollment accepts food, paper, books and sticks.
+The common finite-goods contract also recognizes iron and other printing goods;
+those entries do not qualify recurring iron, ink, map or frame producers, and
+native enrollment rejects those unsupported commodities.
+
+Recurring supply remains subject to original business funding and finite inputs.
+The saved wholesale identities and existing retail prices are preserved. In
+particular, repeated production and intake do not prove that book or stick
+production covers replacement inputs, wages and freight indefinitely. No new
+cash source or automatic recapitalization is introduced.
 
 ## Explicit operations and compatibility
 
@@ -123,6 +222,7 @@ owner or a dedicated permission-4 operator can inspect and enroll:
 /cityregionalsupply inspect "<shop>" "<supplier>" "<origin parking>" "<destination parking>" <maximum fare>
 /cityregionalsupply enroll "<shop>" "<supplier>" "<origin parking>" "<destination parking>" <maximum fare>
 /cityregionalsupply enroll "<shop>" "<supplier>" "<origin parking>" "<destination parking>" <maximum fare> "minecraft:paper"
+/cityregionalsupply enroll "<workshop>" "<supplier>" "<origin parking>" "<destination parking>" <maximum fare> "minecraft:stick"
 /cityregionalsupply cancel <original shipment sequence>
 ```
 
@@ -147,3 +247,15 @@ observations, repeated retailer depletion, verified primary receipts, physical
 closure, independent process reopen and qualified ticket retirement on the
 integrated source. No native pass is implied by a checked-in test or by the
 historical foundation test reports.
+
+The retained source-scoped results are:
+
+| Verification | Observed result | Scope |
+| --- | --- | --- |
+| [Integrated ordinary build at `4c48e103`](verification/regional-native-integration-4c48e103/README.md) | 1,643 tests in 335 classes passed; all original production and native test profiles compiled | Original domain regression and actual native API compilation, including roadside dispatch and hidden recovery guards |
+| [Native Food runtime at `017c3d15`](verification/regional-food-native-017c3d15/README.md) | 54 of 54 cases passed | Actual original Food cases plus native bamboo, cane, recipe and original chunk-save controls in the optional-cuisine-absent profile |
+| [Native workshop at `510f23ec`](verification/native-workshop-510f23ec/README.md) | Fresh process, stopped owners, cold reopen and reopened stopped owners passed | Actual original generated workshop, physical admission, readiness refusals, schema preservation and original business/account replay |
+
+These reports identify their exact execution sources. They do not collectively
+stand in for a full regional delivery, native household commute, accident or
+recovery process run on a later integrated source.

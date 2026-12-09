@@ -92,7 +92,7 @@ skips or aborts. Exact source hashes, original test reports and baseline failure
 are preserved in the [verification record](verification/regional-economy-20261208/README.md).
 The ordinary Gradle and native acceptance gates remain required.
 
-## Remaining regional work
+## Native continuation and qualification
 
 The continuation also implements [original-business freight booking](REGIONAL_FOOD_FREIGHT.md)
 and the [finite nonfood intake contract](REGIONAL_FINITE_GOODS_INTAKE.md).
@@ -100,17 +100,17 @@ The combined source passed [198 domain and original NBT codec tests](verificatio
 These contracts retain original stock and cash owners. The [native continuation](REGIONAL_ECONOMY_NATIVE.md)
 now registers explicit regional mappings, original employee and vehicle handoffs,
 ordered primary checkpoints, safe returns and ticket retirement, plus original
-paper/book production adapters. The remaining qualification is tracked against
+paper/book production adapters, renewable native bamboo and factory sticks,
+and equipped native workshops. The remaining qualification is tracked against
 that integrated implementation rather than treating the earlier contracts as
 finished native gameplay.
 
-- Connect regional freight to the original physical transport and facility
-  contracts; proximity alone does not admit a regional journey.
 - Qualify generated producers, distribution sites and storefronts together,
   including normal district placement and actual repeated deliveries.
-- Reconcile the separately owned Food, CityLife, infrastructure and recovery
-  integrations, including their cross-save custody rules.
-- Complete recurring industrial and construction-material supply.
+- Verify the connected Food, CityLife, infrastructure and recovery integrations
+  at their retained cross-save custody boundaries.
+- Qualify recurring paper, book and construction-stick production and receipt;
+  the common iron and other printing-good contracts do not create producers.
 - Execute native production, interruption, disaster, process-restart, optional
   mod, rendered and combined acceptance on the final integrated source.
 

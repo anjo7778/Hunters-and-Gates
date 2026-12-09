@@ -1,0 +1,13 @@
+{
+  "source_revision": "c5c4f8db0215b308fef2b53767b70ea4630eb673",
+  "source_revision_after": "c5c4f8db0215b308fef2b53767b70ea4630eb673",
+  "exit_code": 0,
+  "seconds": 102.421,
+  "junit": {
+    "tests": 1621,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_classes": 331
+}

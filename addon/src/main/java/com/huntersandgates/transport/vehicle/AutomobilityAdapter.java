@@ -61,6 +61,12 @@ public final class AutomobilityAdapter {
         if (automobile.getFrontAttachment() instanceof CityAutopilotAttachment driver) driver.command(destination, stop);
         automobile.markDirty();
     }
+    /** Apply a slow final docking command without changing native velocity,
+     * position, suspension, collision or pedestrian braking authority. */
+    public static void approach(AutomobileEntity automobile,Vec3 destination){
+        if(automobile.getFrontAttachment() instanceof CityAutopilotAttachment driver)driver.approach(destination);
+        automobile.markDirty();
+    }
 
     public static void halt(AutomobileEntity automobile) {
         if (automobile.getFrontAttachment() instanceof CityAutopilotAttachment driver) driver.command(automobile.position(), true);

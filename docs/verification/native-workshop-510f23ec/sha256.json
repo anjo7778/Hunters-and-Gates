@@ -1,0 +1,16 @@
+{
+  "fresh.log.gz": "97d4afacfad7594b68e193052d7c5eb1631c73828e67b076a37edddac660e961",
+  "initial-startup-failure.log.gz": "a49b1f2a82837fa397876e897ed7a578b44193061b8918c8879e8cc779d5fd19",
+  "original-physical-owners/fresh/huntersgates_city_provider.dat": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308",
+  "original-physical-owners/fresh/huntersgates_infrastructure.dat": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df",
+  "original-physical-owners/fresh/huntersgates_native_storefronts.dat": "05a9e0e19b130fec6e33c464ee1304cc568e8a77ab99636d05274321bf9cff8f",
+  "original-physical-owners/reopen/huntersgates_city_provider.dat": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308",
+  "original-physical-owners/reopen/huntersgates_infrastructure.dat": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df",
+  "original-physical-owners/reopen/huntersgates_native_storefronts.dat": "05a9e0e19b130fec6e33c464ee1304cc568e8a77ab99636d05274321bf9cff8f",
+  "reopen.log.gz": "93235da873da0f168acf7472c9727edd5a266ec2b6ea1f28cf3124c50daa43b4",
+  "workshop-fresh-stopped.json": "6f7409cfd8b90b73323913f5a13e0f8cc44a4b9777ed885312b9bf008b05fd3a",
+  "workshop-fresh.json": "ca4c8a301c7e8b69f0cd200534ac8510ab3c3be694c9b114180b6e6de6289e85",
+  "workshop-reopen-stopped.json": "1dc4663aea2b485a9cdc46cf7caca845de420d9db5c432d7ec951eecbb8a0556",
+  "workshop-reopen.json": "29346c1bfe6a89ca13f49dafbe2fdb437ab85f7ca959f012e24d16767abd2d38",
+  "workshop-source.json.gz": "1da8b0b691c305c8c256f5a6049929497c2fc00085a6e806c368bb4972e54c43"
+}

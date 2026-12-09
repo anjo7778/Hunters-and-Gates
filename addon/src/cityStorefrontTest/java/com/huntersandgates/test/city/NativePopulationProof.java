@@ -1,0 +1,426 @@
+package com.huntersandgates.test.city;
+
+import com.google.gson.*;
+import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.citylife.*;
+import com.huntersandgates.integration.PrimarySavedDataCheckpoint;
+import com.huntersandgates.society.*;
+import com.huntersandgates.worldgen.provider.*;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import io.netty.util.ReferenceCountUtil;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.time.Instant;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import me.daddychurchill.CityWorld.api.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.*;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.*;
+import net.minecraft.network.protocol.game.*;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.*;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.*;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
+
+/** Independent normal-process fixture. Original lots and their untouched
+ * structure are mandatory; declared furniture is placed only in existing
+ * empty supported interior cells. The original owners alone found, hire,
+ * publish, walk and pay residents. No test calls employ/payWork, changes a
+ * person, spawns a resident, teleports a worker or manufactures an arrival. */
+final class NativePopulationProof {
+    private static final Gson JSON=new GsonBuilder().setPrettyPrinting().create();
+    private static final List<Direction> HORIZONTAL=List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST);
+    private static final String WITNESS="huntersgates:population_probe_body_witness";
+    private record Neighborhood(LotInfo home,LotInfo police,LotInfo workshop){}
+    private record Furnished(NativeStorefrontEndpoint endpoint,Map<BlockPos,BlockState> before,Map<BlockPos,BlockState> placed){}
+    private static final class Walk {
+        final UUID person;UUID marker;Vec3 first,last,restorePosition;double distance;boolean pending,paid;long firstTick,paidTick,previousPaid=-1;String workplace="",job="";
+        final List<Map<String,Object>> samples=new ArrayList<>();
+        Walk(UUID person){this.person=person;}
+    }
+    private final String phase=System.getProperty("huntersgates.storefrontPhase","");
+    private final String source=System.getProperty("huntersgates.storefrontSource","");
+    private final String session=UUID.randomUUID().toString();
+    private final Path directory=FMLPaths.GAMEDIR.get();
+    private final List<ChunkPos> chunks=new ArrayList<>();
+    private final List<String> checks=new ArrayList<>();
+    private final List<Map<String,Object>> inventory=new ArrayList<>(),fixtures=new ArrayList<>();
+    private final Map<UUID,Walk> walks=new LinkedHashMap<>();
+    private final List<Observer> observers=new ArrayList<>();
+    private MinecraftServer server;private ServerLevel level;private CityGenerationProvider provider;
+    private CompletableFuture<?> pending;private Neighborhood neighborhood;private JsonObject previous,stopped;
+    private NativeStorefrontEndpoint home,police,workshop;
+    private String infrastructure,rootHash,registryHash;private int stage,cursor;private long started,walkingStarted,lastProgress;private boolean finished,passed;
+    NativePopulationProof(){
+        require(Set.of("fresh","reopen").contains(phase),"Native population phase must be fresh/reopen");
+        require(source.matches("[a-f0-9]{40}"),"Native population evidence requires its exact source commit");
+        NeoForge.EVENT_BUS.addListener(this::started);NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::stopped);
+    }
+    private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+    private void started(ServerStartedEvent event){
+        server=event.getServer();level=server.overworld();started=System.nanoTime();
+        try{
+            require(server.isDedicatedServer()&&Files.isRegularFile(directory.resolve("population-fixture.marker")),"Missing declared native population fixture");
+            require(!Files.exists(directory.resolve("population-"+phase+".json")),"Preserve the previous population result");
+            provider=CityProviderServer.publishedProvider(level).orElseThrow();
+            require(CityProviderServer.bindingFor(level).isPresent()&&!ModernWorldServer.enabled(level),"Original CityWorld must own all generated premises");
+            if(phase.equals("fresh")){
+                require(InfrastructureServer.planFor(level).isEmpty()&&city().civilians().isEmpty(),"Fresh population scene already owns premises or residents");
+                int loaded=level.getChunkSource().getLoadedChunksCount();Set<Long> forced=forced();
+                require(NativeStorefrontObservation.observeHome(level,120_000,-120_000).isEmpty()
+                        &&NativeStorefrontObservation.observePolice(level,120_000,-120_000).isEmpty()
+                        &&loaded==level.getChunkSource().getLoadedChunksCount()&&forced.equals(forced()),"Cold building observation loaded or fabricated native premises");
+                checks.add("cold_home_and_police_observation_requested_no_chunks");
+                pending=CompletableFuture.supplyAsync(()->{
+                    var center=CityWorldAPI.nearestCity(level,BlockPos.ZERO,4096,120_000L).orElseThrow();
+                    return CityWorldAPI.findLots(level,center,lot->lot.lotClass().equals("HouseLot")
+                            ||lot.lotClass().equals("GovernmentBuildingLot")
+                            ||lot.lotClass().equals("StoreBuildingLot")&&lot.isShop(),1536,512,90_000L);
+                });
+            }else{
+                previous=read(directory.resolve("population-fresh.json"));stopped=read(directory.resolve("population-fresh-stopped.json"));
+                require(previous.get("status").getAsString().equals("passed")&&stopped.get("status").getAsString().equals("passed")
+                        &&source.equals(previous.get("source").getAsString())&&!session.equals(previous.get("session").getAsString())
+                        &&ProcessHandle.current().pid()!=previous.get("process_id").getAsLong(),"Population reopen needs the distinct process after a completed passing stop");
+                require(CityLifeCodec.encode(city()).equals(stopped.get("city_json").getAsString()),"Original household and person owner changed before fixture observation");
+                infrastructure=previous.get("infrastructure").getAsString();rootHash=previous.get("infrastructure_primary_sha256").getAsString();registryHash=previous.get("registry_primary_sha256").getAsString();
+                var plan=InfrastructureServer.planFor(level).orElseThrow();require(plan.fingerprint().equals(infrastructure),"Cold native root identity changed");
+                home=plan.facility(previous.get("home_id").getAsString()).orElseThrow().storefront();
+                police=plan.facility(previous.get("police_id").getAsString()).orElseThrow().storefront();
+                workshop=plan.facility(previous.get("workshop_id").getAsString()).orElseThrow().storefront();
+                for(var raw:previous.getAsJsonArray("chunks")){var p=raw.getAsJsonArray();chunks.add(new ChunkPos(p.get(0).getAsInt(),p.get(1).getAsInt()));}
+                require(!chunks.isEmpty()&&chunks.size()<=196&&chunks.size()==new HashSet<>(chunks).size(),"Invalid original declared population scene");
+                for(var raw:previous.getAsJsonArray("walks")){
+                    var row=raw.getAsJsonObject();var walk=new Walk(UUID.fromString(row.get("person").getAsString()));
+                    walk.workplace=row.get("workplace").getAsString();walk.job=row.get("job").getAsString();
+                    var person=city().civilian(walk.person);require(person!=null&&person.position()!=null,"Original stopped commuter lacks its actual saved position");
+                    walk.restorePosition=new Vec3(person.position().x()+.5,person.position().y(),person.position().z()+.5);
+                    var savedPerson=java.util.stream.StreamSupport.stream(JSON.fromJson(stopped.get("city_json").getAsString(),JsonObject.class).getAsJsonArray("civilians").spliterator(),false)
+                            .map(JsonElement::getAsJsonObject).filter(p->p.get("id").getAsString().equals(walk.person.toString())).findFirst().orElseThrow();
+                    walk.previousPaid=savedPerson.get("lastPaidCycle").getAsLong();walk.paid=walk.previousPaid>=0;walks.put(walk.person,walk);
+                }
+                require(walks.size()==2&&city().households().size()==1&&city().civilians().size()==2&&city().nativeHomeFounded(home.facilityId()),"Original bounded household was not restored exactly");
+                checks.addAll(List.of("distinct_normal_process","original_household_and_people_restored_before_fixture_loading"));
+                // Original CityLife views are intentionally transient. The
+                // original person and last actual position remain in Society;
+                // normal publication alone may recreate that person's view.
+                stage=1;
+            }
+            progress();
+        }catch(Throwable failure){finish(failure);}
+    }
+    @SuppressWarnings("unchecked") private void tick(ServerTickEvent.Post event){
+        if(event.getServer()!=server||level==null||finished)return;
+        try{
+            require(System.nanoTime()-started<1_200_000_000_000L,"Native population proof exceeded 20 minutes at stage "+stage);
+            for(var observer:observers)observer.acknowledge();
+            if(stage==0){
+                if(!pending.isDone())return;var lots=(List<LotInfo>)pending.join();pending=null;choose(lots);stage=1;
+            }else if(stage==1){
+                if(cursor==chunks.size()){
+                    if(chunks.stream().anyMatch(c->level.getChunkSource().getChunkNow(c.x,c.z)==null||!level.areEntitiesLoaded(c.toLong())))return;
+                    if(phase.equals("fresh")){furnish();register();observePremises();walkingStarted=level.getGameTime();stage=2;}
+                    else {reopened();observePremises();walkingStarted=level.getGameTime();stage=2;}
+                }else{
+                    var cp=chunks.get(cursor);
+                    if(pending==null){pending=provider.planLot(level,cp);return;}
+                    if(!pending.isDone())return;pending.join();pending=null;cursor++;
+                    level.setChunkForced(cp.x,cp.z,true);level.getChunk(cp.x,cp.z,ChunkStatus.FULL,true);
+                }
+            }else if(stage==2){
+                observeWalks();
+                if(phase.equals("fresh")&&walks.values().stream().allMatch(w->w.marker!=null&&w.distance>3)
+                        &&walks.values().stream().anyMatch(w->{var person=city().civilian(w.person);var target=InfrastructureServer.facility(level,person.workplace()).orElse(null);
+                            return !person.destination().isEmpty()&&target!=null&&w.last.distanceTo(Vec3.atBottomCenterOf(target.entrance()))>6;})){
+                    require(walks.values().stream().map(w->w.job).collect(java.util.stream.Collectors.toSet()).equals(Set.of("POLICE","ENGINEER")),"Original automatic hiring did not staff both eligible businesses");
+                    checks.addAll(List.of("original_automatic_police_and_engineer_hiring","original_home_body_publication","same_original_bodies_started_real_local_walks",
+                            "no_native_passenger_ticket_or_offscreen_arrival","no_wage_before_actual_workplace_arrival","stopped_with_original_observed_inflight_commuter"));
+                    finish(null);return;
+                }
+                if(phase.equals("reopen")&&walks.values().stream().allMatch(w->w.paid&&w.marker!=null)){
+                    require(walks.values().stream().map(w->w.job).collect(java.util.stream.Collectors.toSet()).equals(Set.of("POLICE","ENGINEER")),"Original automatic hiring did not staff both eligible businesses");
+                    checks.addAll(List.of("same_original_people_republished_at_saved_actual_positions","cold_original_commute_resumed_with_actual_navigation",
+                            "original_police_and_engineer_reached_their_ready_workplaces","no_native_passenger_ticket_or_offscreen_arrival",
+                            "no_wage_before_actual_workplace_arrival","original_funded_employers_paid_after_actual_arrival"));
+                    finish(null);return;
+                }
+                require(level.getGameTime()-walkingStarted<12_000,"Original residents did not physically reach and work at their local employers: "+walkRows());
+            }
+            if(System.nanoTime()-lastProgress>30_000_000_000L)progress();
+        }catch(Throwable failure){finish(failure);}
+    }
+    private void choose(List<LotInfo> lots){
+        for(var lot:lots)inventory.add(Map.of("chunk",List.of(lot.chunk().x,lot.chunk().z),"type",lot.lotClass(),"interior",Objects.toString(lot.interior(),""),
+                "street_level",lot.streetLevel(),"nature",lot.naturePercent(),"context",Objects.toString(lot.contextClass(),""),
+                "family",Objects.toString(lot.contextFamily(),""),"schematic",Objects.toString(lot.schematicName(),""),"road",lot.isRoad()));
+        var homes=lots.stream().filter(l->l.lotClass().equals("HouseLot")&&!l.isSchematic()).toList();
+        var originalGovernments=lots.stream().filter(l->l.lotClass().equals("GovernmentBuildingLot")).toList();
+        var governments=lots.stream().filter(l->l.lotClass().equals("GovernmentBuildingLot")&&Set.of("City hall","Courthouse").contains(l.interior())&&!l.isSchematic()).toList();
+        var stores=lots.stream().filter(l->l.lotClass().equals("StoreBuildingLot")&&l.isShop()&&!l.isSchematic()).toList();
+        neighborhood=homes.stream().flatMap(h->governments.stream().filter(g->near(h,g)).flatMap(g->stores.stream().filter(s->near(h,s))
+                .map(s->new Neighborhood(h,g,s)))).min(Comparator.comparingLong(n->distance(n.home,n.police)+distance(n.home,n.workshop))).orElseThrow(
+                ()->new IllegalStateException("The bounded original metadata search found no local native HouseLot/government/store cluster; homes="+homes.size()+", civic="+governments.size()+", stores="+stores.size()
+                        +", government_lots="+originalGovernments.size()+", original_government_interiors="+originalGovernments.stream().map(g->Objects.toString(g.interior(),"")).distinct().toList()));
+        var points=List.of(neighborhood.home.chunk(),neighborhood.police.chunk(),neighborhood.workshop.chunk());
+        int minX=points.stream().mapToInt(p->p.x).min().orElseThrow()-3,maxX=points.stream().mapToInt(p->p.x).max().orElseThrow()+3;
+        int minZ=points.stream().mapToInt(p->p.z).min().orElseThrow()-3,maxZ=points.stream().mapToInt(p->p.z).max().orElseThrow()+3;
+        require((maxX-minX+1)*(maxZ-minZ+1)<=196,"Local native population rectangle exceeds declared 196-chunk bound");
+        for(int z=minZ;z<=maxZ;z++)for(int x=minX;x<=maxX;x++)chunks.add(new ChunkPos(x,z));
+        checks.add("bounded_original_metadata_selected_real_house_store_and_eligible_government");
+        progress();
+    }
+    private static long distance(LotInfo a,LotInfo b){long x=(long)a.chunk().x-b.chunk().x,z=(long)a.chunk().z-b.chunk().z;return x*x+z*z;}
+    private static boolean near(LotInfo a,LotInfo b){return distance(a,b)>0&&distance(a,b)<=25;}
+    private void furnish(){
+        var h=provider.peekLot(level,neighborhood.home.chunk()).orElseThrow();var p=provider.peekLot(level,neighborhood.police.chunk()).orElseThrow();var w=provider.peekLot(level,neighborhood.workshop.chunk()).orElseThrow();
+        require(provider.nativeHomeLot(h)&&provider.nativeGovernmentLot(p)&&provider.nativeStorefrontLot(w),"Loaded original provider metadata did not authorize the declared uses");
+        home=furnishBuilding(h,FacilityKind.HOUSE);police=furnishBuilding(p,FacilityKind.POLICE);workshop=furnishBuilding(w,FacilityKind.WORKSHOP);
+        require(home.site().equals(police.site())&&home.site().equals(workshop.site())
+                &&home.door().distSqr(police.door())<=96*96&&home.door().distSqr(workshop.door())<=96*96,"Actual observed premises do not share the original bounded local employment geography");
+        checks.add("original_native_structures_retained_with_declared_empty_cell_furniture");
+    }
+    private NativeStorefrontEndpoint furnishBuilding(CityGenerationProvider.Lot lot,FacilityKind kind){
+        NativeStorefrontEndpoint observed=observe(lot.chunk(),kind);if(observed!=null)return observed;
+        int base=lot.streetLevel()+1;
+        for(int y=base;y<=base+7;y++)for(int z=lot.chunk().getMinBlockZ();z<=lot.chunk().getMaxBlockZ();z++)for(int x=lot.chunk().getMinBlockX();x<=lot.chunk().getMaxBlockX();x++){
+            var door=new BlockPos(x,y,z);var state=level.getBlockState(door);
+            if(!(state.getBlock() instanceof DoorBlock)||state.getValue(DoorBlock.HALF)!=DoubleBlockHalf.LOWER)continue;
+            for(var direction:HORIZONTAL){
+                if(direction.getAxis()!=state.getValue(DoorBlock.FACING).getAxis())continue;
+                var cells=interior(lot.chunk(),door.relative(direction),door);if(cells.size()<6)continue;
+                var furnishing=place(lot.chunk(),kind,door,cells);if(furnishing==null)continue;
+                for(var entry:furnishing.placed.entrySet())fixtures.add(Map.of("use",kind.name(),"position",point(entry.getKey()),"before",furnishing.before.get(entry.getKey()).toString(),"after",entry.getValue().toString()));
+                return furnishing.endpoint;
+            }
+        }
+        throw new IllegalStateException("Actual native "+lot.nativeType()+" at "+lot.chunk()+" lacks the required complete reachable ground-floor furniture and road access");
+    }
+    private List<BlockPos> interior(ChunkPos cp,BlockPos first,BlockPos door){
+        var queue=new ArrayDeque<BlockPos>();var seen=new HashSet<BlockPos>();var cells=new ArrayList<BlockPos>();
+        if(!inside(cp,first)||!emptyRoom(first))return cells;queue.add(first);seen.add(first);
+        while(!queue.isEmpty()&&seen.size()<=256){
+            var at=queue.removeFirst();if(at.distManhattan(door)>=3)cells.add(at);
+            for(var d:HORIZONTAL){var next=at.relative(d);if(inside(cp,next)&&seen.add(next)&&emptyRoom(next))queue.addLast(next);}
+        }
+        return cells;
+    }
+    private Furnished place(ChunkPos cp,FacilityKind kind,BlockPos door,List<BlockPos> cells){
+        var arrangements=new ArrayList<Map<BlockPos,BlockState>>();
+        if(kind==FacilityKind.HOUSE){
+            var pairs=new ArrayList<Map<BlockPos,BlockState>>();
+            for(var foot:cells)for(var direction:List.of(Direction.NORTH,Direction.EAST)){
+                var head=foot.relative(direction);if(!cells.contains(head)||head.distManhattan(door)<3)continue;
+                pairs.add(Map.of(foot,Blocks.RED_BED.defaultBlockState().setValue(BedBlock.PART,BedPart.FOOT).setValue(BedBlock.FACING,direction),
+                        head,Blocks.RED_BED.defaultBlockState().setValue(BedBlock.PART,BedPart.HEAD).setValue(BedBlock.FACING,direction)));
+            }
+            outer:for(int a=0;a<pairs.size();a++)for(int b=a+1;b<pairs.size();b++){
+                var second=pairs.get(b);
+                if(pairs.get(a).keySet().stream().anyMatch(p->second.keySet().stream().anyMatch(q->p.distManhattan(q)<2)))continue;
+                var blocks=new LinkedHashMap<>(pairs.get(a));blocks.putAll(pairs.get(b));arrangements.add(blocks);if(arrangements.size()==32)break outer;
+            }
+        }else{
+            var separated=new ArrayList<BlockPos>();for(var at:cells)if(separated.stream().allMatch(old->old.distManhattan(at)>=3))separated.add(at);
+            outer:for(int a=0;a<separated.size();a++)for(int b=a+1;b<separated.size();b++){
+                if(kind==FacilityKind.POLICE){arrangements.add(Map.of(separated.get(a),Blocks.LECTERN.defaultBlockState(),separated.get(b),Blocks.BELL.defaultBlockState()));if(arrangements.size()==32)break outer;}
+                else for(int c=b+1;c<separated.size();c++){
+                    arrangements.add(Map.of(separated.get(a),Blocks.CRAFTING_TABLE.defaultBlockState(),separated.get(b),Blocks.FURNACE.defaultBlockState(),separated.get(c),Blocks.ANVIL.defaultBlockState()));
+                    if(arrangements.size()==32)break outer;
+                }
+            }
+        }
+        for(var blocks:arrangements){
+            var before=new LinkedHashMap<BlockPos,BlockState>();
+            for(var entry:blocks.entrySet()){
+                require(level.getBlockState(entry.getKey()).isAir()&&level.getBlockEntity(entry.getKey())==null,"Furniture fixture may replace only empty native cells");
+                before.put(entry.getKey(),level.getBlockState(entry.getKey()));level.setBlock(entry.getKey(),entry.getValue(),2);
+            }
+            var endpoint=observe(cp,kind);if(endpoint!=null)return new Furnished(endpoint,Map.copyOf(before),Map.copyOf(blocks));
+            before.forEach((at,state)->level.setBlock(at,state,2));
+        }
+        return null;
+    }
+    private NativeStorefrontEndpoint observe(ChunkPos cp,FacilityKind kind){return switch(kind){
+        case HOUSE->NativeStorefrontObservation.observeHome(level,cp.x,cp.z).orElse(null);
+        case POLICE->NativeStorefrontObservation.observePolice(level,cp.x,cp.z).orElse(null);
+        case WORKSHOP->NativeStorefrontObservation.observeWorkshop(level,cp.x,cp.z).orElse(null);
+        default->throw new IllegalArgumentException("Unsupported population proof premises");
+    };}
+    private boolean emptyRoom(BlockPos at){
+        var floor=level.getBlockState(at.below());
+        if(!level.getBlockState(at).isAir()||!level.getBlockState(at.above()).isAir()||floor.hasBlockEntity()||!floor.getFluidState().isEmpty()||!floor.isCollisionShapeFullBlock(level,at.below()))return false;
+        for(int dy=2;dy<=8;dy++){var roof=level.getBlockState(at.above(dy));if(!roof.hasBlockEntity()&&roof.getFluidState().isEmpty()&&roof.isCollisionShapeFullBlock(level,at.above(dy)))return true;}return false;
+    }
+    private static boolean inside(ChunkPos cp,BlockPos at){return at.getX()>>4==cp.x&&at.getZ()>>4==cp.z;}
+    private void register()throws Exception{
+        var owner=server.createCommandSourceStack().withPermission(4);var commands=server.getCommands().getDispatcher();
+        require(city().properties().isEmpty()&&city().civilians().isEmpty()&&city().totalGold()==0,"Fresh original CityLife owner was already populated");
+        require(!NativeStorefrontRegistration.registerHome(owner.withPermission(2),home.chunkX(),home.chunkZ()).ok(),"Permission two founded an original household");
+        require(commands.execute("nativebuilding register-home "+home.chunkX()+" "+home.chunkZ(),owner)==1,"Original native home registration failed");
+        require(city().nativeHomeFounded(home.facilityId())&&city().households().size()==1&&city().civilians().size()==2
+                &&city().civilians().stream().allMatch(c->c.gold()==200&&c.location().equals(home.facilityId())&&c.workplace().isEmpty()&&c.position()==null&&level.getEntity(c.id())==null),"Home founding did not retain exactly two original unmaterialized adults and funded grants");
+        require(city().civilians().stream().allMatch(c->c.job()==CityLifeState.Job.CLERK),"This original household includes a student; the declared two-worker scene cannot substitute or reclassify that resident");
+        commands.execute("time set 1000",owner);commands.execute("gamerule doDaylightCycle false",owner);commands.execute("gamerule doMobSpawning false",owner);
+        require(commands.execute("nativebuilding register-police "+police.chunkX()+" "+police.chunkZ(),owner)==1
+                &&commands.execute("nativestorefront register-workshop "+workshop.chunkX()+" "+workshop.chunkZ(),owner)==1,"Original civic/employer registrations failed");
+        require(city().business(police.facilityId()).job()==CityLifeState.Job.POLICE&&city().business(workshop.facilityId()).job()==CityLifeState.Job.ENGINEER
+                &&city().businesses().stream().allMatch(b->b.employees().isEmpty()&&b.totalWages()==0),"Fixture assigned original jobs or paid wages before normal lifecycle ticks");
+        infrastructure=InfrastructureServer.planFor(level).orElseThrow().fingerprint();rootHash=hash(world().resolve("data/"+InfrastructureSavedData.NAME+".dat"));registryHash=hash(world().resolve("data/"+NativeStorefrontSavedData.NAME+".dat"));
+        String before=CityLifeCodec.encode(city());var receipt=registry();
+        require(receipt.getInt("schema")==3,"Nonretail uses did not retain their explicit physical schema");
+        for(var endpoint:List.of(home,police,workshop)){
+            String command=endpoint==home?"nativebuilding register-home":endpoint==police?"nativebuilding register-police":"nativestorefront register-workshop";
+            require(commands.execute(command+" "+endpoint.chunkX()+" "+endpoint.chunkZ(),owner)==1,"Original premise replay failed");
+        }
+        require(before.equals(CityLifeCodec.encode(city()))&&receipt.equals(registry()),"Original premise replay refilled a household, account or stock");
+        var bed=((NativeBuildingUse.Home)home.use()).beds().getFirst().head().position();var bedState=level.getBlockState(bed);
+        try{level.setBlock(bed,Blocks.AIR.defaultBlockState(),2);require(!InfrastructureServer.isReady(level,home.facilityId()),"Incomplete original bed retained native-home readiness");}
+        finally{level.setBlock(bed,bedState,2);}
+        var lectern=((NativeBuildingUse.Police)police.use()).lectern().position();var lecternState=level.getBlockState(lectern);
+        try{level.setBlock(lectern,Blocks.AIR.defaultBlockState(),2);require(!InfrastructureServer.isReady(level,police.facilityId()),"Missing original civic equipment retained police readiness");}
+        finally{level.setBlock(lectern,lecternState,2);}
+        require(before.equals(CityLifeCodec.encode(city()))&&receipt.equals(registry())&&List.of(home,police,workshop).stream().allMatch(e->InfrastructureServer.isReady(level,e.facilityId())),"Exact fixture restoration changed original owners or failed physical readiness");
+        for(var person:city().civilians())walks.put(person.id(),new Walk(person.id()));
+        checks.addAll(List.of("actual_permission_four_home_civic_and_workshop_commands","permission_two_denied","exactly_one_original_household_and_two_funded_adults",
+                "original_civic_and_workshop_accounts_without_assigned_employees","original_registration_replay_did_not_refill","missing_bed_or_civic_station_held_readiness","exact_restore_retained_original_owners"));
+        conserve();progress();
+    }
+    private void observePremises(){
+        for(var endpoint:List.of(home,police,workshop)){
+            var at=endpoint.connector().stream().skip(2).findFirst().orElse(endpoint.connector().getFirst());
+            var observer=new Observer(observers.size());observer.login(new BlockPos(at.x(),Math.floorDiv(at.surface16()+15,16),at.z()));observers.add(observer);
+        }
+    }
+    private void observeWalks(){
+        var rows=JSON.fromJson(CityLifeCodec.encode(city()),JsonObject.class).getAsJsonArray("civilians");
+        for(var walk:walks.values()){
+            var person=city().civilian(walk.person);require(person!=null&&person.home().equals(home.facilityId())&&person.trip()==null,"Original resident identity/home changed or native passenger ticket was admitted");
+            var row=java.util.stream.StreamSupport.stream(rows.spliterator(),false).map(JsonElement::getAsJsonObject).filter(r->r.get("id").getAsString().equals(person.id().toString())).findFirst().orElseThrow();
+            long paid=row.get("lastPaidCycle").getAsLong();var actual=level.getEntity(person.id());
+            if(actual==null){require(walk.marker==null&&paid==walk.previousPaid,"Original walking body disappeared or offscreen work paid a resident");continue;}
+            require(actual instanceof Villager&&actual.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG),"Actual resident body is not the original CityLife publication");
+            var body=(Villager)actual;
+            if(walk.marker==null){
+                if(phase.equals("fresh"))require(home.footprint().contains(body.getBlockX(),body.getBlockZ())||body.distanceToSqr(Vec3.atBottomCenterOf(home.door()))<=16,"Original resident first appeared away from its home");
+                else require(walk.restorePosition!=null&&body.position().distanceTo(walk.restorePosition)<1.5,"Cold original person appeared away from the exact saved actual position");
+                require(!body.getPersistentData().hasUUID(WITNESS),"Unexpected previous diagnostic body witness");walk.marker=UUID.randomUUID();body.getPersistentData().putUUID(WITNESS,walk.marker);
+                walk.first=body.position();walk.firstTick=level.getGameTime();
+            }else require(body.getPersistentData().hasUUID(WITNESS)&&walk.marker.equals(body.getPersistentData().getUUID(WITNESS)),"Original worker body was silently replaced");
+            if(walk.last!=null){double moved=body.position().distanceTo(walk.last);require(moved<3,"Original local worker jumped instead of navigating: "+moved);walk.distance+=moved;}
+            walk.last=body.position();walk.workplace=person.workplace();walk.job=person.job().name();
+            if(walk.previousPaid>=0)require(paid==walk.previousPaid,"Cold original employee replayed its already-paid cycle");
+            if(!person.destination().isEmpty()){
+                walk.pending=true;require(paid==-1&&person.location().equals(home.facilityId()),"Pending original commute received a wage or advanced its saved location");
+            }
+            if(level.getGameTime()%20==0&&walk.samples.size()<128){
+                var sample=new LinkedHashMap<String,Object>();sample.put("tick",level.getGameTime());sample.put("position",point(body.position()));
+                sample.put("location",person.location());sample.put("destination",person.destination());sample.put("routine",person.routine().name());sample.put("paid_cycle",paid);
+                sample.put("walk_target",body.getBrain().getMemory(MemoryModuleType.WALK_TARGET).map(target->
+                        Map.of("position",point(target.getTarget().currentBlockPosition()),"speed",target.getSpeedModifier(),"close_enough",target.getCloseEnoughDist())).orElse(Map.of()));
+                sample.put("potential_job_site",body.getBrain().getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).map(Object::toString).orElse(""));
+                sample.put("job_site",body.getBrain().getMemory(MemoryModuleType.JOB_SITE).map(Object::toString).orElse(""));
+                var path=body.getNavigation().getPath();sample.put("native_path_target",path==null?null:point(path.getTarget()));sample.put("navigation_done",body.getNavigation().isDone());
+                sample.put("no_ai",body.isNoAi());sample.put("health",body.getHealth());walk.samples.add(sample);
+            }
+            if(paid>=0&&!walk.paid){
+                var employer=InfrastructureServer.facility(level,person.workplace()).orElseThrow();
+                require(walk.pending&&walk.distance>(phase.equals("fresh")?3:1)&&person.destination().isEmpty()&&person.location().equals(person.workplace())&&person.routine()==CityLifeState.Routine.WORKING
+                        &&InfrastructureServer.isReady(level,employer.id())&&(body.distanceToSqr(Vec3.atBottomCenterOf(employer.entrance()))<=1.4*1.4
+                        ||employer.footprint().contains(body.getBlockX(),body.getBlockZ())&&body.getY()>=employer.minimumY()&&body.getY()<=employer.maximumY())
+                        &&city().business(person.workplace()).employees().contains(person.id())&&city().business(person.workplace()).totalWages()>0,"Original salary lacks the same body's observed local walk and workplace arrival");
+                walk.paid=true;walk.paidTick=level.getGameTime();
+            }
+        }
+        conserve();
+    }
+    private void reopened()throws Exception{
+        require(rootHash.equals(hash(world().resolve("data/"+InfrastructureSavedData.NAME+".dat")))&&registryHash.equals(hash(world().resolve("data/"+NativeStorefrontSavedData.NAME+".dat"))),"Cold original physical receipts changed");
+        require(List.of(home,police,workshop).stream().allMatch(e->NativeStorefrontObservation.matches(level,e)&&InfrastructureServer.isReady(level,e.facilityId())),"Cold generated premises/furniture did not regain exact loaded readiness");
+        for(var walk:walks.values()){
+            var person=city().civilian(walk.person);
+            require(person!=null&&person.workplace().equals(walk.workplace)&&person.job().name().equals(walk.job),"Cold process changed original employment");
+        }
+        require(city().civilians().size()==2&&city().households().size()==1&&city().nativeHomeFounded(home.facilityId()),"Cold lifecycle refounded the original household");
+        var old=CityLifeCodec.decode(stopped.get("city_json").getAsString());
+        for(var business:city().businesses())require(business.totalWages()==old.business(business.facility()).totalWages(),"Cold same-cycle restore replayed already-paid wages");
+        conserve();checks.addAll(List.of("cold_original_employment_and_household_membership_retained",
+                "cold_same_cycle_replayed_no_wages","cold_exact_home_civic_and_workshop_readiness"));
+    }
+    private void conserve(){require(city().totalGold()+city().externalOutflow()-city().externalInflow()==city().initialCapital(),"Original city money conservation failed");}
+    private CityLifeState city(){return SocietyServices.state(server).cityLife();}
+    private Set<Long> forced(){var result=new HashSet<Long>();level.getForcedChunks().forEach((long value)->result.add(value));return result;}
+    private CompoundTag registry(){return PrimarySavedDataCheckpoint.read(world().resolve("data/"+NativeStorefrontSavedData.NAME+".dat"),4*1024*1024).orElseThrow();}
+    private List<Map<String,Object>> walkRows(){return walks.values().stream().map(w->{var row=new LinkedHashMap<String,Object>();row.put("person",w.person.toString());row.put("body_witness",w.marker==null?null:w.marker.toString());
+        row.put("workplace",w.workplace);row.put("job",w.job);row.put("first_position",w.first==null?null:point(w.first));row.put("last_position",w.last==null?null:point(w.last));
+        row.put("actual_distance",w.distance);row.put("pending_observed",w.pending);row.put("paid",w.paid);row.put("first_tick",w.firstTick);row.put("paid_tick",w.paidTick);row.put("samples",w.samples);return (Map<String,Object>)row;}).toList();}
+    private void progress(){
+        lastProgress=System.nanoTime();
+        try{Files.writeString(directory.resolve("population-progress.json"),JSON.toJson(Map.of("phase",phase,"source",source,"stage",stage,"chunks_loaded",cursor,"chunks_declared",chunks.size(),"metadata",inventory,"walks",walkRows()))+"\n");}
+        catch(Exception failure){throw new IllegalStateException("Cannot preserve native population progress",failure);}
+    }
+    private final class Observer {
+        final ServerPlayer player;final Connection connection;final EmbeddedChannel channel;final CommonListenerCookie cookie;
+        Observer(int slot){
+            var profile=new GameProfile(UUID.nameUUIDFromBytes(("native-population-observer/"+slot).getBytes(StandardCharsets.UTF_8)),"HG_Population"+slot);
+            var initial=CommonListenerCookie.createInitial(profile,false);cookie=new CommonListenerCookie(profile,0,initial.clientInformation(),false,ConnectionType.NEOFORGE);
+            player=new ServerPlayer(server,level,profile,cookie.clientInformation());connection=new Connection(PacketFlow.SERVERBOUND);channel=new EmbeddedChannel(connection);
+            NetworkRegistry.configureMockConnection(connection);player.connection=new ServerGamePacketListenerImpl(server,connection,player,cookie);
+        }
+        void login(BlockPos at){server.getPlayerList().placeNewPlayer(connection,player,cookie);player.setGameMode(GameType.SURVIVAL);player.teleportTo(level,at.getX()+.5,at.getY(),at.getZ()+.5,0,0);acknowledge();
+            require(!player.isCreative()&&!player.isSpectator()&&server.getPlayerList().getPlayer(player.getUUID())==player,"Native population observer did not use ordinary survival-player login");}
+        void acknowledge(){channel.runPendingTasks();channel.checkException();Object packet;while((packet=channel.readOutbound())!=null){try{
+            if(packet instanceof ClientboundPlayerPositionPacket move)player.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(move.getId()));
+            else if(packet instanceof ClientboundKeepAlivePacket keep)player.connection.handleKeepAlive(new ServerboundKeepAlivePacket(keep.getId()));
+        }finally{ReferenceCountUtil.release(packet);}}}
+    }
+    private void finish(Throwable failure){
+        if(finished)return;finished=true;passed=failure==null;
+        try{
+            var report=new LinkedHashMap<String,Object>();report.put("schema",1);report.put("status",passed?"passed":"failed");report.put("phase",phase);report.put("source",source);report.put("session",session);report.put("process_id",ProcessHandle.current().pid());report.put("observed_utc",Instant.now().toString());
+            report.put("fixture","declared_beds_civic_stations_and_workstations_in_original_native_interiors; original_residents_and_normal_lifecycle; survival_observers; morning_solar_scene");
+            report.put("infrastructure",infrastructure);report.put("infrastructure_primary_sha256",rootHash);report.put("registry_primary_sha256",registryHash);
+            report.put("home_id",home==null?null:home.facilityId());report.put("police_id",police==null?null:police.facilityId());report.put("workshop_id",workshop==null?null:workshop.facilityId());
+            report.put("chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());report.put("native_metadata",inventory);report.put("declared_furniture",fixtures);report.put("checks",checks);report.put("walks",walkRows());
+            if(server!=null){report.put("city_json",CityLifeCodec.encode(city()));report.put("initial_capital",city().initialCapital());report.put("total_gold",city().totalGold());}
+            if(failure!=null)report.put("failure",failure.toString());Files.writeString(directory.resolve("population-"+phase+".json"),JSON.toJson(report)+"\n");
+            if(passed)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_POPULATION_PASSED phase={} checks={}",phase,checks);
+            else com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_POPULATION_FAILED",failure);
+        }catch(Exception error){throw new IllegalStateException("Cannot preserve native population result",error);}finally{server.halt(false);}
+    }
+    private void stopped(ServerStoppedEvent event){
+        if(event.getServer()!=server||!finished)return;
+        try{
+            var restored=SocietyServicesStorage.readPrimaryCity(world().resolve("data/hunter_society.dat")).orElseThrow();var owners=new TreeMap<String,String>();
+            var original=directory.resolve("population-original-owners/"+phase);Files.createDirectories(original);
+            for(String name:List.of(CityProviderServer.CHECKPOINT,InfrastructureSavedData.NAME,NativeStorefrontSavedData.NAME,"hunter_society")){
+                var path=world().resolve("data/"+name+".dat");if(!Files.isRegularFile(path)){require(!passed,"Missing original population owner "+name);continue;}Files.copy(path,original.resolve(name+".dat"));owners.put(name,hash(path));
+            }
+            var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("status",passed?"passed":"failed");result.put("source",source);result.put("session",session);result.put("process_id",ProcessHandle.current().pid());result.put("city_json",CityLifeCodec.encode(restored));result.put("owners_sha256",owners);result.put("report_sha256",hash(directory.resolve("population-"+phase+".json")));
+            Files.writeString(directory.resolve("population-"+phase+"-stopped.json"),JSON.toJson(result)+"\n");
+        }catch(Exception error){throw new IllegalStateException("Cannot retain original stopped population owners",error);}
+    }
+    private static List<Integer> point(BlockPos point){return List.of(point.getX(),point.getY(),point.getZ());}
+    private static List<Double> point(Vec3 point){return List.of(point.x,point.y,point.z);}
+    private static JsonObject read(Path path)throws Exception{require(Files.isRegularFile(path)&&Files.size(path)<8*1024*1024,"Missing bounded population phase report");return JSON.fromJson(Files.readString(path),JsonObject.class);}
+    private Path world(){return server.getWorldPath(LevelResource.ROOT);}
+    private static String hash(Path path)throws Exception{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path)));}
+}

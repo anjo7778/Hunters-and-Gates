@@ -390,6 +390,16 @@ public final class CityLifeState {
             return false;
         }
         if (properties.size() >= MAX_PROPERTIES) return false;
+        boolean nativeHome="HOUSE".equals(kind)&&nativeHomeId(id);
+        // A separately observed two-bed native home admits the same one
+        // original household as a founded legacy house. Refuse before any
+        // property, treasury or person mutation if that whole founding cannot
+        // fit or its two original grants cannot be funded. Existing entries
+        // return above, so commissioning replay never restores spent grants
+        // or replaces missing original residents.
+        if(nativeHome&&(infrastructureFingerprint.isEmpty()||changes==Long.MAX_VALUE
+                ||households.size()>=MAX_HOUSEHOLDS||civilians.size()>MAX_CIVILIANS-2
+                ||publicFunds.containsKey(country)&&publicBalance(country)<400))return false;
         Property property = new Property(id, kind, address, country, city, price(kind), rent(kind));
         if (!publicFunds.containsKey(country)) {
             publicFunds.put(country, 1_000_000L); initialCapital = Math.addExact(initialCapital, 1_000_000L);
@@ -407,7 +417,7 @@ public final class CityLifeState {
             property.equipment.addAll(Set.of(Equipment.GRAVITY,Equipment.ENDURANCE,Equipment.POWER_TEST));
             if(city==0)property.equipment.addAll(Set.of(Equipment.SIMULATION,Equipment.LABORATORY));
         }
-        int units=kind.equals("APARTMENT")?12:kind.equals("HOUSE")&&id.endsWith("/1")?1:0;
+        int units=kind.equals("APARTMENT")?12:kind.equals("HOUSE")&&(id.endsWith("/1")||nativeHome)?1:0;
         for(int unit=0;unit<units&&households.size()<MAX_HOUSEHOLDS&&civilians.size()<=MAX_CIVILIANS-2;unit++){
             UUID householdId = identity("household:" + id+":"+unit);
             List<UUID> members = new ArrayList<>();
@@ -424,6 +434,21 @@ public final class CityLifeState {
             property.listed = false;property.guests.addAll(members);
         }
         changed(); return true;
+    }
+
+    private static boolean nativeHomeId(String id){return id!=null&&id.matches("native-building/[a-f0-9]{64}");}
+    /** Registration/readback checks the original founding membership, not
+     * today's jobs, health or wealth. This read cannot refill grants, invent
+     * residents, import a native shopkeeper or materialize an entity. */
+    public boolean nativeHomeFounded(String facility){
+        if(!nativeHomeId(facility))return false;
+        var property=properties.get(facility);if(property==null||!property.kind.equals("HOUSE"))return false;
+        var householdId=identity("household:"+facility+":0");var household=households.get(householdId);
+        var expected=List.of(identity("civilian:"+facility+":0:0"),identity("civilian:"+facility+":0:1"));
+        return household!=null&&household.home().equals(facility)&&household.members().equals(expected)
+                &&expected.stream().allMatch(id->{var person=civilians.get(id);return person!=null
+                    &&person.household.equals(householdId)&&person.home.equals(facility)
+                    &&person.country==property.country&&person.city==property.city;});
     }
 
     public boolean spendCivilian(UUID id, long amount) {
@@ -538,8 +563,8 @@ public final class CityLifeState {
         if(person==null||business==null||property==null||infrastructureFingerprint.isEmpty()
                 ||!business.employees.contains(id)||!facility.equals(person.workplace)||!facility.equals(person.location)
                 ||person.country!=property.country||person.city!=property.city||business.country!=property.country
-                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
-                ||!Set.of(Job.CLERK,Job.COOK).contains(person.job)||person.job!=business.job
+                ||!(Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)&&Set.of(Job.CLERK,Job.COOK).contains(person.job)
+                    ||property.kind.equals("WORKSHOP")&&person.job==Job.ENGINEER)||person.job!=business.job
                 ||person.health<16||person.recoveryUntil>=0||person.trip!=null||!person.destination.isEmpty()
                 ||person.routine!=Routine.WORKING||person.lastPaidCycle<0||person.position==null
                 ||property.locked||property.listed||property.renter!=null

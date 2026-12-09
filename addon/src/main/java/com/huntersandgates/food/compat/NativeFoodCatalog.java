@@ -38,16 +38,18 @@ import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 
 /**
  * Discovers actual registered foods and paid production plans from the native recipe manager.
- * The original factory also admits exact native paper and book recipes for regional shop supply.
+ * The original factory also admits exact native paper, book and bamboo-stick recipes for regional supply.
  * No items are granted here. Failed tags, component-bearing ingredients and unsupported workstations
  * stay explicitly unavailable instead of being replaced with guessed ingredients.
  */
 public final class NativeFoodCatalog {
     private NativeFoodCatalog() {}
     private static final Set<String> PET_FOOD = Set.of("dog_food", "cat_food", "horse_feed", "horse_fodder");
-    private static final Map<String,Map<String,Integer>> REGIONAL_FACTORY_INPUTS = Map.of(
-            "minecraft:paper", Map.of("minecraft:sugar_cane", 3),
-            "minecraft:book", Map.of("minecraft:paper", 3, "minecraft:leather", 1));
+    private record FactoryContract(Map<String,Integer> inputs,Map<String,Integer> outputs) {}
+    private static final Map<String,FactoryContract> REGIONAL_FACTORY = Map.of(
+            "minecraft:paper", new FactoryContract(Map.of("minecraft:sugar_cane", 3),Map.of("minecraft:paper",3)),
+            "minecraft:book", new FactoryContract(Map.of("minecraft:paper", 3, "minecraft:leather", 1),Map.of("minecraft:book",1)),
+            "minecraft:stick_from_bamboo_item", new FactoryContract(Map.of("minecraft:bamboo",2),Map.of("minecraft:stick",1)));
     private static final Set<String> SIMPLE_FARM_TYPES = Set.of("farm_and_charm:stove", "farm_and_charm:pot_cooking",
             "farm_and_charm:crafting_bowl", "farm_and_charm:mincer");
     private static final Set<FoodEconomy.BusinessKind> KITCHENS = Set.of(FoodEconomy.BusinessKind.FOOD_FACTORY,
@@ -137,7 +139,7 @@ public final class NativeFoodCatalog {
                 possible.put(holder.id().toString(), plan(level, holder, compatibility));
             } catch (Unavailable unavailable) {
                 if (safeToEat(preview) || !holder.id().getNamespace().equals("minecraft")
-                        || REGIONAL_FACTORY_INPUTS.containsKey(holder.id().toString()))
+                        || REGIONAL_FACTORY.containsKey(holder.id().toString()))
                     rejected.add(new Rejection(holder.id().toString(), type, unavailable.getMessage()));
             }
         }
@@ -158,7 +160,7 @@ public final class NativeFoodCatalog {
         // cane and leather. These two industrial outputs are not edible and
         // would otherwise never be reached by the meal graph. Each actual
         // native recipe is qualified below; unrelated crafts stay excluded.
-        REGIONAL_FACTORY_INPUTS.keySet().stream().sorted().filter(possible::containsKey).forEach(selected::add);
+        REGIONAL_FACTORY.keySet().stream().sorted().filter(possible::containsKey).forEach(selected::add);
         for (String id : selected) {
             Planned plan = possible.get(id); plans.add(plan.recipe());
             alternatives.put(id, plan.alternatives());
@@ -244,7 +246,7 @@ public final class NativeFoodCatalog {
     public static FoodSupplyGraph.Result supplyProof(ServerLevel level, Inspection inspection) {
         var sources = new LinkedHashMap<String,String>();
         for (String id : List.of("wheat", "wheat_seeds", "carrot", "potato", "beetroot", "beetroot_seeds",
-                "sugar_cane", "cocoa_beans", "pumpkin", "pumpkin_seeds", "beef", "leather", "porkchop", "chicken", "egg", "cod", "salmon", "kelp"))
+                "sugar_cane", "bamboo", "cocoa_beans", "pumpkin", "pumpkin_seeds", "beef", "leather", "porkchop", "chicken", "egg", "cod", "salmon", "kelp"))
             sources.put("minecraft:" + id, "physical district production: minecraft:" + id);
         // Exactly the finite 24 optional plots commissioned across farm/greenhouse/agricultural center.
         for (NativeCropCatalog.CropSource crop : NativeCropCatalog.sources(level).stream().limit(24).toList())
@@ -380,11 +382,12 @@ public final class NativeFoodCatalog {
         }
         if (inputCounts.isEmpty()) throw new Unavailable("Empty inputs cannot produce food");
         String regional = holder.id().toString();
-        boolean factory = REGIONAL_FACTORY_INPUTS.containsKey(regional);
+        var factoryContract = REGIONAL_FACTORY.get(regional);
+        boolean factory = factoryContract != null;
         if (factory && (!(recipe instanceof CraftingRecipe)
-                || !inputCounts.equals(REGIONAL_FACTORY_INPUTS.get(regional))
-                || !outputCounts.equals(Map.of(regional, regional.equals("minecraft:paper") ? 3 : 1))))
-            throw new Unavailable("Regional factory supply requires its exact native paper or book workbench recipe");
+                || !inputCounts.equals(factoryContract.inputs())
+                || !outputCounts.equals(factoryContract.outputs())))
+            throw new Unavailable("Regional factory supply requires its exact native paper, book or bamboo-stick workbench recipe");
         var plan = new FoodCatalog.Recipe(holder.id().toString(),
                 factory ? Set.of(FoodEconomy.BusinessKind.FOOD_FACTORY) : KITCHENS, inputCounts, outputCounts,
                 Math.clamp(duration, 20, 240_000),

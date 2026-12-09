@@ -63,6 +63,20 @@ final class RegionalShipmentTest {
     }
     private static JsonObject cargo(JsonObject json){return json.getAsJsonObject("shipments").getAsJsonObject("shipment:1").getAsJsonObject("regional");}
 
+    @Test void aSaveRetryMayPersistOnlyTheRetainedNextPhysicalStep(){
+        var f=fixture();var initial=current(f);
+        var first=initial.with(TO_ORIGIN,TO_TERMINAL,null,null);
+        var docked=first.with(AT_ORIGIN,AT_TERMINAL,null,null);
+        assertTrue(FoodEconomy.regionalFollows(initial,first));
+        assertTrue(FoodEconomy.regionalFollows(first,docked));
+        assertFalse(FoodEconomy.regionalFollows(first,initial),"A newer primary must not be replaced by rolled-back live custody");
+        assertFalse(FoodEconomy.regionalFollows(initial,docked),"A failed save cannot conceal multiple unverified handoffs");
+        var other=new RegionalShipment(first.manifest(),first.route(),first.driver(),new UUID(0,999),first.phase(),first.driverLeg(),null,null);
+        assertFalse(FoodEconomy.regionalFollows(initial,other),"A changed receiver is a conflict, not an unsaved forward step");
+        assertFalse(FoodEconomy.regionalFollows(null,first));
+        assertEquals(initial,current(f),"Checking primary/save ordering never mutates the live cargo");
+    }
+
     @Test void bookingAndLoadedCargoAreDifferentDurablePhases(){
         var f=fixture();var before=f.food.toJson();
         f.food.tick(10_000,128,FoodEconomy.UNLOADED);

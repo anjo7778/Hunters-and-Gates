@@ -121,7 +121,14 @@ public final class FoodProductionSites {
                 for (int y = 2; y >= 1; y--) if (level.getBlockState(base.above(y)).is(Blocks.SUGAR_CANE)) tops.add(base.above(y));
             int needed = Math.max(1, recipe.outputs().getOrDefault("minecraft:sugar_cane", 0) - recipe.inputs().getOrDefault("minecraft:sugar_cane", 0));
             if (tops.size() < needed) return false;
-            tops.stream().limit(needed).forEach(pos -> mutations.add(() -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2)));
+            var consumed=tops.stream().limit(needed).toList();
+            if(!FoodBlockCheckpoint.available(level,consumed))return false;
+            var expected=new java.util.LinkedHashMap<BlockPos,BlockState>();
+            for(var pos:consumed){
+                if(!level.setBlock(pos,Blocks.AIR.defaultBlockState(),2))return false;
+                expected.put(pos,Blocks.AIR.defaultBlockState());
+            }
+            return FoodBlockCheckpoint.blocks(level,expected);
         } else if (id.equals("huntersgates:food_cocoa")) {
             BlockPos mature = site.cropPlots().stream().filter(p -> level.getBlockState(p).is(Blocks.COCOA)
                     && level.getBlockState(p).getValue(CocoaBlock.AGE) == 2).findFirst().orElse(null);

@@ -34,6 +34,12 @@ public interface CityGenerationProvider {
     default boolean nativeParkingLot(Lot lot) { return false; }
     /** Typed, separately admitted ground-floor retail capability. */
     default boolean nativeStorefrontLot(Lot lot) { return false; }
+    /** Typed native residence candidate. This metadata grants no household,
+     * beds, usable doorway or property; the original owners prove those. */
+    default boolean nativeHomeLot(Lot lot) { return false; }
+    /** Typed government premises eligible for an explicit civic-use check.
+     * This is not evidence of a generated police station or assigned staff. */
+    default boolean nativeGovernmentLot(Lot lot) { return false; }
     default Predicate<BlockState> nativeParkingAccessMaterials(ServerLevel level,boolean parkingLot) {
         return state->false;
     }

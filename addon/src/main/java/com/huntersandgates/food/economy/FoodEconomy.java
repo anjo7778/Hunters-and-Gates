@@ -400,7 +400,7 @@ public final class FoodEconomy {
     public boolean attachRegionalShipment(CitySupplyManifest manifest,RegionalSupplyRoute route,UUID receiver){
         if(manifest==null||route==null||receiver==null||!route.equals(regionalRoutes.get(route.key()))||!route.accepts(manifest))return false;
         var s=shipments.get(manifest.shipmentId());
-        if(s==null||!manifest.equals(s.citySupply)||s.status!=ShipmentStatus.WAITING_FOR_PICKUP)return false;
+        if(s==null||!manifest.equals(s.citySupply)||s.status!=ShipmentStatus.WAITING_FOR_PICKUP||receiver.equals(s.courier))return false;
         if(s.regional!=null)return s.regional.route().equals(route)&&s.regional.receiver().equals(receiver);
         if(regionalShipments().stream().anyMatch(r->r.receiver().equals(receiver)||r.manifest().destination().equals(manifest.destination())))return false;
         s.regional=new RegionalShipment(manifest,route,s.courier,receiver,RegionalShipment.CargoPhase.TO_ORIGIN,
@@ -410,14 +410,19 @@ public final class FoodEconomy {
      * WorkGate cannot advance regional custody. Cross-owner saved evidence is
      * still mandatory in the native adapter before it invokes this method. */
     public boolean advanceRegionalShipment(RegionalShipment expected,RegionalShipment next){
-        if(expected==null||next==null||!expected.manifest().equals(next.manifest())||!expected.route().equals(next.route())
-                ||!expected.driver().equals(next.driver())||!expected.receiver().equals(next.receiver()))return false;
+        if(!regionalFollows(expected,next))return false;
         var s=shipments.get(expected.manifest().shipmentId());
-        if(s==null||!expected.equals(s.regional)||!regionalTransition(expected,next))return false;
+        if(s==null||!expected.equals(s.regional))return false;
         s.regional=next;
         if(next.ready()){s.status=ShipmentStatus.WAITING_FOR_CITY_RECEIPT;s.dueAt=now;}
         else if(next.phase()!=RegionalShipment.CargoPhase.TO_ORIGIN){s.status=ShipmentStatus.WAITING_FOR_ARRIVAL;s.dueAt=now;}
         return true;
+    }
+    /** A failed single-owner save may retry one retained forward mutation;
+     * a primary with newer or conflicting custody must never be overwritten. */
+    public static boolean regionalFollows(RegionalShipment before,RegionalShipment after){
+        return before!=null&&after!=null&&before.manifest().equals(after.manifest())&&before.route().equals(after.route())
+                &&before.driver().equals(after.driver())&&before.receiver().equals(after.receiver())&&regionalTransition(before,after);
     }
     private static boolean regionalTransition(RegionalShipment before,RegionalShipment after){
         if(before.equals(after))return true;
@@ -890,7 +895,7 @@ public final class FoodEconomy {
         if(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER)
             rotatedTargets(result,foods.values().stream().filter(f->f.edible()&&!f.safeMonsterIngredient())
                     .map(FoodCatalog.Food::id).sorted().toList(),24,16);
-        for(String item:List.of("minecraft:paper","minecraft:book")){
+        for(String item:List.of("minecraft:paper","minecraft:book","minecraft:stick")){
             boolean supplied=itemAvailable(item)&&recipes.values().stream().anyMatch(r->recipeAvailable(r)
                     &&r.outputs().getOrDefault(item,0)>r.inputs().getOrDefault(item,0));
             if(supplied&&(b.kind==BusinessKind.WAREHOUSE||b.kind==BusinessKind.AGRICULTURAL_CENTER))result.put(item,16);

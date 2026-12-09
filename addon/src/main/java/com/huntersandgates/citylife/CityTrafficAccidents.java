@@ -19,6 +19,27 @@ import net.minecraft.world.phys.Vec3;
 public final class CityTrafficAccidents {
     private CityTrafficAccidents() {}
 
+    /** Strict native freight dispatch evidence after the original road owner
+     * stopped and detached the cancelled ticket. Empty public cars alone are
+     * insufficient: the original Food owner must independently retain the
+     * same saved regional cargo/incident/generation custody. */
+    static boolean nativeRegionalCargoStopped(ServerLevel level,CityLifeState state,Incident incident){
+        if(!NativeRoadsidePolice.unassigned(state,incident))return false;
+        var id=NativeRoadsidePolice.vehicle(incident);var transport=TransportService.state(level.getServer());
+        var vehicle=transport==null?null:transport.vehicle(id);
+        if(vehicle==null||vehicle.owner().kind()!=TransportState.ActorKind.PUBLIC||vehicle.renter()!=null
+                ||vehicle.trip()!=null||vehicle.status()!=TransportState.VehicleStatus.PARKED||!transport.passengers(id).isEmpty()
+                ||!(level.getEntity(vehicle.entityId()) instanceof AutomobileEntity body)||!body.isAlive()||body.isRemoved()
+                ||!body.getPassengers().isEmpty()||body.isPassenger()||Math.abs(body.getHSpeed())>.02
+                ||body.getDeltaMovement().horizontalDistanceSqr()>.0004
+                ||!body.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                ||!id.equals(body.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                ||!body.getPersistentData().hasUUID(CityDisasterService.ACCIDENT)
+                ||!incident.id.equals(body.getPersistentData().getUUID(CityDisasterService.ACCIDENT)))return false;
+        long generation=body.getPersistentData().getLong("huntersgates_generation");
+        return generation>0&&com.huntersandgates.food.NativeRegionalFoodFreight.hasRecoveryCustody(level,id,incident.id,generation);
+    }
+
     public static void observed(Entity raw, double measuredSpeed) {
         if (!(raw instanceof AutomobileEntity body) || !(body.level() instanceof ServerLevel level)
                 || measuredSpeed < .25 || !body.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return;

@@ -1,0 +1,16 @@
+{
+  "source_commit": "2418f697b2e5b9c1056df6414558fddc2d04e6f2",
+  "temporary_diagnostic_patch": true,
+  "patch_sha256": "a4508a2e3fc10a26aa14ef834f0fc26b056953759ea56d0d4fc7e25b225560b6",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-PfoodTestsOnly=true",
+    ":runGameTestServer"
+  ],
+  "started_at": 1796776120.1300578,
+  "exit_code": 1,
+  "completed_at": 1796776181.021599
+}

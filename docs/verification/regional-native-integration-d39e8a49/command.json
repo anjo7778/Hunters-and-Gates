@@ -1,0 +1,17 @@
+{
+  "source_revision": "d39e8a49eea4a9d5265d1245f40e7f0d1acf7137",
+  "cwd": "/workspace/scratch/9d34ff152c3f/hunters-and-gates/addon",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "compileJava",
+    "compileGameTestJava",
+    "compileCityProviderJava",
+    "compileCityStorefrontTestJava",
+    "compileCityRegionalFoodTestJava",
+    "test"
+  ],
+  "started_utc": "2026-12-09T00:53:24.673982+00:00"
+}

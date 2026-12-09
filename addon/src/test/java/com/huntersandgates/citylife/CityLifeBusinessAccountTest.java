@@ -109,4 +109,31 @@ final class CityLifeBusinessAccountTest {
         UUID training=UUID.randomUUID();city.trainingSessions.put(training,new CityLifeState.TrainingReservation(training,person.id(),STORE,
                 CityLifeState.Equipment.DUMMY,CityLifeState.Grade.E,2));assertFalse(city.regionalFreightEmployee(person.id(),STORE));
     }
+    @Test void onlyExactOriginalWorkshopEngineerCanJoinRetailFreightReceivers(){
+        String workshop="native-storefront/"+"c".repeat(64);
+        var city=new CityLifeState();assertTrue(city.bind("a".repeat(64)));
+        assertTrue(city.registerFacility(workshop,"WORKSHOP",0,0,"Observed native workshop"));
+        assertTrue(city.registerFacility("f/0/0/apartment/0","APARTMENT",0,0,"Existing homes"));
+        var person=city.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+        assertTrue(city.employ(person.id(),workshop));person.location=workshop;person.position=new CityLifeState.Position(1,64,1);
+        person.routine=CityLifeState.Routine.WORKING;assertTrue(city.payWork(person.id(),1));
+        assertEquals(CityLifeState.Job.ENGINEER,person.job());String before=CityLifeCodec.encode(city);
+        assertTrue(city.regionalFreightEmployee(person.id(),workshop));assertEquals(before,CityLifeCodec.encode(city));
+        assertTrue(CityLifeCodec.decode(before).regionalFreightEmployee(person.id(),workshop));
+        person.job=CityLifeState.Job.CLERK;assertFalse(city.regionalFreightEmployee(person.id(),workshop));
+        var retail=employeeCity();var clerk=employee(retail);clerk.job=CityLifeState.Job.ENGINEER;assertFalse(retail.regionalFreightEmployee(clerk.id(),STORE));
+    }
+    @Test void respondingInjuredOrClosedWorkshopEngineerCannotBeReservedForCargo(){
+        String workshop="f/0/0/workshop/0";var city=employeeCity();var person=employee(city);
+        assertTrue(city.registerFacility(workshop,"WORKSHOP",0,0,"Original workshop"));
+        // Move the explicit fixture's existing original employee between its
+        // original owner assignments; no receiver is synthesized by the predicate.
+        city.business(STORE).employees.remove(person.id());person.workplace="";
+        assertTrue(city.employ(person.id(),workshop));person.location=workshop;
+        assertTrue(city.regionalFreightEmployee(person.id(),workshop));
+        person.routine=CityLifeState.Routine.RESPONDING;assertFalse(city.regionalFreightEmployee(person.id(),workshop));
+        person.routine=CityLifeState.Routine.WORKING;person.destination=STORE;assertFalse(city.regionalFreightEmployee(person.id(),workshop));
+        person.destination="";person.health=15;assertFalse(city.regionalFreightEmployee(person.id(),workshop));
+        person.health=20;city.property(workshop).locked=true;assertFalse(city.regionalFreightEmployee(person.id(),workshop));
+    }
 }

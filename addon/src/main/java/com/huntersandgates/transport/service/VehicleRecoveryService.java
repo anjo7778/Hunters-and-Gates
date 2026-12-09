@@ -11,6 +11,7 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.TransportState.*;
+import com.huntersandgates.transport.service.VehicleRecoveryReceipt.Job;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
 import io.github.foundationgames.automobility.entity.AutomobileEntity;
@@ -20,6 +21,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
+import static com.huntersandgates.transport.service.VehicleRecoveryReceipt.decode;
+import static com.huntersandgates.transport.service.VehicleRecoveryReceipt.encode;
 
 /** Finite roadside recovery on the existing road and vehicle ledgers. Pickup
  * captures the real loaded automobile; timed offscreen transport owns that
@@ -40,20 +43,6 @@ public final class VehicleRecoveryService {
     public record Status(boolean recovering, String message, String destination, long elapsed, long duration) {}
     private record Prepared(Vehicle vehicle, AutomobileEntity body, InfrastructurePlan.Facility destination,
                             RoadVehicleRoute.Path path, List<String> references, Actor payer, long generation, long fare, long seconds, UUID incident) {}
-    record Job(UUID vehicle, String road, String destination, int country, long paid, long duration,
-                       long elapsed, long last, long generation, List<String> references, UUID incident,boolean nativeRoad) {
-        Job {
-            references = List.copyOf(references);
-            if (vehicle == null || road == null || !road.matches("[0-9a-f]{64}") || destination == null || destination.length() > 128
-                    || country < 0 || country > 31 || paid < 1 || paid > TransportState.MAX_MONEY || duration < 1 || duration > 3600
-                    || elapsed < 0 || elapsed > duration || last < 0 || generation < 1 || references.isEmpty() || references.size() > 512
-                    || references.stream().anyMatch(s -> s == null || s.length() > 128)) throw new IllegalArgumentException("Invalid saved roadside recovery");
-            var nativeRoute=RoadVehicleRoute.nativeReference(references).orElse(null);
-            if(nativeRoad&&(nativeRoute==null||nativeRoute.halfWidth()<3||!("native-"+road).equals(nativeRoute.fingerprint()))
-                    ||!nativeRoad&&references.stream().anyMatch(ref->ref.startsWith("native-road/")||ref.startsWith("native-surface/")))
-                throw new IllegalArgumentException("Invalid saved recovery road owner");
-        }
-    }
     private VehicleRecoveryService() {}
 
     public static List<Vehicle> nearby(ServerPlayer player) {
@@ -284,7 +273,15 @@ public final class VehicleRecoveryService {
             state.registerVehicle(pending);state.revenue.merge(job.country(),job.paid(),Math::addExact);state.changed();
         }
         SocietyServices.changed(level.getServer());
-        if (RoadTrafficServer.retireForRecovery(level, vehicle.id()) && job.incident() != null) state.clearIncidentClosures(job.incident());
+        // Regional cargo already names this incident in a separate original
+        // owner. Its funded pickup and captured body must survive the Society
+        // primary before the only physical automobile can be retired.
+        boolean pickupSaved=com.huntersandgates.food.NativeRegionalFoodFreight.checkpointRecoveryPickup(
+                level,vehicle.id(),job.incident(),job.generation());
+        if (pickupSaved&&RoadTrafficServer.retireForRecovery(level, vehicle.id()) && job.incident() != null) state.clearIncidentClosures(job.incident());
+        if(!pickupSaved)return new TransportService.TripResult(true,
+                "Recovery is reserved for "+job.paid()+" "+WorldCredits.unitLabel(level.getServer())
+                        +"; the original vehicle remains here while pickup is pending.",vehicle.id());
         return new TransportService.TripResult(true, "Recovery accepted for " + job.paid() + " " + WorldCredits.unitLabel(level.getServer()) + ". Vehicle, installed parts and cargo remain together until collection at "
                 + prepared.destination().address() + ".", vehicle.id());
     }
@@ -329,6 +326,11 @@ public final class VehicleRecoveryService {
     }
 
     private static boolean recoveryRouteOpen(ServerLevel level, TransportState state, Vehicle vehicle, Job job) {
+        // Retry the same funded pickup after a failed save, even if the body
+        // is currently unloaded. A false sample retains the pending job and
+        // advances only its paused clock, never retirement or tow progress.
+        if(!com.huntersandgates.food.NativeRegionalFoodFreight.checkpointRecoveryPickup(
+                level,vehicle.id(),job.incident(),job.generation()))return false;
         // If pickup was interrupted, release cannot race the remaining
         // original entity. Only its checked native retirement is retried.
         if (level.getEntity(vehicle.entityId()) != null && !RoadTrafficServer.retireForRecovery(level, vehicle.id())) return false;
@@ -419,24 +421,4 @@ public final class VehicleRecoveryService {
     private static IllegalArgumentException refused(String message) { return new IllegalArgumentException(message); }
     private static double squared(Point point, Vec3 position) { double dx = point.x() + .5 - position.x, dz = point.z() + .5 - position.z; return dx * dx + dz * dz; }
 
-    static CompoundTag encode(Job job) {
-        var tag = new CompoundTag(); tag.putInt("schema", (job.nativeRoad()?3:1)+(job.incident()==null?0:1)); tag.putUUID("vehicle", job.vehicle()); tag.putString("road", job.road());
-        tag.putString("destination", job.destination()); tag.putInt("country", job.country()); tag.putLong("paid", job.paid());
-        tag.putLong("duration", job.duration()); tag.putLong("elapsed", job.elapsed()); tag.putLong("last", job.last()); tag.putLong("generation", job.generation());
-        if (job.incident() != null) tag.putUUID("incident", job.incident());
-        var references = new ListTag(); job.references().forEach(s -> references.add(StringTag.valueOf(s))); tag.put("references", references); return tag;
-    }
-    static Job decode(CompoundTag tag) {
-        var keys = new HashSet<>(Set.of("schema", "vehicle", "road", "destination", "country", "paid", "duration", "elapsed", "last", "generation", "references"));
-        int schema = tag.getInt("schema");boolean incident=schema==2||schema==4;if(incident)keys.add("incident");
-        if (!tag.getAllKeys().equals(keys)
-                || !tag.contains("schema", Tag.TAG_INT) || schema<1||schema>4||incident&&!tag.hasUUID("incident")
-                || !tag.hasUUID("vehicle") || !tag.contains("country", Tag.TAG_INT)
-                || !tag.contains("road", Tag.TAG_STRING) || !tag.contains("destination", Tag.TAG_STRING) || !tag.contains("references", Tag.TAG_LIST)) throw refused("Unknown recovery policy");
-        for (String key : List.of("paid", "duration", "elapsed", "last", "generation")) if (!tag.contains(key, Tag.TAG_LONG)) throw refused("Invalid recovery clock or payment");
-        var raw = (ListTag) tag.get("references"); if (raw == null || raw.size() > 512 || raw.getElementType() != Tag.TAG_STRING) throw refused("Invalid recovery route");
-        var references = new ArrayList<String>(); for (Tag item : raw) references.add(item.getAsString());
-        return new Job(tag.getUUID("vehicle"), tag.getString("road"), tag.getString("destination"), tag.getInt("country"), tag.getLong("paid"), tag.getLong("duration"),
-                tag.getLong("elapsed"), tag.getLong("last"), tag.getLong("generation"), references, incident ? tag.getUUID("incident") : null,schema>=3);
-    }
 }

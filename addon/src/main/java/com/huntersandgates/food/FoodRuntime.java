@@ -6,6 +6,7 @@ import com.huntersandgates.food.compat.NativeFoodCatalog;
 import com.huntersandgates.food.compat.NativeCropCatalog;
 import com.huntersandgates.food.compat.NativeKitchenEquipment;
 import com.huntersandgates.food.compat.NativeRiceFarm;
+import com.huntersandgates.food.compat.NativeBambooProduction;
 import com.huntersandgates.food.compat.NativeKoreanPresser;
 import com.huntersandgates.food.compat.CoffeeCropProduction;
 import com.huntersandgates.food.economy.FoodCatalog;
@@ -170,6 +171,7 @@ public final class FoodRuntime {
         try{
             var candidate=FoodEconomy.fromJson(saved.economy.toJson());
             NativeFoodCatalog.apply(server.overworld(),candidate);
+            NativeBambooProduction.apply(candidate);
             NativeRiceFarm.apply(server.overworld(),candidate);
             var sources=new java.util.LinkedHashMap<String,NativeCropCatalog.CropSource>();
             NativeCropCatalog.apply(server.overworld(),candidate).forEach(source->sources.put(source.recipeId(),source));
@@ -199,6 +201,7 @@ public final class FoodRuntime {
             if(!saved.economy.importStock(site.id(),source.seedId(),8)){level.removeBlock(plot,false);continue;}
             assigned.put(plot.asLong(),source.recipeId());
         }
+        assigned.putAll(NativeBambooProduction.commission(level,site,saved.economy));
         saved.cropAssignments.put(site.id(),assigned);saved.setDirty();
     }
     private static void observeAnimals(MinecraftServer server,FoodSavedData saved){
@@ -374,6 +377,11 @@ public final class FoodRuntime {
                         .filter(e->e.getValue().equals(recipe.id())).map(e->BlockPos.of(e.getKey())).toList();
                 return beds.size()>=2&&s!=null&&level!=null&&NativeRiceFarm.plants().isPresent()
                         &&(!anyLoaded(level,s)||NativeRiceFarm.harvest(level,beds,recipe));
+            }
+            if(recipe.id().equals(NativeBambooProduction.ID)){
+                var plots=saved.cropAssignments.getOrDefault(business.id(),Map.of()).entrySet().stream()
+                        .filter(e->e.getValue().equals(recipe.id())).map(e->BlockPos.of(e.getKey())).toList();
+                return FoodDistrictBuilder.fullyLoaded(level,s)&&NativeBambooProduction.harvest(level,s,plots,recipe);
             }
             if(recipe.id().startsWith(NativeCropCatalog.PREFIX)){
                 var source=CROPS.getOrDefault(server,Map.of()).get(recipe.id());

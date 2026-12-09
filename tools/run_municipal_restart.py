@@ -63,6 +63,8 @@ def main() -> None:
     parser.add_argument("--exhausted-timeout", type=int, default=300)
     parser.add_argument("--reopen-timeout", type=int, default=300)
     parser.add_argument("--heap-mib", type=int, default=2048)
+    parser.add_argument("--runs-root", type=Path, default=ROOT / "addon/build/municipal-restart/runs",
+                        help="Absolute directory for fresh UUID runs; native preparation and source verification remain unchanged")
     args = parser.parse_args()
     require(180 <= args.burning_timeout <= 600 and 180 <= args.exhausted_timeout <= 600
             and 180 <= args.reopen_timeout <= 600 and 1024 <= args.heap_mib <= 4096,
@@ -82,7 +84,8 @@ def main() -> None:
             "Only an isolated local disposable world may run")
     java = args.java.resolve() if args.java else Path(os.environ["JAVA_HOME"]) / "bin/java" if os.environ.get("JAVA_HOME") else Path(shutil.which("java") or "")
     require(java.is_file(), "Java 21 executable is missing")
-    root = ROOT / "addon/build/municipal-restart/runs" / str(uuid.uuid4()); root.mkdir(parents=True, exist_ok=False)
+    require(args.runs_root.is_absolute(), "Native runs root must be absolute")
+    root = args.runs_root.resolve() / str(uuid.uuid4()); root.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(manifest_path, root / "prepared-source.json"); shutil.copyfile(vm, root / "launch-vm-args.txt"); shutil.copyfile(program, root / "launch-program-args.txt")
     classpath = os.pathsep.join(config["classpath"])
     require("\n" not in classpath and "\r" not in classpath, "Invalid native classpath newline")

@@ -158,6 +158,7 @@ public final class NativeSocietyCityFoodPilotGameTests {
         final InfrastructurePlan.Facility shop;
         final InfrastructurePlan infrastructure;
         final List<ChunkPos> tickets=new ArrayList<>();
+        int observedSearchChunks;
         final List<Long> movementChunks=new ArrayList<>();
         final List<Slot> slots=new ArrayList<>();
         final List<OwnerSnapshot> owners=new ArrayList<>();
@@ -222,6 +223,15 @@ public final class NativeSocietyCityFoodPilotGameTests {
             com.mojang.logging.LogUtils.getLogger().info("HG_CITY_FOOD_CYCLE_PREPARE pilot={} search_chunks={} source={} door={}",enabled,tickets.size(),source.loadingDock(),shop.entrance());
         }
         boolean ready(){
+            if(observedSearchChunks<tickets.size()){
+                // Observe at most one already-declared search chunk per
+                // setup tick. Region tickets alone can leave FULL completion
+                // behind accelerated GameTest ticks in the complete suite.
+                // No actor or gameplay clock exists in this fixture yet.
+                var chunk=tickets.get(observedSearchChunks++);
+                level.getChunk(chunk.x,chunk.z,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+                return false;
+            }
             return tickets.stream().allMatch(chunk->level.getChunkSource().getChunkNow(chunk.x,chunk.z)!=null)
                     &&NativeFixtureReadiness.ready(level,movementChunks,source.loadingDock().getY());
         }
@@ -307,7 +317,10 @@ public final class NativeSocietyCityFoodPilotGameTests {
                 com.mojang.logging.LogUtils.getLogger().info("HG_CITY_FOOD_CYCLE_READY pilot={} tick={} driver={} {}",enabled,began,driver,diagnostic());
             }catch(Exception|Error failure){
                 try{close();}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
-                throw new AssertionError("Could not prepare the native automatic food fixture",failure);
+                // Preserve the failed prerequisite as a reported native case;
+                // an AssertionError here aborts the entire GameTest server.
+                var reported=new net.minecraft.gametest.framework.GameTestAssertException("Could not prepare the native automatic food fixture: "+failure.getMessage());
+                reported.initCause(failure);throw reported;
             }
         }
 

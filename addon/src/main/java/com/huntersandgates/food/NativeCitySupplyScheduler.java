@@ -40,24 +40,48 @@ final class NativeCitySupplyScheduler {
         if(saved==null||!saved.healthy()||!saved.settings().enabled()||!enabled(saved)
                 ||worker==null||!worker.onDuty()||worker.role()!=FoodEconomy.WorkerRole.DRIVER)return false;
         var schedule=DISPATCH.computeIfAbsent(server,ignored->new FoodDispatchSchedule());
-        if(!schedule.yieldInternal(worker.id(),true))return false;
+        if(!schedule.yieldInternal(worker.id(),true))return dispatchObservation(server,saved,worker,false,"previous_city_turn");
         var city=SocietyServices.publishedCityState(server).orElse(null);
-        if(city==null)return false;
+        if(city==null)return dispatchObservation(server,saved,worker,false,"no_published_city");
         var level=server.overworld();var food=saved.economy();
+        String reason="no_bound_city";
         for(var business:city.businesses()){
             if(!worker.businessId().equals(business.finiteFoodSupplier())||food.pendingCitySupply(business.facility())!=null)continue;
             var route=localRoute(level,saved,city,business.facility(),worker.businessId());
-            if(route==null||!route.operational(level,saved,city))continue;
+            if(route==null||!route.operational(level,saved,city)){reason="route_unavailable";continue;}
+            reason="no_funded_food_offer";
             for(var entry:city.foodSupplyDemand(business.facility()).entrySet()){
                 for(int quantity=entry.getValue();quantity>0;quantity--){
                     var offer=food.quoteCitySupply(worker.businessId(),business.facility(),FoodRuntime.position(level,route.destination()),
                             entry.getKey().item(),quantity,business.cash(),worker.id()::equals);
-                    if(offer!=null&&city.quoteFoodIntake(com.huntersandgates.food.economy.CitySupplyCoordinator.receipt(offer.manifest()),
-                            CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY)==CityLifeState.FoodIntakeResult.ACCEPTED)return true;
+                    if(offer!=null){
+                        var intake=city.quoteFoodIntake(com.huntersandgates.food.economy.CitySupplyCoordinator.receipt(offer.manifest()),
+                                CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY);
+                        if(intake==CityLifeState.FoodIntakeResult.ACCEPTED)return dispatchObservation(server,saved,worker,true,"funded_city_offer");
+                        reason="receiver_"+intake.name();
+                    }
                 }
             }
         }
-        return false;
+        return dispatchObservation(server,saved,worker,false,reason);
+    }
+    /** Observation only in the existing explicit generated-world proof. No
+     * registration, path request, ledger write or new dispatch opportunity. */
+    private static boolean dispatchObservation(MinecraftServer server,FoodSavedData saved,FoodEconomy.WorkerView worker,boolean hold,String reason){
+        if(!Boolean.getBoolean("huntersgates.cityFoodSupplyProof"))return hold;
+        try{
+            var source=saved.economy().business(worker.businessId());
+            if(source==null||source.kind()!=FoodEconomy.BusinessKind.WAREHOUSE&&source.kind()!=FoodEconomy.BusinessKind.AGRICULTURAL_CENTER)return hold;
+            var row=new java.util.LinkedHashMap<String,Object>();row.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");
+            row.put("tick",server.overworld().getGameTime());row.put("food_clock",saved.economy().now());row.put("driver",worker.id());
+            row.put("supplier",worker.businessId());row.put("hold_internal",hold);row.put("reason",reason);row.put("source_stock",source.stock());
+            var actor=FoodWorldActors.loaded(server.overworld(),worker.id());row.put("body",actor==null?null:actor.position().toString());
+            var city=SocietyServices.publishedCityState(server).orElse(null);
+            if(city!=null)row.put("stores",city.businesses().stream().filter(b->worker.businessId().equals(b.finiteFoodSupplier()))
+                    .map(b->java.util.Map.of("facility",b.facility(),"cash",b.cash(),"demand",city.foodSupplyDemand(b.facility()))).toList());
+            com.mojang.logging.LogUtils.getLogger().info("HG_CITY_DISPATCH_OBSERVATION {}",new com.google.gson.Gson().toJson(row));
+        }catch(RuntimeException unavailable){com.mojang.logging.LogUtils.getLogger().info("HG_CITY_DISPATCH_OBSERVATION read_failure={}",unavailable.getClass().getSimpleName());}
+        return hold;
     }
     static void internalDispatched(MinecraftServer server,java.util.UUID driver){
         DISPATCH.computeIfAbsent(server,ignored->new FoodDispatchSchedule()).internalDispatched(driver);
@@ -132,7 +156,12 @@ final class NativeCitySupplyScheduler {
                     .filter(java.util.Objects::nonNull).filter(r->r.operational(level,saved,city))
                     .min(java.util.Comparator.comparingDouble((LocalRoute r)->r.site().loadingDock().distSqr(r.destination()))
                             .thenComparing(LocalRoute::supplier)).orElse(null);
-            if(candidate!=null)NativeCitySupplyEnrollment.enrollAutomatic(level,saved,owner,city,candidate);
+            if(candidate!=null){
+                var enrolledResult=NativeCitySupplyEnrollment.enrollAutomatic(level,saved,owner,city,candidate);
+                if(Boolean.getBoolean("huntersgates.cityFoodSupplyProof"))com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_CITY_ENROLLMENT_OBSERVATION tick={} store={} result={} message={}",now,selected,enrolledResult.ok(),enrolledResult.message());
+            }else if(Boolean.getBoolean("huntersgates.cityFoodSupplyProof"))com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_CITY_ENROLLMENT_OBSERVATION tick={} store={} result=false message=no_operational_local_candidate",now,selected);
             return; // Enrollment never creates a shipment in the same visit.
         }
         var route=localRoute(level,saved,city,selected,supplier);

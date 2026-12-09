@@ -213,6 +213,51 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         h.succeed();
     }
 
+    @GameTest(template="empty",batch="huntersgates_construction_ore_controls",timeoutTicks=300)
+    public static void constructionOreKeepsFiniteCellsToolsAndHardwareReserves(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,InfrastructurePlan.REGIONAL_ORE_TEMPLATE_POLICY,Items.IRON_BARS)){
+            var stock=f.donorStock;
+            f.stock(0).setItem(1,new ItemStack(Items.IRON_INGOT,5));
+            var rawCells=MunicipalRegionalOreYard.cells(f.donor,MunicipalRegionalOreYard.Resource.IRON);
+            var coalCells=MunicipalRegionalOreYard.cells(f.donor,MunicipalRegionalOreYard.Resource.COAL);
+            var planner=method("MunicipalRegionalStoneSupply","constructionOreTask",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.class,InfrastructurePlan.Facility.class,List.class);
+            var offer=method("MunicipalRegionalStoneSupply","constructionOreOffer",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,InfrastructurePlan.Facility.class,ItemStack.class,int.class);
+            var pickaxe=new ItemStack(Items.IRON_PICKAXE);
+            pickaxe.setDamageValue(pickaxe.getMaxDamage()-8);stock.setItem(0,pickaxe);
+            stock.setItem(1,new ItemStack(Items.RAW_IRON,3));stock.setItem(2,new ItemStack(Items.COAL));
+            h.assertTrue(planner.invoke(null,f.level,f.state,f.plan,f.donor,snapshot(stock))==null,
+                    "Eight remaining tool uses are held for original stone and furnace recovery");
+            pickaxe.setDamageValue(pickaxe.getMaxDamage()-9);stock.setItem(0,pickaxe);
+            var work=planner.invoke(null,f.level,f.state,f.plan,f.donor,snapshot(stock));
+            h.assertTrue(work!=null&&rawCells.stream().allMatch(p->f.level.getBlockState(p).is(Blocks.IRON_ORE))
+                            &&coalCells.stream().allMatch(p->f.level.getBlockState(p).is(Blocks.COAL_ORE)),
+                    "The actual one-ingot shortage admits finite regional iron with one surplus tool use");
+            var taskType=work.getClass();
+            var position=taskType.getDeclaredMethod("position");position.setAccessible(true);
+            var material=taskType.getDeclaredMethod("material");material.setAccessible(true);
+            h.assertTrue(rawCells.contains((BlockPos)position.invoke(work))&&material.invoke(work)==Items.RAW_IRON,
+                    "A local workshop with real held fuel requests iron rather than unnecessary coal");
+            h.assertTrue((Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(1),16)==0
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(2),16)==0,
+                    "The original raw iron and coal recovery reserves cannot be exported");
+            stock.setItem(1,new ItemStack(Items.RAW_IRON,4));
+            h.assertTrue(planner.invoke(null,f.level,f.state,f.plan,f.donor,snapshot(stock))==null
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(1),16)==1
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(1,FacilityKind.WORKSHOP),stock.getItem(1),16)==0,
+                    "Actual surplus satisfies the current shortage without borrowing another city's freight authority");
+            stock.setItem(1,new ItemStack(Items.RAW_IRON,3));
+            long money=f.state.totalGold(),escrow=f.project(0).escrow();int cursor=f.project(0).cursor();
+            for(var cell:rawCells)f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            h.assertTrue(planner.invoke(null,f.level,f.state,f.plan,f.donor,snapshot(stock))==null
+                            &&count(stock,Items.RAW_IRON)==3&&f.state.parcels().isEmpty()
+                            &&f.project(0).cursor()==cursor&&f.project(0).escrow()==escrow&&f.state.totalGold()==money,
+                    "Exhaustion holds demand without regenerating any cell, granting cargo or claiming paid construction");
+        }
+        h.succeed();
+    }
+
     private static final class Extraction implements AutoCloseable {
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;

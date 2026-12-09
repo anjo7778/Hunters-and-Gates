@@ -214,7 +214,8 @@ public final class CityFreightService {
                     int count=MunicipalRegionalStoneSupply.constructionOffer(level,state,from,to,held,
                             Math.min(request.count(),held.getCount()));
                     count=MunicipalTimberSupply.constructionOffer(level,state,from,to,held,count);
-                    count=MunicipalRegionalCaneSupply.constructionOffer(level,state,from,to,held,count);if(count<1)continue;
+                    count=MunicipalRegionalCaneSupply.constructionOffer(level,state,from,to,held,count);
+                    count=MunicipalRegionalStoneSupply.constructionOreOffer(level,state,from,to,held,count);if(count<1)continue;
                     var item=new ItemStack(type,count);
                     if(MunicipalSupplyIntake.donationPlan(level,state,to.id(),item)!=null
                             &&bookPublicSupply(server,state,cycle,from,to,barrel,slot,item,false))return true;

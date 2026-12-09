@@ -66,6 +66,73 @@ public final class NativeSocietyMultiCitySupplyGameTests {
         }h.succeed();
     }
 
+    /** Both damaged districts share the same reconstruction pass, not a
+     * second budget. Declared endpoint attendance is not a travel claim. */
+    @GameTest(template="empty",batch="huntersgates_multi_city_supply",timeoutTicks=300)
+    public static void simultaneousDistrictDamageRetainsBothOriginalCustodiesAndPaysOnlyActualRepair(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMultiCityDevelopmentGameTests.Fixture(h)){
+            var owner=Class.forName("com.huntersandgates.citylife.CityRepairProcurement");
+            Method request=owner.getDeclaredMethod("request",ServerLevel.class,CityLifeState.class,RepairJob.class);
+            Method duty=owner.getDeclaredMethod("duty",ServerLevel.class,CityLifeState.class,RepairJob.class,Civilian.class);
+            request.setAccessible(true);duty.setAccessible(true);
+            var civics=List.of(f.site(0,FacilityKind.GOVERNMENT),f.site(1,FacilityKind.GOVERNMENT));
+            var positions=civics.stream().map(c->MunicipalPowerFixtures.cells(c).stream()
+                    .filter(cell->cell.block()==Blocks.COPPER_BLOCK).findFirst().orElseThrow().position()).toList();
+            var originals=positions.stream().map(f.level::getBlockState).toList();
+            long total=f.state.totalGold(),treasury=f.state.publicBalance(0),cycle=CityLifeService.cycle(f.level.getServer());
+            CityReconstruction.observe(f.level,positions);
+            CityReconstruction.observe(f.level,List.of(positions.get(0),positions.get(1),positions.get(0)));
+            h.assertTrue(f.state.repairs().size()==2,"Overlapping district incidents preserve exactly two original claims");
+            for(var point:positions)f.level.setBlock(point,Blocks.AIR.defaultBlockState(),18);
+            var jobs=civics.stream().map(c->f.state.repairs().stream().filter(j->j.facility().equals(c.id())).findFirst().orElseThrow()).toList();
+            for(int city=0;city<2;city++){
+                var source=f.site(city,FacilityKind.WORKSHOP);
+                f.stock(city).setItem(0,new ItemStack(Items.COPPER_BLOCK));
+                h.assertTrue((Boolean)request.invoke(null,f.level,f.state,jobs.get(city))
+                                &&f.worker(city).id().equals(jobs.get(city).repairWorker()),
+                        "Each district independently reserves its own original worker");
+                f.body(f.worker(city),MunicipalRepairSupply.locker(source).east(2));
+                h.assertTrue((Boolean)duty.invoke(null,f.level,f.state,jobs.get(city),f.worker(city))
+                                &&f.stock(city).isEmpty()&&jobs.get(city).repairCargo()!=null
+                                &&jobs.get(city).repairCargo().supplier().equals(source.id()),
+                        "Each real local attendance takes exactly one actual unpaid material");
+            }
+            var reloaded=CityLifeCodec.decode(CityLifeCodec.encode(f.state));
+            h.assertTrue(reloaded.totalGold()==total&&reloaded.repairs().size()==2
+                            &&jobs.stream().allMatch(j->reloaded.repairs().stream().anyMatch(saved->saved.id().equals(j.id())
+                                &&j.repairCargo().equals(saved.repairCargo()))),
+                    "A strict shared save retains both original independent claims and physical custody records");
+            h.assertTrue(CityReconstruction.advance(f.level,f.state,cycle+1,8)==0
+                            &&f.state.publicBalance(0)==treasury&&positions.stream().allMatch(p->f.level.getBlockState(p).isAir()),
+                    "No district receives a repair or pays a fee while its material remains in transit custody");
+            f.level.setBlock(positions.get(0),originals.get(0),18);
+            h.assertTrue((Boolean)duty.invoke(null,f.level,f.state,jobs.get(0),f.worker(0))
+                            &&jobs.get(0).repairCargo()==null&&f.stock(0).getItem(0).is(Items.COPPER_BLOCK)
+                            &&f.stock(0).getItem(0).getCount()==1&&jobs.get(1).repairCargo()!=null
+                            &&f.stock(1).isEmpty()&&f.state.publicBalance(0)==treasury,
+                    "External restoration retires only the first district's unpaid cargo back into its original stock");
+            // Explicit fixture arrival: normal duty still checks the actual
+            // original locker, source identity, physical item and funding.
+            var civic=civics.get(1);var worker=f.worker(1);var body=f.bodies.get(1);
+            var locker=MunicipalRepairSupply.locker(civic);var stance=locker.east(2);
+            NativeSocietyMultiCityDevelopmentGameTests.field(worker,"location",civic.id());
+            body.moveTo(stance.getX()+.5,stance.getY(),stance.getZ()+.5,0,0);
+            h.assertTrue((Boolean)duty.invoke(null,f.level,f.state,jobs.get(1),worker)
+                            &&jobs.get(1).repairCargo()==null&&f.state.publicBalance(0)==treasury-18,
+                    "The second original district accepts its own actual input and pays exactly the existing material price");
+            var work=positions.get(1).south(2);
+            body.moveTo(work.getX()+.5,work.getY(),work.getZ()+.5,0,0);
+            h.assertTrue(CityReconstruction.advance(f.level,f.state,cycle+1,8)==1
+                            &&jobs.stream().allMatch(RepairJob::complete)
+                            &&f.level.getBlockState(positions.get(1)).equals(originals.get(1))
+                            &&f.state.publicBalance(0)==treasury-19&&f.state.totalGold()==total,
+                    "Only the second district performs a paid native repair; external restoration adds no invoice");
+            h.assertTrue(CityReconstruction.advance(f.level,f.state,cycle+1,8)==0
+                            &&f.state.publicBalance(0)==treasury-19&&f.stock(0).getItem(0).getCount()==1,
+                    "Repeated scheduling cannot replay the payment or consume the other district's returned item");
+        }h.succeed();
+    }
+
     @GameTest(template="empty",batch="huntersgates_multi_city_raw_supply",
             timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+91)
     public static void twoCityEngineersMineIndependentFiniteInputsDuringTheSameNativeTicks(GameTestHelper h)throws Exception{

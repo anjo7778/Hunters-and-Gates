@@ -139,15 +139,19 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         void onDutyAt(BlockPos endpoint,boolean nativeMovement)throws ReflectiveOperationException{
             onDutyAt(source,endpoint,nativeMovement);
         }
+        void declareDutyAt(InfrastructurePlan.Facility facility)throws ReflectiveOperationException{
+            employ();
+            if(body!=null||worker.trip()!=null)throw new IllegalStateException("Fresh duty cannot replace a native body or transport trip");
+            field(worker,"location",facility.id());field(worker,"destination","");field(worker,"routine",CityLifeState.Routine.WORKING);
+            field(worker,"lastRoutineSlot",level.getGameTime()/6_000);
+        }
         void onDutyAt(InfrastructurePlan.Facility facility,BlockPos endpoint,boolean nativeMovement)throws ReflectiveOperationException{
-            employ();if(body!=null)throw new IllegalStateException("Fresh worker may be spawned only once");
+            declareDutyAt(facility);
             body=EntityType.VILLAGER.create(level);if(body==null)throw new IllegalStateException("Missing native villager");
             var stance=stance(facility,endpoint);
             body.setUUID(worker.id());body.setPersistenceRequired();body.setCanPickUpLoot(false);body.setNoAi(!nativeMovement);
             body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);body.setHealth(worker.health());
             body.setPos(Vec3.atBottomCenterOf(stance));
-            field(worker,"location",facility.id());field(worker,"routine",CityLifeState.Routine.WORKING);
-            field(worker,"lastRoutineSlot",level.getGameTime()/6_000);
             field(worker,"position",new CityLifeState.Position(stance.getX(),stance.getY(),stance.getZ()));
             if(!level.addFreshEntity(body))throw new IllegalStateException("Native employee body failed to spawn");
         }
@@ -189,18 +193,35 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
     }
     private static int count(Container inventory,Item item){int count=0;for(int i=0;i<inventory.getContainerSize();i++){
         var stack=inventory.getItem(i);if(stack.is(item))count+=stack.getCount();}return count;}
+    private static long routineSlot(CityLifeState.Civilian worker){
+        try{var field=CityLifeState.Civilian.class.getDeclaredField("lastRoutineSlot");field.setAccessible(true);return field.getLong(worker);}
+        catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+    }
 
     private static final class Journey {
         final GameTestHelper helper;final PlantFixture f;
-        long started=-1,treasury,total,workerGold,companyCash,sales,wages;Vec3 previous;double walked,largestStep;
+        long started=-1,treasury,total,workerGold,companyCash,sales,wages,declaredSlot;Vec3 previous;double walked,largestStep;
+        boolean firstFilterCompleted;
         final EnumSet<MunicipalPlantOperations.Work> carried=EnumSet.noneOf(MunicipalPlantOperations.Work.class);
         final Set<MunicipalPlantOperations.Job> deliveries=Collections.newSetFromMap(new IdentityHashMap<>());
         final Set<Integer> burningBanks=new HashSet<>();
         Journey(GameTestHelper helper)throws Exception{this.helper=helper;f=new PlantFixture(helper);}
         void start(){NativeFixtureReadiness.run(helper,"finite_plant_operator_walk",()->NativeFixtureReadiness.ready(f.level,f.chunks,81),1200,
                 ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},f::close,
-                ()->"elapsed="+(started<0?-1:f.level.getGameTime()-started)+"/job="+(f.job()==null?"none":f.job().work()+":"+f.job().phase())
-                        +"/walked="+walked+"/worker="+(f.body==null?"none":f.body.position()));}
+                this::diagnostic);}
+        String diagnostic(){
+            var banks=new ArrayList<String>();for(int bank=0;bank<3;bank++){
+                var furnace=f.furnace(bank);var nativeState=furnace.saveWithoutMetadata(f.level.registryAccess());
+                banks.add(bank+":"+furnace.getItem(0)+","+furnace.getItem(1)+","+furnace.getItem(2)+",burn="+nativeState.getShort("BurnTime"));
+            }
+            return "elapsed="+(started<0?-1:f.level.getGameTime()-started)+"/job="+(f.job()==null?"none":f.job().work()+":"+f.job().phase())
+                    +"/walked="+walked+"/worker="+(f.body==null?"none":f.body.position())
+                    +"/routine="+f.worker.routine()+"/location="+f.worker.location()+"/destination="+f.worker.destination()
+                    +"/trip="+f.worker.trip()+"/slot="+routineSlot(f.worker)+"/stock="+count(f.stock,Items.OAK_LOG)+","+count(f.stock,Items.COAL)+","+count(f.stock,Items.CHARCOAL)
+                    +"/filter="+count(f.filter,Items.CHARCOAL)+"/banks="+banks+"/burningSeen="+burningBanks
+                    +"/deliveries="+deliveries.size()+"/treasury="+f.state.publicBalance(0)+"/workerGold="+f.worker.gold()
+                    +"/companyCash="+f.state.business(f.employer.id()).cash()+"/wages="+f.state.business(f.employer.id()).totalWages();
+        }
         void step()throws ReflectiveOperationException{
             if(started<0){
                 // These declared finite inputs are the only local stock.
@@ -208,14 +229,23 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 f.stock.setItem(2,new ItemStack(Items.CHARCOAL));f.stock.setChanged();
                 f.onDutyAt(MunicipalRepairSupply.locker(f.source),true);f.watch(helper);
                 for(var company:f.state.businesses())f.state.restock(company.facility(),CityLifeService.cycle(f.level.getServer()));
-                started=f.level.getGameTime();previous=f.body.position();treasury=f.state.publicBalance(0);total=f.state.totalGold();
+                started=f.level.getGameTime();declaredSlot=routineSlot(f.worker);previous=f.body.position();treasury=f.state.publicBalance(0);total=f.state.totalGold();
                 workerGold=f.worker.gold();var company=f.state.business(f.employer.id());companyCash=company.cash();sales=company.totalSales();
                 wages=company.totalWages();return;
             }
             helper.assertTrue(f.body.isAlive()&&f.level.getEntity(f.worker.id())==f.body,"The original engineer remains the unique native worker");
             double distance=f.body.position().distanceTo(previous);walked+=distance;largestStep=Math.max(largestStep,distance);previous=f.body.position();
             remember(f.job());f.tick();var job=f.job();remember(job);
+            if(!firstFilterCompleted&&deliveries.stream().anyMatch(j->j.work()==MunicipalPlantOperations.Work.FILTER
+                    &&j.phase()==MunicipalPlantOperations.Phase.HOLD&&j.count()==0&&j!=job)){
+                helper.assertTrue(routineSlot(f.worker)!=-1,"A confirmed local filter delivery never artificially invalidates the ordinary routine slot");
+                if(f.level.getGameTime()/6_000==declaredSlot)helper.assertTrue(routineSlot(f.worker)==declaredSlot
+                                &&f.worker.routine()==CityLifeState.Routine.WORKING&&f.worker.trip()==null&&f.worker.destination().isEmpty(),
+                        "The first completed filter handoff leaves the current on-duty engineer available for the next real material leg");
+                firstFilterCompleted=true;
+            }
             for(int bank=0;bank<3;bank++)if(MunicipalGeneration.burning(f.level,MunicipalPlantFixtures.furnace(f.source,bank)))burningBanks.add(bank);
+            if((f.level.getGameTime()-started)%200==0)com.mojang.logging.LogUtils.getLogger().info("HG_PLANT_JOURNEY_PROGRESS {}",diagnostic());
             helper.assertTrue(f.state.totalGold()==total&&f.state.externalInflow()==0&&f.state.externalOutflow()==0,
                     "Native plant work transfers existing treasury, employer and wage funds without minting gold");
             if(count(f.filter,Items.CHARCOAL)!=4||job!=null)return;
@@ -239,10 +269,12 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         final GameTestHelper h;final PlantFixture f;int stage;long treasury,total;
         Guards(GameTestHelper h)throws Exception{this.h=h;f=new PlantFixture(h);}
         void start(){NativeFixtureReadiness.run(h,"plant_owner_capacity_guards",()->NativeFixtureReadiness.ready(f.level,f.chunks,81),80,
-                ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},f::close,()->"stage="+stage);}
+                ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},f::close,
+                ()->"stage="+stage+"/routine="+f.worker.routine()+"/location="+f.worker.location()+"/destination="+f.worker.destination()
+                        +"/trip="+f.worker.trip()+"/slot="+routineSlot(f.worker)+"/job="+(f.job()==null?"none":f.job().work()+":"+f.job().phase()));}
         void step()throws ReflectiveOperationException{
             if(stage==0){
-                f.employ();f.stock.setItem(0,new ItemStack(Items.OAK_LOG,12));f.stock.setChanged();
+                f.declareDutyAt(f.source);f.stock.setItem(0,new ItemStack(Items.OAK_LOG,12));f.stock.setChanged();
                 for(var cell:MunicipalPlantFixtures.cells(f.source))if(cell.bit()>0&&cell.block()==Blocks.IRON_BLOCK)
                     f.level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
                 treasury=f.state.publicBalance(0);total=f.state.totalGold();var p=f.state.property(f.source.id());var owner=p.owner();
@@ -252,6 +284,10 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 var locked=clean.copy();locked.putString("Lock","declared-test-lock");
                 f.stock.loadWithComponents(locked,f.level.registryAccess());f.advance();
                 h.assertTrue(f.job()==null,"A native locked stock barrel is never consumed by automatic work");f.stock.loadWithComponents(clean,f.level.registryAccess());
+                long currentSlot=routineSlot(f.worker);field(f.worker,"lastRoutineSlot",currentSlot-1);f.advance();
+                h.assertTrue(f.job()==null&&count(f.stock,Items.OAK_LOG)==12,
+                        "An expired original routine slot cannot reserve another task before the ordinary scheduler owns the new shift");
+                field(f.worker,"lastRoutineSlot",currentSlot);
                 field(p,"owner",CityLifeState.Owner.player(UUID.randomUUID()));f.advance();
                 h.assertTrue(f.job()==null&&count(f.stock,Items.OAK_LOG)==12,"Private source ownership admits no plant reservation or stock extraction");
                 field(p,"owner",owner);field(f.worker,"health",8);f.advance();
@@ -281,10 +317,11 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 h.assertTrue(f.job().phase()==MunicipalPlantOperations.Phase.RETURN&&f.job().count()==8&&f.state.publicBalance(0)==treasury,
                         "A foreign occupied input cancels delivery and directs the same real cargo to its original stock");stage++;return;
             }
-            MunicipalPlantOperations.duty(f.level,f.state,f.worker);
+            long beforeReturnSlot=routineSlot(f.worker);MunicipalPlantOperations.duty(f.level,f.state,f.worker);
             h.assertTrue(f.job()==null&&count(f.stock,Items.OAK_LOG)==12&&f.furnace(0).getItem(0).getCount()==64
                             &&f.state.publicBalance(0)==treasury&&f.state.totalGold()==total,
                     "Attended return restores only the held eight logs, preserves the occupied machine and grants no fee");
+            h.assertTrue(routineSlot(f.worker)==beforeReturnSlot,"A confirmed native return preserves the original schedule slot without advancing it");
             // Every bank is now explicitly foreign; the native automatic duty
             // must leave named inventory alone, even at an authored position.
             for(int bank=0;bank<3;bank++){var foreign=new ItemStack(Items.COBBLESTONE);foreign.set(DataComponents.CUSTOM_NAME,Component.literal("Player input"));
@@ -385,7 +422,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                     if(country==f.source.countryId()&&city==f.source.cityId()){
                         all.addAll(f.plan.powerGridAt(f.source.site()));continue;
                     }
-                    int originX=-12_000_000+country*100_000,originZ=-12_000_000+city*2_000;
+                    int originX=-1_900_000+country*8_192,originZ=-1_900_000+city*2_048;
                     for(int n=0;n<kinds.size();n++){
                         var kind=kinds.get(n);int ordinal=n==kinds.size()-1?1:0;
                         var box=new InfrastructurePlan.Footprint(originX+n*64,originZ,originX+n*64+kind.width()-1,originZ+kind.depth()-1);

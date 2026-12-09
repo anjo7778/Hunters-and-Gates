@@ -150,6 +150,11 @@ public final class NativeSocietyMunicipalRestartGameTests {
             // authored viewpoint is selected. No later process assigns position.
             plant.observer.player.setPos(Vec3.atBottomCenterOf(plant.stance(MunicipalRepairSupply.locker(source))));
             players.add(plant.observer.player);previousPosition=body.position();
+            // The ordinary daily business restock transfers existing company
+            // cash to the treasury. Complete this declared fresh-only setup
+            // before using treasury deltas to count actual plant work fees;
+            // no native furnace, public barrel or filter input is supplied here.
+            for(var business:state.businesses())state.restock(business.facility(),CityLifeService.cycle(server));
             baselineFunds=funds();baselinePolicy=policy();baselineOperator=operatorAccounts();fuelStarted=level.getGameTime();
             check(baselineOperator.getLong("last_paid_cycle")<CityLifeService.cycle(server),"The first actual operator delivery is still unpaid");
             report.put("declared_initial_resources",resources());report.put("initial_resources",resources());
@@ -401,7 +406,12 @@ public final class NativeSocietyMunicipalRestartGameTests {
         void event(String name){events.add(Map.of("name",name,"tick",level.getGameTime(),"settlements",settlements));}
         String diagnostic(){return "stage="+stage+"/tick="+level.getGameTime()+"/fuel_started="+fuelStarted+"/settlements="+settlements;}
         void writeReport()throws Exception {var path=directory.resolve(stage+"-result.json");Files.writeString(path,new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report)+"\n");force(path);}
-        void fail(Throwable failure){if(finished)return;stopping=true;failure.printStackTrace();try{report.put("status","failed");report.put("failure",failure.toString());report.put("diagnostic",diagnostic());if(source!=null)report.put("failure_resources",resources());writeReport();}catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);evidenceFailure.printStackTrace();}Runtime.getRuntime().halt(74);}
+        void fail(Throwable failure){if(finished)return;stopping=true;failure.printStackTrace();try{
+            report.put("status","failed");report.put("failure",failure.toString());report.put("diagnostic",diagnostic());
+            if(state!=null)report.put("failure_funds",fundSummary());
+            if(worker!=null&&company!=null)report.put("failure_operator",operatorSummary());
+            if(source!=null)report.put("failure_resources",resources());writeReport();
+        }catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);evidenceFailure.printStackTrace();}Runtime.getRuntime().halt(74);}
     }
     private static long number(Object value,String name)throws Exception{var field=value.getClass().getDeclaredField(name);field.setAccessible(true);return ((Number)field.get(value)).longValue();}
     private static PlayerDataStorage playerStorage(MinecraftServer server)throws Exception{var field=PlayerList.class.getDeclaredField("playerIo");field.setAccessible(true);return (PlayerDataStorage)field.get(server.getPlayerList());}

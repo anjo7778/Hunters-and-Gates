@@ -266,6 +266,19 @@ public final class NativeSocietyOperatingSupplierResourceGameTests {
                 h.assertTrue(f.level.getGameTime()-waiting<24_000,"Depot repair waits for real original damage maturity");return;
             }
             field(worker,"routine",CityLifeState.Routine.WORKING);
+            // This scheduling component runs before body publication. An
+            // idle civic employee must yield to the actual depot-backed job;
+            // the ordinary travel owner, not this observation, owns a return.
+            field(worker,"location",f.plant.id());field(worker,"lastRoutineSlot",f.level.getGameTime()/6_000);
+            long beforeYield=f.state.publicBalance(0);
+            MunicipalPlantOperations.advance(f.level,f.state,f.plan,cycle);
+            var slot=worker.getClass().getDeclaredField("lastRoutineSlot");slot.setAccessible(true);
+            h.assertTrue(slot.getLong(worker)==-1&&!MunicipalPlantOperations.assigned(f.state,worker)
+                            &&job.repairWorker()==null&&job.repairCargo()==null&&worker.trip()==null
+                            &&worker.location().equals(f.plant.id())&&count(depot,Items.BARREL)==1
+                            &&f.level.getBlockState(target).isAir()&&f.state.publicBalance(0)==beforeYield,
+                    "Actual government depot stock yields the idle civic engineer's schedule for missing supplier-locker recovery without moving stock, assigning cargo or charging a fee");
+            field(worker,"location",f.source.id());field(worker,"lastRoutineSlot",f.level.getGameTime()/6_000);
             CityReconstruction.advance(f.level,f.state,cycle,8);
             h.assertTrue(worker.id().equals(job.repairWorker()),"The supplier's existing employer reserves its engineer despite its missing sole locker");
             publish(f.plant,MunicipalRepairSupply.locker(f.plant));

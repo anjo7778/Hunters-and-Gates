@@ -109,7 +109,7 @@ final class CityRepairProcurement {
         var company=company(level,state,d,source);
         return worker!=null&&company!=null&&company.facility.equals(worker.workplace)&&company.employees.contains(worker.id);
     }
-    private static boolean payable(ServerLevel level,CityLifeState state,Destination d,InfrastructurePlan.Facility source){
+    static boolean payable(ServerLevel level,CityLifeState state,Destination d,InfrastructurePlan.Facility source){
         var company=company(level,state,d,source);
         return depotRecovery(level,state,d.job(),source)?company!=null&&company.country==d.facility().countryId()
                 &&state.publicBalance(d.facility().countryId())>=1&&company.cash<CityLifeState.MAX_MONEY

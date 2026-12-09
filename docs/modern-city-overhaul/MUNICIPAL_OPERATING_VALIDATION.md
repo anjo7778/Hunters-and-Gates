@@ -1,6 +1,6 @@
-# Operating municipal utilities — validation receipt
+# Operating municipal utilities — earlier manual-supply validation receipt
 
-Recorded 2026-12-08 (America/Toronto). This receipt qualifies the operating municipal component described in [MUNICIPAL_OPERATING_UTILITIES.md](MUNICIPAL_OPERATING_UTILITIES.md). It does not qualify a combined city release.
+Recorded 2026-12-08 (America/Toronto). This preserved receipt qualifies only the earlier manual-supply implementation at the exact source below. [MUNICIPAL_OPERATING_UTILITIES.md](MUNICIPAL_OPERATING_UTILITIES.md) now describes a later autonomous supply and recovery continuation; these earlier results and limitations must not be transferred to that later source. This receipt does not qualify a combined city release.
 
 ## Exact source
 

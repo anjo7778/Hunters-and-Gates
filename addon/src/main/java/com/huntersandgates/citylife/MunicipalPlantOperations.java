@@ -289,10 +289,16 @@ public final class MunicipalPlantOperations {
     }
     private static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}
     private static void finish(ServerLevel level,CityLifeState state,Job job){
+        finish(level,state,job,false);
+    }
+    private static void finish(ServerLevel level,CityLifeState state,Job job,boolean completed){
         if(state.plantOperations.remove(job.facility,job)){
             var worker=state.civilian(job.worker);
             if(worker!=null&&(job.phase!=Phase.HOLD||job.writing)){if(worker.trip==null&&(worker.destination.equals(job.facility)||worker.destination.equals(job.supplier)))worker.destination="";
-                worker.lastRoutineSlot=-1;}
+                // A confirmed local handoff releases this job, not the
+                // employee's current shift. Preserve the original slot so a
+                // later native schedule boundary still owns ordinary travel.
+                if(!completed)worker.lastRoutineSlot=-1;}
             changed(level,state);
         }
     }
@@ -357,9 +363,9 @@ public final class MunicipalPlantOperations {
                     &&(target.unit()==null||!MunicipalRepairUnit.needsWork(level,target.unit())||MunicipalRepairUnit.blocked(level,f,target.unit())!=null))continue;
             var local=MunicipalRepairSupply.storage(level,state,f);
             if(local!=null&&count(local,BuiltInRegistries.ITEM.getKey(required.item()).toString())>=required.count())return true;
-            var demand=CityRepairProcurement.destination(level,state,job);var source=plan.repairSupplierAt(f.site()).orElse(null);
+            var demand=CityRepairProcurement.destination(level,state,job);var source=CityRepairProcurement.supplier(level,state,demand);
             var stock=source==null?null:MunicipalRepairSupply.storage(level,state,source);
-            if(demand!=null&&stock!=null&&CityRepairProcurement.payable(state,f,state.business(source.id()),demand.item())
+            if(demand!=null&&stock!=null&&CityRepairProcurement.payable(level,state,demand,source)
                     &&(count(stock,demand.item())>0||MunicipalRepairProduction.available(level,state,source,demand.item())
                         ||MunicipalRawSupply.task(level,state,source,demand.item())!=null))return true;
         }
@@ -370,6 +376,16 @@ public final class MunicipalPlantOperations {
                     ||MunicipalRawSupply.task(level,state,source,product)!=null);
         }
         return false;
+    }
+    private static void yieldForPriority(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility civic){
+        // Existing repair/development attendance may require the workshop.
+        // Let the ordinary travel owner return one idle local engineer only
+        // when actual actionable work has priority over another plant job.
+        var worker=state.civilians.values().stream().filter(c->!assigned(state,c)&&eligible(state,c,state.business(c.workplace))
+                &&employer(level,state,civic,state.business(c.workplace))&&c.trip==null&&c.destination.isEmpty()
+                &&c.routine==Routine.WORKING&&c.location.equals(civic.id())&&!c.location.equals(c.workplace))
+                .min(Comparator.comparing(Civilian::id)).orElse(null);
+        if(worker!=null&&worker.lastRoutineSlot!=-1){worker.lastRoutineSlot=-1;changed(level,state);}
     }
     /** At most one current operator per admitted civic plant. No absent native
      * body is moved and no route, resource, stock or worker is manufactured. */
@@ -394,10 +410,14 @@ public final class MunicipalPlantOperations {
                             &&(!(to.inventory instanceof FurnaceBlockEntity)||machine(level,to)))finish(level,state,held);
                 }
                 if(state.plantOperations.containsKey(civic.id())||state.plantOperations.size()>=MAX_JOBS
-                        ||plant(level,state,plan,civic.id())!=civic||higherPriority(level,state,plan,civic))continue;
+                        ||plant(level,state,plan,civic.id())!=civic)continue;
+                if(higherPriority(level,state,plan,civic)){yieldForPriority(level,state,civic);continue;}
                 var task=candidate(level,state,plan,civic);if(task==null||!current(level,state,plan))continue;
                 var worker=state.civilians.values().stream().filter(c->!assigned(state,c)&&eligible(state,c,state.business(c.workplace))
                         &&employer(level,state,civic,state.business(c.workplace))&&c.trip==null&&c.destination.isEmpty()
+                        // Held cargo may finish after a native shift boundary;
+                        // a fresh duty must wait for the ordinary scheduler.
+                        &&c.lastRoutineSlot==level.getGameTime()/6_000
                         &&c.routine==Routine.WORKING&&(c.location.equals(c.workplace)||c.location.equals(civic.id())))
                         .min(Comparator.comparing(Civilian::id)).orElse(null);
                 if(worker==null)continue;
@@ -535,7 +555,7 @@ public final class MunicipalPlantOperations {
         finally{
             if(sameEndpoint(level,to)&&same(to.inventory,after)){
                 if(ownership(level,state,plan,job,worker,to,returning)&&(returning||payable(level,state,job,worker,amount))){
-                    if(!returning)pay(level,state,job,worker,amount);finish(level,state,job);
+                    if(!returning)pay(level,state,job,worker,amount);finish(level,state,job,true);
                 }
                 // Completed native delivery without current authorization is
                 // retained as HOLD, without payment or a duplicate cargo.

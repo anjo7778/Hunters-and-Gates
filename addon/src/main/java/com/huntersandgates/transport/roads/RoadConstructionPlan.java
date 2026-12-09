@@ -260,9 +260,21 @@ public final class RoadConstructionPlan {
             adjacent.get(span.from()).add(new Link(span.to(), rise, distance)); adjacent.get(span.to()).add(new Link(span.from(), rise, distance));
         }
         if (!points.isEmpty()) {
-            Set<Integer> reached = new HashSet<>(); var pending = new java.util.ArrayDeque<Integer>(); reached.add(0); pending.add(0);
-            while (!pending.isEmpty()) for (Link next : adjacent.get(pending.remove())) if (reached.add(next.to())) pending.add(next.to());
-            if (reached.size() != points.size()) throw new IllegalArgumentException("Construction contains a disconnected street or access spur");
+            boolean geographic=terrain.countries().stream().allMatch(c->c.geography()!=null);
+            var anchors=new HashSet<Integer>();
+            if(geographic)for(var anchor:roads.snapshot().anchors())if(grades.containsKey(anchor.site())){
+                Integer index=indices.get(anchor.anchors().junction().point());if(index!=null)anchors.add(index);
+            }
+            Set<Integer> reached=new HashSet<>();int components=0;
+            for(int first=0;first<points.size();first++)if(reached.add(first)){
+                components++;boolean admittedAnchor=anchors.contains(first);
+                var pending=new java.util.ArrayDeque<Integer>();pending.add(first);
+                while(!pending.isEmpty())for(Link next:adjacent.get(pending.remove()))if(reached.add(next.to())){
+                    admittedAnchor|=anchors.contains(next.to());pending.add(next.to());
+                }
+                if(geographic&&!admittedAnchor)throw new IllegalArgumentException("Geographic construction contains a disconnected street or access spur without an admitted original road anchor");
+                if(!geographic&&components>1)throw new IllegalArgumentException("Construction contains a disconnected street or access spur");
+            }
         }
         // Nearby strips already share a physical pavement volume. Their
         // projected junctions must agree in height even when grid alignment

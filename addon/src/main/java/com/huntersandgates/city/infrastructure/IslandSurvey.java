@@ -14,9 +14,15 @@ import java.util.*;
  * helicopter apron inside that footprint, without a mainland road or teleport. */
 public final class IslandSurvey {
     public static final int MAX_SAMPLES_PER_COUNTRY=48,MAX_SITES=64;
-    public record Site(SiteKey city,InfrastructurePlan.Footprint footprint,int waterY,List<CityTerrainSurvey.Sample> samples) {
+    public record Site(SiteKey city,InfrastructurePlan.Footprint footprint,int waterY,List<CityTerrainSurvey.Sample> samples,FullWaterFootprint.Proof fullWater) {
+        public Site(SiteKey city,InfrastructurePlan.Footprint footprint,int waterY,List<CityTerrainSurvey.Sample> samples){this(city,footprint,waterY,samples,null);}
+        @Override public String toString(){
+            String legacy="Site[city="+city+", footprint="+footprint+", waterY="+waterY+", samples="+samples;
+            return legacy+(fullWater==null?"]":", fullWater="+fullWater+"]");
+        }
         public Site {
             Objects.requireNonNull(city);Objects.requireNonNull(footprint);samples=List.copyOf(samples);
+            if(fullWater!=null&&!fullWater.matches(footprint,waterY,5))throw new IllegalArgumentException("Complete water proof does not match its saved footprint");
             if(footprint.width()!=64||footprint.depth()!=64||waterY<63||waterY>96||samples.size()!=9)
                 throw new IllegalArgumentException("Invalid island admission");
             var points=points(footprint);
@@ -30,7 +36,9 @@ public final class IslandSurvey {
     public record Result(List<Site> sites,List<SiteKey> rejected){public Result{sites=List.copyOf(sites);rejected=List.copyOf(rejected);}}
     private IslandSurvey(){}
     public static Result survey(long seed,List<Country> countries,CitySitePlan cities,CityTerrainSurvey.Result terrain,
-                                RoadNetworkPlan roads,InfrastructurePlan facilities,List<AccessSpur> access,CityTerrainSurvey.Sampler sampler){
+                                RoadNetworkPlan roads,InfrastructurePlan facilities,List<AccessSpur> access,CityTerrainSurvey.Sampler sampler){return survey(seed,countries,cities,terrain,roads,facilities,access,sampler,null);}
+    public static Result survey(long seed,List<Country> countries,CitySitePlan cities,CityTerrainSurvey.Result terrain,
+                                RoadNetworkPlan roads,InfrastructurePlan facilities,List<AccessSpur> access,CityTerrainSurvey.Sampler sampler,FullWaterFootprint.Source water){
         List<Site> result=new ArrayList<>();List<SiteKey> rejected=new ArrayList<>();
         for(var country:countries.stream().sorted(Comparator.comparingInt(Country::id)).toList()){
             var coast=facilities.facilities().stream().filter(f->f.countryId()==country.id()&&f.kind()==FacilityKind.PORT)
@@ -41,7 +49,7 @@ public final class IslandSurvey {
             var city=cities.sites().stream().filter(c->c.countryId()==country.id()&&terrain.admitted(c.countryId(),c.cityId())&&(coast==null||c.cityId()==coast.cityId()))
                     .min(Comparator.comparingInt(CitySitePlan.Site::cityId)).orElse(null);
             if(city==null)continue;var key=new SiteKey(city.countryId(),city.cityId());
-            Map<Long,CityTerrainSurvey.Sample> samples=new LinkedHashMap<>();Site found=null;
+            Map<Long,CityTerrainSurvey.Sample> samples=new LinkedHashMap<>();Site found=null;int completeAttempts=0;
             int[][] directions={{0,-1},{1,0},{0,1},{-1,0},{-1,-1},{1,1},{1,-1},{-1,1}};
             List<int[]> candidates=new ArrayList<>();
             if(coast!=null){int cx=(coast.footprint().minX()+coast.footprint().maxX())/2,cz=(coast.footprint().minZ()+coast.footprint().maxZ())/2;
@@ -53,8 +61,10 @@ public final class IslandSurvey {
             for(int distance:new int[]{384,512,640,768})for(var direction:directions)candidates.add(new int[]{city.centerX()+direction[0]*distance,city.centerZ()+direction[1]*distance});
             outer:for(var candidate:candidates){
                 int x=Math.floorDiv(candidate[0]-32,16)*16,z=Math.floorDiv(candidate[1]-32,16)*16;
+                if(x-16< -2_000_000||z-16< -2_000_000||x+79>=2_000_000||z+79>=2_000_000)continue;
                 var box=new InfrastructurePlan.Footprint(x,z,x+63,z+63);
-                if(!country.bounds().contains(x-16,z-16)||!country.bounds().contains(x+79,z+79)
+                if(country.geography()!=null&&(water==null||!GeographicCoastAdmission.allows(country,city,box)))continue;
+                if(country.geography()==null&&(!country.bounds().contains(x-16,z-16)||!country.bounds().contains(x+79,z+79))
                         ||InfrastructurePlan.intersectsRoad(box,roads,32)
                         ||facilities.facilities().stream().anyMatch(f->f.footprint().intersects(box,64))
                         ||cities.sites().stream().anyMatch(c->x<=c.maxChunkX()*16+63&&x+63>=c.minChunkX()*16-48&&z<=c.maxChunkZ()*16+63&&z+63>=c.minChunkZ()*16-48)
@@ -67,7 +77,11 @@ public final class IslandSurvey {
                     if(value==null||value.surfaceHeight()!=center.surfaceHeight()||value.surfaceHeight()-value.oceanFloorHeight()<5){wet=false;break;}
                     grid.add(value);
                 }
-                if(wet){found=new Site(key,box,center.surfaceHeight(),grid);break outer;}
+                if(wet){
+                    FullWaterFootprint.Proof proof=null;
+                    if(water!=null){if(completeAttempts++>=3)break outer;var complete=water.inspect(box,center.surfaceHeight(),5);if(complete.isEmpty())continue;proof=complete.get();}
+                    found=new Site(key,box,center.surfaceHeight(),grid,proof);break outer;
+                }
                 if(samples.size()>=MAX_SAMPLES_PER_COUNTRY)break outer;
             }
             if(found==null)rejected.add(key);else result.add(found);

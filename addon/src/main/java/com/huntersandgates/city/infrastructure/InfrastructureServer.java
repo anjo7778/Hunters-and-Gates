@@ -48,21 +48,44 @@ public final class InfrastructureServer {
         InfrastructureSavedData saved=level.getDataStorage().get(factory,InfrastructureSavedData.NAME);
         boolean exists=Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(InfrastructureSavedData.NAME+".dat"));
         if(saved==null&&exists)saved=InfrastructureSavedData.unreadableFile();
+        boolean geographic=countries.state().countries().stream().anyMatch(c->c.geography()!=null);
+        FullWaterFootprint.Source fullWater=null;
+        if(geographic){
+            var original=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level))
+                    .filter(p->p.fullInfrastructure(level)).flatMap(p->p.captureRawColumns(level))
+                    .orElseThrow(()->new IllegalStateException("Geographic water admission requires original native block columns"));
+            fullWater=new FullWaterFootprint.Source(FullWaterFootprint.nativeColumns(original),level.getMinBuildHeight(),level.getMaxBuildHeight());
+        }
         if(saved==null){
             if(!freshAuthorized)throw new IllegalStateException("Existing world has no authorized infrastructure checkpoint");
             var sampler=com.huntersandgates.worldgen.CityTerrainSampler.create(level);
-            var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler);
+            var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler,fullWater);
             var admission=com.huntersandgates.transport.roads.HarborAccessAdmission.admit(level.getSeed(),countries.state().countries(),cities,terrain,roads,streets,coasts);
             var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted())
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
             planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
             var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,planned,countries.state().countries(),terrain);
-            var islands=IslandSurvey.survey(level.getSeed(),countries.state().countries(),cities,terrain,roads,planned,access,sampler);
+            var islands=IslandSurvey.survey(level.getSeed(),countries.state().countries(),cities,terrain,roads,planned,access,sampler,fullWater);
             planned=planned.withIslands(islands.sites(),islands.rejected());
-            saved=InfrastructureSavedData.create(planned);
+            saved=InfrastructureSavedData.create(planned,geographic);
             level.getDataStorage().set(InfrastructureSavedData.NAME,saved);
         }else{
             if(!saved.healthy())throw new IllegalStateException("Saved infrastructure is unreadable; original data is preserved");
+            if(saved.fullWaterFootprints()!=geographic)throw new IllegalStateException("Saved complete water policy does not match the frozen geographic profile");
+            if(fullWater!=null){
+                for(var coast:saved.plan().coasts()){
+                    var owner=countries.state().countries().stream().filter(c->c.id()==coast.city().countryId()).findFirst().orElseThrow();
+                    var city=cities.sites().stream().filter(c->c.countryId()==coast.city().countryId()&&c.cityId()==coast.city().cityId()).findFirst().orElseThrow();
+                    if(!GeographicCoastAdmission.allows(owner,city,coast.footprint()))throw new IllegalStateException("Saved harbor no longer has its exact source landmass");
+                    fullWater.requireReplay(coast.footprint(),coast.waterY(),4,coast.fullWater());
+                }
+                for(var island:saved.plan().islands()){
+                    var owner=countries.state().countries().stream().filter(c->c.id()==island.city().countryId()).findFirst().orElseThrow();
+                    var city=cities.sites().stream().filter(c->c.countryId()==island.city().countryId()&&c.cityId()==island.city().cityId()).findFirst().orElseThrow();
+                    if(!GeographicCoastAdmission.allows(owner,city,island.footprint()))throw new IllegalStateException("Saved island no longer has its exact source landmass");
+                    fullWater.requireReplay(island.footprint(),island.waterY(),5,island.fullWater());
+                }
+            }
             var expected=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts())
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());

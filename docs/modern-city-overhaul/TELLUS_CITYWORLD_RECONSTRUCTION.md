@@ -77,8 +77,8 @@ remain UNSURVEYED until the existing physical owners admit them.
 This component is opt-in through `-PcityGeographicCandidate=true` with the existing
 full construction profile. Unselected worlds retain their original rectangular
 geography and native context selection. Native floor/surface survey pairs use one
-original Tellus column; the original special spawn path retains its own native
-answers. Per-platmap native low/mid/high-rise contexts respond to admitted radius
+original Tellus column, matching CityWorld’s original terrain bridge even while
+native early height queries would return a spawn placeholder. Per-platmap native low/mid/high-rise contexts respond to admitted radius
 and preserve their original park, lot and spacing behavior; the existing native
 mask controls admission, so opening a stock/legacy CityWorld is not sufficient to
 enable the new zoning. A complete native footprint is blocked outside an admitted
@@ -111,3 +111,35 @@ bounded terrain/apron/slope/terrace rules and scoped harbor grading; complete
 post-palette/rotation structural-block admission; mandatory original building and
 physical elevated rail/road crossing/persistence proof; matched benchmarks and
 final exact-source combined native/visual/infrastructure acceptance. Keep draft.
+
+## Startup and coastal follow-up (still incomplete)
+
+The first geographic native world failed at the original 240-character provider
+policy guard. Source f5ab1d06 preserves that guard and legacy policy strings while
+binding the full geographic policy through SHA-256. Its actual paired terrain
+column and policy regressions passed in both original projection modes (four native
+executions). The next fresh world completed real geographic sampling but failed
+at construction’s obsolete single-connected-network assumption. Both failed worlds,
+logs, original saved owners and crash reports are retained. The corrected geographic
+construction allows separate components only when each contains an original road
+anchor for an admitted city, and retains orphan rejection and legacy connectivity.
+Its focused JVM cohort passed nine cases.
+
+Complete-water admission now checks every column of a 64x32 harbor and 64x64 island
+reservation, including depth, seven-block clearance and original native state
+identity. It rejects frozen water and solid waterlogged obstructions. The existing
+infrastructure owner persists strict schema-three proofs and rechecks them on
+reopen; legacy schemas and their fingerprint text remain unchanged. Coastal geometry
+rejects land hidden between sample corners and requires attachment to the source
+city’s exact polygon component. Geographic harbor grade preferences now use only
+the same country and landmass. The broader normal JVM cohort and all four optional
+source compiles pass; actual native state/codec cases and a new full geographic world
+remain pending. These changes do not certify operational water routes or generated
+physical harbor readiness.
+
+Baseline CI at 71a1a2af completed every selected job, including native construction,
+new-process saved-world reopening, native traffic, creation captures and optional
+infrastructure profiles. Its downloaded construction archive matches the published
+SHA-256. This remains historical baseline evidence, not acceptance for the new
+geographic source. Full building/crossing/terrain physical checks, source-matched
+save/reopen/infrastructure verification and matched startup remain required.

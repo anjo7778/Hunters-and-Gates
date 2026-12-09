@@ -73,6 +73,45 @@ public final class CountryGeography {
             }
             return false;
         }
+        /** A disconnected island is a separate component; holes never become land. */
+        public int componentContaining(double longitude,double latitude){
+            if(!Double.isFinite(longitude)||!Double.isFinite(latitude))return -1;
+            for(int index=0;index<prepared.size();index++){
+                var polygon=prepared.get(index);if(!inRing(polygon.getFirst(),longitude,latitude))continue;
+                boolean hole=false;for(int i=1;i<polygon.size();i++)if(inRing(polygon.get(i),longitude,latitude)){hole=true;break;}
+                if(!hole)return index;
+            }
+            return -1;
+        }
+        /** Complete polygon/rectangle intersection, including a tiny land island between all sampled corners. */
+        public boolean intersectsRectangle(double west,double south,double east,double north){
+            if(!Double.isFinite(west)||!Double.isFinite(south)||!Double.isFinite(east)||!Double.isFinite(north)||west>east||south>north||west< -180||east>180||south< -90||north>90)
+                throw new IllegalArgumentException("Invalid coastal geographic rectangle");
+            if(contains(west,south)||contains(east,south)||contains(east,north)||contains(west,north))return true;
+            for(var polygon:prepared)for(var ring:polygon)if(crossesBox(ring,west,south,east,north))return true;
+            return false;
+        }
+        /** Bounded attachment to the same native-projected land component as its source city. */
+        public boolean componentNearRectangle(int component,Projection projection,int minX,int minZ,int maxX,int maxZ,int maximumDistance){
+            if(component<0||component>=prepared.size()||maximumDistance<0||maximumDistance>2048||minX>maxX||minZ>maxZ)return false;
+            if(!projection.supports(minX,minZ)||!projection.supports(maxX,maxZ))return false;
+            double anchor=projection.longitude(((double)minX+maxX)*.5);
+            for(var ring:prepared.get(component))for(int i=1;i<ring.xs.length;i++){
+                double shift=360*Math.rint((anchor-(ring.west+ring.east)*.5)/360);
+                double ax=projection.x(ring.xs[i-1]+shift),az=projection.z(ring.ys[i-1]),bx=projection.x(ring.xs[i]+shift),bz=projection.z(ring.ys[i]);
+                if(Math.max(ax,bx)<minX-maximumDistance||Math.min(ax,bx)>maxX+maximumDistance||Math.max(az,bz)<minZ-maximumDistance||Math.min(az,bz)>maxZ+maximumDistance)continue;
+                if(segmentBox(ax,az,bx,bz,minX,minZ,maxX,maxZ))return true;
+                double nearest=Math.min(pointBoxDistance(ax,az,minX,minZ,maxX,maxZ),pointBoxDistance(bx,bz,minX,minZ,maxX,maxZ));
+                for(double x:new double[]{minX,maxX})for(double z:new double[]{minZ,maxZ})nearest=Math.min(nearest,pointSegmentDistance(x,z,ax,az,bx,bz));
+                if(nearest<=maximumDistance)return true;
+            }
+            return false;
+        }
+        private static double pointBoxDistance(double x,double z,int minX,int minZ,int maxX,int maxZ){return Math.hypot(Math.max(0,Math.max(minX-x,x-maxX)),Math.max(0,Math.max(minZ-z,z-maxZ)));}
+        private static double pointSegmentDistance(double x,double z,double ax,double az,double bx,double bz){
+            double dx=bx-ax,dz=bz-az,length=dx*dx+dz*dz,t=length==0?0:Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/length));
+            return Math.hypot(x-ax-t*dx,z-az-t*dz);
+        }
         /** Full closed rectangle, including interior holes and concave boundary intrusions. Corners alone are insufficient. */
         public boolean containsRectangle(double west,double south,double east,double north){
             if(!Double.isFinite(west)||!Double.isFinite(south)||!Double.isFinite(east)||!Double.isFinite(north)||west>east||south>north||west< -180||east>180||south< -90||north>90)return false;

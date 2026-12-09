@@ -43,7 +43,7 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
         if(!geographic)return legacy;
         if(!construction)throw new IllegalStateException("Geographic policy requires full native construction");
         String manifest=legacy+"\n"+com.huntersandgates.country.CountryGeography.CATALOGUE_SHA256+
-                "\npaired_original_column_v2\nzoning_radius_v1\ngeographic_anchored_road_components_v1";
+                "\npaired_original_column_v2\nzoning_radius_v1\ngeographic_anchored_road_components_v1\n"+com.huntersandgates.city.infrastructure.FullWaterFootprint.POLICY+"\n"+com.huntersandgates.city.infrastructure.GeographicCoastAdmission.POLICY+"\ngeographic_coastal_grade_scope_v1";
         try{
             return "huntersgates:geographic-cityworld/v1/"+HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
                     .digest(manifest.getBytes(java.nio.charset.StandardCharsets.UTF_8)));

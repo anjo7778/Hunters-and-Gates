@@ -60,7 +60,7 @@ public final class NativeIntelligenceClientProbe {
     private static boolean previousNoGravity;
     private static double previousMana, previousMp;
     private static Tag previousManaRefresh;
-    private static long preparedAt, spawnedAt, castAt = -1, lastSample = -1;
+    private static long preparedAt, spawnedAt, castAt = -1, lastSample = -1, nativeFacingSince = -1;
     private static long pendingAt = -1, dodgeAt = -1, firstObservedAt = -1;
     private static UUID cueOpponentId;
     private static int reactionTicks;
@@ -125,6 +125,7 @@ public final class NativeIntelligenceClientProbe {
         CooldownManager.set(player, "mana_refresh", 12000);
         vars.syncPlayerVariables(player);
         preparedAt = now(player); active = true;
+        nativeFacingSince = -1;
         sampledDecisionTick=-1;cueDecisionSamples.clear();
         var record = new LinkedHashMap<String, Object>();
         record.put("ability", ABILITY); record.put("caster_uuid", player.getUUID().toString());
@@ -179,7 +180,41 @@ public final class NativeIntelligenceClientProbe {
         require(active && castAt < 0, "The real intelligence attack may be cast only once");
         require(now(player) - preparedAt <= 180, "The actual loaded intelligence arena did not settle");
         var observer = observer(player);
-        if (!observer.onGround() || !MonsterIntelligenceRuntime.canSee(observer, player)) return false;
+        if (!observer.onGround() || !MonsterIntelligenceRuntime.canSee(observer, player)) {
+            nativeFacingSince = -1;
+            return false;
+        }
+        var look = observer.getLookControl();
+        double facing = Vec3.directionFromRotation(observer.getXRot(), observer.getYHeadRot())
+                .dot(player.getEyePosition().subtract(observer.getEyePosition()).normalize());
+        boolean tracking = look.isLookingAtTarget()
+                && new Vec3(look.getWantedX(), look.getWantedY(), look.getWantedZ())
+                        .distanceToSqr(player.getEyePosition()) < .01;
+        boolean pursuit = ModList.get().isLoaded("epicfight") ? EpicReadiness.pursuing(observer)
+                : observer.goalSelector.getAvailableGoals().stream().anyMatch(goal -> goal.isRunning()
+                        && goal.getGoal() instanceof net.minecraft.world.entity.ai.goal.MeleeAttackGoal);
+        boolean engaged = observer.getTarget() == player && facing > .98 && tracking && pursuit
+                && !observer.swinging && observer.hurtTime == 0 && !observer.isUsingItem()
+                && (!ModList.get().isLoaded("epicfight") || EpicReadiness.uncommitted(observer));
+        long tick = now(player);
+        if (!engaged) nativeFacingSince = -1;
+        else if (nativeFacingSince < 0) nativeFacingSince = tick;
+        long decisionTick = MonsterIntelligenceRuntime.lastDecisionTick(observer);
+        boolean observedWhileFacing = nativeFacingSince >= 0 && tick > nativeFacingSince
+                && decisionTick >= nativeFacingSince && MonsterIntelligenceRuntime.lastDecision(observer)
+                        .filter(chosen -> chosen.action() == Action.CONTINUE_NATIVE
+                                && player.getUUID().equals(chosen.targetId())
+                                && chosen.reason().equals("native_attack_opportunity")).isPresent();
+        var record = new LinkedHashMap<>(serverEvidence);
+        record.put("native_cast_readiness", Map.of("game_tick", tick, "facing_since", nativeFacingSince,
+                "decision_tick", decisionTick, "engaged", engaged, "observed_while_facing", observedWhileFacing,
+                "tracking", tracking, "pursuit", pursuit, "facing", facing, "distance", observer.distanceTo(player)));
+        serverEvidence = Map.copyOf(record);
+        // Spawn orientation can briefly see the caster while an ordinary random
+        // look or ambient movement goal still owns the body. Admit the one paid
+        // warning only after genuine native pursuit and a fresh observation.
+        // The original setup/attack deadlines, geometry and AI owners remain.
+        if (!engaged || !observedWhileFacing) return false;
         cast(player);
         return true;
     }
@@ -580,6 +615,20 @@ public final class NativeIntelligenceClientProbe {
         return Map.of("samples", ordered.size(), "mean_ns", ordered.stream().mapToLong(Long::longValue).average().orElseThrow(),
                 "p95_ns", ordered.get(Math.min(ordered.size() - 1, (int) Math.ceil(ordered.size() * .95) - 1)),
                 "max_ns", ordered.getLast());
+    }
+
+    private static final class EpicReadiness {
+        private static boolean pursuing(CaveSpider observer) {
+            return observer.goalSelector.getAvailableGoals().stream().anyMatch(goal -> goal.isRunning()
+                    && goal.getGoal() instanceof yesman.epicfight.world.entity.ai.goal.TargetChasingGoal);
+        }
+        private static boolean uncommitted(CaveSpider observer) {
+            var patch = yesman.epicfight.world.capabilities.EpicFightCapabilities.getEntityPatch(observer,
+                    yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch.class);
+            if (patch == null || patch.isStunned()) return false;
+            var state = patch.getEntityState();
+            return !state.attacking() && !state.inaction() && !state.hurt() && !state.knockDown();
+        }
     }
 
     /** Optional pinned public hook; no renderer is replaced or manually invoked. */

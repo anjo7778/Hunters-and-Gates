@@ -17,6 +17,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -314,9 +315,18 @@ public final class NativeStorefrontObservation {
                 if(shape.minX!=0||shape.minY!=0||shape.minZ!=0||shape.maxX!=1||shape.maxZ!=1||top<1||top>16||Math.abs(shape.maxY-top/16.0)>1e-7)continue;
                 // A complete native floor over a basement is valid
                 // pedestrian support; do not demand two solid layers.
-                if(!chunk.getBlockState(at.above()).isAir()||!chunk.getBlockState(at.above(2)).isAir())continue;
+                var feet=chunk.getBlockState(at.above());
+                // Only a single vanilla snow layer with genuinely empty native
+                // collision may share the original full-height floor cell.
+                // Keep head clearance, floor material and all other geometry gates.
+                boolean harmlessSnow=top==16&&feet.is(Blocks.SNOW)
+                        &&feet.getValue(SnowLayerBlock.LAYERS)==1&&!feet.hasBlockEntity()
+                        &&feet.getFluidState().isEmpty()&&feet.getCollisionShape(chunk,at.above()).isEmpty();
+                if((!feet.isAir()&&!harmlessSnow)||!chunk.getBlockState(at.above(2)).isAir())continue;
                 var s=new StringBuilder("native_storefront_column_v1\n").append(lotId).append('\n');
-                for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
+                // A transient collision-free snow layer is equivalent to ordinary
+                // air here, so snowfall or melting cannot revoke the same premises.
+                for(int dy=-1;dy<=2;dy++)append(s,dy==1&&harmlessSnow?Blocks.AIR.defaultBlockState():chunk.getBlockState(at.above(dy)));
                 result=new NativeParkingEndpoint.Column(x,z,y*16+top,InfrastructurePlan.hash(s.toString()));break;
             }
         }

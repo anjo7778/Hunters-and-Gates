@@ -441,6 +441,11 @@ public final class MonsterIntelligenceRuntime {
                     order.order()==GroupTactics.Order.COVER_RETREAT?Action.PROTECT_ALLY:null;
             if(ordered!=null&&actions.contains(ordered))entry.last=new Decision(ordered,targetId,.6,brain.traits().reactionTicks(brain.learnedExposures()),"observed_local_command");
         }
+        // A fresh native-continuation decision must release an earlier search
+        // intent. Otherwise its priority-zero MOVE goal can keep the ordinary
+        // chase/look owner out even while the current decision says to yield.
+        // cancel() stops only the path still owned by this temporary intent.
+        if(entry.last.action()==Action.CONTINUE_NATIVE)entry.movement.cancel();
         if(entry.last.action()==Action.RALLY){share(entry,allies,saved,tick);entry.witnessedCommanderLoss=false;entry.witnessedLosses=0;}
         entry.previousCommander=group.commander().orElse(entry.previousCommander);
         if(entry.last.action()==Action.BLOCK&&shieldHand(mob)!=null) {

@@ -34,6 +34,33 @@ public final class MonarchAuthorityAdmissionGameTests {
     private static final String BATCH = "monarch_authority_native_admission";
     private static final String IDENTITY = "evolution";
 
+    @GameTest(template="empty",batch="monarch_solo_admission",timeoutTicks=100)
+    public static void personalTrialOpensItsOwnNativeInstanceAndReturnsWithoutCompanions(GameTestHelper helper){
+        try(var scene=new Scene(helper)){
+            scene.transcendent();var actor=scene.fixture.player;
+            helper.getLevel().setBlock(actor.blockPosition().below(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);
+            AuthorityFragmentFixture.issue(helper,actor,IDENTITY);MonarchAuthorityTrials.attune(actor);
+            var home=actor.position();var level=actor.serverLevel();
+            String message=MonarchAuthorityTrials.begin(actor,Stage.PARTIAL);
+            try{
+                helper.assertTrue(actor.level().dimension().equals(com.huntersandgates.monarch.MonarchSoloTrials.DIMENSION)
+                        &&MonarchAuthorityTrials.observing(actor),"Real solo entry begins a continuous original-body trial: "+message);
+                var data=com.huntersandgates.monarch.MonarchSoloTrialSavedData.get(actor.server);
+                var visit=data.state().active(scene.holder()).orElseThrow();
+                var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(actor.serverLevel()).getInstance(visit.instance()).orElseThrow();
+                helper.assertTrue(instance.participants().equals(java.util.Set.of(actor.getUUID()))
+                        &&instance.encounter("vanguard").orElseThrow().trackedMobs().size()==4
+                        &&!instance.encounter("sovereign").orElseThrow().activated(),"Only the candidate is admitted; four original native guards precede an untriggered boss");
+                helper.assertTrue(!MonarchAuthorityTrials.partialQualified(actor)&&!MonarchAuthorityTrials.completeQualified(actor),"Entry creates no later award");
+                MonarchAuthorityTrials.abandon(actor);
+                helper.assertTrue(actor.level()==level&&actor.position().distanceToSqr(home)<.01&&!MonarchAuthorityTrials.observing(actor)
+                        &&data.state().visits().get(visit.instance()).status()==com.huntersandgates.monarch.MonarchSoloTrialState.Status.CLOSED,
+                        "Abandonment returns the original player and closes the exact room reservation");
+            }finally{MonarchAuthorityTrials.abandon(actor);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 100)
     public static void actualOriginalFragmentRequiresTranscendenceThenAttunesExactlyOnce(GameTestHelper helper) {
         try (var scene = new Scene(helper)) {

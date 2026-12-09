@@ -100,7 +100,7 @@ public final class MonarchAuthorityTrials {
         var admission = admission(actor, Stage.ATTUNED);
         if (admission == null) return denied(actor);
         if (!actor.level().dimension().equals(Level.OVERWORLD))
-            return "Attune your original fragment while present in the Overworld; the later expedition starts inside its exceptional dungeon.";
+            return "Attune your original fragment while present in the Overworld; the later personal trial starts with begin partial or complete.";
         var server = actor.getServer(); String identity = admission.definition().id(); var holder = admission.holder();
         try {
             var ledger = PowerPolicyServer.authorityLedger(server);
@@ -154,7 +154,18 @@ public final class MonarchAuthorityTrials {
         } catch (IllegalArgumentException | IllegalStateException rejected) { return unavailable(); }
     }
 
-    public static String begin(LivingEntity actor, Stage stage) {
+    public static String begin(LivingEntity actor, Stage stage) { return MonarchSoloTrials.enter(actor,stage); }
+    static String entryBlocker(LivingEntity actor,Stage stage) {
+        if(stage!=Stage.PARTIAL&&stage!=Stage.COMPLETE)return "Choose partial or complete.";
+        var admitted=admission(actor,stage);if(admitted==null)return denied(actor);
+        var ledger=PowerPolicyServer.authorityLedger(actor.getServer());
+        if(!retainedProof(actor,admitted.holder(),admitted.definition().id(),stage==Stage.PARTIAL?Stage.ATTUNED:Stage.PARTIAL))
+            return "Earn your original fragment attunement and preceding Authority stage first.";
+        if(MonarchAuthorityProof.qualified(ledger,admitted.holder(),admitted.definition().id(),stage))return "Your earned Authority stage is already retained.";
+        return "";
+    }
+    static String beginAdmitted(LivingEntity actor, Stage stage) {
+        if(!MonarchSoloTrials.active(actor))return "Enter your own solo trial first.";
         if (stage != Stage.PARTIAL && stage != Stage.COMPLETE) return "Choose partial or complete; attunement consumes its original physical fragment separately.";
         var admission = admission(actor, stage); if (admission == null) return denied(actor);
         var server = actor.getServer(); String identity = admission.definition().id(); var holder = admission.holder();
@@ -165,7 +176,7 @@ public final class MonarchAuthorityTrials {
             if (MonarchAuthorityProof.qualified(ledger, holder, identity, stage)) return "Your earned " + stage + " Authority is already retained.";
             UUID instance = instanceId(actor);
             if (instance == null || expedition(actor, instance, false) == null)
-                return "Begin while your original body is inside its native, active exceptional Absolute Being dungeon, admitted through the original gate party.";
+                return "Begin while your original body is inside your own active personal trial.";
             var progress = ledger.progress(holder, identity).orElseThrow();
             if (stage == Stage.COMPLETE && MonarchAuthorityProof.headerFact(ledger.attempts().get(progress.partial())).encounter().equals(instance))
                 return "Complete Authority requires a fresh exceptional instance after the earned Partial expedition.";
@@ -186,14 +197,18 @@ public final class MonarchAuthorityTrials {
             if (!PowerPolicyServer.updateAuthorityLedger(server, revision, ledger,
                     ledger.beginAttempt(attempt, holder, identity, stage, progress.fragment(), now))) return unavailable();
             revision = PowerPolicyServer.revision(server); ledger = PowerPolicyServer.authorityLedger(server);
-            var header = new Fact(attempt, MonarchAuthorityProof.header(identity, stage), instance, actor.getUUID(), null, now);
+            var header = new Fact(attempt, MonarchAuthorityProof.soloHeader(identity, stage), instance, actor.getUUID(), null, now);
             if (!PowerPolicyServer.updateAuthorityLedger(server, revision, ledger, ledger.recordFact(attempt, header))) return unavailable();
             SESSIONS.put(actor, new Session(actor, admission, stage, attempt, progress.fragment(), instance, now));
-            return "The " + identity + " " + stage + " expedition has begun. Complete its ordered native actions and defeat the original exceptional boss without leaving, dying, reconnecting or idling.";
+            return "The " + identity + " " + stage + " solo trial has begun. Complete its ordered native actions and defeat its original guardian without leaving, dying, reconnecting or idling.";
         } catch (IllegalArgumentException | IllegalStateException rejected) { return unavailable(); }
     }
 
     public static String abandon(LivingEntity actor) {
+        if(MonarchSoloTrials.leave(actor))return "Returned from your personal trial. Earned stages and the original fragment remain recorded.";
+        return abandonJournal(actor);
+    }
+    static String abandonJournal(LivingEntity actor) {
         if (actor == null || actor.getServer() == null || !actor.getServer().isSameThread()) return unavailable();
         var holder = AuthorityFragmentCustody.holder(actor); if (holder == null) return denied(actor);
         boolean had = SESSIONS.containsKey(actor); retire(actor);
@@ -226,6 +241,11 @@ public final class MonarchAuthorityTrials {
         var ids = stage == Stage.COMPLETE ? List.of(progress.partial(), progress.complete()) : List.of(progress.partial());
         for (var id : ids) {
             var header = MonarchAuthorityProof.headerFact(ledger.attempts().get(id));
+            if(header!=null&&MonarchAuthorityProof.solo(ledger.attempts().get(id))){
+                var attempt=ledger.attempts().get(id);
+                if(!MonarchSoloTrials.retained(actor.getServer(),header.encounter(),holder,identity,attempt.stage()))return false;
+                continue;
+            }
             if (header == null || deposits.receipt(header.encounter()).filter(r -> r.nativeThreat() == 9
                     && r.dimension().equals(DIMENSION) && r.plannedBlocks() == GateDepositPlan.count(9)).isEmpty()) return false;
         }
@@ -237,10 +257,10 @@ public final class MonarchAuthorityTrials {
         var progress = ledger.progress(admission.holder(), admission.definition().id()).orElse(null);
         var result = new ArrayList<String>(); result.add(admission.definition().name() + " Authority: " + (progress == null ? "unattuned" : progress.stage()));
         var session = SESSIONS.get(actor);
-        if (session == null || !live(session, false)) result.add("No continuous battlefield expedition is active. Partial and Complete each need a distinct authenticated exceptional instance.");
+        if (session == null || !live(session, false)) result.add("No personal trial is active. Enter with /huntermonarch authority begin partial|complete. Each stage has a distinct solo chamber.");
         else {
             var attempt = ledger.attempts().get(session.attempt); var goal = MonarchAuthorityProof.next(attempt);
-            result.add(session.stage + " next: " + goal.map(g -> g.name().replace('_', ' ') + " using " + g.ability()).orElse("defeat the original exceptional boss"));
+            result.add(session.stage + " next: " + goal.map(g -> g.name().replace('_', ' ') + " using " + g.ability()).orElse("defeat the original trial guardian"));
             result.add("Trial limit: 15 minutes; no gap of 2 minutes without genuine native combat. Ordered actions have their own shorter combination windows.");
         }
         return List.copyOf(result);
@@ -325,7 +345,7 @@ public final class MonarchAuthorityTrials {
         if(!(actor instanceof HunterEntity hunter)||session==null||!session.monarch.equals("plague")
                 ||session.stage!=Stage.COMPLETE||!live(session,false))return true;
         var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
-        if(!MonarchAuthorityProof.next(attempt).filter(MonarchAuthorityProof.goals("plague",Stage.COMPLETE).getFirst()::equals).isPresent())return true;
+        if(!MonarchAuthorityProof.next(attempt).filter(MonarchAuthorityProof.goals(attempt).getFirst()::equals).isPresent())return true;
         if(seed==null||!MonarchFields.infectable(seed)||seed.level()!=session.level)return false;
         return session.level.getEntitiesOfClass(LivingEntity.class,seed.getBoundingBox().inflate(3),
                 candidate->MonarchFields.withinPlagueSpreadReach(seed,candidate)
@@ -421,7 +441,7 @@ public final class MonarchAuthorityTrials {
                 int count = MonarchAuthorityProof.continuationCount(attempt);
                 if (!MonarchAuthorityProof.readyForBoss(attempt) || friendly || receipt == null || count < 0 || count >= 30
                         || now - MonarchAuthorityProof.lastProvenActivity(attempt) < 600
-                        || MonarchAuthorityProof.goals(session.monarch, session.stage).stream().noneMatch(g -> !g.incoming()
+                        || MonarchAuthorityProof.goals(attempt).stream().noneMatch(g -> !g.incoming()
                                 && g.ability().equals(evidence.abilityId()) && g.kinds().contains(evidence.kind()))) return;
                 objective = MonarchAuthorityProof.continuation(session.monarch, session.stage, count + 1, evidence.abilityId());
             }
@@ -467,6 +487,32 @@ public final class MonarchAuthorityTrials {
         } catch (IllegalArgumentException | IllegalStateException rejected) { retire(actor); }
     }
 
+    static boolean readyForSoloBoss(LivingEntity actor) {
+        var session=SESSIONS.get(actor);
+        return session!=null&&MonarchSoloTrials.active(actor)&&live(session,false)
+                &&MonarchAuthorityProof.readyForBoss(PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt));
+    }
+    static boolean soloDefeat(MonarchSoloTrials.Terminal proof) {
+        if(proof==null||!proof.valid())return false;
+        var actor=proof.actor();var session=SESSIONS.get(actor);
+        if(session==null||!session.instance.equals(proof.instance())||!live(session,true))return false;
+        try{
+            var server=actor.getServer();long revision=PowerPolicyServer.revision(server);var ledger=PowerPolicyServer.authorityLedger(server);
+            var attempt=ledger.attempts().get(session.attempt);
+            if(!MonarchAuthorityProof.solo(attempt)||!MonarchAuthorityProof.readyForBoss(attempt))return false;
+            var terminal=new Fact(MonarchAuthorityProof.terminalEvent(session.holder,session.instance),
+                    MonarchAuthorityProof.terminal(session.monarch,session.stage),session.instance,proof.bossId(),null,clock(actor));
+            var next=ledger.recordFact(session.attempt,terminal);
+            if(MonarchAuthorityProof.qualifyingFacts(next.attempts().get(session.attempt)).isEmpty()
+                    ||!proof.valid()||!PowerPolicyServer.updateAuthorityLedger(server,revision,ledger,next))return false;
+            revision=PowerPolicyServer.revision(server);ledger=PowerPolicyServer.authorityLedger(server);
+            attempt=ledger.attempts().get(session.attempt);var progress=ledger.progress(session.holder,session.monarch).orElseThrow();
+            var attuned=ledger.attempts().get(progress.attunement());
+            if(!proof.valid()||!live(session,true)||!PowerPolicyServer.updateAuthorityLedger(server,revision,ledger,
+                    ledger.completeAttempt(session.attempt,MonarchAuthorityProof.qualifyingFacts(attempt),attuned.consumedBy(),clock(actor))))return false;
+            SESSIONS.remove(actor);return true;
+        }catch(IllegalArgumentException|IllegalStateException rejected){retire(actor);return false;}
+    }
     private static boolean live(Session session, boolean terminal) {
         var actor = session.actor; var current = admission(actor, session.stage);
         if (current == null || !current.holder().equals(session.holder) || !current.definition().id().equals(session.monarch)
@@ -479,7 +525,7 @@ public final class MonarchAuthorityTrials {
         long proven = MonarchAuthorityProof.lastProvenActivity(attempt);
         if (proven < session.startedAt) return false;
         var next = MonarchAuthorityProof.next(attempt).orElse(null);
-        long window = next == null || next.equals(MonarchAuthorityProof.goals(session.monarch, session.stage).getFirst())
+        long window = next == null || next.equals(MonarchAuthorityProof.goals(attempt).getFirst())
                 ? MonarchAuthorityProof.MAX_IDLE_TICKS : next.maximumGap();
         // An expired authored combination fails immediately; later combat cannot repair its old sequence.
         if (clock(actor) < proven || clock(actor) - proven > window) return false;
@@ -489,6 +535,7 @@ public final class MonarchAuthorityTrials {
     }
     private static UUID instanceId(LivingEntity actor) {
         if (actor == null || actor.getServer() == null) return null;
+        var personal=MonarchSoloTrials.instance(actor);if(personal!=null)return personal;
         var source = actor;
         if (actor instanceof HunterEntity && actor.getPersistentData().hasUUID("hs_party_owner"))
             source = actor.getServer().getPlayerList().getPlayer(actor.getPersistentData().getUUID("hs_party_owner"));
@@ -498,6 +545,7 @@ public final class MonarchAuthorityTrials {
         catch (IllegalArgumentException invalid) { return null; }
     }
     private static DungeonInstanceSavedData.Instance expedition(LivingEntity actor, UUID id, boolean terminal) {
+        if(actor!=null&&actor.level().dimension().equals(MonarchSoloTrials.DIMENSION))return MonarchSoloTrials.admitted(actor,id,terminal);
         if (id == null || !(actor.level() instanceof ServerLevel level) || !level.dimension().location().toString().equals(DIMENSION)
                 || !id.equals(instanceId(actor))) return null;
         UUID participant;
@@ -578,21 +626,13 @@ public final class MonarchAuthorityTrials {
             if (allowAttune && actor.level().dimension().equals(Level.OVERWORLD) && (AuthorityFragmentCustody.ownedFragment(actor, identity).isPresent()
                     || ledger.attempts().values().stream().anyMatch(a -> a.holder().equals(owner) && a.monarch().equals(identity)
                         && a.stage() == Stage.ATTUNED && a.status() == AttemptStatus.ACTIVE))) attune(actor);
-        } else if (progress.stage() != Stage.COMPLETE) {
-            var id = instanceId(actor);
-            if (id == null) return;
-            var stage = progress.stage() == Stage.ATTUNED ? Stage.PARTIAL : Stage.COMPLETE;
-            if (!ledger.settings().permits(owner, identity, stage)) return;
-            if (stage == Stage.COMPLETE) {
-                var partial = MonarchAuthorityProof.headerFact(ledger.attempts().get(progress.partial()));
-                if (partial == null || id.equals(partial.encounter())) return;
-            }
-            // One autonomous expedition per native instance/stage. Failed helpers must reach a new real raid;
-            // they cannot fill the durable bounded journal by retrying every AI scheduling interval.
-            boolean attempted = ledger.attempts().values().stream().anyMatch(a -> a.holder().equals(owner)
-                    && a.monarch().equals(identity) && a.stage() == stage && MonarchAuthorityProof.headerFact(a) != null
-                    && MonarchAuthorityProof.headerFact(a).encounter().equals(id));
-            if (!attempted && expedition(actor, id, false) != null) begin(actor, stage);
+        } else if (progress.stage() != Stage.COMPLETE && allowAttune && actor.level().dimension().equals(Level.OVERWORLD)
+                &&com.huntersandgates.society.NativeSocietyMonarchAccess.readyForSolo(actor)) {
+            var data=MonarchSoloTrialSavedData.get(actor.getServer());
+            if(!data.healthy()||data.state().active(owner).isPresent())return;
+            long now=clock(actor);
+            if(data.state().visits().values().stream().anyMatch(v->v.holder().equals(owner)&&now-v.startedAt()<24000))return;
+            begin(actor,progress.stage()==Stage.ATTUNED?Stage.PARTIAL:Stage.COMPLETE);
         }
     }
     /** Registered players run their living tick through the native connection's doTick owner.

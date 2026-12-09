@@ -19,14 +19,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Stores the extension in the native character record, independent of its entity. */
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.data.SocietyHunterProfile", remap = false)
-public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, com.huntersandgates.monster.NativeWithdrawalCarrier {
+public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, com.huntersandgates.monster.NativeWithdrawalCarrier, com.huntersandgates.monarch.MonarchSoloNpcCarrier {
+    @Unique private Tag huntersgates$soloTrial;
+    @Override public Tag hg$getSoloTrial(){return huntersgates$soloTrial;}
+    @Override public void hg$setSoloTrial(Tag value){huntersgates$soloTrial=value==null?null:value.copy();}
     @Unique private Tag huntersgates$withdrawal;
     @Override public Tag hg$getWithdrawal(){return huntersgates$withdrawal;}
     @Override public void hg$setWithdrawal(Tag value){huntersgates$withdrawal=value==null?null:value.copy();}
 
     @Inject(method={"isAvailable()Z","isOperationallyIdle()Z"},at=@At("HEAD"),cancellable=true)
     private void huntersgates$holdWithdrawn(CallbackInfoReturnable<Boolean> callback){
-        if(huntersgates$withdrawal!=null)callback.setReturnValue(false);
+        if(huntersgates$withdrawal!=null||huntersgates$soloTrial!=null)callback.setReturnValue(false);
     }
     @Unique
     private NativeGrowthState huntersgates$growth;
@@ -96,6 +99,7 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, 
             NativePowerStorage.writeProfile((SocietyHunterProfile) (Object) this, saved);
             com.huntersandgates.society.NativeSocietyMonarchAccess.writeProfile((SocietyHunterProfile) (Object) this, saved);
             if(huntersgates$withdrawal!=null)saved.put(com.huntersandgates.monster.NativeWithdrawalService.KEY,huntersgates$withdrawal.copy());
+            if(huntersgates$soloTrial!=null)saved.put("huntersgatesSoloTrial",huntersgates$soloTrial.copy());
         }
     }
 
@@ -111,6 +115,7 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, 
             com.huntersandgates.society.NativeSocietyMonarchAccess.readProfile(profile, saved);
             var carrier=(com.huntersandgates.monster.NativeWithdrawalCarrier)(Object)profile;
             carrier.hg$setWithdrawal(saved.get(com.huntersandgates.monster.NativeWithdrawalService.KEY));
+            ((com.huntersandgates.monarch.MonarchSoloNpcCarrier)(Object)profile).hg$setSoloTrial(saved.get("huntersgatesSoloTrial"));
         }
     }
 }

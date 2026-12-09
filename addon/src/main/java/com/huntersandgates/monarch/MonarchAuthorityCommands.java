@@ -117,7 +117,7 @@ public final class MonarchAuthorityCommands {
         if (MonarchNativeAccess.identity(actor).filter("judgment"::equals).isPresent())
             tell(source, JudgmentAuthorityProgress.describe(actor));
         else for (String line : MonarchAuthorityTrials.describe(actor)) tell(source, line);
-        tell(source, "Use /huntermonarch authority attune with your original compatible fragment; begin partial or complete inside an eligible exceptional dungeon. Judgment uses /hunterjudgment enter partial or authority.");
+        tell(source, "Use /huntermonarch authority attune with your original compatible fragment; begin partial or complete from safe Overworld ground to enter your personal trial. Judgment uses /hunterjudgment enter partial or authority.");
         tell(source, "Use /huntermonarch authority research to review your own verified fragment discoveries privately.");
         return 1;
     }

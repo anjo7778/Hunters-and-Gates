@@ -115,6 +115,33 @@ public final class MonarchAuthorityProof {
             default -> List.of();
         };
     }
+    /** Solo facts use a new protocol; retained party awards keep their original meaning. */
+    public static String soloHeader(String monarch, Stage stage) { return prefix(monarch, stage) + "solo_expedition_v3"; }
+    public static boolean solo(Attempt attempt) {
+        return attempt != null && attempt.stage() != Stage.ATTUNED && attempt.facts().values().stream()
+                .anyMatch(f -> f.objective().equals(soloHeader(attempt.monarch(), attempt.stage())));
+    }
+    public static List<Goal> soloGoals(String monarch, Stage stage) {
+        if (stage != Stage.COMPLETE) return goals(monarch, stage);
+        return switch (monarch) {
+            case "iron_body" -> List.of(g("rampart_endures_alone", IRON_REBUKE, Kind.GUARD),
+                    g("tempered_counter", IRON_REBUKE, Kind.CONTROL).target(0,true).cast(0,true).within(80),
+                    g("breach_reaches", IRON_REBUKE, Kind.HIT).target(0,false).cast(0,true).within(20),
+                    g("iron_advance", IRON_MANIFESTATION, Kind.TRANSFORMATION).target(2,true).within(120));
+            case "creation" -> List.of(g("construct_engages_alone", CREATION_CONSTRUCT, Kind.SUMMON_ASSIST),
+                    g("own_equipment_restored", CREATION_WORKSHOP, Kind.REPAIR).amount(2).within(240),
+                    g("construct_changes_front", CREATION_CONSTRUCT, Kind.SUMMON_ASSIST).target(0,false).cast(0,true).within(160),
+                    g("maker_answers", CREATION_MANIFESTATION, Kind.TRANSFORMATION).target(2,true).within(160));
+            case "judgment" -> List.of(g("native_harm", INCOMING, Kind.HIT),
+                    g("verdict_returns", JUDGMENT_DOMAIN, Kind.DOMAIN).target(0,true).within(240),
+                    g("own_wounds_restored", JUDGMENT_DOMAIN, Kind.HEAL).cast(1,true).within(160),
+                    g("second_attacker_guard", JUDGMENT_MANIFESTATION, Kind.INTERCEPT, Kind.GUARD).target(0,false).within(200));
+            default -> goals(monarch,stage);
+        };
+    }
+    public static List<Goal> goals(Attempt attempt) {
+        return attempt == null ? List.of() : solo(attempt) ? soloGoals(attempt.monarch(),attempt.stage()) : goals(attempt.monarch(),attempt.stage());
+    }
     public static String attunement(String monarch) { return "authority_" + monarch + "_attuned_original_v1"; }
     public static String header(String monarch, Stage stage) {
         return prefix(monarch, stage) + ("plague".equals(monarch) ? PLAGUE_EXPEDITION_V2 : EXPEDITION_V1);
@@ -137,6 +164,7 @@ public final class MonarchAuthorityProof {
         if (attempt == null) return null;
         var headers = attempt.facts().values().stream().filter(f ->
                 f.objective().equals(header(attempt.monarch(), attempt.stage()))
+                        || f.objective().equals(soloHeader(attempt.monarch(), attempt.stage()))
                         || plagueBattlefieldTrial(attempt) && f.objective().equals(prefix("plague", attempt.stage()) + EXPEDITION_V1))
                 .limit(2).toList();
         return headers.size() == 1 ? headers.getFirst() : null;
@@ -156,7 +184,7 @@ public final class MonarchAuthorityProof {
     }
     public static Optional<Goal> next(Attempt attempt) {
         var prefix = reviewedPrefix(attempt, false); if (prefix == null || prefix.terminal() != null) return Optional.empty();
-        var goals = goals(attempt.monarch(), attempt.stage());
+        var goals = goals(attempt);
         return prefix.objectives().size() < goals.size() ? Optional.of(goals.get(prefix.objectives().size())) : Optional.empty();
     }
     /** Advisory NPC cast preference. An incoming hit or a continuation of an
@@ -264,7 +292,7 @@ public final class MonarchAuthorityProof {
             return NpcCastPlan.empty();
         var reviewed = reviewedPrefix(attempt, false);
         if (reviewed == null || reviewed.terminal() != null) return NpcCastPlan.empty();
-        var goals = goals(attempt.monarch(), attempt.stage());
+        var goals = goals(attempt);
         int observed = reviewed.objectives().size();
         if (observed >= goals.size()) {
             if(reviewed.continuations()>=30||now<attempt.startedAt()||now<reviewed.lastActivity()
@@ -331,7 +359,7 @@ public final class MonarchAuthorityProof {
     }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);
-        return reviewed != null && reviewed.terminal() == null && reviewed.objectives().size() == goals(attempt.monarch(), attempt.stage()).size();
+        return reviewed != null && reviewed.terminal() == null && reviewed.objectives().size() == goals(attempt).size();
     }
     public static boolean matches(Attempt attempt, Goal goal, UUID target, UUID cast, String ability, Kind kind,
                                   double magnitude, long tick, boolean incoming) {
@@ -391,7 +419,7 @@ public final class MonarchAuthorityProof {
         // admission's one-autonomous-attempt rule. Only earned old journals
         // may validate their original damage-proxy facts.
         if (legacy && attempt.status() != AttemptStatus.COMPLETED) return null;
-        var goals = legacy ? legacyPlagueGoals(attempt.stage()) : goals(attempt.monarch(), attempt.stage());
+        var goals = legacy ? legacyPlagueGoals(attempt.stage()) : goals(attempt);
         if (goals.isEmpty()) return null;
         var byObjective = new HashMap<String, Fact>();
         for (var fact : attempt.facts().values()) {

@@ -66,6 +66,32 @@ public final class NativeSocietyMonarchAccess {
         var profile=profile(hunter);return profile==null?null:profile.hunterId;
     }
 
+    public static boolean soloHeld(SocietyHunterProfile profile){
+        return (Object)profile instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier carrier&&carrier.hg$getSoloTrial()!=null;
+    }
+    public static boolean readyForSolo(HunterEntity hunter){
+        var profile=profile(hunter);
+        return profile!=null&&!soloHeld(profile)&&profile.isOperationallyIdle()&&profile.combatFatigue<=10
+                &&hunter.getTarget()==null&&hunter.getHealth()>=hunter.getMaxHealth()*.9f
+                &&!hunter.getPersistentData().hasUUID("hs_party_owner")&&com.huntersandgates.society.SocietyPowerAccess.eligible(hunter);
+    }
+    public static void holdSolo(HunterEntity hunter,UUID instance,boolean hold){
+        var profile=profile(hunter);
+        if(profile==null||!((Object)profile instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier carrier))throw new IllegalStateException("Original solo profile unavailable");
+        if(hold){
+            if(soloHeld(profile))throw new IllegalStateException("Original profile is already reserved");
+            var tag=new CompoundTag();tag.putUUID("instance",instance);tag.putUUID("body",hunter.getUUID());
+            carrier.hg$setSoloTrial(tag);hunter.getPersistentData().putUUID("huntersgates_solo_trial",instance);
+        }else{
+            var tag=carrier.hg$getSoloTrial();
+            if(tag==null)return;
+            if(!(tag instanceof CompoundTag saved)||!saved.hasUUID("instance")||!instance.equals(saved.getUUID("instance"))
+                    ||!saved.hasUUID("body")||!hunter.getUUID().equals(saved.getUUID("body")))throw new IllegalStateException("Original return reservation changed");
+            carrier.hg$setSoloTrial(null);hunter.getPersistentData().remove("huntersgates_solo_trial");
+        }
+        var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
+    }
+
     public static void refreshDisclosure(HunterEntity hunter) {
         var profile=profile(hunter);
         if(profile!=null)NativeSocietyPresentationBridge.refreshNameplate(hunter,profile);

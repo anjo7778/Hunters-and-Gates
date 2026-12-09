@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CityHunterPresenceMixin {
     @Inject(method="spawnAtAnchor",at=@At("HEAD"),cancellable=true)
     private static void hg$oneTransitView(ServerLevel level,SocietyHunterProfile profile,long now,CallbackInfoReturnable<HunterEntity> callback){
-        if(!HunterCityTravel.allowNativeSpawn(level,profile))callback.setReturnValue(null);
+        if(com.huntersandgates.society.NativeSocietyMonarchAccess.soloHeld(profile)||!HunterCityTravel.allowNativeSpawn(level,profile))callback.setReturnValue(null);
     }
     @ModifyExpressionValue(method="spawnAtAnchor",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/EntityType;create(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/Entity;"))
     private static Entity hg$preserveViewIdentity(Entity created,@Local(argsOnly=true) ServerLevel level,@Local(argsOnly=true) SocietyHunterProfile profile){

@@ -3,6 +3,16 @@ package com.huntersandgates.monarch;
 /** Geometry only: a qualifying move still needs its original native target, lease and paid trial receipt. */
 public final class VoidTrialTravelRules {
     private VoidTrialTravelRules() {}
+    /** A native flank is an offensive approach only when its original
+     * destination genuinely closes distance. Sideways and retreating lanes
+     * cannot authorize an advancing teleport. */
+    public static boolean approachingFlank(boolean personal,boolean awaitingEvasion,String intent,
+                                           double currentDistanceSquared,double destinationDistanceSquared){
+        return personal&&awaitingEvasion&&"FLANK".equals(intent)
+                &&Double.isFinite(currentDistanceSquared)&&Double.isFinite(destinationDistanceSquared)
+                &&currentDistanceSquared>0&&destinationDistanceSquared>=0
+                &&destinationDistanceSquared+1.0e-6<currentDistanceSquared;
+    }
 
     /** Candidate must be in the bounded local search and beyond native teleport's range+2 minimum. */
     public static boolean pursuitCandidate(double distanceSquared, double range) {

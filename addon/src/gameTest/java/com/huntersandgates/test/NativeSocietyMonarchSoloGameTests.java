@@ -73,7 +73,16 @@ public final class NativeSocietyMonarchSoloGameTests {
     }
     @GameTest(template="empty",batch="monarch_solo_recovery_gear",timeoutTicks=6000)
     public static void attunedNpcSpendsOnlyOriginalRecoveryChargesBeforeAnotherPermittedTrial(GameTestHelper helper){
-        var probe=new SoloProbe(helper,"judgment",false,"owned_recovery_control");
+        ownedRecoveryControl(helper,false);
+    }
+    @GameTest(template="empty",batch="monarch_solo_healing_recovery",timeoutTicks=6000)
+    public static void attunedNpcSpendsOnlyItsOriginalHealingPendantBeforeAnotherPermittedTrial(GameTestHelper helper){
+        ownedRecoveryControl(helper,true);
+    }
+    private static void ownedRecoveryControl(GameTestHelper helper,boolean healing){
+        var probe=new SoloProbe(helper,"judgment",false,healing?"owned_healing_control":"owned_recovery_control");
+        int initialCharges=healing?5:6;
+        java.util.function.IntSupplier charges=healing?probe::originalHealingCharges:probe::originalRecoveryCharges;
         PvpBatchFixture.observe(helper,false,probe::close);
         try{
             var original=PowerPolicyServer.authorityLedger(probe.server).settings();
@@ -104,7 +113,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                             &&!MonarchAuthorityTrials.partialQualified(actor)&&!MonarchAuthorityTrials.completeQualified(actor),
                             "Original recovery cannot create a trial fact or later Authority award");
                     if(phase[0]==1){
-                        helper.assertTrue(!NativeSocietyMonarchAccess.recoveringForSolo(actor)&&probe.originalRecoveryCharges()==6,
+                        helper.assertTrue(!NativeSocietyMonarchAccess.recoveringForSolo(actor)&&charges.getAsInt()==initialCharges,
                                 "A disabled next trial cannot spend the original recovery stock above the ordinary injury threshold");
                         if(now-started[0]<40)return;
                         var current=PowerPolicyServer.authorityLedger(probe.server);
@@ -115,14 +124,14 @@ public final class NativeSocietyMonarchSoloGameTests {
                         phase[0]=2;
                     }
                     if(actor.getHealth()<actor.getMaxHealth()*.9f)return;
-                    int remaining=probe.originalRecoveryCharges();
-                    helper.assertTrue(remaining<6&&remaining>=0&&NativeSocietyMonarchAccess.readyForSolo(actor)
+                    int remaining=charges.getAsInt();
+                    helper.assertTrue(remaining<initialCharges&&remaining>=0&&NativeSocietyMonarchAccess.readyForSolo(actor)
                             &&PowerPolicyServer.authorityLedger(probe.server).progress(probe.holder,"judgment").orElseThrow().stage()==AuthorityLedger.Stage.ATTUNED,
-                            "Actual native regeneration spends finite original charges and reaches production readiness without an award");
+                            "Actual native recovery spends finite original charges and reaches production readiness without an award");
                     helper.assertTrue(!MonarchDisclosure.displayed(probe.server,probe.holder,"judgment"),
                             "Ordinary recovery gear does not reveal the concealed Monarch identity");
-                    com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERY_CONTROL original_charges=6 remaining={} elapsed_native_ticks={} health={}/{} authority=ATTUNED",
-                            remaining,now-started[0],actor.getHealth(),actor.getMaxHealth());
+                    com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERY_CONTROL artifact={} original_charges={} remaining={} elapsed_native_ticks={} health={}/{} authority=ATTUNED",
+                            healing?"lifeweaver_pendant":"regeneration_ring",initialCharges,remaining,now-started[0],actor.getHealth(),actor.getMaxHealth());
                     probe.close();helper.succeed();
                 }catch(Throwable failure){probe.close();throw failure;}
             });
@@ -134,6 +143,11 @@ public final class NativeSocietyMonarchSoloGameTests {
         try{
         var actor=probe.actor;
         actor.getPersistentData().putLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_LAST_DECISION,Long.MAX_VALUE);
+        // Negative wear/return control: hold the subject's ordinary basic
+        // attack as well as skill decisions so it cannot kill its original
+        // damage sources before the observer runs. Earning campaigns retain
+        // every native attack, cost and defensive roll.
+        actor.getPersistentData().putLong(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_NEXT_BASIC_ATTACK,Long.MAX_VALUE);
         var slots=java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
                 net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET);
         var instance=MonarchSoloTrials.instance(actor);
@@ -156,8 +170,11 @@ public final class NativeSocietyMonarchSoloGameTests {
                 enemies.forEach(e->e.setNoAi(true));
                 long now=realm.getGameTime();if(now<nextHit[0])return;nextHit[0]=now+20;
                 int before=slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum();float health=actor.getHealth();
-                actor.hurt(actor.damageSources().mobAttack(enemies.getFirst()),40);
-                if(actor.getHealth()>=health){if(helper.getTick()-started>300)helper.fail("An original guardian must actually wound the controlled native candidate");return;}
+                boolean accepted=actor.hurt(actor.damageSources().mobAttack(enemies.getFirst()),40);
+                if(actor.getHealth()>=health){if(helper.getTick()-started>300)helper.fail("An original guardian must actually wound the controlled native candidate"
+                        + " accepted="+accepted+" health="+actor.getHealth()+" absorption="+actor.getAbsorptionAmount()
+                        +" immunity="+actor.invulnerableTime+" effects="+actor.getActiveEffects()
+                        +" removed="+actor.isRemoved()+" indexed="+(realm.getEntity(actor.getUUID())==actor));return;}
                 helper.assertTrue(slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum()>before,
                         "Real guardian harm creates actual owned armor wear rather than a supplied repair target");
                 com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_ARMOR_WEAR_CONTROL instance={} opponent={} original_vanguard={} actual_health_damage={} before_wear={} after_wear={}",
@@ -302,18 +319,18 @@ public final class NativeSocietyMonarchSoloGameTests {
     private static final class SoloProbe {
         final GameTestHelper helper;final net.minecraft.server.MinecraftServer server;final PowerPolicy original;
         final ManagedFamilyFixture fixture;final java.util.UUID body;final PowerHolder holder;
-        final String monarch,family;final java.util.List<com.huntersandgates.test.monarch.MonarchMaterialFixture.Scope> stock=new java.util.ArrayList<>();
+        final String monarch,family,scenario;final java.util.List<com.huntersandgates.test.monarch.MonarchMaterialFixture.Scope> stock=new java.util.ArrayList<>();
         final java.util.List<java.util.UUID> initialGear=new java.util.ArrayList<>();
         final boolean completeJourney;final AuthoritySettings originalAuthority;
         HunterEntity actor;boolean closed;long started,partialFinished=-1,returnedAt=-1;java.util.UUID partialInstance;
         long lastBudgetTick,combatTicks,recoveryTicks;boolean budgetWasActive=true;
-        final java.util.List<java.util.UUID> regenerationLots=new java.util.ArrayList<>(),manaHeartLots=new java.util.ArrayList<>();
-        int lastRegenerationCharges,lastManaHeartCharges;
+        final java.util.List<java.util.UUID> regenerationLots=new java.util.ArrayList<>(),manaHeartLots=new java.util.ArrayList<>(),healingLots=new java.util.ArrayList<>();
+        int lastRegenerationCharges,lastManaHeartCharges,lastHealingCharges;
         com.huntersandgates.power.NativeCastCommits.Subscription watch;HunterEntity watched;long refreshWatch;
         final java.util.Map<java.util.UUID,com.huntersandgates.power.NativeCastCommits.Receipt> payments=new java.util.LinkedHashMap<>();
         SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney){this(helper,monarch,completeJourney,"");}
         SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney,String scenario){
-            this.helper=helper;this.monarch=monarch;this.family=MonarchRoster.byId(monarch).orElseThrow().npcFamilyId();this.completeJourney=completeJourney;server=helper.getLevel().getServer();original=PowerPolicyServer.policy(server);
+            this.helper=helper;this.monarch=monarch;this.scenario=scenario;this.family=MonarchRoster.byId(monarch).orElseThrow().npcFamilyId();this.completeJourney=completeJourney;server=helper.getLevel().getServer();original=PowerPolicyServer.policy(server);
             originalAuthority=PowerPolicyServer.authorityLedger(server).settings();
             if(completeJourney){var ledger=PowerPolicyServer.authorityLedger(server);PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),ledger,
                     ledger.withSettings(new AuthoritySettings(originalAuthority.npcFragmentOwnership(),originalAuthority.npcTrading(),originalAuthority.npcPartial(),true,
@@ -380,6 +397,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 if(completeJourney)for(int n=0;n<3;n++){
                     supplies.add("huntersgates:regeneration_ring");supplies.add("huntersgates:mana_heart");
                 }
+                if(scenario.equals("owned_healing_control"))supplies.removeIf("huntersgates:regeneration_ring"::equals);
                 for(String id:supplies){
                     var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
                     var original=new net.minecraft.world.item.ItemStack(item);
@@ -392,6 +410,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                     if(id.equals("huntersgates:regeneration_ring")){
                         regenerationLots.add(lot.id);lastRegenerationCharges+=com.huntersandgates.equipment.RegenerationRingItem.CHARGES;
                     }
+                    if(id.equals("huntersgates:lifeweaver_pendant")){healingLots.add(lot.id);lastHealingCharges+=com.huntersandgates.equipment.CatalogArtifactContent.find(original).orElseThrow().remaining(original);}
                     if(id.equals("huntersgates:mana_heart")){
                         manaHeartLots.add(lot.id);lastManaHeartCharges+=com.huntersandgates.equipment.ManaHeartItem.CHARGES;
                     }
@@ -441,6 +460,22 @@ public final class NativeSocietyMonarchSoloGameTests {
                 for(int n=0;n<(completeJourney?21:8);n++)stock.add(com.huntersandgates.test.monarch.MonarchMaterialFixture.prepare(actor,supplier,MonarchTechniques.CREATION_WORKSHOP));
             }
         }
+        int originalHealingCharges(){
+            int remaining=0;
+            for(var id:healingLots){
+                var lot=SocietyServices.state(server).commerce().lot(id);
+                helper.assertTrue(lot!=null&&lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id())),
+                        "Every original healing item retains its canonical owner");
+                var stack=net.minecraft.world.item.ItemStack.parseOptional(server.registryAccess(),lot.stack);
+                if(!stack.isEmpty()){
+                    var definition=com.huntersandgates.equipment.CatalogArtifactContent.find(stack).orElseThrow();
+                    helper.assertTrue(definition.id().equals("lifeweaver_pendant"),"The original finite healing item cannot change identity");
+                    remaining+=definition.remaining(stack);
+                }
+            }
+            helper.assertTrue(remaining<=lastHealingCharges,"No trial or recovery refills the original healing item");
+            lastHealingCharges=remaining;return remaining;
+        }
         int originalRecoveryCharges(){
             int remaining=0,mana=0;
             for(var id:regenerationLots){
@@ -460,7 +495,7 @@ public final class NativeSocietyMonarchSoloGameTests {
             }
             helper.assertTrue(remaining<=lastRegenerationCharges,"No native recovery or trial may refill the original finite item");
             helper.assertTrue(mana<=lastManaHeartCharges,"No trial may refill original native-resource items");
-            lastRegenerationCharges=remaining;lastManaHeartCharges=mana;return remaining;
+            originalHealingCharges();lastRegenerationCharges=remaining;lastManaHeartCharges=mana;return remaining;
         }
         void tick(){
             if(closed)return;
@@ -509,9 +544,9 @@ public final class NativeSocietyMonarchSoloGameTests {
                     }else helper.assertTrue(completeJourney,"This exact Partial-only case must complete its first native attempt");
                     var profile=profile();long now=server.overworld().getGameTime();var power=NativePowerStorage.state(actor).orElseThrow();
                     if(helper.getTick()%200==0)com.mojang.logging.LogUtils.getLogger().info(
-                            "HG_SOLO_NATIVE_RECOVERY_WAIT holder={} health={}/{} fatigue={} idle={} target={} ready={} combat_ticks={} recovery_ticks={} original_regeneration_charges={} preparing_with_owned_gear={}",
+                            "HG_SOLO_NATIVE_RECOVERY_WAIT holder={} health={}/{} fatigue={} idle={} target={} ready={} combat_ticks={} recovery_ticks={} original_regeneration_charges={} original_mana_heart_uses={} original_healing_uses={} preparing_with_owned_gear={}",
                             holder.key(),actor.getHealth(),actor.getMaxHealth(),profile.combatFatigue,profile.isOperationallyIdle(),actor.getTarget(),
-                            NativeSocietyMonarchAccess.readyForSolo(actor),combatTicks,recoveryTicks,originalRecoveryCharges(),NativeSocietyMonarchAccess.recoveringForSolo(actor));
+                            NativeSocietyMonarchAccess.readyForSolo(actor),combatTicks,recoveryTicks,originalRecoveryCharges(),lastManaHeartCharges,originalHealingCharges(),NativeSocietyMonarchAccess.recoveringForSolo(actor));
                     if(helper.getTick()-returnedAt>=20&&profile.combatFatigue<=5&&MonarchAuthorityProof.soloGoals(monarch,progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE)
                             .stream().filter(g->!g.incoming()).allMatch(g->power.ready(g.ability(),now))&&NativeSocietyMonarchAccess.readyForSolo(actor)){
                         com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERED holder={} health={}/{} fatigue={} combat_ticks={} recovery_ticks={} original_regeneration_charges={}",
@@ -541,8 +576,9 @@ public final class NativeSocietyMonarchSoloGameTests {
                     com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_CAST_READINESS monarch={} elapsed={} {}",monarch,helper.getTick()-started,readiness());
                 if(monarch.equals("void")&&(helper.getTick()-started)%20==0){
                     var tag=actor.getPersistentData();var current=actor.getTarget();
-                    com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_VOID_INPUTS elapsed={} health={} fatigue={} intent={} until={} now={} nativeReady={} targetDistance={} target={} power={}",
+                    com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_VOID_INPUTS elapsed={} health={} fatigue={} physicalFatigue={} nativeApproachAllowed={} intent={} until={} now={} nativeReady={} targetDistance={} target={} power={}",
                             helper.getTick()-started,actor.getHealth()/actor.getMaxHealth(),profile().combatFatigue,
+                            tag.getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE),NativeSocietyPowerBridge.mayAdvance(actor),
                             tag.getString(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT),
                             tag.getLong(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT_UNTIL),actor.level().getGameTime(),
                             tag.getLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY),

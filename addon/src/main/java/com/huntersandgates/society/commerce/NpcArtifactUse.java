@@ -249,7 +249,8 @@ public final class NpcArtifactUse {
         return switch(e.mode()){
             case HEAL -> {
                 double missing=actor.getMaxHealth()-actor.getHealth();
-                yield Double.isFinite(missing)&&missing>=Math.min(e.amount(),4)&&actor.getHealth()<=actor.getMaxHealth()*.8
+                yield Double.isFinite(missing)&&missing>=Math.min(e.amount(),4)&&actor.getHealth()<=actor.getMaxHealth()
+                        *(com.huntersandgates.society.NativeSocietyMonarchAccess.recoveringForSolo(actor)?.9:.8)
                     ?60+Math.min(missing,e.amount()):0;
             }
             case CLEANSE -> actor.getActiveEffects().stream().anyMatch(x->!x.getEffect().value().isBeneficial()
@@ -335,7 +336,8 @@ public final class NpcArtifactUse {
                 }else if(effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY){
                     if(summons==null)summons=NpcArtifactSpecial.woundedSummons(hunter);
                 }else if(!jumping&&!mining&&safeIdle&&effect.mode()!=CatalogArtifactEffects.Mode.GATE_SCAN
-                        &&!(trialRecovery&&effect.mode()==CatalogArtifactEffects.Mode.SELF_STATUS&&MobEffects.REGENERATION.equals(effect.status())))continue;
+                        &&!(trialRecovery&&(effect.mode()==CatalogArtifactEffects.Mode.HEAL
+                            ||effect.mode()==CatalogArtifactEffects.Mode.SELF_STATUS&&MobEffects.REGENERATION.equals(effect.status()))))continue;
                 var recipients=effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY?summons:java.util.List.<LivingEntity>of();
                 Vec3 destination=effect.mode()==CatalogArtifactEffects.Mode.BLINK
                     ?NpcArtifactMobility.prepare(hunter,effect,recipient).orElse(null):null;

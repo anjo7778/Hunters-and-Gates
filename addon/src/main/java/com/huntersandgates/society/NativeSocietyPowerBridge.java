@@ -760,8 +760,18 @@ public final class NativeSocietyPowerBridge {
                 || !tag.contains(HunterCombatMovementManager.TAG_INTENT_UNTIL, Tag.TAG_LONG)
                 || tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL) <= hunter.level().getGameTime()) return false;
         String intent = tag.getString(HunterCombatMovementManager.TAG_INTENT);
-        return intent.equals(HunterCombatMovementManager.Intent.CHASE.name())
-                || intent.equals(HunterCombatMovementManager.Intent.ENGAGE.name());
+        if(intent.equals(HunterCombatMovementManager.Intent.CHASE.name())
+                ||intent.equals(HunterCombatMovementManager.Intent.ENGAGE.name()))return true;
+        if(!tag.contains(HunterCombatMovementManager.TAG_DEST_X,Tag.TAG_DOUBLE)
+                ||!tag.contains(HunterCombatMovementManager.TAG_DEST_Y,Tag.TAG_DOUBLE)
+                ||!tag.contains(HunterCombatMovementManager.TAG_DEST_Z,Tag.TAG_DOUBLE))return false;
+        var destination=new net.minecraft.world.phys.Vec3(tag.getDouble(HunterCombatMovementManager.TAG_DEST_X),
+                tag.getDouble(HunterCombatMovementManager.TAG_DEST_Y),tag.getDouble(HunterCombatMovementManager.TAG_DEST_Z));
+        return com.huntersandgates.monarch.VoidTrialTravelRules.approachingFlank(
+                com.huntersandgates.monarch.MonarchSoloTrials.active(hunter),
+                com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter).budgetAbility()
+                    .filter(com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION::equals).isPresent(),
+                intent,hunter.distanceToSqr(hunter.getTarget()),destination.distanceToSqr(hunter.getTarget().position()));
     }
     /**
      * Invoked before the original native movement tick reads its target.

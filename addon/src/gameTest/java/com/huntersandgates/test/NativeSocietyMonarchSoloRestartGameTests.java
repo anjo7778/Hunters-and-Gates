@@ -42,14 +42,15 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
         MonarchAuthorityRuntimeFixture.attuned(helper,actor);fixture.target.discard();actor.setTarget(null);
         helper.onEachTick(()->{
         String message=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
-        if(!MonarchAuthorityTrials.observing(actor)){
+        var realm=server.getLevel(MonarchSoloTrials.DIMENSION);
+        var entered=realm==null?null:realm.getEntity(body);
+        if(!(entered instanceof HunterEntity current)||!MonarchAuthorityTrials.observing(current)){
             helper.assertTrue(helper.getTick()<100&&actor.level()==helper.getLevel()
                     &&MonarchSoloTrialSavedData.get(server).state().active(com.huntersandgates.policy.PowerHolder.nativeHunter(
                         ((com.nexshey.huntersociety.data.SocietyHunterProfile)fixture.profile).hunterId)).isEmpty(),
                     "Native chamber warm-up keeps the original body at home without reserving or awarding a trial: "+message);
             return;
         }
-        var realm=server.getLevel(MonarchSoloTrials.DIMENSION);
         helper.assertTrue(realm!=null&&realm.getEntity(body) instanceof HunterEntity,"Original body enters before interruption: "+message);
         var moved=(HunterEntity)realm.getEntity(body);var holder=MonarchDisclosure.holder(moved);
         var visit=MonarchSoloTrialSavedData.get(server).state().active(holder).orElseThrow();

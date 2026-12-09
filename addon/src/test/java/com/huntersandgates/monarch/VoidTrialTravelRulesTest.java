@@ -4,6 +4,21 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class VoidTrialTravelRulesTest {
+    @Test void onlyAnActualApproachingFlankCanSupportTheAwaitedPersonalEvasion(){
+        assertTrue(VoidTrialTravelRules.approachingFlank(true,true,"FLANK",81,36));
+        assertFalse(VoidTrialTravelRules.approachingFlank(false,true,"FLANK",81,36));
+        assertFalse(VoidTrialTravelRules.approachingFlank(true,false,"FLANK",81,36));
+        for(String intent:new String[]{"RETREAT","BACKSTEP","DODGE_LEFT","DODGE_RIGHT","STRAFE","OBSERVE",""})
+            assertFalse(VoidTrialTravelRules.approachingFlank(true,true,intent,81,36));
+    }
+    @Test void SidewaysRetreatingAndMalformedDestinationsNeverAuthorizeAnAdvance(){
+        assertFalse(VoidTrialTravelRules.approachingFlank(true,true,"FLANK",81,81));
+        assertFalse(VoidTrialTravelRules.approachingFlank(true,true,"FLANK",81,100));
+        assertFalse(VoidTrialTravelRules.approachingFlank(true,true,"FLANK",Double.NaN,0));
+        assertFalse(VoidTrialTravelRules.approachingFlank(true,true,"FLANK",81,Double.POSITIVE_INFINITY));
+        assertFalse(VoidTrialTravelRules.approachingFlank(true,true,"FLANK",81,-1));
+        assertFalse(VoidTrialTravelRules.approachingFlank(true,true,"FLANK",0,0));
+    }
     @Test void realAdvanceHonorsTheExactMinimumAndExistingRange() {
         assertTrue(VoidTrialTravelRules.qualifies(16,225,121,10));
         assertTrue(VoidTrialTravelRules.qualifies(100,225,25,10));

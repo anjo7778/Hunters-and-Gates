@@ -15,6 +15,7 @@ import net.minecraft.world.phys.Vec3;
 /** Bounded first-party driver inputs; all movement, suspension, collision and rendering are Automobility's. */
 public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     private static final double MAX_TARGET_SPEED = .55;
+    private static final double PEDESTRIAN_LOOKAHEAD_TICKS = 16, MAX_PEDESTRIAN_LOOKAHEAD = 8;
     private Vec3 target;
     private boolean stop = true;
     private double commandedTargetSpeed = MAX_TARGET_SPEED;
@@ -64,10 +65,18 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
             // down; shrinking it with speed would clear/reapply the same hold
             // and make the driver creep toward a stationary pedestrian.
             Vec3 livingMovement = forward.scale(3 + Math.max(MAX_TARGET_SPEED, Math.max(0, vehicle.getHSpeed())) * 9);
-            var livingSweep = padded.expandTowards(livingMovement);
+            // A walking person can enter this lane between the observation
+            // and native braking. Test their observed horizontal motion in
+            // the same relative sweep, including a person beside the rear
+            // body. This changes driver inputs only; native collision,
+            // acceleration and every pedestrian's movement remain native.
+            var livingSweep = padded.expandTowards(livingMovement).inflate(MAX_PEDESTRIAN_LOOKAHEAD,0,MAX_PEDESTRIAN_LOOKAHEAD);
             for (var person : world().getEntitiesOfClass(LivingEntity.class, livingSweep,
                     living -> living.isAlive() && !living.isSpectator() && !living.isPassenger() && living != passenger)) {
-                if (intersectsSweep(padded, livingMovement, person.getBoundingBox())) {
+                Vec3 personMovement=person.getDeltaMovement().multiply(1,0,1).scale(PEDESTRIAN_LOOKAHEAD_TICKS);
+                if(personMovement.lengthSqr()>MAX_PEDESTRIAN_LOOKAHEAD*MAX_PEDESTRIAN_LOOKAHEAD)
+                    personMovement=personMovement.normalize().scale(MAX_PEDESTRIAN_LOOKAHEAD);
+                if (intersectsSweep(padded, livingMovement.subtract(personMovement), person.getBoundingBox())) {
                     blocked = true; stopReason = "pedestrian:" + person.getUUID(); break traffic;
                 }
             }

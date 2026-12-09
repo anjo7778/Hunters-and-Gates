@@ -36,6 +36,19 @@ public final class InfrastructureConstructionGameTests {
             // Rail platform accessibility is checked with the matching native rail
             // writer; this test covers the furnished building transaction itself.
             var f=facility(kind,Direction.NORTH,71);var world=build(helper,f,false);assets++;
+            if(kind==FacilityKind.FOOD_DISTRICT){
+                var food=FoodDistrictTemplate.plan(f);var reached=walk(world,f);
+                helper.assertTrue(food.sites().size()==19,"The composite food asset retains all original premises");
+                for(var site:food.sites()){
+                    helper.assertTrue(canStand(world,site.entrance())&&canStand(world,site.counter())&&canStand(world,site.loadingDock())
+                            &&reached.contains(site.counter()),"Composite food entrance, counter and dock must have original native collision access: "+site.id());
+                    helper.assertTrue(world.getBlockEntity(site.floorOrigin().offset(3,1,15)) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity
+                            &&world.getBlockEntity(site.floorOrigin().offset(13,1,14)) instanceof net.minecraft.world.level.block.entity.SmokerBlockEntity
+                            &&world.getBlockEntity(site.floorOrigin().offset(8,2,5)) instanceof net.minecraft.world.level.block.entity.SignBlockEntity,
+                            "The food compound uses its original native storage, kitchen and menu anchor instead of a generic civic lectern");
+                }
+                continue;
+            }
             helper.assertTrue(world.getBlockState(f.terminal()).is(Blocks.LECTERN),"Actual original terminal is missing for "+kind);
             helper.assertTrue(canStand(world,f.entrance()),"Original entrance is not physically usable: "+kind);
             if(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.METRO_STATION||kind==FacilityKind.RAIL_DEPOT)continue;
@@ -265,13 +278,20 @@ public final class InfrastructureConstructionGameTests {
         helper.assertTrue(stopped&&future.equals(unknown.save(new CompoundTag(),registries)),"Unknown quarantine data was replaced or allowed generation");
         java.nio.file.Files.delete(marker);java.nio.file.Files.delete(folder);helper.succeed();
     }
-    private static InfrastructurePlan.Facility facility(FacilityKind kind,Direction facing,int ground){var f=new InfrastructurePlan.Footprint(0,0,kind.width()-1,kind.depth()-1);return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(Locale.ROOT)+"/0",new SiteKey(0,0),kind,f,ground,facing,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,f,ground));}
+    private static InfrastructurePlan.Facility facility(FacilityKind kind,Direction facing,int ground){var f=new InfrastructurePlan.Footprint(0,0,kind.width()-1,kind.depth()-1);return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(Locale.ROOT)+"/0",new SiteKey(0,0),kind,f,ground,facing,kind==FacilityKind.FOOD_DISTRICT?InfrastructurePlan.FOOD_TEMPLATE_POLICY:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,f,ground));}
     @SuppressWarnings("unchecked") private static InfrastructurePlan plan(InfrastructurePlan.Facility f)throws Exception{
-        Constructor<InfrastructurePlan> c=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);c.setAccessible(true);return c.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(f),List.of(),List.of());
+        var facilities=new ArrayList<InfrastructurePlan.Facility>();facilities.add(f);
+        if(f.foodDistrict()){
+            var box=new InfrastructurePlan.Footprint(f.footprint().minX()+3,f.footprint().minZ()-16,f.footprint().minX()+18,f.footprint().minZ()-1);
+            facilities.add(new InfrastructurePlan.Facility(FoodDistrictReservations.retailId(f.site()),f.site(),FacilityKind.SHOP,box,f.groundY(),Direction.WEST,
+                    InfrastructurePlan.FOOD_RETAIL_TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.SHOP,box,f.groundY())));
+        }
+        Constructor<InfrastructurePlan> c=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);c.setAccessible(true);return c.newInstance(7L,"a".repeat(64),"b".repeat(64),facilities,List.of(),List.of());
     }
     private static NativeBuilding build(GameTestHelper helper,InfrastructurePlan.Facility f,boolean reverse)throws Exception{
         var plan=plan(f);var chunks=new LinkedHashMap<Long,ProtoChunk>();var order=new ArrayList<ChunkPos>();
-        for(int z=0;z<f.kind().depth()/16;z++)for(int x=0;x<f.kind().width()/16;x++)order.add(new ChunkPos(x,z));if(reverse)Collections.reverse(order);
+        for(int z=Math.floorDiv(f.footprint().minZ(),16);z<=Math.floorDiv(f.footprint().maxZ(),16);z++)
+            for(int x=Math.floorDiv(f.footprint().minX(),16);x<=Math.floorDiv(f.footprint().maxX(),16);x++)order.add(new ChunkPos(x,z));if(reverse)Collections.reverse(order);
         for(var position:order){var chunk=chunk(helper,position,60);InfrastructureGeneration.build(chunk,plan);chunks.put(position.toLong(),chunk);}return new NativeBuilding(chunks);
     }
     private static ProtoChunk chunk(GameTestHelper helper,ChunkPos position,int top){

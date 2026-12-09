@@ -160,8 +160,20 @@ public final class NativeSocietyHousingJourneyGameTests {
                 preserveCommissioningTool();
                 supermarketCustomer = addViewer(supermarket.entrance().offset(-3, 0, 0));
                 restaurantCustomer = addViewer(restaurant.entrance().offset(-3, 0, 0));
-                customer = addViewer(target.entrance().offset(0, 0, -4));
+                // The unused observer previously stood on the house's actual
+                // vehicle approach, correctly holding both residents' taxis.
+                // Its supported shop interior also observes the engineer's
+                // legitimate post-construction shopping within the original
+                // 64-block view radius. Retain four stationary observers and
+                // ordinary culling, traffic safety and independent worker duty.
+                var priorShop=ofKind(FacilityKind.SHOP);
+                customer=addViewer(priorShop.entrance().relative(priorShop.facing().getOpposite(),3));
                 addViewer(apartment.entrance().relative(apartment.facing().getOpposite(), 3), true);
+                var shopFeet=customer.player.blockPosition();
+                helper.assertTrue(level.noCollision(customer.player,customer.player.getBoundingBox())
+                        &&level.getBlockState(shopFeet.below()).isFaceSturdy(level,shopFeet.below(),net.minecraft.core.Direction.UP)
+                        &&priorShop.usableBounds().contains(customer.player.position())&&road.surface(shopFeet.getX(),shopFeet.getZ()).isEmpty(),
+                        "Post-construction shop observation starts in its original supported clear interior outside the native road");
                 for (var viewer : viewers) viewer.state().golds = 100;
                 capture("prepared_original_geometry");
             } catch (Exception | Error failure) { close(); throw failure; }
@@ -836,6 +848,12 @@ public final class NativeSocietyHousingJourneyGameTests {
             row.put("delta_movement", vector(body.getDeltaMovement())); row.put("on_ground", body.onGround());
             row.put("alive", body.isAlive()); row.put("removed", body.isRemoved()); row.put("passenger", body.isPassenger());
             row.put("engineer_body", residentBodyObservation(body));
+            row.put("nearest_observer_squared",level.players().stream().filter(p->!p.isSpectator()).mapToDouble(p->p.distanceToSqr(body)).min().orElse(-1));
+            var lastDamage = body.getLastDamageSource();
+            row.put("native_damage", lastDamage == null ? Map.of("present",false) : Map.of(
+                    "present",true,"type",lastDamage.getMsgId(),"hurt_time",body.hurtTime,
+                    "causing_entity",String.valueOf(lastDamage.getEntity()==null?null:lastDamage.getEntity().getUUID()),
+                    "direct_entity",String.valueOf(lastDamage.getDirectEntity()==null?null:lastDamage.getDirectEntity().getUUID())));
             row.put("engineer_registered_body", residentBodyObservation(level.getEntity(worker.id())));
             row.put("engineer_native_ride", residentRideObservation(body,worker));
             row.put("native_activity", activityObservation());

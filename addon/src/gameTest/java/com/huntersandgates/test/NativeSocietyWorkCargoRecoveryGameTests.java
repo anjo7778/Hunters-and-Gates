@@ -421,6 +421,12 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
         RepairFixture(GameTestHelper h)throws Exception{
             original=create("NativeSocietyRepairSupportGameTests",h);level=(ServerLevel)read(original,"level");state=(CityLifeState)read(original,"state");
             body=(Villager)read(original,"body");origin=(BarrelBlockEntity)read(original,"origin");material=(Item)read(original,"floorItem");
+            // Declared startup transaction before authored damage. The
+            // production retail owner correctly refuses restock after the
+            // pending repair closes this shop. Keep the subsequent readiness
+            // assertion and its original 160-tick bound unchanged.
+            long cycle=CityLifeService.cycle(level.getServer());
+            for(var business:state.businesses())state.restock(business.facility(),cycle);
             job=(CityLifeState.RepairJob)call(original,"damage");origin.setItem(0,new ItemStack(material));call(original,"advance");call(original,"duty");
             h.assertTrue(job.repairCargo()!=null&&origin.isEmpty(),"Existing repair owner removes one declared real floor item into its actual engineer cargo");
             money=state.totalGold();treasury=state.publicBalance(0);area=body.getBoundingBox().inflate(4);

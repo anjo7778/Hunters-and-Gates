@@ -301,6 +301,18 @@ public final class NativeTransportMtrGameTests {
         long clock=simulator.getCurrentMillis();simulator.stop();
         var reopened=new org.mtr.core.simulation.Simulator(simulator.dimension,simulator.dimensions,helper.getLevel().getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("mtr"),false);
         Map<Long,String> after=new TreeMap<>();var savedDepot=reopened.depotIdMap.get(depot.getId());for(Siding siding:savedDepot.savedRails)siding.iterateVehicles(v->after.put(v.getId(),Utilities.getJsonObjectFromData(v).toString()));
+        if(!before.equals(after))new NativeFailureObservation("mtr_original_disk_reopen",line->com.mojang.logging.LogUtils.getLogger().info("{}",line)).capture(()->{
+            var changes=new java.util.LinkedHashMap<String,Object>();changes.put("clock_before",clock);changes.put("clock_after",reopened.getCurrentMillis());
+            changes.put("before_ids",before.keySet());changes.put("after_ids",after.keySet());
+            for(var id:before.keySet())if(after.containsKey(id)){
+                var old=com.google.gson.JsonParser.parseString(before.get(id)).getAsJsonObject();
+                var current=com.google.gson.JsonParser.parseString(after.get(id)).getAsJsonObject();
+                var fields=new java.util.TreeSet<>(old.keySet());fields.addAll(current.keySet());
+                for(var fieldName:fields)if(!java.util.Objects.equals(old.get(fieldName),current.get(fieldName))&&changes.size()<40)
+                    changes.put(id+"/"+fieldName,Map.of("before",String.valueOf(old.get(fieldName)),"after",String.valueOf(current.get(fieldName))));
+            }
+            return changes;
+        });
         helper.assertTrue(!before.isEmpty()&&before.equals(after),"Real native disk save and constructor reload preserve every fleet ID, position, speed and dwell counter");
         helper.assertTrue(reopened.getCurrentMillis()==clock,"Closed-world native time is restored unchanged by the constructor");
         reopened.tick();helper.assertTrue(reopened.getCurrentMillis()==clock+50,"A reopened native fleet advances one game quantum, never wall-time catch-up");

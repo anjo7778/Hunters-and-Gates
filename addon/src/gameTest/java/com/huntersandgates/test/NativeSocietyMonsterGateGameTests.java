@@ -412,6 +412,7 @@ public final class NativeSocietyMonsterGateGameTests {
                 var eligible=com.huntersandgates.monster.NativeWithdrawalService.recallable(f.server,id,
                         NativeMonsterGateBridge.responseView(f.server,id).roster());
                 var wounded=team.getFirst();
+                if(!eligible.contains(wounded.hunterId)||eligible.isEmpty())f.observeResponders(id,team);
                 helper.assertTrue(eligible.contains(wounded.hunterId)&&!eligible.isEmpty(),"Actual native roster has loaded responders to withdraw");
                 var body=(net.solocraft.entity.HunterEntity)f.level.getEntity(wounded.presenceEntityId);
                 helper.assertTrue(body!=null&&body.isAlive(),"Recall target is a real living native body");
@@ -574,6 +575,8 @@ public final class NativeSocietyMonsterGateGameTests {
                     f.server,f.society,nativeIncident,f.level.getGameTime());
             invoke("ensureOperationRecord",new Class<?>[]{HunterSocietySavedData.class,nativeIncident.getClass()},f.society,nativeIncident);
             var view=(NativeMonsterIncident)nativeIncident;
+            if(responders.stream().anyMatch(p->p.presenceEntityId==null||f.level.getEntity(p.presenceEntityId)==null))
+                f.observeResponders(id,responders);
             helper.assertTrue(view.hg$monsterResponders().containsAll(responders.stream().map(p->p.hunterId).toList()),
                     "The actual native gate owner deploys its existing local Hunter profiles against the physical infestation");
             helper.assertTrue(responders.stream().allMatch(p->p.presenceEntityId!=null
@@ -753,6 +756,20 @@ public final class NativeSocietyMonsterGateGameTests {
                 guild.hunters.add(row);guild.teams.getFirst().memberIds.add(p.hunterId);result.add(p);hunters.add(p);
             }
             return result;
+        }
+        void observeResponders(UUID incident,List<SocietyHunterProfile> profiles){
+            new NativeFailureObservation("native_response_publication",line->com.mojang.logging.LogUtils.getLogger().info("{}",line)).capture(()->{
+                var rows=new LinkedHashMap<String,Object>();rows.put("incident",incident);rows.put("origin",origin.toShortString());
+                var city=com.huntersandgates.citylife.CityLifeService.state(server);
+                for(var p:profiles){
+                    var journey=city==null?null:city.hunterJourney(p.hunterId);
+                    rows.put(p.hunterId.toString(),"status="+p.status+"/operation="+p.operationalState
+                            +"/body="+p.presenceEntityId+"/loaded="+(p.presenceEntityId!=null&&level.getEntity(p.presenceEntityId)!=null)
+                            +"/anchored="+p.presenceAnchored+"/position="+p.presenceX+","+p.presenceY+","+p.presenceZ
+                            +"/journey="+(journey==null?"absent":journey.kind()+":"+journey.stage()+":"+journey.origin()+"->"+journey.destination()+":"+journey.target()));
+                }
+                return rows;
+            });
         }
         void configureAid(int origin,int aid,int closed){
             var state=CountryServer.data(server).state();

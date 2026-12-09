@@ -364,7 +364,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,LivingIncomingDamageEvent.class,helperSurvivalControl);
             helperRemovalObserver=event->{
-                if(event.getEntity()==raidBody)LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
+                if(nativeHelpers.contains(event.getEntity()))LogUtils.getLogger().info(
+                    "HG_NPC_ORIGINAL_HELPER_REMOVED body={} reason={} chosen={} {} caller={}",
+                    event.getEntity().getStringUUID(),event.getEntity().getRemovalReason(),event.getEntity()==raidBody,status(),
                     StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,helperRemovalObserver);

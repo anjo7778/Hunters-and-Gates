@@ -1257,7 +1257,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             if(boss.getHealth()<=initialBossMaxHealth*.3)coverFinalPause=true;
             for(var body:originalCover){
                 helper.assertTrue(!body.isRemoved()&&body.isAlive()&&dungeon.getEntity(body.getUUID())==body,
-                        "Cover retains the same living original party bodies");
+                        "Cover retains the same living original party bodies: body="+body.getStringUUID()+" reason="+body.getRemovalReason()
+                                +" alive="+body.isAlive()+" same_loaded="+(dungeon.getEntity(body.getUUID())==body));
                 body.setNoAi(coverFinalPause);
                 if(!coverFinalPause){
                     var target=PowerTargets.hostiles(body,16,8,enemy->enemy!=boss).stream().findFirst().orElse(null);

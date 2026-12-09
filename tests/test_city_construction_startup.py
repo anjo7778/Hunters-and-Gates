@@ -57,6 +57,34 @@ class StartupObservationTests(unittest.TestCase):
                 M.run("a" * 40, Path("missing.jar"), "c" * 64, "example", Path("missing"))
             launch.assert_not_called()
 
+    def test_process_duration_excludes_later_verification_work(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(M.subprocess, "Popen") as popen, \
+                patch.object(M.time, "monotonic", side_effect=[10.0, 12.5]):
+            popen.return_value.wait.return_value = 0
+            duration = M.checked_process(["native-command"], Path(folder) / "native.log", {})
+            self.assertEqual(duration, 2.5)
+            popen.return_value.wait.assert_called_once_with(timeout=1800)
+
+    def test_verified_cache_copy_is_independent_and_detects_mutation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/"cold";target=root/"warm"
+            source.mkdir();(source/"terrain.bin").write_bytes(b"original geographic bytes")
+            original=M.copy_verified_cache(source,target)
+            self.assertEqual(original,M.cache_snapshot(target))
+            (target/"terrain.bin").write_bytes(b"independent changed bytes")
+            self.assertEqual((source/"terrain.bin").read_bytes(),b"original geographic bytes")
+            with self.assertRaises(ValueError):M.copy_verified_cache(source,target)
+
+    def test_warm_benchmark_requires_fresh_matching_world_not_reopen(self):
+        import copy
+        cold=self.valid();cold.update(mode="fresh",source="a"*40,native_version="pinned",checks=[{"name":"real physical fixture"}],provider_configuration_hash="b"*64)
+        warm=copy.deepcopy(cold)
+        M.matched_results(cold,warm)
+        for field,value in (("mode","reopen"),("source","c"*40),("checks",[]),("provider_configuration_hash","d"*64)):
+            changed=copy.deepcopy(warm);changed[field]=value
+            with self.assertRaises(ValueError):M.matched_results(cold,changed)
+
     def test_unclean_source_precedes_native_launch(self):
         with patch.object(M.subprocess, "check_output", side_effect=["a" * 40, " M source.java"]), \
                 patch.object(M, "checked_process") as launch:

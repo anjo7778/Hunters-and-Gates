@@ -76,6 +76,7 @@ public final class CountryState {
     private final long seed;
     private final CountryConfig config;
     private final List<Country> countries;
+    private final List<Country> initialCountries;
     private final LinkedHashMap<UUID, Citizen> citizens = new LinkedHashMap<>();
     private final LinkedHashMap<UUID, Integer> guildCountries = new LinkedHashMap<>();
     private final Map<Long, Relation> relations = new LinkedHashMap<>();
@@ -89,8 +90,15 @@ public final class CountryState {
     private boolean initialCitySitesEligible = true;
 
     public CountryState(long seed, CountryConfig config) {
-        this.seed = seed; this.config = Objects.requireNonNull(config);
-        countries = new ArrayList<>(CountryModel.generate(seed, config));
+        this(seed,config,CountryModel.generate(seed,config));
+    }
+    public CountryState(long seed,CountryConfig config,List<Country> initial){
+        this.seed=seed;this.config=Objects.requireNonNull(config);
+        if(initial.size()!=config.countryCount())throw new IllegalArgumentException("Initial geography count differs from its saved configuration");
+        for(int i=0;i<initial.size();i++)if(initial.get(i).id()!=i)throw new IllegalArgumentException("Initial country identities must be contiguous");
+        long geographic=initial.stream().filter(c->c.geography()!=null).count();
+        if(geographic!=0&&(geographic!=initial.size()||initial.stream().map(c->c.geography().code()).distinct().count()!=initial.size()))throw new IllegalArgumentException("Mixed or duplicate geographic ownership");
+        initialCountries=List.copyOf(initial);countries=new ArrayList<>(initialCountries);
         aidSent = new long[config.countryCount()]; aidReceived = new long[config.countryCount()];
     }
     public CountryConfig config() { return config; }
@@ -111,7 +119,7 @@ public final class CountryState {
     /** Bounded native-operation evidence without copying the citizen ledger. */
     public List<Response> recentResponses() { return List.copyOf(responses.values()); }
     public int countryAt(double x, double z) {
-        for (Country country : countries) if (country.bounds().contains(x, z)) return country.id();
+        for (Country country : countries) if (country.contains(x, z)) return country.id();
         return -1;
     }
     public int closestCity(int country, double x, double z) {
@@ -166,7 +174,7 @@ public final class CountryState {
     }
     /** Validates the complete initial terrain proposal before any live country is changed. */
     public List<Country> validateInitialCitySites(List<Country> proposed) {
-        if (!initialCitySitesEligible || changes != 0 || revision != 0 || !countries.equals(CountryModel.generate(seed, config)))
+        if (!initialCitySitesEligible || changes != 0 || revision != 0 || !countries.equals(initialCountries))
             throw new IllegalStateException("Initial city placement requires untouched new geography");
         Objects.requireNonNull(proposed);
         var checked = proposed.stream().sorted(Comparator.comparingInt(Country::id)).toList();
@@ -175,7 +183,7 @@ public final class CountryState {
             Country before = countries.get(id), after = checked.get(id);
             if (after.id() != id || !before.name().equals(after.name()) || !before.government().equals(after.government())
                     || !before.association().equals(after.association()) || !before.bounds().equals(after.bounds())
-                    || !before.policy().equals(after.policy()) || before.cities().size() != after.cities().size())
+                    || !before.policy().equals(after.policy()) || !Objects.equals(before.geography(),after.geography()) || before.cities().size() != after.cities().size())
                 throw new IllegalArgumentException("Terrain placement may change only initial city coordinates");
             for (int cityId = 0; cityId < before.cities().size(); cityId++) {
                 City original = before.cities().get(cityId), selected = after.cities().get(cityId);
@@ -321,7 +329,9 @@ public final class CountryState {
                 List.copyOf(totals), Map.copyOf(guildCountries), List.copyOf(diplomaticHistory), diplomaticHistoryOverflow);
     }
     public static CountryState restore(Saved saved) {
-        Objects.requireNonNull(saved); CountryState state = new CountryState(saved.seed(), saved.config());
+        Objects.requireNonNull(saved);
+        boolean geographic=saved.countries()!=null&&!saved.countries().isEmpty()&&saved.countries().getFirst().geography()!=null;
+        CountryState state=geographic?new CountryState(saved.seed(),saved.config(),saved.countries()):new CountryState(saved.seed(),saved.config());
         state.initialCitySitesEligible = false;
         if (saved.revision() < 0 || saved.completedCycle() < -1 || saved.workCycle() < -1 || saved.responseFloor() < -1
                 || saved.countries().size() != saved.config().countryCount() || saved.citizens().size() > MAX_CITIZENS
@@ -334,7 +344,9 @@ public final class CountryState {
             if (country.id() != id || country.cities().size() != saved.config().regionalCities() + 1)
                 throw new IllegalArgumentException("Invalid country order");
             Country generated = CountryModel.generate(saved.seed(), saved.config()).get(id);
-            if (!country.bounds().equals(generated.bounds())) throw new IllegalArgumentException("National bounds changed");
+            if (country.geography()==null&&!country.bounds().equals(generated.bounds())) throw new IllegalArgumentException("National bounds changed");
+            if((country.geography()!=null)!=geographic)throw new IllegalArgumentException("Mixed saved geographic ownership");
+            if(geographic&&!country.geography().projection().equals(saved.countries().getFirst().geography().projection()))throw new IllegalArgumentException("Saved country projections disagree");
             if (state.countries.stream().anyMatch(other -> other.name().equalsIgnoreCase(country.name())))
                 throw new IllegalArgumentException("Duplicate country name");
             state.countries.add(country);

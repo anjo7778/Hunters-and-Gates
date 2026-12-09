@@ -37,7 +37,8 @@ public final class CountryServer {
     public record CountryView(int id, String name, String government, String association, int minX, int minZ,
                               int maxX, int maxZ, BorderPolicy border, boolean migrationAllowed, boolean internationalAid,
                               List<CityView> cities, int citizens, int residents, int guilds, int emergencies,
-                              long aidSent, long aidReceived, List<RankView> rankings) {
+                              long aidSent, long aidReceived, List<RankView> rankings,CountryGeography.Reference geography) {
+        public CountryView(int id,String name,String government,String association,int minX,int minZ,int maxX,int maxZ,BorderPolicy border,boolean migrationAllowed,boolean internationalAid,List<CityView> cities,int citizens,int residents,int guilds,int emergencies,long aidSent,long aidReceived,List<RankView> rankings){this(id,name,government,association,minX,minZ,maxX,maxZ,border,migrationAllowed,internationalAid,cities,citizens,residents,guilds,emergencies,aidSent,aidReceived,rankings,null);}
         public CountryView { cities = List.copyOf(cities); rankings = List.copyOf(rankings); }
     }
     public record RelationView(int first, int second, Relation relation) {}
@@ -87,7 +88,11 @@ public final class CountryServer {
                 data = CountrySavedData.unreadableFile();
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable country file untouched; regional changes are paused.");
             } else {
-                data = new CountrySavedData(new CountryState(server.overworld().getSeed(), initial));
+                var requested=initial;long seed=server.overworld().getSeed();
+                var geography=fresh?com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(server.overworld())
+                        .flatMap(provider->provider.planning(server.overworld()))
+                        .flatMap(adapter->adapter.initialCountries(server.overworld(),seed,requested)):java.util.Optional.<List<Country>>empty();
+                data = new CountrySavedData(geography.isPresent()?new CountryState(seed,initial,geography.orElseThrow()):new CountryState(seed,initial));
                 storage.set(CountrySavedData.NAME, data);
                 if (fresh) NEW_GEOGRAPHY.add(server);
             }
@@ -152,7 +157,7 @@ public final class CountryServer {
             countries.add(new CountryView(country.id(), country.name(), country.government(), country.association(),
                     b.minX(), b.minZ(), b.maxX(), b.maxZ(), p.border(), p.migrationAllowed(), p.internationalAid(), cities,
                     citizens[country.id()], residents[country.id()], guilds[country.id()], emergencies.getOrDefault(country.id(), 0),
-                    state.aidSent(country.id()), state.aidReceived(country.id()), rankings.getOrDefault(country.id(), List.of())));
+                    state.aidSent(country.id()), state.aidReceived(country.id()), rankings.getOrDefault(country.id(), List.of()),country.geography()));
         }
         List<RelationView> relations = new ArrayList<>();
         for (int a = 0; a < count; a++) for (int b = a + 1; b < count; b++) relations.add(new RelationView(a, b, state.relation(a, b)));

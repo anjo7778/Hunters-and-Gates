@@ -238,7 +238,7 @@ public final class CityTerrainSurvey {
                         savedCity.radius(), savedCity.capital()));
             }
             Country current = new Country(savedCountry.id(), savedCountry.name(), savedCountry.government(),
-                    savedCountry.association(), savedCountry.bounds(), originalCities, savedCountry.policy());
+                    savedCountry.association(), savedCountry.bounds(), originalCities, savedCountry.policy(),savedCountry.geography());
             for (City original : originalCities) {
                 Decision decision = byId.get(key(current.id(), original.id()));
                 if (decision.outcome() == Outcome.UNSUPPORTED) continue;
@@ -361,7 +361,10 @@ public final class CityTerrainSurvey {
             if (country.id() != index) throw new IllegalArgumentException("Terrain countries have missing or duplicate identities");
             for (int earlier = 0; earlier < index; earlier++) {
                 var a = country.bounds(); var b = countries.get(earlier).bounds();
-                if (a.minX() < b.maxX() && a.maxX() > b.minX() && a.minZ() < b.maxZ() && a.maxZ() > b.minZ())
+                if (a.minX() < b.maxX() && a.maxX() > b.minX() && a.minZ() < b.maxZ() && a.maxZ() > b.minZ()
+                        &&(country.geography()==null||countries.get(earlier).geography()==null
+                            ||country.geography().code().equals(countries.get(earlier).geography().code())
+                            ||!country.geography().projection().equals(countries.get(earlier).geography().projection())))
                     throw new IllegalArgumentException("Terrain countries overlap");
             }
         }

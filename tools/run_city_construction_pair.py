@@ -1,4 +1,4 @@
-"""Run original native construction/reopen gates and record dataset-cold/cache-warm startup.
+"""Run matched fresh native construction benchmarks, then reopen the original saved world.
 
 No user world, shared Tellus cache, clock, fixture bound or independent reader is modified.
 The benchmark includes real JVM startup; it does not claim a cold OS filesystem cache.
@@ -60,6 +60,7 @@ def startup_observation(result):
 
 def checked_process(command, log, env):
     """Bound this owned process tree; retain complete failed stdout, never kill other tests."""
+    started = time.monotonic()
     with log.open("w", encoding="utf-8") as output:
         process = subprocess.Popen(command, cwd=ROOT / "addon", env=env, stdout=output,
                                    stderr=subprocess.STDOUT, start_new_session=os.name != "nt")
@@ -75,10 +76,54 @@ def checked_process(command, log, env):
             raise
     if code:
         raise RuntimeError("Native Gradle process failed (" + str(code) + "); see " + str(log))
+    return time.monotonic() - started
+
+
+def copy_verified_cache(source, target):
+    """Independent byte copies only: never link a mutable native cache into another trial."""
+    before=cache_snapshot(source)
+    if not before or Path(target).exists():
+        raise ValueError("Need an actual original cache and a new independent destination")
+    Path(target).mkdir(parents=True)
+    for relative in before:
+        destination=Path(target)/relative
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(Path(source)/relative,destination)
+    copied=cache_snapshot(target)
+    if before!=copied or before!=cache_snapshot(source):
+        raise ValueError("Native geographic cache changed during independent verified copying")
+    return copied
+
+
+def matched_results(cold, warm):
+    """Compare two *fresh* physical worlds, not fresh construction with a cheaper saved-world reopen."""
+    for result in (cold,warm):
+        startup_observation(result)
+        if result.get("mode")!="fresh" or result.get("traffic_mode") or result.get("traffic_corners"):
+            raise ValueError("Matched startup requires identical fresh construction profiles")
+    for field in ("source","native_version","checks","provider_configuration_hash"):
+        if not cold.get(field) or cold[field]!=warm.get(field):
+            raise ValueError("Cold/warm physical output or effective input mismatch: "+field)
+    if not re.fullmatch(r"[0-9a-f]{64}",cold["provider_configuration_hash"]):
+        raise ValueError("Missing actual native settings/geometry binding")
+
+
+def available_memory():
+    if os.name=="nt":
+        import ctypes
+        class Status(ctypes.Structure):
+            _fields_=[("length",ctypes.c_ulong),("load",ctypes.c_ulong)]+[(name,ctypes.c_ulonglong) for name in
+                ("total_physical","available_physical","total_page","available_page","total_virtual","available_virtual","reserved")]
+        status=Status();status.length=ctypes.sizeof(status)
+        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+            raise OSError("Cannot observe actual available physical memory")
+        return status.available_physical
+    fields=Path("/proc/meminfo").read_text(encoding="ascii").splitlines()
+    return int(next(line.split()[1] for line in fields if line.startswith("MemAvailable:")))*1024
 
 
 def run(source, jar, expected_sha, run_name, output):
-    if not re.fullmatch(r"[0-9a-f]{40}", source) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,70}", run_name):
+    if not re.fullmatch(r"[0-9a-f]{40}", source) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,54}", run_name):
         raise ValueError("Require full source SHA and bounded unique run name")
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if actual != source:
@@ -91,68 +136,71 @@ def run(source, jar, expected_sha, run_name, output):
     output = Path(output).resolve()
     if not output.is_relative_to((ROOT / "work").resolve()) or output.exists():
         raise ValueError("Require a fresh evidence directory under work; preserve earlier attempts")
-    base = ROOT / "addon/build" / ("city-provider-native-" + run_name)
-    if base.exists():
-        raise ValueError("Require a fresh native directory; never replace a previous world/cache")
+    bases={mode:ROOT/"addon/build"/("city-provider-native-"+run_name+"-"+mode) for mode in ("cold","warm")}
+    if any(base.exists() for base in bases.values()):
+        raise ValueError("Require fresh native directories; never replace a previous world/cache")
     output.mkdir(parents=True)
-    receipt = {"schema": 1, "status": "running", "source": source,
+    receipt = {"schema": 2, "status": "running", "source": source,
                "native_jar_sha256": expected_sha, "run": run_name, "modes": [],
-               "scope": "Dataset-cold fresh construction and cache-warm same-world new-process reopen; not OS-cold or a matched-world speedup comparison",
+               "scope": "Matched fresh physical construction worlds: empty dataset cache versus independent verified copy; then actual cold-world new-process save/reopen",
                "os_cache_flushed": False, "fixture_limits_changed": False}
     env = dict(os.environ, GITHUB_SHA=source, PYTHONUTF8="1")
     common = [str(ROOT / "addon" / ("gradlew.bat" if os.name == "nt" else "gradlew")),
               "--no-daemon", "--no-parallel", "--max-workers=2", "-PcityProviderPreview=true",
-              "-PcityConstruction=true", "-PcityConstructionProof=true", "-PcityTerrainJar=" + str(jar),
-              "-PcityTerrainSha256=" + expected_sha, "-PfullPackRuntime=true", "-PtransportRuntime=true",
-              "-PcityPreviewRun=" + run_name]
+              "-PcityConstruction=true", "-PcityConstructionProof=true", "-PcityGeographicCandidate=true",
+              "-PcityTerrainJar=" + str(jar), "-PcityTerrainSha256=" + expected_sha,
+              "-PfullPackRuntime=true", "-PtransportRuntime=true"]
+    results={}
     try:
-        for reopen in (False, True):
-            mode = "reopen" if reopen else "fresh"
-            stage = output / mode
-            stage.mkdir()
-            observation = {"mode": mode, "status": "failed"}
-            receipt["modes"].append(observation)
-            cache_before = cache_snapshot(base / "tellus/cache")
-            if not reopen and cache_before:
+        for mode in ("cold","warm","reopen"):
+            base=bases["warm" if mode=="warm" else "cold"]
+            stage=output/mode;stage.mkdir()
+            observation={"mode":mode,"status":"failed"};receipt["modes"].append(observation)
+            if mode=="warm":
+                observation["independent_cache_copy"]=copy_verified_cache(bases["cold"]/"tellus/cache",base/"tellus/cache")
+            before=cache_snapshot(base/"tellus/cache")
+            if mode=="cold" and before:
                 raise ValueError("Dataset-cold launch already has cache files")
-            if reopen and not cache_before:
-                raise ValueError("Warm launch has no actual native dataset cache")
-            command = common + (["-PcityConstructionReopen=true"] if reopen else []) + [":runCityProviderNative"]
-            observation.update(command=command, cache_before=cache_before)
-            started = time.monotonic()
+            if mode!="cold" and not before:
+                raise ValueError("Warm/reopen launch has no actual native geographic cache")
+            preflight={"available_physical_bytes":available_memory(),"available_disk_bytes":shutil.disk_usage(ROOT).free,
+                       "required_physical_bytes":int(6.5*1024**3),"required_disk_bytes":2*1024**3}
+            observation["preflight"]=preflight
+            if preflight["available_physical_bytes"]<preflight["required_physical_bytes"] or preflight["available_disk_bytes"]<preflight["required_disk_bytes"]:
+                raise RuntimeError("Native trial not launched: required memory/disk preflight failed")
+            command=common+["-PcityPreviewRun="+run_name+("-warm" if mode=="warm" else "-cold")]
+            if mode=="reopen":command+=["-PcityConstructionReopen=true"]
+            command+=[":runCityProviderNative"]
+            observation.update(command=command,cache_before=before)
+            started=time.monotonic()
             try:
-                checked_process(command, stage / "gradle.log", env)
-                result_path = base / ("city-construction-reopen-result.json" if reopen else "city-construction-native-result.json")
-                verify = [sys.executable, str(ROOT / "tools/verify_city_construction_native.py"), str(result_path),
-                          "--world", str(base / "world"), "--source", source]
-                if reopen:
-                    verify += ["--reopen", "--original", str(output / "fresh/city-construction-native-result.json")]
-                with (stage / "independent-verifier.log").open("w", encoding="utf-8") as log:
-                    subprocess.run(verify, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-                result = json.loads(result_path.read_text(encoding="utf-8"))
-                observation["startup"] = startup_observation(result)
-                observation["cache_after"] = cache_snapshot(base / "tellus/cache")
-                observation["status"] = "passed"
+                observation["process_wall_seconds"]=checked_process(command,stage/"gradle.log",env)
+                result_path=base/("city-construction-reopen-result.json" if mode=="reopen" else "city-construction-native-result.json")
+                verify=[sys.executable,str(ROOT/"tools/verify_city_construction_native.py"),str(result_path),"--world",str(base/"world"),"--source",source]
+                if mode=="reopen":verify+=["--reopen","--original",str(output/"cold/city-construction-native-result.json")]
+                with (stage/"independent-verifier.log").open("w",encoding="utf-8") as log:
+                    subprocess.run(verify,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+                result=json.loads(result_path.read_text(encoding="utf-8"));results[mode]=result
+                observation["startup"]=startup_observation(result)
+                observation["cache_after"]=cache_snapshot(base/"tellus/cache")
+                if mode=="warm":matched_results(results["cold"],result)
+                observation["status"]="passed"
             finally:
-                observation["process_wall_seconds"] = time.monotonic() - started
-                for item in base.glob("*result.json"):
-                    shutil.copy2(item, stage / item.name)
-                for relative in ("world/level.dat", "world/data", "logs", "crash-reports"):
-                    item = base / relative
-                    target = stage / relative
-                    if item.is_dir():
-                        shutil.copytree(item, target)
+                observation["stage_wall_seconds"]=time.monotonic()-started
+                for item in base.glob("*result.json"):shutil.copy2(item,stage/item.name)
+                for relative in ("world/level.dat","world/data","logs","crash-reports"):
+                    item=base/relative;target=stage/relative
+                    if item.is_dir():shutil.copytree(item,target)
                     elif item.is_file():
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(item, target)
-        receipt["status"] = "passed"
+                        target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(item,target)
+        receipt["matched_fresh_results"]=True
+        receipt["status"]="passed"
     except BaseException as error:
-        receipt["status"] = "failed"
-        receipt["error"] = str(error)
+        receipt["status"]="failed";receipt["error"]=str(error)
         raise
     finally:
-        receipt["files"] = {p.relative_to(output).as_posix(): digest(p) for p in sorted(output.rglob("*")) if p.is_file()}
-        (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        receipt["files"]={p.relative_to(output).as_posix():digest(p) for p in sorted(output.rglob("*")) if p.is_file()}
+        (output/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     return receipt
 
 

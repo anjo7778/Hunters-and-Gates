@@ -221,12 +221,12 @@ jobs:
           PY
       - name: Compile optional absence without creating a substitute native world
         working-directory: addon
-        run: ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true :compileCityProviderJava :compileGameTestJava :compileClientTestJava :verifyGameTestRuntimeIsolation
+        run: ./gradlew --no-daemon -PwithoutSociety=true -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityConstructionProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true :compileCityProviderJava :compileGameTestJava :compileClientTestJava :verifyGameTestRuntimeIsolation
       - name: Build a real native facility and independently verify final saved owners
         working-directory: addon
         shell: bash
         run: |
-          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction :test :compileClientTestJava :runCityProviderNative
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityConstructionProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction :test :compileClientTestJava :runCityProviderNative
           python ../tools/verify_city_construction_native.py build/city-provider-native-construction/city-construction-native-result.json --world build/city-provider-native-construction/world --source "$GITHUB_SHA"
           python - <<'PY'
           from pathlib import Path
@@ -240,7 +240,7 @@ jobs:
         working-directory: addon
         shell: bash
         run: |
-          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction :runCityProviderNative
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityConstructionProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction :runCityProviderNative
           python ../tools/verify_city_construction_native.py build/city-provider-native-construction/city-construction-reopen-result.json --world build/city-provider-native-construction/world --source "$GITHUB_SHA" --reopen --original ../work/evidence/native-construction-fresh/city-construction-native-result.json
       - name: Drive a real bus and the same NPC over normally generated roads
         working-directory: addon
@@ -255,7 +255,7 @@ jobs:
           target.parent.mkdir(parents=True);os.symlink(source,target,target_is_directory=True)
           Path('../work/evidence/native-traffic-public-cache.json').write_text(json.dumps({'native_public_cache':str(source),'fresh_independent_world':True,'world_or_saved_owner_data_copied':False,'cold_performance_claim':False},indent=2)+'\n')
           PY
-          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionTrafficProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-traffic :runCityProviderNative
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityConstructionProof=true -PcityConstructionTrafficProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-traffic :runCityProviderNative
           python ../tools/verify_city_construction_native.py build/city-provider-native-construction-traffic/city-construction-native-result.json --world build/city-provider-native-construction-traffic/world --source "$GITHUB_SHA" --traffic
           python - <<'PY'
           from pathlib import Path
@@ -270,13 +270,13 @@ jobs:
         working-directory: addon
         shell: bash
         run: |
-          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionTrafficProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-traffic :runCityProviderNative
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityConstructionProof=true -PcityConstructionTrafficProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-traffic :runCityProviderNative
           python ../tools/verify_city_construction_native.py build/city-provider-native-construction-traffic/city-construction-reopen-result.json --world build/city-provider-native-construction-traffic/world --source "$GITHUB_SHA" --reopen --original ../work/evidence/native-traffic-fresh/city-construction-native-result.json --traffic
           mkdir -p ../work/evidence/native-traffic-reopen-runtime-inputs
           cp build/moddev/cityProviderNative*.txt ../work/evidence/native-traffic-reopen-runtime-inputs/
       - name: Exercise actual creation Apply and capture native construction cities
         working-directory: addon
-        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityPreviewTerrain=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-rendered :runCityProviderPreview
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityPreviewTerrain=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-rendered :runCityProviderPreview
       - name: Independently verify all five native creation and city frames
         run: python tools/verify_city_provider_preview.py addon/build/city-provider-preview-construction-rendered/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus --civilization
       - name: Preserve native construction source and actual successful or failed evidence
@@ -550,8 +550,8 @@ jobs:
             work/evidence/startup-benchmark/
             work/vendor-build/native-construction/hg-terrain-build*.log
             work/vendor-build/native-construction/hg-terrain-build.json
-            addon/build/city-provider-native-startup-benchmark/*result.json
-            addon/build/city-provider-native-startup-benchmark/logs/
-            addon/build/city-provider-native-startup-benchmark/crash-reports/
-            addon/build/city-provider-native-startup-benchmark/world/
+            addon/build/city-provider-native-startup-benchmark-*/*result.json
+            addon/build/city-provider-native-startup-benchmark-*/logs/
+            addon/build/city-provider-native-startup-benchmark-*/crash-reports/
+            addon/build/city-provider-native-startup-benchmark-*/world/
           retention-days: 30

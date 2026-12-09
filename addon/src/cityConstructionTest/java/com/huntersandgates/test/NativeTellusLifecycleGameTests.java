@@ -44,4 +44,27 @@ public final class NativeTellusLifecycleGameTests {
             h.assertTrue(TellusRefinementStampAccess.class.isAssignableFrom(type),"The actual pinned private native token must link its required typed invoker");h.succeed();
         }catch(ClassNotFoundException failure){throw new IllegalStateException(failure);}
     }
+    @GameTest(template="formation_arena",timeoutTicks=100)
+    public static void recordedGeographicProjectionMatchesTheActualPinnedNativeMode(GameTestHelper h){
+        String mode=com.yucareux.tellus.worldgen.EarthProjection.projectionModeId();
+        for(double scale:new double[]{1,30,1000}){
+            var projection=new com.huntersandgates.country.CountryGeography.Projection(mode,scale);
+            for(double latitude:new double[]{-80,-35,0,35,80}){
+                double expected=com.yucareux.tellus.worldgen.EarthProjection.latToBlockZ(latitude,scale);
+                h.assertTrue(Math.abs(projection.z(latitude)-expected)<1e-8,"Offline saved geometry must use the original native latitude projection");
+                h.assertTrue(Math.abs(projection.latitude(expected)-com.yucareux.tellus.worldgen.EarthProjection.blockZToLat(expected,scale))<1e-9,"Actual original inverse latitude projection");
+            }
+            for(double longitude:new double[]{-179,-1,0,139,179})h.assertTrue(Math.abs(projection.x(longitude)-com.yucareux.tellus.worldgen.EarthProjection.longitudeToBlockX(longitude,scale))<1e-8,"Actual original longitude projection");
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",timeoutTicks=100)
+    public static void pinnedNativeColumnModeInvokerLinksWithoutChangingItsState(GameTestHelper h){
+        var terrain=decode(h,false);
+        h.assertTrue((Object)terrain instanceof com.huntersandgates.cityprovider.mixin.TellusColumnModeAccess,"Required typed original native column-mode invoker must link");
+        var access=(com.huntersandgates.cityprovider.mixin.TellusColumnModeAccess)(Object)terrain;
+        boolean before=access.hg$isFastSpawnMode();
+        h.assertTrue(before==access.hg$isFastSpawnMode(),"A native read cannot replace or change its original special spawn mode");h.succeed();
+    }
+
 }

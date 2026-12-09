@@ -183,6 +183,7 @@ public final class RoadNetworkPlan {
             for (int i = 1; i < roles.length; i++) addEdge(edges, EdgeKind.LOCAL, cityNodeId(key, "junction"),
                     cityNodeId(key, roles[i]), elbow(local.junction().point(), values.get(i).point()), false);
         }
+        boolean geographic=ordered.stream().allMatch(c->c.geography()!=null);
         List<Alternatives> alternatives = new ArrayList<>();
         for (Country country : ordered) {
             List<Pair> pairs = new ArrayList<>();
@@ -192,8 +193,9 @@ public final class RoadNetworkPlan {
             }
             pairs.sort(Comparator.comparingLong(Pair::weight).thenComparing(Pair::first).thenComparing(Pair::second));
             Disjoint set = new Disjoint(country.cities().size()); Set<Pair> selected = new HashSet<>();
-            for (Pair pair : pairs) if (set.join(pair.first().cityId(), pair.second().cityId())) {
-                domestic(edges, country, pair, anchors, false); selected.add(pair);
+            for (Pair pair : pairs) if (set.root(pair.first().cityId())!=set.root(pair.second().cityId())) {
+                try{if(domestic(edges,country,pair,anchors,false)){set.join(pair.first().cityId(),pair.second().cityId());selected.add(pair);}}
+                catch(GeographicRouteUnavailable noLandRoute){if(!geographic)throw noLandRoute;}
             }
             alternatives.add(new Alternatives(country, pairs.stream().filter(pair -> !selected.contains(pair)).toList()));
         }
@@ -210,14 +212,16 @@ public final class RoadNetworkPlan {
             internationalLeg(edges, border.second(), second, border.secondPoint(), anchors, alternative);
             addEdge(edges, EdgeKind.BORDER_CROSSING, first, second, List.of(border.firstPoint(), border.secondPoint()), alternative);
         }
-        if (connected != ordered.size() - 1)
+        if (!geographic&&connected != ordered.size() - 1)
             throw new IllegalArgumentException("Countries lack a continuous shared-border planning graph; no route was invented across gaps");
         // Plan extras after every international leg: an apparent domestic detour
         // must not merely duplicate a later backbone corridor. At most 36 pairs
         // per country are considered. A country with no distinct candidate has
         // no extra route; a parallel alias is never advertised as an alternative.
-        for (Alternatives option : alternatives) for (Pair pair : option.candidates())
-            if (domestic(edges, option.country(), pair, anchors, true)) break;
+        for (Alternatives option : alternatives) for (Pair pair : option.candidates()){
+            try{if(domestic(edges,option.country(),pair,anchors,true))break;}
+            catch(GeographicRouteUnavailable noLandRoute){if(!geographic)throw noLandRoute;}
+        }
         List<Edge> joined = joinIntersections(nodes, edges);
         List<SiteAnchors> savedAnchors = anchors.entrySet().stream().map(e -> new SiteAnchors(e.getKey(), e.getValue())).toList();
         Snapshot unsigned = new Snapshot(POLICY, seed, geometry.fingerprint(), terrain == null ? "" : terrain.fingerprint(),
@@ -228,7 +232,7 @@ public final class RoadNetworkPlan {
         RoadNetworkPlan plan = new RoadNetworkPlan(result);
         String root = cityNodeId(sites.keySet().iterator().next(), "junction");
         Set<String> reached = plan.reachable(root);
-        for (SiteKey site : sites.keySet()) if (!reached.contains(cityNodeId(site, "junction")))
+        for (SiteKey site : sites.keySet()) if (!geographic&&!reached.contains(cityNodeId(site, "junction")))
             throw new IllegalStateException("Road planning left a logical city disconnected");
         return plan;
     }
@@ -335,7 +339,7 @@ public final class RoadNetworkPlan {
         String bRole = side(anchors.get(pair.second()).junction().point(), anchors.get(pair.first()).junction().point());
         Point a = anchor(anchors.get(pair.first()), aRole).point(), b = anchor(anchors.get(pair.second()), bRole).point();
         List<Rect> obstacles = obstacles(country, Set.of(pair.first().cityId(), pair.second().cityId()));
-        List<Point> path = corridor(a, b, country.bounds(), obstacles);
+        List<Point> path = corridor(a, b, country, obstacles);
         if (alternative && !addsCorridorGeometry(path, edges)) return false;
         addEdge(edges, pair.first().cityId() == 0 || pair.second().cityId() == 0 ? EdgeKind.NATIONAL : EdgeKind.REGIONAL,
                 cityNodeId(pair.first(), aRole), cityNodeId(pair.second(), bRole), path, alternative);
@@ -371,12 +375,24 @@ public final class RoadNetworkPlan {
         SiteKey capital = new SiteKey(country.id(), 0); LocalAnchors local = anchors.get(capital);
         String role = side(local.junction().point(), border);
         addEdge(edges, EdgeKind.INTERNATIONAL, cityNodeId(capital, role), borderId,
-                corridor(anchor(local, role).point(), border, country.bounds(), obstacles(country, Set.of(0))), alternative);
+                corridor(anchor(local, role).point(), border, country, obstacles(country, Set.of(0))), alternative);
     }
     private static List<Border> borders(List<Country> countries, Map<SiteKey, LocalAnchors> anchors) {
         List<Border> result = new ArrayList<>();
         for (int i = 0; i < countries.size(); i++) for (int j = i + 1; j < countries.size(); j++) {
             Country a = countries.get(i), b = countries.get(j); Bounds first = a.bounds(), second = b.bounds();
+            if(a.geography()!=null||b.geography()!=null){
+                for(var candidate:com.huntersandgates.country.CountryGeography.borderCandidates(a,b)){
+                    Point pa=new Point(candidate.firstX(),candidate.firstZ()),pb=new Point(candidate.secondX(),candidate.secondZ());
+                    var la=anchors.get(new SiteKey(a.id(),0));var lb=anchors.get(new SiteKey(b.id(),0));
+                    try{
+                        corridor(anchor(la,side(la.junction().point(),pa)).point(),pa,a,obstacles(a,Set.of(0)));
+                        corridor(anchor(lb,side(lb.junction().point(),pb)).point(),pb,b,obstacles(b,Set.of(0)));
+                        result.add(new Border(a,b,pa,pb,squared(la.junction().point(),lb.junction().point())));break;
+                    }catch(GeographicRouteUnavailable unavailable){/* An actual polygon connection, not a rectangular alias, is required. */}
+                }
+                continue;
+            }
             Point pa = null, pb = null;
             int lowZ = Math.max(first.minZ(), second.minZ()), highZ = Math.min(first.maxZ(), second.maxZ());
             int lowX = Math.max(first.minX(), second.minX()), highX = Math.min(first.maxX(), second.maxX());
@@ -397,7 +413,12 @@ public final class RoadNetworkPlan {
     }
 
     /** Small orthogonal visibility grid, bounded by two coordinates per obstacle plus the endpoints and national rim. */
-    private static List<Point> corridor(Point from, Point to, Bounds bounds, List<Rect> obstacles) {
+    private static final class GeographicRouteUnavailable extends IllegalArgumentException {
+        private GeographicRouteUnavailable(String message){super(message);}
+    }
+    private static List<Point> corridor(Point from, Point to, Country country, List<Rect> obstacles) {
+        Bounds bounds=country.bounds();
+        if(country.geography()!=null&&(!country.contains(from.x(),from.z())||!country.contains(to.x(),to.z())))throw new GeographicRouteUnavailable("Road endpoint leaves its real country polygon");
         if (!bounds.contains(from.x(), from.z()) || !bounds.contains(to.x(), to.z())) throw new IllegalArgumentException("Road endpoint leaves country");
         TreeSet<Integer> xs = new TreeSet<>(), zs = new TreeSet<>();
         xs.add(from.x()); xs.add(to.x()); xs.add(bounds.minX()); xs.add(bounds.maxX() - 1);
@@ -412,7 +433,7 @@ public final class RoadNetworkPlan {
         Point[] points = new Point[count]; boolean[] allowed = new boolean[count];
         for (int row = 0; row < z.size(); row++) for (int column = 0; column < width; column++) {
             int index = row * width + column; Point point = new Point(x.get(column), z.get(row)); points[index] = point;
-            allowed[index] = obstacles.stream().noneMatch(rect -> rect.contains(point));
+            allowed[index] = country.contains(point.x(),point.z())&&obstacles.stream().noneMatch(rect -> rect.contains(point));
         }
         int start = z.indexOf(from.z()) * width + x.indexOf(from.x()), target = z.indexOf(to.z()) * width + x.indexOf(to.x());
         if (!allowed[start] || !allowed[target]) throw new IllegalArgumentException("Road endpoint lies inside an unrelated city");
@@ -426,12 +447,16 @@ public final class RoadNetworkPlan {
             int column = index % width, row = index / width;
             int[] neighbors = {column > 0 ? index - 1 : -1, row > 0 ? index - width : -1,
                     column + 1 < width ? index + 1 : -1, row + 1 < z.size() ? index + width : -1};
-            for (int next : neighbors) if (next >= 0 && allowed[next] && !settled[next] && clear(points[index], points[next], obstacles)) {
+            for (int next : neighbors) if (next >= 0 && allowed[next] && !settled[next] && clear(points[index], points[next], obstacles)
+                    &&(country.geography()==null||country.containsRectangle(Math.min(points[index].x(),points[next].x()),Math.min(points[index].z(),points[next].z()),Math.max(points[index].x(),points[next].x()),Math.max(points[index].z(),points[next].z())))) {
                 long candidate = Math.addExact(current.cost(), distance(points[index], points[next]));
                 if (candidate < costs[next]) { costs[next] = candidate; previous[next] = index; queue.add(new QueuePoint(next, candidate)); }
             }
         }
-        if (costs[target] == Long.MAX_VALUE) throw new IllegalArgumentException("No bounded road corridor avoids existing city footprints");
+        if (costs[target] == Long.MAX_VALUE){
+            if(country.geography()!=null)throw new GeographicRouteUnavailable("No bounded land corridor remains inside its real country polygon");
+            throw new IllegalArgumentException("No bounded road corridor avoids existing city footprints");
+        }
         List<Point> result = new ArrayList<>();
         for (int index = target; ; index = previous[index]) { result.add(points[index]); if (index == start) break; }
         Collections.reverse(result); return compact(result);

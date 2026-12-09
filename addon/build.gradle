@@ -99,6 +99,9 @@ if (currencyCandidate && taczCandidate != null) throw new GradleException('Keep 
 def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
         (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
         (withoutSociety ? 'gametest-without-society' : 'gametest-world')
+def nativeDiagnosticRun = providers.gradleProperty('nativeDiagnosticRun').getOrElse('')
+if (nativeDiagnosticRun && !(nativeDiagnosticRun ==~ /[a-z0-9][a-z0-9-]{0,64}/)) throw new GradleException('Use a bounded unique native diagnostic name, not a path.')
+if (nativeDiagnosticRun) gameTestDirectoryName = 'gametest-diagnostic-' + nativeDiagnosticRun
 // Test holders are discovered from compiled mod output, not from Gradle's source
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
@@ -128,6 +131,11 @@ def cityTerrainHash = providers.gradleProperty('cityTerrainSha256').getOrNull()
 if ((cityTerrainPath == null) != (cityTerrainHash == null))
     throw new GradleException('Supply both cityTerrainJar and cityTerrainSha256 for the isolated terrain trial.')
 def cityConstructionEnabled = providers.gradleProperty('cityConstruction').map { it.toBoolean() }.getOrElse(false)
+def cityGeographicCandidate = providers.gradleProperty('cityGeographicCandidate').map { it.toBoolean() }.getOrElse(false)
+if (cityGeographicCandidate && !cityConstructionEnabled) throw new GradleException('Geographic countries require the explicit full native construction candidate.')
+def cityGeographicProjection=providers.gradleProperty('cityGeographicProjection').getOrElse('mercator')
+if (cityGeographicCandidate && !(cityGeographicProjection in ['mercator','legacy'])) throw new GradleException('Select an actual supported native Tellus projection: mercator or legacy.')
+
 def cityConstructionProof = providers.gradleProperty('cityConstructionProof').map { it.toBoolean() }.getOrElse(false)
 def cityConstructionReopen = providers.gradleProperty('cityConstructionReopen').map { it.toBoolean() }.getOrElse(false)
 def cityCivilizationEnabled = cityConstructionEnabled || providers.gradleProperty('cityCivilization').map { it.toBoolean() }.getOrElse(false)
@@ -404,6 +412,7 @@ neoForge {
                 throw new GradleException('Tellus city preview requires its source-verified terrain candidate.')
             systemProperty 'huntersgates.cityPreviewTerrain', providers.gradleProperty('cityPreviewTerrain').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewCivilization', cityConstructionEnabled.toString()
+            systemProperty 'huntersgates.cityGeographicCandidate', cityGeographicCandidate.toString()
             systemProperty 'huntersgates.cityPreviewFurnishings', cityFurnishingsEnabled.toString()
             systemProperty 'huntersgates.cityFurnishingsPalette', cityFurnishingsPalette
             systemProperty 'huntersgates.cityPreviewKeepOpen', providers.gradleProperty('cityPreviewKeepOpen').getOrElse('false')
@@ -441,6 +450,7 @@ neoForge {
             systemProperty 'huntersgates.cityFacilityReopen', cityFacilityReopen.toString()
             systemProperty 'huntersgates.cityCivilizationNative', (cityCivilizationEnabled && !cityConstructionEnabled).toString()
             systemProperty 'huntersgates.cityConstructionNative', cityConstructionProof.toString()
+            systemProperty 'huntersgates.cityGeographicCandidate', cityGeographicCandidate.toString()
             systemProperty 'huntersgates.cityConstructionReopen', cityConstructionReopen.toString()
             def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
             if (deferredProof && !cityConstructionProof) throw new GradleException('Native deferred terrain proof requires explicit isolated full construction proof.')
@@ -604,6 +614,8 @@ neoForge {
             }
         }
         configureEach {
+            systemProperty 'huntersgates.cityGeographicCandidate', cityGeographicCandidate.toString()
+            if (cityGeographicCandidate) systemProperty 'tellus.projection.mode', cityGeographicProjection
             if (cityProviderPreviewEnabled) loadedMods.add(mods.huntersgates_city_provider)
             if (cityArchitectureEnabled) loadedMods.add(mods.huntersgates_city_architecture)
             if (cityFurnishingsPalette == 'neutral_2') {
@@ -715,6 +727,11 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     dependsOn verifyTaczCandidate
     doLast {
         def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
+        if (nativeDiagnosticRun) {
+            def marker=new File(directory,'hg-native-diagnostic.marker')
+            if(marker.exists() || new File(directory,'world').exists() || new File(directory,'gametest-results.xml').exists()) throw new GradleException('Preserve the previous native diagnostic world and evidence; select another unique run name.')
+            directory.mkdirs(); marker.text='OWNED DIRECTED NATIVE DIAGNOSTIC; NOT FULL ACCEPTANCE\n'
+        }
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()

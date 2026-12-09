@@ -15,22 +15,23 @@ No claim is made that unknown changes from the Linux commit have been reproduced
 
 ## Acceptance work
 
-The candidate adds test-only observations of actual JVM uptime and level-load time
-at the native `ServerStartedEvent`. It does not change generation or native timing.
-`tools/run_city_construction_pair.py` starts the original native construction gate
-with a new world and empty per-run Tellus dataset cache, verifies real construction
-and final shutdown through the original independent reader, then starts a new
-process on that exact saved world with the populated native cache. The same source,
-rebuilt generator hash and native fixture bounds apply to both runs. It preserves
-raw logs, saved owners, original results, dataset fingerprints and measurements;
-a failed process, missing evidence or failed independent reader cannot pass.
+The initial scaffold (`71a1a2af`) added test-only observations of actual JVM uptime
+and level-load time at native `ServerStartedEvent`. Its first runner opened a fresh
+world and then reopened that same saved world. Those original receipts are kept as
+baseline construction/reopen evidence, not the requested matched cold/warm proof.
 
-These are **dataset-cold fresh-world** and **dataset-warm saved-world** startup
-benchmarks. They do not flush the OS page cache, prove a cold network/CDN, compare
-equivalent fresh-world workloads or establish a speedup. JVM-to-server-started and
-whole-process durations are reported separately. Existing construction deadlines
-remain unchanged. The thirty-minute outer runner bound includes Gradle/bootstrap;
-it does not enlarge the twenty-minute native fixture contract.
+The current runner instead starts two fresh construction worlds with identical
+source, dependencies, effective native settings and required physical results.
+The first has an empty per-run Tellus dataset cache. The second receives only an
+independent byte-verified copy of that original public geographic cache, without
+any world, owner data or completion state. A third process reopens the first real
+saved world. Original independent construction readers and fixture bounds remain
+required, and failures retain their logs/results/saved owner data. Native JVM
+startup, process duration and verification/hash stage duration are separate.
+
+This does not flush the OS page cache, prove a cold network/CDN or establish a
+speedup. The matched geographic benchmark has not yet passed. Its schema-four
+acceptance remains blocked on the remaining required physical tests below.
 
 Replacement CI branches (not alleged original names):
 
@@ -55,3 +56,58 @@ not acceptance for this replacement. Full construction, same-world reopening,
 infrastructure compatibility and cold/warm startup checks must all pass before this
 reconstruction task can be described as complete. Unknown original changes remain
 explicitly unverified until the original summary/diff is recovered or supplied.
+
+## Recovered scope and first implementation checkpoint
+
+The user subsequently supplied the original six-part implementation summary and
+branch names. The original diff remains unavailable. Full scope now explicitly
+includes real offline country polygons, paired Tellus sampling, independent cache
+copies and matched startup, adaptive settlement zoning, complete coastal/landing
+footprints, bounded terrain transitions, and complete native building/reservation
+and elevated rail/road crossing verification.
+
+The first reconstruction component adds the pinned 242-entry Natural Earth 1:50m
+catalogue without coordinate simplification, a geometry kernel for holes/islands/
+antimeridian boundaries, real-country city placement, persisted exact catalogue and
+projection references, packet/map outlines and polygon-aware road planning. A
+country may have no land connection: isolated islands do not gain an invented
+border road or an operational transport grant. Genuine shared-border roads still
+remain UNSURVEYED until the existing physical owners admit them.
+
+This component is opt-in through `-PcityGeographicCandidate=true` with the existing
+full construction profile. Unselected worlds retain their original rectangular
+geography and native context selection. Native floor/surface survey pairs use one
+original Tellus column; the original special spawn path retains its own native
+answers. Per-platmap native low/mid/high-rise contexts respond to admitted radius
+and preserve their original park, lot and spacing behavior; the existing native
+mask controls admission, so opening a stock/legacy CityWorld is not sufficient to
+enable the new zoning. A complete native footprint is blocked outside an admitted
+HG city or across an existing road/rail/facility reservation.
+
+JVM controls currently pass for the geometry, saved-reference, road and zoning
+boundaries (86 cases in the directed cohort). Construction-provider, GameTest,
+client-test and provider-preview source sets compiled in the optional construction
+profile before two additional native linkage/projection bodies were added. Their
+next compile/native execution remains pending. These are component checks, not
+full geographic city acceptance. The first district test's incorrect maximum-count
+expectation and the first optional compile's final-class interface-cast error are
+retained separately with their failed logs/reports.
+
+The startup runner now plans two independent **fresh** worlds with matching source,
+dependencies, settings and generated physical results, using an empty dataset cache
+then an independently copied/hashed original cache. Reopening the first real saved
+world is a third process, separate from the warm benchmark. It preserves the 6.5 GiB
+available-memory preflight and all original native fixture bounds. Original JVM
+process duration and verification/hash work have separate measurements. This new
+matched benchmark is not yet accepted or run.
+
+The geographic native fixture emits schema four. The current reader deliberately
+does not accept that schema until the required complete structure/crossing/coastal/
+terrain checks are implemented. A passing legacy schema-two/three result cannot be
+used to complete this geographic candidate.
+
+Remaining: full coastal/landing-footprint state/depth/clearance and replay checks;
+bounded terrain/apron/slope/terrace rules and scoped harbor grading; complete
+post-palette/rotation structural-block admission; mandatory original building and
+physical elevated rail/road crossing/persistence proof; matched benchmarks and
+final exact-source combined native/visual/infrastructure acceptance. Keep draft.

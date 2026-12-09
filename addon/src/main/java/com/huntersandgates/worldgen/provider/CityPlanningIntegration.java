@@ -9,6 +9,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public interface CityPlanningIntegration {
     /** Stable native implementation and policy identity, saved alongside the original terrain decisions. */
     String policy();
+    /** Explicit fresh-world country geometry, through the existing saved country owner. Empty preserves legacy generation. */
+    default java.util.Optional<java.util.List<com.huntersandgates.country.CountryModel.Country>> initialCountries(ServerLevel level,long seed,com.huntersandgates.country.CountryConfig config){return java.util.Optional.empty();}
     /** Captures detached generator/random/height inputs; must never retain a world or request chunks. */
     HeightSource captureRawTerrain(ServerLevel level);
     /** Original unmodified terrain block columns. Height-only/metadata adapters do not admit water corridors. */
@@ -30,5 +32,10 @@ public interface CityPlanningIntegration {
     default int streetLevel(ServerLevel level,net.minecraft.world.level.ChunkPos chunk,int logicalNativeHeight){return logicalNativeHeight;}
     @FunctionalInterface interface HeightSource {
         int firstFreeY(int x,int z,Heightmap.Types type);
+        default CityTerrainSurvey.Heights pair(int x,int z){
+            return new CityTerrainSurvey.Heights(firstFreeY(x,z,Heightmap.Types.OCEAN_FLOOR_WG),firstFreeY(x,z,Heightmap.Types.WORLD_SURFACE_WG));
+        }
+        default int baseHeightCallsPerPair(){return 2;}
+        default int nativeColumnCallsPerPair(){return 0;}
     }
 }

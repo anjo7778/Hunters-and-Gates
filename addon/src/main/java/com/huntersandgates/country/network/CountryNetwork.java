@@ -32,7 +32,7 @@ public final class CountryNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("3");
+        var registrar = event.registrar("4");
         registrar.playToServer(Read.TYPE, Read.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player && allowed(player)) {
                 context.reply(new Reply(payload.requestId(), "loaded", "Countries loaded.", CountryServer.snapshot(player)));
@@ -165,6 +165,8 @@ public final class CountryNetwork {
             buffer.writeVarInt(country.id()); buffer.writeUtf(country.name(), 48);
             buffer.writeUtf(country.government(), 128); buffer.writeUtf(country.association(), 128);
             buffer.writeInt(country.minX()); buffer.writeInt(country.minZ()); buffer.writeInt(country.maxX()); buffer.writeInt(country.maxZ());
+            buffer.writeBoolean(country.geography()!=null);
+            if(country.geography()!=null){var geo=country.geography();buffer.writeUtf(geo.code(),3);buffer.writeUtf(geo.catalogueSha256(),64);buffer.writeUtf(geo.projection().mode(),8);buffer.writeDouble(geo.projection().worldScale());}
             buffer.writeByte(country.border().ordinal()); buffer.writeBoolean(country.migrationAllowed()); buffer.writeBoolean(country.internationalAid());
             writeCount(buffer, country.cities().size(), 9);
             for (var city : country.cities()) {
@@ -206,6 +208,12 @@ public final class CountryNetwork {
             String name = buffer.readUtf(48), government = buffer.readUtf(128), association = buffer.readUtf(128);
             int minX = buffer.readInt(), minZ = buffer.readInt(), maxX = buffer.readInt(), maxZ = buffer.readInt();
             if (minX >= maxX || minZ >= maxZ) throw new DecoderException("Invalid country bounds");
+            com.huntersandgates.country.CountryGeography.Reference geography=null;
+            if(buffer.readBoolean()){
+                try{geography=new com.huntersandgates.country.CountryGeography.Reference(buffer.readUtf(3),buffer.readUtf(64),new com.huntersandgates.country.CountryGeography.Projection(buffer.readUtf(8),buffer.readDouble()));
+                    if(!geography.bounds().equals(new com.huntersandgates.country.CountryModel.Bounds(minX,minZ,maxX,maxZ)))throw new IllegalArgumentException("Wrong geographic envelope");
+                }catch(IllegalArgumentException failure){throw new DecoderException("Invalid native geographic ownership",failure);}
+            }
             var border = enumValue(buffer, BorderPolicy.values());
             boolean migration = buffer.readBoolean(), aid = buffer.readBoolean();
             int cityCount = count(buffer, 9);
@@ -225,7 +233,7 @@ public final class CountryNetwork {
             for (int r = 0; r < rankCount; r++) rankings.add(new RankView(buffer.readUtf(256), buffer.readUtf(16),
                     bounded(buffer.readVarInt(), 1, 100, "hunter level"), buffer.readUtf(128)));
             countries.add(new CountryView(id, name, government, association, minX, minZ, maxX, maxZ, border,
-                    migration, aid, List.copyOf(cities), citizens, residents, guilds, emergencies, sent, received, List.copyOf(rankings)));
+                    migration, aid, List.copyOf(cities), citizens, residents, guilds, emergencies, sent, received, List.copyOf(rankings),geography));
         }
         int relationCount = count(buffer, 496);
         List<RelationView> relations = new ArrayList<>(relationCount);

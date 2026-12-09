@@ -29,6 +29,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /** First physical construction component, not full transportation/city acceptance. No existing player save is admitted. */
 @EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
 public final class CityConstructionNativeProbe {
+    private static final boolean GEOGRAPHIC=Boolean.getBoolean("huntersgates.cityGeographicCandidate");
     private static final boolean REOPEN=Boolean.getBoolean("huntersgates.cityConstructionReopen");
     private static com.google.gson.JsonObject previous;
     private static String previousHash;
@@ -100,7 +101,7 @@ public final class CityConstructionNativeProbe {
             CHECKS.add(Map.of("name",REOPEN?"facility_ready_from_actual_previous_construction":"facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
             if(NativeTellusTerrainPair.ENABLED)terrainPair=NativeTellusTerrainPair.begin(level,roadSample,REOPEN?previous:null);
             started=true;
-            var progress=new LinkedHashMap<String,Object>();progress.put("schema",NativeTellusTerrainPair.ENABLED?3:2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
+            var progress=new LinkedHashMap<String,Object>();progress.put("schema",GEOGRAPHIC?4:NativeTellusTerrainPair.ENABLED?3:2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
             progress.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));write(progress);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
@@ -186,8 +187,10 @@ public final class CityConstructionNativeProbe {
         if(terrainPair!=null){terrainPair.close();terrainPair=null;}
         var trafficFailure=failure!=null&&trafficTrial!=null?trafficTrial.diagnostics():Map.<String,Object>of();
         if(trafficTrial!=null){trafficTrial.close();trafficTrial=null;}
-        var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        var data=new LinkedHashMap<String,Object>();data.put("schema",GEOGRAPHIC?4:NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         data.put("startup_observation",startupObservation);
+        data.put("geographic_candidate",GEOGRAPHIC);
+        data.put("provider_configuration_hash",CityProviderServer.bindingFor(level).map(com.huntersandgates.worldgen.provider.CityProviderBinding::configurationHash).orElse(""));
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
         data.put("traffic_corners",NativeConstructionTrafficTrial.CORNERS);
         if(!trafficFailure.isEmpty())data.put("traffic_failure_diagnostics",trafficFailure);

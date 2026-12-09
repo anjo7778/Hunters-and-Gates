@@ -482,14 +482,35 @@ public final class CountryScreen extends Screen {
             int a=ox+(int)((c.minX()-minX)*scale), b=oy+(int)((c.minZ()-minZ)*scale);
             int r=Math.max(a+1,ox+(int)((c.maxX()-minX)*scale)), d=Math.max(b+1,oy+(int)((c.maxZ()-minZ)*scale));
             boolean chosen=c.id()==selectedCountry.id();
-            g.fill(a,b,r,d,chosen?0xff87d8ff:0xff456682);
-            if(r-a>2&&d-b>2)g.fill(a+1,b+1,r-1,d-1,chosen?0xff195a87:0xff1a3046);
+            if(c.geography()==null){
+                g.fill(a,b,r,d,chosen?0xff87d8ff:0xff456682);
+                if(r-a>2&&d-b>2)g.fill(a+1,b+1,r-1,d-1,chosen?0xff195a87:0xff1a3046);
+            }else{
+                var projection=c.geography().projection();
+                g.enableScissor(x,y,x+w,y+h);
+                for(var polygon:c.geography().region().polygons())for(var ring:polygon)for(int i=1;i<ring.size();i++){
+                    var first=ring.get(i-1);var next=ring.get(i);
+                    if(Math.abs(first.longitude()-next.longitude())>180)continue; // Do not draw a line across the wrapped world.
+                    int x0=ox+(int)((projection.x(first.longitude())-minX)*scale),z0=oy+(int)((projection.z(first.latitude())-minZ)*scale);
+                    int x1=ox+(int)((projection.x(next.longitude())-minX)*scale),z1=oy+(int)((projection.z(next.latitude())-minZ)*scale);
+                    if(x0==x1&&z0==z1)continue;
+                    geographicMapLine(g,x0,z0,x1,z1,chosen?0xff87d8ff:0xff456682);
+                }
+                g.disableScissor();
+            }
             if(chosen) for(var city:c.cities()) {
                 int cx=Math.max(a,Math.min(r-1,ox+(int)((city.x()-minX)*scale)));
                 int cz=Math.max(b,Math.min(d-1,oy+(int)((city.z()-minZ)*scale)));
                 g.fill(Math.max(a,cx-1),Math.max(b,cz-1),Math.min(r,cx+2),Math.min(d,cz+2),city.capital()?CivicTheme.GOLD:CivicTheme.TEXT);
             }
         }
+    }
+
+    private static void geographicMapLine(GuiGraphics g,int x0,int y0,int x1,int y1,int color){
+        int steps=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));
+        if(steps>2048)return;
+        if(steps==0){g.fill(x0,y0,x0+1,y0+1,color);return;}
+        for(int i=0;i<=steps;i++){int x=x0+(int)Math.round((x1-x0)*(double)i/steps),y=y0+(int)Math.round((y1-y0)*(double)i/steps);g.fill(x,y,x+1,y+1,color);}
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

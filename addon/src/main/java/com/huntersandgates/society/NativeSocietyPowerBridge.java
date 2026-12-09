@@ -234,13 +234,26 @@ public final class NativeSocietyPowerBridge {
         return Double.isFinite(value) ? Math.max(0, value) : 0;
     }
 
-    /** The native utility result retains all support, protection and escape decisions. */
+    /** Native utility keeps its support/escape priorities. In a personal trial,
+     * its selected defensive turn can use the currently required owned guard. */
     public static boolean replaceNativeOffense(HunterEntity hunter, HunterSkillLibrary.Skill skill) {
         if (skill == null) return false;
         return switch (skill.kind()) {
             case STRIKE, HEAVY_STRIKE, DASH_STRIKE, RANGED, AOE, CONTROL, ULTIMATE -> tickCombat(hunter);
-            case HEAL, GROUP_HEAL, DEFENSE, TAUNT, BUFF, STEALTH, ESCAPE -> false;
+            case DEFENSE -> replacePersonalTrialGuard(hunter);
+            case HEAL, GROUP_HEAL, TAUNT, BUFF, STEALTH, ESCAPE -> false;
         };
+    }
+
+    private static boolean replacePersonalTrialGuard(HunterEntity hunter){
+        if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter))return false;
+        var plan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        var id=plan.preferredAbility().orElse("");
+        if(!java.util.Set.of("adaptation_1",MonarchTechniques.IRON_REBUKE,MonarchTechniques.JUDGMENT_MANIFESTATION).contains(id))return false;
+        var ability=PowerCatalog.get().abilities().get(id);
+        // Original native defense remains the fallback on any declined gate.
+        // The actual paid source must still absorb/intercept harm to earn proof.
+        return ability!=null&&canUseAbility(hunter,ability)&&allowsAuthorityBudget(hunter,ability,plan)&&tryCast(hunter,ability);
     }
 
     /** Reserve only a live trial's next accessible paid action against unrelated native offense. */

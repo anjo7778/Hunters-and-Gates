@@ -192,6 +192,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 if(completeJourney){
                     var original=new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
                             net.minecraft.resources.ResourceLocation.parse("huntersgates:aetherium_blade")));
+                    if(monarch.equals("creation"))original.setDamageValue(512); // An original used item, never re-damaged between attempts.
                     var weapon=new com.huntersandgates.society.commerce.CommerceState.Lot(java.util.UUID.randomUUID(),
                             com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id()),
                             (net.minecraft.nbt.CompoundTag)original.save(server.registryAccess()),"HG TEST ONLY - original S-rank expedition weapon",0);
@@ -229,7 +230,7 @@ public final class NativeSocietyMonarchSoloGameTests {
             }
             if(monarch.equals("creation")){
                 var supplier=((NativeSocietyCombatGameTests.Fixture)fixture.nativeFixture).observer().player;
-                for(int n=0;n<8;n++)stock.add(com.huntersandgates.test.monarch.MonarchMaterialFixture.prepare(actor,supplier,MonarchTechniques.CREATION_WORKSHOP));
+                for(int n=0;n<(completeJourney?21:8);n++)stock.add(com.huntersandgates.test.monarch.MonarchMaterialFixture.prepare(actor,supplier,MonarchTechniques.CREATION_WORKSHOP));
             }
         }
         void tick(){

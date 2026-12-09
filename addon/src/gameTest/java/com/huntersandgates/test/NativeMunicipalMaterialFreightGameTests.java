@@ -55,6 +55,10 @@ public final class NativeMunicipalMaterialFreightGameTests {
     public static void municipalMaterialAlreadyOnTheRoadSurvivesActualSourceBarrelDestruction(GameTestHelper h)throws Exception{
         run(h,false,false,false,true);
     }
+    @GameTest(template="empty",batch="huntersgates_municipal_material_native_restock",timeoutTicks=26000)
+    public static void municipalNativeRestockKeepsOriginalMaterialPurchaseEscrowFareAndArrivalConservation(GameTestHelper h)throws Exception{
+        run(h,false,false,false,false,true);
+    }
     private static void run(GameTestHelper h,boolean fullTarget,boolean limitedFunds)throws Exception{
         run(h,fullTarget,limitedFunds,false);
     }
@@ -62,7 +66,10 @@ public final class NativeMunicipalMaterialFreightGameTests {
         run(h,fullTarget,limitedFunds,cancelAndReload,false);
     }
     private static void run(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload,boolean sourceLoss)throws Exception{
-        var w=new Work(h,fullTarget,limitedFunds,cancelAndReload,sourceLoss);
+        run(h,fullTarget,limitedFunds,cancelAndReload,sourceLoss,false);
+    }
+    private static void run(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload,boolean sourceLoss,boolean restock)throws Exception{
+        var w=new Work(h,fullTarget,limitedFunds,cancelAndReload,sourceLoss,restock);
         h.testInfo.addListener(new GameTestListener(){
             public void testStructureLoaded(GameTestInfo t){}
             public void testPassed(GameTestInfo t,GameTestRunner r){w.close();}
@@ -76,7 +83,8 @@ public final class NativeMunicipalMaterialFreightGameTests {
         final boolean fullTarget;
         final boolean limitedFunds;final int quantity;
         final boolean cancelAndReload;UUID cancelledTicket;boolean restoredReturn;
-        final boolean sourceLoss;boolean sourceDestroyed;
+        final boolean sourceLoss,restock;boolean sourceDestroyed;
+        final Map<String,Map<CityLifeState.Good,Integer>> baselineGoods=new HashMap<>();
         final List<net.minecraft.world.entity.item.ItemEntity> sourceDrops=new ArrayList<>();
         final Set<Long> chunks=new TreeSet<>(),addedTickets=new HashSet<>();final List<TestHunters> observers=new ArrayList<>();
         Map countryCache,roadCache,trafficCache;Object oldCountry,oldRoad,oldTraffic;
@@ -87,10 +95,10 @@ public final class NativeMunicipalMaterialFreightGameTests {
         UUID parcelId,tripId,bodyId;Entity originalBody;Vec3 previous;long previousTick,originalPublic,originalCash,originalSales,fare,totalGold;
         int ticks,samples,heldTicks;double walked;
         net.minecraft.world.entity.item.ItemEntity releasedStock;
-        @SuppressWarnings("unchecked") Work(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload,boolean sourceLoss)throws Exception{
+        @SuppressWarnings("unchecked") Work(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload,boolean sourceLoss,boolean restock)throws Exception{
             this.h=h;this.fullTarget=fullTarget;this.limitedFunds=limitedFunds;quantity=limitedFunds?5:8;
             this.cancelAndReload=cancelAndReload;
-            this.sourceLoss=sourceLoss;
+            this.sourceLoss=sourceLoss;this.restock=restock;
             owner=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=owner.level;
             try{
                 long seed=223;var config=new CountryConfig(2,1024,0,1_300_000,1_300_000);
@@ -185,12 +193,27 @@ public final class NativeMunicipalMaterialFreightGameTests {
                 CityReconstruction.observe(level,List.of(furnace));level.setBlock(furnace,Blocks.AIR.defaultBlockState(),3);
                 h.assertTrue(city.repairs().stream().anyMatch(j->j.facility().equals(to.id())&&!j.complete()),"Actual original hardware loss records its finite unpaid repair demand");
                 if(limitedFunds)h.assertTrue(city.spendPublic(1,city.publicBalance(1)-108),"Declared initial public spending leaves eight spendable gold above its original hundred-gold reserve");
-                originalPublic=city.publicBalance(1);originalCash=vendorValue();originalSales=city.business(from.id()).totalSales();totalGold=city.totalGold();
+                baselineGoods.put(from.id(),city.business(from.id()).stock());baselineGoods.put(to.id(),city.business(to.id()).stock());
+                originalPublic=publicValue(1);originalCash=vendorValue();originalSales=city.business(from.id()).totalSales();totalGold=city.totalGold();
                 h.assertTrue(MunicipalRegionalSupply.dispatch(server,from.id(),to.id(),1),"Original finite target recipe buys actual surplus stock from the permitted adjacent peer country");
                 var p=city.parcels().stream().filter(CityLifeState.Parcel::municipalOwned).findFirst().orElseThrow();parcelId=p.id();tripId=p.trip();fare=transport.trip(tripId).paid();
                 h.assertTrue(fare==3&&sourceStock.getItem(1).getCount()==16-quantity&&targetStock.getItem(1).isEmpty()
-                        &&city.publicBalance(1)==originalPublic-quantity-fare&&vendorValue()==originalCash,
+                        &&publicValue(1)==originalPublic-quantity-fare&&vendorValue()==originalCash,
                         "Only the original quantity affordable with native road fare enters purchase custody, preserving the public reserve before any vendor payment");
+                if(restock){
+                    for(var f:List.of(from,to)){
+                        long cash=city.business(f.id()).cash(),publicMoney=city.publicBalance(f.countryId());
+                        var stock=city.business(f.id()).stock();
+                        boolean supplied=city.restock(f.id(),CityLifeService.cycle(server));
+                        long cost=0;var after=city.business(f.id()).stock();
+                        for(var good:CityLifeState.Good.values())cost+=Math.multiplyExact((long)after.getOrDefault(good,0)-stock.getOrDefault(good,0),good.supplierPrice());
+                        h.assertTrue(cost>=0&&(supplied?cost>0:cost==0)&&city.business(f.id()).cash()==cash-cost&&city.publicBalance(f.countryId())==publicMoney+cost,
+                                "Actual ordinary stock and its exact cash-to-public transfer are independently visible before any cargo arrival");
+                        String checkpoint=CityLifeCodec.encode(city);
+                        h.assertTrue(!city.restock(f.id(),CityLifeService.cycle(server))&&checkpoint.equals(CityLifeCodec.encode(city)),
+                                "The original current-cycle receipt cannot repeat its stock purchase or alter this cargo invoice");
+                    }
+                }
                 String cityBefore=CityLifeCodec.encode(city);var sourceBefore=sourceStock.getItem(1).copy();
                 h.assertTrue(!MunicipalRegionalSupply.dispatch(server,from.id(),to.id(),1)&&cityBefore.equals(CityLifeCodec.encode(city))&&ItemStack.matches(sourceBefore,sourceStock.getItem(1)),"A duplicate target cannot reserve another order, consume stock or debit funds");
                 var original=transport.trip(tripId);transport.advanceOffscreen(tripId,TransportService.clock(server)+100000);
@@ -206,7 +229,7 @@ public final class NativeMunicipalMaterialFreightGameTests {
                     h.assertTrue(TransportService.cancelTrip(server,p.sender(),tripId).ok(),"Only the still-undispatched original public ticket is cancelled");
                     CityFreightService.advance(server,city,CityLifeService.cycle(server),16);
                     h.assertTrue(p.status()==CityLifeState.ParcelStatus.RETURNED&&transport.trip(tripId)==null
-                            &&city.publicBalance(1)==originalPublic-quantity&&sourceStock.getItem(1).getCount()==16-quantity
+                            &&publicValue(1)==originalPublic-quantity&&sourceStock.getItem(1).getCount()==16-quantity
                             &&targetStock.getItem(1).isEmpty()&&vendorValue()==originalCash,
                             "Cancellation retires and refunds only its original fare, retaining the purchased cargo, invoice and non-null terminal ticket receipt");
                     exact();var bytes=owner.data.save(new CompoundTag(),level.registryAccess());
@@ -224,7 +247,7 @@ public final class NativeMunicipalMaterialFreightGameTests {
             if(!p.trip().equals(tripId)){
                 h.assertTrue(cancelAndReload&&restoredReturn&&tripId.equals(cancelledTicket)&&transport.trip(cancelledTicket)==null
                         &&p.status()==CityLifeState.ParcelStatus.IN_TRANSIT&&p.origin().equals(from.id())&&p.transportOrigin().equals(from.id())
-                        &&sourceStock.getItem(1).getCount()==16-quantity&&city.publicBalance(1)==originalPublic-quantity-fare,
+                        &&sourceStock.getItem(1).getCount()==16-quantity&&publicValue(1)==originalPublic-quantity-fare,
                         "The original bounded parcel cursor rebooks the restored same cargo from its actual reached stop without another stock debit or purchase");
                 tripId=p.trip();
             }
@@ -274,7 +297,7 @@ public final class NativeMunicipalMaterialFreightGameTests {
                     &&targetStock.getItem(1).is(Items.COBBLESTONE)&&targetStock.getItem(1).getCount()==quantity
                     &&(sourceDestroyed?sourceDropCount(Items.IRON_PICKAXE)==1:sourceStock.getItem(0).is(Items.IRON_PICKAXE))&&targetStock.getItem(0).is(Items.IRON_PICKAXE)
                     &&vendorValue()==originalCash+quantity&&city.business(from.id()).totalSales()==originalSales+quantity
-                    &&city.publicBalance(1)==originalPublic-quantity-fare&&city.publicBalance(1)>=100
+                    &&publicValue(1)==originalPublic-quantity-fare&&city.publicBalance(1)>=100
                     &&city.totalGold()+transport.revenue(0)+transport.revenue(1)==totalGold&&transport.trip(tripId)==null,
                     "Only actual physical peer-workshop arrival releases the original finite blocks and pays its original purchase exactly once");
             exact();String before=CityLifeCodec.encode(city);CityFreightService.advance(server,city,CityLifeService.cycle(server),16);
@@ -299,7 +322,26 @@ public final class NativeMunicipalMaterialFreightGameTests {
                     &&tag.get("huntersgates_society_services").equals(decoded.save(new CompoundTag(),level.registryAccess()).get("huntersgates_society_services")),
                     "Every original native service module round-trips exact cargo, escrow, accounts and ticket references without publishing another view");
         }
-        long vendorValue(){var b=CityLifeService.state(level.getServer()).business(from.id());return b.cash()+b.totalWages();}
+        /** Account only for actual ordinary stock acquired at the original
+         * native supplier prices. Physical municipal blocks remain separate.
+         * Exact vendor sales, public transfer and whole-city conservation are
+         * still independently asserted; this is never a balance tolerance. */
+        long restockCost(String facility){
+            var before=baselineGoods.get(facility);if(before==null)return 0;
+            var after=CityLifeService.state(level.getServer()).business(facility).stock();long value=0;
+            for(var good:CityLifeState.Good.values()){
+                long added=(long)after.getOrDefault(good,0)-before.getOrDefault(good,0);
+                if(added<0)throw new IllegalStateException("Ordinary goods left the declared freight component: "+facility+" "+good);
+                value=Math.addExact(value,Math.multiplyExact(added,good.supplierPrice()));
+            }
+            return value;
+        }
+        long publicValue(int country){
+            long value=CityLifeService.state(level.getServer()).publicBalance(country);
+            for(var facility:List.of(from,to))if(facility.countryId()==country)value-=restockCost(facility.id());
+            return value;
+        }
+        long vendorValue(){var b=CityLifeService.state(level.getServer()).business(from.id());return b.cash()+b.totalWages()+restockCost(from.id());}
         String diagnostic(){var city=CityLifeService.state(level.getServer());return "ticks="+ticks+" began="+began+" path="+(path==null?-1:path.distance())+" walked="+walked+" parcel="+(parcelId==null?null:city.parcel(parcelId).status())+" vendor="+(from==null?null:vendorValue())+" original_vendor="+originalCash+" city_gold="+city.totalGold()+" original_gold="+totalGold+" target_material="+(targetStock==null?null:targetStock.getItem(1))+" trip="+(tripId==null?null:TransportService.trip(level.getServer(),tripId));}
         @SuppressWarnings("unchecked") public void close(){
             if(closed)return;closed=true;

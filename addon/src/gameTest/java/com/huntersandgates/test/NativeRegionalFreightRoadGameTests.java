@@ -80,6 +80,34 @@ public final class NativeRegionalFreightRoadGameTests {
         Vec3 previous;
         long previousTick,gameplayStart,originalGold,fare;
         int ticks,samples;
+        long observedMarketIncome,marketIncomeEvents,marketBefore,marketExpected,marketCycle;
+        String marketObservationFailure;
+        NativeMarketIncomeObservation.Observer marketObserver;
+        long fareBalance(){return Math.addExact(originalGold-fare,observedMarketIncome);}
+        void observeNativeIncome(){
+            marketObserver=new NativeMarketIncomeObservation.Observer(){
+                public void before(long cycle){
+                    if(marketObservationFailure!=null)return;
+                    if(owner.data.getHunterProfile(buyer.hunterId)!=buyer||marketBefore!=0){marketObservationFailure="Native buyer changed or nested market call";return;}
+                    marketBefore=buyer.marketGold;marketCycle=cycle;
+                    try{
+                        // Exact pinned SLHS runDaily rule, checked against its
+                        // complete actual before/after call. No income is minted.
+                        if(marketBefore<=0)throw new IllegalStateException("Native fixture wallet unexpectedly empty");
+                        long cap=Math.max(2000,Math.addExact(Math.multiplyExact(buyer.marketValue,2),Math.multiplyExact(buyer.dailySalary,30)));
+                        marketExpected=Math.min(cap,Math.addExact(marketBefore,Math.max(20,buyer.dailySalary)));
+                    }catch(RuntimeException error){marketObservationFailure=error.toString();}
+                }
+                public void after(long cycle){
+                    if(marketObservationFailure!=null)return;
+                    if(marketBefore<=0||cycle!=marketCycle||owner.data.getHunterProfile(buyer.hunterId)!=buyer||buyer.marketGold!=marketExpected){
+                        marketObservationFailure="Original native market call changed other buyer money: before="+marketBefore+" expected="+marketExpected+" actual="+buyer.marketGold;return;
+                    }
+                    observedMarketIncome=Math.addExact(observedMarketIncome,marketExpected-marketBefore);marketIncomeEvents++;marketBefore=0;
+                }
+            };
+            NativeMarketIncomeObservation.register(level.getServer(),marketObserver);
+        }
         double walked;
         int stressPhase;
         int observedStuck;
@@ -181,6 +209,7 @@ public final class NativeRegionalFreightRoadGameTests {
                 h.assertTrue(lot.status==CommerceState.LotStatus.IN_TRANSIT&&lot.roadFreight!=null&&buyer.marketGold<=980&&seller.player.getMainHandItem().isEmpty(),"The funded winning stack stays inaccessible at its original source pending physical freight");
                 gameplayStart=level.getGameTime();began=true;return;
             }
+            h.assertTrue(marketObservationFailure==null,"Exact native payroll observation: "+marketObservationFailure);
             h.assertTrue(level.getGameTime()-gameplayStart<=21000,"Native road travel has a finite ordinary-tick budget");
             var services=SocietyServices.state(level.getServer());var commerce=services.commerce();var transport=services.transport();
             CommerceService.advance(level.getServer(),owner.data,commerce,CityLifeService.cycle(level.getServer()),32);
@@ -188,7 +217,8 @@ public final class NativeRegionalFreightRoadGameTests {
             RoadTrafficServer.tick(level);CityFreightService.advance(level.getServer(),services.cityLife(),CityLifeService.cycle(level.getServer()),16);
             if(lot.roadFreight!=null&&lot.roadFreight.parcel()!=null&&tripId==null){
                 parcelId=lot.roadFreight.parcel();tripId=services.cityLife().parcel(parcelId).trip();fare=transport.trip(tripId).paid();
-                h.assertTrue(fare>0&&buyer.marketGold==originalGold-fare,"The actual existing buyer wallet funds exactly one original road fare");
+                h.assertTrue(fare>0&&buyer.marketGold==fareBalance(),"The actual existing buyer wallet funds exactly one original road fare");
+                observeNativeIncome();
             }
             var trip=tripId==null?null:transport.trip(tripId);
             if(stress&&trip!=null)stress(transport,trip);
@@ -230,6 +260,7 @@ public final class NativeRegionalFreightRoadGameTests {
             endpoint.put("stress",stress);endpoint.put("stress_phase",stressPhase);endpoint.put("samples",samples);endpoint.put("walked",walked);endpoint.put("path_distance",path.distance());
             endpoint.put("item_matches",ItemStack.matches(exact,ItemStack.parseOptional(level.registryAccess(),lot.stack)));
             endpoint.put("original_item",exact.save(level.registryAccess()).toString());endpoint.put("stored_item",lot.stack);
+            endpoint.put("observed_native_market_income",observedMarketIncome);endpoint.put("native_market_income_events",marketIncomeEvents);endpoint.put("income_observation_failure",marketObservationFailure);
             endpoint.put("original_gold",originalGold);endpoint.put("fare",fare);endpoint.put("buyer_gold",buyer.marketGold);
             var nativeBuyer=owner.data.getHunterProfile(buyer.hunterId);endpoint.put("same_native_buyer",nativeBuyer==buyer);
             endpoint.put("canonical_gold",nativeBuyer==null?-1:nativeBuyer.marketGold);
@@ -237,7 +268,7 @@ public final class NativeRegionalFreightRoadGameTests {
             Files.writeString(level.getServer().getWorldPath(LevelResource.ROOT).resolve(stress?"city-regional-freight-native-resume-endpoint.json":"city-regional-freight-native-endpoint.json"),
                     new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(endpoint));
             h.assertTrue(lot.stockCountry==1&&lot.roadFreight==null&&roundTrip&&(!stress||stressPhase==6)&&samples>20&&walked>path.distance()*.75
-                    &&ItemStack.matches(exact,ItemStack.parseOptional(level.registryAccess(),lot.stack))&&buyer.marketGold==originalGold-fare
+                    &&ItemStack.matches(exact,ItemStack.parseOptional(level.registryAccess(),lot.stack))&&buyer.marketGold==fareBalance()
                     &&services.cityLife().parcel(parcelId).status()==CityLifeState.ParcelStatus.CLAIMED,
                     "Only actual inter-country vehicle arrival releases the same exact native item and matching reference once");
             var record=Map.of("scope","Authored real-boundary native road journey; strict same-process owner round-trip, not process restart",
@@ -261,7 +292,7 @@ public final class NativeRegionalFreightRoadGameTests {
             if(stressPhase==1&&originalBody.getPersistentData().getInt("huntersgates_stuck")>=1100){
                 observedStuck=originalBody.getPersistentData().getInt("huntersgates_stuck");
                 h.assertTrue(!originalBody.isRemoved()&&trip.materialized()&&bodyId.equals(originalBody.getUUID())
-                        &&lot.status==CommerceState.LotStatus.IN_TRANSIT&&lot.stockCountry==0&&buyer.marketGold==originalGold-fare,
+                        &&lot.status==CommerceState.LotStatus.IN_TRANSIT&&lot.stockCountry==0&&buyer.marketGold==fareBalance(),
                         "An observed native clearance hold beyond the retirement threshold retains the same funded carrier and inaccessible source lot");
                 for(var entry:barrier.entrySet()){
                     h.assertTrue(level.getBlockState(entry.getKey()).is(Blocks.STONE),"The fixture removes only its unchanged authored barrier");
@@ -282,7 +313,7 @@ public final class NativeRegionalFreightRoadGameTests {
             }
             if(stressPhase==4){
                 h.assertTrue(!trip.materialized()&&!trip.terminal()&&lot.status==CommerceState.LotStatus.IN_TRANSIT&&lot.stockCountry==0
-                        &&buyer.marketGold==originalGold-fare&&parcelId.equals(lot.roadFreight.parcel())
+                        &&buyer.marketGold==fareBalance()&&parcelId.equals(lot.roadFreight.parcel())
                         &&TransportService.currentRoadPosition(level.getServer(),trip.id()).filter(retainedPosition::equals).isPresent(),
                         "Ordinary elapsed ticks while retired cannot move, refund, deliver or replace the original cargo reference");
                 if(level.getGameTime()-pausedAt>=200){retiredTicks=level.getGameTime()-pausedAt;transport.configure(drivingOptions);stressPhase=5;}
@@ -328,6 +359,7 @@ public final class NativeRegionalFreightRoadGameTests {
         }
         @SuppressWarnings("unchecked") public void close(){
             if(closed)return;closed=true;
+            if(marketObserver!=null)NativeMarketIncomeObservation.remove(level.getServer(),marketObserver);
             for(var entry:barrier.entrySet())if(level.getBlockState(entry.getKey()).is(Blocks.STONE))level.setBlock(entry.getKey(),entry.getValue(),2);
             barrier.clear();
             if(originalBody instanceof AutomobileEntity auto&&!auto.isRemoved())auto.hitboxes.forEach(Entity::discard);

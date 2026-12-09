@@ -93,6 +93,15 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
             if(closed)return;
             if(body==null){
                 body=EntityType.VILLAGER.create(level);h.assertTrue(body!=null,"The native body exists once");body.setPersistenceRequired();
+                // This component starts with an awake native body leaving a
+                // bed. Use the real initial sleep/wake lifecycle before its
+                // sole declared placement; keep ordinary Brain and gravity.
+                body.startSleeping(head);
+                h.assertTrue(body.isSleeping(),"The declared initial body uses the actual native bed lifecycle");
+                body.stopSleeping();
+                h.assertTrue(!body.isSleeping()&&body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.LAST_WOKEN).orElse(-1L)==level.getGameTime(),
+                        "The initial native waking receipt establishes an awake departure without assigning world time or disabling AI");
+                proof.put("initial_native_wake_tick",level.getGameTime());
                 initial=new Vec3(head.getX()+.428492879,head.getY()+.5625,head.getZ()+1.1572221753);
                 body.setPos(initial);previous=initial;started=level.getGameTime();
                 h.assertTrue(level.addFreshEntity(body),"Only initial declared setup places the actual native body");

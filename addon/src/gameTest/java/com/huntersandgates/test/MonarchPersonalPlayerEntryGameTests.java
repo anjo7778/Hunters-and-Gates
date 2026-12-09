@@ -55,7 +55,7 @@ public final class MonarchPersonalPlayerEntryGameTests {
             helper.onEachTick(()->{
                 if(closed[0])return;
                 try{
-                    scene.fixture.acknowledgeNativeTeleports();scene.fixture.acknowledgeNativeKeepAlives();
+                    scene.fixture.acknowledgeNativeKeepAlives();scene.fixture.acknowledgeNativeTeleports();
                     long now=actor.server.overworld().getGameTime();
                     var current=PowerPolicyServer.authorityLedger(actor.server).attempts().get(attempt.id());
                     helper.assertTrue(current.facts().equals(facts)&&!MonarchAuthorityTrials.partialQualified(actor)

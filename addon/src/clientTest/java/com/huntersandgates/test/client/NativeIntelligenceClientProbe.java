@@ -308,6 +308,25 @@ public final class NativeIntelligenceClientProbe {
         require(failure == null, "Native intelligence encounter failed: " + failure);
         if (castAt < 0 || now(player) - castAt < OBSERVATION_TICKS) return false;
         CaveSpider observer = observer(player);
+        if(!(pendingAt>=0&&dodgeAt>=0&&lateral>.25)){
+            var failed=new LinkedHashMap<String,Object>(serverEvidence);
+            failed.put("failure_observation_tick",now(player));
+            failed.put("failure_latest_native_decision_tick",MonsterIntelligenceRuntime.lastDecisionTick(observer));
+            failed.put("failure_native_budget",MonsterIntelligenceRuntime.diagnostics(player.serverLevel()));
+            failed.put("failure_native_movement",MonsterIntelligenceRuntime.movementDiagnostics(observer));
+            failed.put("failure_observer_position",point(observer.position()));
+            failed.put("failure_observer_head_yaw",observer.getYHeadRot());failed.put("failure_observer_pitch",observer.getXRot());
+            failed.put("failure_on_ground",observer.onGround());failed.put("failure_swinging",observer.swinging);
+            failed.put("failure_native_hurt_ticks",observer.hurtTime);failed.put("failure_using_item",observer.isUsingItem());
+            failed.put("failure_can_see_caster",MonsterIntelligenceRuntime.canSee(observer,player));
+            var actualMind=MonsterIntelligenceRuntime.mind(observer);
+            failed.put("failure_original_cue_facts",actualMind.isEmpty()?List.of():actualMind.orElseThrow()
+                .observationsForSharing(now(player),originalSettings).stream()
+                .filter(f->f.cue().equals(ABILITY)&&f.observedTick()>=castAt).limit(8)
+                .map(f->Map.of("event",f.eventId().toString(),"opponent",String.valueOf(f.opponentId()),
+                    "sense",f.sense().name(),"outcome",f.outcome().name(),"tick",f.observedTick())).toList());
+            serverEvidence=Map.copyOf(failed);
+        }
         require(pendingAt >= 0 && dodgeAt >= 0 && lateral > .25,
                 "Ordinary native ticks did not produce delayed dodge intent and physical sideways movement: "
                         + decisions + "; lateral=" + lateral);

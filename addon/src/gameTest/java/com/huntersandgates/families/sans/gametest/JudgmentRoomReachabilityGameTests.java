@@ -88,6 +88,8 @@ public final class JudgmentRoomReachabilityGameTests {
         final Map<Integer,Long> colossusPhaseAt=new LinkedHashMap<>();
         final Deque<String> colossusTrace=new ArrayDeque<>();
         final Deque<String> soulMeleeTrace=new ArrayDeque<>();
+        int soulIncomingObservations;
+        String lastSoulIncoming="none";
         final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> damageObserver=this::observeDamage;
         final Set<Integer> phases=new HashSet<>();
         Room(GameTestHelper h,int checkpoint){this(h,checkpoint,false);}
@@ -351,6 +353,14 @@ public final class JudgmentRoomReachabilityGameTests {
                             +", cooldown="+AbilityCooldowns.remainingTicks(f.player,"huntersgates","shortcut")+", latest="+latestSpaceEvent():"");
         }
         void observeDamage(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre event){
+            if(room()==4&&event.getSource().getEntity()==f.player&&event.getEntity() instanceof Mob target){
+                var s=session();
+                if(s!=null&&s.enemies().get(target.getUUID())==target){
+                    soulIncomingObservations++;
+                    lastSoulIncoming="target="+target.getUUID()+", source="+event.getSource().getMsgId()
+                        +", actualPreDamage="+event.getNewDamage()+", hp="+target.getHealth();
+                }
+            }
             if(event.getEntity()!=f.player)return;
             var p=f.player;var aggressor=event.getSource().getEntity();
             lastDamage="source="+event.getSource().getMsgId()+", aggressor="+(aggressor==null?"none":aggressor.getName().getString())
@@ -524,14 +534,15 @@ public final class JudgmentRoomReachabilityGameTests {
             if(mobs.isEmpty()||now-attackAt<12)return;attackAt=now;
             var target=mobs.stream().filter(m->!(m instanceof JudgmentColossus)).findFirst().orElse(mobs.getFirst());
             line(target,target instanceof JudgmentColossus?3.8:1.8);float before=target.getHealth();
-            float nativeCharge=f.player.getAttackStrengthScale(.5F);f.player.attack(target);
+            float nativeCharge=f.player.getAttackStrengthScale(.5F);int incomingBefore=soulIncomingObservations;f.player.attack(target);
             if(room()==4){
                 var p=f.player;var action=EpicFightCapabilities.getServerPlayerPatch(p).getEntityState();
                 soulMeleeTrace.addLast("+"+(now-started)+": target="+target.getUUID()+", hp="+before+"->"+target.getHealth()
                     +", nativeHurtTicks="+target.invulnerableTime+", playerHurtTicks="+p.invulnerableTime
                     +", targetDistance="+p.distanceTo(target)+", nativeCharge="+nativeCharge
                     +", hand="+p.getMainHandItem()+", attacking="+action.attacking()+", inaction="+action.inaction()
-                    +", hurt="+action.hurt()+", canUseSkill="+action.canUseSkill());
+                    +", hurt="+action.hurt()+", canUseSkill="+action.canUseSkill()
+                    +", incomingPre="+incomingBefore+"->"+soulIncomingObservations+", lastIncoming="+lastSoulIncoming);
                 while(soulMeleeTrace.size()>12)soulMeleeTrace.removeFirst();
             }
             if(room()==5){

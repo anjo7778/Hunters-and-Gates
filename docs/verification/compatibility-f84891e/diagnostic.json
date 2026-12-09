@@ -1,0 +1,187 @@
+{
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 48212822910,
+  "job_id": 147993088391,
+  "head_commit": "f84891e1906c240c71be22a7db199930bbab278c",
+  "checkout_merge": "b0acfc17b6dcbc897dbfd31419c9694be1f721e4",
+  "merge_base": "1c78c08e8ee2821278e6e0290360d181b3be8420",
+  "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48212822910/job/147993088391",
+  "step": "Validate definition and transaction regression tests",
+  "command": "python -m unittest discover -s tests -v",
+  "tests_run": 1557,
+  "errors": 3,
+  "error": "Food mixin configuration does not match the bounded native hunger hook.",
+  "cause": "Published configuration contains FoodExhaustionMixin and FoodChunkMapInvoker, but the legacy publisher contract and three positive fixture builders only allow/include FoodExhaustionMixin.",
+  "native_boot_reopen": "skipped",
+  "jobs": {
+    "jobs": [
+      {
+        "id": 147993088391,
+        "name": "compatibility",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 48212822910,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Assemble source-only family PR contributions",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5
+          },
+          {
+            "name": "Require current family sources",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Validate definition and transaction regression tests",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7
+          },
+          {
+            "name": "Boot, tick, save, stop and reopen the same disposable NeoForge world",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8
+          },
+          {
+            "name": "Publish test summary",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      },
+      {
+        "id": 147996259128,
+        "name": "integration-compatibility-acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48212822910,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "workflow_runs_for_requested_head": {
+    "workflow_runs": [
+      {
+        "id": 48212822725,
+        "name": "Phase 6 native workshop process restart",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 340,
+        "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822725/jobs",
+        "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822725/logs",
+        "workflow_id": 439723108
+      },
+      {
+        "id": 48212822682,
+        "name": "Phase 6 workshop diagnostic preflight",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 385,
+        "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822682/jobs",
+        "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822682/logs",
+        "workflow_id": 439070416
+      },
+      {
+        "id": 48212822894,
+        "name": "Hunter powers addon",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 2174,
+        "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822894/jobs",
+        "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822894/logs",
+        "workflow_id": 436284763
+      },
+      {
+        "id": 48212822799,
+        "name": "Generated native storefront registration",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 7,
+        "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822799/jobs",
+        "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822799/logs",
+        "workflow_id": 446021979
+      },
+      {
+        "id": 48212822910,
+        "name": "Minecraft 1.21.1 NeoForge compatibility",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_number": 1296,
+        "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822910/jobs",
+        "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822910/logs",
+        "workflow_id": 436199408
+      },
+      {
+        "id": 48212822668,
+        "name": "Packaged native city parking qualification",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 64,
+        "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822668/jobs",
+        "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48212822668/logs",
+        "workflow_id": 441613979
+      }
+    ]
+  }
+}

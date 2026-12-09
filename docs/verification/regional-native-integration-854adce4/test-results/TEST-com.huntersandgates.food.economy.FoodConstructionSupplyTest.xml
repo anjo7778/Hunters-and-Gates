@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.economy.FoodConstructionSupplyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:16.005Z" hostname="0b90cb3e02d9" time="0.231">
+  <properties/>
+  <testcase name="originalBambooGrowthFactoryAndWarehouseSupplyRepeatedExactWorkshopBatches()" classname="com.huntersandgates.food.economy.FoodConstructionSupplyTest" time="0.231"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

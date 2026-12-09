@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.test.city.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["NativeFoodCommissionObservationMixin", "NativeRegionalCarrierObservationMixin", "NativeRegionalReceiverObservationMixin"],
+  "mixins": ["NativeFoodCommissionObservationMixin", "NativeRegionalCarrierObservationMixin", "NativeRegionalReceiverObservationMixin", "NativeRegionalChunkObservationMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.citylife.FiniteGoodsSupplyTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:10.373Z" hostname="0b90cb3e02d9" time="0.089">
+  <properties/>
+  <testcase name="codecRejectsUnknownVersionsMismatchedCommodityAndMissingPaymentBacking()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.013"/>
+  <testcase name="unusedFiniteGoodsSupportPreservesTheLegacyBusinessFieldSet()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.002"/>
+  <testcase name="exactRetriesAreIdempotentAndNewerGoodsCannotReuseOrRollBackSupplierSequence()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.005"/>
+  <testcase name="absentOrUnavailableSupplyCannotEnrollOrDisableLegacyReplenishment()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003"/>
+  <testcase name="originalManifestCannotPartiallyReleaseIntoInsufficientCapacity()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003"/>
+  <testcase name="newerReservationWaitsForOriginalSourceAcknowledgementReadback()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003"/>
+  <testcase name="firstReservedDeliveryCanFinishAfterLegacyRestockReachesOrderTarget()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.002"/>
+  <testcase name="partialFiniteStockIsReservedThenSettledAcrossOriginalCityCodecBarriers()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.004"/>
+  <testcase name="replacedOldReceiptCannotReplayEvenAfterCodecReload()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.005"/>
+  <testcase name="successfulFirstDeliverySuppressesOnlyThatGoodAndKeepsFoodBindingsIndependent()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.016"/>
+  <testcase name="actualReceiverDeficitAndFundingBoundPartialOffers()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.002"/>
+  <testcase name="missingConflictingOrUncommissionedEvidenceCannotSettleEitherOwner()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.002"/>
+  <testcase name="sourceTypeNamespacesAreDistinctButExistingGoodCannotRebind()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.011"/>
+  <testcase name="oldSchemaWithoutOptionalGoodsFieldRetainsDefaultBehavior()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003"/>
+  <testcase name="codecRejectsSameSourceSequenceReusedAcrossDifferentGoods()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.005"/>
+  <testcase name="revisionCeilingRejectsNewSettlementWithoutMutationButAllowsExactRetry()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.005"/>
+  <testcase name="closureHoldsFreshIntakeButCannotUndoOrReplayAcceptedReceipt()" classname="com.huntersandgates.citylife.FiniteGoodsSupplyTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

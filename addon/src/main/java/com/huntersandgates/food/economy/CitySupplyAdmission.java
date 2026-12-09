@@ -16,6 +16,21 @@ import java.util.function.Predicate;
 public final class CitySupplyAdmission {
     private CitySupplyAdmission(){}
 
+    /** Regional enrollment owns future food reservations at this exact
+     * destination. Other commodities and other stores keep their existing
+     * local behavior; this read-only test never rebinds a supplier. */
+    public static boolean localReservationAllowed(FoodEconomy food,String destination){
+        return food!=null&&destination!=null&&food.regionalRoutes().stream()
+                .noneMatch(route->route.destination().equals(destination)&&route.commodity().equals("food"));
+    }
+
+    public static FoodEconomy.CitySupplyManifest reserveNextLocal(FoodEconomy liveFood,FoodEconomy savedFood,CityLifeState liveCity,
+            CityLifeState savedCity,String destination,String supplier,FoodEconomy.Position position,
+            boolean commissionedLocalRoute,Predicate<UUID> driverAllowed){
+        if(!localReservationAllowed(liveFood,destination)||!localReservationAllowed(savedFood,destination))return null;
+        return reserveNext(liveFood,savedFood,liveCity,savedCity,destination,supplier,position,commissionedLocalRoute,driverAllowed);
+    }
+
     public static boolean previousComplete(FoodEconomy liveFood,FoodEconomy savedFood,CityLifeState liveCity,
                                            CityLifeState savedCity,String destination,String supplier){
         if(liveFood==null||savedFood==null||liveCity==null||savedCity==null||destination==null||supplier==null

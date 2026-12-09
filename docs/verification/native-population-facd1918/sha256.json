@@ -1,0 +1,32 @@
+{
+  "population-progress.json": {
+    "bytes": 33265,
+    "sha256": "cec3bd5459f1a8730cd5b7ca9aeadd22c2a5e47b9681c6756f377c7772ff3097",
+    "original_sha256": "cec3bd5459f1a8730cd5b7ca9aeadd22c2a5e47b9681c6756f377c7772ff3097",
+    "original_bytes": 33265
+  },
+  "population-source.json.gz": {
+    "bytes": 359683,
+    "sha256": "e2d5da656117834f111eb17bf856f3ae6c8bcdedd67c77b484d459456b1b7792",
+    "original_sha256": "051fcaa1f53e7322d6fd4cbd8cc791575f05f8474314dc4257b3083605b9484c",
+    "original_bytes": 1224673
+  },
+  "fresh-incomplete.log.gz": {
+    "bytes": 13414,
+    "sha256": "3e7dee67decac737660e8beb6f7c30b063e9ad1fca507a8f56441947da872730",
+    "original_sha256": "537847bc14e2eb66ae213f0e1d37293873626a62b988939465c570c062c80541",
+    "original_bytes": 80550
+  },
+  "fresh-launch.json": {
+    "bytes": 999,
+    "sha256": "9a79047cae90aeda56ca3f5f4db35804346196bf18c26eff3a58285a525dee21",
+    "original_sha256": "9a79047cae90aeda56ca3f5f4db35804346196bf18c26eff3a58285a525dee21",
+    "original_bytes": 999
+  },
+  "post-exit-memory.json": {
+    "bytes": 786,
+    "sha256": "0a9013c6c7436e1698f441cf9389537c4b569944cc5910a0ac7e98ab2a66b5e5",
+    "original_sha256": "0a9013c6c7436e1698f441cf9389537c4b569944cc5910a0ac7e98ab2a66b5e5",
+    "original_bytes": 786
+  }
+}

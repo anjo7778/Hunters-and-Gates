@@ -32,7 +32,10 @@ def journey(sequence, report, complete=True):
            "destination": report["store"], "commodity": "minecraft:bread", "quantity": 4, "invoice": 12,
            "position": {"dimension": "minecraft:overworld", "x": 64, "y": 65, "z": 8},
            "courier": uid(100 + sequence), "receiver": report["receiver"], "vehicle": uid(200 + sequence),
-           "entity": uid(300 + sequence), "fare": 5, "road_distance": 64., "complete": complete, "ticks": ticks}
+           "entity": uid(300 + sequence), "fare": 5, "road_distance": 64., "complete": complete, "ticks": ticks,
+           "observed_ticks": 1000, "walk_search_guard": {"observations": 1000, "body_search_radius": 40,
+               "target_search_radius": 8, "scene_chunks": 144, "adaptive_loading": False},
+           "road_search_guard": {"observations": 800, "loaded_ahead_radius": 4, "scene_chunks": 144, "adaptive_loading": False}}
     cargo, row["ticket"] = proof.freight(row, report["origin"], report["destination_parking"])
     row["driver_motion"] = motion(row["courier"], 60.)
     row["receiver_motion"] = motion(row["receiver"], 20. if complete else 0.)
@@ -56,6 +59,10 @@ def reports():
              "chunks": [[x, z] for x in range(12) for z in range(12)], "original_native_scenes": {"parking": "c" * 64},
              "checks": sorted(proof.REQUIRED["fresh"]), "observations": {
                  "full_food_plan": {"fingerprint": "d" * 64, "sites": 19, "placements": 10000},
+                 "scene_allocation": {"probe_chunks": [[0, 0], [1, 0]], "required_chunks_before_padding": 105,
+                     "final_chunks": 144, "maximum_chunks": 144, "measured_cases": 8,
+                     "frozen_before_commission": True, "adaptive_loading_during_movement": False,
+                     "body_search_radius": 40, "target_search_radius": 8, "query_observations": 400},
                  "original_pre_bootstrap_approval": {"approved": True, "commissioned": False, "bootstrap_absent": True,
                      "fingerprint": "d" * 64, "sites": 19, "placements": 10000, "queue_cursor": 10000},
                  "employee_scope": "declared_original_citylife_household_and_employment; native_population_generation_not_qualified",
@@ -107,6 +114,40 @@ class RegionalFoodVerifierTest(unittest.TestCase):
                 elif defect == "renamed_employee_scope": fresh["observations"]["employee_scope"] = "generated population"
                 else: fresh["chunks"].append([12, 12])
                 with self.assertRaises(ValueError): proof.verify_reports(fresh, reopen, source)
+
+    def test_physical_probes_cannot_be_recycled_or_scene_expanded_after_freeze(self):
+        for defect in ("lost_probe", "duplicate_probe", "excess_union", "missing_cases", "not_frozen", "adaptive_load", "body_radius", "target_radius", "unobserved_queries"):
+            with self.subTest(defect=defect):
+                fresh, reopen, source = reports(); allocation = fresh["observations"]["scene_allocation"]
+                if defect == "lost_probe": allocation["probe_chunks"].append([99, 99])
+                elif defect == "duplicate_probe": allocation["probe_chunks"].append([0, 0])
+                elif defect == "excess_union": allocation["required_chunks_before_padding"] = 145
+                elif defect == "missing_cases": allocation["measured_cases"] = 0
+                elif defect == "not_frozen": allocation["frozen_before_commission"] = False
+                elif defect == "adaptive_load": allocation["adaptive_loading_during_movement"] = True
+                elif defect == "body_radius": allocation["body_search_radius"] = 39
+                elif defect == "target_radius": allocation["target_search_radius"] = 7
+                else: allocation["query_observations"] = 0
+                with self.assertRaises(ValueError): proof.verify_reports(fresh, reopen, source)
+
+    def test_actual_walk_guards_keep_original_radii_and_no_adaptive_loading(self):
+        for defect in ("absent", "body_radius", "target_radius", "extra_chunks", "adaptive_load", "no_ticks", "invented_ticks"):
+            with self.subTest(defect=defect):
+                fresh, _, _ = reports(); row = fresh["deliveries"][0]; guard = row["walk_search_guard"]
+                if defect == "absent": del row["walk_search_guard"]
+                elif defect == "body_radius": guard["body_search_radius"] = 39
+                elif defect == "target_radius": guard["target_search_radius"] = 7
+                elif defect == "extra_chunks": guard["scene_chunks"] = 145
+                elif defect == "adaptive_load": guard["adaptive_loading"] = True
+                elif defect == "no_ticks": guard["observations"] = 0
+                else: guard["observations"] = 1001
+                with self.assertRaises(ValueError): proof.verify_journey(row, fresh, True)
+
+    def test_actual_carrier_loaded_ahead_guard_cannot_use_undeclared_chunks(self):
+        for field, value in (("loaded_ahead_radius", 3), ("scene_chunks", 145), ("adaptive_loading", True), ("observations", 0)):
+            with self.subTest(field=field):
+                fresh, _, _ = reports(); row = fresh["deliveries"][0]; row["road_search_guard"][field] = value
+                with self.assertRaises(ValueError): proof.verify_journey(row, fresh, True)
 
     def test_arrival_and_retirement_cannot_precede_actual_physical_custody(self):
         for defect in ("early_truck", "early_receiver", "early_invoice", "early_retirement", "teleported_driver", "unmoved_truck", "same_body"):

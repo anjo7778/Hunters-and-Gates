@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.citylife.CityLifeBusinessAccountTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:10.202Z" hostname="0b90cb3e02d9" time="0.035">
+  <properties/>
+  <testcase name="onlyExactOriginalWorkshopEngineerCanJoinRetailFreightReceivers()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.009"/>
+  <testcase name="closedPremisesAndExistingIncidentOrTrainingAssignmentBlockReceiverEligibility()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.002"/>
+  <testcase name="respondingInjuredOrClosedWorkshopEngineerCannotBeReservedForCargo()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.001"/>
+  <testcase name="stableAccountUsesOnlyOriginalBusinessCashAndSurvivesOriginalCodec()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.002"/>
+  <testcase name="exhaustedFlowCountersAndRevisionDoNotLoseMoney()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.0"/>
+  <testcase name="insufficientMoneyAndInvalidAmountsAreReadOnly()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.0"/>
+  <testcase name="competingRoutineTravelInjuryOrChangedEmployerCannotReserveAReceiver()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.01"/>
+  <testcase name="absentAndWrongIdentityCannotCreateAccountsOrAcceptEvenZeroMoney()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.002"/>
+  <testcase name="closedOriginalBusinessCanReceiveItsOwnRefund()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.001"/>
+  <testcase name="fullBusinessWalletRejectsCreditBeforeMutation()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.0"/>
+  <testcase name="receiverEligibilityReadsOriginalEmployeeWithoutAllocatingOrPayingAnotherWorker()" classname="com.huntersandgates.citylife.CityLifeBusinessAccountTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

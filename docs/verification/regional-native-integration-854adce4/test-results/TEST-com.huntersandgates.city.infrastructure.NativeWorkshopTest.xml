@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.city.infrastructure.NativeWorkshopTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:10.174Z" hostname="0b90cb3e02d9" time="0.021">
+  <properties/>
+  <testcase name="workshopRegistrationUsesOnlyOriginalEngineerAccountsAndStockAcrossReplay()" classname="com.huntersandgates.city.infrastructure.NativeWorkshopTest" time="0.003"/>
+  <testcase name="schemaOneShopReceiptAndFingerprintAreUnchangedByWorkshopSupport()" classname="com.huntersandgates.city.infrastructure.NativeWorkshopTest" time="0.002"/>
+  <testcase name="workshopUsesSameLotIdentityAndOriginalInfrastructureRoot()" classname="com.huntersandgates.city.infrastructure.NativeWorkshopTest" time="0.002"/>
+  <testcase name="addingWorkshopUpgradesOnlyPhysicalRegistryAndKeepsOldShopEntryExact()" classname="com.huntersandgates.city.infrastructure.NativeWorkshopTest" time="0.003"/>
+  <testcase name="corruptFutureAndDowngradedWorkshopReceiptsArePreservedVerbatim()" classname="com.huntersandgates.city.infrastructure.NativeWorkshopTest" time="0.002"/>
+  <testcase name="existingShopCannotBeReclassifiedOrMintASecondWorkshopBusiness()" classname="com.huntersandgates.city.infrastructure.NativeWorkshopTest" time="0.003"/>
+  <testcase name="missingDuplicateWrongKindRemoteAndUpperFloorStationsCannotAuthorizeWorkshop()" classname="com.huntersandgates.city.infrastructure.NativeWorkshopTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

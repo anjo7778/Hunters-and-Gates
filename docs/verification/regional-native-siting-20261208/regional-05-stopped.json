@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "phase": "fresh",
+  "source": "01dbad8a2703f3dfea8673b41056dafb1cc4aedc",
+  "run_id": "a412e9a3-66dc-4cdc-8b58-f4f684316fa8",
+  "session": "731316e8-d7b4-4787-8c4d-d5aa015861e9",
+  "process_id": 156,
+  "owners_sha256": {
+    "data/hunter_society.dat": "5e64aa41badee2a8646415ea74a71365be95f0bab5a79976cedc8f7eb3e26890",
+    "data/huntersgates_city_provider.dat": "cb879e6bc9bf8d5ed570b11362f4fc873b510e7e589775e673bc0087e3318b74",
+    "data/huntersgates_food_economy.dat": "592737c06d2e3538cd10dbad859620d592baa56fb993c8d30f0657c9ec644f93",
+    "entities/r.-1.-1.mca": "8336cda08d1ab1acaf4a1ccbf01943b33b6456bd533593a85dc60bdacb534036",
+    "entities/r.-1.0.mca": "fc7363e1660492f0ced18b752e68c15a34de106d0e9ee9073cf3c3cc33220c0b",
+    "entities/r.0.-1.mca": "83807f192ef930d32bdd8e5c719b17335c4b6653c3a41e0e8b350519f4916e13",
+    "entities/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "absent_owners": [
+    "data/huntersgates_infrastructure.dat"
+  ],
+  "level_sha256": "64c8e4bb9231e30ffaf455903adaa091570fa5199f3aa7fa3dad4bd4483ed21d",
+  "checkpoint_copies_sha256": {
+    "data/hunter_society.dat": "5e64aa41badee2a8646415ea74a71365be95f0bab5a79976cedc8f7eb3e26890",
+    "data/huntersgates_food_economy.dat": "592737c06d2e3538cd10dbad859620d592baa56fb993c8d30f0657c9ec644f93"
+  },
+  "report_sha256": "ee4cea8e649228d35116a82beac60300542684de4bc533d5b246b7751f27854a"
+}

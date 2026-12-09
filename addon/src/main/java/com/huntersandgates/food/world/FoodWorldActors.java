@@ -122,7 +122,11 @@ public final class FoodWorldActors {
     public static final int MAX_CITY_WALK=24;
     public static final double CITY_ARRIVAL_RADIUS=1.4;
     public static Status moveCityCourier(ServerLevel level,UUID actorId,String sourceBusiness,BlockPos destination){
+        return moveCityCourier(level,actorId,sourceBusiness,destination,CITY_ARRIVAL_RADIUS);
+    }
+    private static Status moveCityCourier(ServerLevel level,UUID actorId,String sourceBusiness,BlockPos destination,double radius){
         requireThread(level);
+        if(!Double.isFinite(radius)||radius<.25||radius>CITY_ARRIVAL_RADIUS)throw new IllegalArgumentException("Invalid local arrival radius");
         if(actorId==null||sourceBusiness==null||destination==null)return Status.MISSING;
         Entity entity=level.getEntity(actorId);
         if(entity==null)return level.hasChunkAt(destination)?Status.MISSING:Status.UNLOADED;
@@ -136,7 +140,32 @@ public final class FoodWorldActors {
         if(!citySearchLoaded(level,actor,destination))return holdCityCourier(level,actorId,sourceBusiness,Status.UNLOADED);
         if(!FoodDistrictBuilder.walkable(level,destination)||!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,actor.position(),target))
             return holdCityCourier(level,actorId,sourceBusiness,Status.BLOCKED);
-        return move(level,actorId,destination,CITY_ARRIVAL_RADIUS);
+        return move(level,actorId,destination,radius);
+    }
+
+    /** Reissue the original route for this same loaded source employee when
+     * native entity storage is older than a saved regional cargo leg. The
+     * district lanes and the existing 24-block local walker retain their own
+     * loadedness, path and actual-arrival checks; this never creates a body. */
+    public static Status moveRegionalCourier(ServerLevel level, UUID actorId, String sourceBusiness,
+                                             FoodDistrictPlan plan, BlockPos terminal, FoodRegionalCourierRoute.Goal goal) {
+        requireThread(level);
+        if (actorId == null || sourceBusiness == null || terminal == null) return Status.MISSING;
+        Entity entity = level.getEntity(actorId);
+        if (entity == null) return level.hasChunkAt(terminal) ? Status.MISSING : Status.UNLOADED;
+        if (!(entity instanceof Villager actor) || !isFoodActor(actor) || !sourceBusiness.equals(businessId(actor))
+                || !"DRIVER".equals(role(actor))) return Status.FOREIGN;
+        if (!actor.isAlive()) return Status.DEAD;
+        if (actor.isPassenger() || actor.isNoAi() || actor.getBrain().isActive(Activity.PANIC))
+            return holdCityCourier(level, actorId, sourceBusiness, Status.BLOCKED);
+        var step = FoodRegionalCourierRoute.next(plan, sourceBusiness, terminal, actor.position(), goal);
+        double radius = FoodRegionalCourierRoute.arrivalRadius(goal, step);
+        Status movement = switch (step.path()) {
+            case DISTRICT -> moveAlongDistrict(level, actorId, plan, step.target(), radius);
+            case LOCAL -> moveCityCourier(level, actorId, sourceBusiness, step.target(), radius);
+            case BLOCKED -> holdCityCourier(level, actorId, sourceBusiness, Status.BLOCKED);
+        };
+        return movement == Status.ARRIVED && !step.finalDestination() ? Status.MOVING : movement;
     }
 
     /** Read-only admission preflight: the original living driver is at the

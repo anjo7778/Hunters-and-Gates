@@ -18,6 +18,7 @@ import com.huntersandgates.food.economy.RegionalSupplyRoute;
 import com.huntersandgates.food.world.FoodDistrictBuilder;
 import com.huntersandgates.food.world.FoodDistrictPlan;
 import com.huntersandgates.food.world.FoodProductionSites;
+import com.huntersandgates.food.world.FoodRegionalCourierRoute;
 import com.huntersandgates.food.world.FoodWorldActors;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.BusinessFreightManifest;
@@ -360,6 +361,7 @@ public final class NativeRegionalFoodFreight {
         authorize(c,s,disk);
         if(s.phase()==CargoPhase.WITH_RETURN_DRIVER||s.phase()==CargoPhase.RETURNED){
             if(!cancelledBeforeReturn(c,s,disk)||!FoodProductionSites.ready(c.level,map.source))return;
+            if(s.driverLeg()==DriverLeg.HOME&&!home(c,s,map))return;
             if(s.phase()==CargoPhase.RETURNED){if(c.food.economy().returnRegionalSupply(s))c.checkpoint.saveFood();return;}
             if(s.driverLeg()==DriverLeg.HOME){update(c,s,s.with(CargoPhase.RETURNED,DriverLeg.HOME,s.recovery(),s.carrier()));return;}
             returnDriver(c,s,map);return;
@@ -370,7 +372,7 @@ public final class NativeRegionalFoodFreight {
         }
         if(s.ready()&&(received(c.city,s.manifest())==CitySupplyRecovery.Receiver.APPLIED
                 ||received(disk.city(),s.manifest())==CitySupplyRecovery.Receiver.APPLIED)){
-            settle(c,s,disk);return;
+            settle(c,s,disk,map);return;
         }
         if(!operational(c,s.route(),map)){
             if(s.driverLeg().ordinal()<DriverLeg.RETURN_TRANSFER.ordinal())
@@ -379,11 +381,12 @@ public final class NativeRegionalFoodFreight {
         }
         switch(s.phase()){
             case TO_ORIGIN -> firstMile(c,s,map);
-            case AT_ORIGIN -> book(c,s,disk);
+            case AT_ORIGIN -> book(c,s,disk,map);
             case LOADING -> {
                 var ticket=c.transport.trip(s.carrier().trip());
                 if(ticket!=null&&matches(s,ticket)&&ticket.status()==TransportState.Status.CANCELLED&&!ticket.materialized()
                         &&ticket.equals(disk.transport().trip(ticket.id())))beginReturn(c,s);
+                else if(driver(c,s))moveDriver(c,s,map,FoodRegionalCourierRoute.Goal.TERMINAL);
                 // Only the original road owner's actual body callback may load.
             }
             case RELOADING -> { /* Native replacement body must accept original recovered cargo. */ }
@@ -409,7 +412,7 @@ public final class NativeRegionalFoodFreight {
                         &&c.checkpoint.saveSociety())
                     update(c,s,s.with(CargoPhase.DELIVERED,s.driverLeg(),s.recovery(),s.carrier()));
             }
-            case DELIVERED -> {if(s.ready())settle(c,s,disk);}
+            case DELIVERED -> {if(s.ready())settle(c,s,disk,map);}
             case RECOVERY -> recover(c,s,disk);
             case WITH_RETURN_DRIVER -> {if(s.driverLeg()==DriverLeg.HOME)update(c,s,s.with(CargoPhase.RETURNED,DriverLeg.HOME,s.recovery(),s.carrier()));}
             case RETURNED -> {if(c.food.economy().returnRegionalSupply(s))c.checkpoint.saveFood();}
@@ -426,22 +429,33 @@ public final class NativeRegionalFoodFreight {
     private static void firstMile(Context c,RegionalShipment s,Mapping map){
         if(!driver(c,s))return;
         if(s.driverLeg()==DriverLeg.TO_TRANSFER){
-            if(FoodWorldActors.moveAlongDistrict(c.level,s.driver(),map.district.plan(),block(s.route().transfer()),1.3)==FoodWorldActors.Status.ARRIVED)
+            if(moveDriver(c,s,map,FoodRegionalCourierRoute.Goal.TRANSFER)==FoodWorldActors.Status.ARRIVED)
                 update(c,s,s.with(s.phase(),DriverLeg.TO_TERMINAL,s.recovery(),s.carrier()));
-        }else if(s.driverLeg()==DriverLeg.TO_TERMINAL&&FoodWorldActors.moveCityCourier(c.level,s.driver(),s.manifest().source(),block(s.route().originService()))==FoodWorldActors.Status.ARRIVED)
+        }else if(s.driverLeg()==DriverLeg.TO_TERMINAL&&moveDriver(c,s,map,FoodRegionalCourierRoute.Goal.TERMINAL)==FoodWorldActors.Status.ARRIVED)
             update(c,s,s.with(CargoPhase.AT_ORIGIN,DriverLeg.AT_TERMINAL,s.recovery(),s.carrier()));
     }
     private static boolean returnDriver(Context c,RegionalShipment s,Mapping map){
         if(!driver(c,s))return false;
         if(s.driverLeg()==DriverLeg.RETURN_TRANSFER){
-            if(FoodWorldActors.moveCityCourier(c.level,s.driver(),s.manifest().source(),block(s.route().transfer()))==FoodWorldActors.Status.ARRIVED)
+            if(moveDriver(c,s,map,FoodRegionalCourierRoute.Goal.TRANSFER)==FoodWorldActors.Status.ARRIVED)
                 return update(c,s,s.with(s.phase(),DriverLeg.RETURN_DOCK,s.recovery(),s.carrier()));
-        }else if(FoodWorldActors.moveAlongDistrict(c.level,s.driver(),map.district.plan(),block(s.route().sourceDock()),1.3)==FoodWorldActors.Status.ARRIVED)
+        }else if(moveDriver(c,s,map,FoodRegionalCourierRoute.Goal.DOCK)==FoodWorldActors.Status.ARRIVED)
             return update(c,s,s.with(s.phase(),DriverLeg.HOME,s.recovery(),s.carrier()));
         return false;
     }
-    private static void book(Context c,RegionalShipment s,RegionalSupplyCheckpoint.View disk){
-        if(!driver(c,s)||!at(c.level.getEntity(s.driver()),c.plan.facility(s.route().originParking()).orElseThrow().servicePosition()))return;
+    private static FoodWorldActors.Status moveDriver(Context c,RegionalShipment s,Mapping map,FoodRegionalCourierRoute.Goal goal){
+        return FoodWorldActors.moveRegionalCourier(c.level,s.driver(),s.manifest().source(),map.district.plan(),block(s.route().originService()),goal);
+    }
+    private static boolean home(Context c,RegionalShipment s,Mapping map){
+        // Native entity storage can be older than Food's saved HOME leg.
+        // Re-observe this still-reserved employee at its original dock only
+        // before source release; independent road/final-mile movement may
+        // continue while the source body is temporarily unloaded.
+        return driver(c,s)&&moveDriver(c,s,map,FoodRegionalCourierRoute.Goal.DOCK)==FoodWorldActors.Status.ARRIVED;
+    }
+    private static void book(Context c,RegionalShipment s,RegionalSupplyCheckpoint.View disk,Mapping map){
+        if(!driver(c,s)||moveDriver(c,s,map,FoodRegionalCourierRoute.Goal.TERMINAL)!=FoodWorldActors.Status.ARRIVED
+                ||!at(c.level.getEntity(s.driver()),c.plan.facility(s.route().originParking()).orElseThrow().servicePosition()))return;
         var quote=TransportService.quote(c.level.getServer(),s.route().originParking(),s.route().destinationParking(),s.route().maximumFare(),Set.of(TransportState.Mode.FREIGHT_ROAD));
         if(!quote.available())return;
         var result=FoodFreightBooking.book(c.food.economy(),disk.food().economy(),c.city,disk.city(),c.transport,s.manifest(),
@@ -701,7 +715,8 @@ public final class NativeRegionalFoodFreight {
         var trip=result.trip();if(trip==null||trip.terminal()||!c.checkpoint.saveSociety())return;
         update(c,s,s.with(CargoPhase.RELOADING,s.driverLeg(),recovery,new RegionalShipment.Carrier(trip.id(),trip.cargo(),trip.origin(),trip.destination())));
     }
-    private static void settle(Context c,RegionalShipment s,RegionalSupplyCheckpoint.View disk){
+    private static void settle(Context c,RegionalShipment s,RegionalSupplyCheckpoint.View disk,Mapping map){
+        if(!s.ready()||!home(c,s,map))return;
         CitySupplyRecovery.Decision decision;
         if(FoodEconomy.cityFood(s.manifest().commodity()))decision=CitySupplyCoordinator.step(c.food.economy(),c.city,s.manifest(),
                 disk.food().economy().citySupplyEvidence(s.manifest()),java.util.Optional.of(disk.city()),CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY,true).decision();

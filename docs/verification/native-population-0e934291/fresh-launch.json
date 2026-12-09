@@ -1,0 +1,23 @@
+{
+  "source": "0e934291e9de7c0a4a9c7f86079fb8ddf8c3641d",
+  "clean": true,
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-population-runtime-02/addon",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m",
+    "-PcityPreviewRun=native-population-02-retry",
+    "runCityPopulationNative"
+  ],
+  "run": "native-population-02-retry",
+  "started_utc": "2026-12-09T02:26:34.555535+00:00",
+  "log": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/native-population-fresh-0e934291-retry.log",
+  "prior_attempt": "native-population-fresh-0e934291.log: ENOSPC before native launch",
+  "fixture_limits": "original seed9,196 declared chunks,96m actual native commute,20-minute post-start wall limit",
+  "launcher_pid": 23,
+  "exit_code": 0,
+  "elapsed_seconds": 199.27833032608032,
+  "finished_utc": "2026-12-09T02:29:53.833840+00:00"
+}

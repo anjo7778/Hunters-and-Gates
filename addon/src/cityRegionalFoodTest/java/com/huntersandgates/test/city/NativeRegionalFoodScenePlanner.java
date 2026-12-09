@@ -3,23 +3,27 @@ package com.huntersandgates.test.city;
 import com.huntersandgates.food.FoodSavedData;
 import com.huntersandgates.food.world.FoodDistrictPlan;
 import com.huntersandgates.food.world.FoodWorldActors;
+import com.huntersandgates.transport.service.RoadVehicleRoute;
 import java.util.*;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.entity.Mob;
 
 /** Bounded original metadata discovery only. Metadata ranks a scene; it never
  * certifies construction, a parking endpoint, a road or a pedestrian path. The
- * server subsequently loads one declared 144-chunk scene and applies all of
- * those original physical checks. This planner places or removes no blocks. */
+ * server charges an initial physical probe to the same144-chunk ledger, then
+ * freezes the measured full scene before construction or movement. All of
+ * those original physical checks remain. This planner edits no blocks. */
 final class NativeRegionalFoodScenePlanner {
     private static final int MAX_LOTS=16,MAX_QUERIES=1024,MAX_CASES=64;
+    private static final int[][] DIRECTIONS={{-1,0},{1,0},{0,-1},{0,1}};
     private static final BlockPos DISCOVERY_ANCHOR=new BlockPos(4096,0,0);
     record Selection(List<ChunkPos> chunks,ChunkPos source,ChunkPos destination,
                      ChunkPos storefront,Map<String,Object> observations) {}
-    record GuardCoverage(boolean covered,Map<String,Object> receipt) {}
+    record GuardCoverage(boolean covered,Set<ChunkPos> required,Map<String,Object> receipt) {}
     private record Candidate(ChunkPos source,ChunkPos destination,ChunkPos storefront,
                              BlockPos district,List<ChunkPos> chunks,int occupiedColumns,
                              int unknownColumns,Map<String,Integer> nativeTypes) {}
@@ -56,11 +60,18 @@ final class NativeRegionalFoodScenePlanner {
         for(var lot:shops)metadata.put(lot.chunk(),Optional.of(lot));
         for(var lot:parking)metadata.put(lot.chunk(),Optional.of(lot));
         if(shops.isEmpty()||parking.size()<2)throw new IllegalStateException("Bounded native metadata has no source parking and receiving parking/storefront");
+        var nativeRoads=new LinkedHashMap<ChunkPos,List<ChunkPos>>();
+        for(var parkingLot:parking){
+            var cp=parkingLot.chunk();var roads=new ArrayList<ChunkPos>();
+            for(var d:DIRECTIONS){var neighbor=new ChunkPos(cp.x+d[0],cp.z+d[1]);
+                if(lot(neighbor).map(LotInfo::isRoad).orElse(false))roads.add(neighbor);}
+            nativeRoads.put(cp,List.copyOf(roads));
+        }
         var candidates=new ArrayList<Candidate>();
         var sourceSides=new ArrayList<Map<String,Object>>();
         // A different source lot gets a candidate before another road-side
         // variant of an earlier lot. Exact physical variants are observed later.
-        for(int[] direction:new int[][]{{-1,0},{1,0},{0,-1},{0,1}})for(var source:parking){
+        for(int[] direction:DIRECTIONS)for(var source:parking){
             if(sourceSides.size()>=MAX_CASES)break;
             var cp=source.chunk();var road=new ChunkPos(cp.x+direction[0],cp.z+direction[1]);
             var originalRoad=lot(road);var side=new LinkedHashMap<String,Object>();
@@ -81,21 +92,23 @@ final class NativeRegionalFoodScenePlanner {
             side.put("district_origin",List.of(district.getX(),district.getY(),district.getZ()));
             side.put("occupied_native_columns",occupied);side.put("unknown_columns",unknown);side.put("original_native_types",types);
             Candidate best=null;
-            int nearbyParking=0,pairs=0,distanceRejections=0,protectedRejections=0,allocationRejections=0,accepted=0;
+            int nearbyParking=0,withoutRoad=0,pairs=0,distanceRejections=0,protectedHints=0,allocationRejections=0,accepted=0;
             long nearestLowerBound=Long.MAX_VALUE;SceneAllocation smallestRejected=null;
             for(var destination:parking){
+                var destinationRoads=nativeRoads.get(destination.chunk());
                 if(destination.chunk().equals(cp)||distance(cp,destination.chunk())>8)continue;
+                if(destinationRoads.isEmpty()){withoutRoad++;continue;}
                 nearbyParking++;
                 for(var shop:shops){
-                    pairs++;long lowerBound=minimumLocalWalkSquared(destination.chunk(),shop.chunk());nearestLowerBound=Math.min(nearestLowerBound,lowerBound);
+                    pairs++;long lowerBound=minimumDeclaredWalkSquared(destination.chunk(),destinationRoads,shop.chunk());
+                    nearestLowerBound=Math.min(nearestLowerBound,lowerBound);
                     if(lowerBound>24L*24){distanceRejections++;continue;}
-                    if(footprint.containsKey(cp)||footprint.containsKey(destination.chunk())||footprint.containsKey(shop.chunk())){protectedRejections++;continue;}
-                    var allocation=scene(footprint.keySet(),cp,destination.chunk(),shop.chunk());
+                    if(footprint.containsKey(cp)||footprint.containsKey(destination.chunk())||footprint.containsKey(shop.chunk()))protectedHints++;
+                    var roads=new ArrayList<>(nativeRoads.get(cp));roads.addAll(destinationRoads);
+                    var allocation=probe(cp,destination.chunk(),shop.chunk(),roads);
                     if(!allocation.fits()){
                         allocationRejections++;
-                        if(smallestRejected==null||Math.max(allocation.width(),allocation.depth())<Math.max(smallestRejected.width(),smallestRejected.depth())
-                                ||Math.max(allocation.width(),allocation.depth())==Math.max(smallestRejected.width(),smallestRejected.depth())
-                                &&allocation.width()*allocation.depth()<smallestRejected.width()*smallestRejected.depth())smallestRejected=allocation;
+                        if(smallestRejected==null||allocation.width()*allocation.depth()<smallestRejected.width()*smallestRejected.depth())smallestRejected=allocation;
                         continue;
                     }
                     accepted++;
@@ -103,12 +116,13 @@ final class NativeRegionalFoodScenePlanner {
                     if(best==null||distance(cp,next.destination)<distance(cp,best.destination))best=next;
                 }
             }
-            side.put("nearby_destination_parking",nearbyParking);side.put("storefront_pairs_considered",pairs);
-            side.put("last_mile_lower_bound_rejections",distanceRejections);side.put("protected_footprint_rejections",protectedRejections);
-            side.put("fixed_scene_union_rejections",allocationRejections);side.put("metadata_accepted_pairs",accepted);
+            side.put("nearby_destination_parking",nearbyParking);side.put("destinations_without_native_road",withoutRoad);
+            side.put("storefront_pairs_considered",pairs);side.put("last_mile_lower_bound_rejections",distanceRejections);
+            side.put("representative_protected_footprint_hints",protectedHints);side.put("initial_probe_budget_rejections",allocationRejections);
+            side.put("metadata_accepted_pairs",accepted);
             if(nearestLowerBound!=Long.MAX_VALUE)side.put("nearest_storefront_lower_bound_squared",nearestLowerBound);
-            if(smallestRejected!=null)side.put("smallest_rejected_scene",Map.of("required_chunk_bounds",smallestRejected.requiredBounds,
-                    "width",smallestRejected.width(),"depth",smallestRejected.depth(),"fixed_width",12,"fixed_depth",12));
+            if(smallestRejected!=null)side.put("smallest_rejected_probe",Map.of("required_chunk_bounds",smallestRejected.requiredBounds,
+                    "width",smallestRejected.width(),"depth",smallestRejected.depth(),"maximum_chunks",144));
             if(best!=null)candidates.add(best);
         }
         // Occupied native lots are penalized rather than relabeled as empty.
@@ -122,7 +136,7 @@ final class NativeRegionalFoodScenePlanner {
             row.put("destination_parking_chunk",coordinates(candidate.destination));row.put("storefront_chunk",coordinates(candidate.storefront));
             row.put("district_origin",List.of(candidate.district.getX(),candidate.district.getY(),candidate.district.getZ()));
             row.put("occupied_native_columns",candidate.occupiedColumns);row.put("unknown_columns",candidate.unknownColumns);
-            row.put("original_native_types",candidate.nativeTypes);rows.add(row);
+            row.put("original_native_types",candidate.nativeTypes);row.put("initial_probe_chunks",candidate.chunks.size());rows.add(row);
         }
         var observations=new LinkedHashMap<String,Object>();
         observations.put("scope","original metadata ranking only; physical approval remains mandatory; no terrain edits");
@@ -138,7 +152,7 @@ final class NativeRegionalFoodScenePlanner {
         observations.put("parking_chunks",parking.stream().map(p->coordinates(p.chunk())).toList());
         observations.put("storefront_chunks",shops.stream().map(s->coordinates(s.chunk())).toList());
         observations.put("last_mile_metadata_gate",Map.of("maximum_walk",24,"parking_box_expansion",0,"storefront_box_expansion",1,
-                "scope","conservative horizontal lot-box lower bound only; actual native service and doorway approval remains mandatory"));
+                "scope","horizontal lower bound from declared road-adjacent service candidates to the exterior doorway box; actual native service and doorway approval remains mandatory"));
         observations.put("source_side_observations",sourceSides);
         observations.put("maximum_candidate_cases",MAX_CASES);observations.put("candidates",rows);
         if(candidates.isEmpty())return new Selection(List.of(),null,null,null,observations);
@@ -156,60 +170,122 @@ final class NativeRegionalFoodScenePlanner {
             result.merge(new ChunkPos(Math.floorDiv(origin.getX()+x,16),Math.floorDiv(origin.getZ()+z,16)),1,Integer::sum);}
         return result;
     }
-    private static SceneAllocation scene(Set<ChunkPos> footprint,ChunkPos source,ChunkPos destination,ChunkPos shop){
-        var required=new HashSet<>(footprint);required.add(shop);
-        // A permitted 24-block short walk can move within that radius of its
-        // target. Both native pedestrian adapters then require body +/-40 and
-        // target +/-8. Four surrounding chunks cover the potential64-block
-        // search envelope inside each endpoint lot. Exact observed doorway
-        // and service positions are checked again before commissioning.
-        for(var endpoint:List.of(source,destination,shop))for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++)
-            required.add(new ChunkPos(endpoint.x+dx,endpoint.z+dz));
-        int minX=required.stream().mapToInt(c->c.x).min().orElseThrow(),maxX=required.stream().mapToInt(c->c.x).max().orElseThrow();
-        int minZ=required.stream().mapToInt(c->c.z).min().orElseThrow(),maxZ=required.stream().mapToInt(c->c.z).max().orElseThrow();
+    /** Only endpoint/road/store observation is loaded first. The full normal
+     * district and measured navigation union is admitted after real endpoints
+     * exist; every probe chunk remains charged to the same final144 ledger. */
+    private static SceneAllocation probe(ChunkPos source,ChunkPos destination,ChunkPos shop,List<ChunkPos> roads){
+        var endpoints=new ArrayList<>(List.of(source,destination,shop));endpoints.addAll(roads);
+        int minX=endpoints.stream().mapToInt(c->c.x).min().orElseThrow()-1,maxX=endpoints.stream().mapToInt(c->c.x).max().orElseThrow()+1;
+        int minZ=endpoints.stream().mapToInt(c->c.z).min().orElseThrow()-1,maxZ=endpoints.stream().mapToInt(c->c.z).max().orElseThrow()+1;
         var bounds=List.of(minX,minZ,maxX,maxZ);
-        if(maxX-minX>=12||maxZ-minZ>=12)return new SceneAllocation(List.of(),bounds);
-        minX-=(12-(maxX-minX+1))/2;minZ-=(12-(maxZ-minZ+1))/2;
-        var scene=new ArrayList<ChunkPos>();for(int z=0;z<12;z++)for(int x=0;x<12;x++)scene.add(new ChunkPos(minX+x,minZ+z));
-        return new SceneAllocation(List.copyOf(scene),bounds);
+        if((maxX-minX+1)*(maxZ-minZ+1)>144)return new SceneAllocation(List.of(),bounds);
+        var chunks=new ArrayList<ChunkPos>();for(int z=minZ;z<=maxZ;z++)for(int x=minX;x<=maxX;x++)chunks.add(new ChunkPos(x,z));
+        return new SceneAllocation(List.copyOf(chunks),bounds);
     }
-    static GuardCoverage guardCoverage(List<ChunkPos> scene,FoodDistrictPlan plan,BlockPos sourceService,
+    static GuardCoverage guardCoverage(Collection<ChunkPos> scene,FoodDistrictPlan plan,BlockPos sourceService,
             BlockPos destinationService,BlockPos doorway){
         var required=new HashSet<ChunkPos>();
         for(var placement:plan.placements())required.add(new ChunkPos(placement.position()));
         var warehouse=plan.sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
         var transfer=new BlockPos(plan.origin().getX()-2,warehouse.floorOrigin().getY()+1,warehouse.floorOrigin().getZ()-2);
-        // Cover every position at which either original short-walk guard can
-        // run, including detours within its24-block target distance. This is
-        // stronger than padding only the endpoint's own floor column.
-        for(var target:List.of(sourceService,transfer,destinationService,doorway))pad(required,target,24+40);
-        pad(required,warehouse.loadingDock(),40);
-        for(var point:FoodWorldActors.districtRoute(plan,warehouse.loadingDock(),transfer))pad(required,point,40);
-        for(var point:FoodWorldActors.districtRoute(plan,transfer,warehouse.loadingDock()))pad(required,point,40);
+        var outbound=new ArrayList<BlockPos>();outbound.add(warehouse.loadingDock());
+        outbound.addAll(FoodWorldActors.districtRoute(plan,warehouse.loadingDock(),transfer));outbound.add(transfer);
+        var returning=new ArrayList<BlockPos>();returning.add(transfer);
+        returning.addAll(FoodWorldActors.districtRoute(plan,transfer,warehouse.loadingDock()));returning.add(warehouse.loadingDock());
+        var walks=List.of(outbound,returning,List.of(transfer,sourceService),List.of(destinationService,doorway));
+        // The actual known waypoint corridors retain the native40-block body
+        // search, including diagonal segment corners. Unknown24-block detours
+        // are not invented here. Every real body and native path is checked
+        // against the frozen scene on each movement tick; no extra chunks can
+        // be requested if its actual navigation leaves this declared region.
+        for(var walk:walks){
+            for(var point:walk)pad(required,point,8);
+            for(int i=1;i<walk.size();i++)corridor(required,walk.get(i-1),walk.get(i),40);
+        }
         int minX=required.stream().mapToInt(c->c.x).min().orElseThrow(),maxX=required.stream().mapToInt(c->c.x).max().orElseThrow();
         int minZ=required.stream().mapToInt(c->c.z).min().orElseThrow(),maxZ=required.stream().mapToInt(c->c.z).max().orElseThrow();
         boolean covered=new HashSet<>(scene).containsAll(required);
-        return new GuardCoverage(covered,Map.of("covered",covered,"body_search_radius",40,"target_search_radius",8,
-                "maximum_local_walk",24,"required_chunks",required.size(),"required_chunk_bounds",List.of(minX,minZ,maxX,maxZ),
-                "minimum_rectangle_chunks",(maxX-minX+1)*(maxZ-minZ+1)));
+        var receipt=new LinkedHashMap<String,Object>();receipt.put("covered",covered);receipt.put("body_search_radius",40);
+        receipt.put("target_search_radius",8);receipt.put("maximum_local_walk",24);receipt.put("required_chunks",required.size());
+        receipt.put("required_chunk_bounds",List.of(minX,minZ,maxX,maxZ));receipt.put("minimum_rectangle_chunks",(maxX-minX+1)*(maxZ-minZ+1));
+        receipt.put("declared_walks",walks.stream().map(w->w.stream().map(p->List.of(p.getX(),p.getY(),p.getZ())).toList()).toList());
+        receipt.put("scope","complete normal district and original declared waypoint corridors; actual body40/target8 checked on every movement tick");
+        return new GuardCoverage(covered,Set.copyOf(required),receipt);
     }
-    private static void pad(Set<ChunkPos> required,BlockPos point,int radius){
-        for(int x=Math.floorDiv(point.getX()-radius,16);x<=Math.floorDiv(point.getX()+radius,16);x++)
-            for(int z=Math.floorDiv(point.getZ()-radius,16);z<=Math.floorDiv(point.getZ()+radius,16);z++)required.add(new ChunkPos(x,z));
+    static Set<ChunkPos> roadCoverage(RoadVehicleRoute.Path road){
+        var required=new HashSet<ChunkPos>();var points=road.points();int width=road.nativeHalfWidth();
+        for(int i=1;i<points.size();i++){
+            var a=points.get(i-1);var b=points.get(i);
+            for(int x=Math.min(a.x(),b.x())-width;x<=Math.max(a.x(),b.x())+width;x++)
+                for(int z=Math.min(a.z(),b.z())-width;z<=Math.max(a.z(),b.z())+width;z++)
+                    if(road.surface16(x,z).isPresent())required.add(new ChunkPos(x>>4,z>>4));
+        }
+        return Set.copyOf(required);
+    }
+    static Set<ChunkPos> roadSearchCoverage(RoadVehicleRoute.Path road){
+        var required=new HashSet<ChunkPos>();var points=road.points();
+        // A native body/target remains on the observed strip; the original
+        // loadedAhead guard additionally needs four blocks on every side.
+        for(int i=1;i<points.size();i++){
+            var a=points.get(i-1);var b=points.get(i);
+            corridor(required,new BlockPos(a.x(),0,a.z()),new BlockPos(b.x(),0,b.z()),road.nativeHalfWidth()+4);
+        }
+        return Set.copyOf(required);
+    }
+    static void requireLoadedRoad(ServerLevel level,Set<ChunkPos> declared,RoadVehicleRoute.Path path,
+            io.github.foundationgames.automobility.entity.AutomobileEntity body){
+        double previous=Math.max(0,body.getPersistentData().getDouble("huntersgates_progress"));
+        double progress=path.project(body.getX(),body.getZ(),previous);
+        var end=path.sample(path.distance(),0);double approach=com.huntersandgates.transport.vehicle.AutomobilityAdapter.parkingApproach(body);
+        boolean docking=path.distance()-progress<=approach
+                &&body.position().distanceToSqr(new net.minecraft.world.phys.Vec3(end.x(),end.y(),end.z()))<(approach+2)*(approach+2);
+        var target=docking?end:com.huntersandgates.transport.vehicle.RoadTrafficServer.lookAhead(path,progress,body);
+        var required=new HashSet<ChunkPos>();
+        corridor(required,body.blockPosition(),BlockPos.containing(target.x(),target.y(),target.z()),4);
+        for(var cp:required)if(!declared.contains(cp)||level.getChunkSource().getChunkNow(cp.x,cp.z)==null)
+            throw new IllegalStateException("Actual native vehicle loaded-ahead guard left the frozen regional scene: "+body.getUUID()+"/"+cp);
+    }
+    static void requireLoadedWalk(ServerLevel level,Set<ChunkPos> declared,Mob body){
+        var required=new HashSet<ChunkPos>();pad(required,body.blockPosition(),40);
+        body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET)
+                .ifPresent(walk->search(required,body.blockPosition(),walk.getTarget().currentBlockPosition()));
+        var path=body.getNavigation().getPath();
+        if(path!=null){
+            search(required,body.blockPosition(),path.getTarget());
+            for(int i=path.getNextNodeIndex();i<path.getNodeCount();i++){
+                var node=path.getNode(i);pad(required,new BlockPos(node.x,node.y,node.z),40);
+            }
+        }
+        for(var cp:required)if(!declared.contains(cp)||level.getChunkSource().getChunkNow(cp.x,cp.z)==null)
+            throw new IllegalStateException("Actual native pedestrian search left the frozen regional scene: "+body.getUUID()+"/"+cp);
+    }
+    private static void search(Set<ChunkPos> required,BlockPos body,BlockPos target){
+        rectangle(required,Math.min(body.getX()-40,target.getX()-8),Math.min(body.getZ()-40,target.getZ()-8),
+                Math.max(body.getX()+40,target.getX()+8),Math.max(body.getZ()+40,target.getZ()+8));
+    }
+    private static void corridor(Set<ChunkPos> required,BlockPos from,BlockPos to,int radius){
+        rectangle(required,Math.min(from.getX(),to.getX())-radius,Math.min(from.getZ(),to.getZ())-radius,
+                Math.max(from.getX(),to.getX())+radius,Math.max(from.getZ(),to.getZ())+radius);
+    }
+    private static void pad(Set<ChunkPos> required,BlockPos point,int radius){corridor(required,point,point,radius);}
+    private static void rectangle(Set<ChunkPos> required,int minX,int minZ,int maxX,int maxZ){
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)
+            for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)required.add(new ChunkPos(x,z));
+    }
+    private static long minimumDeclaredWalkSquared(ChunkPos parking,List<ChunkPos> roads,ChunkPos shop){
+        long best=Long.MAX_VALUE;
+        for(var road:roads)for(int offset:new int[]{7,8,4,11}){
+            int dx=road.x-parking.x,dz=road.z-parking.z;
+            int x=dx<0?parking.getMinBlockX()+1:dx>0?parking.getMaxBlockX()-1:parking.getMinBlockX()+offset;
+            int z=dz<0?parking.getMinBlockZ()+1:dz>0?parking.getMaxBlockZ()-1:parking.getMinBlockZ()+offset;
+            long gapX=Math.max(0L,Math.max((long)shop.getMinBlockX()-1-x,(long)x-shop.getMaxBlockX()-1));
+            long gapZ=Math.max(0L,Math.max((long)shop.getMinBlockZ()-1-z,(long)z-shop.getMaxBlockZ()-1));
+            best=Math.min(best,gapX*gapX+gapZ*gapZ);
+        }
+        return best;
     }
     private static int distance(ChunkPos a,ChunkPos b){return Math.abs(a.x-b.x)+Math.abs(a.z-b.z);}
     private static long squaredChunkDistance(ChunkPos a,ChunkPos b){long x=(long)a.x-b.x,z=(long)a.z-b.z;return x*x+z*z;}
-    private static long minimumLocalWalkSquared(ChunkPos parking,ChunkPos shop){
-        // A native storefront doorway can stand one block outside its lot.
-        // Unknown elevation is deliberately omitted from this lower bound.
-        // Chunk-Manhattan distance is not a lower bound on the actual24-block
-        // Euclidean walk and can reject otherwise possible diagonal lots.
-        long dx=Math.max(0L,Math.max((long)parking.getMinBlockX()-shop.getMaxBlockX()-1,
-                (long)shop.getMinBlockX()-1-parking.getMaxBlockX()));
-        long dz=Math.max(0L,Math.max((long)parking.getMinBlockZ()-shop.getMaxBlockZ()-1,
-                (long)shop.getMinBlockZ()-1-parking.getMaxBlockZ()));
-        return dx*dx+dz*dz;
-    }
     private static List<Integer> coordinates(ChunkPos cp){return List.of(cp.x,cp.z);}
     private static long key(int x,int z){return ((long)x<<32)|(z&0xffffffffL);}
 }

@@ -1,6 +1,6 @@
 # Regional native scene siting: preserved failures
 
-These three runs reached actual dedicated CityWorld servers with the original
+These four runs reached actual dedicated CityWorld servers with the original
 pinned runtime. All failed before the normal Food district was commissioned.
 These records are failure evidence. They do not qualify freight loading,
 vehicle delivery, receiving-employee handoff, settlement or cold reopening.
@@ -10,6 +10,7 @@ vehicle delivery, receiving-employee handoff, settlement or cold reopening.
 | `regional-02` | `3890e6f7f6050767c4383b5b5fba4367d8ec1bee` | Eight unique district origins rejected by original physical preflight; 32 rejection entries included repeated pair variants |
 | `regional-03` | `d39e8a49eea4a9d5265d1245f40e7f0d1acf7137` | Eight unique origins rejected after balanced pair traversal and metadata ranking; eight deduplicated rejection entries |
 | `regional-04` | `ec54241f802ad9176b8985188749e217da23dc66` | Metadata selection rejected every receiving pair before any delivery-scene chunk was loaded; zero physical endpoint observations and zero district preflights |
+| `regional-05` | `01dbad8a2703f3dfea8673b41056dafb1cc4aedc` | Parking-medoid query found nearer stores, but conservative fixed-rectangle allocation rejected metadata cases before any physical endpoint observation or district preflight |
 
 All used seed 9 and retained the original 19-site Food layout, original
 commissioning preflight, 24-block external walk limit, 144-chunk maximum and
@@ -17,7 +18,8 @@ commissioning preflight, 24-block external walk limit, 144-chunk maximum and
 Runs 02 and 03 queried the native city nearest `(0, 0, 0)`, explicitly loaded
 144 scene chunks and attempted 12 physical parking observations each. Run 04
 queried the native city nearest `(4096, 0, 0)` and stopped at metadata selection
-with zero explicit scene chunks.
+with zero explicit scene chunks. Run 05 used the same eastern city and also
+stopped before an explicit scene load.
 
 ## Original physical observations from runs 02 and 03
 
@@ -102,17 +104,46 @@ will retain bounded per-source distance, protected-footprint and scene-union
 rejection counts. These changes improve candidate discovery and diagnosis;
 no additional storefront has yet been observed by this audit.
 
+## Parking-medoid selection in run 05
+
+The same original eastern city returned seven parking lots and 16 stores in
+87 additional metadata queries. Centering the store query on the original
+parking medoid now found stores at `(163,-32)` and `(164,-32)`. This confirms
+that query placement affected the retained candidates; it does not establish
+that either store has a qualified doorway within 24 blocks of actual parking.
+
+The 28 source-side observations contain only two original road-adjacent sides.
+The east side at parking `(166,-31)` borders road `(167,-31)`. Its complete
+normal footprint intersects 2,551 non-nature columns, including 1,191 house
+columns. Of 96 candidate metadata pairs, 85 fail the lower-bound distance
+filter and 11 fail fixed-scene allocation. The smallest retained rejected
+rectangle is 14 by 11 chunks, bounds X 160..173 and Z -36..-26. The other native
+road side, parking `(161,-32)` beside road `(161,-33)`, rejects 86 pairs by
+distance and 10 by protected footprint intersection.
+
+Run 05 therefore proves no feasible physical pair. Simply changing a rectangle
+to a nonsquare union cannot qualify intermediate parking lots that lack an
+original native road side. The next correction first charges an explicit
+physical probe to the unchanged 144-chunk budget, measures actual endpoints,
+and then freezes their full district/navigation union. Failed and unavailable
+native chunk queries remain charged too. The original 40-block body search,
+eight-block target search, 24-block external walk and full 19-site physical
+preflight remain mandatory. No movement-stage loading or building clearing is
+permitted. `metadata-analysis-regional-05.json` retains the exact counts and
+this distinction between metadata diagnosis and physical qualification.
+
 ## Retained original outputs
 
-The three `*-report.json` files are byte-for-byte original native reports.
+The four `*-report.json` files are byte-for-byte original native reports.
 The compressed `*-source.json.gz` and `*-runtime.log.gz` files retain the exact
 source/compiled/runtime input inventories and complete original command logs.
 `summary.json` records the SHA-256 of their uncompressed original bytes.
 `checksums.json` identifies every retained payload in this directory.
 
-`regional-03-stopped.json` and `regional-04-stopped.json` are actual native
-failed-stop receipts. They bind their original reports, nine and seven
-original owner files respectively, and two original checkpoint copies each.
+`regional-03-stopped.json`, `regional-04-stopped.json` and
+`regional-05-stopped.json` are actual native failed-stop receipts. They bind
+their original reports, nine/seven/seven original owner files respectively,
+and two original checkpoint copies each.
 The infrastructure owner is explicitly absent because commissioning was never
 reached. The native Food/Society checkpoint copies and all complete original
 stopped worlds remain in their original run directories shown in `summary.json`.
@@ -124,6 +155,6 @@ secondary reporting failure. No receipt is reconstructed or invented for it.
 hashes for region bytes inspected in the geometry analysis; those hashes do
 not substitute for the missing native receipt.
 
-All three Gradle tasks printed `BUILD SUCCESSFUL` after the server stopped.
+All four Gradle tasks printed `BUILD SUCCESSFUL` after the server stopped.
 Their native reports explicitly say `failed`. A successful launcher exit is
 not a native acceptance result.

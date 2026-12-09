@@ -26,6 +26,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Set;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.Entity;
@@ -51,27 +53,30 @@ final class NativeRegionalFoodJourney {
     private final FoodDistrictPlan.Site supplier;
     private final InfrastructurePlan.Facility origin,destination,store;
     private final Path dataDirectory;
+    private final Set<ChunkPos> frozenScene;
     private final Track driverTrack,receiverTrack;
     private Track truckTrack;
+    private com.huntersandgates.transport.service.RoadVehicleRoute.Path nativeRoad;
     private UUID vehicle,entity;
     private long begun,firstTerminal=-1,driverReturned=-1,truckStarted=-1,truckArrived=-1;
     private long receiverAtTerminal=-1,receiverAtStore=-1,readyPrimary=-1,receivedPrimary=-1,paidPrimary=-1,retiredPrimary=-1;
     private long paidFare=-1;
-    private int observedTicks;
+    private int observedTicks,walkGuardObservations,roadGuardObservations;
     private double roadDistance;
     private boolean completed;
     private JsonObject loadingHandoff,arrivalHandoff;
 
     NativeRegionalFoodJourney(ServerLevel level,FoodEconomy.CitySupplyManifest manifest,UUID receiver,
             FoodDistrictPlan.Site supplier,InfrastructurePlan.Facility origin,
-            InfrastructurePlan.Facility destination,InfrastructurePlan.Facility store){
-        this(level,manifest,receiver,supplier,origin,destination,store,null,null);
+            InfrastructurePlan.Facility destination,InfrastructurePlan.Facility store,Set<ChunkPos> frozenScene){
+        this(level,manifest,receiver,supplier,origin,destination,store,frozenScene,null,null);
     }
     NativeRegionalFoodJourney(ServerLevel level,FoodEconomy.CitySupplyManifest manifest,UUID receiver,
             FoodDistrictPlan.Site supplier,InfrastructurePlan.Facility origin,
-            InfrastructurePlan.Facility destination,InfrastructurePlan.Facility store,JsonObject restored,ReceiverResume receiverResume){
+            InfrastructurePlan.Facility destination,InfrastructurePlan.Facility store,Set<ChunkPos> frozenScene,JsonObject restored,ReceiverResume receiverResume){
         this.level=level;this.manifest=manifest;this.receiver=receiver;this.supplier=supplier;
-        this.origin=origin;this.destination=destination;this.store=store;
+        this.origin=origin;this.destination=destination;this.store=store;this.frozenScene=Set.copyOf(frozenScene);
+        require(this.frozenScene.size()==144,"Regional journey lacks its frozen144-chunk scene");
         foodOwner=FoodRuntime.data(level.getServer());city=CityLifeService.state(level.getServer());
         dataDirectory=level.getServer().getWorldPath(LevelResource.ROOT).resolve("data");
         freight=BusinessFreightManifest.from(manifest,origin.id(),destination.id());
@@ -111,6 +116,8 @@ final class NativeRegionalFoodJourney {
             retiredPrimary=ticks.get("ticket_retirement_primary_observed").getAsLong();
             paidFare=restored.get("fare").getAsLong();roadDistance=restored.get("road_distance").getAsDouble();
             observedTicks=restored.get("observed_ticks").getAsInt()+Math.max(0,receiverResume.observations()-1);
+            walkGuardObservations=restored.getAsJsonObject("walk_search_guard").get("observations").getAsInt();
+            roadGuardObservations=restored.getAsJsonObject("road_search_guard").get("observations").getAsInt();
             var handoffs=restored.getAsJsonObject("handoffs");
             loadingHandoff=handoffs.getAsJsonObject("loading").deepCopy();
             if(!handoffs.get("arrival").isJsonNull())arrivalHandoff=handoffs.getAsJsonObject("arrival").deepCopy();
@@ -179,6 +186,8 @@ final class NativeRegionalFoodJourney {
                         &&SocietyServices.publishedCityState(level.getServer()).orElseThrow()==city,
                 "A regional leg replaced an original cached owner");
         long now=level.getGameTime();var driverBody=driverBody();var receiverBody=receiverBody();
+        NativeRegionalFoodScenePlanner.requireLoadedWalk(level,frozenScene,driverBody);
+        NativeRegionalFoodScenePlanner.requireLoadedWalk(level,frozenScene,receiverBody);walkGuardObservations++;
         driverTrack.observe(driverBody,1);receiverTrack.observe(receiverBody,1);
         if(firstTerminal<0&&near(driverBody.position(),origin.servicePosition())){
             require(driverTrack.travelled>=Vec3.atBottomCenterOf(supplier.loadingDock()).distanceTo(origin.servicePosition())-4,
@@ -231,8 +240,18 @@ final class NativeRegionalFoodJourney {
         require(registration!=null&&registration.trip()!=null&&registration.trip().equals(trip.id()),
                 "The paid ticket has no matching original native vehicle registration");
         Entity body=level.getEntity(registration.entityId());
-        require(body instanceof AutomobileEntity&&!body.isNoGravity()&&body.getPassengers().isEmpty(),
+        require(body instanceof AutomobileEntity&&!body.isNoGravity()&&body.getPassengers().isEmpty()
+                        &&frozenScene.contains(new ChunkPos(body.blockPosition())),
                 "Regional freight must use the actual gravity-enabled cargo-only Automobility body");
+        var currentRoute=transport.route(trip.currentRoute());
+        // Geometry observation remains available during the declared parking
+        // closure; this does not grant the original ticket permission to move.
+        if(nativeRoad==null&&currentRoute!=null)nativeRoad=com.huntersandgates.transport.service.NativeRoadNavigation
+                .restore(level,currentRoute.roadEdges()).orElse(null);
+        require(nativeRoad!=null&&nativeRoad.nativeObserved()&&currentRoute!=null&&nativeRoad.references().equals(currentRoute.roadEdges())
+                        &&frozenScene.containsAll(NativeRegionalFoodScenePlanner.roadSearchCoverage(nativeRoad)),
+                "Original native carrier route escaped its frozen loaded-ahead scene");
+        NativeRegionalFoodScenePlanner.requireLoadedRoad(level,frozenScene,nativeRoad,(AutomobileEntity)body);roadGuardObservations++;
         if(truckTrack==null){
             vehicle=registration.id();entity=body.getUUID();truckTrack=new Track(body);truckStarted=now;
             var route=transport.route(trip.currentRoute());
@@ -291,6 +310,10 @@ final class NativeRegionalFoodJourney {
         row.put("courier",driver.toString());row.put("receiver",receiver.toString());row.put("vehicle",vehicle==null?null:vehicle.toString());
         row.put("entity",entity==null?null:entity.toString());row.put("road_distance",roadDistance);
         row.put("observed_ticks",observedTicks);
+        row.put("walk_search_guard",Map.of("observations",walkGuardObservations,"body_search_radius",40,"target_search_radius",8,
+                "scene_chunks",frozenScene.size(),"adaptive_loading",false));
+        row.put("road_search_guard",Map.of("observations",roadGuardObservations,"loaded_ahead_radius",4,
+                "scene_chunks",frozenScene.size(),"adaptive_loading",false));
         row.put("driver_motion",driverTrack.receipt());row.put("receiver_motion",receiverTrack.receipt());
         row.put("truck_motion",truckTrack==null?null:truckTrack.receipt());
         var handoffs=new LinkedHashMap<String,Object>();handoffs.put("loading",loadingHandoff);handoffs.put("arrival",arrivalHandoff);row.put("handoffs",handoffs);

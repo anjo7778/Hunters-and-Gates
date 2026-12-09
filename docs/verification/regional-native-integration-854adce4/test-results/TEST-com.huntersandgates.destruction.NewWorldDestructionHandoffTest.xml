@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.destruction.NewWorldDestructionHandoffTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:13.462Z" hostname="0b90cb3e02d9" time="0.001">
+  <properties/>
+  <testcase name="confirmedDraftIsBoundToItsNormalizedWorldAndConsumedExactlyOnce()" classname="com.huntersandgates.destruction.NewWorldDestructionHandoffTest" time="0.001"/>
+  <testcase name="wrongWorldOrOwnerConsumesTheStaleDraftWithoutChangingAnotherWorld()" classname="com.huntersandgates.destruction.NewWorldDestructionHandoffTest" time="0.0"/>
+  <testcase name="cancelAndReplacementKeepOnlyTheLastConfirmedDraft()" classname="com.huntersandgates.destruction.NewWorldDestructionHandoffTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.test.NativePassengerObservationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:26.901Z" hostname="0b90cb3e02d9" time="0.003">
+  <properties/>
+  <testcase name="invalidAndBoundaryPoseErrorsAreFailClosed()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.0"/>
+  <testcase name="coherentOutOfBodyRecordStillFailsTheOriginalSixtyTwoMetreGuard()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.0"/>
+  <testcase name="actualCoherentOneTickTeleportStillFailsOriginalSpeedBound()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.0"/>
+  <testcase name="aPermanentlyLaggingBodyCannotEarnAnyCheckpoint()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.001"/>
+  <testcase name="railCoherenceCannotBypassTheOriginalHeadOrJumpLimits()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.0"/>
+  <testcase name="delayedPacketDoesNotReplaceLastCoherentTimeOrAddTravel()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.0"/>
+  <testcase name="repeatedPollCannotAdvanceTheSameNativeTickOrHideANextTickJump()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.0"/>
+  <testcase name="persistentRailLagAndSameTickReadsEarnNoProgress()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.0"/>
+  <testcase name="actualDelayedServerViewCannotRunContinuityOrEarnProgress()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.0"/>
+  <testcase name="recordedReturnTrainPairCannotCountAsCoherentProgress()" classname="com.huntersandgates.test.NativePassengerObservationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

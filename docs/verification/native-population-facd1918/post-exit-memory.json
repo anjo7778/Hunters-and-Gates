@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-12-09T02:42:21.923454+00:00",
+  "scope": "Post-exit tool process; no baseline for the killed native process",
+  "/proc/self/cgroup": "0::/\n",
+  "/sys/fs/cgroup/memory.max": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.max'",
+  "/sys/fs/cgroup/memory.events": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.events'",
+  "/sys/fs/cgroup/memory.current": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.current'",
+  "/sys/fs/cgroup/memory.peak": "[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.peak'",
+  "post_exit_meminfo": [
+    "MemTotal:       10206448 kB",
+    "MemFree:         5214816 kB",
+    "MemAvailable:    5495600 kB",
+    "SwapTotal:             0 kB",
+    "SwapFree:              0 kB"
+  ]
+}

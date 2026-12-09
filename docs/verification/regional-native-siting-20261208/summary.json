@@ -127,6 +127,62 @@
       "status": "failed",
       "stopped_status": "failed",
       "unique_tested_district_origins": 0
+    },
+    {
+      "absent_owners": [
+        "data/huntersgates_infrastructure.dat"
+      ],
+      "additional_metadata_queries": 87,
+      "checks": [
+        "cold_observation_requested_no_chunks_or_tickets"
+      ],
+      "completed_deliveries": 0,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "explicit_chunks": 0,
+      "gradle_reported_build_success": true,
+      "maximum_chunks": 144,
+      "maximum_parking_observations": 64,
+      "metadata_parking_lots": 7,
+      "metadata_storefront_lots": 16,
+      "native_city_center": [
+        2656,
+        75,
+        -576
+      ],
+      "native_stop_receipt_present": true,
+      "original_metadata_road_sides": 2,
+      "original_owner_hash_count": 7,
+      "original_report_sha256": "ee4cea8e649228d35116a82beac60300542684de4bc533d5b246b7751f27854a",
+      "original_runtime_log_sha256": "a6a3e78af3f7d4b2855d17e9b93c36bebec57b33c15ca79a3f6f81a5608f946c",
+      "original_source_manifest_sha256": "dcd4c3a76745c654569035afdc9f1c091586bce6f34caf3663bab0ba7213b48e",
+      "original_world_path": "addon/build/city-regional-food-native-regional-05/world",
+      "parking_observations": 0,
+      "process_id": 156,
+      "qualification": "failed_metadata_selection_before_scene_load",
+      "recorded_preflight_rejections": 0,
+      "regional_custody_count": 0,
+      "retained_original_owner_copies": [
+        "data/hunter_society.dat",
+        "data/huntersgates_food_economy.dat"
+      ],
+      "run": "regional-05",
+      "run_id": "a412e9a3-66dc-4cdc-8b58-f4f684316fa8",
+      "session": "731316e8-d7b4-4787-8c4d-d5aa015861e9",
+      "source": "01dbad8a2703f3dfea8673b41056dafb1cc4aedc",
+      "stage": 0,
+      "started_utc": "2026-12-09T02:03:10.835795042Z",
+      "status": "failed",
+      "stopped_status": "failed",
+      "storefront_search_anchor": [
+        2616,
+        75,
+        -488
+      ],
+      "unique_tested_district_origins": 0
     }
   ],
   "schema": 1,

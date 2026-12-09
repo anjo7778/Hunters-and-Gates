@@ -30,7 +30,8 @@ REQUIRED = {
               "normal_nineteen_site_food_queue_physically_commissioned", "original_citylife_employee_materialized_and_paid_by_native_runtime",
               "explicit_native_regional_enrollment", "native_delivery_1_original_primaries_verified",
               "native_delivery_2_original_primaries_verified", "actual_destination_parking_headroom_closure",
-              "original_freight_held_at_real_endpoint_closure", "original_receiver_cell_saved_before_stop"},
+              "original_freight_held_at_real_endpoint_closure", "original_receiver_cell_saved_before_stop",
+              "native_endpoints_observed_before_scene_allocation", "all_probe_chunks_retained_in_frozen_scene"},
     "reopen": {"original_owner_bytes_verified_before_native_load", "distinct_normal_process",
                "same_original_cargo_ticket_fare_and_vehicle_after_native_reopen", "original_physical_closure_held_after_native_reopen",
                "exact_original_headroom_restoration", "same_original_ticket_completed_after_exact_physical_restore",
@@ -182,6 +183,17 @@ def verify_journey(row: dict, report: dict, complete: bool) -> str:
     driver, receiver, entity = (exact_uuid(row.get(k)) for k in ("courier", "receiver", "entity"))
     require(len({driver, receiver, entity}) == 3, "Native source, receiver and carrier must be distinct original bodies")
     exact_uuid(row.get("vehicle"));number(row.get("fare"), 1, 1000)
+    observed = number(row.get("observed_ticks"), 1, 4000)
+    guard = row.get("walk_search_guard", {})
+    require(guard.get("body_search_radius") == 40 and guard.get("target_search_radius") == 8
+            and guard.get("scene_chunks") == 144 and guard.get("adaptive_loading") is False
+            and 1 <= number(guard.get("observations"), 1, 4000) <= observed,
+            "Original pedestrian search was not observed within the frozen scene on native movement ticks")
+    road_guard = row.get("road_search_guard", {})
+    require(road_guard.get("loaded_ahead_radius") == 4 and road_guard.get("scene_chunks") == 144
+            and road_guard.get("adaptive_loading") is False
+            and 1 <= number(road_guard.get("observations"), 1, 4000) <= observed,
+            "Original carrier loaded-ahead search escaped the frozen native scene")
     driver_distance = motion(row.get("driver_motion"), driver, 1)
     receiver_distance = motion(row.get("receiver_motion"), receiver, 1)
     truck_distance = motion(row.get("truck_motion"), entity, 2)
@@ -234,6 +246,19 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
                 and type(row.get("chunks")) is list and len(row["chunks"]) == len({tuple(c) for c in row["chunks"]}) == 144,
                 "The explicit complete-district fixture escaped its original bound")
     observation = fresh.get("observations", {})
+    allocation = observation.get("scene_allocation", {});probes = allocation.get("probe_chunks")
+    require(type(probes) is list and probes and all(type(p) is list and len(p) == 2 and all(type(n) is int for n in p) for p in probes)
+            and len(probes) == len({tuple(p) for p in probes})
+            and {tuple(p) for p in probes} <= {tuple(p) for p in fresh["chunks"]},
+            "Every physical probe must remain charged to the frozen regional scene")
+    required = allocation.get("required_chunks_before_padding")
+    require(type(required) is int and len(probes) <= required <= 144
+            and allocation.get("final_chunks") == allocation.get("maximum_chunks") == 144
+            and type(allocation.get("measured_cases")) is int and allocation["measured_cases"] > 0
+            and allocation.get("frozen_before_commission") is True and allocation.get("adaptive_loading_during_movement") is False
+            and allocation.get("body_search_radius") == 40 and allocation.get("target_search_radius") == 8
+            and type(allocation.get("query_observations")) is int and allocation["query_observations"] > 0,
+            "The measured complete-district scene was not frozen within the original navigation and chunk bounds")
     require(observation.get("full_food_plan", {}).get("sites") == 19 and observation["full_food_plan"]["placements"] > 1000,
             "Warehouse-only construction cannot qualify the normal Food district")
     native = observation.get("original_pre_bootstrap_approval", {})

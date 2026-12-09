@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.economy.LocalCitySupplyOwnershipTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:17.620Z" hostname="0b90cb3e02d9" time="0.024">
+  <properties/>
+  <testcase name="unrelatedRegionalCommoditiesAndDestinationsDoNotDisableOriginalLocalFood()" classname="com.huntersandgates.food.economy.LocalCitySupplyOwnershipTest" time="0.002"/>
+  <testcase name="eitherOriginalEnrollmentBlocksFreshLocalReservationWithoutSpendingOrAllocating()" classname="com.huntersandgates.food.economy.LocalCitySupplyOwnershipTest" time="0.004"/>
+  <testcase name="retainedRegionalTerminalReceiptsRemainExcludedAfterSourceAcknowledgement()" classname="com.huntersandgates.food.economy.LocalCitySupplyOwnershipTest" time="0.006"/>
+  <testcase name="anEarlierUnattachedLocalShipmentCompletesItsOriginalSaveSequenceAfterRegionalEnrollment()" classname="com.huntersandgates.food.economy.LocalCitySupplyOwnershipTest" time="0.003"/>
+  <testcase name="readyRegionalCargoCannotUseTheLocalReceiverOrSourceSettlementPath()" classname="com.huntersandgates.food.economy.LocalCitySupplyOwnershipTest" time="0.004"/>
+  <testcase name="liveOrPrimaryAttachmentAloneBlocksLocalMutationDuringAnInterruptedSave()" classname="com.huntersandgates.food.economy.LocalCitySupplyOwnershipTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -56,6 +56,25 @@ Food WorkGate callbacks and elapsed travel clocks cannot advance regional
 custody. Missing bodies, unloaded terrain, missing permission, damaged endpoints
 or absent native route evidence cause a hold of the same reservation.
 
+A saved handoff or `HOME` leg does not prove the reloaded source body's location.
+The same authenticated loaded driver renews navigation from its actual position
+through the original district lanes and bounded local endpoints. An older body
+from a previous local delivery can use its exact original dock as a bounded
+return target. Intermediate joins account for the existing arrival tolerances
+at a legal 24-block terminal span; they neither extend that limit nor count as
+a handoff. Every selected local target still requires original loadedness,
+walkability, property crossing and actual native navigation. Final source
+release requires physical dock attendance, while independent carrier and
+receiver movement can continue. A durably released terminal receipt does not
+reserve a former driver again after it has begun other work.
+
+The optional local pilot checks both live and independently decoded Food
+ownership before settling. An attached regional manifest, including its retained
+terminal receipt, cannot enter local settlement. Regional food enrollment also
+excludes fresh local food orders at that exact store. An earlier unattached
+local shipment can finish its original receiver, acknowledgement and save
+sequence; other commodities and other destinations retain their existing rules.
+
 ## Native residents and local work
 
 [Physical home and civic admission](REGIONAL_NATIVE_POPULATION.md) connects
@@ -252,9 +271,12 @@ The retained source-scoped results are:
 
 | Verification | Observed result | Scope |
 | --- | --- | --- |
-| [Integrated ordinary build at `519d94a6`](verification/regional-native-integration-519d94a6/README.md) | 1,667 tests in 337 classes passed; all original production and native test profiles compiled | Includes the original checkpoint authority, cold native join, final cancellation retry and destruction safeguards; retains the preceding ordinary-runtime linkage failure and correction |
+| [Integrated courier and ownership build at `854adce4`](verification/regional-native-integration-854adce4/README.md) | 1,686 tests in 339 classes passed; original addon archive inspection passed | Includes thirteen bounded courier controls and six local/regional ownership controls; production and the listed native test source sets compiled |
+| [Five actual native controls at `854adce4`](verification/regional-native-body-controls-854adce4/README.md) | All five selected tests passed with normal shutdown | Same-body courier return and exact 24-block terminal round trip, plus the receiver and vehicle lifecycle/checkpoint controls; explicitly declared component fixtures |
+| [Exact Food archive contract](verification/compatibility-f84891e/README.md) | 40 release tests and all 1,561 Python checks passed | Repairs the hosted mismatch by requiring both exact Food mixins and compiled classes; preserves the original failed job and does not claim its skipped native steps passed |
+| [Integrated ordinary build at `519d94a6`](verification/regional-native-integration-519d94a6/README.md) | 1,667 tests in 337 classes passed; production and the listed native test source sets compiled | Includes the original checkpoint authority, cold native join, final cancellation retry and destruction safeguards; retains the preceding ordinary-runtime linkage failure and correction |
 | [Four actual native body controls at `519d94a6`](verification/regional-native-body-controls-519d94a6-passed/README.md) | All four selected tests passed with normal shutdown | Receiver/body lifecycle plus exact Automobile checkpoint replay, HIDDEN registration, inventory preservation, conflict refusal and stale-trip unload retention; earlier shutdown stall retained |
-| [Integrated ordinary build at `4c48e103`](verification/regional-native-integration-4c48e103/README.md) | 1,643 tests in 335 classes passed; all original production and native test profiles compiled | Original domain regression and actual native API compilation, including roadside dispatch and hidden recovery guards |
+| [Integrated ordinary build at `4c48e103`](verification/regional-native-integration-4c48e103/README.md) | 1,643 tests in 335 classes passed; production and the listed native test source sets compiled | Original domain regression and actual native API compilation, including roadside dispatch and hidden recovery guards |
 | [Actual native body lifecycle at `cb47729b`](verification/regional-native-body-controls-cb47729b/README.md) | Both selected native tests passed with normal shutdown | Original receiver publication, HIDDEN vehicle ownership, pending recovery snapshot retention and actual inventory destruction; earlier incomplete attempts retained |
 | [Native Food runtime at `017c3d15`](verification/regional-food-native-017c3d15/README.md) | 54 of 54 cases passed | Actual original Food cases plus native bamboo, cane, recipe and original chunk-save controls in the optional-cuisine-absent profile |
 | [Native workshop at `510f23ec`](verification/native-workshop-510f23ec/README.md) | Fresh process, stopped owners, cold reopen and reopened stopped owners passed | Actual original generated workshop, physical admission, readiness refusals, schema preservation and original business/account replay |

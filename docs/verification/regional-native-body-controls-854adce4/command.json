@@ -1,0 +1,22 @@
+{
+  "source_revision": "854adce44bc3e0972a466435549ed466aa014413",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PgameTestFilter=reservedReceiverRepublishesOnlyItsSavedObservedCellAndNeverDuplicatesHiddenBodies|hiddenOriginalVehicleCannotErasePendingRegionalRecoveryOrQualifyAsAbsent|staleNativeBodyRestoresExactCheckpointBeforeHiddenRegistrationWithoutInventoryDrops|matchingNativeMarkerPreservesLaterObservationAndConflictsRemainUnpublished|olderSourceBodyResumesOriginalLanesAndPhysicallyReturnsBeforeHome",
+    ":runGameTestServer"
+  ],
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-regional-final-body-controls/addon",
+  "started_utc": "2026-12-09T03:07:43.149144+00:00",
+  "methods": [
+    "reservedReceiverRepublishesOnlyItsSavedObservedCellAndNeverDuplicatesHiddenBodies",
+    "hiddenOriginalVehicleCannotErasePendingRegionalRecoveryOrQualifyAsAbsent",
+    "staleNativeBodyRestoresExactCheckpointBeforeHiddenRegistrationWithoutInventoryDrops",
+    "matchingNativeMarkerPreservesLaterObservationAndConflictsRemainUnpublished",
+    "olderSourceBodyResumesOriginalLanesAndPhysicallyReturnsBeforeHome"
+  ],
+  "monitor": "Read-only SIGQUIT and JDK thread dumps if shutdown remains unfinished for 60 seconds after actual tests complete. An interrupted invocation never qualifies as a completed process pass."
+}

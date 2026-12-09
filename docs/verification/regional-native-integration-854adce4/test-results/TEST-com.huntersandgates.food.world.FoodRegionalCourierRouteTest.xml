@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:17.723Z" hostname="0b90cb3e02d9" time="0.006">
+  <properties/>
+  <testcase name="aForeignGapOrDistantBodyCannotTurnIntoAnUnboundedDistrictWalk()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.002"/>
+  <testcase name="aLowerApproachMustActuallyJoinAnOriginalLaneInsteadOfRepeatingIntermediateArrival()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <testcase name="anExistingTerminalLegTakesPrecedenceOverTheOutlyingDockFallback()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.001"/>
+  <testcase name="transferRetryKeepsDistrictAndExternalLocalTravelSeparate()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <testcase name="aDockRetryCannotStopAtTheTransferRadiusBoundaryOrCreditAnIntermediateArrival()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <testcase name="actualFrontAndConnectingLanesRemainEligibleAcrossTheFullLayout()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.001"/>
+  <testcase name="anExactTwentyFourBlockLegCannotStopInsideTheIntermediateDistrictTransferArrivalRadius()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <testcase name="atOriginAndLoadingMayRenewTheSameStoppedLocalTarget()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <testcase name="aSavedTerminalLegResumesOriginalLanesFromAnOlderSourceBody()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.001"/>
+  <testcase name="homeAndReturnDockWalkBackThroughTransferWhenTheBodyIsStillAtTheTerminal()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <testcase name="anExactTwentyFourBlockLegCannotStopInsideTheIntermediateTerminalArrivalRadius()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <testcase name="exactLocalDistanceRemainsTwentyFourAndCannotExpandTheEnrolledTerminalLeg()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <testcase name="anOlderLocalBodyCanReturnOnlyToItsExactOriginalDockWithinTwentyFourBlocks()" classname="com.huntersandgates.food.world.FoodRegionalCourierRouteTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -62,6 +62,14 @@ public final class NativeRegionalFoodProof {
     private final List<ChunkPos> chunks=new ArrayList<>();
     private final List<NativeParkingEndpoint> parking=new ArrayList<>();
     private final List<NativeStorefrontEndpoint> storefronts=new ArrayList<>();
+    private record MeasuredScene(NativeParkingEndpoint source,NativeParkingEndpoint destination,
+            NativeStorefrontEndpoint shop,FoodSavedData.District district,RoadVehicleRoute.Path road) {}
+    private final List<MeasuredScene> measuredScenes=new ArrayList<>();
+    private List<ChunkPos> probeChunks=List.of();
+    private Set<ChunkPos> frozenScene=Set.of();
+    private final Set<ChunkPos> physicalProbes=new LinkedHashSet<>();
+    private boolean observingPhysicalQuery,physicalProbeOverflow;
+    private long physicalChunkQueries;
     private final List<List<Point>> candidates=new ArrayList<>();
     private final List<Map<String,Object>> placementFailures=new ArrayList<>(),pedestrianSteps=new ArrayList<>();
     private final List<Map<String,Object>> deliveries=new ArrayList<>();
@@ -118,6 +126,34 @@ public final class NativeRegionalFoodProof {
         proof.receiverPublications++;
         if(proof.receiverPublication==null)proof.receiverPublication=new NativeRegionalReceiverObservation(level,person,spawn,body);
     }
+    /** Test-only read observation. Failed/unloaded native queries consume the
+     * same scene ledger as a successful physical observation. No return value,
+     * ticket, load request or native acceptance result is changed here. */
+    public static void observeOriginalChunkQuery(ServerLevel level,int x,int z){
+        if(level==null||!level.getServer().isSameThread())return;
+        var proof=active;if(proof==null||proof.finished||proof.level!=level||!proof.observingPhysicalQuery)return;
+        proof.physicalChunkQueries++;
+        var cp=new ChunkPos(x,z);
+        if(!proof.physicalProbes.contains(cp)){
+            if(proof.physicalProbes.size()>=MAX_CHUNKS){
+                if(!proof.physicalProbeOverflow)proof.observations.put("first_excess_physical_probe",List.of(x,z));
+                proof.physicalProbeOverflow=true;
+            }
+            else proof.physicalProbes.add(cp);
+        }
+    }
+    private <T>T physical(java.util.function.Supplier<T> query){
+        require(server.isSameThread(),"Explicit native physical observation must remain on the server thread");
+        boolean previous=observingPhysicalQuery;observingPhysicalQuery=true;
+        try{return query.get();}finally{
+            observingPhysicalQuery=previous;
+            observations.put("physical_query_chunks",physicalProbes.stream().map(c->List.of(c.x,c.z)).toList());
+            observations.put("physical_chunk_query_observations",physicalChunkQueries);
+            require(!physicalProbeOverflow,"Native physical probes exceeded the single144-chunk scene ledger");
+            if(!frozenScene.isEmpty())require(frozenScene.containsAll(physicalProbes),
+                    "A native physical observation escaped the frozen regional scene");
+        }
+    }
     private static void require(boolean condition,String reason){if(!condition)throw new IllegalStateException(reason);}
     private static JsonObject read(Path file)throws Exception{
         require(Files.isRegularFile(file)&&!Files.isSymbolicLink(file)&&Files.size(file)<8*1024*1024,"Missing bounded native report "+file);
@@ -169,6 +205,7 @@ public final class NativeRegionalFoodProof {
             }else{
                 for(var value:prior.getAsJsonArray("chunks")){var pair=value.getAsJsonArray();chunks.add(new ChunkPos(pair.get(0).getAsInt(),pair.get(1).getAsInt()));}
                 require(chunks.size()==MAX_CHUNKS&&new HashSet<>(chunks).size()==MAX_CHUNKS,"Saved regional chunk bound changed");
+                frozenScene=Set.copyOf(chunks);physicalProbes.addAll(chunks);
                 plan=InfrastructureServer.planFor(level).orElseThrow();
                 require(plan.fingerprint().equals(prior.get("infrastructure").getAsString()),"Original regional infrastructure identity changed");
                 origin=plan.facility(prior.get("origin").getAsString()).orElseThrow();destination=plan.facility(prior.get("destination_parking").getAsString()).orElseThrow();
@@ -192,6 +229,8 @@ public final class NativeRegionalFoodProof {
                         phase,stage,cursor,attempts,deliveries.size(),level.getGameTime());reportedStage=stage;
             }
             require(System.nanoTime()-started<1_200_000_000_000L,"Native regional proof exceeded its20-minute bound at stage "+stage);
+            if(!frozenScene.isEmpty())require(chunks.size()==MAX_CHUNKS&&frozenScene.equals(new HashSet<>(chunks)),
+                    "The frozen regional scene ledger changed after physical allocation");
             if(owner!=null)owner.acknowledge();if(observer!=null)observer.acknowledge();
             require(receiverPublications<=1,"Original receiver was republished repeatedly in the loaded cold scene");
             if(receiverPublication!=null&&!receiverPublicationTransferred)receiverPublication.observe(level);
@@ -201,13 +240,15 @@ public final class NativeRegionalFoodProof {
                 preferredSource=selection.source();preferredDestination=selection.destination();preferredStorefront=selection.storefront();
                 // The normal nineteen-site Food plan needs its full footprint.
                 // Existing parking-only 49-chunk acceptance is unchanged.
-                chunks.addAll(selection.chunks());
-                require(chunks.size()==MAX_CHUNKS&&new HashSet<>(chunks).size()==MAX_CHUNKS,
-                        "No bounded native metadata neighborhood contains the complete district and receiving endpoints");stage=1;
+                chunks.addAll(selection.chunks());probeChunks=List.copyOf(chunks);physicalProbes.addAll(chunks);
+                require(!chunks.isEmpty()&&chunks.size()<=MAX_CHUNKS&&new HashSet<>(chunks).size()==chunks.size(),
+                        "No bounded native metadata neighborhood contains a chargeable endpoint and road probe");stage=1;
             }else if(stage==1){
                 if(cursor==chunks.size()){
                     if(chunks.stream().anyMatch(c->!level.areEntitiesLoaded(c.toLong())||!level.isPositionEntityTicking(c.getMiddleBlockPosition(80))))return;
-                    cursor=0;if(phase.equals("fresh")){candidates();stage=2;}else{prepareReopened();stage=10;}return;
+                    if(phase.equals("reopen")){cursor=0;prepareReopened();stage=10;}
+                    else if(frozenScene.isEmpty()){cursor=0;candidates();stage=2;}
+                    else{selectScene();commission();stage=3;}return;
                 }
                 var cp=chunks.get(cursor);
                 if(pending==null){pending=provider.planLot(level,cp);return;}
@@ -216,10 +257,10 @@ public final class NativeRegionalFoodProof {
             }else if(stage==2){
                 if(cursor<candidates.size()&&attempts<MAX_ATTEMPTS){
                     var c=candidates.get(cursor++);attempts++;
-                    NativeParkingObservation.observe(level,c.getFirst(),c.getLast()).ifPresent(e->{if(parking.size()<16&&!parking.contains(e))parking.add(e);});
+                    physical(()->NativeParkingObservation.observe(level,c.getFirst(),c.getLast())).ifPresent(e->{if(parking.size()<16&&!parking.contains(e))parking.add(e);});
                     return;
                 }
-                selectScene();commission();stage=3;
+                allocateMeasuredScene();stage=1;
             }else if(stage==3){
                 var saved=FoodRuntime.data(server);var actual=saved.districts().stream().filter(d->d.id.equals(DISTRICT)).findFirst().orElseThrow();
                 if(!actual.commissioned)return;district=actual;
@@ -244,12 +285,12 @@ public final class NativeRegionalFoodProof {
                 observations.put("employee_paid_wages",city.business(store.id()).totalWages()-wageBefore);
                 checks.add("original_citylife_employee_materialized_and_paid_by_native_runtime");
                 savedOwners();
-                var result=NativeRegionalFoodFreight.enroll(server.createCommandSourceStack().withPermission(4),store.id(),warehouse.id(),origin.id(),destination.id(),1000);
+                var result=physical(()->NativeRegionalFoodFreight.enroll(server.createCommandSourceStack().withPermission(4),store.id(),warehouse.id(),origin.id(),destination.id(),1000));
                 require(result.ok(),"Original regional enrollment refused the actual scene: "+result.message());
                 checks.add("explicit_native_regional_enrollment");deplete(CityLifeState.Good.BREAD,8);stage=5;
             }else if(stage==5){
                 var manifest=FoodRuntime.data(server).economy().pendingCitySupply(store.id());if(manifest==null)return;
-                journey=new NativeRegionalFoodJourney(level,manifest,receiver,warehouse,origin,destination,store);stage=6;
+                journey=new NativeRegionalFoodJourney(level,manifest,receiver,warehouse,origin,destination,store,frozenScene);stage=6;
             }else if(stage==6){
                 journey.observe();
                 if(journey.complete()){
@@ -279,7 +320,7 @@ public final class NativeRegionalFoodProof {
             nativeLots.add(Map.of("id",lot.id(),"chunk",List.of(cp.x,cp.z),"type",lot.nativeType(),
                     "interior",lot.interior(),"road",lot.road(),"street_level",lot.streetLevel(),
                     "schematic",lot.schematic().orElse(""),"retail",lot.retail().map(r->r.scale()+":"+r.trade()).orElse("")));
-            if(provider.nativeStorefrontLot(lot))NativeStorefrontObservation.observe(level,cp.x,cp.z).ifPresent(e->{if(storefronts.size()<16)storefronts.add(e);});
+            if(provider.nativeStorefrontLot(lot))physical(()->NativeStorefrontObservation.observe(level,cp.x,cp.z)).ifPresent(e->{if(storefronts.size()<16)storefronts.add(e);});
             if(!provider.nativeParkingLot(lot))continue;
             for(int[] d:new int[][]{{-1,0},{1,0},{0,-1},{0,1}}){
                 var road=new ChunkPos(cp.x+d[0],cp.z+d[1]);
@@ -305,9 +346,14 @@ public final class NativeRegionalFoodProof {
             if(index<variants.size())ordered.add(variants.get(index));
         return ordered;
     }
-    private void selectScene(){
-        int checked=0;var ordered=balancedParking();
-        var preflights=new HashMap<BlockPos,FoodDistrictBuilder.Approval>();
+    /** Charge every physical probe before adding the actual full-plan and
+     * pedestrian search union. The ledger is append-only and frozen here,
+     * before a Food queue, employed receiver or regional route can move. */
+    private void allocateMeasuredScene(){
+        int checked=0,roadRejected=0,lastMileRejected=0,protectedRejected=0;
+        var ordered=balancedParking();var required=new LinkedHashSet<>(physicalProbes);
+        var proposals=new HashMap<BlockPos,FoodSavedData.District>();
+        var accepted=new ArrayList<Map<String,Object>>();var budgetRejected=new ArrayList<Map<String,Object>>();
         observations.put("original_observed_parking",parking);
         observations.put("original_observed_storefronts",storefronts.stream().map(s->Map.of("id",s.facilityId(),
                 "lot",s.lotId(),"entrance",coordinates(s.entrance()))).toList());
@@ -316,39 +362,85 @@ public final class NativeRegionalFoodProof {
             if(a.lotId().equals(b.lotId()))continue;
             if(checked>=MAX_ATTEMPTS)break pairs;
             observations.put("native_pair_checks",++checked);
-            var path=NativeRoadNavigation.discover(level,
+            var path=physical(()->NativeRoadNavigation.discover(level,
                     new com.huntersandgates.transport.RoadNetworkPlan.Point(a.berth().x(),a.berth().z()),
-                    new com.huntersandgates.transport.RoadNetworkPlan.Point(b.berth().x(),b.berth().z()),3).orElse(null);
-            if(path==null||path.distance()<24||path.distance()>128)continue;
+                    new com.huntersandgates.transport.RoadNetworkPlan.Point(b.berth().x(),b.berth().z()),3)).orElse(null);
+            required.addAll(physicalProbes);
+            require(required.size()<=MAX_CHUNKS,"Later native probes exhausted the retained scene and its admitted full-plan union");
+            if(path==null||path.distance()<24||path.distance()>128){roadRejected++;continue;}
+            require(physicalProbes.containsAll(NativeRegionalFoodScenePlanner.roadCoverage(path)),"Observed road columns escaped native query accounting");
             for(var shop:storefronts){
-                double last=shop.entrance().distSqr(new BlockPos(b.service().x(),(int)b.service().y(),b.service().z()));
-                if(last<=9||last>24*24)continue;
+                double last=shop.entrance().distSqr(new BlockPos(b.service().x(),(int)Math.floor(b.service().y()),b.service().z()));
+                if(last<=9||last>24*24){lastMileRejected++;continue;}
                 for(int raise:new int[]{1,2}){
-                    var proposed=new FoodSavedData.District(DISTRICT,level.dimension().location().toString(),
-                            new BlockPos(a.service().x()+22,(int)Math.floor(a.service().y())+raise,a.service().z()-21));
+                    var proposedOrigin=new BlockPos(a.service().x()+22,(int)Math.floor(a.service().y())+raise,a.service().z()-21);
+                    var proposed=proposals.computeIfAbsent(proposedOrigin,p->new FoodSavedData.District(DISTRICT,level.dimension().location().toString(),p));
+                    boolean protectedVolume=proposed.plan().placements().stream().anyMatch(p->a.footprint().contains(p.position().getX(),p.position().getZ())
+                            ||b.footprint().contains(p.position().getX(),p.position().getZ())||shop.footprint().contains(p.position().getX(),p.position().getZ()));
+                    if(protectedVolume){protectedRejected++;continue;}
                     var coverage=NativeRegionalFoodScenePlanner.guardCoverage(chunks,proposed.plan(),
                             new BlockPos(a.service().x(),(int)Math.floor(a.service().y()),a.service().z()),
                             new BlockPos(b.service().x(),(int)Math.floor(b.service().y()),b.service().z()),shop.entrance());
-                    if(!coverage.covered()){
-                        observations.put("last_rejected_walk_search_coverage",coverage.receipt());continue;
+                    var expanded=new LinkedHashSet<>(required);expanded.addAll(coverage.required());
+                    expanded.addAll(NativeRegionalFoodScenePlanner.roadSearchCoverage(path));
+                    if(expanded.size()>MAX_CHUNKS){
+                        if(budgetRejected.size()<MAX_ATTEMPTS)budgetRejected.add(Map.of("origin",coordinates(proposed.origin),
+                                "source_service",a.service(),"destination_service",b.service(),"doorway",coordinates(shop.entrance()),
+                                "retained_probe_and_case_union",expanded.size(),"coverage",coverage.receipt()));continue;
                     }
-                    var validation=preflights.get(proposed.origin);
-                    boolean first=validation==null;
-                    if(first){validation=FoodDistrictBuilder.preflight(level,proposed.plan());preflights.put(proposed.origin,validation);}
-                    if(!validation.allowed()){
-                        if(first&&placementFailures.size()<MAX_ATTEMPTS)placementFailures.add(Map.of("origin",coordinates(proposed.origin),"reason",validation.reason(),
-                                "obstruction",validation.obstruction()==null?List.of():coordinates(validation.obstruction())));continue;
-                    }
-                    boolean protectedVolume=proposed.plan().placements().stream().anyMatch(p->a.footprint().contains(p.position().getX(),p.position().getZ())
-                            ||b.footprint().contains(p.position().getX(),p.position().getZ())||shop.footprint().contains(p.position().getX(),p.position().getZ()));
-                    if(protectedVolume)continue;
-                    district=proposed;warehouse=district.plan().sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
-                    observations.put("native_walk_search_coverage",coverage.receipt());
-                    plan=NativeParkingCommissioning.draft(level,List.of(a,b));origin=plan.facility(a.facilityId()).orElseThrow();destination=plan.facility(b.facilityId()).orElseThrow();
-                    // Registration publishes this exact generated retail endpoint later.
-                    storefronts.clear();storefronts.add(shop);return;
+                    required.addAll(expanded);measuredScenes.add(new MeasuredScene(a,b,shop,proposed,path));
+                    if(accepted.size()<MAX_ATTEMPTS)accepted.add(Map.of("origin",coordinates(proposed.origin),"source_service",a.service(),
+                            "destination_service",b.service(),"doorway",coordinates(shop.entrance()),"road",path.references(),
+                            "last_mile_squared",last,"retained_probe_and_case_union",required.size(),"coverage",coverage.receipt()));
                 }
             }
+        }
+        observations.put("measured_scene_cases",accepted);observations.put("measured_scene_budget_rejections",budgetRejected);
+        observations.put("measured_scene_rejections",Map.of("road",roadRejected,"last_mile",lastMileRejected,"protected_native_footprint",protectedRejected));
+        require(physicalChunkQueries>0,"Original native physical chunk observation hook was not executed");
+        require(!measuredScenes.isEmpty(),"No actual native endpoint/road/door combination and complete Food/navigation union fits the retained144-chunk scene budget");
+        checks.add("native_endpoints_observed_before_scene_allocation");
+        probeChunks=List.copyOf(physicalProbes);
+        int necessary=required.size(),alreadyLoaded=chunks.size();
+        // Retain the existing exactly144 fixture gate. Spare declared chunks
+        // are selected now, not in response to a moving actor or a failed path.
+        for(int radius=0;required.size()<MAX_CHUNKS&&radius<=MAX_CHUNKS;radius++)
+            for(int z=preferredSource.z-radius;z<=preferredSource.z+radius&&required.size()<MAX_CHUNKS;z++)
+                for(int x=preferredSource.x-radius;x<=preferredSource.x+radius&&required.size()<MAX_CHUNKS;x++)
+                    if(Math.max(Math.abs(x-preferredSource.x),Math.abs(z-preferredSource.z))==radius)required.add(new ChunkPos(x,z));
+        var additions=new ArrayList<>(required);additions.removeAll(chunks);
+        additions.sort(Comparator.comparingInt((ChunkPos c)->c.z).thenComparingInt(c->c.x));chunks.addAll(additions);
+        frozenScene=Set.copyOf(chunks);cursor=alreadyLoaded;
+        require(chunks.size()==MAX_CHUNKS&&frozenScene.size()==MAX_CHUNKS&&frozenScene.containsAll(probeChunks),
+                "Physical scene allocation lost a charged probe or exceeded its original144 distinct chunks");
+        observations.put("scene_allocation",Map.of("probe_chunks",probeChunks.stream().map(c->List.of(c.x,c.z)).toList(),
+                "required_chunks_before_padding",necessary,"final_chunks",MAX_CHUNKS,"maximum_chunks",MAX_CHUNKS,
+                "measured_cases",measuredScenes.size(),"frozen_before_commission",true,"adaptive_loading_during_movement",false,
+                "body_search_radius",40,"target_search_radius",8,"query_observations",physicalChunkQueries));
+        checks.add("all_probe_chunks_retained_in_frozen_scene");
+    }
+    private void selectScene(){
+        var preflights=new HashMap<BlockPos,FoodDistrictBuilder.Approval>();
+        for(var measured:measuredScenes){
+            var a=measured.source();var b=measured.destination();var shop=measured.shop();var proposed=measured.district();
+            if(!physical(()->NativeParkingObservation.matches(level,a)&&NativeParkingObservation.matches(level,b)
+                    &&NativeStorefrontObservation.matches(level,shop)&&NativeRoadNavigation.restore(level,measured.road().references()).isPresent()))continue;
+            var coverage=NativeRegionalFoodScenePlanner.guardCoverage(chunks,proposed.plan(),
+                    new BlockPos(a.service().x(),(int)Math.floor(a.service().y()),a.service().z()),
+                    new BlockPos(b.service().x(),(int)Math.floor(b.service().y()),b.service().z()),shop.entrance());
+            require(coverage.covered()&&frozenScene.containsAll(NativeRegionalFoodScenePlanner.roadSearchCoverage(measured.road())),
+                    "The frozen regional scene omitted an admitted native search or normal Food placement");
+            var validation=preflights.get(proposed.origin);boolean first=validation==null;
+            if(first){validation=FoodDistrictBuilder.preflight(level,proposed.plan());preflights.put(proposed.origin,validation);}
+            if(!validation.allowed()){
+                if(first&&placementFailures.size()<MAX_ATTEMPTS)placementFailures.add(Map.of("origin",coordinates(proposed.origin),"reason",validation.reason(),
+                        "obstruction",validation.obstruction()==null?List.of():coordinates(validation.obstruction())));continue;
+            }
+            district=proposed;warehouse=district.plan().sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
+            observations.put("native_walk_search_coverage",coverage.receipt());
+            plan=NativeParkingCommissioning.draft(level,List.of(a,b));origin=plan.facility(a.facilityId()).orElseThrow();destination=plan.facility(b.facilityId()).orElseThrow();
+            // Registration publishes this exact generated retail endpoint later.
+            storefronts.clear();storefronts.add(shop);return;
         }
         throw new IllegalStateException("No complete normal Food district passed original preflight beside two actual native parking endpoints and a <=24-block storefront; "+placementFailures);
     }
@@ -358,9 +450,9 @@ public final class NativeRegionalFoodProof {
         server.getPlayerList().op(owner.player.getGameProfile());
         owner.setup(origin.servicePosition());
         var command=server.createCommandSourceStack().withPermission(4);
-        var result=NativeParkingCommissioning.commission(command,plan,plan.fingerprint());
+        var result=physical(()->NativeParkingCommissioning.commission(command,plan,plan.fingerprint()));
         require(result.ok(),"Actual native parking commission failed: "+result.message());
-        var retail=storefronts.getFirst();var registered=NativeStorefrontRegistration.register(command,retail.chunkX(),retail.chunkZ());
+        var retail=storefronts.getFirst();var registered=physical(()->NativeStorefrontRegistration.register(command,retail.chunkX(),retail.chunkZ()));
         require(registered.ok(),"Original native storefront registration failed: "+registered.message());
         plan=InfrastructureServer.planFor(level).orElseThrow();store=plan.facility(retail.facilityId()).orElseThrow();
         for(var facility:List.of(origin,destination,store)){
@@ -448,13 +540,17 @@ public final class NativeRegionalFoodProof {
     private boolean reopened(){
         require(level.getGameTime()-reopenedWaitStarted<=400,"Original native receiver was not republished within400 loaded ticks");
         var unfinished=prior.getAsJsonObject("unfinished_journey");
+        var originalDriver=level.getEntity(UUID.fromString(unfinished.get("courier").getAsString()));
+        var originalReceiver=CityLifeService.transitBody(level,receiver);
+        if(originalDriver instanceof net.minecraft.world.entity.Mob body)NativeRegionalFoodScenePlanner.requireLoadedWalk(level,frozenScene,body);
+        if(originalReceiver!=null)NativeRegionalFoodScenePlanner.requireLoadedWalk(level,frozenScene,originalReceiver);
         if(receiverPublication==null||CityLifeService.transitBody(level,receiver)==null
                 ||level.getEntity(UUID.fromString(unfinished.get("courier").getAsString()))==null
                 ||level.getEntity(UUID.fromString(unfinished.get("entity").getAsString()))==null)return false;
         require(receiverPublications==1,"Original receiver was published more than once during the loaded cold scene");
         receiverPublication.verify(prior.getAsJsonObject("closure").getAsJsonObject("receiver"),receiver);
         var manifest=FoodRuntime.data(server).economy().pendingCitySupply(store.id());require(manifest!=null,"Original reserved cargo disappeared during native reload");
-        journey=new NativeRegionalFoodJourney(level,manifest,receiver,warehouse,origin,destination,store,unfinished,receiverPublication.resume());
+        journey=new NativeRegionalFoodJourney(level,manifest,receiver,warehouse,origin,destination,store,frozenScene,unfinished,receiverPublication.resume());
         observations.put("original_receiver_publication",receiverPublication.receipt(level));receiverPublicationTransferred=true;
         checks.add("original_receiver_republished_at_saved_cell");
         require(JSON.toJsonTree(custody()).equals(prior.getAsJsonObject("closure").get("held")),

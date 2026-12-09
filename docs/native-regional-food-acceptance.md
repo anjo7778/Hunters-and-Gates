@@ -20,7 +20,9 @@ storefront lots within the existing 512-block native metadata search. At most
 64 source-side cases and 1,024 additional metadata lookups rank complete normal
 district footprints, preferring native nature lots over occupied lots. The
 report retains these scores and the selected scene. Metadata grants no
-construction or transport approval: exactly one 144-chunk scene is loaded,
+construction or transport approval. A small, declared physical endpoint and
+road probe is loaded first; every probed chunk remains charged to the same
+144-chunk ledger. The measured endpoints then determine the complete scene,
 and the unchanged original physical preflight remains mandatory. Source and
 destination pairs are visited diagonally so the fixed case budget reaches
 each source before additional variants of an earlier pair. No generated
@@ -33,13 +35,28 @@ preserved runs near `(0, 0, 0)` rejected the occupied coastal footprint; it does
 not reroll the seed, replace generated blocks or expand an acceptance limit.
 
 The same 144 chunks must also contain the original navigation search regions.
-Both short-walk adapters require 40 blocks around the current body and eight
-around its target; the body may remain up to 24 blocks from that target.
-Selection therefore reserves the resulting 64-block envelopes, plus the
-original district driver's route, and rejects a candidate whose exact observed
-service points and doorway do not fit. The report retains the required chunk
-bounds and coverage. This reallocates the fixed scene instead of relying on
-unrequested neighboring chunks.
+Both short-walk adapters require 40 blocks around the actual body and eight
+around its actual target; the external walk remains limited to 24 blocks.
+After observing the real service points, storefront doorway and native road,
+allocation includes the complete normal district and the original driver's
+waypoint corridors, plus the measured first and last mile. Their exact chunk
+union may be nonsquare. An unknown 24-block detour is not added to every side
+before any endpoint has been measured.
+
+Every initial probe remains in this union. A scoped read-only observation of
+original chunk queries also charges failed searches and already loaded neighbor
+chunks, including queries that return unavailable. Required chunks and deterministic
+spare chunks are added to the ledger until it contains exactly 144 distinct
+chunks, then the ledger is frozen before commissioning or delivery. A candidate
+whose retained union exceeds 144 is rejected. The observer checks the actual
+body, current native target and remaining native path against the frozen scene
+on each delivery tick; an uncovered path fails instead of requesting another
+chunk. The report records the charged probes, required union, frozen state and
+unchanged 40/8 radii. Native road footprint accounting uses only actually
+measured surface columns, without inventing longitudinal endpoint caps. The
+same frozen union also includes the original vehicle's four-block loaded-ahead
+search, and each carrier tick checks its actual body and original look-ahead
+target against that scene. The cold process reloads the same declared chunks.
 
 A read-only test observation records the original full-layout approval before
 bootstrap, while the original placement cursor is complete and all original

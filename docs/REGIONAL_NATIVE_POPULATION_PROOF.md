@@ -27,6 +27,13 @@ query timing, including failures. No forecast admits a property or employee.
 The fixture loads only its declared rectangle, capped at 196 chunks. Absence
 of a suitable native neighborhood fails qualification; it does not reclassify
 another lot, widen the 96-block commute radius or replace generated terrain.
+Metadata rejects a pair only when the minimum distance between its original
+inclusive 16-by-16 lot footprints exceeds 96 blocks. The former five-chunk
+center filter rejected original pairs whose centers were about 82 or 91 blocks
+apart. This conservative query correction admits no physical route: loaded
+original provider identities, same-city premises, complete furniture and the
+actual three-dimensional doorway distance must still pass independently.
+Reports retain both the metadata lower bounds and any actual observed doors.
 
 Declared fixture furniture consists of two complete beds, a lectern, a bell,
 and the three workshop stations, placed only in existing empty supported

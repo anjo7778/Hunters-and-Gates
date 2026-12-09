@@ -697,9 +697,17 @@ public final class MonarchAuthorityTrials {
     }
     @SubscribeEvent public static void tick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof LivingEntity actor) || actor instanceof ServerPlayer
-                || actor.level().isClientSide || actor.tickCount % 20 != 0) return;
+                || actor.level().isClientSide) return;
         var session = SESSIONS.get(actor);
-        if (session != null) { if (!live(session, false)) retire(actor); return; }
+        if (session != null) {
+            if(actor instanceof HunterEntity hunter&&com.huntersandgates.society.NativeSocietyMonarchAccess.withdrawingFromSolo(hunter)
+                    &&MonarchSoloTrials.active(hunter)&&live(session,false)){
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_SOLO_NATIVE_WITHDRAWAL holder={} health={}/{} native_intent=RETREAT",
+                        session.holder.key(),hunter.getHealth(),hunter.getMaxHealth());
+                abandon(hunter);return;
+            }
+            if(actor.tickCount%20==0&&!live(session,false))retire(actor);return;
+        }
         // Retain the existing slower attunement and recovery cadence outside combat.
         if (actor instanceof HunterEntity hunter && hunter.tickCount % 200 == 0)
             considerNpcAuthority(hunter, true);

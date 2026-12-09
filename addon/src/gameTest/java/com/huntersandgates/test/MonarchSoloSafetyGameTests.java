@@ -62,6 +62,7 @@ public final class MonarchSoloSafetyGameTests {
     private static void probe(GameTestHelper helper,boolean attack){
         var scene=new MonarchAuthorityAdmissionGameTests.Scene(helper);
         LivingEntity[] foreign={null};boolean[] finished={false};
+        var ownedChunks=new java.util.HashSet<net.minecraft.world.level.ChunkPos>();
         boolean[] verified={false};
         var observedFailure=new java.util.concurrent.atomic.AtomicReference<Throwable>();
         var observer=new java.util.concurrent.atomic.AtomicReference<java.util.function.Consumer<net.neoforged.neoforge.event.tick.ServerTickEvent.Post>>();
@@ -69,6 +70,8 @@ public final class MonarchSoloSafetyGameTests {
             if(finished[0])return;finished[0]=true;
             PvpBatchFixture.cleanupAll(()->{if(observer.get()!=null)net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observer.get());},
                     ()->{if(foreign[0]!=null)foreign[0].discard();},
+                    ()->{var realm=scene.fixture.player.server.getLevel(MonarchSoloTrials.DIMENSION);
+                        if(realm!=null)for(var chunk:ownedChunks)realm.setChunkForced(chunk.x,chunk.z,false);},
                     ()->MonarchAuthorityTrials.abandon(scene.fixture.player),scene::close);
         };
         PvpBatchFixture.observe(helper,false,cleanup);
@@ -84,6 +87,14 @@ public final class MonarchSoloSafetyGameTests {
             String message=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
             helper.assertTrue(MonarchSoloTrials.active(actor),"Original survival player enters its actual private trial: "+message);
             var realm=actor.serverLevel();var saved=MonarchSoloTrialSavedData.get(actor.server);
+            // Retain our injected entity until its exact cleanup runs. The
+            // production room releases its own tickets before this observer
+            // completes, which can otherwise save an unloaded outsider that
+            // later poisons a reused room in the full native suite.
+            var chunk=new net.minecraft.world.level.ChunkPos(actor.blockPosition());
+            if(!realm.getForcedChunks().contains(chunk.toLong())){
+                realm.setChunkForced(chunk.x,chunk.z,true);ownedChunks.add(chunk);
+            }
             var visit=saved.state().active(scene.holder()).orElseThrow();
             var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(realm).getInstance(visit.instance()).orElseThrow();
             var originals=java.util.Set.copyOf(instance.encounter("vanguard").orElseThrow().trackedMobs());

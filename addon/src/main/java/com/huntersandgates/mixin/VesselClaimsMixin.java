@@ -22,4 +22,12 @@ abstract class VesselClaimsMixin implements NativeVesselClaimView {
     @Override public boolean hg$hasAnyClaim(UUID owner) {
         return claims.values().stream().anyMatch(holders -> holders.contains(owner));
     }
+    @Override public java.util.Set<UUID> hg$claimHolders(String key) {
+        var holders=claims.get(key);
+        return holders==null?java.util.Set.of():java.util.Set.copyOf(holders);
+    }
+    @Override public java.util.Set<String> hg$claimKeys(UUID owner) {
+        return claims.entrySet().stream().filter(entry->entry.getValue().contains(owner))
+                .map(Map.Entry::getKey).collect(java.util.stream.Collectors.toUnmodifiableSet());
+    }
 }

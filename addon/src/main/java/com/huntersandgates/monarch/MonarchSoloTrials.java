@@ -83,6 +83,23 @@ public final class MonarchSoloTrials {
         return data.healthy()&&visit!=null&&visit.holder().equals(holder)&&visit.monarch().equals(monarch)&&visit.stage()==stage
                 &&visit.victory()&&(visit.status()==Status.RETURNING||visit.status()==Status.CLOSED);
     }
+    /** Native chunk/entity visibility settles on ordinary server ticks.
+     * Warm only the available private room with expiring vanilla portal
+     * tickets before transferring an NPC; never accept an unregistered body. */
+    public static boolean prepareAvailableRoom(MinecraftServer server){
+        if(server==null||!server.isSameThread())return false;
+        var level=server.getLevel(DIMENSION);var data=MonarchSoloTrialSavedData.get(server);
+        if(level==null||!data.healthy())return false;
+        int slot=data.state().availableSlot();if(slot<0)return false;
+        int origin=MonarchSoloTrialLayout.origin(slot);boolean ready=true;
+        for(int x=origin>>4;x<=(origin+31)>>4;x++)for(int z=0;z<=1;z++){
+            var chunk=new ChunkPos(x,z);var position=chunk.getMiddleBlockPosition(81);
+            level.getChunkSource().addRegionTicket(TicketType.PORTAL,chunk,2,position);
+            level.getChunkAt(position);
+            ready&=level.isPositionEntityTicking(position)&&level.areEntitiesLoaded(chunk.toLong());
+        }
+        return ready;
+    }
     public static String enter(LivingEntity actor,Stage stage){
         String denied=MonarchAuthorityTrials.entryBlocker(actor,stage);if(!denied.isEmpty())return denied;
         var server=actor.getServer();var level=server.getLevel(DIMENSION);var data=MonarchSoloTrialSavedData.get(server);
@@ -97,6 +114,8 @@ public final class MonarchSoloTrials {
         if(actor.getPersistentData().hasUUID("hs_party_owner"))return "Leave your ordinary raid party before beginning your personal trial.";
         if(actor.getPersistentData().getBoolean("hs_active_gate_entered")||!actor.getPersistentData().getString("slr_dungeon_instance").isBlank())
             return "Finish or leave your current dungeon journey before beginning your personal trial.";
+        if(actor instanceof HunterEntity&&!prepareAvailableRoom(server))
+            return "Your solo trial chamber is preparing. Try again in a moment.";
         var home=new ReturnPoint(actor.level().dimension().location().toString(),actor.getX(),actor.getY(),actor.getZ(),actor.getYRot(),actor.getXRot());
         var visit=new Visit(UUID.randomUUID(),holder,MonarchNativeAccess.identity(actor).orElseThrow(),stage,actor.getUUID(),slot,home,
                 server.overworld().getGameTime(),Status.PREPARING,false);

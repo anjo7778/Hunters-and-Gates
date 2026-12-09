@@ -30,6 +30,47 @@ public final class NativeSocietyMonarchSoloGameTests {
                 new TestFunction("monarch_solo_paid_void","samevoidnpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameVoidNpcEarnsBothStagesAlone)
         );
     }
+    @GameTest(template="empty",batch="monarch_solo_native_withdrawal",timeoutTicks=160)
+    public static void woundedOriginalNpcFollowsNativeRetreatWithoutAwardOrResourceReset(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"shadow",false,"withdrawal_control");
+        PvpBatchFixture.observe(helper,false,probe::close);
+        int[] phase={0};float[] wound={0};int[] charges={0};
+        var originalVisit=MonarchSoloTrialSavedData.get(probe.server).state().active(probe.holder).orElseThrow();
+        helper.onEachTick(()->{
+            if(probe.closed)return;
+            try{
+                if(phase[0]==0){
+                    var actor=probe.actor;var target=actor.getTarget();if(target==null)return;
+                    // Explicit injury for a negative lifecycle control only;
+                    // no later-stage Authority fact or successful trial is supplied.
+                    actor.setHealth(actor.getMaxHealth()*.1f);wound[0]=actor.getHealth();
+                    // A lone frontline Hunter's native retreat policy also
+                    // requires exhaustion. This setup only worsens resources.
+                    probe.profile().combatFatigue=80;
+                    actor.getPersistentData().putInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE,80);
+                    charges[0]=probe.originalRecoveryCharges();
+                    // The original native movement owner chooses the intent.
+                    // This does not write a tag, force a random roll or mark a fact.
+                    com.nexshey.huntersociety.combat.HunterCombatMovementManager.begin(actor);
+                    com.nexshey.huntersociety.combat.HunterCombatMovementManager.tick(actor);
+                    helper.assertTrue(NativeSocietyMonarchAccess.withdrawingFromSolo(actor),
+                            "A critically wounded original candidate has a fresh authentic native retreat decision: "+actor.getPersistentData());
+                    phase[0]=1;return;
+                }
+                var visit=MonarchSoloTrialSavedData.get(probe.server).state().visits().get(originalVisit.instance());
+                if(visit.status()!=MonarchSoloTrialState.Status.CLOSED)return;
+                var returned=helper.getLevel().getEntity(probe.body);
+                helper.assertTrue(returned instanceof HunterEntity&&returned.isAlive(),"The same original living body actually returns after choosing withdrawal");
+                probe.actor=(HunterEntity)returned;
+                helper.assertTrue(!visit.victory()&&!MonarchAuthorityTrials.observing(probe.actor)
+                        &&!MonarchAuthorityTrials.partialQualified(probe.actor)&&!MonarchAuthorityTrials.completeQualified(probe.actor)
+                        &&probe.actor.getHealth()<=wound[0]+1&&probe.originalRecoveryCharges()<=charges[0]
+                        &&!MonarchDisclosure.displayed(probe.server,probe.holder,"shadow"),
+                        "Withdrawal retains wounds and finite owned charges without awarding or revealing Authority");
+                probe.close();helper.succeed();
+            }catch(Throwable failure){probe.close();throw failure;}
+        });
+    }
     @GameTest(template="empty",batch="monarch_solo_recovery_gear",timeoutTicks=6000)
     public static void attunedNpcSpendsOnlyOriginalRecoveryChargesBeforeAnotherPermittedTrial(GameTestHelper helper){
         var probe=new SoloProbe(helper,"judgment",false,"owned_recovery_control");
@@ -374,9 +415,10 @@ public final class NativeSocietyMonarchSoloGameTests {
                         com.huntersandgates.society.commerce.CommerceState.class,com.nexshey.huntersociety.data.SocietyHunterProfile.class,
                         com.huntersandgates.society.commerce.CommerceState.Lot.class,long.class);maintain.setAccessible(true);
                 for(var id:initialGear){var lot=lots.get(id);var stack=net.minecraft.world.item.ItemStack.parseOptional(server.registryAccess(),lot.stack);
-                    if(stack.getItem() instanceof net.minecraft.world.item.ArmorItem)
+                    if(stack.getItem() instanceof net.minecraft.world.item.ArmorItem armor)
                         helper.assertTrue(Boolean.TRUE.equals(maintain.invoke(null,server,saved,commerce,profile(),lot,0L)),
-                                "The original native owned-armor service equips the actual earlier S-rank item");
+                                "The original native owned-armor service equips the actual earlier S-rank item: slot="+armor.getEquipmentSlot()
+                                +" original="+actor.getItemBySlot(armor.getEquipmentSlot())+" registered="+(((net.minecraft.server.level.ServerLevel)actor.level()).getEntity(actor.getUUID())==actor));
                 }
                 saved.setDirty();
             }catch(ReflectiveOperationException error){throw new AssertionError("Cannot prepare original finite expedition items",error);}
@@ -475,6 +517,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                         com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERED holder={} health={}/{} fatigue={} combat_ticks={} recovery_ticks={} original_regeneration_charges={}",
                                 holder.key(),actor.getHealth(),actor.getMaxHealth(),profile.combatFatigue,combatTicks,recoveryTicks,originalRecoveryCharges());
                         var requested=progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE;
+                        if(!MonarchSoloTrials.prepareAvailableRoom(server))return;
                         String result=MonarchAuthorityTrials.begin(actor,requested);
                         var realm=server.getLevel(MonarchSoloTrials.DIMENSION);if(realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
                         helper.assertTrue(MonarchAuthorityTrials.observing(actor),"The naturally recovered original character chooses its own fresh trial: "+result);
@@ -494,7 +537,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                             actor.getBoundingBox().inflate(48),enemy->enemy.isAlive()&&personal.id().toString().equals(enemy.getPersistentData().getString(
                                 net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.INSTANCE_TAG))).isEmpty(),
                             "The original guardian opens only after all four original vanguard enemies die");
-                if(java.util.Set.of("creation","evolution","judgment","iron_body").contains(monarch)&&(helper.getTick()-started)%100==0)
+                if(java.util.Set.of("creation","evolution","judgment","iron_body","shadow").contains(monarch)&&(helper.getTick()-started)%100==0)
                     com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_CAST_READINESS monarch={} elapsed={} {}",monarch,helper.getTick()-started,readiness());
                 if(monarch.equals("void")&&(helper.getTick()-started)%20==0){
                     var tag=actor.getPersistentData();var current=actor.getTarget();

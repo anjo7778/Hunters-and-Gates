@@ -93,6 +93,7 @@ public final class NativeSocietyMonarchCombatGameTests {
         long nativeSkillsBefore;
         boolean listening;
         boolean closed;
+        boolean outside;
 
         WinterInterruption(GameTestHelper helper) { this.helper = helper; }
 
@@ -119,6 +120,17 @@ public final class NativeSocietyMonarchCombatGameTests {
                     }
                 }
                 moveTarget(fixture.hunter.position().add(0, 0, 6), "initial inside");
+                // This is a controlled exposure test, not a pursuit test.
+                // Native movement may move the caster between pulses. Keep
+                // the real target at the specified physical distance on
+                // every native tick, including the deliberately brief exit.
+                helper.onEachTick(() -> { if (!closed) guard(() -> {
+                    var point=fixture.hunter.position().add(0,0,outside?16:6);
+                    helper.assertTrue(helper.getBounds().contains(point),
+                            "The controlled exposure target remains within its reserved native arena");
+                    fixture.target.setDeltaMovement(Vec3.ZERO);
+                    fixture.target.teleportTo(point.x,point.y,point.z);
+                }); });
                 NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, observe);
                 listening = true;
                 int before = fixture.fatigue();
@@ -151,6 +163,7 @@ public final class NativeSocietyMonarchCombatGameTests {
                 } else if (damage.size() == 3) {
                     later(5, () -> {
                         helper.assertTrue(damage.size() == 3, "The hostile leaves strictly between the third and fourth winter pulses: " + diagnostic());
+                        outside=true;
                         moveTarget(fixture.hunter.position().add(0, 0, 16), "leave live winter");
                         helper.assertTrue(fixture.target.distanceToSqr(fixture.hunter) > 49,
                                 "The actual teleport places the hostile beyond the live seven-block field: " + diagnostic());
@@ -161,6 +174,7 @@ public final class NativeSocietyMonarchCombatGameTests {
                         helper.assertTrue(fixture.target.distanceToSqr(fixture.hunter) > 49,
                                 "The hostile remains outside the live seven-block radius on each observed server tick: " + diagnostic());
                         if (delay == 8) {
+                            outside=false;
                             moveTarget(fixture.hunter.position().add(0, 0, 6), "return live winter");
                             helper.assertTrue(fixture.target.distanceToSqr(fixture.hunter) <= 49
                                             && PowerCombat.hasLoadedLineOfSight(fixture.hunter, fixture.target),

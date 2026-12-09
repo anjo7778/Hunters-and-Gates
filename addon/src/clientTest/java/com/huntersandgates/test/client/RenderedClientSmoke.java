@@ -4507,7 +4507,10 @@ public final class RenderedClientSmoke {
         inTick = true;
         try {
             tick++;
-            if (System.nanoTime() - totalStart > 1_200_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded twenty minutes");
+            // The complete gallery includes an unchanged 12,000-tick native
+            // regeneration wait (ten minutes), plus thousands of UI/render
+            // checks. Keep each step's two-minute deadline independent.
+            if (System.nanoTime() - totalStart > 1_800_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded thirty minutes");
             if (creating && mc.screen instanceof ConfirmScreen screen
                     && (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
                     || screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {

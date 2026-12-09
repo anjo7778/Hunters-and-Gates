@@ -40,7 +40,15 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
                 .withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD,false,0)));
         helper.getLevel().setBlock(actor.blockPosition().below(),Blocks.STONE.defaultBlockState(),3);
         MonarchAuthorityRuntimeFixture.attuned(helper,actor);fixture.target.discard();actor.setTarget(null);
+        helper.onEachTick(()->{
         String message=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
+        if(!MonarchAuthorityTrials.observing(actor)){
+            helper.assertTrue(helper.getTick()<100&&actor.level()==helper.getLevel()
+                    &&MonarchSoloTrialSavedData.get(server).state().active(com.huntersandgates.policy.PowerHolder.nativeHunter(
+                        ((com.nexshey.huntersociety.data.SocietyHunterProfile)fixture.profile).hunterId)).isEmpty(),
+                    "Native chamber warm-up keeps the original body at home without reserving or awarding a trial: "+message);
+            return;
+        }
         var realm=server.getLevel(MonarchSoloTrials.DIMENSION);
         helper.assertTrue(realm!=null&&realm.getEntity(body) instanceof HunterEntity,"Original body enters before interruption: "+message);
         var moved=(HunterEntity)realm.getEntity(body);var holder=MonarchDisclosure.holder(moved);
@@ -59,6 +67,7 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
         // Deliberately bypass shutdown listeners only in this opt-in disposable diagnostic.
         // This phase is never reported as a passed GameTest or a graceful return.
         Runtime.getRuntime().halt(64);
+        });
     }
     private static void verify(GameTestHelper helper){
         isolated(helper);var server=helper.getLevel().getServer();final JsonObject original;
@@ -95,6 +104,7 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
                     helper.assertTrue(MonarchDisclosure.displayed(server,holder,"evolution"),
                             "The same original character's voluntary reveal survives an actual process restart");
                     if(returned[0]<0)returned[0]=helper.getTick();if(helper.getTick()-returned[0]<20)return;
+                    if(!MonarchSoloTrials.prepareAvailableRoom(server))return;
                     String message=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
                     var realm=server.getLevel(MonarchSoloTrials.DIMENSION);var moved=(HunterEntity)realm.getEntity(body);
                     helper.assertTrue(moved!=null&&MonarchSoloTrials.active(moved),"The same recovered character can open a distinct real trial: "+message);

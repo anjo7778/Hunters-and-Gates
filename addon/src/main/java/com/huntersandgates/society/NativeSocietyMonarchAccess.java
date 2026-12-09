@@ -75,6 +75,53 @@ public final class NativeSocietyMonarchAccess {
                 &&hunter.getTarget()==null&&hunter.getHealth()>=hunter.getMaxHealth()*.9f
                 &&!hunter.getPersistentData().hasUUID("hs_party_owner")&&com.huntersandgates.society.SocietyPowerAccess.eligible(hunter);
     }
+    /** Respect the original combat owner's fresh retreat decision when a
+     * wounded candidate can choose to abandon its own personal trial. */
+    public static boolean withdrawingFromSolo(HunterEntity hunter){
+        if(hunter==null||!hunter.isAlive()||hunter.isRemoved()
+                ||hunter.getHealth()>hunter.getMaxHealth()*.35f||hunter.getTarget()==null)return false;
+        var profile=profile(hunter);if(profile==null||!soloHeld(profile))return false;
+        var tag=hunter.getPersistentData();
+        return tag.getString(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT)
+                    .equals(com.nexshey.huntersociety.combat.HunterCombatMovementManager.Intent.RETREAT.name())
+                &&tag.getString(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_TARGET_ID)
+                    .equals(hunter.getTarget().getUUID().toString())
+                &&tag.contains(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT_UNTIL,Tag.TAG_LONG)
+                &&tag.getLong(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT_UNTIL)>hunter.level().getGameTime();
+    }
+    /** Free only an authenticated, permanently DEAD NPC's exact original
+     * native slot. Historical records stay with that NPC; no identity, army,
+     * Authority, resources or disclosure is copied to another character. */
+    public static void releasePermanentlyDeadClaims(MinecraftServer server){
+        var saved=cachedOwner(server);if(saved==null)return;
+        var claims=VesselClaimSavedData.get(server.overworld());
+        if(!((Object)claims instanceof NativeVesselClaimView view))return;
+        var eligible=new java.util.LinkedHashMap<UUID,String>();
+        for(var definition:MonarchRoster.definitions()){
+            var key=MonarchNativeAccess.claimKey(definition).orElse(null);if(key==null)continue;
+            for(var id:view.hg$claimHolders(key)){
+                var profile=saved.getHunterProfile(id);
+                if(profile==null||!id.equals(profile.hunterId)||owner(server,profile)!=saved||profile.status!=HunterLifeStatus.DEAD
+                        ||server.getPlayerList().getPlayer(id)!=null||!view.hg$claimKeys(id).equals(java.util.Set.of(key)))continue;
+                var state=candidate(server,profile).orElse(null);
+                if(state!=null&&state.hunterId().equals(id)&&state.monarchId().equals(definition.id())
+                        &&state.stage()==NativeMonarchState.Stage.SOVEREIGN)eligible.put(id,key);
+            }
+        }
+        if(eligible.isEmpty())return;
+        // Persist the native permanent-death owner before reopening its slot.
+        // A crash before release leaves the old claim for a later reconciliation.
+        saved.setDirty();server.overworld().getDataStorage().save();
+        for(var entry:eligible.entrySet()){
+            var profile=saved.getHunterProfile(entry.getKey());
+            if(profile==null||profile.status!=HunterLifeStatus.DEAD
+                    ||!view.hg$claimKeys(entry.getKey()).equals(java.util.Set.of(entry.getValue())))continue;
+            claims.release(entry.getKey());
+            LogUtils.getLogger().info("HG_MONARCH_NPC_SLOT_REOPENED holder={} native_claim={} permanent_death=true",
+                    entry.getKey(),entry.getValue());
+        }
+        server.overworld().getDataStorage().save();
+    }
     /** Preparation preference only: an authenticated attuned candidate may
      * spend its own existing recovery gear before another permitted trial.
      * Item ownership, finite charges, cooldowns and actual healing stay with

@@ -414,7 +414,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 originalEntryChunks.add(body.chunkPosition().toLong());
                 body.setInvulnerable(true); // Controlled helper survival, never boss state or damage.
             }
-            helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking");
+            var admittedProfiles=originalHelpers.entrySet().stream().map(entry->java.util.Map.of(
+                    "profile",entry.getValue().profile().hunterId.toString(),"body",entry.getKey().getStringUUID(),
+                    "native_class",entry.getValue().profile().hunterClass,
+                    "canonical_saved_owner",civic.data.getHunterProfile(entry.getValue().profile().hunterId)==entry.getValue().profile())).toList();
+            try{Files.writeString(Path.of("npc-original-admission-roster.json"),new GsonBuilder().setPrettyPrinting().create().toJson(admittedProfiles));}
+            catch(java.io.IOException failure){throw new IllegalStateException("Could not retain the actual native admission roster",failure);}
+            helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking: admitted_profiles="
+                    +originalHelpers.values().stream().map(value->value.profile().hunterId.toString()).sorted().toList());
             helper.assertTrue(originalEntryChunks.size()<=4,"The native radius-bounded helper entry occupies at most four pinned chunks");
             for(var body:nativeHelpers)if(body!=raidBody)body.setNoAi(true);
             companionsPausedForBoss=nativeHelpers.stream().filter(body->body!=raidBody).allMatch(HunterEntity::isNoAi);

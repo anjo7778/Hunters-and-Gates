@@ -165,7 +165,19 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override String runProperty() { return PROPERTY; }
         @Override String runDirectory() { return "gametest-monarch-npc-trial-prefix"; }
         @Override Path evidenceFile() { return EVIDENCE; }
-        @Override boolean desiredFinder(SocietyHunterProfile profile) { return profile == chosen; }
+        @Override boolean desiredFinder(SocietyHunterProfile profile) {
+            if(chosen==null||!profile.hunterId.equals(chosen.hunterId))return false;
+            helper.assertTrue(civic.data.getHunterProfile(profile.hunterId)==profile,
+                    "The original holder UUID resolves only to its current canonical saved profile");
+            if(profile!=chosen){
+                var carrier=(NativeGrowthCarrier)(Object)profile;
+                helper.assertTrue(carrier.hg$getPowers()!=null&&carrier.hg$getMonarch()!=null
+                                &&carrier.hg$getMonarch().monarchId().equals(trialIdentity()),
+                        "Canonical profile rebinding preserves the actual saved power and Monarch identity");
+                chosen=profile;
+            }
+            return true;
+        }
         String trialIdentity() { return "plague"; }
         String trialFamily() { return "poison"; }
         @Override SocietyHunterProfile prerequisiteProfile(int index){

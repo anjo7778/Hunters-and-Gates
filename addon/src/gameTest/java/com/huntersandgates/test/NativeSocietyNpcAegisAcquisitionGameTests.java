@@ -1580,22 +1580,24 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 ordinaryMeleeRefused=true;countFightDisposition("initial_refusal_exercised");return;
             }
             // Keep this controlled fight in its original room. Native defense
-            // may retain a real original hostile already inside that room while
-            // the shield is closed. Following a hallway target instead can pull
-            // the boss far enough to raise its next real altar beyond the room.
+            // may retain a real original hostile while it actually overlaps the
+            // entrant, matching the unchanged defense guard below. Continuing
+            // to follow it after that overlap ends can pull the boss far enough
+            // to raise its next real altar beyond the original room.
             // The original player room/reach/ray predicates still decide access.
             boolean roomDefense=false;
             if(!DivineAltars.isOpen(god)&&raidBody.getTarget()!=null&&raidBody.getTarget()!=boss){
                 var facts=entrantTarget(raidBody.getTarget(),true).facts();roomDefense=true;
                 for(String key:List.of("pre_boss_altar_defense","nonboss","current_finder_target","alive","exact_loaded",
-                        "entity_ticking","same_lair","native_hostile","instance_matches","origin_encounter_present","origin_marker_unique"))
+                        "entity_ticking","same_lair","overlaps_original_player","native_hostile","instance_matches","origin_encounter_present","origin_marker_unique"))
                     roomDefense&=Boolean.TRUE.equals(facts.get(key));
             }
             if(!roomDefense&&raidBody.getTarget()!=boss){
                 var prior=raidBody.getTarget();
-                if(++nativeTargetSelections<=8)LogUtils.getLogger().info("HG_NPC_NATIVE_TARGET_SELECTION selection={} game_time={} helper={} previous_target={} previous_type={} previous_position={} original_boss={} boss_position={} altar_open={}",
+                if(++nativeTargetSelections<=8)LogUtils.getLogger().info("HG_NPC_NATIVE_TARGET_SELECTION selection={} game_time={} helper={} previous_target={} previous_type={} previous_position={} original_boss={} boss_position={} altar_open={} previous_overlaps_entrant={}",
                     nativeTargetSelections,now,raidBody.position(),prior==null?"none":prior.getStringUUID(),
-                    prior==null?"none":prior.getType().toString(),prior==null?"none":prior.position(),boss.getStringUUID(),boss.position(),DivineAltars.isOpen(god));
+                    prior==null?"none":prior.getType().toString(),prior==null?"none":prior.position(),boss.getStringUUID(),boss.position(),DivineAltars.isOpen(god),
+                    prior!=null&&prior.getBoundingBox().intersects(hunter.player.getBoundingBox()));
                 raidBody.setTarget(boss);
                 helper.assertTrue(raidBody.getTarget()==boss,"The native target API retains the actual original admitted opponent for this controlled helper");
             }

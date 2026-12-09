@@ -153,6 +153,32 @@ public final class NativeSocietyDevelopmentWriteGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH+"_death_floor",timeoutTicks=160)
+    public static void declaredBuilderDeathStanceRequiresItsCompleteOriginalNativeFloor(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,true)){
+            var feet=f.body.blockPosition();
+            h.assertTrue(originalDropFloor(f.level,f.target,feet),"The declared initial endpoint has original native support for the unchanged drop area");
+            var edge=feet.below().offset(4,0,4);var original=f.level.getBlockState(edge);
+            try{
+                f.level.setBlock(edge,Blocks.AIR.defaultBlockState(),18);
+                h.assertTrue(!originalDropFloor(f.level,f.target,feet),"An actual hole within that original support area cannot qualify the death endpoint");
+            }finally{f.level.setBlock(edge,original,18);}
+            h.assertTrue(originalDropFloor(f.level,f.target,feet)&&f.cargo()==1&&f.unchangedPayment(),"Restoring original native support neither changes carried material nor funds or construction progress");
+        }h.succeed();
+    }
+    /** Setup admission only: actual original floor over the unchanged native
+     * item count box. No extra block, frozen drop, movement or larger area. */
+    private static boolean originalDropFloor(net.minecraft.server.level.ServerLevel level,InfrastructurePlan.Facility target,BlockPos feet){
+        if(feet.getY()!=target.groundY()+1)return false;
+        for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++){
+            var pos=feet.below().offset(dx,0,dz);
+            if(!target.footprint().contains(pos.getX(),pos.getZ()))return false;
+            var expected=ModernFacilityTemplates.block(target,pos.getX(),pos.getY(),pos.getZ());var actual=level.getBlockState(pos);
+            if(expected==null||!actual.equals(expected)||!actual.isFaceSturdy(level,pos,net.minecraft.core.Direction.UP))return false;
+        }
+        return true;
+    }
+
     private static final class Fixture implements AutoCloseable {
         final NativeSocietyCityLifeGameTests.Fixture original;
         final net.minecraft.server.level.ServerLevel level;
@@ -170,7 +196,9 @@ public final class NativeSocietyDevelopmentWriteGameTests {
         final long escrow,money,providerValue,workerGold,wages;
 
         Fixture(GameTestHelper h)throws Exception {this(h,Items.IRON_DOOR);}
-        Fixture(GameTestHelper h,net.minecraft.world.item.Item input)throws Exception {
+        Fixture(GameTestHelper h,boolean supportedDeathFloor)throws Exception {this(h,Items.IRON_DOOR,supportedDeathFloor);}
+        Fixture(GameTestHelper h,net.minecraft.world.item.Item input)throws Exception {this(h,input,false);}
+        Fixture(GameTestHelper h,net.minecraft.world.item.Item input,boolean supportedDeathFloor)throws Exception {
             original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             try {
                 state.density(0);
@@ -217,6 +245,7 @@ public final class NativeSocietyDevelopmentWriteGameTests {
                 boolean attended=false;var b=target.footprint();
                 for(int pz=b.minZ();pz<=b.maxZ()&&!attended;pz++)for(int px=b.minX();px<=b.maxX()&&!attended;px++) {
                     var feet=new BlockPos(px,target.groundY()+1,pz);if(!(boolean)safe.invoke(null,level,feet,body))continue;
+                    if(supportedDeathFloor&&!originalDropFloor(level,target,feet))continue;
                     body.setPos(Vec3.atBottomCenterOf(feet));
                     if(step.cells().stream().noneMatch(c->new AABB(c.position()).intersects(body.getBoundingBox()))&&(boolean)present.invoke(null,level,body,point))attended=true;
                 }

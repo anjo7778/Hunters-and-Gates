@@ -448,7 +448,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             sample.put("poisoned", target.hasEffect(net.minecraft.world.effect.MobEffects.POISON));
             var currentAttempt = attempt(); var colony = currentAttempt == null ? null : objective(currentAttempt, 0);
             sample.put("matches_colony_target", colony != null && colony.target().equals(target.getUUID()));
-            if (colony != null) sample.put("colony_deadline", colony.tick() + MonarchAuthorityProof.goals(attempt.monarch(), attempt.stage()).get(1).maximumGap());
+            if (colony != null) sample.put("colony_deadline", colony.tick() + MonarchAuthorityProof.goals(currentAttempt.monarch(), currentAttempt.stage()).get(1).maximumGap());
             return sample;
         }
         void closePlaguePulseObservers() {

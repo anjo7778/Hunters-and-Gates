@@ -97,6 +97,8 @@ final class NativeCitySupplyScheduler {
             var source=food.business(supplier);
             drivers=source.workers().stream().filter(w->w.role()==FoodEconomy.WorkerRole.DRIVER&&w.onDuty())
                     .map(FoodEconomy.WorkerView::id).filter(id->!FoodCollectionTeams.busy(saved,id)
+                            &&(!net.neoforged.fml.ModList.get().isLoaded("automobility")
+                                ||NativeRegionalFoodFreight.localDispatchAllowed(server,supplier,id))
                             &&FoodWorldActors.cityCourierAtDock(level,id,supplier,route.site().loadingDock(),route.destination())).collect(java.util.stream.Collectors.toSet());
         }
         // Existing cargo and a previous paid acknowledgement get their

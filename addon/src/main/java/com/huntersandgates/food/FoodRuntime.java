@@ -260,6 +260,14 @@ public final class FoodRuntime {
             else if(employee!=null&&employee.onDuty())target=site.workStation(role);
             // A courier with cargo is moved only by its shipment's route, never by its old work schedule.
             boolean carrying=saved.economy.shipments().stream().anyMatch(s->s.courier().equals(c.id()));
+            // A completed parcel leaves the original source as targetBusiness.
+            // On-duty regional supplier drivers return to their actual dock,
+            // not the counter selected by the generic targetBusiness branch.
+            if(!carrying&&employee!=null&&employee.onDuty()&&employee.role()==FoodEconomy.WorkerRole.DRIVER
+                    &&site.id().equals(c.targetBusiness())
+                    &&(c.activity()==FoodEconomy.Activity.IDLE||c.activity()==FoodEconomy.Activity.WORKING)
+                    &&saved.economy.regionalRoutes().stream().anyMatch(r->r.supplier().equals(site.id())))
+                target=site.workStation(role);
             if(!carrying&&!FoodCollectionTeams.busy(saved,c.id()))moveWorkerToStation(saved,level,c.id(),employee,site,target);
         }
         ACTOR_CURSOR.put(server,cursor);
@@ -285,6 +293,10 @@ public final class FoodRuntime {
                     ||citizen.activity()==FoodEconomy.Activity.SHOPPING)return false;
             if(!anyLoaded(level,s)&&level.getEntity(worker.id())==null)return true;
             return moveWorkerToStation(saved,level,worker.id(),worker,s,s.workStation(worker.role().name()))==FoodWorldActors.Status.ARRIVED;
+        }
+        @Override public boolean canDispatchLocal(FoodEconomy.WorkerView worker){
+            return !ModList.get().isLoaded("hunter_society")||!ModList.get().isLoaded("automobility")
+                    ||NativeRegionalFoodFreight.localDispatchAllowed(server,worker.businessId(),worker.id());
         }
         public boolean requiresPhysicalDelivery(FoodEconomy.ShipmentView shipment){
             var level=level(server,shipment.source().dimension());if(level==null)return true;

@@ -88,6 +88,9 @@ public final class FoodEconomy {
         boolean deliveryArrived(ShipmentView shipment);
         boolean customerPresent(UUID customer, String businessId);
         default boolean canWork(WorkerView worker) { return true; }
+        /** A bounded scheduler may defer only NEW ordinary parcel admission.
+         * Existing shipments, attendance, meals and pay retain their own gates. */
+        default boolean canDispatchLocal(WorkerView worker) { return true; }
         default boolean pickupAllowed(ShipmentView shipment) { return true; }
         // An ordinary or unloaded gate can never grant an external city arrival.
         // The combined native owner must authenticate both exact endpoints.
@@ -502,6 +505,20 @@ public final class FoodEconomy {
         if(courier!=null&&courier.available){courier.activity=Activity.IDLE;courier.targetBusiness=source.id;}
     }
 
+    /** Preliminary read-only stock/funding signal for one dispatch opportunity.
+     * This deliberately does not claim an available driver, sequence or route. */
+    public boolean hasCitySupplyStock(String sourceId,String item,long maximumPayment){
+        return citySupplyStockAvailable(businesses.get(sourceId),item,1,maximumPayment);
+    }
+
+    private boolean citySupplyStockAvailable(Business source,String item,int quantity,long maximumPayment){
+        if(!citySupplier(source)||!source.open||!cityGood(item)||!itemAvailable(item)
+                ||quantity<1||quantity>8||maximumPayment<0
+                ||count(source.stock,item)-reserve(source,item)<quantity)return false;
+        long payment=(long)foods.get(item).wholesalePrice()*quantity;
+        return payment<=maximumPayment&&source.balance<=MAX_BALANCE-payment;
+    }
+
     /** Read-only exact offer; driverAllowed must be a side-effect-free
      * predicate of the original native driver's current eligibility.
      * No sequence, cargo, account or employee state changes here. */
@@ -519,9 +536,8 @@ public final class FoodEconomy {
                 ||!cityFood(item)&&pendingCityGoodsFrom(sourceId)!=null
                 ||regionalTerminals.values().stream().anyMatch(r->r.manifest().destination().equals(destination)
                     ||!cityFood(item)&&!cityFood(r.manifest().commodity())&&r.manifest().source().equals(sourceId)))return null;
-        if(count(source.stock,item)-reserve(source,item)<quantity)return null;
+        if(!citySupplyStockAvailable(source,item,quantity,maxPayment))return null;
         long payment=(long)foods.get(item).wholesalePrice()*quantity;
-        if(payment>maxPayment||source.balance>MAX_BALANCE-payment)return null;
         long duration=Math.max(100,(long)(source.position.distance(position)*10));
         if(duration>1_000_000_000L)return null;
         Employment driver=source.workers.stream().filter(e->e.role==WorkerRole.DRIVER&&paid(e)
@@ -804,6 +820,7 @@ public final class FoodEconomy {
                 if(!gate.workAllowed(view(source)))continue;
                 Employment driver=source.workers.stream().filter(e->e.role==WorkerRole.DRIVER&&paid(e)
                         &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))
+                        &&gate.canDispatchLocal(new WorkerView(e.id,source.id,e.role,e.start,e.end,true))
                         &&gate.canWork(new WorkerView(e.id,source.id,e.role,e.start,e.end,true))).findFirst().orElse(null);
                 if(driver==null)continue;
                 remove(source.stock,item,qty);destination.balance-=cost;

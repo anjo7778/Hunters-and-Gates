@@ -197,7 +197,7 @@ public final class MonarchSoloTrials {
         return level.noCollision(actor,box)&&!level.containsAnyLiquid(box)&&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);
     }
     private static void recover(MinecraftServer server,Visit visit,LivingEntity actor){
-        if(visit==null||actor==null||!actor.isAlive()||actor.isRemoved())return;
+        if(visit==null||actor==null||!actor.getUUID().equals(visit.body()))return;
         var data=MonarchSoloTrialSavedData.get(server);var state=data.state();visit=state.visits().get(visit.instance());
         if(visit==null||visit.status()==Status.CLOSED)return;
         if(visit.status()!=Status.RETURNING){
@@ -205,6 +205,12 @@ public final class MonarchSoloTrials {
             if(!committed)MonarchAuthorityTrials.abandonInterrupted(server,visit.holder());
             data.update(state,state.transition(visit.instance(),visit.status(),Status.RETURNING,committed));state=data.state();visit=state.visits().get(visit.instance());
         }
+        if(!actor.isAlive()&&actor.isDeadOrDying()){
+            if(actor instanceof HunterEntity hunter)com.huntersandgates.society.NativeSocietyMonarchAccess.holdSolo(hunter,visit.instance(),false);
+            state=data.state();data.update(state,state.transition(visit.instance(),Status.RETURNING,Status.CLOSED,visit.victory()));
+            server.overworld().getDataStorage().save();return;
+        }
+        if(actor.isRemoved()||!actor.isAlive())return;
         LivingEntity returned=actor;
         if(actor.level().dimension().equals(DIMENSION)){
             var home=visit.home();var destination=server.getLevel(ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(home.dimension())));

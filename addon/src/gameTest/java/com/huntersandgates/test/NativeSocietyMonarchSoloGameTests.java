@@ -29,7 +29,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                     new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.TRANSCENDENT)));
             PowerPolicyServer.update(server,PowerPolicyServer.revision(server),new PowerPolicy(families,original.playerPools(),original.npcPools(),original.npcMastery(),original.playerStart(),
                     new MonarchRules(MonarchRules.Mode.LIVING_WORLD,false,0)));
-            fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow());actor=fixture.hunter;body=actor.getUUID();holder=MonarchDisclosure.holder(actor);
+            fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow(),"S");actor=fixture.hunter;body=actor.getUUID();holder=MonarchDisclosure.holder(actor);
             try{
                 NativeSocietyMonarchFixtures.qualify(helper,actor,"plague");actor.setNoGravity(false);actor.setHealth(actor.getMaxHealth());
                 helper.getLevel().setBlock(actor.blockPosition().below(),Blocks.STONE.defaultBlockState(),3);

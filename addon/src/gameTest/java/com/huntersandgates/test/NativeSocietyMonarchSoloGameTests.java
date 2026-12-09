@@ -47,7 +47,7 @@ public final class NativeSocietyMonarchSoloGameTests {
             try{
                 for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity current){actor=current;break;}
                 var ledger=PowerPolicyServer.authorityLedger(server);var progress=ledger.progress(holder,"plague").orElseThrow();
-                if(helper.getTick()%100==0)com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_TICK elapsed={} health={}/{} target={} status={} proof={}",
+                if(helper.getTick()%100==0||helper.getTick()-started<100&&helper.getTick()%10==0)com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_TICK elapsed={} health={}/{} target={} status={} proof={}",
                         helper.getTick()-started,actor.getHealth(),actor.getMaxHealth(),actor.getTarget(),MonarchAuthorityTrials.describe(actor),
                         ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.stage()!=AuthorityLedger.Stage.ATTUNED).toList());
                 if(progress.stage()==AuthorityLedger.Stage.PARTIAL){

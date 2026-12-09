@@ -598,6 +598,9 @@ public final class MonarchAuthorityTrials {
     private static void retire(LivingEntity actor) {
         var session = SESSIONS.remove(actor);
         if (session == null || actor.getServer() == null || !actor.getServer().isSameThread() || !PowerPolicyServer.authorityHealthy(actor.getServer())) return;
+        if(session.level.dimension().equals(MonarchSoloTrials.DIMENSION))com.mojang.logging.LogUtils.getLogger().info(
+                "Monarch solo proof retired attempt={} admission={} originalSession={} clock={} local={} start={} useful={} expedition={}",session.attempt,admission(actor,session.stage)!=null,
+                PowerCombat.isCurrentSession(actor,session.castSession),clock(actor),session.level.getGameTime(),session.startedAt,session.lastUseful,expedition(actor,session.instance,false)!=null);
         try {
             var server = actor.getServer(); long revision = PowerPolicyServer.revision(server); var ledger = PowerPolicyServer.authorityLedger(server);
             var attempt = ledger.attempts().get(session.attempt);
@@ -623,14 +626,8 @@ public final class MonarchAuthorityTrials {
      */
     public static boolean deferNpcCastForAdmission(HunterEntity hunter) {
         if (hunter == null || !(hunter.level() instanceof ServerLevel level)
-                || !level.getServer().isSameThread() || !hunter.isAlive() || hunter.isRemoved()
-                || !level.dimension().location().toString().equals(DIMENSION)
-                || !hunter.getPersistentData().hasUUID("hs_party_owner")) return false;
+                || !level.getServer().isSameThread() || !hunter.isAlive() || hunter.isRemoved()) return false;
         var session = SESSIONS.get(hunter);
-        if (session == null && instanceId(hunter) != null) {
-            considerNpcAuthority(hunter, false);
-            session = SESSIONS.get(hunter);
-        }
         return session != null && session.level == level && session.localStart == level.getGameTime();
     }
 

@@ -172,6 +172,8 @@ public final class MonarchSoloTrials {
         if(run.returning)return;run.returning=true;
         if(!victory)MonarchAuthorityTrials.abandonJournal(run.actor);
         var server=run.level.getServer();var data=MonarchSoloTrialSavedData.get(server);var state=data.state();var visit=state.visits().get(run.visit.instance());
+        com.mojang.logging.LogUtils.getLogger().info("Monarch solo return instance={} victory={} body={} alive={} removed={} position={} dimension={} observing={}",
+                run.visit.instance(),victory,run.actor.getUUID(),run.actor.isAlive(),run.actor.isRemoved(),run.actor.position(),run.actor.level().dimension().location(),MonarchAuthorityTrials.observing(run.actor));
         if(visit!=null&&(visit.status()==Status.ACTIVE||visit.status()==Status.PREPARING))
             data.update(state,state.transition(visit.instance(),visit.status(),Status.RETURNING,victory));
         server.overworld().getDataStorage().save();
@@ -233,11 +235,17 @@ public final class MonarchSoloTrials {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         var server=event.getServer();
         for(var run:List.copyOf(runs(server).values())){
-            if(!authenticated(run,false)||!MonarchAuthorityTrials.observing(run.actor)){finish(run,false);continue;}
+            if(!authenticated(run,false)||!MonarchAuthorityTrials.observing(run.actor)){
+                com.mojang.logging.LogUtils.getLogger().warn("Monarch solo invalid instance={} authentication={} observing={} health={}",run.visit.instance(),authenticated(run,false),MonarchAuthorityTrials.observing(run.actor),run.actor.getHealth());
+                finish(run,false);continue;
+            }
             var summons=PowerRuntime.liveOwnedSummons(run.actor);
             var outsiders=run.level.getEntitiesOfClass(LivingEntity.class,new AABB(MonarchSoloTrialLayout.origin(run.visit.slot())+1,81,1,
                     MonarchSoloTrialLayout.origin(run.visit.slot())+31,92,31),e->e!=run.actor&&!run.mobs.contains(e.getUUID())&&!summons.contains(e));
-            if(!outsiders.isEmpty()){finish(run,false);continue;}
+            if(!outsiders.isEmpty()){
+                com.mojang.logging.LogUtils.getLogger().warn("Monarch solo foreign presence instance={} bodies={}",run.visit.instance(),outsiders);
+                finish(run,false);continue;
+            }
             if(run.boss==null&&MonarchAuthorityTrials.readyForSoloBoss(run.actor))spawn(run,"sovereign",true);
             if(server.getTickCount()%10==0)focus(run);
             for(UUID id:run.mobs)if(run.level.getEntity(id) instanceof Mob mob&&mob.isAlive()&&mob.getTarget()==null)mob.setTarget(run.actor);
@@ -271,7 +279,10 @@ public final class MonarchSoloTrials {
             if(source!=null&&run.mobs.contains(source.getUUID())&&source.level()==level)return;
             if(source==null&&event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MAGIC)
                     &&PowerRuntime.ownsLiveStatus(run.actor,victim,net.minecraft.world.effect.MobEffects.POISON))return;
-            if(source!=run.actor&&!PowerRuntime.liveOwnedSummons(run.actor).contains(source)){event.setCanceled(true);finish(run,false);}return;
+            if(source!=run.actor&&!PowerRuntime.liveOwnedSummons(run.actor).contains(source)){
+                com.mojang.logging.LogUtils.getLogger().warn("Monarch solo foreign damage instance={} victim={} source={} type={}",run.visit.instance(),victim,source,event.getSource().type());
+                event.setCanceled(true);finish(run,false);
+            }return;
         }
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void death(LivingDeathEvent event){

@@ -1,0 +1,155 @@
+{
+  "diagnostic_only": true,
+  "acceptance_qualified": false,
+  "source": "04b4ef6bdafc711b75fc1d99a669eee7041a55d7",
+  "original_manifest_files_verified": {
+    "source_files": 3052,
+    "compiled_files_and_resources": 5063,
+    "runtime_artifacts": 18
+  },
+  "absent_owners_verified": [
+    "data/huntersgates_infrastructure.dat"
+  ],
+  "files": [
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/regional-food-metadata.json",
+      "retained": "regional-food-metadata.json",
+      "original_sha256": "41e03f31584c5929875cd726f24e89a6f8a99118b8ebc412ab6732d82c628328",
+      "original_size": 310685,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/regional-food-metadata-stopped.json",
+      "retained": "regional-food-metadata-stopped.json",
+      "original_sha256": "29e274d30681b5fadd882f55c3653f086ec310e6884a747802ec216a874e7b8b",
+      "original_size": 1637,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/regional-food-source.json",
+      "retained": "regional-food-source.json.gz",
+      "original_sha256": "639fdd3b9c7c30af701b6312ed13e49b3d7ce8228eabd67a9a6b48c98ab11a93",
+      "original_size": 1231349,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-metadata-04b4ef6-launch.json",
+      "retained": "launch.json",
+      "original_sha256": "a74400eed0ce7b25353dd22e780d0aa312b1b736e5d67cc989d84c7254ce0d98",
+      "original_size": 2307,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-metadata-04b4ef6.log",
+      "retained": "gradle.log.gz",
+      "original_sha256": "11bfa0e68e6171367bdda8ce5abd1ee321051453ab73107df6a109687e4e24f2",
+      "original_size": 87858,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-metadata-04b4ef6-memory.jsonl",
+      "retained": "memory.jsonl.gz",
+      "original_sha256": "c5bd05cfd81e3cb4b1fad1e191d077b3c2a7b186b870934d185a7c2655c47a48",
+      "original_size": 279265,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/monitor_native_run.py",
+      "retained": "monitor_native_run.py",
+      "original_sha256": "79e0ce9ef4f378c7187aa41484929fb638667e0d86a9ff72303698f8709fda83",
+      "original_size": 8398,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+      "retained": "run_regional_gradle.py",
+      "original_sha256": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a",
+      "original_size": 1675,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+      "retained": "declared-artifacts.init.gradle",
+      "original_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+      "original_size": 1078,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/checkpoints/metadata/data/hunter_society.dat",
+      "retained": "checkpoints/metadata/data/hunter_society.dat",
+      "original_sha256": "a856590e4bbb4c932aff8d6064ba35017193844345da6674e179afd00f842e91",
+      "original_size": 826391,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/checkpoints/metadata/data/huntersgates_food_economy.dat",
+      "retained": "checkpoints/metadata/data/huntersgates_food_economy.dat",
+      "original_sha256": "2a193142c850d3a253f1362ef94e9873190ee687bda953429b1e7dc6ee00f156",
+      "original_size": 4715,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/world/data/hunter_society.dat",
+      "retained": "stopped-native-files/data/hunter_society.dat",
+      "original_sha256": "a856590e4bbb4c932aff8d6064ba35017193844345da6674e179afd00f842e91",
+      "original_size": 826391,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/world/data/huntersgates_city_provider.dat",
+      "retained": "stopped-native-files/data/huntersgates_city_provider.dat",
+      "original_sha256": "cb879e6bc9bf8d5ed570b11362f4fc873b510e7e589775e673bc0087e3318b74",
+      "original_size": 217,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/world/data/huntersgates_food_economy.dat",
+      "retained": "stopped-native-files/data/huntersgates_food_economy.dat",
+      "original_sha256": "2a193142c850d3a253f1362ef94e9873190ee687bda953429b1e7dc6ee00f156",
+      "original_size": 4715,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/world/entities/r.-1.-1.mca",
+      "retained": "stopped-native-files/entities/r.-1.-1.mca",
+      "original_sha256": "a70f81ba1fab7eb7b2b7f766577a26db7f03238ca5fadcc02d696ddd96bdab8f",
+      "original_size": 12288,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/world/entities/r.-1.0.mca",
+      "retained": "stopped-native-files/entities/r.-1.0.mca",
+      "original_sha256": "b46bbe178927f2809a4f84480b6188d3fb3afd31d5feaa18f935793efeccc382",
+      "original_size": 16384,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/world/entities/r.0.-1.mca",
+      "retained": "stopped-native-files/entities/r.0.-1.mca",
+      "original_sha256": "3335a7f84b4281142e1100addf1ebc1614a0399e61f5ab208e0baa55a8674c98",
+      "original_size": 12288,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/world/entities/r.0.0.mca",
+      "retained": "stopped-native-files/entities/r.0.0.mca",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/world/level.dat",
+      "retained": "stopped-native-files/level.dat",
+      "original_sha256": "a1313c77a7050dd566d07794dcd9c6081d45889cdc37a2e9ed6cbb528e0985f6",
+      "original_size": 6279,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/src/cityRegionalFoodTest/resources/data/huntersgates_regional_food_test/cityworld/world_settings/native_regional_food.json",
+      "retained": "runtime-inputs/native_regional_food.json",
+      "original_sha256": "1887f7ac96ee311da19e0252b7ada0976eeca387da415c5980ee8c0dd1040e7a",
+      "original_size": 400,
+      "compression": "none"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "qualified": true,
+  "source": "005fb13544fb863a969135554950bb41fa6add3c",
+  "runtime_profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+  "native_processes": 2,
+  "retired_uuid": "497e7e40-3b02-48ee-a3fd-112a8f0fd95f",
+  "active_founders_loaded": 23,
+  "paid_job_output": 0,
+  "scope": "optional_food_absent_custody_component",
+  "cut": "retired_food_before_entity_save"
+}

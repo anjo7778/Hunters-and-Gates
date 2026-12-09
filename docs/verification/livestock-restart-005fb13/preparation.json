@@ -1,0 +1,21 @@
+{
+  "source": "005fb13544fb863a969135554950bb41fa6add3c",
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-runtime/livestock-restart-005fb13/addon",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PcityProviderPreview=false",
+    "prepareWorkshopRestartRun",
+    "prepareWorkshopRestartEnvironment"
+  ],
+  "started": "2026-12-09T18:26:41.000932+00:00",
+  "finished": "2026-12-09T18:27:14.174753+00:00",
+  "elapsed_seconds": 33.174,
+  "exit_code": 0,
+  "clean_after": true,
+  "log_sha256": "a1f2d21a3ffd4a8b1206cd8d2639262dccb1164f06b618d34331bf282e3e08fb",
+  "scope": "Compile and prepare the original normal dedicated baseline profile; no native acceptance inferred"
+}

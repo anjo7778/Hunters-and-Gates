@@ -92,3 +92,9 @@ next. The [retained execution at `873b462`](verification/regional-metadata-873b4
 completed within the original limits and found no new eligible parking pair.
 Its diagnostic completion establishes neither viable generated land nor a
 regional gameplay pass.
+
+The [later mall diagnostic at `04b4ef6`](verification/regional-metadata-04b4ef6/README.md)
+charges the original mall nomination predicates to the same shared allowance.
+All ten returned false. It completed 839 total observations in 20,876 ms, retained
+the same eligible parking pair and performed zero regional physical work. Its
+original reports remain diagnostic-only; no new physical retry was justified.

@@ -2,33 +2,44 @@
 
 ## Scope and current qualification
 
-Both selected native controls **passed at `873b462` on 9 December 2026**,
-with zero failures, errors or skips and normal native save/shutdown. The
-[retained run](verification/regional-livestock-native-873b462/README.md)
-includes the original XML, full log, command, source manifest and stopped-world
-hashes. It qualifies the original-owner custody/output component and the
-separate legacy-preservation control described below. The overall regional
-economy workstream remains **incomplete**.
+The separate
+[normal dedicated process pair at `005fb13`](verification/livestock-restart-005fb13/README.md)
+**passed on 9 December 2026**. After the first process durably retired one cow
+and halted before output credit or another entity save, the second process
+opened the same untouched world. It canceled the old cow's actual disk join,
+loaded all 23 surviving original animals, denied one repeat native harvest,
+retained zero beef/leather and stopped normally with the original owner healthy.
+The independent retained-file checker passed. See the
+[exact process protocol and limits](native-food-livestock-restart.md).
 
-The [final ordinary build at `873b462`](verification/regional-build-873b462/README.md)
-passed 1,712 tests across 341 classes and the original archive inspection.
-That baseline profile excludes the Food GameTest holders; their successful
-compilation and execution belong to the separate focused native run at the same source.
+The earlier [two focused native controls at `873b462`](verification/regional-livestock-native-873b462/README.md)
+remain qualified separately for original-owner custody/output, interrupted
+birth/founding controls and legacy preservation inside one process. Their
+original XML, full log, command, source manifest and stopped-world hashes remain
+retained. The overall regional economy workstream remains **incomplete**.
 
-The fixture uses the published `FoodRuntime` owner and the overworld's original
-`huntersgates_food_economy.dat`. It enters through the ordinary operator commission,
-normal nineteen-site plan, original bounded construction method, and original
-finite bootstrap. There is no detached replacement ledger for production, legacy
-animal census, arbitrary founder count, alternate UUID authority, replacement
-writer, or patched job deadline.
+The [ordinary build at `e0b17f3`](verification/regional-build-e0b17f3/README.md)
+passed 1,712 tests across 341 classes and strict archive inspection. Production Java
+and ordinary JUnit sources did not change for `005fb13`; the revised dedicated
+restart fixture compiled separately, and its 30 Python rejection controls passed
+at that source. The first `e0b17f3` process attempt remains failed before resume;
+it is retained separately and was not used as the successful pair's world.
 
-The pass is limited to declared component cuts and owner rehydration inside
-one process. A full process restart, power loss, real-time animal movement,
-native worker attendance and a completed regional supply chain remain
-unqualified. The original domain clock advances to paid job deadlines. A declared
-component work gate isolates the intended canonical job; it does not qualify
-worker navigation. A same-body position change crosses a native chunk boundary
-inside the original livestock premises; it does not qualify cow pathfinding.
+Both native fixtures use the published `FoodRuntime` owner and the overworld's
+original `huntersgates_food_economy.dat`, ordinary operator commissioning,
+normal nineteen-site plan, original bounded construction and finite bootstrap.
+No detached ledger performs production or owns native livestock. The new
+restart fixture uses a detached, read-only domain expectation solely to predict
+normal NPC routines around the actual denied native retry; it never becomes a
+published or saved owner.
+
+The new process pass is limited to the completed-primary retirement boundary
+in the optional-Food-absent component profile. It does not qualify power loss,
+other interruption points, real-time animal movement, worker attendance or a
+completed regional supply chain. Original domain clocks advance to paid job
+deadlines, and the component work gate isolates one canonical job. The same-body
+chunk crossing is explicit fixture movement within the original premises and
+does not qualify cow pathfinding.
 
 ## Implemented ownership and save order
 
@@ -126,12 +137,19 @@ retirement. A normal save can resolve that hold without recovering output.
 An abrupt exit after retirement but before output persistence can lose the
 animal or leave its paid reservation held. A retry does not infer completed
 work from absence and may incur further conservative loss. There is no
-lossless job/animal recovery receipt. The passing component models such a
-cut by rehydrating the exact original primary; a separate full process-restart
-proof remains pending. Native death loot, egg-item consumption, unrelated crop
-paths and whole-filesystem power-loss durability are outside this guarantee.
+lossless job/animal recovery receipt. The earlier passing component models such
+a cut by rehydrating the exact original primary. The separate `005fb13` process
+pair now executes that retirement-before-entity-save cut across a real halt and
+cold original-world load, retaining the original paid job with zero output.
+Native death loot, egg-item consumption, unrelated crop paths and whole-filesystem
+power-loss durability remain outside this guarantee.
 
-## Declared fixture bounds
+## In-process fixture bounds at `873b462`
+
+The following bounds and cleanup controls belong to the earlier in-process
+fixture. The separate `005fb13` process pair commissions one district, retains
+the original world and its 23 surviving animals, and uses the distinct lifecycle
+in [the process protocol](native-food-livestock-restart.md).
 
 - One clear elevated footprint, remote from the allocated GameTest structure.
 - Exactly 56 explicitly requested chunks: seven by eight, including the normal
@@ -225,6 +243,7 @@ control, not an unreported test failure.
 The bounded roster codec has separate ordinary rejection controls. This native
 fixture does not claim a complete thirty-two-animal physical capacity trial or
 loss-of-power durability. Generated freight and population scenes, recurring
-non-food intake, funded roadside recovery and full process-restart acceptance
-remain separate outstanding work. This pass does not change the previously
+non-food intake, funded roadside recovery and regional freight process-restart
+acceptance remain separate outstanding work. The later `005fb13` process pair
+qualifies only its explicitly declared livestock retirement boundary. This pass does not change the previously
 failed population scene into a passing population/employment result.

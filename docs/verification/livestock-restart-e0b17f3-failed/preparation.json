@@ -1,0 +1,18 @@
+{
+  "source": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PcityProviderPreview=false",
+    "prepareWorkshopRestartRun",
+    "prepareWorkshopRestartEnvironment"
+  ],
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-runtime/livestock-restart-e0b17f3/addon",
+  "started": "2026-12-09T18:13:54.683220+00:00",
+  "exit_code": 0,
+  "finished": "2026-12-09T18:14:22.402859+00:00",
+  "log_sha256": "25165f1a54d4dee8c81b1e4a4004423ec433e81351dee951c5447405726184c3"
+}

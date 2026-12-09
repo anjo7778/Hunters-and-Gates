@@ -1,0 +1,40 @@
+{
+  "additional_original_native_entries": {
+    "final-native-files": {
+      "members": 23,
+      "retired_present": false,
+      "species": {
+        "minecraft:chicken": 3,
+        "minecraft:cod": 8,
+        "minecraft:cow": 2,
+        "minecraft:pig": 2,
+        "minecraft:salmon": 8
+      }
+    },
+    "interrupted-native-files": {
+      "members": 24,
+      "retired_present": true,
+      "species": {
+        "minecraft:chicken": 3,
+        "minecraft:cod": 8,
+        "minecraft:cow": 3,
+        "minecraft:pig": 2,
+        "minecraft:salmon": 8
+      }
+    }
+  },
+  "archive_members_checked": 40,
+  "full_verifier": {
+    "active_founders_loaded": 23,
+    "cut": "retired_food_before_entity_save",
+    "native_processes": 2,
+    "paid_job_output": 0,
+    "qualified": true,
+    "retired_uuid": "497e7e40-3b02-48ee-a3fd-112a8f0fd95f",
+    "runtime_profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "scope": "optional_food_absent_custody_component",
+    "source": "005fb13544fb863a969135554950bb41fa6add3c"
+  },
+  "native_execution_performed": false,
+  "source": "005fb13544fb863a969135554950bb41fa6add3c"
+}

@@ -1,0 +1,297 @@
+{
+  "acceptance_qualified": false,
+  "all_common_lot_metadata_unchanged": true,
+  "diagnostic_only": true,
+  "mall_nomination_observations": [
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 33,
+      "map_origin": [
+        160,
+        -50
+      ],
+      "offline_predicted_nominee_map_origin": [
+        190,
+        -50
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 3,
+      "site_rank": 0,
+      "survey_cells": false
+    },
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 40,
+      "map_origin": [
+        170,
+        -40
+      ],
+      "offline_predicted_nominee_map_origin": [
+        180,
+        -40
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 12,
+      "site_rank": 0,
+      "survey_cells": false
+    },
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 42,
+      "map_origin": [
+        280,
+        -160
+      ],
+      "offline_predicted_nominee_map_origin": [
+        310,
+        -150
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 8,
+      "site_rank": 1,
+      "survey_cells": false
+    },
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 47,
+      "map_origin": [
+        360,
+        230
+      ],
+      "offline_predicted_nominee_map_origin": [
+        390,
+        210
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 9,
+      "site_rank": 5,
+      "survey_cells": false
+    },
+    {
+      "context": "FarmContext",
+      "known": true,
+      "mall_nomination_shared_query": 50,
+      "map_origin": [
+        270,
+        -160
+      ],
+      "offline_predicted_nominee_map_origin": [
+        250,
+        -130
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 7,
+      "site_rank": 1,
+      "survey_cells": false
+    },
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 52,
+      "map_origin": [
+        70,
+        -60
+      ],
+      "offline_predicted_nominee_map_origin": [
+        50,
+        -50
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 19,
+      "site_rank": 2,
+      "survey_cells": false
+    },
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 54,
+      "map_origin": [
+        80,
+        60
+      ],
+      "offline_predicted_nominee_map_origin": [
+        80,
+        40
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 7,
+      "site_rank": 3,
+      "survey_cells": false
+    },
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 56,
+      "map_origin": [
+        430,
+        -70
+      ],
+      "offline_predicted_nominee_map_origin": [
+        430,
+        -50
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 4,
+      "site_rank": 4,
+      "survey_cells": false
+    },
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 58,
+      "map_origin": [
+        360,
+        220
+      ],
+      "offline_predicted_nominee_map_origin": [
+        390,
+        210
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 5,
+      "site_rank": 5,
+      "survey_cells": false
+    },
+    {
+      "context": "NeighborhoodContext",
+      "known": true,
+      "mall_nomination_shared_query": 60,
+      "map_origin": [
+        160,
+        -30
+      ],
+      "offline_predicted_nominee_map_origin": [
+        180,
+        -40
+      ],
+      "offline_prediction_matches_original_call": true,
+      "original_mall_eligible": false,
+      "original_road_count": 3,
+      "site_rank": 0,
+      "survey_cells": false
+    }
+  ],
+  "new_lot_cells": [],
+  "nomination_explanation_scope": "Offline arithmetic follows pinned original sources; only original_mall_eligible fields are native observations; no new lot/terrain query",
+  "observed_lot_counts_by_site": [
+    {
+      "current": 141,
+      "previous": 143,
+      "site_rank": 0
+    },
+    {
+      "current": 67,
+      "previous": 68,
+      "site_rank": 1
+    },
+    {
+      "current": 131,
+      "previous": 132,
+      "site_rank": 2
+    },
+    {
+      "current": 193,
+      "previous": 196,
+      "site_rank": 3
+    },
+    {
+      "current": 130,
+      "previous": 132,
+      "site_rank": 4
+    },
+    {
+      "current": 71,
+      "previous": 72,
+      "site_rank": 5
+    }
+  ],
+  "observed_original_generator": {
+    "settings": "huntersgates_regional_food_test:native_regional_food",
+    "style": "modern",
+    "terrain": "vanilla",
+    "type": "cityworld:city"
+  },
+  "original_stopped_bytes_checked": {
+    "data/hunter_society.dat": "a856590e4bbb4c932aff8d6064ba35017193844345da6674e179afd00f842e91",
+    "data/huntersgates_city_provider.dat": "cb879e6bc9bf8d5ed570b11362f4fc873b510e7e589775e673bc0087e3318b74",
+    "data/huntersgates_food_economy.dat": "2a193142c850d3a253f1362ef94e9873190ee687bda953429b1e7dc6ee00f156",
+    "entities/r.-1.-1.mca": "a70f81ba1fab7eb7b2b7f766577a26db7f03238ca5fadcc02d696ddd96bdab8f",
+    "entities/r.-1.0.mca": "b46bbe178927f2809a4f84480b6188d3fb3afd31d5feaa18f935793efeccc382",
+    "entities/r.0.-1.mca": "3335a7f84b4281142e1100addf1ebc1614a0399e61f5ab208e0baa55a8674c98",
+    "entities/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "level.dat": "a1313c77a7050dd566d07794dcd9c6081d45889cdc37a2e9ed6cbb528e0985f6"
+  },
+  "physical_approval": false,
+  "previous_source": "873b462c92112775f69389ed7e5d1cd66af5e5b1",
+  "previously_observed_cells_not_resampled": [
+    [
+      70,
+      62
+    ],
+    [
+      70,
+      72
+    ],
+    [
+      80,
+      -58
+    ],
+    [
+      80,
+      72
+    ],
+    [
+      150,
+      -38
+    ],
+    [
+      160,
+      -33
+    ],
+    [
+      270,
+      -168
+    ],
+    [
+      350,
+      232
+    ],
+    [
+      440,
+      -78
+    ],
+    [
+      440,
+      -68
+    ]
+  ],
+  "query_counts": {
+    "additional_metadata_queries": 839,
+    "cached_city_survey_query_cut": 768,
+    "cached_site_reads": 25,
+    "metadata_elapsed_ms": 20876,
+    "original_lot_metadata_queries": 804,
+    "original_mall_nomination_reads": 10
+  },
+  "report_stop_identity_and_hash_match": true,
+  "same_final_candidates": true,
+  "same_parking_and_store_inventory": true,
+  "same_ranked_cached_sites": true,
+  "same_survey_hypotheses": true,
+  "selected_cached_site_rank": 0,
+  "settings_defaults_source": "CityWorld 96353dc CityWorldSettingsData: features.includeBuildings=true; shops.malls=true",
+  "source": "04b4ef6bdafc711b75fc1d99a669eee7041a55d7"
+}

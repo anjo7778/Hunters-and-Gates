@@ -1,0 +1,75 @@
+{
+  "actual_run_directory": "/workspace/scratch/9d34ff152c3f/native-runtime/livestock-restart-005fb13/addon/build/workshop-restart/food-livestock-runs/a584639e-733c-48b9-823c-6235938253d2",
+  "extra_raw_entity_check": {
+    "actual_stopped_world_hashes_match": true,
+    "declared_native_chunks": [
+      [
+        259,
+        256
+      ],
+      [
+        260,
+        256
+      ],
+      [
+        261,
+        256
+      ]
+    ],
+    "exact_original_sets": true,
+    "final_members": 23,
+    "final_species": {
+      "minecraft:chicken": 3,
+      "minecraft:cod": 8,
+      "minecraft:cow": 2,
+      "minecraft:pig": 2,
+      "minecraft:salmon": 8
+    },
+    "interrupted_members": 24,
+    "interrupted_species": {
+      "minecraft:chicken": 3,
+      "minecraft:cod": 8,
+      "minecraft:cow": 3,
+      "minecraft:pig": 2,
+      "minecraft:salmon": 8
+    },
+    "retired_present_final": false,
+    "retired_present_interrupted": true,
+    "retired_uuid": "497e7e40-3b02-48ee-a3fd-112a8f0fd95f"
+  },
+  "frozen_checkout_clean": true,
+  "full_verifier": {
+    "active_founders_loaded": 23,
+    "cut": "retired_food_before_entity_save",
+    "native_processes": 2,
+    "paid_job_output": 0,
+    "qualified": true,
+    "retired_uuid": "497e7e40-3b02-48ee-a3fd-112a8f0fd95f",
+    "runtime_profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "scope": "optional_food_absent_custody_component",
+    "source": "005fb13544fb863a969135554950bb41fa6add3c"
+  },
+  "kind": "derived_independent_evidence_review_not_native_receipt",
+  "no_native_execution_in_review": true,
+  "original_evidence_directory": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-005fb13",
+  "prepared_revalidation": {
+    "compiled_files": 5826,
+    "native_jars": 15,
+    "sha256": "3a5054949b81ac12e0321b6503238f0742690381a814d9257c39361b5abf939d",
+    "source_files": 3463
+  },
+  "remaining_exclusions": [
+    "interrupted file writes",
+    "power loss",
+    "additional filesystem providers",
+    "birth process cuts",
+    "legacy herd migration",
+    "native death-loot/egg/crop durability",
+    "real-time worker or animal navigation",
+    "generated regional freight",
+    "overall regional economy completion"
+  ],
+  "schema": 1,
+  "scope": "optional_food_absent_custody_component",
+  "source": "005fb13544fb863a969135554950bb41fa6add3c"
+}

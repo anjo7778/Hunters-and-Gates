@@ -1,0 +1,12 @@
+{
+  "original_build_source": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "later_native_source": "005fb13544fb863a969135554950bb41fa6add3c",
+  "scope_paths": [
+    "addon/src/main/java",
+    "addon/src/test/java"
+  ],
+  "changed_paths": [],
+  "production_java_and_ordinary_junit_sources_unchanged": true,
+  "junit_result_attribution_remains": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "python_checker_tests_changed": true
+}

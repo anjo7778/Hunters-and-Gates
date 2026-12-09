@@ -7,37 +7,51 @@ records remain historical evidence; a domain pass is not a native gameplay pass.
 
 ## Current qualification — 9 December 2026
 
-This workstream remains **incomplete**. The
-[final ordinary build at `873b462`](verification/regional-build-873b462/README.md)
-passed 1,712 tests in 341 classes and the original archive inspection. The
-[focused Food run at `873b462`](verification/regional-livestock-native-873b462/README.md)
-compiled and passed both selected native livestock controls with normal
-save and shutdown. Both runs used the same exact source. The baseline build
-excludes the Food GameTest holders;
-their compilation and execution are qualified by the separate focused run.
+This workstream remains **incomplete**. The new
+[livestock process-cut run at `005fb13`](verification/livestock-restart-005fb13/README.md)
+passed both stages in separate normal dedicated JVMs. The first process saved
+the retirement of one original cow, then halted before output credit or another
+entity save. The second opened the same untouched world, rejected the old saved
+cow, loaded all 23 surviving original animals, denied the one attempted repeat
+harvest and stopped normally. The independent checker passed against the
+retained original files. This qualifies that specific completed-primary process
+boundary in the optional-Food-absent component profile, not the regional chain
+or a filesystem power-loss guarantee.
+
+The [ordinary build at `e0b17f3`](verification/regional-build-e0b17f3/README.md)
+passed 1,712 tests in 341 classes and strict archive inspection. Production Java and
+ordinary JUnit sources are unchanged at `005fb13`; the corrected native fixture
+was separately compiled and prepared there, and all 30 Python rejection
+controls passed at that exact source. The earlier
+[two focused Food controls at `873b462`](verification/regional-livestock-native-873b462/README.md)
+remain separately qualified in-process observations. The
+[first process-cut attempt at `e0b17f3`](verification/livestock-restart-e0b17f3-failed/README.md)
+remains failed: its host stopped before resume on a valid partial region sector.
+It was not resumed or relabeled as the new successful run.
 
 The generated-world freight attempt at `d2771e8` still failed before normal
 district commissioning because all eight physically tried layouts overlapped
 existing blocks. The separate population attempt admits the original house
-and an actual City hall, but its workshop fails physical admission.
+and an actual City hall, but its workshop fails physical admission. The
+[bounded joint-scene review](verification/native-population-workshop-20261209/continuation-20261209/README.md)
+found no replacement that preserves the original scene and physical gates;
+no population retry or new population acceptance is implied.
 
-The [metadata-only diagnostic at `873b462`](verification/regional-metadata-873b462/README.md)
-exercised the corrected ConstructionContext survey and observed 128 previously
-unsampled cells. It completed 839 shared queries in 20,370 ms but found no new
-eligible parking pair; its candidate hypotheses match the previously blocked
-scene. It stopped before physical scene allocation, with zero scene queries,
-parking attempts or deliveries. Its separate diagnostic receipts cannot qualify
-regional acceptance. The remaining unobserved cells are not declared empty.
+The [mall metadata diagnostic at `04b4ef6`](verification/regional-metadata-04b4ef6/README.md)
+completed 839 shared observations in 20,876 ms under the unchanged limits.
+Ten charged original mall nominations were all false, and the 804 common lot
+observations retained the same metadata as the preceding Construction survey.
+It found no new eligible parking pair and performed zero regional physical
+queries, parking attempts or deliveries. Both diagnostic receipts remain
+explicitly ineligible for acceptance. No failed physical scene was retried.
 
-The remaining acceptance work includes a genuinely viable original producer
-and terminal scene, complete vehicle delivery and physical closure, a distinct
-process reopen, recurring non-food intake, and the native funded roadside
-recovery scenario. The livestock pass qualifies declared custody/output cuts
-and exact-owner rehydration inside one process; a full process-restart proof
-remains pending. Legacy herds have no retrospective identity history and
-remain unqualified for animal production. Component passes do not complete
-the outstanding regional scenarios. The source-scoped evidence table at the
-end of this document records both successful and rejected runs.
+Remaining acceptance includes a viable original producer and terminal scene,
+complete vehicle delivery and physical closure, regional process reopening and
+ticket retirement, recurring non-food intake, a viable household/civic/workshop
+scene, and funded native roadside recovery. Legacy herds lack retrospective
+identity history and remain unqualified for animal production. The source-scoped
+evidence table below distinguishes each component result from these outstanding
+regional scenarios.
 
 ## Original custody and physical movement
 
@@ -308,11 +322,14 @@ authoritative roster or a fresh grant.
 
 The [native run at `873b462`](verification/regional-livestock-native-873b462/README.md)
 qualified the declared custody cuts, actual saved-body replay, native write
-denial, interrupted grants and births, and exact-owner rehydration. Full
-process-restart qualification remains pending. This component does not qualify
+denial, interrupted grants and births, and exact-owner rehydration. The separate
+[normal dedicated process pair at `005fb13`](native-food-livestock-restart.md)
+now qualifies the specific retirement-before-entity-save boundary across a real
+`halt(73)` and cold original-world load. It retains conservative loss: the
+original paid job remains held with zero output. Neither component qualifies
 native death loot, egg-item consumption, other crop paths or whole-filesystem
-power-loss durability. Book manufacturing or a graceful stop/reopen alone
-must not be described as proof of abrupt-crash-safe livestock consumption.
+power-loss durability. Other interruption boundaries and the complete regional
+freight process remain separate requirements.
 
 An explicitly [registered native workshop](REGIONAL_NATIVE_WORKSHOPS.md) receives
 sticks through its existing CityLife business, paid engineer and stock owner.
@@ -395,6 +412,11 @@ The retained source-scoped results are:
 
 | Verification | Observed result | Scope |
 | --- | --- | --- |
+| [Livestock process cut at `005fb13`](verification/livestock-restart-005fb13/README.md) | Original first JVM halted at the declared cut; distinct second JVM rejected the retired disk cow, loaded 23 originals, denied one repeat harvest and stopped normally; independent original-file checker passed | One completed-primary custody cut, original nineteen-site plan and 56 explicit chunks; optional Food absent; not power loss, animal attendance, birth recovery or regional freight |
+| [Ordinary build at `e0b17f3`](verification/regional-build-e0b17f3/README.md) | 1,712 tests in 341 classes passed; strict original archive inspection passed | Production Java and ordinary JUnit sources unchanged at `005fb13`; revised native fixture separately compiled/prepared and 30 Python checker controls passed there |
+| [First livestock process attempt at `e0b17f3`](verification/livestock-restart-e0b17f3-failed/README.md) | Actual halt73 in 42.060 seconds; host rejected a valid partial final region sector; no second process ran | Failed attempt retained unchanged; later read-only diagnosis does not grant recovery acceptance |
+| [Mall metadata diagnostic at `04b4ef6`](verification/regional-metadata-04b4ef6/README.md) | Normal stop; 839 shared observations in 20,876 ms; all ten original mall nominations false | Same eligible parking pair and candidate hypotheses; zero regional physical work or deliveries; diagnostic only |
+| [Bounded joint population review](verification/native-population-workshop-20261209/continuation-20261209/README.md) | 66 structural triples, 16 rectangles of at most 143 chunks, only three wholly inside the original scene; those retain the same refused store | Read-only metadata and saved-block evidence; no new native run, admitted workforce, commute or wages |
 | [Final integrated build at `873b462`](verification/regional-build-873b462/README.md) | 1,712 tests in 341 classes passed; actual addon archive inspection passed | Same exact source as the successful native controls and metadata diagnostic; baseline and Food profile compilation remain distinct |
 | [Bounded metadata diagnostic at `873b462`](verification/regional-metadata-873b462/README.md) | Normal stop; 839 shared queries in 20,370 ms; 23 verifier rejection tests passed | Two Construction maps newly sampled, no new eligible pair, zero physical scene work; explicitly ineligible for acceptance |
 | [Livestock ordinary build at `fc4e9d9`](verification/regional-livestock-build-fc4e9d9/README.md) | 1,712 tests in 341 classes passed; actual addon archive inspection passed | Production and ordinary JUnit sources remain identical through `873b462`; this baseline profile did not compile the two Food GameTest holders |
@@ -438,3 +460,8 @@ The [executed source bundle](verification/regional-execution-source-873b462/READ
 preserves the original local commits through `873b462` against published
 prerequisite `911e029`. This retains exact execution identities when authenticated
 API publication assigns a new commit to the reviewed final file tree.
+
+The [later executed-source bundle](verification/regional-execution-source-005fb13/README.md)
+preserves `04b4ef6`, `e0b17f3` and `005fb13` against published prerequisite
+`2167d0f`. Their execution identities remain unchanged when a connector
+publishes the same final file tree under a new commit identity.

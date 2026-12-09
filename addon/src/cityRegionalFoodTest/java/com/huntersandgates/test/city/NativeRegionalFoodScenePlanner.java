@@ -8,6 +8,7 @@ import com.huntersandgates.transport.service.RoadVehicleRoute;
 import java.util.*;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
+import me.daddychurchill.CityWorld.Plats.Urban.Mall;
 import me.daddychurchill.CityWorld.Support.PlatMap;
 import me.daddychurchill.CityWorld.worldgen.CitySites;
 import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
@@ -30,6 +31,9 @@ final class NativeRegionalFoodScenePlanner {
     // which can contain actual surface parking and StoreBuildingLot shops.
     private static final Set<String> SURVEY_CONTEXTS=Set.of(
             "HighriseContext","MidriseContext","LowriseContext","ConstructionContext");
+    // These original contexts can place a mall's actual ParkingLot objects.
+    // Only the original nominated map is surveyed; MallLot is not a shop.
+    private static final Set<String> MALL_CONTEXTS=Set.of("NeighborhoodContext","FarmContext","OutlandContext");
     private static final long DISCOVERY_MILLIS=120_000L;
     private static final int[][] DIRECTIONS={{-1,0},{1,0},{0,-1},{0,1}};
     private static final BlockPos DISCOVERY_ANCHOR=new BlockPos(4096,0,0);
@@ -51,7 +55,7 @@ final class NativeRegionalFoodScenePlanner {
     private final Map<String,Object> observations=new LinkedHashMap<>();
     private final List<Map<String,Object>> lotQueryReceipts=new ArrayList<>();
     private final Set<Long> relativeColumns=new LinkedHashSet<>();
-    private int additionalQueries,cachedSiteReads,lotQueries;
+    private int additionalQueries,cachedSiteReads,lotQueries,mallNominationReads;
     private long discoveryStarted,discoveryDeadline;
     private NativeRegionalFoodScenePlanner(ServerLevel level){
         this.level=level;
@@ -72,7 +76,7 @@ final class NativeRegionalFoodScenePlanner {
         observations.put("lot_search_radius",512);observations.put("maximum_parking_lots",MAX_LOTS);
         observations.put("maximum_storefront_lots",MAX_LOTS);observations.put("maximum_candidate_cases",MAX_CASES);
         observations.put("maximum_additional_metadata_queries",MAX_QUERIES);
-        observations.put("additional_query_accounting","one shared1024 budget for cached-site reads, original lotAt survey and selected-city footprint; survey stops at768 inclusive, leaving256; no separate per-city budget");
+        observations.put("additional_query_accounting","one shared1024 budget for cached-site reads, original mall eligibility reads, original lotAt survey and selected-city footprint; survey stops at768 inclusive, leaving256; no separate per-city budget");
         observations.put("original_lot_metadata_observations",lotQueryReceipts);
         try{var selected=discoverBounded();requireDiscoveryTime();recordQueryCounts();return selected;}
         catch(Exception failure){
@@ -245,7 +249,8 @@ final class NativeRegionalFoodScenePlanner {
         var mapRows=new ArrayList<Map<String,Object>>();var mapsBySite=new ArrayList<List<ChunkPos>>();
         observations.put("cached_city_survey",Map.of("inclusive_query_limit",SURVEY_QUERY_LIMIT,"reserved_selected_city_queries",MAX_QUERIES-SURVEY_QUERY_LIMIT,
                 "scope","partial original plan survey only; no blocks, chunks, extra city searches or physical acceptance",
-                "map_policy","original1.15radius urban envelope, maximum512; actual context selects maps; original road-grid neighbors first, then remaining cells",
+                "map_policy","original1.15radius urban envelope, maximum512; actual urban context or original mall nomination selects maps; original road-grid neighbors first, then remaining cells",
+                "mall_nomination_policy","one charged original Mall.couldStandNear read for each road-bearing Neighborhood/Farm/Outland map; only true enables its cell survey; no lot, road or physical approval is inferred",
                 "map_observations",mapRows));
         for(var site:sites){
             var origins=new ArrayList<ChunkPos>();int extent=(int)Math.min(512,Math.ceil(site.radius()*1.15));int span=PlatMap.Width*16;
@@ -267,6 +272,18 @@ final class NativeRegionalFoodScenePlanner {
             var row=new LinkedHashMap<String,Object>();row.put("site_rank",rank);row.put("map_origin",coordinates(cp));
             row.put("known",info.isPresent());row.put("context",info.map(LotInfo::contextClass).orElse("unknown"));
             row.put("original_road_count",info.map(LotInfo::roadCount).orElse(0));row.put("survey_cells",eligible);mapRows.add(row);
+            if(info.filter(l->MALL_CONTEXTS.contains(l.contextClass())&&l.roadCount()>0).isPresent()){
+                if(additionalQueries<SURVEY_QUERY_LIMIT){
+                    spendQuery();mallNominationReads++;row.put("mall_nomination_shared_query",additionalQueries);
+                    // nearestCity already initialized this exact original context.
+                    // The predicate reads settings and fresh deterministic odds;
+                    // it plans no additional lot and changes no generator dice.
+                    var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+                    boolean nominated=Mall.couldStandNear(generator.getContext(level),cp.x,cp.z);
+                    row.put("original_mall_eligible",nominated);requireDiscoveryTime();
+                    eligible=nominated;row.put("survey_cells",eligible);
+                }else row.put("mall_nomination_unread","shared_survey_limit");
+            }
             if(eligible)maps.add(new SurveyMap(rank,cp));
         }
         var offsets=new ArrayList<ChunkPos>();for(int x=0;x<PlatMap.Width;x++)for(int z=0;z<PlatMap.Width;z++)offsets.add(new ChunkPos(x,z));
@@ -387,6 +404,7 @@ final class NativeRegionalFoodScenePlanner {
     private void recordQueryCounts(){
         observations.put("additional_metadata_queries",additionalQueries);observations.put("cached_site_reads",cachedSiteReads);
         observations.put("original_lot_metadata_queries",lotQueries);
+        observations.put("original_mall_nomination_reads",mallNominationReads);
         observations.put("metadata_elapsed_ms",(System.nanoTime()-discoveryStarted)/1_000_000L);
     }
     private Optional<LotInfo> lot(ChunkPos cp){

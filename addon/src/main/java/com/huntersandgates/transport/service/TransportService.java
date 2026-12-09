@@ -394,12 +394,12 @@ public final class TransportService {
                 // All medical dispatch movement and both arrivals belong to the physical road owner.
                 continue;
             }
-            if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
-            Route route=state.route(trip.currentRoute());
             if(trip.purpose()==Purpose.FREIGHT&&trip.actor().kind()==ActorKind.HUNTER){
                 // Regional market custody has no elapsed-time delivery lane.
                 state.holdObserved(id,cycle);continue;
             }
+            if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
+            Route route=state.route(trip.currentRoute());
             if(nativeRoadService(route)){
                 // An elapsed estimate cannot deliver original native parcels or
                 // passengers. The physical vehicle owner is the only arrival source.
@@ -446,6 +446,8 @@ public final class TransportService {
         CountryServer.requireThread(server);var state=state(server);var trip=state==null?null:state.trip(tripId);
         var route=trip==null?null:state.route(trip.currentRoute());if(route==null||nativeMode(route.mode()))return java.util.Optional.empty();
         var path=roadPath(server.overworld(),route);if(path==null)return java.util.Optional.empty();
+        if(trip.actor().kind()==ActorKind.HUNTER&&trip.purpose()==Purpose.FREIGHT)
+            return RoadTrafficServer.marketFreightPosition(server.overworld(),state,trip,path);
         var at=path.sample(Math.min(Math.max(0,path.distance()-1),trip.elapsed()*(double)path.distance()/Math.max(1,route.duration())),2);
         return java.util.Optional.of(new Vec3(at.x(),at.y(),at.z()));
     }

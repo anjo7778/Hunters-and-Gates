@@ -84,11 +84,55 @@ public final class RoadTrafficServer {
     private static final String PATIENT_MISSING = "huntersgates_patient_missing_since";
     private static final long PATIENT_REJOIN_GRACE=200;
     private static final String CANCEL_DISPATCH="huntersgates_cancel_medical_dispatch";
+    private static final String FREIGHT_ROUTE="huntersgates_freight_route",FREIGHT_PATH="huntersgates_freight_path",FREIGHT_LEG="huntersgates_freight_leg";
     private static final Set<UUID> REMOVING = new java.util.HashSet<>();
     // A cancelable native dismount can re-enter this original owner. The
     // current materialized tickets retain all durable retry authority.
     private static final Set<UUID> ARRIVING = new java.util.HashSet<>();
     private RoadTrafficServer() {}
+
+    private record FreightResume(CompoundTag data,Vec3 position,float yaw,double progress){}
+    private static boolean marketFreight(Trip trip){return trip!=null&&trip.actor().kind()==ActorKind.HUNTER&&trip.purpose()==Purpose.FREIGHT;}
+    private static UUID marketFreightVehicle(Trip trip){return UUID.nameUUIDFromBytes(("fleet:"+trip.id()+":"+trip.leg()).getBytes(StandardCharsets.UTF_8));}
+
+    /** Native body escrow, not an elapsed estimate, owns a paused physical
+     * shipment's pose. Unknown/mismatched snapshots hold the original cargo. */
+    private static java.util.Optional<FreightResume> freightResume(Vehicle vehicle,Trip trip,Route route,RoadVehicleRoute.Path path){
+        if(vehicle==null||vehicle.nativeData().isEmpty()||!marketFreight(trip)||route==null||route.mode()!=Mode.FREIGHT_ROAD
+                ||!marketFreightVehicle(trip).equals(vehicle.id())||vehicle.owner().kind()!=ActorKind.PUBLIC)return java.util.Optional.empty();
+        try{
+            var data=TagParser.parseTag(vehicle.nativeData());var tags=data.getCompound("NeoForgeData");
+            if(!data.hasUUID("UUID")||!vehicle.entityId().equals(data.getUUID("UUID"))
+                    ||!tags.hasUUID(AutomobilityAdapter.VEHICLE_TAG)||!vehicle.id().equals(tags.getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                    ||!tags.hasUUID(AutomobilityAdapter.TRIP_TAG)||!trip.id().equals(tags.getUUID(AutomobilityAdapter.TRIP_TAG))
+                    ||!tags.contains(FREIGHT_ROUTE,net.minecraft.nbt.Tag.TAG_STRING)||!route.id().equals(tags.getString(FREIGHT_ROUTE))
+                    ||!tags.contains(FREIGHT_PATH,net.minecraft.nbt.Tag.TAG_STRING)||!path.fingerprint().equals(tags.getString(FREIGHT_PATH))
+                    ||!tags.contains(FREIGHT_LEG,net.minecraft.nbt.Tag.TAG_INT)||tags.getInt(FREIGHT_LEG)!=trip.leg()
+                    ||!tags.contains(PROGRESS,net.minecraft.nbt.Tag.TAG_DOUBLE)||!tags.contains(GENERATION,net.minecraft.nbt.Tag.TAG_LONG)
+                    ||tags.getLong(GENERATION)<1)return java.util.Optional.empty();
+            var pos=data.getList("Pos",net.minecraft.nbt.Tag.TAG_DOUBLE);var rotation=data.getList("Rotation",net.minecraft.nbt.Tag.TAG_FLOAT);
+            double progress=tags.getDouble(PROGRESS);
+            if(pos.size()!=3||rotation.size()!=2||!Double.isFinite(progress)||progress<0||progress>path.distance())return java.util.Optional.empty();
+            var position=new Vec3(pos.getDouble(0),pos.getDouble(1),pos.getDouble(2));float yaw=rotation.getFloat(0);
+            if(!Double.isFinite(position.x)||!Double.isFinite(position.y)||!Double.isFinite(position.z)||!Float.isFinite(yaw)||!Float.isFinite(rotation.getFloat(1))
+                    ||Math.abs(position.x)>30_000_000||Math.abs(position.z)>30_000_000||Math.abs(position.y)>4096)return java.util.Optional.empty();
+            var measured=path.sample(progress,0);
+            if(position.distanceToSqr(new Vec3(measured.x(),measured.y(),measured.z()))>12*12)return java.util.Optional.empty();
+            return java.util.Optional.of(new FreightResume(data,position,yaw,progress));
+        }catch(Exception unavailable){return java.util.Optional.empty();}
+    }
+    public static java.util.Optional<Vec3> marketFreightPosition(ServerLevel level,TransportState state,Trip trip,RoadVehicleRoute.Path path){
+        if(!level.getServer().isSameThread()||!marketFreight(trip)||path==null)return java.util.Optional.empty();
+        var vehicle=state.vehicle(marketFreightVehicle(trip));
+        if(trip.materialized()){
+            var body=vehicle==null?null:level.getEntity(vehicle.entityId());
+            return body instanceof AutomobileEntity&&!body.isRemoved()&&body.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    &&trip.id().equals(body.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG))?java.util.Optional.of(body.position()):java.util.Optional.empty();
+        }
+        if(vehicle!=null&&!vehicle.nativeData().isEmpty())return freightResume(vehicle,trip,state.route(trip.currentRoute()),path).map(FreightResume::position);
+        if(trip.elapsed()!=0)return java.util.Optional.empty();
+        var source=path.sample(0,2);return java.util.Optional.of(new Vec3(source.x(),source.y(),source.z()));
+    }
 
     public static TransportService.TripResult board(ServerPlayer player, TransportState state, Trip trip) {
         if (trip.terminal()) return fail("This ticket has already completed or been cancelled.");
@@ -309,7 +353,7 @@ public final class RoadTrafficServer {
                     || finalTaxiApproach && !drive.path.nativeObserved() && !AutomobilityAdapter.clearTerminalApproach(level,
                         RoadConstructionServer.planFor(level).orElse(null), auto, new Vec3(target.x(), target.y(), target.z()))) {
                 AutomobilityAdapter.halt(auto);
-                if (!player && stuck >= 200 && !TransportService.nativeRoadService(route) && !observedCivilianPassenger(level,state,auto,trip,registration))
+                if (!player && stuck >= 200 && !TransportService.nativeRoadService(route) && !observedPassengerOrCargo(level,state,auto,trip,registration))
                     retire(level, state, auto, trip, cycle);
                 continue;
             }
@@ -323,7 +367,7 @@ public final class RoadTrafficServer {
             if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStopActiveVehicle(level, auto, new Vec3(target.x(),target.y(),target.z()), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
             if (finalTaxiApproach) AutomobilityAdapter.approachTerminal(auto, new Vec3(target.x(), target.y() + 0.5, target.z()));
             else AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
-            if (stuck >= 1000 && !player && !TransportService.nativeRoadService(route) && !observedCivilianPassenger(level,state,auto,trip,registration))
+            if (stuck >= 1000 && !player && !TransportService.nativeRoadService(route) && !observedPassengerOrCargo(level,state,auto,trip,registration))
                 retire(level, state, auto, trip, cycle);
         }
         if (level.getGameTime() % 20 == 0 && state.options().trafficDensity() > 0) {
@@ -510,11 +554,20 @@ public final class RoadTrafficServer {
         return auto.getPassengers().isEmpty();
     }
 
-    /** A traffic hold is not authority to discard an observed civilian's
-     * original body and re-create its ride. The existing offscreen/density
+    /** A traffic hold is not authority to discard an observed passenger or
+     * original cargo carrier and re-create its ride. The existing offscreen/density
      * branch still owns view retirement; visible stalls retain the same native
      * driver, seat and refundable ticket while the original road checks retry. */
-    private static boolean observedCivilianPassenger(ServerLevel level,TransportState state,AutomobileEntity auto,Trip primary,Vehicle vehicle){
+    private static boolean observedPassengerOrCargo(ServerLevel level,TransportState state,AutomobileEntity auto,Trip primary,Vehicle vehicle){
+        if(primary.purpose()==Purpose.FREIGHT&&primary.equals(state.trip(primary.id()))&&primary.status()==Status.TRAVELLING
+                &&primary.materialized()&&vehicle.status()==VehicleStatus.TRAVELLING&&vehicle.id().equals(primary.vehicle())
+                &&vehicle.entityId().equals(auto.getUUID())&&level.getEntity(auto.getUUID())==auto
+                &&auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                &&vehicle.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                &&auto.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                &&primary.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG))
+                &&com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),primary)
+                &&nearPlayer(level,auto.position(),96))return true;
         var city=CityLifeService.state(level.getServer());
         if(city==null||city.density()==0||vehicle.status()!=VehicleStatus.TRAVELLING
                 ||!primary.equals(state.trip(primary.id()))||primary.status()!=Status.TRAVELLING
@@ -594,6 +647,11 @@ public final class RoadTrafficServer {
         if(route.mode()==Mode.CAR&&reserved==null)return null;
         UUID vehicleId = reserved==null?UUID.nameUUIDFromBytes(("fleet:"+run).getBytes(StandardCharsets.UTF_8)):reserved.id();
         Vehicle registration = state.vehicle(vehicleId);
+        FreightResume resume=null;
+        if(marketFreight(trip)&&registration!=null&&!registration.nativeData().isEmpty()){
+            resume=freightResume(registration,trip,route,path).orElse(null);if(resume==null)return null;
+            startProgress=resume.progress();start=path.sample(startProgress,2);position=resume.position();
+        }
         if(trip.medicalDispatch()&&!trip.dispatching()&&(registration==null||registration.status()!=VehicleStatus.STORED
                 ||!registration.garage().equals(route.origin())||registration.nativeData().isEmpty()))return null;
         if(registration!=null&&TransportState.sharedRoad(registration)&&level.getEntity(registration.entityId()) instanceof AutomobileEntity existing){
@@ -621,6 +679,7 @@ public final class RoadTrafficServer {
                 || registration.status() == VehicleStatus.WRECKED || registration.status()==VehicleStatus.RECOVERING) return null;
         var next = path.sample(Math.min(path.distance(), start.distance() + 4), 2);
         float yaw = (float) Math.toDegrees(Math.atan2(-(next.x() - start.x()), next.z() - start.z()));
+        if(resume!=null)yaw=resume.yaw();
         AutomobileEntity auto;
         long generation = 1;
         try {
@@ -633,6 +692,10 @@ public final class RoadTrafficServer {
         } catch (Exception unavailable) { return null; }
         auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, vehicleId);
         auto.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG, trip.id());
+        if(marketFreight(trip)){
+            auto.getPersistentData().putString(FREIGHT_ROUTE,route.id());auto.getPersistentData().putString(FREIGHT_PATH,path.fingerprint());
+            auto.getPersistentData().putInt(FREIGHT_LEG,trip.leg());
+        }
         auto.getPersistentData().putDouble(PROGRESS, start.distance()); auto.getPersistentData().putLong(GENERATION, generation);
         // This freshly restored body has not yet had a native driving tick.
         // A prior generation's consecutive stall count cannot retire it before

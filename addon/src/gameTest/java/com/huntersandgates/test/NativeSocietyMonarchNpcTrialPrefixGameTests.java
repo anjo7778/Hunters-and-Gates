@@ -1276,6 +1276,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 body.setNoAi(coverFinalPause);
                 if(!coverFinalPause){
                     var target=PowerTargets.hostiles(body,16,8,enemy->enemy!=boss).stream().findFirst().orElse(null);
+                    if(target==null&&body.distanceToSqr(boss)<=16*16&&NativeSocietyPowerBridge.validTarget(body,boss)
+                            &&PowerCombat.hasLoadedLineOfSight(body,boss))target=boss;
                     body.setTarget(target);
                 }
             }
@@ -1287,6 +1289,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 actions+=Math.max(0,profile.combatSkillsUsed-coverStartingSkills.getOrDefault(body.getUUID(),profile.combatSkillsUsed));
             }
             return Map.of("original_bodies_and_profiles",bodies,"native_skill_actions",actions,"controlled_targets_and_final_pause",true,
+                    "boss_target_when_no_nearby_adds",true,
                     "final_pause_observed",coverFinalPause,"resources_or_cooldowns_reset",false);
         }
         static List<Integer> bounds(net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds value) {

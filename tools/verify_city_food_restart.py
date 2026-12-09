@@ -452,6 +452,8 @@ def verify_launch(root: Path, host: dict, row: dict, native_source: str, native_
     separator = ";" if native_os.startswith("Windows") else ":"
     classpath = separator.join(config["classpath"])
     expected_classpath = '-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n'
+    if native_os.startswith("Windows"):
+        expected_classpath = expected_classpath.replace("\n", "\r\n")
     require(bounded(original_file(root, "launch-classpath-args.txt")).decode("utf-8") == expected_classpath,
             "Retained launch classpath differs from its prepared native dependencies")
     for stage in ("fault", "resume"):

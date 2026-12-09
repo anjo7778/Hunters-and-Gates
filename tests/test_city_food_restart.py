@@ -153,7 +153,7 @@ def artifact(root):
     (root / "launch-vm-args.txt").write_bytes(vm); (root / "launch-program-args.txt").write_bytes(program)
     value["launch"]["argument_files_sha256"] = {gate.VM_RELATIVE: hashlib.sha256(vm).hexdigest(), gate.PROGRAM_RELATIVE: hashlib.sha256(program).hexdigest()}
     classpath = ":".join(value["launch"]["classpath"])
-    (root / "launch-classpath-args.txt").write_text('-cp\n"' + classpath + '"\n')
+    (root / "launch-classpath-args.txt").write_bytes(('-cp\n"' + classpath + '"\n').encode("utf-8"))
     (root / "prepared-source.json").write_text(json.dumps(value))
     manifest_sha = gate.digest(root / "prepared-source.json")
     for stage, report in (("fault", fault), ("resume", resume)):
@@ -178,7 +178,7 @@ def artifact(root):
     for name in ("fixture.nbt", "fault.nbt", "result.nbt"): (case / name).write_bytes(nbt({"synthetic_gate_only": (1, 1)}))
     fault["fault_nbt_sha256"] = gate.digest(case / "fault.nbt"); resume["result_nbt_sha256"] = gate.digest(case / "result.nbt")
     row["fixture_nbt_sha256"] = gate.digest(case / "fixture.nbt")
-    (case / "city-food-restart-run.marker").write_text(RUN + "\n")
+    (case / "city-food-restart-run.marker").write_bytes((RUN + "\n").encode("ascii"))
     (case / "gametest-results.xml").write_text('<testsuite tests="1" failures="0"><testcase name="huntersgates:city_food_restart_resume" classname="huntersgates:empty"/></testsuite>')
     row["xml_sha256"] = gate.verify_xml(case / "gametest-results.xml")
     for stage, report in (("fault", fault), ("resume", resume)):
@@ -208,6 +208,20 @@ class CityFoodRestartGateTests(unittest.TestCase):
             result = gate.verify_run(path, SOURCE, "Linux")
             self.assertEqual(result["native_processes"], 2)
             self.assertIn("not world-generation", result["scope"])
+
+    def test_original_native_os_binds_classpath_separator_and_line_endings(self):
+        for native_os, separator, newline in (("Linux", ":", "\n"), ("Windows 11", ";", "\r\n")):
+            with self.subTest(native_os=native_os), tempfile.TemporaryDirectory() as name:
+                root = Path(name); _, host, _, _ = artifact(root)
+                config = json.loads((root / "prepared-source.json").read_text())["launch"]
+                classpath = separator.join(config["classpath"])
+                canonical = ('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n').replace("\n", newline)
+                original = root / "launch-classpath-args.txt"
+                original.write_bytes(canonical.encode("utf-8"))
+                gate.verify_launch(root, host, host["cases"][0], SOURCE, native_os)
+                original.write_bytes(canonical.replace(separator, "!", 1).encode("utf-8"))
+                with self.assertRaisesRegex(ValueError, "classpath"):
+                    gate.verify_launch(root, host, host["cases"][0], SOURCE, native_os)
 
     def test_same_process_wrong_stage_source_world_and_graceful_or_timeout_exit_fail(self):
         changes = [lambda f, r, h: r.update(pid=f["pid"], process_started=f["process_started"]),

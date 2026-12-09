@@ -92,7 +92,7 @@ def main() -> None:
     run = str(uuid.uuid4()); (case / "municipal-restart-run.marker").write_text(run + "\n", encoding="ascii")
     host = {"schema": 1, "status": "running", "run": run, "source": source, "source_mode": "exact_committed",
             "prepared_manifest_sha256": manifest["sha256"], "observer_properties": OBSERVER_PROPERTIES,
-            "started": datetime.now(timezone.utc).isoformat(), "java": str(java), "native_tick_budget": 4000,
+            "started": datetime.now(timezone.utc).isoformat(), "java": str(java), "native_stage_tick_budget": 2000,
             "scope": "Authored v5 utility plant; finite native furnace, vessels, filters and saved municipal owners across three ordinary JVMs"}
     report = root / "host-result.json"; atomic_json(report, host)
     receipts = []; deadlines = (args.burning_timeout, args.exhausted_timeout, args.reopen_timeout)

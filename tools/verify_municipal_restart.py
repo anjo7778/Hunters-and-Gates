@@ -142,7 +142,7 @@ def verify_chain(burning: dict, exhausted: dict, reopen: dict, host: dict) -> di
     source = burning.get("source_facility"); plan = burning.get("plan")
     require(source == "f/0/1/government/0" and type(plan) is str and SHA.fullmatch(plan), "Wrong original versioned municipal fixture")
     require(host.get("observer_properties") == OBSERVER_PROPERTIES, "The sole municipal observer must be explicitly selected")
-    require(host.get("run") == run and host.get("native_tick_budget") == 4000, "Wrong run or original native tick budget")
+    require(host.get("run") == run and host.get("native_stage_tick_budget") == 2000, "Wrong run or original per-stage native tick budget")
     base_funds = burning.get("initial_funds"); base_operator = burning.get("initial_operator")
     require(type(base_funds) is dict and type(base_operator) is dict, "Missing first-process declared finite accounts")
     require(set(base_funds) == {"money", "public", "initial_capital", "external_inflow", "external_outflow"}, "Incomplete first-process finite funds")
@@ -176,6 +176,11 @@ def verify_chain(burning: dict, exhausted: dict, reopen: dict, host: dict) -> di
                 and type(host.get(stage + "_exit")) is int and host.get(stage + "_exit") == 0 and host.get(stage + "_timed_out") is False,
                 "Native phase did not stop normally under its original host process")
         boot = integer(row, "boot_time", 0, 2**63 - 1); saved = integer(row, "saved_time", boot + 1, boot + 2000)
+        require(row.get("capture_phase") == "stop_request_before_native_shutdown"
+                and row.get("native_cells_verified_from_disk") is True
+                and row.get("no_native_ticks_after_stop_request") is True,
+                "Native stop requires an immutable live observation and exact actual stopped-region verification")
+        integer(row, "stop_requested_time", saved, saved)
         integer(row, "fuel_started", started, started)
         if index == 0: require(boot <= started and 200 <= saved - started <= 799, "Checkpoint must retain the actual native partial burn")
         else:

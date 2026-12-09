@@ -10,6 +10,9 @@ import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.citylife.*;
 import com.huntersandgates.society.*;
 import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
+import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
+import java.io.RandomAccessFile;
 import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -40,7 +43,11 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.PalettedContainer;
+import net.minecraft.world.level.chunk.storage.RegionFileVersion;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.fml.loading.FMLPaths;
@@ -86,6 +93,10 @@ public final class NativeSocietyMunicipalRestartGameTests {
         CityLifeState state;InfrastructureSavedData infrastructure;InfrastructurePlan plan;
         InfrastructurePlan.Facility source,hospital;
         CompoundTag witness,baselineFunds,baselinePolicy,baselineOperator;
+        CompoundTag stoppedWitness;
+        Map<String,Object> stoppedResources,stoppedFunds,stoppedPolicy,stoppedOperator;
+        Path societyFile,infrastructureFile;
+        final Set<Path> requiredOwnerFiles=new TreeSet<>(),optionalOwnerFiles=new TreeSet<>();
         long fuelStarted=-1,lastTick=-1,exhaustedAt=-1;int settlements,denied;
         boolean armed,stopping,finished,firstCargoDelivered;
 
@@ -273,31 +284,98 @@ public final class NativeSocietyMunicipalRestartGameTests {
 
         void stop()throws Exception {
             stopping=true;SocietyServices.changed(server);infrastructure.setDirty();
+            // Native stop closes every chunk provider before its RETURN hook.
+            // Capture immutable observations while their original owners are
+            // still live. The callback below then verifies the actual stopped
+            // disk files without asking a closed world to load another chunk.
+            stoppedResources=resources();stoppedFunds=fundSummary();stoppedPolicy=policySummary();stoppedOperator=operatorSummary();
+            societyFile=ownerFile(societyName());infrastructureFile=ownerFile(InfrastructureSavedData.NAME);
+            var saved=new CompoundTag();saved.putString("run",run);saved.putLong("seed",level.getSeed());saved.putLong("saved_time",level.getGameTime());
+            saved.putString("source",source.id());saved.putString("hospital",hospital.id());saved.put("services",services().copy());
+            saved.put("infrastructure",infrastructure.save(new CompoundTag(),level.registryAccess()).copy());
+            saved.put("cells",cells());saved.putString("resources_json",JSON.toJson(stoppedResources));saved.putLongArray("chunks",chunks.stream().mapToLong(Long::longValue).toArray());
+            saved.put("baseline_funds",baselineFunds.copy());saved.put("baseline_policy",baselinePolicy.copy());saved.put("baseline_operator",baselineOperator.copy());saved.put("funds",funds());
+            saved.putUUID("worker",worker.id());saved.putInt("saved_cargo",cargoStone());saved.putLong("fuel_started",fuelStarted);saved.putInt("settlements",settlements);
+            var observers=new ListTag();for(var player:players){var row=new CompoundTag();row.putUUID("id",player.getUUID());row.putString("name",player.getGameProfile().getName());
+                row.putLong("gold",PlayerGuildFunds.balance(player));row.putDouble("x",player.getX());row.putDouble("y",player.getY());row.putDouble("z",player.getZ());observers.add(row);}
+            saved.put("players",observers);stoppedWitness=saved;
+            requiredOwnerFiles.add(world.resolve("level.dat"));requiredOwnerFiles.add(societyFile);requiredOwnerFiles.add(infrastructureFile);requiredOwnerFiles.add(world.resolve("data/chunks.dat"));
+            for(var player:players)requiredOwnerFiles.add(world.resolve("playerdata").resolve(player.getUUID()+".dat"));
+            for(long key:chunks){var chunk=new ChunkPos(key);var region="r."+chunk.getRegionX()+"."+chunk.getRegionZ()+".mca";
+                requiredOwnerFiles.add(world.resolve("region").resolve(region));optionalOwnerFiles.add(world.resolve("entities").resolve(region));
+                optionalOwnerFiles.add(world.resolve("region").resolve("c."+chunk.x+"."+chunk.z+".mcc"));}
+            report.put("capture_phase","stop_request_before_native_shutdown");report.put("stop_requested_time",saved.getLong("saved_time"));
+            report.put("resources",stoppedResources);report.put("funds",stoppedFunds);report.put("policy",stoppedPolicy);report.put("operator",stoppedOperator);
+            report.put("fuel_started",fuelStarted);report.put("source_facility",source.id());report.put("plan",plan.fingerprint());report.put("worker",worker.id());
+            report.put("walked",walked);report.put("largest_step",largestStep);report.put("settlements",settlements);report.put("denied_settlements",denied);
+            report.put("power_observation",state.municipalPowerObservation(source.id()));report.put("water_observation",state.municipalWaterObservation(source.id()));
             for(var player:players)playerStorage(server).save(player);
             NativeStopEvidence.observe(server,()->{try{finishSaved();}catch(Throwable failure){fail(failure);}});server.halt(false);
         }
 
         void finishSaved()throws Exception {
-            check(read(world.resolve("level.dat")).getCompound("Data").getLong("Time")==level.getGameTime(),"Native level.dat saved the actual stopping clock");
-            var nativeServices=read(ownerFile(societyName())).getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY);
-            var nativeInfrastructure=read(ownerFile(InfrastructureSavedData.NAME)).getCompound("data");
-            check(nativeServices.equals(services())&&nativeInfrastructure.equals(infrastructure.save(new CompoundTag(),level.registryAccess())),"Native DataStorage persisted the original Society and infrastructure owners exactly");
-            var saved=new CompoundTag();saved.putString("run",run);saved.putLong("seed",level.getSeed());saved.putLong("saved_time",level.getGameTime());
-            saved.putString("source",source.id());saved.putString("hospital",hospital.id());saved.put("services",nativeServices.copy());saved.put("infrastructure",nativeInfrastructure.copy());
-            saved.put("cells",cells());saved.putString("resources_json",JSON.toJson(resources()));saved.putLongArray("chunks",chunks.stream().mapToLong(Long::longValue).toArray());
-            saved.put("baseline_funds",baselineFunds.copy());saved.put("baseline_policy",baselinePolicy.copy());saved.put("baseline_operator",baselineOperator.copy());saved.put("funds",funds());
-            saved.putUUID("worker",worker.id());saved.putInt("saved_cargo",cargoStone());saved.putLong("fuel_started",fuelStarted);saved.putInt("settlements",settlements);
-            var observers=new ListTag();for(var player:players){var row=new CompoundTag();row.putUUID("id",player.getUUID());row.putString("name",player.getGameProfile().getName());
-                row.putLong("gold",PlayerGuildFunds.balance(player));row.putDouble("x",player.getX());row.putDouble("y",player.getY());row.putDouble("z",player.getZ());
-                row.put("native_data",read(world.resolve("playerdata").resolve(player.getUUID()+".dat")));observers.add(row);}saved.put("players",observers);
+            check(stoppedWitness!=null,"Only an observed live stop request can produce a stopped witness");
+            var saved=stoppedWitness.copy();
+            check(read(world.resolve("level.dat")).getCompound("Data").getLong("Time")==saved.getLong("saved_time"),"Native level.dat saved the stop-request clock without another native tick");
+            var nativeServices=read(societyFile).getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY);
+            var nativeInfrastructure=read(infrastructureFile).getCompound("data");
+            check(nativeServices.equals(saved.getCompound("services"))&&nativeInfrastructure.equals(saved.getCompound("infrastructure")),"Native DataStorage persisted the exact stop-request services, accounts, policy and infrastructure");
+            verifyStoppedCells(saved.getCompound("cells"));
+            for(var raw:saved.getList("players",Tag.TAG_COMPOUND)){var row=(CompoundTag)raw;
+                row.put("native_data",read(world.resolve("playerdata").resolve(row.getUUID("id")+".dat")));}
             Path path=directory.resolve(stage+".nbt");check(!Files.exists(path),"A stopped witness is immutable");NbtIo.writeCompressed(saved,path);force(path);
-            report.put("status",stage.equals("reopen")?"passed":stage+"_saved");report.put("native_stop_returned",true);report.put("saved_time",level.getGameTime());
-            report.put("fuel_started",fuelStarted);report.put("source_facility",source.id());report.put("plan",plan.fingerprint());
-            report.put("resources",resources());report.put("funds",fundSummary());report.put("policy",policySummary());report.put("operator",operatorSummary());report.put("worker",worker.id());
-            report.put("walked",walked);report.put("largest_step",largestStep);report.put("settlements",settlements);report.put("denied_settlements",denied);
-            report.put("power_observation",state.municipalPowerObservation(source.id()));report.put("water_observation",state.municipalWaterObservation(source.id()));
+            report.put("status",stage.equals("reopen")?"passed":stage+"_saved");report.put("native_stop_returned",true);report.put("saved_time",saved.getLong("saved_time"));
+            report.put("native_cells_verified_from_disk",true);report.put("no_native_ticks_after_stop_request",true);
             report.put("services_sha256",shaText(nativeServices.toString()));report.put("infrastructure_sha256",shaText(nativeInfrastructure.toString()));
             report.put("witness_sha256",sha(path));report.put("owner_sha256",ownerHashes());report.put("finished",Instant.now().toString());writeReport();finished=true;
+        }
+
+        /** Read native region bytes after successful shutdown. No RegionFile or
+         * chunk owner is opened for writing, and no closed level is queried. */
+        CompoundTag stoppedChunk(ChunkPos chunk)throws Exception {
+            Path region=world.resolve("region").resolve("r."+chunk.getRegionX()+"."+chunk.getRegionZ()+".mca");
+            try(var input=new RandomAccessFile(region.toFile(),"r")){
+                input.seek(4L*((chunk.x&31)+(chunk.z&31)*32));int location=input.readInt();
+                int sector=location>>>8,sectors=location&255;
+                check(sector>=2&&sectors>0&&(long)(sector+sectors)*4096<=input.length(),"Original stopped region has a bounded actual chunk sector");
+                input.seek((long)sector*4096);int length=input.readInt(),compression=input.readUnsignedByte();
+                check(length>0&&length<=sectors*4096-4,"Original stopped chunk length fits its native sectors");
+                byte[] payload;
+                if((compression&128)!=0){
+                    check(length==1,"External native chunk has only its original region pointer");
+                    Path external=world.resolve("region").resolve("c."+chunk.x+"."+chunk.z+".mcc");
+                    check(Files.size(external)<=16L*1024*1024,"Bounded original external native chunk");payload=Files.readAllBytes(external);
+                }else{payload=new byte[length-1];input.readFully(payload);}
+                var version=RegionFileVersion.fromId(compression&127);check(version!=null,"Original stopped chunk uses a known native codec");
+                try(var decoded=new DataInputStream(version.wrap(new ByteArrayInputStream(payload)))){
+                    var tag=NbtIo.read(decoded,NbtAccounter.create(128L*1024*1024));
+                    check(tag.getInt("xPos")==chunk.x&&tag.getInt("zPos")==chunk.z,"Native region retains the original chunk identity");return tag;
+                }
+            }
+        }
+        void verifyStoppedCells(CompoundTag expected)throws Exception {
+            var chunksRead=new HashMap<Long,CompoundTag>();var sections=new HashMap<String,PalettedContainer<BlockState>>();
+            var codec=PalettedContainer.codecRW(Block.BLOCK_STATE_REGISTRY,BlockState.CODEC,PalettedContainer.Strategy.SECTION_STATES,Blocks.AIR.defaultBlockState());
+            for(String key:expected.getAllKeys()){
+                var pos=BlockPos.of(Long.parseLong(key));var chunk=new ChunkPos(pos);var tag=chunksRead.get(chunk.toLong());
+                if(tag==null){tag=stoppedChunk(chunk);chunksRead.put(chunk.toLong(),tag);}
+                int sectionY=Math.floorDiv(pos.getY(),16);String sectionKey=chunk.toLong()+":"+sectionY;var states=sections.get(sectionKey);
+                if(states==null){
+                    CompoundTag section=null;for(var raw:tag.getList("sections",Tag.TAG_COMPOUND)){
+                        var candidate=(CompoundTag)raw;if(candidate.getByte("Y")==sectionY){section=candidate;break;}}
+                    check(section!=null&&section.contains("block_states",Tag.TAG_COMPOUND),"Original native section owns every witnessed utility cell");
+                    states=codec.parse(NbtOps.INSTANCE,section.getCompound("block_states")).getOrThrow();sections.put(sectionKey,states);
+                }
+                var actual=states.get(pos.getX()&15,pos.getY()&15,pos.getZ()&15);var cell=expected.getCompound(key);
+                check(BlockState.CODEC.encodeStart(NbtOps.INSTANCE,actual).getOrThrow().equals(cell.get("block")),"Stopped native region preserves the exact utility block state at "+pos);
+                CompoundTag entity=null;for(var raw:tag.getList("block_entities",Tag.TAG_COMPOUND)){
+                    var candidate=(CompoundTag)raw;if(candidate.getInt("x")==pos.getX()&&candidate.getInt("y")==pos.getY()&&candidate.getInt("z")==pos.getZ()){
+                        check(entity==null,"One original native block entity owns a witnessed cell");entity=candidate.copy();}}
+                if(cell.contains("entity",Tag.TAG_COMPOUND)){
+                    check(entity!=null&&!entity.getBoolean("keepPacked"),"The stopped chunk owns the fully saved original block entity");
+                    entity.remove("keepPacked");check(entity.equals(cell.getCompound("entity")),"Stopped native region preserves exact furnace, stock and filter NBT at "+pos);
+                }else check(entity==null,"No unexpected block entity replaces an original native utility cell");
+            }
         }
 
         MunicipalPlantOperations.Job job(){return NativeSocietyMunicipalPlantOperationsGameTests.PlantFixture.jobs(state).stream().filter(j->j.facility().equals(source.id())).findFirst().orElse(null);}
@@ -398,19 +476,23 @@ public final class NativeSocietyMunicipalRestartGameTests {
         String societyName(){var data=SocietyServices.nativeData(server);var names=((WorkshopDataStorageAccessor)(Object)level.getDataStorage()).huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==data).map(Map.Entry::getKey).toList();check(names.size()==1,"One native Society SavedData file");return names.getFirst();}
         Path ownerFile(String name){return ((WorkshopDataStorageAccessor)(Object)level.getDataStorage()).huntersgates$dataFile(name).toPath();}
         Map<String,String> ownerHashes()throws Exception {
-            var paths=new TreeSet<Path>();paths.add(world.resolve("level.dat"));paths.add(ownerFile(societyName()));paths.add(ownerFile(InfrastructureSavedData.NAME));paths.add(world.resolve("data/chunks.dat"));
-            for(var player:players)paths.add(world.resolve("playerdata").resolve(player.getUUID()+".dat"));
-            for(long key:chunks){var p=new ChunkPos(key);var region=world.resolve("region").resolve("r."+p.getRegionX()+"."+p.getRegionZ()+".mca");paths.add(region);var entities=world.resolve("entities").resolve(region.getFileName());if(Files.isRegularFile(entities))paths.add(entities);}
+            var paths=new TreeSet<Path>(requiredOwnerFiles);for(var path:optionalOwnerFiles)if(Files.isRegularFile(path))paths.add(path);
             var result=new TreeMap<String,String>();for(var path:paths){check(path.toAbsolutePath().normalize().startsWith(world),"Original saved owner stays inside this world");result.put(world.relativize(path.toAbsolutePath().normalize()).toString().replace('\\','/'),sha(path));}return result;
         }
         void event(String name){events.add(Map.of("name",name,"tick",level.getGameTime(),"settlements",settlements));}
-        String diagnostic(){return "stage="+stage+"/tick="+level.getGameTime()+"/fuel_started="+fuelStarted+"/settlements="+settlements;}
+        String diagnostic(){return "stage="+stage+"/tick="+(stopping&&stoppedWitness!=null?stoppedWitness.getLong("saved_time"):level.getGameTime())+"/fuel_started="+fuelStarted+"/settlements="+settlements;}
         void writeReport()throws Exception {var path=directory.resolve(stage+"-result.json");Files.writeString(path,new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report)+"\n");force(path);}
-        void fail(Throwable failure){if(finished)return;stopping=true;failure.printStackTrace();try{
+        void fail(Throwable failure){if(finished)return;boolean afterStopRequest=stopping;stopping=true;failure.printStackTrace();try{
             report.put("status","failed");report.put("failure",failure.toString());report.put("diagnostic",diagnostic());
-            if(state!=null)report.put("failure_funds",fundSummary());
-            if(worker!=null&&company!=null)report.put("failure_operator",operatorSummary());
-            if(source!=null)report.put("failure_resources",resources());writeReport();
+            if(afterStopRequest){
+                if(stoppedFunds!=null)report.put("failure_funds",stoppedFunds);
+                if(stoppedOperator!=null)report.put("failure_operator",stoppedOperator);
+                if(stoppedResources!=null)report.put("failure_resources",stoppedResources);
+            }else{
+                if(state!=null)report.put("failure_funds",fundSummary());
+                if(worker!=null&&company!=null)report.put("failure_operator",operatorSummary());
+                if(source!=null)report.put("failure_resources",resources());
+            }writeReport();
         }catch(Throwable evidenceFailure){failure.addSuppressed(evidenceFailure);evidenceFailure.printStackTrace();}Runtime.getRuntime().halt(74);}
     }
     private static long number(Object value,String name)throws Exception{var field=value.getClass().getDeclaredField(name);field.setAccessible(true);return ((Number)field.get(value)).longValue();}

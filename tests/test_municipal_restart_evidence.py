@@ -53,6 +53,8 @@ def receipts():
                    pid=201 + index, process_started=f"2026-12-09T01:0{index}:00Z", world="/isolated/native-world", native_seed=707,
                    tick_rate=20, native_stop_returned=True, setup_process_only=index == 0,
                    boot_time=0 if index == 0 else times[index - 1], saved_time=at, fuel_started=100,
+                   capture_phase="stop_request_before_native_shutdown", stop_requested_time=at,
+                   native_cells_verified_from_disk=True, no_native_ticks_after_stop_request=True,
                    worker=WORKER, source_facility=SOURCE, plan="a" * 64,
                    resources=resources(stage), operator=operator(int(index > 0), index == 0),
                    funds=dict(FUNDS, public=FUNDS["public"] - int(index > 0)), policy=deepcopy(POLICY),
@@ -74,7 +76,7 @@ def receipts():
                 row.update(first_cargo_delivered=True, first_delivery_tick=410, normal_view_materialized_tick=351,
                            walked=14.5, largest_step=.48)
         rows.append(row)
-    host = dict(schema=1, run=RUN, observer_properties=OBSERVER_PROPERTIES.copy(), native_tick_budget=4000)
+    host = dict(schema=1, run=RUN, observer_properties=OBSERVER_PROPERTIES.copy(), native_stage_tick_budget=2000)
     for index, stage in enumerate(stages): host.update({stage + "_pid": 201 + index, stage + "_exit": 0, stage + "_timed_out": False})
     return [*rows, host]
 
@@ -109,9 +111,15 @@ class EvidenceTests(unittest.TestCase):
     def test_all_three_normal_processes_and_sole_observer_are_required(self):
         for index, key, value in ((0,"status","passed"), (1,"status","running"), (2,"native_stop_returned",False),
                                   (1,"stage","burning"), (1,"setup_process_only",True), (3,"reopen_exit",74),
-                                  (3,"exhausted_timed_out",True), (3,"burning_exit",False), (3,"native_tick_budget",8000)):
+                                  (3,"exhausted_timed_out",True), (3,"burning_exit",False), (3,"native_stage_tick_budget",4000)):
             with self.subTest(key=key): self.rejected(lambda r:r[index].__setitem__(key,value))
         self.rejected(lambda r:r[3]["observer_properties"].append("-Dhuntersgates.developmentRestart=true"))
+
+    def test_pre_stop_snapshot_alone_or_a_later_saved_tick_cannot_qualify(self):
+        for index, key, value in ((0,"capture_phase","after_world_close"), (1,"native_cells_verified_from_disk",False),
+                                  (2,"no_native_ticks_after_stop_request",False), (2,"stop_requested_time",1959)):
+            with self.subTest(key=key): self.rejected(lambda r:r[index].__setitem__(key,value))
+        self.rejected(lambda r:r[1].pop("native_cells_verified_from_disk"))
 
     def test_same_jvm_clock_reset_or_other_world_cannot_qualify(self):
         for index, key, value in ((1,"process_started","2026-12-09T01:00:00Z"), (1,"world","/another/native-world"),

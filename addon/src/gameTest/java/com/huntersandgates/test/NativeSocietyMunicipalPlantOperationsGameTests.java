@@ -7,6 +7,7 @@ import java.lang.reflect.Method;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -280,10 +281,18 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 treasury=f.state.publicBalance(0);total=f.state.totalGold();var p=f.state.property(f.source.id());var owner=p.owner();
                 var clean=f.stock.saveWithoutMetadata(f.level.registryAccess());var named=clean.copy();
                 named.putString("CustomName","{\"text\":\"Player-labelled stock\"}");f.stock.loadWithComponents(named,f.level.registryAccess());f.advance();
-                h.assertTrue(f.job()==null,"A named native stock container is not municipal operating inventory");f.stock.loadWithComponents(clean,f.level.registryAccess());
+                h.assertTrue(f.job()==null,"A named native stock container is not municipal operating inventory");
+                // Native NBT loading leaves an existing name unchanged when
+                // CustomName is absent. Remove the actual implicit component,
+                // retaining this same barrel and its exact finite contents.
+                f.stock.applyComponents(f.stock.collectComponents(),DataComponentPatch.builder().remove(DataComponents.CUSTOM_NAME).build());
+                h.assertTrue(f.stock.saveWithoutMetadata(f.level.registryAccess()).equals(clean),
+                        "The metadata-negative fixture restores the exact original plain native barrel and inventory");
                 var locked=clean.copy();locked.putString("Lock","declared-test-lock");
                 f.stock.loadWithComponents(locked,f.level.registryAccess());f.advance();
                 h.assertTrue(f.job()==null,"A native locked stock barrel is never consumed by automatic work");f.stock.loadWithComponents(clean,f.level.registryAccess());
+                h.assertTrue(f.stock.saveWithoutMetadata(f.level.registryAccess()).equals(clean),
+                        "The lock-negative fixture restores clean metadata without replacing native stock");
                 long currentSlot=routineSlot(f.worker);field(f.worker,"lastRoutineSlot",currentSlot-1);f.advance();
                 h.assertTrue(f.job()==null&&count(f.stock,Items.OAK_LOG)==12,
                         "An expired original routine slot cannot reserve another task before the ordinary scheduler owns the new shift");
@@ -439,7 +448,8 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 field(f.state,"infrastructureFingerprint",plan.fingerprint());var saved=InfrastructureSavedData.create(plan);
                 // Only the original loaded component reservations are ready.
                 // Distant reservations remain entirely uncommissioned.
-                for(long key:f.chunks)saved.markComplete(ChunkPos.getX(key),ChunkPos.getZ(key));
+                for(long key:f.chunks){int x=ChunkPos.getX(key),z=ChunkPos.getZ(key);
+                    if(plan.reservesChunk(x,z))saved.markComplete(x,z);}
                 f.utilities.original.active.put(f.level,saved);
                 power=method(MunicipalPowerService.class,"refresh",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class);
                 water=method(MunicipalWaterService.class,"refresh",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class);

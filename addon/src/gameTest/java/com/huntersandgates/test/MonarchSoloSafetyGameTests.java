@@ -76,16 +76,17 @@ public final class MonarchSoloSafetyGameTests {
             var visit=saved.state().active(scene.holder()).orElseThrow();
             var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(realm).getInstance(visit.instance()).orElseThrow();
             var guardId=instance.encounter("vanguard").orElseThrow().trackedMobs().iterator().next();
-            // Native GameTest scheduling may revisit a callback that schedules its own verification.
-            // Foreign admission synchronously retires this visit, so perform the real attack once.
+            // Native cross-dimension entity registration can finish after the encounter record.
+            // Wait for the original body, then perform foreign admission and the real attack once.
             boolean[] actionStarted={false};
-            helper.runAfterDelay(2,()->{
+            helper.onEachTick(()->{
             if(actionStarted[0])return;
+            var guard=(LivingEntity)realm.getEntity(guardId);
+            if(guard==null)return;
             actionStarted[0]=true;
             LivingEntity outsider=null;
             try{
-            var guard=(LivingEntity)realm.getEntity(guardId);
-            helper.assertTrue(guard!=null&&guard.isAlive(),"The original spawned guard joins the native entity index before the foreign attack");
+            helper.assertTrue(guard.isAlive(),"The original spawned guard joins the native entity index before the foreign attack");
             outsider=EntityType.HUSK.create(realm);helper.assertTrue(outsider!=null,"Actual outsider exists");
             outsider.setPos(actor.position().add(1,0,0));((Mob)outsider).setNoAi(true);
             outsider.getPersistentData().putString("huntersgates_summoner",actor.getUUID().toString());

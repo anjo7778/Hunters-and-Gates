@@ -16,7 +16,8 @@ public final class NativeSocietyMonarchSoloGameTests {
     @GameTest(template="empty",batch="monarch_solo_original_armor_wear",timeoutTicks=340)
     public static void originalGuardianWoundsWearOwnedNpcArmorAndReturnPreservesIt(GameTestHelper helper){
         var probe=new SoloProbe(helper,"creation",false,"guardian_wear");
-        var actor=probe.actor;actor.setNoAi(true);
+        var actor=probe.actor;
+        actor.getPersistentData().putLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_LAST_DECISION,Long.MAX_VALUE);
         var slots=java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
                 net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET);
         var enemies=((net.minecraft.server.level.ServerLevel)actor.level()).getEntitiesOfClass(net.minecraft.world.entity.monster.Vindicator.class,

@@ -1,7 +1,5 @@
 package com.huntersandgates.citylife;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
@@ -9,16 +7,15 @@ import com.huntersandgates.city.infrastructure.MunicipalPlantFixtures;
 import com.huntersandgates.city.infrastructure.MunicipalPowerFixtures;
 import com.huntersandgates.city.infrastructure.MunicipalWaterFixtures;
 import com.huntersandgates.citylife.CityLifeState.*;
+import com.huntersandgates.citylife.MunicipalPlantCustody.Job;
+import com.huntersandgates.citylife.MunicipalPlantCustody.Phase;
+import com.huntersandgates.citylife.MunicipalPlantCustody.Work;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.tournament.TournamentService;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -39,50 +36,14 @@ import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
  * Actual inventory extraction creates the one retained cargo; native attendance
  * and insertion settle it. Minecraft alone burns fuel and executes recipes. */
 public final class MunicipalPlantOperations {
-    public static final int MAX_JOBS=32*9, BATCH=8;
-    public enum Work { INPUT, FUEL, OUTPUT, FILTER }
-    public enum Phase { PICKUP, CARRY, RETURN, HOLD }
-    // Registry names keep the Society codec usable without a bootstrapped game.
-    private static final List<String> INPUTS=List.of("minecraft:oak_log","minecraft:cobblestone",
-            "minecraft:sand","minecraft:raw_iron","minecraft:raw_copper");
-    private static final Set<String> OUTPUTS=Set.of("minecraft:charcoal","minecraft:stone",
-            "minecraft:glass","minecraft:iron_ingot","minecraft:copper_ingot");
-    private static final List<String> FUELS=List.of("minecraft:coal","minecraft:charcoal");
-
-    /** One finite plain stack, carried by the same civilian identity as its
-     * native trip. HOLD contains no reusable cargo: a callback changed an owner
-     * during a native write and its disposition requires inspection. */
-    public static final class Job {
-        final String facility,supplier,item;
-        final UUID worker;
-        final Work work;
-        final int bank;
-        Phase phase;
-        int count;
-        transient boolean writing;
-        transient long lastActionTick=Long.MIN_VALUE;
-        private Job(String facility,String supplier,UUID worker,Work work,int bank,String item,Phase phase,int count){
-            this.facility=key(facility);this.supplier=key(supplier);this.worker=Objects.requireNonNull(worker);
-            this.work=Objects.requireNonNull(work);this.bank=bank;this.item=Objects.requireNonNull(item);
-            this.phase=Objects.requireNonNull(phase);this.count=count;
-            if(!supported(work,item)||work==Work.FILTER&&bank!=-1||work!=Work.FILTER&&(bank<0||bank>=MunicipalPowerFixtures.FEEDS)
-                    ||count<0||count>(work==Work.FUEL?1:BATCH)
-                    ||((phase==Phase.CARRY||phase==Phase.RETURN)!=(count>0)))throw invalid();
-            if(work==Work.OUTPUT&&!facility.equals(supplier))throw invalid();
-        }
-        public String facility(){return facility;}public String supplier(){return supplier;}
-        public UUID worker(){return worker;}public Work work(){return work;}public int bank(){return bank;}
-        public String item(){return item;}public Phase phase(){return phase;}public int count(){return count;}
-    }
+    public static final int MAX_JOBS=MunicipalPlantCustody.MAX_JOBS, BATCH=MunicipalPlantCustody.BATCH;
+    private static final List<String> INPUTS=MunicipalPlantCustody.INPUTS;
+    private static final Set<String> OUTPUTS=MunicipalPlantCustody.OUTPUTS;
+    private static final List<String> FUELS=MunicipalPlantCustody.FUELS;
     private record Endpoint(InfrastructurePlan.Facility facility,BlockPos position,Container inventory){}
     private record Candidate(Work work,int bank,String item,String supplier){}
     private MunicipalPlantOperations(){}
 
-    private static IllegalArgumentException invalid(){return new IllegalArgumentException("Invalid municipal plant custody");}
-    private static String key(String value){if(value==null||value.isBlank()||value.length()>128)throw invalid();return value;}
-    private static boolean supported(Work work,String item){return switch(work){
-        case INPUT->INPUTS.contains(item);case FUEL->FUELS.contains(item);case OUTPUT->OUTPUTS.contains(item);
-        case FILTER->"minecraft:charcoal".equals(item);};}
     private static String output(String raw){return switch(raw){
         case "minecraft:oak_log"->"minecraft:charcoal";case "minecraft:cobblestone"->"minecraft:stone";
         case "minecraft:sand"->"minecraft:glass";case "minecraft:raw_iron"->"minecraft:iron_ingot";
@@ -92,58 +53,8 @@ public final class MunicipalPlantOperations {
     private static boolean plain(ItemStack stack){return stack.isEmpty()||stack.getCount()>0&&stack.getCount()<=stack.getMaxStackSize()
             &&MunicipalRepairSupply.matches(stack,stack.getItem());}
 
-    public static JsonArray write(CityLifeState state){
-        var rows=new JsonArray();
-        for(var job:state.plantOperations.values()){
-            var row=new JsonObject();row.addProperty("facility",job.facility);row.addProperty("supplier",job.supplier);
-            row.addProperty("worker",job.worker.toString());row.addProperty("work",job.work.name());row.addProperty("bank",job.bank);
-            row.addProperty("item",job.item);row.addProperty("phase",job.phase.name());row.addProperty("count",job.count);rows.add(row);
-        }
-        return rows;
-    }
-    static void read(CityLifeState state,JsonArray rows){
-        if(rows==null||rows.size()>MAX_JOBS)throw invalid();
-        var workers=new HashSet<UUID>();
-        for(var raw:rows){
-            if(!raw.isJsonObject())throw invalid();var row=raw.getAsJsonObject();
-            if(!row.keySet().equals(Set.of("facility","supplier","worker","work","bank","item","phase","count")))throw invalid();
-            Job job;
-            try{job=new Job(text(row,"facility"),text(row,"supplier"),UUID.fromString(text(row,"worker")),
-                    Work.valueOf(text(row,"work")),number(row,"bank"),text(row,"item"),Phase.valueOf(text(row,"phase")),number(row,"count"));}
-            catch(RuntimeException malformed){throw invalid();}
-            if(job.phase!=Phase.HOLD&&!workers.add(job.worker)||state.plantOperations.putIfAbsent(job.facility,job)!=null)throw invalid();
-        }
-    }
-    private static String text(JsonObject row,String field){
-        var value=row.get(field);if(value==null||!value.isJsonPrimitive()||!value.getAsJsonPrimitive().isString())throw invalid();
-        return key(value.getAsString());
-    }
-    private static int number(JsonObject row,String field){
-        var value=row.get(field);if(value==null||!value.isJsonPrimitive()||!value.getAsJsonPrimitive().isNumber())throw invalid();
-        return new BigDecimal(value.getAsString()).intValueExact();
-    }
-    /** Structural save validation deliberately does not grant physical readiness
-     * or require a living/on-duty worker. Interrupted cargo remains retained. */
-    static void validate(CityLifeState state){
-        if(state.plantOperations.size()>MAX_JOBS)throw invalid();
-        var workers=new HashSet<UUID>();var sites=new HashSet<String>();
-        for(var entry:state.plantOperations.entrySet()){
-            var job=entry.getValue();var plant=state.property(job.facility);var source=state.property(job.supplier);
-            var worker=state.civilian(job.worker);
-            if(!entry.getKey().equals(job.facility)||job.phase!=Phase.HOLD&&!workers.add(job.worker)||plant==null||!plant.kind.equals("GOVERNMENT")
-                    ||source==null||plant.country!=source.country||plant.city!=source.city
-                    ||!sites.add(plant.country+":"+plant.city)||worker==null||worker.country!=plant.country||worker.city!=plant.city
-                    ||!job.facility.equals(job.supplier)&&!source.kind.equals("WORKSHOP")
-                    ||job.phase!=Phase.HOLD&&(state.repairs.values().stream().anyMatch(r->job.worker.equals(r.repairWorker)
-                        ||r.repairCargo!=null&&job.worker.equals(r.repairCargo.carrier()))
-                    ||CityDevelopment.assigned(state,worker)))throw invalid();
-        }
-    }
-    public static boolean assigned(CityLifeState state,Civilian worker){return worker!=null&&state.plantOperations.values().stream()
-            .anyMatch(job->(job.phase!=Phase.HOLD||job.writing)&&job.worker.equals(worker.id));}
-    static boolean holdsProperty(CityLifeState state,String facility){return state.plantOperations.values().stream()
-            .anyMatch(job->(job.phase!=Phase.HOLD||job.writing)&&(job.facility.equals(facility)||job.supplier.equals(facility)
-                ||state.civilian(job.worker)!=null&&facility.equals(state.civilian(job.worker).workplace)));}
+    public static boolean assigned(CityLifeState state,Civilian worker){return MunicipalPlantCustody.assigned(state,worker);}
+    static boolean holdsProperty(CityLifeState state,String facility){return MunicipalPlantCustody.holdsProperty(state,facility);}
     private static Job assignedJob(CityLifeState state,Civilian worker){
         if(worker==null)return null;
         return state.plantOperations.values().stream().filter(job->(job.phase!=Phase.HOLD||job.writing)&&job.worker.equals(worker.id)).findFirst().orElse(null);

@@ -181,10 +181,10 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         void advance(){MunicipalPlantOperations.advance(level,state,plan,CityLifeService.cycle(level.getServer()));}
         void tick(){advance();if(worker!=null){MunicipalPlantOperations.duty(level,state,worker);
             if(body!=null&&body.isAlive())MunicipalPlantOperations.physicalResponse(level,state,worker,body);}}
-        MunicipalPlantOperations.Job job(){return jobs(state).stream().filter(j->j.facility().equals(source.id())).findFirst().orElse(null);}
-        static List<MunicipalPlantOperations.Job> jobs(CityLifeState state){
+        MunicipalPlantCustody.Job job(){return jobs(state).stream().filter(j->j.facility().equals(source.id())).findFirst().orElse(null);}
+        static List<MunicipalPlantCustody.Job> jobs(CityLifeState state){
             try{var field=CityLifeState.class.getDeclaredField("plantOperations");field.setAccessible(true);
-                @SuppressWarnings("unchecked") var jobs=(Map<String,MunicipalPlantOperations.Job>)field.get(state);return List.copyOf(jobs.values());
+                @SuppressWarnings("unchecked") var jobs=(Map<String,MunicipalPlantCustody.Job>)field.get(state);return List.copyOf(jobs.values());
             }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
         }
         @Override public void close(){if(closed)return;closed=true;if(observer!=null)observer.close();utilities.close();}
@@ -203,8 +203,8 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         final GameTestHelper helper;final PlantFixture f;
         long started=-1,treasury,total,workerGold,companyCash,sales,wages,declaredSlot;Vec3 previous;double walked,largestStep;
         boolean firstFilterCompleted;
-        final EnumSet<MunicipalPlantOperations.Work> carried=EnumSet.noneOf(MunicipalPlantOperations.Work.class);
-        final Set<MunicipalPlantOperations.Job> deliveries=Collections.newSetFromMap(new IdentityHashMap<>());
+        final EnumSet<MunicipalPlantCustody.Work> carried=EnumSet.noneOf(MunicipalPlantCustody.Work.class);
+        final Set<MunicipalPlantCustody.Job> deliveries=Collections.newSetFromMap(new IdentityHashMap<>());
         final Set<Integer> burningBanks=new HashSet<>();
         Journey(GameTestHelper helper)throws Exception{this.helper=helper;f=new PlantFixture(helper);}
         void start(){NativeFixtureReadiness.run(helper,"finite_plant_operator_walk",()->NativeFixtureReadiness.ready(f.level,f.chunks,81),1200,
@@ -237,8 +237,8 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
             helper.assertTrue(f.body.isAlive()&&f.level.getEntity(f.worker.id())==f.body,"The original engineer remains the unique native worker");
             double distance=f.body.position().distanceTo(previous);walked+=distance;largestStep=Math.max(largestStep,distance);previous=f.body.position();
             remember(f.job());f.tick();var job=f.job();remember(job);
-            if(!firstFilterCompleted&&deliveries.stream().anyMatch(j->j.work()==MunicipalPlantOperations.Work.FILTER
-                    &&j.phase()==MunicipalPlantOperations.Phase.HOLD&&j.count()==0&&j!=job)){
+            if(!firstFilterCompleted&&deliveries.stream().anyMatch(j->j.work()==MunicipalPlantCustody.Work.FILTER
+                    &&j.phase()==MunicipalPlantCustody.Phase.HOLD&&j.count()==0&&j!=job)){
                 helper.assertTrue(routineSlot(f.worker)!=-1,"A confirmed local filter delivery never artificially invalidates the ordinary routine slot");
                 if(f.level.getGameTime()/6_000==declaredSlot)helper.assertTrue(routineSlot(f.worker)==declaredSlot
                                 &&f.worker.routine()==CityLifeState.Routine.WORKING&&f.worker.trip()==null&&f.worker.destination().isEmpty(),
@@ -251,20 +251,20 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                     "Native plant work transfers existing treasury, employer and wage funds without minting gold");
             if(count(f.filter,Items.CHARCOAL)!=4||job!=null)return;
             for(int bank=0;bank<3;bank++)if(!f.furnace(bank).getItem(0).isEmpty()||!f.furnace(bank).getItem(2).isEmpty())return;
-            helper.assertTrue(carried.equals(EnumSet.allOf(MunicipalPlantOperations.Work.class)),
+            helper.assertTrue(carried.equals(EnumSet.allOf(MunicipalPlantCustody.Work.class)),
                     "The same employee actually carried input, fuel, native output and filter charcoal");
             helper.assertTrue(burningBanks.size()==3&&count(f.stock,Items.OAK_LOG)==0&&count(f.stock,Items.COAL)==0&&count(f.stock,Items.CHARCOAL)==0,
                     "Three finite logs actually start all three banks; their native products plus the one initial charcoal are the only four filter items");
             for(int bank=0;bank<3;bank++)helper.assertTrue(f.furnace(bank).getItem(1).isEmpty(),"Minecraft consumed each bank's actual declared coal");
             helper.assertTrue(walked>20&&largestStep<2.5,"Native AI walked between separate original endpoints without fixture teleportation");
             var company=f.state.business(f.employer.id());
-            long completed=deliveries.stream().filter(j->j.phase()==MunicipalPlantOperations.Phase.HOLD&&j.count()==0).count();
+            long completed=deliveries.stream().filter(j->j.phase()==MunicipalPlantCustody.Phase.HOLD&&j.count()==0).count();
             helper.assertTrue(completed>=11&&f.state.publicBalance(0)==treasury-completed&&f.worker.gold()==workerGold+45
                             &&company.cash()==companyCash+completed-45&&company.totalSales()==sales&&company.totalWages()==wages+45,
                     "Every observed native delivery pays exactly one work fee, and the existing employer pays only one actual daily engineer wage");
             f.close();helper.succeed();
         }
-        void remember(MunicipalPlantOperations.Job job){if(job!=null&&job.phase()==MunicipalPlantOperations.Phase.CARRY){carried.add(job.work());deliveries.add(job);}}
+        void remember(MunicipalPlantCustody.Job job){if(job!=null&&job.phase()==MunicipalPlantCustody.Phase.CARRY){carried.add(job.work());deliveries.add(job);}}
     }
     private static final class Guards {
         final GameTestHelper h;final PlantFixture f;int stage;long treasury,total;
@@ -301,20 +301,20 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 h.assertTrue(f.job()==null&&count(f.stock,Items.OAK_LOG)==12,"Private source ownership admits no plant reservation or stock extraction");
                 field(p,"owner",owner);field(f.worker,"health",8);f.advance();
                 h.assertTrue(f.job()==null,"An injured engineer cannot be reserved as a new plant operator");field(f.worker,"health",20);
-                f.advance();h.assertTrue(f.job()!=null&&f.job().phase()==MunicipalPlantOperations.Phase.PICKUP,"Existing eligible employment reserves one bounded duty");
+                f.advance();h.assertTrue(f.job()!=null&&f.job().phase()==MunicipalPlantCustody.Phase.PICKUP,"Existing eligible employment reserves one bounded duty");
                 MunicipalPlantOperations.duty(f.level,f.state,f.worker);
                 h.assertTrue(count(f.stock,Items.OAK_LOG)==12&&f.job().count()==0,"A saved worksite location without an actual native body cannot collect stock");
                 f.onDutyAt(MunicipalRepairSupply.locker(f.source),false);f.watch(h);stage++;return;
             }
             if(stage==1){
                 MunicipalPlantOperations.duty(f.level,f.state,f.worker);var job=f.job();
-                h.assertTrue(job!=null&&job.phase()==MunicipalPlantOperations.Phase.CARRY&&job.count()==8&&count(f.stock,Items.OAK_LOG)==4,
+                h.assertTrue(job!=null&&job.phase()==MunicipalPlantCustody.Phase.CARRY&&job.count()==8&&count(f.stock,Items.OAK_LOG)==4,
                         "Real attended extraction moves at most eight plain items into original saved custody");
                 MunicipalPlantOperations.duty(f.level,f.state,f.worker);
                 h.assertTrue(job.count()==8&&count(f.stock,Items.OAK_LOG)==4&&f.state.publicBalance(0)==treasury,
                         "Repeated same-tick work cannot extract again or pay for pickup");
                 var saved=CityLifeCodec.decode(CityLifeCodec.encode(f.state));var retained=PlantFixture.jobs(saved).getFirst();
-                h.assertTrue(retained.count()==8&&retained.worker().equals(f.worker.id())&&retained.phase()==MunicipalPlantOperations.Phase.CARRY,
+                h.assertTrue(retained.count()==8&&retained.worker().equals(f.worker.id())&&retained.phase()==MunicipalPlantCustody.Phase.CARRY,
                         "The existing exact Society codec retains original plain cargo and employee identity");stage++;return;
             }
             if(stage==2){
@@ -323,7 +323,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                         "An injured carrier retains actual cargo while ordinary care routines remain available");
                 field(f.worker,"health",20);f.furnace(0).setItem(0,new ItemStack(Items.COBBLESTONE,64));
                 MunicipalPlantOperations.duty(f.level,f.state,f.worker);
-                h.assertTrue(f.job().phase()==MunicipalPlantOperations.Phase.RETURN&&f.job().count()==8&&f.state.publicBalance(0)==treasury,
+                h.assertTrue(f.job().phase()==MunicipalPlantCustody.Phase.RETURN&&f.job().count()==8&&f.state.publicBalance(0)==treasury,
                         "A foreign occupied input cancels delivery and directs the same real cargo to its original stock");stage++;return;
             }
             long beforeReturnSlot=routineSlot(f.worker);MunicipalPlantOperations.duty(f.level,f.state,f.worker);
@@ -370,7 +370,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 f.level.setBlock(pos,Blocks.STONE.defaultBlockState(),3);
             };
             MunicipalPlantOperations.duty(f.level,f.state,f.worker);
-            h.assertTrue(f.job()!=null&&f.job().phase()==MunicipalPlantOperations.Phase.HOLD&&f.job().count()==0
+            h.assertTrue(f.job()!=null&&f.job().phase()==MunicipalPlantCustody.Phase.HOLD&&f.job().count()==0
                             &&!MunicipalPlantOperations.assigned(f.state,f.worker)&&!MunicipalPlantOperations.duty(f.level,f.state,f.worker)
                             &&f.furnace(0).getItem(0).isEmpty()&&f.state.publicBalance(0)==treasury&&f.state.totalGold()==gold,
                     "An unknown removed inventory produces neither reusable cargo nor work payment and releases the engineer");
@@ -398,14 +398,14 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
             f.workshopStock.setItem(0,new ItemStack(Items.OAK_LOG,8));f.workshopStock.setChanged();
             f.onDutyAt(f.employer,MunicipalRepairSupply.locker(f.employer),false);f.watch(h);
             long gold=f.state.totalGold();treasury(5);h.assertTrue(f.state.totalGold()==gold,"Declared small-budget setup transfers existing funds without a grant");
-            f.advance();h.assertTrue(f.job()!=null&&f.job().supplier().equals(f.employer.id())&&f.job().phase()==MunicipalPlantOperations.Phase.PICKUP,
+            f.advance();h.assertTrue(f.job()!=null&&f.job().supplier().equals(f.employer.id())&&f.job().phase()==MunicipalPlantCustody.Phase.PICKUP,
                     "A real funded one-item demand reserves the existing supplier employee");
             if(loseFunding)treasury(0);
             MunicipalPlantOperations.duty(f.level,f.state,f.worker);
             if(loseFunding)h.assertTrue(f.job()==null&&!MunicipalPlantOperations.assigned(f.state,f.worker)
                             &&count(f.workshopStock,Items.OAK_LOG)==8&&f.state.publicBalance(0)==0,
                     "Lost funding releases an unladen reservation without extracting native stock or pinning the employee");
-            else h.assertTrue(f.job()!=null&&f.job().phase()==MunicipalPlantOperations.Phase.CARRY&&f.job().count()==1
+            else h.assertTrue(f.job()!=null&&f.job().phase()==MunicipalPlantCustody.Phase.CARRY&&f.job().count()==1
                             &&count(f.workshopStock,Items.OAK_LOG)==7&&f.state.publicBalance(0)==5,
                     "Five real gold admit one four-gold log plus the work fee; pickup does not wait for an unaffordable eight-item batch or settle early");
             h.assertTrue(f.state.totalGold()==gold&&f.furnace(0).getItem(0).isEmpty(),"Pickup preserves existing money and cannot deliver from the supplier location");

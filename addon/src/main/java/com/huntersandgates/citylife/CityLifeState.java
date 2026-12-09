@@ -421,7 +421,7 @@ public final class CityLifeState {
     String municipalOreSource="";
     long municipalOreMask;
     final Map<String,Long> municipalOperatingOre=new LinkedHashMap<>();
-    final Map<String,MunicipalPlantOperations.Job> plantOperations=new LinkedHashMap<>();
+    final Map<String,MunicipalPlantCustody.Job> plantOperations=new LinkedHashMap<>();
     DevelopmentProject development;
     // The existing reconstruction entrypoints share treasury/provider ledgers.
     // Native callbacks cannot start another repair pass or sponsor commit
@@ -695,7 +695,7 @@ public final class CityLifeState {
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
                 ||ordinaryRetailRepairPending(facility)
                 ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility))
-                ||MunicipalPlantOperations.holdsProperty(this,facility)
+                ||MunicipalPlantCustody.holdsProperty(this,facility)
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

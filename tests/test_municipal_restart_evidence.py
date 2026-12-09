@@ -83,12 +83,12 @@ def receipts():
 
 def manifest():
     required = ("NativeSocietyMunicipalRestartGameTests.java", "MunicipalRestartServer.java", "MunicipalGeneration.java",
-                "NativeSocietyMunicipalPlantOperationsGameTests.java", "MunicipalWaterWorks.java", "MunicipalPlantOperations.java", "CityLifeCodec.java", "CityCivilianViewPersistenceMixin.java",
+                "NativeSocietyMunicipalPlantOperationsGameTests.java", "MunicipalWaterWorks.java", "MunicipalPlantOperations.java", "MunicipalPlantCustody.java", "CityLifeCodec.java", "CityCivilianViewPersistenceMixin.java",
                 "NativeStopEvidence.java", "NativeStopEvidenceMixin.java", "run_municipal_restart.py",
                 "verify_municipal_restart.py", "test_municipal_restart_evidence.py")
     source = {"source/" + name: "a" * 64 for name in required}
     source.update({f"source/Other{i}.java": "b" * 64 for i in range(100)})
-    compiled = {"compiled/" + name: "c" * 64 for name in ("NativeSocietyMunicipalRestartGameTests.class", "MunicipalRestartServer.class", "NativeSocietyMunicipalPlantOperationsGameTests.class")}
+    compiled = {"compiled/" + name: "c" * 64 for name in ("NativeSocietyMunicipalRestartGameTests.class", "MunicipalRestartServer.class", "NativeSocietyMunicipalPlantOperationsGameTests.class", "MunicipalPlantCustody.class")}
     compiled.update({f"compiled/Other{i}.class": "d" * 64 for i in range(100)})
     folders = "huntersgates%%/actual/main:huntersgates_test%%/actual/test"
     return dict(schema=1, runtime_profile=PROFILE, source_files=source, compiled_files=compiled,
@@ -224,6 +224,7 @@ class HostControls(unittest.TestCase):
             def verify(row):path.write_text(json.dumps(row));return verify_manifest(path)
             self.assertEqual(verify(manifest())["native_jars"],10)
             for group,key in (("source_files","source/MunicipalPlantOperations.java"),("source_files","source/verify_municipal_restart.py"),
+                              ("source_files","source/MunicipalPlantCustody.java"),("compiled_files","compiled/MunicipalPlantCustody.class"),
                               ("compiled_files","compiled/MunicipalRestartServer.class")):
                 row=manifest();del row[group][key]
                 with self.subTest(key=key),self.assertRaises(ValueError):verify(row)

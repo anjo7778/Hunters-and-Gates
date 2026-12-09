@@ -56,7 +56,7 @@ public final class CityLifeCodec {
                 JsonObject row=new JsonObject();row.addProperty("source",source);row.addProperty("mask",mask);sources.add(row);
             });root.add("municipalOperatingOre",sources);
         }
-        if(!s.plantOperations.isEmpty())root.add("plantOperations",MunicipalPlantOperations.write(s));
+        if(!s.plantOperations.isEmpty())root.add("plantOperations",MunicipalPlantCustody.write(s));
         root.add("parcels",JSON.toJsonTree(s.parcels.values()));
         root.add("hunterJourneys",JSON.toJsonTree(s.hunterJourneys.values()));
         JsonArray funds = new JsonArray(); s.publicFunds.forEach((country, amount) -> {
@@ -244,7 +244,7 @@ public final class CityLifeCodec {
             var ore=object(raw);fields(ore,"source","mask");
             put(s.municipalOperatingOre,text(ore,"source",128,false),number(ore,"mask",1,MunicipalOrePolicy.OPERATING_MASK));
         }
-        if(root.has("plantOperations"))MunicipalPlantOperations.read(s,array(root,"plantOperations",32*9));
+        if(root.has("plantOperations"))MunicipalPlantCustody.read(s,array(root,"plantOperations",32*9));
         if(root.has("development")){
             var row=object(root.get("development"));optionalFields(row,Set.of("worker","repairIndex","cargoReturn"),"facility","supplier","anchor","observedSales","openedCycle","steps","cursor","cargoCount","escrow","lastBuildTick","cargoItem","commissioned");
             var project=new DevelopmentProject(text(row,"facility",128,false),text(row,"supplier",128,false),text(row,"anchor",128,false),
@@ -342,7 +342,7 @@ public final class CityLifeCodec {
                     ||s.property(project.facility)==null||s.business(project.facility)==null))throw invalid();
             if(!project.commissioned&&s.property(project.facility)!=null)throw invalid();
         }
-        MunicipalPlantOperations.validate(s);
+        MunicipalPlantCustody.validate(s);
         if(s.powerObservations.size()>CityLifeState.MAX_POWER_OBSERVATIONS
                 ||s.powerObservations.entrySet().stream().anyMatch(e->!CityLifeState.validPowerObservation(s.property(e.getKey()),e.getValue())))throw invalid();
         // Independent sites retain one endpoint per kind, with exactly the

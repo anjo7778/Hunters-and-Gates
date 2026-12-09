@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -187,8 +188,8 @@ public final class NativeSocietyMunicipalRestartGameTests {
                 if(stage.equals("burning")){
                     if(generation.activeMask()==7&&settlements==0){check(settle(),"One original admitted clean-water settlement succeeds");event("first_water_settlement");}
                     var job=job();
-                    if(job==null||job.phase()!=MunicipalPlantOperations.Phase.CARRY)return;
-                    check(now-fuelStarted>=200&&now-fuelStarted<800&&job.work()==MunicipalPlantOperations.Work.OUTPUT
+                    if(job==null||job.phase()!=MunicipalPlantCustody.Phase.CARRY)return;
+                    check(now-fuelStarted>=200&&now-fuelStarted<800&&job.work()==MunicipalPlantCustody.Work.OUTPUT
                             &&job.item().equals("minecraft:stone")&&job.count()>0&&deliveredBatches()==0,
                             "Checkpoint retains the first real unpaid native output pickup");
                     check(generation.activeMask()==7&&settlements==1,"Checkpoint retains the actual partially burning banks");
@@ -299,6 +300,15 @@ public final class NativeSocietyMunicipalRestartGameTests {
             var observers=new ListTag();for(var player:players){var row=new CompoundTag();row.putUUID("id",player.getUUID());row.putString("name",player.getGameProfile().getName());
                 row.putLong("gold",PlayerGuildFunds.balance(player));row.putDouble("x",player.getX());row.putDouble("y",player.getY());row.putDouble("z",player.getZ());observers.add(row);}
             saved.put("players",observers);stoppedWitness=saved;
+            // This immutable diagnostic is deliberately separate from the
+            // completed witness. It proves only what was observed before the
+            // stop request, even if native shutdown or a later equality fails.
+            var request=new CompoundTag();request.putInt("schema",1);request.putString("run",run);request.putString("stage",stage);
+            request.putString("status","incomplete_stop_request");request.putBoolean("native_stop_returned",false);
+            request.put("snapshot",saved.copy());request.put("native_bodies",nativeBodiesAtStop());
+            Path requestPath=directory.resolve(stage+"-request.nbt");check(!Files.exists(requestPath),"A stop-request diagnostic is immutable");
+            NbtIo.writeCompressed(request,requestPath);force(requestPath);
+            report.put("stop_request_artifact",requestPath.getFileName().toString());report.put("stop_request_sha256",sha(requestPath));
             requiredOwnerFiles.add(world.resolve("level.dat"));requiredOwnerFiles.add(societyFile);requiredOwnerFiles.add(infrastructureFile);requiredOwnerFiles.add(world.resolve("data/chunks.dat"));
             for(var player:players)requiredOwnerFiles.add(world.resolve("playerdata").resolve(player.getUUID()+".dat"));
             for(long key:chunks){var chunk=new ChunkPos(key);var region="r."+chunk.getRegionX()+"."+chunk.getRegionZ()+".mca";
@@ -319,7 +329,23 @@ public final class NativeSocietyMunicipalRestartGameTests {
             check(read(world.resolve("level.dat")).getCompound("Data").getLong("Time")==saved.getLong("saved_time"),"Native level.dat saved the stop-request clock without another native tick");
             var nativeServices=read(societyFile).getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY);
             var nativeInfrastructure=read(infrastructureFile).getCompound("data");
-            check(nativeServices.equals(saved.getCompound("services"))&&nativeInfrastructure.equals(saved.getCompound("infrastructure")),"Native DataStorage persisted the exact stop-request services, accounts, policy and infrastructure");
+            boolean servicesMatch=nativeServices.equals(saved.getCompound("services"));
+            boolean infrastructureMatch=nativeInfrastructure.equals(saved.getCompound("infrastructure"));
+            report.put("saved_services_match_stop_request",servicesMatch);report.put("saved_infrastructure_match_stop_request",infrastructureMatch);
+            if(!servicesMatch||!infrastructureMatch){
+                var actual=new CompoundTag();actual.putInt("schema",1);actual.putString("run",run);actual.putString("stage",stage);
+                actual.putString("status","failed_owner_comparison");actual.putBoolean("native_stop_return_observed",true);
+                actual.put("services",nativeServices.copy());actual.put("infrastructure",nativeInfrastructure.copy());
+                Path actualPath=directory.resolve(stage+"-saved-owner-diagnostic.nbt");check(!Files.exists(actualPath),"A saved-owner diagnostic is immutable");
+                NbtIo.writeCompressed(actual,actualPath);force(actualPath);
+                report.put("saved_owner_diagnostic_artifact",actualPath.getFileName().toString());report.put("saved_owner_diagnostic_sha256",sha(actualPath));
+                var differences=new ArrayList<Map<String,Object>>();
+                tagDifferences(saved.getCompound("services"),nativeServices,"/services",0,differences);
+                tagDifferences(saved.getCompound("infrastructure"),nativeInfrastructure,"/infrastructure",0,differences);
+                report.put("saved_owner_differences",differences);report.put("saved_owner_difference_limit_reached",differences.size()>=64);
+            }
+            check(servicesMatch,"Native DataStorage persisted the exact stop-request services, accounts and policy");
+            check(infrastructureMatch,"Native DataStorage persisted the exact stop-request infrastructure");
             verifyStoppedCells(saved.getCompound("cells"));
             for(var raw:saved.getList("players",Tag.TAG_COMPOUND)){var row=(CompoundTag)raw;
                 row.put("native_data",read(world.resolve("playerdata").resolve(row.getUUID("id")+".dat")));}
@@ -329,6 +355,66 @@ public final class NativeSocietyMunicipalRestartGameTests {
             report.put("services_sha256",shaText(nativeServices.toString()));report.put("infrastructure_sha256",shaText(nativeInfrastructure.toString()));
             report.put("witness_sha256",sha(path));report.put("owner_sha256",ownerHashes());report.put("finished",Instant.now().toString());writeReport();finished=true;
         }
+
+        ListTag nativeBodiesAtStop(){
+            var rows=new ListTag();
+            for(var person:state.civilians()){
+                var entity=level.getEntity(person.id());if(!(entity instanceof Villager nativeBody))continue;
+                var row=new CompoundTag();row.putUUID("logical_id",person.id());row.putUUID("native_id",nativeBody.getUUID());
+                row.putBoolean("operator",person.id().equals(worker.id()));row.putLong("observed_tick",level.getGameTime());
+                row.putBoolean("civilian_tag",nativeBody.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG));
+                row.putBoolean("alive",nativeBody.isAlive());row.putBoolean("removed",nativeBody.isRemoved());
+                row.putInt("block_x",nativeBody.getBlockX());row.putInt("block_y",nativeBody.getBlockY());row.putInt("block_z",nativeBody.getBlockZ());
+                row.putDouble("x",nativeBody.getX());row.putDouble("y",nativeBody.getY());row.putDouble("z",nativeBody.getZ());
+                row.putFloat("health",nativeBody.getHealth());rows.add(row);
+            }
+            return rows;
+        }
+
+        /** Diagnostics never participate in admission: exact native equality
+         * above remains authoritative, including byte order in JSON domains. */
+        void tagDifferences(Tag expected,Tag actual,String path,int depth,List<Map<String,Object>> rows)throws Exception{
+            if(Objects.equals(expected,actual)||rows.size()>=64)return;
+            if(depth<32&&expected instanceof CompoundTag left&&actual instanceof CompoundTag right){
+                var keys=new TreeSet<String>(left.getAllKeys());keys.addAll(right.getAllKeys());
+                for(String key:keys){tagDifferences(left.get(key),right.get(key),path+"/"+pointer(key),depth+1,rows);if(rows.size()>=64)return;}
+                return;
+            }
+            if(depth<32&&expected instanceof ListTag left&&actual instanceof ListTag right){
+                for(int i=0;i<Math.max(left.size(),right.size())&&rows.size()<64;i++)
+                    tagDifferences(i<left.size()?left.get(i):null,i<right.size()?right.get(i):null,path+"/"+i,depth+1,rows);
+                return;
+            }
+            if(expected instanceof ByteArrayTag left&&actual instanceof ByteArrayTag right){
+                byte[] before=left.getAsByteArray(),after=right.getAsByteArray();
+                rows.add(Map.of("path",path,"kind","byte_array","expected_bytes",before.length,"actual_bytes",after.length,
+                        "expected_sha256",shaBytes(before),"actual_sha256",shaBytes(after)));
+                if(depth<32&&before.length<=8*1024*1024&&after.length<=8*1024*1024){
+                    try{jsonDifferences(JsonParser.parseString(new String(before,StandardCharsets.UTF_8)),
+                            JsonParser.parseString(new String(after,StandardCharsets.UTF_8)),path+"/decoded_json",depth+1,rows);}
+                    catch(RuntimeException notJson){/* Exact original bytes remain in the two immutable NBT diagnostics. */}
+                }
+                return;
+            }
+            rows.add(Map.of("path",path,"kind","nbt","expected",brief(expected),"actual",brief(actual)));
+        }
+        void jsonDifferences(JsonElement expected,JsonElement actual,String path,int depth,List<Map<String,Object>> rows){
+            if(Objects.equals(expected,actual)||rows.size()>=64)return;
+            if(depth<32&&expected!=null&&actual!=null&&expected.isJsonObject()&&actual.isJsonObject()){
+                var left=expected.getAsJsonObject();var right=actual.getAsJsonObject();var keys=new TreeSet<String>(left.keySet());keys.addAll(right.keySet());
+                for(String key:keys){jsonDifferences(left.get(key),right.get(key),path+"/"+pointer(key),depth+1,rows);if(rows.size()>=64)return;}
+                return;
+            }
+            if(depth<32&&expected!=null&&actual!=null&&expected.isJsonArray()&&actual.isJsonArray()){
+                var left=expected.getAsJsonArray();var right=actual.getAsJsonArray();
+                for(int i=0;i<Math.max(left.size(),right.size())&&rows.size()<64;i++)
+                    jsonDifferences(i<left.size()?left.get(i):null,i<right.size()?right.get(i):null,path+"/"+i,depth+1,rows);
+                return;
+            }
+            rows.add(Map.of("path",path,"kind","json","expected",brief(expected),"actual",brief(actual)));
+        }
+        String pointer(String value){return value.replace("~","~0").replace("/","~1");}
+        String brief(Object value){String text=value==null?"<missing>":value.toString();return text.length()<=512?text:text.substring(0,512)+" [truncated]";}
 
         /** Read native region bytes after successful shutdown. No RegionFile or
          * chunk owner is opened for writing, and no closed level is queried. */
@@ -378,10 +464,10 @@ public final class NativeSocietyMunicipalRestartGameTests {
             }
         }
 
-        MunicipalPlantOperations.Job job(){return NativeSocietyMunicipalPlantOperationsGameTests.PlantFixture.jobs(state).stream().filter(j->j.facility().equals(source.id())).findFirst().orElse(null);}
+        MunicipalPlantCustody.Job job(){return NativeSocietyMunicipalPlantOperationsGameTests.PlantFixture.jobs(state).stream().filter(j->j.facility().equals(source.id())).findFirst().orElse(null);}
         int cargoStone(){var job=job();if(job==null)return 0;
-            check(job.work()==MunicipalPlantOperations.Work.OUTPUT&&job.item().equals("minecraft:stone")
-                    &&job.facility().equals(job.supplier())&&(job.phase()==MunicipalPlantOperations.Phase.CARRY||job.phase()==MunicipalPlantOperations.Phase.PICKUP),
+            check(job.work()==MunicipalPlantCustody.Work.OUTPUT&&job.item().equals("minecraft:stone")
+                    &&job.facility().equals(job.supplier())&&(job.phase()==MunicipalPlantCustody.Phase.CARRY||job.phase()==MunicipalPlantCustody.Phase.PICKUP),
                     "No undeclared plant input, return or uncertain custody is admitted");return job.count();}
         int stockStone(){var pos=MunicipalRepairSupply.locker(source);var entity=level.getBlockEntity(pos);
             check(entity instanceof BarrelBlockEntity,"The original public output stock remains present");var stock=(BarrelBlockEntity)entity;int count=0;
@@ -501,5 +587,6 @@ public final class NativeSocietyMunicipalRestartGameTests {
     private static void force(Path path)throws Exception{try(var channel=FileChannel.open(path,StandardOpenOption.WRITE)){channel.force(true);}}
     private static String sha(Path path)throws Exception{var digest=MessageDigest.getInstance("SHA-256");try(var input=Files.newInputStream(path)){byte[] buffer=new byte[1024*1024];for(int n;(n=input.read(buffer))!=-1;)digest.update(buffer,0,n);}return HexFormat.of().formatHex(digest.digest());}
     private static String shaText(String text)throws Exception{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)));}
+    private static String shaBytes(byte[] bytes)throws Exception{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));}
     private static void check(boolean condition,String message){if(!condition)throw new AssertionError(message);}
 }

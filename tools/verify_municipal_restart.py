@@ -23,11 +23,11 @@ def verify_manifest(path: Path, repository: Path | None = None) -> dict:
     require(row.get("schema") == 1 and row.get("runtime_profile") == PROFILE, "Wrong compiled native restart profile")
     source = hashes(row.get("source_files"), 100); compiled = hashes(row.get("compiled_files"), 100)
     for suffix in ("NativeSocietyMunicipalRestartGameTests.java", "MunicipalRestartServer.java",
-                   "NativeSocietyMunicipalPlantOperationsGameTests.java", "MunicipalGeneration.java", "MunicipalWaterWorks.java", "MunicipalPlantOperations.java", "CityLifeCodec.java",
+                   "NativeSocietyMunicipalPlantOperationsGameTests.java", "MunicipalGeneration.java", "MunicipalWaterWorks.java", "MunicipalPlantOperations.java", "MunicipalPlantCustody.java", "CityLifeCodec.java",
                    "run_municipal_restart.py", "verify_municipal_restart.py", "test_municipal_restart_evidence.py",
                    "CityCivilianViewPersistenceMixin.java", "NativeStopEvidence.java", "NativeStopEvidenceMixin.java"):
         require(any(key.endswith("/" + suffix) for key in source), "Source manifest omits " + suffix)
-    for suffix in ("NativeSocietyMunicipalRestartGameTests.class", "MunicipalRestartServer.class", "NativeSocietyMunicipalPlantOperationsGameTests.class"):
+    for suffix in ("NativeSocietyMunicipalRestartGameTests.class", "MunicipalRestartServer.class", "NativeSocietyMunicipalPlantOperationsGameTests.class", "MunicipalPlantCustody.class"):
         require(any(key.endswith("/" + suffix) for key in compiled), "Native observer was not compiled: " + suffix)
     mods = row.get("runtime_mods")
     require(type(mods) is list and len(mods) >= 10 and len({mod.get("name") for mod in mods}) == len(mods), "Missing pinned native runtime")

@@ -37,14 +37,14 @@ final class MunicipalPlantCustodyStateTest {
 
     @Test void carriedPlainPlantMaterialSurvivesTheExistingSocietyCodecWithoutPayment(){
         var state=state();var row=job(state);var rows=new JsonArray();rows.add(row);
-        long funds=state.totalGold();MunicipalPlantOperations.read(state,rows);
+        long funds=state.totalGold();MunicipalPlantCustody.read(state,rows);
         String encoded=CityLifeCodec.encode(state);var loaded=CityLifeCodec.decode(encoded);
         assertEquals(encoded,CityLifeCodec.encode(loaded));assertEquals(funds,loaded.totalGold());
         var cargo=loaded.plantOperations.get("f/0/0/government/0");
-        assertEquals(MunicipalPlantOperations.Phase.CARRY,cargo.phase());assertEquals(7,cargo.count());
+        assertEquals(MunicipalPlantCustody.Phase.CARRY,cargo.phase());assertEquals(7,cargo.count());
         assertEquals("minecraft:oak_log",cargo.item());
-        assertTrue(MunicipalPlantOperations.assigned(loaded,loaded.civilian(cargo.worker())));
-        assertTrue(MunicipalPlantOperations.holdsProperty(loaded,"f/0/0/workshop/0"));
+        assertTrue(MunicipalPlantCustody.assigned(loaded,loaded.civilian(cargo.worker())));
+        assertTrue(MunicipalPlantCustody.holdsProperty(loaded,"f/0/0/workshop/0"));
     }
 
     @Test void forgedCargoAndConcurrentAssignmentsAreRejectedByTheExistingSave(){
@@ -60,10 +60,10 @@ final class MunicipalPlantCustodyStateTest {
                 case "duplicate"->rows.add(row.deepCopy());
             }
             assertThrows(RuntimeException.class,()->{
-                MunicipalPlantOperations.read(state,rows);CityLifeCodec.decode(CityLifeCodec.encode(state));
+                MunicipalPlantCustody.read(state,rows);CityLifeCodec.decode(CityLifeCodec.encode(state));
             },defect);
         }
-        var state=state();var rows=new JsonArray();rows.add(job(state));MunicipalPlantOperations.read(state,rows);
+        var state=state();var rows=new JsonArray();rows.add(job(state));MunicipalPlantCustody.read(state,rows);
         var cargo=state.plantOperations.values().iterator().next();
         var damage=new CityLifeState.RepairBlock(new CityLifeState.Position(0,1,0),"minecraft:copper_block",java.util.Map.of());
         var repair=new CityLifeState.RepairJob(java.util.UUID.randomUUID(),cargo.facility(),List.of(damage),0);

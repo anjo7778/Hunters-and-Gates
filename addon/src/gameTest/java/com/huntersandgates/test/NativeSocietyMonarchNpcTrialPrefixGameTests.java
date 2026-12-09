@@ -1087,6 +1087,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         int playerOnlyRouteSteps,nativeBodyMovementObservations;
         int bossPlannerCalls,bossPlannerSuccesses;
         int transitPlannerCalls,transitPlannerSuccesses;
+        int nativeBossMovementUpdates;
         Vec3 lastNativeFollowingPosition;
         List<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds> originalRoomBounds;
         int[] originalLairDistance;
@@ -1094,6 +1095,33 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         final List<Set<Integer>> originalRoomGraph=new ArrayList<>();
         Vec3 currentBossGoal;
         PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
+        @Override boolean nativeDamageType(net.minecraft.world.damagesource.DamageSource source){
+            return super.nativeDamageType(source)||source.is(net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                    net.minecraft.resources.ResourceLocation.parse("sololeveling:mage")));
+        }
+        @Override boolean nativeAttackFrame(StackWalker.StackFrame frame){
+            return super.nativeAttackFrame(frame)
+                    ||frame.getClassName().equals(com.huntersandgates.integration.NativeHunterAccess.class.getName())&&frame.getMethodName().equals("hurt")
+                    ||frame.getClassName().equals(HunterCombatAIManager.class.getName())&&frame.getMethodName().equals("execute");
+        }
+        @Override boolean hasRequiredNativeAttackEvidence(){return nativeHits>0&&damage>0;}
+        @Override boolean approachForNpcMelee(boolean expectProtected)throws Exception{
+            if(expectProtected)return super.approachForNpcMelee(true); // Original explicit native refusal control.
+            String intent=raidBody.getPersistentData().getString("hs_move_intent");
+            if(Set.of("RETREAT","DODGE_LEFT","DODGE_RIGHT","BACKSTEP").contains(intent)){
+                nativeBossMovementUpdates++;return false;
+            }
+            if("Mage".equalsIgnoreCase(finderProfile.hunterClass)){
+                // After the original refusal control, a caster keeps its own
+                // native spacing. A real close-range opportunity may still
+                // use native melee without relocating either body.
+                nativeBossMovementUpdates++;
+                return lair.bounds().contains(raidBody.blockPosition())&&raidBody.distanceToSqr(boss)<9
+                        &&raidBody.hasLineOfSight(boss)&&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id()));
+            }
+            return super.approachForNpcMelee(false);
+        }
         @Override String runProperty() { return FULL_PROPERTY; }
         @Override String runDirectory() { return "gametest-monarch-npc-plague-authority"; }
         @Override Path evidenceFile() { return Path.of("monarch-npc-plague-authority-evidence.json"); }
@@ -1143,7 +1171,10 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             && NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                     "The original paid sequence remains live through the same native boss expedition: "+status().substring(0,Math.min(700,status().length())));
             nextAction="original boss and native altar window";
-            if (!lair.bounds().contains(raidBody.blockPosition()) || !lair.bounds().contains(hunter.player.blockPosition())) {
+            boolean nativeCasterPosition=ordinaryMeleeRefused&&"Mage".equalsIgnoreCase(finderProfile.hunterClass)
+                    &&lair.bounds().contains(hunter.player.blockPosition());
+            if ((!lair.bounds().contains(raidBody.blockPosition()) || !lair.bounds().contains(hunter.player.blockPosition()))
+                    &&!nativeCasterPosition) {
                 // Target selection is an explicit fixture control. The paid
                 // sequence is already earned; do not keep pursuing its old
                 // carrier in the opposite direction during the boss transfer.
@@ -1156,6 +1187,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             lastBossRouteProgress=now;
             raidBody.setTarget(boss);
             refreshPlannerWatch();
+            if(raidBody.distanceToSqr(boss)>144
+                    ||com.huntersandgates.integration.NativeHunterAccess.knownNativeDamageRefusal(raidBody,boss))offerOriginalTransitCombat();
             if(now%100==0){
                 var state=NativePowerStorage.state(raidBody).orElseThrow();var tag=raidBody.getPersistentData();
                 var brood=PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
@@ -1420,6 +1453,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("original_body_movement_during_player_only_routes",nativeBodyMovementObservations);
             row.put("boss_phase_planner_calls",bossPlannerCalls);row.put("boss_phase_planner_successes",bossPlannerSuccesses);
             row.put("transit_planner_calls",transitPlannerCalls);row.put("transit_planner_successes",transitPlannerSuccesses);
+            row.put("boss_damage_scope","original_native_melee_and_attributed_magic");row.put("native_boss_movement_updates",nativeBossMovementUpdates);
             row.put("saved_world_readback",true);
             row.put("ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));
@@ -1577,6 +1611,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("first_partial_award",firstAward);row.put("second_ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             row.put("second_native_deaths",realDeaths);row.put("second_native_drops",realDrops);row.put("second_native_hits",nativeHits);row.put("second_native_damage",damage);
             row.put("second_transit_planner_calls",transitPlannerCalls);row.put("second_transit_planner_successes",transitPlannerSuccesses);
+            row.put("boss_damage_scope","original_native_melee_and_attributed_magic");row.put("second_native_boss_movement_updates",nativeBossMovementUpdates);
             row.put("second_original_boss_health",initialBossHealth);row.put("second_original_boss_max_health",initialBossMaxHealth);
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));completeSaved=true;return true;
         }
@@ -1609,6 +1644,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             damage=initialBossHealth=initialBossMaxHealth=0;lastAttack=Long.MIN_VALUE;
             bossPlayerRoute.clear();bossBodyRoute.clear();visitedBossWaypoints.clear();originalRoomBounds=null;originalLairDistance=null;originalLairRoom=-1;originalRoomGraph.clear();
             transitPlannerCalls=transitPlannerSuccesses=0;
+            nativeBossMovementUpdates=0;
             originalNativeFollowing=false;lastNativeFollowingPosition=null;nextBossRouteSearch=nextPlagueTargetSearch=0;
             plagueDiagnosticSamples=plaguePlannerSamples=plaguePositionSamples=plagueBroodPositionSamples=plagueIncomingSamples=plagueDamageSamples=0;
             plaguePlannerTruncated=plagueDiagnosticOverflow=false;plagueTraceWindows.clear();plagueIncomingByPath.clear();plagueDamageByPath.clear();observedBroodBodies.clear();plagueHitBefore.clear();

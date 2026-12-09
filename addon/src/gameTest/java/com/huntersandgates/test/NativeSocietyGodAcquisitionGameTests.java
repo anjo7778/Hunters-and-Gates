@@ -305,6 +305,8 @@ public final class NativeSocietyGodAcquisitionGameTests {
         LivingEntity damageActor(){return hunter.player;}
         UUID finder(){return hunter.player.getUUID();}
         net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> attackType(){return DamageTypes.PLAYER_ATTACK;}
+        boolean nativeDamageType(net.minecraft.world.damagesource.DamageSource source){return source.is(attackType());}
+        boolean hasRequiredNativeAttackEvidence(){return attacks>0;}
         boolean nativeAttackFrame(StackWalker.StackFrame frame){
             return frame.getClassName().equals(Player.class.getName())&&frame.getMethodName().equals("attack");
         }
@@ -340,7 +342,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             };
             damageListener = event -> {
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
-                        || event.getSource().getDirectEntity() != damageActor() || !event.getSource().is(attackType())
+                        || event.getSource().getDirectEntity() != damageActor() || !nativeDamageType(event.getSource())
                         || event.getNewDamage() <= 0) return;
                 boolean nativeAttack = StackWalker.getInstance().walk(frames -> frames.anyMatch(this::nativeAttackFrame));
                 if (nativeAttack) {
@@ -350,7 +352,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             };
             deathListener = event -> {
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
-                        || !event.getSource().is(attackType())) return;
+                        || !nativeDamageType(event.getSource())) return;
                 realDeaths++; observedDeath = event;
                 helper.assertTrue(encounter.activated() && !encounter.completed() && encounter.trackedMobs().contains(boss.getUUID())
                                 && lair.bounds().contains(boss.blockPosition()) && lair.bounds().contains(marker.position())
@@ -359,7 +361,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             };
             dropsListener = event -> {
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
-                        || !event.getSource().is(attackType())) return;
+                        || !nativeDamageType(event.getSource())) return;
                 realDrops++; observedDrops = event; originalDrops.addAll(event.getDrops());
             };
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, damageListener);
@@ -557,7 +559,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
         }
 
         void verifyDeathAndDrops() {
-            helper.assertTrue(nativeHits > 0 && damage > 0 && attacks > 0 && realDeaths == 1 && realDrops == 1
+            helper.assertTrue(nativeHits > 0 && damage > 0 && hasRequiredNativeAttackEvidence() && realDeaths == 1 && realDrops == 1
                             && observedDeath != null && observedDrops != null && !observedDeath.isCanceled()
                             && !observedDrops.isCanceled() && boss.isDeadOrDying() && ordinaryMeleeRefused
                             && incomingEvents > 0 && dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),

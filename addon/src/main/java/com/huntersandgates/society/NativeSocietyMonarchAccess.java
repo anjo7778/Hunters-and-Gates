@@ -100,7 +100,8 @@ public final class NativeSocietyMonarchAccess {
         if(!journal.healthy()||visit==null||!visit.holder().equals(holder)||!visit.body().equals(hunter.getUUID()))return false;
         var data=cachedOwner(hunter.getServer());if(data==null)return false;
         var profile=data.getHunterProfile(holder.id());
-        if(profile!=null){
+        if(profile==null)return false;
+        {
             if(!((Object)profile instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier carrier))return false;
             var tag=carrier.hg$getSoloTrial();
             if(tag!=null){

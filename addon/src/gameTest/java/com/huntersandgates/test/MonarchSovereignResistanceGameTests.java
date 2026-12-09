@@ -58,7 +58,7 @@ public final class MonarchSovereignResistanceGameTests {
     private static final String FORM = MonarchTechniques.EVOLUTION_MANIFESTATION;
     private static final String ROOT = "sealing_1";
 
-    @GameTest(template = "formation_arena", batch = PvpBatchFixture.ENABLED_BATCH, setupTicks = 4, timeoutTicks = 530)
+    @GameTest(template = "formation_arena", batch = PvpBatchFixture.SOVEREIGN_RESISTANCE_BATCH, setupTicks = 4, timeoutTicks = 530)
     public static void learnedResistanceUsesOnlyTheExactPaidFormAndCommittedHostileControl(GameTestHelper helper) {
         var scene = new PlayerScene(helper, true);
         scene.guard(() -> {

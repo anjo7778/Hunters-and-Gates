@@ -76,6 +76,15 @@ def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : 
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// These holders exercise real AutomobileEntity bodies in their test implementations.
+// Method-signature linkage alone cannot detect that optional body dependency.
+def physicalSocietyRoadHolders = [
+        'NativeSocietyRoadBoardingGameTests',
+        'NativeSocietyRoadArrivalGameTests',
+        'NativeSocietyGrowthTransferGameTests',
+        'NativeSocietyRoadFinalApproachGameTests',
+        'NativeSocietyRoadRestoredGenerationGameTests'
+] as Set
 // Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
 def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
 def currencyFile = file('.runtime-libs/lightmanscurrency-1.21-2.3.0.6.jar')
@@ -270,6 +279,7 @@ sourceSets {
         if (!transportRuntime) {
             java.exclude '**/NativeTransport*GameTests.java'
             java.exclude '**/NativeSocietyRegionalFreightJourneyGameTests.java'
+            physicalSocietyRoadHolders.each { holder -> java.exclude "**/${holder}.java" }
         }
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
@@ -1470,6 +1480,13 @@ def verifyGameTestRuntimeIsolation = tasks.register('verifyGameTestRuntimeIsolat
             match.group(1) + '.' + source.name.substring(0, source.name.length() - '.java'.length())
         }.sort()
         if (holders.isEmpty()) throw new GradleException('The selected runtime has no GameTest holders.')
+        // Enforce both directions: omit physical road fixtures only without a required
+        // native provider, and require all of them in the real combined runtime.
+        def selectedPhysicalRoadHolders = holders.collect { it.tokenize('.').last() }
+                .findAll { physicalSocietyRoadHolders.contains(it) } as Set
+        def expectedPhysicalRoadHolders = transportRuntime && !withoutSociety ? physicalSocietyRoadHolders : ([] as Set)
+        if (selectedPhysicalRoadHolders != expectedPhysicalRoadHolders)
+            throw new GradleException("Physical Society road holder mismatch in ${gameTestProfile}: expected=${expectedPhysicalRoadHolders}, actual=${selectedPhysicalRoadHolders}")
         def classes = sourceSets.gameTest.java.destinationDirectory.get().asFile
         def expected = sourceSets.gameTest.java.files.collect { source ->
             def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/

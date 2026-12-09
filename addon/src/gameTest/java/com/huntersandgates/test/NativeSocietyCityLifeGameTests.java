@@ -975,6 +975,24 @@ public final class NativeSocietyCityLifeGameTests {
                 setCityField(worker,"location",source.id());setCityField(worker,"routine",CityLifeState.Routine.WORKING);
                 level.setBlock(copper,Blocks.COPPER_BLOCK.defaultBlockState(),3);CityReconstruction.observe(level,List.of(copper));level.setBlock(copper,Blocks.AIR.defaultBlockState(),3);
                 stock.setItem(2,new ItemStack(Items.RAW_COPPER,8));stock.setItem(3,new ItemStack(Items.COAL));
+                // A copper block requires nine ingots. The complete-path planner
+                // must not start smelting the original eight when the ninth is absent.
+                var incomplete=taskMethod.invoke(null,level,state,source,"minecraft:copper_block");
+                if(incomplete!=null){
+                    var kind=incomplete.getClass().getDeclaredMethod("kind");kind.setAccessible(true);
+                    helper.assertTrue(!"FURNACE".equals(kind.invoke(incomplete).toString()),
+                            "Incomplete copper-block recipe cannot admit a furnace batch");
+                }
+                helper.assertTrue(stock.getItem(2).getCount()==8&&stock.getItem(3).getCount()==1
+                        &&furnace.getItem(0).isEmpty()&&furnace.getItem(1).isEmpty()&&furnace.getItem(2).isEmpty(),
+                        "Incomplete planning does not transfer or produce native items");
+                // One actual held ingot completes the nine-unit detached recipe;
+                // the original eight raw copper and one fuel assertions remain.
+                stock.setItem(4,new ItemStack(Items.COPPER_INGOT));
+                var complete=taskMethod.invoke(null,level,state,source,"minecraft:copper_block");
+                helper.assertTrue(complete!=null,"Complete copper-block inputs admit a real task");
+                var completeKind=complete.getClass().getDeclaredMethod("kind");completeKind.setAccessible(true);
+                helper.assertTrue("FURNACE".equals(completeKind.invoke(complete).toString()),"Complete copper-block inputs admit the original furnace batch");
                 CityReconstruction.advance(level,state,cycle+1,8);
                 body.setPos(Vec3.atBottomCenterOf(machine.offset(0,0,-2)));duty.invoke(null,level,state,worker);
                 helper.assertTrue(stock.getItem(2).isEmpty()&&stock.getItem(3).isEmpty()
@@ -984,6 +1002,8 @@ public final class NativeSocietyCityLifeGameTests {
                 duty.invoke(null,level,state,worker);
                 helper.assertTrue(furnace.getItem(0).getCount()==8&&furnace.getItem(1).getCount()==1&&furnace.getItem(2).isEmpty()
                         &&state.totalGold()==money,"Repeated same-tick furnace duty cannot duplicate or fast-forward its native inventory");
+                helper.assertTrue(stock.getItem(4).is(Items.COPPER_INGOT)&&stock.getItem(4).getCount()==1,
+                        "Original held ninth ingot stays in native stock until a real completed crafting recipe");
                 body.discard();
             }finally{rule.set(oldRule,server);}
         }helper.succeed();

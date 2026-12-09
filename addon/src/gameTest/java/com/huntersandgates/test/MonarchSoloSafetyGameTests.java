@@ -76,42 +76,48 @@ public final class MonarchSoloSafetyGameTests {
             var visit=saved.state().active(scene.holder()).orElseThrow();
             var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(realm).getInstance(visit.instance()).orElseThrow();
             var guardId=instance.encounter("vanguard").orElseThrow().trackedMobs().iterator().next();
-            // Native cross-dimension entity registration can finish after the encounter record.
-            // Wait for the original body, then perform foreign admission and the real attack once.
-            boolean[] actionStarted={false};
+            // Pre-schedule one polling phase: adding callbacks while the native scheduler
+            // iterates its task map can remove or repeat the wrong map entry.
+            LivingEntity[] foreign={null};
+            long[] verifyAt={Long.MAX_VALUE};
+            boolean[] finished={false};
             helper.onEachTick(()->{
-            if(actionStarted[0])return;
-            var guard=(LivingEntity)realm.getEntity(guardId);
-            if(guard==null)return;
-            actionStarted[0]=true;
-            LivingEntity outsider=null;
-            try{
-            helper.assertTrue(guard.isAlive(),"The original spawned guard joins the native entity index before the foreign attack");
-            outsider=EntityType.HUSK.create(realm);helper.assertTrue(outsider!=null,"Actual outsider exists");
-            outsider.setPos(actor.position().add(1,0,0));((Mob)outsider).setNoAi(true);
-            outsider.getPersistentData().putString("huntersgates_summoner",actor.getUUID().toString());
-            outsider.getPersistentData().putBoolean("huntersgates_temporary_summon",true);
-            // A copied ownership tag alone is insufficient; use a real body without a forged runtime session.
-            outsider.getPersistentData().remove("huntersgates_temporary_summon");
-            helper.assertTrue(realm.addFreshEntity(outsider),"The actual outsider reaches the chamber for rejection");
-            if(attack){
-                float before=guard.getHealth();
-                guard.hurt(outsider.damageSources().mobAttack(outsider),20);
-                helper.assertTrue(guard.getHealth()==before,"The foreign attack is rejected before it can reduce original guard health");
-            }
-            var foreign=outsider;
-            helper.runAfterDelay(3,()->{
+                if(finished[0])return;
                 try{
+                    if(foreign[0]==null){
+                        var guard=(LivingEntity)realm.getEntity(guardId);
+                        if(guard==null)return;
+                        helper.assertTrue(guard.isAlive(),"The original spawned guard is alive before the foreign attack");
+                        var outsider=EntityType.HUSK.create(realm);
+                        helper.assertTrue(outsider!=null,"Actual outsider exists");
+                        foreign[0]=outsider;
+                        outsider.setPos(actor.position().add(1,0,0));outsider.setNoAi(true);
+                        outsider.getPersistentData().putString("huntersgates_summoner",actor.getUUID().toString());
+                        // A copied ownership tag is insufficient without a genuine runtime lease.
+                        helper.assertTrue(realm.addFreshEntity(outsider),"The actual outsider reaches the chamber for rejection");
+                        if(attack){
+                            float before=guard.getHealth();
+                            guard.hurt(outsider.damageSources().mobAttack(outsider),20);
+                            helper.assertTrue(guard.getHealth()==before,"The foreign attack is rejected before it can reduce original guard health");
+                        }
+                        verifyAt[0]=helper.getTick()+3;
+                        return;
+                    }
+                    if(helper.getTick()<verifyAt[0])return;
                     helper.assertTrue(!MonarchAuthorityTrials.observing(actor)&&actor.level()==helper.getLevel()
                             &&saved.state().visits().get(visit.instance()).status()==MonarchSoloTrialState.Status.CLOSED
                             &&!saved.state().visits().get(visit.instance()).victory(),"The original candidate returns and the failed solo reservation closes");
                     var progress=PowerPolicyServer.authorityLedger(actor.server).progress(scene.holder(),"evolution").orElseThrow();
                     helper.assertTrue(progress.stage()==AuthorityLedger.Stage.ATTUNED&&!MonarchAuthorityTrials.partialQualified(actor)
                             &&!MonarchAuthorityTrials.completeQualified(actor),"Foreign help neither refunds the original fragment nor grants Authority");
+                    finished[0]=true;
+                    foreign[0].discard();MonarchAuthorityTrials.abandon(actor);scene.close();
                     helper.succeed();
-                }finally{foreign.discard();MonarchAuthorityTrials.abandon(actor);scene.close();}
-            });
-            }catch(Throwable failure){if(outsider!=null)outsider.discard();MonarchAuthorityTrials.abandon(actor);scene.close();throw failure;}
+                }catch(Throwable failure){
+                    finished[0]=true;
+                    if(foreign[0]!=null)foreign[0].discard();
+                    MonarchAuthorityTrials.abandon(actor);scene.close();throw failure;
+                }
             });
         }catch(Throwable failure){MonarchAuthorityTrials.abandon(scene.fixture.player);scene.close();throw failure;}
     }

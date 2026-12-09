@@ -232,6 +232,15 @@ public final class MonarchSoloTrials {
                 .min(Comparator.comparingDouble(hunter::distanceToSqr)).orElse(null);
         if(target!=null)hunter.setTarget(target);
     }
+    /** Region tickets own only our four chunks. Keep vanilla's empty-dimension timer from
+     * suspending an actual NPC encounter; all entity, AI and cooldown ticks remain native. */
+    @SubscribeEvent public static void keepNpcRealmTicking(ServerTickEvent.Pre event){
+        var server=event.getServer();var active=RUNS.get(server);var recovering=RECOVERING.get(server);
+        if(active!=null&&active.values().stream().anyMatch(run->run.actor instanceof HunterEntity)
+                ||recovering!=null&&!recovering.isEmpty()){
+            var level=server.getLevel(DIMENSION);if(level!=null)level.resetEmptyTime();
+        }
+    }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         var server=event.getServer();
         for(var run:List.copyOf(runs(server).values())){

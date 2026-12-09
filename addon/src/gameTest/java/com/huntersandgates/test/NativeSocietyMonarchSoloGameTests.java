@@ -56,7 +56,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                     close();helper.succeed();return;
                 }
                 helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided Plague candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
-                if(helper.getTick()-started>3400)throw new AssertionError("Solo Plague did not finish within the diagnostic combat budget");
+                if(helper.getTick()-started>3400)helper.fail("Solo Plague did not finish within the diagnostic combat budget");
             }catch(Throwable failure){close();throw failure;}
         }
         void close(){

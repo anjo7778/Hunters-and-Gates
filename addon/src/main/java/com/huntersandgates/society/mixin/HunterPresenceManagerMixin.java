@@ -17,6 +17,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.presence.HunterPresenceManager", remap = false)
 public abstract class HunterPresenceManagerMixin {
+    @Inject(method="clearPresenceFields",at=@At("HEAD"),cancellable=true)
+    private static void huntersgates$keepSoloAnchor(SocietyHunterProfile profile,CallbackInfo callback){
+        if(com.huntersandgates.society.NativeSocietyMonarchAccess.soloHeld(profile))callback.cancel();
+    }
     @Inject(method="canMaterialize",at=@At("HEAD"),cancellable=true)
     private static void huntersgates$holdWithdrawalPresence(SocietyHunterProfile profile,CallbackInfoReturnable<Boolean> callback){
         if(com.huntersandgates.monster.NativeWithdrawalService.held(profile)||com.huntersandgates.society.NativeSocietyMonarchAccess.soloHeld(profile))callback.setReturnValue(false);
@@ -40,6 +44,8 @@ public abstract class HunterPresenceManagerMixin {
     private static void huntersgates$captureBeforeNativeDiscard(ServerLevel level,
                                                                HunterEntity hunter,
                                                                CallbackInfo callback) {
+        if(level.dimension().equals(com.huntersandgates.monarch.MonarchSoloTrials.DIMENSION)
+                &&hunter.getPersistentData().hasUUID("huntersgates_solo_trial"))return;
         NativePowerStorage.captureLegacy(hunter);
         CommerceService.captureOwnedEquipment(hunter, false);
         OwnedArmor.detach(hunter,false);

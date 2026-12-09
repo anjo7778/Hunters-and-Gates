@@ -54,7 +54,7 @@ reachable furniture and its physical road connector. Rejected arrangements
 are restored. A qualified candidate must also share the original home's city
 and have an actual doorway within 96 blocks; otherwise its declared furniture
 is restored before proceeding. Only a selected candidate's furniture is
-retained. The original house, workshop and scene rectangle stay fixed.
+retained. The original house lot and scene rectangle stay fixed.
 The fresh report records each candidate, original neighboring road chunks,
 rejection or selection, actual measured door when available, and unchanged
 loaded/forced chunk ownership. The checker independently reconstructs the
@@ -63,8 +63,32 @@ candidate prefix, and the selected physical endpoint. It cannot accept a
 different civic endpoint without that trace. Earlier reports that used their
 original civic anchor retain their original verification path.
 
+Workshop selection now follows the same loaded-scene discipline. The
+metadata's initial workshop anchors the original rectangle. At most 16
+original eligible store lots strictly inside that rectangle are considered,
+ordered by squared distance from the original home lot, then chunk X and Z.
+Each must pass the complete original workshop observer with actual equipment.
+The `workshop_selection` receipt retains the exact ordered prefix, rejected
+and selected lots, measured doors and unchanged loaded/forced chunk ownership.
+The independent reader reconstructs this prefix before accepting a different
+workshop. Older evidence without the receipt retains its original fixed-lot
+verification; no earlier failed scene becomes a pass.
+
+Before registration, the declared home furnishing is qualified against that
+workshop's actual same-city doorway and the unchanged 96-block limit. A
+rejected furnishing is restored before another original room is tried. The
+home's existing legitimate bed can be complemented by one new complete bed;
+an empty room still requires two. The per-room 32-arrangement cap includes
+up to 16 single-bed arrangements. Every retained newly placed block must
+belong to the actual accepted physical qualifier. The original doors, walls,
+floors, roof and terrain remain in place. Registered endpoints never move.
+This addresses the retained doorless initial store and the earlier home
+room's out-of-range doorway without loading a different scene or treating
+metadata distances as physical qualification. Actual native execution is
+still required for this new selection source.
+
 Declared fixture furniture consists of two complete beds, a lectern, a bell,
-and the three workshop stations, placed only in existing empty supported
+and the three workshop stations. Added furniture uses only existing empty supported
 ground-floor cells. The production observers must independently qualify the
 actual premises. The fixture creates no wall, floor, roof, road, lot,
 household, employee, worker body, stock or money. Public permission-four

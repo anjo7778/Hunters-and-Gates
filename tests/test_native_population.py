@@ -439,6 +439,60 @@ class PopulationEvidenceControls(unittest.TestCase):
                 proof.reports(path, SOURCE)
 
 
+class WorkshopSelectionControls(unittest.TestCase):
+    """Synthetic bounded-selector rejection controls, never gameplay evidence."""
+    def fixture(self):
+        chunks = [[x, z] for z in range(-3, 5) for x in range(-3, 5)]
+        bounds = {"workshop_chunk": [1, 0], "declared_rectangle": [-3, -3, 4, 4]}
+        metadata = {p: {"type": "StoreBuildingLot", "interior": "Hardware", "schematic": "",
+                        "road": False, "street_level": 69} for p in ((1, 0), (2, 0))}
+        endpoints = {"HOUSE": {"chunk": (0, 0), "door": (2, 70, 8)},
+                     "WORKSHOP": {"chunk": (2, 0), "door": (34, 70, 8)}}
+        selection = {"initial_workshop_chunk": [1, 0], "selected_workshop_chunk": [2, 0],
+                     "declared_rectangle": [-3, -3, 4, 4], "candidate_limit": 16,
+                     "loaded_chunks_before": 2000, "loaded_chunks_after": 2000, "forced_chunks_unchanged": True,
+                     "candidates": [{"chunk": [1, 0], "type": "StoreBuildingLot", "interior": "Hardware",
+                                     "outcome": "physical_admission_failed"},
+                                    {"chunk": [2, 0], "type": "StoreBuildingLot", "interior": "Hardware",
+                                     "outcome": "selected", "door": [34, 70, 8], "home_door": [2, 70, 8],
+                                     "same_city": True, "actual_home_distance_squared": 1024}]}
+        return selection, bounds, metadata, endpoints, chunks
+
+    def test_original_ordered_prefix_can_select_an_equipped_alternative_inside_the_same_scene(self):
+        proof.workshop_selection(*self.fixture())
+        args = self.fixture()
+        args[0]["candidates"][0].update(outcome="bounded_home_admission_failed", door=[18, 70, 8])
+        proof.workshop_selection(*args)
+
+    def test_skipped_duplicate_rebound_or_expanded_workshop_search_is_rejected(self):
+        for change in ("skip", "duplicate", "initial", "selected", "rectangle", "limit", "loaded", "forced", "type", "interior", "unknown"):
+            args = self.fixture(); row = args[0]
+            if change == "skip": row["candidates"].pop(0)
+            elif change == "duplicate": row["candidates"].insert(0, deepcopy(row["candidates"][0]))
+            elif change == "initial": row["initial_workshop_chunk"] = [2, 0]
+            elif change == "selected": row["selected_workshop_chunk"] = [1, 0]
+            elif change == "rectangle": row["declared_rectangle"][2] += 1
+            elif change == "limit": row["candidate_limit"] = 32
+            elif change == "loaded": row["loaded_chunks_after"] += 1
+            elif change == "forced": row["forced_chunks_unchanged"] = False
+            elif change == "type": row["candidates"][-1]["type"] = "OfficeBuildingLot"
+            elif change == "interior": row["candidates"][-1]["interior"] = "invented"
+            else: row["extra"] = True
+            with self.subTest(change=change), self.assertRaises(ValueError): proof.workshop_selection(*args)
+
+    def test_selected_or_rejected_doorways_cannot_invent_home_geography(self):
+        for change in ("door", "home", "distance", "city", "floor", "early", "rejected_door"):
+            args = self.fixture(); row = args[0]["candidates"][-1]
+            if change == "door": row["door"][0] += 1
+            elif change == "home": row["home_door"][0] += 1
+            elif change == "distance": row["actual_home_distance_squared"] += 1
+            elif change == "city": row["same_city"] = False
+            elif change == "floor": row["door"][1] = 80
+            elif change == "early": args[0]["candidates"].insert(0, deepcopy(row))
+            else: args[0]["candidates"][0].update(outcome="bounded_home_admission_failed", door=[999, 70, 8])
+            with self.subTest(change=change), self.assertRaises(ValueError): proof.workshop_selection(*args)
+
+
 class FrozenInputControls(unittest.TestCase):
     def input_fixture(self, repo):
         command = lambda *args: subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()

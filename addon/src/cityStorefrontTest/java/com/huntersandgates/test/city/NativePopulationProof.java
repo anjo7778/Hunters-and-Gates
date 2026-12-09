@@ -72,7 +72,8 @@ public final class NativePopulationProof {
     private final List<Map<String,Object>> inventory=new ArrayList<>(),fixtures=new ArrayList<>(),premiseDiagnostics=new ArrayList<>();
     private List<Map<String,Object>> metadataSearch=List.of();private long metadataMillis;
     private Map<String,Object> metadataBounds=Map.of();
-    private List<LotInfo> civicCandidates=List.of();
+    private List<LotInfo> civicCandidates=List.of(),workshopCandidates=List.of();
+    private Map<String,Object> workshopSelection=Map.of();
     private Map<String,Object> civicSelection=Map.of();
     private final Map<UUID,Walk> walks=new LinkedHashMap<>();
     private final List<Observer> observers=new ArrayList<>();
@@ -232,6 +233,10 @@ public final class NativePopulationProof {
                 &&g.chunk().x>minX&&g.chunk().x<maxX&&g.chunk().z>minZ&&g.chunk().z<maxZ)
                 .sorted(Comparator.comparingLong((LotInfo g)->distance(neighborhood.home,g))
                         .thenComparingInt(g->g.chunk().x).thenComparingInt(g->g.chunk().z)).limit(16).toList();
+        workshopCandidates=stores.stream().filter(s->near(neighborhood.home,s)
+                &&s.chunk().x>minX&&s.chunk().x<maxX&&s.chunk().z>minZ&&s.chunk().z<maxZ)
+                .sorted(Comparator.comparingLong((LotInfo s)->distance(neighborhood.home,s))
+                        .thenComparingInt(s->s.chunk().x).thenComparingInt(s->s.chunk().z)).limit(16).toList();
         checks.add("bounded_original_metadata_selected_real_house_store_and_eligible_government");
         progress();
     }
@@ -261,13 +266,48 @@ public final class NativePopulationProof {
         return width*depth;
     }
     private void furnish(){
-        var h=provider.peekLot(level,neighborhood.home.chunk()).orElseThrow();var p=provider.peekLot(level,neighborhood.police.chunk()).orElseThrow();var w=provider.peekLot(level,neighborhood.workshop.chunk()).orElseThrow();
-        require(provider.nativeHomeLot(h)&&provider.nativeGovernmentLot(p)&&provider.nativeStorefrontLot(w),"Loaded original provider metadata did not authorize the declared uses");
-        home=furnishBuilding(h,FacilityKind.HOUSE);police=selectLoadedCivic();workshop=furnishBuilding(w,FacilityKind.WORKSHOP);
-        require(home.site().equals(police.site())&&home.site().equals(workshop.site())
-                &&home.door().distSqr(police.door())<=LOCAL_COMMUTE_RADIUS*LOCAL_COMMUTE_RADIUS
-                &&home.door().distSqr(workshop.door())<=LOCAL_COMMUTE_RADIUS*LOCAL_COMMUTE_RADIUS,"Actual observed premises do not share the original bounded local employment geography");
-        checks.add("original_native_structures_retained_with_declared_empty_cell_furniture");
+        var h=provider.peekLot(level,neighborhood.home.chunk()).orElseThrow();
+        require(provider.nativeHomeLot(h),"Loaded original provider metadata did not authorize the declared home");
+        int loadedBefore=level.getChunkSource().getLoadedChunksCount();var forcedBefore=forced();
+        var attempted=new ArrayList<Map<String,Object>>();var selection=new LinkedHashMap<String,Object>();
+        selection.put("initial_workshop_chunk",metadataBounds.get("workshop_chunk"));selection.put("selected_workshop_chunk",List.of());
+        selection.put("declared_rectangle",metadataBounds.get("declared_rectangle"));selection.put("candidate_limit",16);
+        selection.put("loaded_chunks_before",loadedBefore);selection.put("candidates",attempted);workshopSelection=selection;
+        try{
+            for(var candidate:workshopCandidates){
+                var lot=provider.peekLot(level,candidate.chunk()).orElseThrow();
+                require(provider.nativeStorefrontLot(lot)&&lot.nativeType().equals(candidate.lotClass())
+                        &&lot.interior().equals(candidate.interior()),"Loaded original workshop metadata changed");
+                var row=new LinkedHashMap<String,Object>();row.put("chunk",List.of(lot.chunk().x,lot.chunk().z));
+                row.put("type",lot.nativeType());row.put("interior",lot.interior());attempted.add(row);
+                var equipped=tryFurnishBuilding(lot,FacilityKind.WORKSHOP,true);
+                if(equipped==null){row.put("outcome","physical_admission_failed");continue;}
+                var employer=equipped.endpoint;row.put("door",point(employer.door()));
+                // Before any property exists, furnish a genuinely accessible
+                // bedroom whose independently observed entrance can reach this
+                // employer. An out-of-range trial is restored before trying
+                // another existing room. No building or saved endpoint moves.
+                var residence=tryFurnishBuilding(h,FacilityKind.HOUSE,true,e->e.site().equals(employer.site())
+                        &&e.door().distSqr(employer.door())<=LOCAL_COMMUTE_RADIUS*LOCAL_COMMUTE_RADIUS);
+                if(residence==null){
+                    equipped.before.forEach((at,state)->level.setBlock(at,state,2));
+                    row.put("outcome","bounded_home_admission_failed");continue;
+                }
+                home=residence.endpoint;workshop=employer;
+                row.put("home_door",point(home.door()));row.put("same_city",home.site().equals(workshop.site()));
+                row.put("actual_home_distance_squared",home.door().distSqr(workshop.door()));row.put("outcome","selected");
+                selection.put("selected_workshop_chunk",List.of(lot.chunk().x,lot.chunk().z));
+                police=selectLoadedCivic();
+                retainFurniture(residence,FacilityKind.HOUSE);retainFurniture(equipped,FacilityKind.WORKSHOP);
+                require(home.site().equals(police.site())&&home.door().distSqr(police.door())<=LOCAL_COMMUTE_RADIUS*LOCAL_COMMUTE_RADIUS,
+                        "Actual observed civic premises left the original bounded local employment geography");
+                checks.add("original_native_structures_retained_with_declared_empty_cell_furniture");return;
+            }
+            throw new IllegalStateException("The original loaded population rectangle has no physically qualified home/workshop pair within 96 blocks: "+attempted);
+        }finally{
+            selection.put("loaded_chunks_after",level.getChunkSource().getLoadedChunksCount());selection.put("forced_chunks_unchanged",forcedBefore.equals(forced()));
+            require(loadedBefore==level.getChunkSource().getLoadedChunksCount()&&forcedBefore.equals(forced()),"Workshop selection changed native chunk ownership");
+        }
     }
     private NativeStorefrontEndpoint selectLoadedCivic(){
         int loadedBefore=level.getChunkSource().getLoadedChunksCount();var forcedBefore=forced();
@@ -317,7 +357,11 @@ public final class NativePopulationProof {
         for(var entry:furnishing.placed.entrySet())fixtures.add(Map.of("use",kind.name(),"position",point(entry.getKey()),"before",furnishing.before.get(entry.getKey()).toString(),"after",entry.getValue().toString()));
     }
     private Furnished tryFurnishBuilding(CityGenerationProvider.Lot lot,FacilityKind kind,boolean diagnose){
-        NativeStorefrontEndpoint observed=observe(lot.chunk(),kind);if(observed!=null)return new Furnished(observed,Map.of(),Map.of());
+        return tryFurnishBuilding(lot,kind,diagnose,e->true);
+    }
+    private Furnished tryFurnishBuilding(CityGenerationProvider.Lot lot,FacilityKind kind,boolean diagnose,
+            java.util.function.Predicate<NativeStorefrontEndpoint> eligible){
+        NativeStorefrontEndpoint observed=observe(lot.chunk(),kind);if(observed!=null&&eligible.test(observed))return new Furnished(observed,Map.of(),Map.of());
         int base=lot.streetLevel()+1;
         for(int y=base;y<=base+7;y++)for(int z=lot.chunk().getMinBlockZ();z<=lot.chunk().getMaxBlockZ();z++)for(int x=lot.chunk().getMinBlockX();x<=lot.chunk().getMaxBlockX();x++){
             var door=new BlockPos(x,y,z);var state=level.getBlockState(door);
@@ -325,7 +369,7 @@ public final class NativePopulationProof {
             for(var direction:HORIZONTAL){
                 if(direction.getAxis()!=state.getValue(DoorBlock.FACING).getAxis())continue;
                 var cells=interior(lot.chunk(),door.relative(direction),door);if(cells.size()<6)continue;
-                var furnishing=place(lot.chunk(),kind,door,cells);if(furnishing==null)continue;
+                var furnishing=place(lot.chunk(),kind,door,cells,eligible);if(furnishing==null)continue;
                 return furnishing;
             }
         }
@@ -422,7 +466,7 @@ public final class NativePopulationProof {
         }
         return cells;
     }
-    private Furnished place(ChunkPos cp,FacilityKind kind,BlockPos door,List<BlockPos> cells){
+    private Furnished place(ChunkPos cp,FacilityKind kind,BlockPos door,List<BlockPos> cells,java.util.function.Predicate<NativeStorefrontEndpoint> eligible){
         var arrangements=new ArrayList<Map<BlockPos,BlockState>>();
         if(kind==FacilityKind.HOUSE){
             var pairs=new ArrayList<Map<BlockPos,BlockState>>();
@@ -431,6 +475,9 @@ public final class NativePopulationProof {
                 pairs.add(Map.of(foot,Blocks.RED_BED.defaultBlockState().setValue(BedBlock.PART,BedPart.FOOT).setValue(BedBlock.FACING,direction),
                         head,Blocks.RED_BED.defaultBlockState().setValue(BedBlock.PART,BedPart.HEAD).setValue(BedBlock.FACING,direction)));
             }
+            // A generated bedroom can already own one legitimate bed. Try a
+            // bounded single-bed addition before two-bed empty-room layouts.
+            pairs.stream().limit(16).forEach(arrangements::add);
             outer:for(int a=0;a<pairs.size();a++)for(int b=a+1;b<pairs.size();b++){
                 var second=pairs.get(b);
                 if(pairs.get(a).keySet().stream().anyMatch(p->second.keySet().stream().anyMatch(q->p.distManhattan(q)<2)))continue;
@@ -452,7 +499,13 @@ public final class NativePopulationProof {
                 require(level.getBlockState(entry.getKey()).isAir()&&level.getBlockEntity(entry.getKey())==null,"Furniture fixture may replace only empty native cells");
                 before.put(entry.getKey(),level.getBlockState(entry.getKey()));level.setBlock(entry.getKey(),entry.getValue(),2);
             }
-            var endpoint=observe(cp,kind);if(endpoint!=null)return new Furnished(endpoint,Map.copyOf(before),Map.copyOf(blocks));
+            var endpoint=observe(cp,kind);
+            if(endpoint!=null&&eligible.test(endpoint)){
+                var qualified=new HashSet<BlockPos>();
+                if(endpoint.use()!=null)endpoint.use().fixtures().forEach(f->qualified.add(f.position()));
+                if(endpoint.workshop()!=null)endpoint.workshop().stations().forEach(f->qualified.add(f.position()));
+                if(qualified.containsAll(blocks.keySet()))return new Furnished(endpoint,Map.copyOf(before),Map.copyOf(blocks));
+            }
             before.forEach((at,state)->level.setBlock(at,state,2));
         }
         return null;
@@ -644,6 +697,7 @@ public final class NativePopulationProof {
             report.put("metadata_search",metadataSearch);report.put("metadata_elapsed_ms",metadataMillis);
             report.put("metadata_bounds",metadataBounds);
             if(!civicSelection.isEmpty())report.put("civic_selection",civicSelection);
+            if(!workshopSelection.isEmpty())report.put("workshop_selection",workshopSelection);
             if(!premiseDiagnostics.isEmpty())report.put("premise_failure_diagnostics",premiseDiagnostics);
             var doors=new ArrayList<Map<String,Object>>();
             for(var endpoint:new NativeStorefrontEndpoint[]{home,police,workshop})if(endpoint!=null)

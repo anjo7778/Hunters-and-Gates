@@ -462,10 +462,13 @@ def geometry(report, endpoints, fresh):
     for key, kind in (("police", "POLICE"), ("workshop", "WORKSHOP")):
         target = bounds[key+"_chunk"]
         delta = [abs(a-b) for a, b in zip(home["chunk"], target)]
-        require((key == "police" or target == list(endpoints[kind]["chunk"]))
+        require((key == "police" or report.get("workshop_selection") is not None or target == list(endpoints[kind]["chunk"]))
                 and bounds[f"home_{key}_minimum_distance_squared"] == sum(max(0, 16*d-15)**2 for d in delta)
                 and bounds[f"home_{key}_center_distance_squared"] == 256*sum(d*d for d in delta),
                 "Original metadata distances were substituted for physical doorway qualification")
+    workshop = report.get("workshop_selection")
+    if workshop is not None:
+        workshop_selection(workshop, bounds, metadata, endpoints, report["chunks"])
     selection = report.get("civic_selection")
     if selection is None:
         require(bounds["police_chunk"] == list(endpoints["POLICE"]["chunk"]),
@@ -511,6 +514,55 @@ def original_cluster(metadata):
                 if size <= 196 and (best_score is None or candidate_score < best_score):
                     best, best_score = points, candidate_score
     return best
+
+
+def workshop_selection(selection, bounds, metadata, endpoints, chunks):
+    fields(selection, {"initial_workshop_chunk", "selected_workshop_chunk", "declared_rectangle", "candidate_limit",
+                       "loaded_chunks_before", "loaded_chunks_after", "forced_chunks_unchanged", "candidates"})
+    require(selection["initial_workshop_chunk"] == bounds["workshop_chunk"]
+            and selection["selected_workshop_chunk"] == list(endpoints["WORKSHOP"]["chunk"])
+            and selection["declared_rectangle"] == bounds["declared_rectangle"]
+            and integer(selection["candidate_limit"], 16, 16)
+            and integer(selection["loaded_chunks_before"], len(chunks))
+            and selection["loaded_chunks_after"] == selection["loaded_chunks_before"]
+            and selection["forced_chunks_unchanged"] is True,
+            "Workshop search changed the original scene, identity or loaded chunk ownership")
+    home = endpoints["HOUSE"]
+    x1, z1, x2, z2 = bounds["declared_rectangle"]
+    center_distance = lambda p: sum((a-b)**2 for a, b in zip(home["chunk"], p))
+    eligible = [p for p, row in metadata.items()
+                if row["type"] == "StoreBuildingLot" and row["schematic"] == "" and row["road"] is False
+                and x1 < p[0] < x2 and z1 < p[1] < z2 and p != home["chunk"]
+                and sum(max(0, 16*abs(a-b)-15)**2 for a, b in zip(home["chunk"], p)) <= 96**2]
+    eligible.sort(key=lambda p: (center_distance(p), p[0], p[1]))
+    eligible = eligible[:16]
+    candidates = selection["candidates"]
+    require(type(candidates) is list and 1 <= len(candidates) <= len(eligible)
+            and [row.get("chunk") for row in candidates] == [list(p) for p in eligible[:len(candidates)]],
+            "Workshop selection skipped or invented candidates outside the original bounded metadata")
+    for index, row in enumerate(candidates):
+        outcome = row.get("outcome")
+        require(outcome in {"physical_admission_failed", "bounded_home_admission_failed", "selected"},
+                "Unknown original workshop candidate result")
+        expected = {"chunk", "type", "interior", "outcome"}
+        if outcome != "physical_admission_failed": expected.add("door")
+        if outcome == "selected": expected |= {"home_door", "actual_home_distance_squared", "same_city"}
+        fields(row, expected)
+        candidate = tuple(row["chunk"])
+        require(row["type"] == metadata[candidate]["type"] and row["interior"] == metadata[candidate]["interior"],
+                "Workshop candidate replaced original native metadata")
+        if outcome != "physical_admission_failed":
+            door = point(row["door"], True)
+            require((door[0] // 16, door[2] // 16) == candidate
+                    and metadata[candidate]["street_level"] + 1 <= door[1] <= metadata[candidate]["street_level"] + 8,
+                    "Workshop candidate doorway left its original ground-floor lot")
+        if outcome == "selected":
+            distance = sum((a-b)**2 for a, b in zip(home["door"], door))
+            require(index == len(candidates)-1 and candidate == endpoints["WORKSHOP"]["chunk"]
+                    and door == endpoints["WORKSHOP"]["door"] and point(row["home_door"], True) == home["door"]
+                    and row["same_city"] is True and row["actual_home_distance_squared"] == distance <= 96**2,
+                    "Unqualified home/workshop geography was selected")
+    require(candidates[-1]["outcome"] == "selected", "No original physical workshop candidate was selected")
 
 
 def civic_selection(selection, bounds, metadata, endpoints, chunks):

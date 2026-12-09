@@ -7,15 +7,16 @@ on:
       - 'tools/*monarch*solo*.py'
       - '.github/workflows/monarch-npc-prefix-diagnostic.yml'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
-  group: monarch-personal-campaigns-${{ github.ref }}
+  group: monarch-personal-campaigns-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   nine-personal-campaigns:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -33,9 +34,34 @@ jobs:
         run: timeout --signal=TERM --kill-after=30s 22m python tools/run_monarch_solo_matrix.py test-results/monarch-solo-campaigns
       - name: Reject altered native custody, payments, roster and protocol
         run: python tools/check_monarch_solo_matrix_controls.py test-results/monarch-solo-campaigns --output test-results/monarch-solo-campaigns/independent-negative-controls.json
+      - name: Exercise original player solo entry, job ownership and ordinary idle expiry
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 5m ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true
+          '-PgameTestFilter=^(?:allSevenGenericPlayerTrialsAdmitOnlyTheirOriginalPlayerAndPreserveResources|nativeJobTrialRejectsPartyDamageAndForgedAttemptOwnership|originalPersonalPlayerExpiresThroughOrdinaryNativeTicksWithoutAward)$'
+          :runGameTestServer
+      - name: Require all three actually executed player controls
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as E
+          report=E.parse('addon/build/gametest-without-society/gametest-results.xml')
+          expected={'allsevengenericplayertrialsadmitonlytheiroriginalplayerandpreserveresources','nativejobtrialrejectspartydamageandforgedattemptownership','originalpersonalplayerexpiresthroughordinarynativetickswithoutaward'}
+          names=[case.get('name') for case in report.iter('testcase')]
+          assert len(names)==len(expected) and set(names)==expected
+          assert not any(list(report.iter(kind)) for kind in ('failure','error','skipped','disabled'))
+          print('Verified exact personal-player controls:',len(names))
+          PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: monarch-personal-native-campaigns
           path: test-results/monarch-solo-campaigns/
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: monarch-personal-player-controls
+          path: |
+            addon/build/gametest-without-society/gametest-results.xml
+            addon/build/gametest-without-society/logs/latest.log
           retention-days: 7

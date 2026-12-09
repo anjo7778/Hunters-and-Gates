@@ -369,6 +369,27 @@ public final class NativeOreTrialLiveProbe {
     }
 
     private static Fixture fixture(ServerPlayer player){
+        if(active!=null&&(player.serverLevel()!=active.level||!player.isAlive())){
+            try{
+                var damage=player.getLastDamageSource();
+                var attacker=damage==null?null:damage.getEntity();
+                var owners=new ArrayList<String>();
+                if(attacker!=null){
+                    var registry=DungeonInstanceSavedData.get(active.level);
+                    for(var view:registry.views()){
+                        var instance=registry.getInstance(view.id()).orElseThrow();
+                        if(instance.encounters().stream().anyMatch(e->e.trackedMobs().contains(attacker.getUUID())))
+                            owners.add(instance.id()+"/"+instance.dungeonId());
+                    }
+                }
+                com.mojang.logging.LogUtils.getLogger().warn("HG_PHASE6_LIVE_PLAYER_FAILURE rank={} instance={} alive={} playerDimension={} playerPosition={} attacker={} attackerDimension={} attackerPosition={} nativeOwners={}",
+                    active.trial.rank(),active.instanceId,player.isAlive(),player.level().dimension().location(),player.position(),
+                    attacker==null?"none":BuiltInRegistries.ENTITY_TYPE.getKey(attacker.getType()),
+                    attacker==null?"none":attacker.level().dimension().location(),attacker==null?"none":attacker.position(),owners);
+            }catch(RuntimeException observationFailure){
+                com.mojang.logging.LogUtils.getLogger().warn("HG_PHASE6_LIVE_PLAYER_FAILURE observation unavailable",observationFailure);
+            }
+        }
         check(active!=null&&player.serverLevel()==active.level&&player.isAlive(),"Live trial player remains inside native dimension");
         return active;
     }

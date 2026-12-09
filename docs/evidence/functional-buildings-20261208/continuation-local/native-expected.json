@@ -1,0 +1,68 @@
+{
+  "expected_tests": 25,
+  "selector_characters": 1564,
+  "groups": {
+    "baseline": [
+      "originalHouseholdsKeepDistinctBedsStorageAndNativeSleepAcrossSocietyReload",
+      "missingOccupiedAndUnauthorizedBedsCannotBecomeHomeOrEvictTheirSleeper",
+      "originalResidentWalksToItsBedAndWakesOnOrdinaryEntityTicks",
+      "apartmentBedsAndEmptyStorageHaveNativeRoutesThroughEveryFloor",
+      "legacyHomesKeepOnlyTheirRealBedsAndFreshPolicySurvivesNativeSave",
+      "airportDeskClickSendsTravelOnlyForTheExactNearbyAuthoredDesk",
+      "indoorFerryTicketPaysOnceKeepsNativeCustodyAndRefundsAfterSaveLoad",
+      "observationConsoleOpensTrainingAndUsesTheOriginalPaidPracticeOwner",
+      "physicalAcademyKeepsPersonalCoursesAndOriginalEligibilityChecks",
+      "indoorPassengerDesksRequireRealLocalAuthoredCounters",
+      "indoorInstitutionCountersUseExactReceptionAndExistingPages",
+      "indoorCountersUseOriginalFacilityAndConserveBulkRetailAndCare",
+      "originalCounterRolesAdmitOnlyPresentAssignedEmployees",
+      "deferredCivilianDeparturePreservesRoutineAndLedger"
+    ],
+    "NativeSocietyRoadArrivalGameTests": [
+      "originalNativeArrivalKeepsTheEngineerForRealBucketDeposit",
+      "oneCancelledSharedDismountKeepsEveryFareAndRetriesOriginalBodies",
+      "nativeDismountOwnerChangeCannotCommitAStaleArrival",
+      "wrongBodyVehicleAndTerminalReceiptCannotManufactureNativeHandoff",
+      "originalIntermediateLegKeepsItsExistingTransferLifecycle"
+    ],
+    "NativeSocietyResidenceLifecycleGameTests": [
+      "sleepingHiddenSectionReusesItsBodyThenNativeRetirementWritesNoCivilianCopy",
+      "actualTicketRetirementClearsAnUnavailableHeadAndBothSavedBedHalves",
+      "loadedHeadWithUnavailableNativeNeighborsWakesWithoutLoadingOrRelocation"
+    ],
+    "native_bed_edge_regression": [
+      "residentWalksOffTheNativeBedEdgeBeforeItsStrictSleepAdmission"
+    ],
+    "InfrastructureFreshWaterPolicyGameTests": [
+      "freshRainRequiresExplicitOwnerCapabilityAndPreservesReservations",
+      "capabilityChangesNeverRewriteSavedFiniteOrRainPolicies"
+    ]
+  },
+  "expected_xml_case_names": [
+    "actualticketretirementclearsanunavailableheadandbothsavedbedhalves",
+    "airportdeskclicksendstravelonlyfortheexactnearbyauthoreddesk",
+    "apartmentbedsandemptystoragehavenativeroutesthrougheveryfloor",
+    "capabilitychangesneverrewritesavedfiniteorrainpolicies",
+    "deferredciviliandeparturepreservesroutineandledger",
+    "freshrainrequiresexplicitownercapabilityandpreservesreservations",
+    "indoorcountersuseoriginalfacilityandconservebulkretailandcare",
+    "indoorferryticketpaysoncekeepsnativecustodyandrefundsaftersaveload",
+    "indoorinstitutioncountersuseexactreceptionandexistingpages",
+    "indoorpassengerdesksrequirereallocalauthoredcounters",
+    "legacyhomeskeeponlytheirrealbedsandfreshpolicysurvivesnativesave",
+    "loadedheadwithunavailablenativeneighborswakeswithoutloadingorrelocation",
+    "missingoccupiedandunauthorizedbedscannotbecomehomeorevicttheirsleeper",
+    "nativedismountownerchangecannotcommitastalearrival",
+    "observationconsoleopenstrainingandusestheoriginalpaidpracticeowner",
+    "onecancelledshareddismountkeepseveryfareandretriesoriginalbodies",
+    "originalcounterrolesadmitonlypresentassignedemployees",
+    "originalhouseholdskeepdistinctbedsstorageandnativesleepacrosssocietyreload",
+    "originalintermediatelegkeepsitsexistingtransferlifecycle",
+    "originalnativearrivalkeepstheengineerforrealbucketdeposit",
+    "originalresidentwalkstoitsbedandwakesonordinaryentityticks",
+    "physicalacademykeepspersonalcoursesandoriginaleligibilitychecks",
+    "residentwalksoffthenativebededgebeforeitsstrictsleepadmission",
+    "sleepinghiddensectionreusesitsbodythennativeretirementwritesnociviliancopy",
+    "wrongbodyvehicleandterminalreceiptcannotmanufacturenativehandoff"
+  ]
+}

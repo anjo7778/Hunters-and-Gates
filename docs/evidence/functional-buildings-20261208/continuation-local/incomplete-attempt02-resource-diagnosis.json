@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-12-09T00:34:37.872571+00:00",
+  "after_native_exit": true,
+  "gradle_explicit_heap": "-Xmx2G",
+  "native_explicit_heap": null,
+  "/proc/meminfo": "MemTotal:       10206448 kB\nMemFree:         3831268 kB\nMemAvailable:    4920980 kB\nBuffers:          239824 kB\nCached:          2526800 kB\nSwapCached:            0 kB\nActive:          2071532 kB\nInactive:        3527856 kB\nActive(anon):    1633408 kB\nInactive(anon):  2862376 kB\nActive(file):     438124 kB\nInactive(file):   665480 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:             15684 kB\nWriteback:             0 kB\nAnonPages:       2862660 kB\nMapped:           107420 kB\nShmem:           1633284 kB\nKReclaimable:     299808 kB\nSlab:             388060 kB\nSReclaimable:     299808 kB\nSUnreclaim:        88252 kB\nKernelStack:        6388 kB\nPageTables:        12904 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    5424884 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        7740 kB\nVmallocChunk:          0 kB\nPercpu:             4176 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:      8192 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      301056 kB\nDirectMap2M:     9261056 kB\nDirectMap1G:    17825792 kB\n",
+  "/proc/pressure/memory": "[Errno 2] No such file or directory: '/proc/pressure/memory'",
+  "/proc/self/cgroup": "0::/\n",
+  "vmstat_selected": "pswpin 0\npswpout 0\npgmajfault 56318\noom_kill 4\ncompact_stall 0",
+  "dmesg --level=err": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "dmesg: read kernel buffer failed: Operation not permitted\n"
+  },
+  "getconf _NPROCESSORS_ONLN": {
+    "exit": 0,
+    "stdout": "9\n",
+    "stderr": ""
+  },
+  "inherited_parent_environment_overrides_present": {
+    "_JAVA_OPTIONS": false,
+    "JAVA_TOOL_OPTIONS": false,
+    "JDK_JAVA_OPTIONS": false,
+    "HG_VALIDATION_CPU_COUNT": false,
+    "HG_VALIDATION_MAX_HEAP_MB": false
+  },
+  "runner_java_tool_options": "standard current proxy host/port, preferIPv4Stack=true, system truststore; no heap or CPU option",
+  "oom_kill_counter_limitation": "Observed only after native exit; cannot attribute any of the four host OOM kills to this process.",
+  "exit137_attribution": "unknown"
+}

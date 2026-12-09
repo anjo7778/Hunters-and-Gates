@@ -1,0 +1,51 @@
+{
+  "status": "FAILED",
+  "gradle_exit": 1,
+  "source_unchanged_during_run": true,
+  "source_sha256": "5a1135936a44d6d83f9e42eb9ea248230af0a0bdf6c03dd308bc9e08a169ff4f",
+  "tests": 22,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "exact_case_names_match": true,
+  "xml_sha256": "e6fffbf9d6e51c8528d66d2afb34d45b4b20aac11e141743a1f0c1ef9dd67830",
+  "cases": [
+    "originalintermediatelegkeepsitsexistingtransferlifecycle",
+    "indoorferryticketpaysoncekeepsnativecustodyandrefundsaftersaveload",
+    "indoorpassengerdesksrequirereallocalauthoredcounters",
+    "observationconsoleopenstrainingandusestheoriginalpaidpracticeowner",
+    "originalcounterrolesadmitonlypresentassignedemployees",
+    "airportdeskclicksendstravelonlyfortheexactnearbyauthoreddesk",
+    "physicalacademykeepspersonalcoursesandoriginaleligibilitychecks",
+    "deferredciviliandeparturepreservesroutineandledger",
+    "legacyhomeskeeponlytheirrealbedsandfreshpolicysurvivesnativesave",
+    "apartmentbedsandemptystoragehavenativeroutesthrougheveryfloor",
+    "indoorinstitutioncountersuseexactreceptionandexistingpages",
+    "indoorcountersuseoriginalfacilityandconservebulkretailandcare",
+    "wrongbodyvehicleandterminalreceiptcannotmanufacturenativehandoff",
+    "originalresidentwalkstoitsbedandwakesonordinaryentityticks",
+    "loadedheadwithunavailablenativeneighborswakeswithoutloadingorrelocation",
+    "sleepinghiddensectionreusesitsbodythennativeretirementwritesnociviliancopy",
+    "originalhouseholdskeepdistinctbedsstorageandnativesleepacrosssocietyreload",
+    "onecancelledshareddismountkeepseveryfareandretriesoriginalbodies",
+    "missingoccupiedandunauthorizedbedscannotbecomehomeorevicttheirsleeper",
+    "actualticketretirementclearsanunavailableheadandbothsavedbedhalves",
+    "originalnativearrivalkeepstheengineerforrealbucketdeposit",
+    "nativedismountownerchangecannotcommitastalearrival"
+  ],
+  "failure_details": [
+    {
+      "name": "originalresidentwalkstoitsbedandwakesonordinaryentityticks",
+      "tag": "failure",
+      "message": "(-10312088, -60, 9096117) Native fixture exceeded its original gameplay tick budget: residence_native_walk/chunks=16/io=16/ticking=16/distance=16/wall_ms=1722/game_tick=506/body=(1366950.2602829626, 81.5625, 959911.6511185071)/sleep=false/walked=2.9137598165206553",
+      "text": null
+    },
+    {
+      "name": "actualticketretirementclearsanunavailableheadandbothsavedbedhalves",
+      "tag": "failure",
+      "message": "(-10312114, -60, 9096131) net.minecraft.gametest.framework.GameTestAssertException: Native terrain acceptance must not be satisfied by proximity discard",
+      "text": null
+    }
+  ],
+  "world_preserved": "/workspace/scratch/665083a52b2b/Hunters-and-Gates/work/functional-buildings-ci-acceptance-20261208/native22-frozen-01-world"
+}

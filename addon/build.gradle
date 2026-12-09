@@ -130,6 +130,9 @@ if ((cityTerrainPath == null) != (cityTerrainHash == null))
 def cityConstructionEnabled = providers.gradleProperty('cityConstruction').map { it.toBoolean() }.getOrElse(false)
 def cityConstructionProof = providers.gradleProperty('cityConstructionProof').map { it.toBoolean() }.getOrElse(false)
 def cityConstructionReopen = providers.gradleProperty('cityConstructionReopen').map { it.toBoolean() }.getOrElse(false)
+def cityFunctionalBuildingProof = providers.gradleProperty('cityFunctionalBuildingProof').map { it.toBoolean() }.getOrElse(false)
+if (cityFunctionalBuildingProof && (!cityConstructionProof || withoutSociety))
+    throw new GradleException('Functional generated buildings require the original Society-present native construction proof.')
 // The exact construction binary also supports its original cities-only codec.
 // This isolated absence proof exercises that mode, not full physical services.
 def cityDevelopmentCompatibilityProof = providers.gradleProperty('cityDevelopmentCompatibilityProof').map { it.toBoolean() }.getOrElse(false)
@@ -266,7 +269,12 @@ sourceSets {
         // sources yet; combined trees must compile and execute the fixture.
         if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())
             java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
-        if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'
+        if (!transportRuntime) {
+            java.exclude '**/NativeTransport*GameTests.java'
+            // This Society arrival holder directly imports Automobility bodies.
+            // Its five native cases belong to the physical transport profile.
+            java.exclude '**/NativeSocietyRoadArrivalGameTests.java'
+        }
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'
@@ -464,6 +472,7 @@ neoForge {
             if (cityDevelopmentCompatibilityProof) systemProperty 'huntersgates.cityDevelopmentCompatibilityComponents', layout.buildDirectory.file(gameTestDirectoryName + '/gametest-results.xml').get().asFile.absolutePath
             systemProperty 'huntersgates.cityConstructionNative', cityConstructionProof.toString()
             systemProperty 'huntersgates.cityConstructionReopen', cityConstructionReopen.toString()
+            systemProperty 'huntersgates.cityFunctionalBuildingProof', cityFunctionalBuildingProof.toString()
             def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
             if (deferredProof && !cityConstructionProof) throw new GradleException('Native deferred terrain proof requires explicit isolated full construction proof.')
             systemProperty 'huntersgates.cityTellusDeferredProof', deferredProof.toString()
@@ -1044,7 +1053,9 @@ tasks.register('prepareDevelopmentRestartEnvironment') {
                        file('../tools/run_repair_restart.py'), file('../tools/verify_repair_restart.py'),
                        file('../tests/test_repair_restart_evidence.py'),
                        file('../tools/run_confirmed_cargo_restart.py'), file('../tools/verify_confirmed_cargo_restart.py'),
-                       file('../tests/test_confirmed_cargo_restart_evidence.py')])
+                       file('../tests/test_confirmed_cargo_restart_evidence.py'),
+                       file('../tools/run_residence_restart.py'), file('../tools/verify_residence_restart.py'),
+                       file('../tests/test_residence_restart_evidence.py')])
         def compiled = new LinkedHashSet<File>()
         [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
             output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }

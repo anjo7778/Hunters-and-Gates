@@ -7,6 +7,7 @@ import com.huntersandgates.city.infrastructure.ResidentialFixtures;
 import com.huntersandgates.citylife.CityLifeState.Civilian;
 import com.huntersandgates.citylife.CityLifeState.Household;
 import com.huntersandgates.citylife.CityLifeState.Routine;
+import com.huntersandgates.society.mixin.CityResidenceChunkAccessor;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -20,9 +21,12 @@ import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -212,8 +216,17 @@ public final class CityResidenceActivity {
         if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),point)){
             body.getNavigation().stop();return;
         }
-        if(body.distanceToSqr(point)>1&&body.getNavigation().isDone())
-            body.getNavigation().moveTo(point.x,point.y,point.z,.65);
+        double distance=body.distanceToSqr(point);
+        if(distance>1){
+            if(body.getNavigation().isDone())body.getNavigation().moveTo(point.x,point.y,point.z,.65);
+        }else if(distance>.01){
+            // Native path waypoint tolerance can finish with the body still
+            // overlapping the bed edge, supported at bed-top height. Keep the
+            // strict floor/arrival sleep check; native movement and collision
+            // finish the small approach to the supported bedside center.
+            body.getNavigation().stop();
+            body.getMoveControl().setWantedPosition(point.x,point.y,point.z,.65);
+        }
     }
 
     /** Native view retirement must release an occupied bed before its body
@@ -222,27 +235,53 @@ public final class CityResidenceActivity {
         forgetHome(body);
         if(!body.isSleeping())return;
         var bed=body.getSleepingPos().orElseThrow();
-        if(body.level() instanceof ServerLevel level&&level.hasChunkAt(bed)&&!loadedAround(level,bed)){
+        if(body.level() instanceof ServerLevel level&&(!level.hasChunkAt(bed)||!loadedAround(level,bed))){
             // Native wake only checks the bed chunk, then probes neighboring
-            // dismount cells. Clear loaded vanilla furniture without neighbor
-            // shape updates, and let the native wake finish pose/cooldown at
-            // the body's actual position after its unsafe search is disabled.
-            var state=level.getBlockState(bed);
-            if(state.getBlock() instanceof BedBlock){
-                int flags=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE;
-                level.setBlock(bed,state.setValue(BedBlock.OCCUPIED,false),flags);
+            // dismount cells. Ticket demotion also makes hasChunkAt false
+            // before the native leave callback, while the original FULL chunk
+            // still belongs to its holder and awaits its ordinary save.
+            var chunk=residentChunk(level,body,bed);
+            var state=chunk==null?null:chunk.getBlockState(bed);
+            if(state!=null&&state.getBlock() instanceof BedBlock&&state.getValue(BedBlock.PART)==BedPart.HEAD){
+                clearOccupied(level,chunk,bed);
                 var other=bed.relative(BedBlock.getConnectedDirection(state));
-                if(level.hasChunkAt(other)){
-                    var partner=level.getBlockState(other);
+                var otherChunk=residentChunk(level,body,other);
+                if(otherChunk!=null){
+                    var partner=otherChunk.getBlockState(other);
                     if(partner.is(state.getBlock())&&partner.getValue(BedBlock.FACING)==state.getValue(BedBlock.FACING)
                             &&partner.getValue(BedBlock.PART)!=state.getValue(BedBlock.PART))
-                        level.setBlock(other,partner.setValue(BedBlock.OCCUPIED,false),flags);
+                        clearOccupied(level,otherChunk,other);
                 }
             }
+            // Disable the unsafe dismount search. Native wake still restores
+            // pose and cooldown at the body's actual position without a move
+            // into a guessed or unavailable neighboring cell.
             body.clearSleepingPos();
         }
-        // If the head itself is already unloaded, native wake also skips its
-        // occupancy flag; resolving that persisted edge requires its chunk.
         body.stopSleeping();
+    }
+
+    /** Read only the original holder's completed FULL value. This is needed
+     * during its synchronous visibility-loss callback, before native saving;
+     * it neither creates a holder nor requests a future, ticket or terrain. */
+    private static LevelChunk residentChunk(ServerLevel level,Villager body,BlockPos position){
+        if(level.getEntity(body.getUUID())!=body||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))return null;
+        var holder=((CityResidenceChunkAccessor)(Object)level.getChunkSource().chunkMap)
+                .hg$residenceChunk(ChunkPos.asLong(position));
+        var chunk=holder==null?null:holder.getChunkIfPresentUnchecked(ChunkStatus.FULL);
+        return chunk instanceof LevelChunk loaded&&loaded.getLevel()==level?loaded:null;
+    }
+
+    private static void clearOccupied(ServerLevel level,LevelChunk chunk,BlockPos position){
+        var state=chunk.getBlockState(position);
+        if(!state.getValue(BedBlock.OCCUPIED))return;
+        var released=state.setValue(BedBlock.OCCUPIED,false);
+        if(level.hasChunkAt(position))level.setBlock(position,released,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        else{
+            // The native holder still owns this exact retiring chunk. Its
+            // setter marks the changed state for the pending native save.
+            // Identical bed type/shape needs no neighbor or POI type update.
+            chunk.setBlockState(position,released,false);
+        }
     }
 }

@@ -127,9 +127,21 @@ public final class NativeSocietyFunctionalBuildingGameTests {
             var route=new TransportState.Route("fixture/indoor-passenger-ferry",port.id(),island.id(),
                     TransportState.Mode.FERRY,0,256,7,32,1,TransportState.ServiceStatus.READY,
                     "declared_booking_component",List.of());
+            for(String prefix:List.of("rescue/","charter/","owned/","ownedwalk/"))
+                state.register(new TransportState.Route(prefix+route.id(),port.id(),island.id(),
+                        TransportState.Mode.FERRY,0,256,0,1,1,TransportState.ServiceStatus.READY,
+                        "declared_private_booking_component",List.of()));
             state.register(route.withStatus(TransportState.ServiceStatus.CLOSED,route.verification()));
+            helper.assertTrue(TransportService.quote(server,port.id(),island.id(),100,Set.of(TransportState.Mode.FERRY)).available()
+                    &&!TransportService.quotePassenger(server,port.id(),island.id(),100,Set.of(TransportState.Mode.FERRY)).available(),
+                    "Private routes remain registered for their original owners but cannot supply a public quote");
+            var closed=CityTerminalPortal.handle(traveler.player,new CityTerminalNetwork.Request(1,port.id(),
+                    CityTerminalNetwork.Section.TRAVEL,0,"travel_mode","","FERRY",0));
+            helper.assertTrue(closed.rows().stream().flatMap(row->row.actions().stream())
+                    .noneMatch(a->a.verb().equals("ticket")&&a.target().equals(island.id())),
+                    "The actual terminal offers no public ticket when only private routes are available");
             helper.assertTrue(!buy(traveler,port,island).ok()&&PlayerGuildFunds.balance(traveler.player)==100
-                    &&state.trips().isEmpty(),"A real desk cannot sell a ticket on a closed route");
+                    &&state.trips().isEmpty(),"A real desk cannot replace a closed public route with a private service");
             state.register(route);
             level.setBlock(desk,Blocks.AIR.defaultBlockState(),3);
             helper.assertTrue(!buy(traveler,port,island).ok()&&PlayerGuildFunds.balance(traveler.player)==100
@@ -144,6 +156,8 @@ public final class NativeSocietyFunctionalBuildingGameTests {
                     CityTerminalNetwork.Section.TRAVEL,0,"travel_mode","","FERRY",0));
             var action=displayed.rows().stream().flatMap(row->row.actions().stream())
                     .filter(a->a.verb().equals("ticket")&&a.target().equals(island.id())).findFirst().orElseThrow();
+            helper.assertTrue(action.value().equals("FERRY:7"),
+                    "The displayed fare uses the public route despite cheaper, faster private competitors");
             var request=new CityTerminalNetwork.Request(2,port.id(),CityTerminalNetwork.Section.TRAVEL,0,
                     action.verb(),action.target(),action.value(),0);
             var booked=CityTerminalPortal.handle(traveler.player,request);

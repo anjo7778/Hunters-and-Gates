@@ -203,6 +203,45 @@ public final class NativeSocietyResidenceGameTests {
         });
     }
 
+    @GameTest(template="empty",batch="huntersgates_residence_native_edge",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
+    public static void residentWalksOffTheNativeBedEdgeBeforeItsStrictSleepAdmission(GameTestHelper helper)throws Exception{
+        whenReady(helper,"residence_native_edge",240,(fixture,progress)->{
+            var person=fixture.person(0,0);var assigned=CityResidenceActivity.assignment(fixture.base.level,fixture.base.state,person).orElseThrow();
+            var bed=assigned.bed();
+            if(progress.body==null){
+                set(person,"routine",CityLifeState.Routine.HOME);
+                set(person,"lastRoutineSlot",fixture.base.level.getGameTime()/6_000);
+                fixture.base.state.density(1);
+                // Declared initial native collision pose reproduces the real
+                // failed approach: the body's edge still rests on the bed,
+                // inside navigation tolerance but above the admitted floor.
+                progress.body=fixture.body(person,new Vec3(bed.getX()+1.26,bed.getY()+9/16.0,bed.getZ()+.65),false);
+                progress.start=progress.body.position();progress.started=fixture.base.level.getGameTime();
+                helper.assertTrue(progress.body.distanceToSqr(Vec3.atBottomCenterOf(bed.east()))<1
+                        &&!fixture.base.level.noCollision(progress.body,progress.body.getBoundingBox().move(0,-.01,0)),
+                        "The real bed edge supports this initial body inside native path tolerance");
+                progress.body.startSleeping(bed);
+                helper.assertTrue(!progress.body.isSleeping()&&progress.body.getSleepingPos().isEmpty()
+                        &&progress.body.position().equals(progress.start)&&!fixture.base.level.getBlockState(bed).getValue(BedBlock.OCCUPIED)
+                        &&fixture.base.level.getPoiManager().getFreeTickets(bed)==1,
+                        "The actual native sleep entry rejects the elevated edge without moving the body or taking its bed reservation");
+                return;
+            }
+            var body=progress.body;
+            helper.assertTrue(fixture.base.level.getEntity(person.id())==body&&body.isAlive()
+                    &&!body.isNoAi()&&!body.isNoGravity(),"The original native body, AI and gravity own the final bedside approach");
+            if(!body.isSleeping()){
+                progress.walked=Math.max(progress.walked,new Vec3(body.getX(),progress.start.y,body.getZ()).distanceTo(progress.start));
+                return;
+            }
+            helper.assertTrue(fixture.base.level.getGameTime()>progress.started&&body.tickCount>0&&progress.walked>.05
+                    &&body.getSleepingPos().filter(bed::equals).isPresent()&&fixture.base.level.getPoiManager().getFreeTickets(bed)==0
+                    &&body.getHealth()==20&&person.health()==20,
+                    "Ordinary movement leaves the native bed edge before the unchanged strict guard admits its original bed and POI claim");
+            progress.complete=true;
+        });
+    }
+
     private static void physical(Villager body){body.tickCount=10;CityLifeService.tickPhysical(body);}
     private static void claimHome(GameTestHelper helper,Residence fixture,Villager body,BlockPos bed){
         helper.assertTrue(fixture.base.level.getPoiManager().take(type->type.is(PoiTypes.HOME),(type,pos)->pos.equals(bed),bed,1)
@@ -244,15 +283,16 @@ public final class NativeSocietyResidenceGameTests {
         }catch(Exception|Error error){cleanup.run();throw error;}
     }
 
-    private static final class Residence implements AutoCloseable {
+    static final class Residence implements AutoCloseable {
         final NativeSocietyCityLifeGameTests.Fixture base;
         final InfrastructurePlan.Facility apartment;
         final long originalDay;
-        Residence(GameTestHelper helper)throws Exception{
+        Residence(GameTestHelper helper)throws Exception{this(helper,0,0);}
+        Residence(GameTestHelper helper,int shiftX,int shiftZ)throws Exception{
             base=new NativeSocietyCityLifeGameTests.Fixture(helper,false);originalDay=base.level.getDayTime();
             try{
-                int x=900_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1_000)*512;
-                int z=900_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1_000)*512;
+                int x=900_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1_000)*512+shiftX;
+                int z=900_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1_000)*512+shiftZ;
                 var box=new InfrastructurePlan.Footprint(x,z,x+31,z+31);
                 apartment=new InfrastructurePlan.Facility("f/0/0/apartment/0",new SiteKey(0,0),FacilityKind.APARTMENT,box,80,Direction.NORTH,
                         InfrastructurePlan.RESIDENTIAL_TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.APARTMENT,box,80));
@@ -272,10 +312,13 @@ public final class NativeSocietyResidenceGameTests {
         }
         CityLifeState.Civilian person(int unit,int member){return base.state.civilian(CityLifeState.identity("civilian:"+apartment.id()+":"+unit+":"+member));}
         Villager body(CityLifeState.Civilian person,BlockPos position,boolean endpoint){
+            return body(person,Vec3.atBottomCenterOf(position),endpoint);
+        }
+        Villager body(CityLifeState.Civilian person,Vec3 position,boolean endpoint){
             var body=EntityType.VILLAGER.create(base.level);if(body==null)throw new AssertionError("Native villager unavailable");
             body.setUUID(person.id());body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
             body.setPersistenceRequired();body.setNoAi(endpoint);body.setOnGround(true);body.setHealth(person.health());
-            body.setPos(Vec3.atBottomCenterOf(position));
+            body.setPos(position);
             if(!base.level.addFreshEntity(body))throw new AssertionError("Canonical resident body was not admitted");
             return body;
         }

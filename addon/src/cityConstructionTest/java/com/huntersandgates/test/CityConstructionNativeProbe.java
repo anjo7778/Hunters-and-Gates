@@ -37,6 +37,7 @@ public final class CityConstructionNativeProbe {
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
     private static NativeConstructionTrafficTrial trafficTrial;private static boolean trafficCompleted;
     private static NativeDevelopmentReservationTrial developmentTrial;
+    private static NativeFunctionalBuildingTrial functionalTrial;
     private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
     private static long began;private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
@@ -98,6 +99,10 @@ public final class CityConstructionNativeProbe {
             if(REOPEN)require(previous.has("development_reservation")&&previous.get("development_reservation").isJsonObject(),
                     "Native shop reopen requires its original physical observation");
             developmentTrial=new NativeDevelopmentReservationTrial(level,REOPEN?previous.getAsJsonObject("development_reservation"):null);
+            if(NativeFunctionalBuildingTrial.ENABLED){
+                require(!REOPEN||previous.has("functional_buildings"),"Functional reopen needs its original generated-building observation");
+                functionalTrial=new NativeFunctionalBuildingTrial(level,REOPEN?previous.getAsJsonObject("functional_buildings"):null);
+            }
             if(NativeTellusTerrainPair.ENABLED)terrainPair=NativeTellusTerrainPair.begin(level,roadSample,REOPEN?previous:null);
             started=true;
             var progress=new LinkedHashMap<String,Object>();progress.put("schema",NativeTellusTerrainPair.ENABLED?3:2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
@@ -135,6 +140,7 @@ public final class CityConstructionNativeProbe {
             CHECKS.add(Map.of("name","actual_original_hospital_constructed_and_ready","facility",hospital.id(),"full_chunks",chunks.size(),"beds",beds,"doors",doors,"rooms",hospital.rooms().size(),"block_sha256",physical));}
             require(firstHospitalHash.equals(physical),"A late native callback changed the original hospital blocks");
             if(!developmentTrial.tick())return;
+            if(functionalTrial!=null&&!functionalTrial.tick())return;
             if(terrainPair!=null){
                 if(!terrainPair.ready())return;
                 // Re-observe the original actual asphalt and hospital after the native deferred jobs.
@@ -190,6 +196,7 @@ public final class CityConstructionNativeProbe {
         var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
         data.put("development_reservation",developmentTrial==null?Map.of():developmentTrial.record());
+        if(functionalTrial!=null)data.put("functional_buildings",functionalTrial.record());
         data.put("traffic_corners",NativeConstructionTrafficTrial.CORNERS);
         if(!trafficFailure.isEmpty())data.put("traffic_failure_diagnostics",trafficFailure);
         data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));
@@ -203,6 +210,9 @@ public final class CityConstructionNativeProbe {
                     try(var paths=Files.list(server.getWorldPath(LevelResource.ROOT).resolve("data"))){
                         for(var path:paths.filter(p->p.getFileName().toString().startsWith("huntersgates_")&&p.toString().endsWith(".dat")).toList())files.put(path.getFileName().toString(),java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))));
                     }
+                    if(functionalTrial!=null)data.put("functional_society_sha256",java.util.HexFormat.of().formatHex(
+                            java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(
+                                    server.getWorldPath(LevelResource.ROOT).resolve("data/hunter_society.dat")))));
                     data.put("saved_owner_sha256",files);data.put("native_stop_completed",true);data.put("status","passed");data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);write(data);
                 }catch(Exception failed){failed.printStackTrace();}
             });

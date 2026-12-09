@@ -66,6 +66,7 @@
     "CityEntitySectionsAccessor",
     "CityCivilianViewPersistenceMixin",
     "CityCivilianSleepMixin",
+    "CityResidenceChunkAccessor",
     "TournamentReservationMixin",
     "TournamentThreatMixin",
     "TournamentHunterTargetMixin",

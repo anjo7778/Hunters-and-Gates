@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import java.util.function.Predicate;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,6 +54,16 @@ public final class TransportService {
     public static Trip trip(MinecraftServer server, UUID id) { var state = state(server); return state == null ? null : state.trip(id); }
 
     public static Quote quote(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes) {
+        return quote(server, origin, destination, budget, modes, route -> true);
+    }
+
+    /** Ordinary public tickets cannot consume private rescue, charter or owned-vehicle services. */
+    public static Quote quotePassenger(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes) {
+        return quote(server, origin, destination, budget, modes, TransportState::publicPassengerRoute);
+    }
+
+    private static Quote quote(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes,
+                               Predicate<Route> admitted) {
         var state = state(server); if (state == null) return unavailable("Transport records are unavailable.");
         var facilities = InfrastructureServer.planFor(server.overworld()).orElse(null);
         if (facilities == null) return unavailable("This world has no active modern infrastructure.");
@@ -61,7 +72,8 @@ public final class TransportService {
         if (!state.options().internationalTravel() && from.countryId() != to.countryId()) return unavailable("International public travel is currently closed by the world policy.");
         ensureRoadServices(server.overworld(), state, from, to);
         long cycle = clock(server);
-        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes);
+        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes,
+                admitted, TransportState.MAX_LEGS);
         if (routes.isEmpty()) return unavailable("No verified operational service connects those entrances yet.");
         long total = 0, arrival = cycle, departure = TransportState.departure(cycle, routes.getFirst().interval());
         for (Route route : routes) { total = Math.addExact(total, route.fare()); arrival = TransportState.departure(arrival, route.interval()) + route.duration(); }
@@ -297,7 +309,9 @@ public final class TransportService {
                 : EnumSet.complementOf(EnumSet.of(Mode.CAR,Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR));
         if(requestedModes!=null)allowed=requestedModes;
         boolean emergency = purpose == Purpose.EMERGENCY && kind != ActorKind.PLAYER;
-        Quote quote = quote(server, origin, destination, emergency ? TransportState.MAX_MONEY : available, allowed);
+        Quote quote = kind == ActorKind.PLAYER && purpose == Purpose.PERSONAL
+                ? quotePassenger(server, origin, destination, available, allowed)
+                : quote(server, origin, destination, emergency ? TransportState.MAX_MONEY : available, allowed);
         if (emergency && quote.available()) {
             List<Route> rescue = new ArrayList<>();
             for (Route route : quote.legs()) {

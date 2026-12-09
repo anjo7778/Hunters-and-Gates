@@ -128,6 +128,7 @@ SOURCE_PATHS = (
     "addon/src", "addon/build.gradle", "addon/settings.gradle", "addon/gradle.properties",
     "addon/dependencies.lock.json", "tools", "tests/test_growth_journey_evidence.py",
     "tests/test_development_restart_evidence.py", "tests/test_growth_restart_evidence.py",
+    "tests/test_confirmed_cargo_restart_evidence.py",
     ".github/workflows/autonomous-development-completion.yml",
 )
 

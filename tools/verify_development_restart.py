@@ -241,7 +241,7 @@ def verify_growth_manifest(row: dict) -> None:
     source = hashes(row.get("source_files"), 100); compiled = hashes(row.get("compiled_files"), 100)
     for suffix in ("NativeSocietyGrowthJourneyGameTests.java", "NativeGrowthCycleObservation.java",
                    "InfrastructureGrowthPlanner.java", "InfrastructureSavedData.java", "CityGrowthDevelopment.java",
-                   "verify_development_restart.py", "test_growth_restart_evidence.py"):
+                   "verify_development_restart.py", "verify_confirmed_cargo_restart.py", "test_growth_restart_evidence.py"):
         require(any(key.endswith("/" + suffix) for key in source), "Growth preparation omits " + suffix)
     for suffix in ("NativeSocietyGrowthJourneyGameTests.class", "InfrastructureGrowthPlanner.class"):
         require(any(key.endswith("/" + suffix) for key in compiled), "Growth preparation did not compile " + suffix)
@@ -458,6 +458,64 @@ def verify_growth_admission(checkpoint: dict, resume: dict, identity: dict) -> d
             "actual_pickups": 1, "first_paid_step": 1, "ordinary_wages": 45}
 
 
+def verify_growth_activation(checkpoint: dict, resume: dict) -> dict:
+    saved = object_field(checkpoint, "saved_presence")
+    require(set(saved) == {"density", "person_cursor"}
+            and same_json(saved, object_field(resume, "saved_presence")), "Original saved presence density or cursor changed")
+    integer(saved, "density", 1, 1)
+    cursor = integer(saved, "person_cursor", 0, 8192)
+    require("native_growth_activation" not in checkpoint, "Deferred native activation belongs only to resume")
+    activation = object_field(resume, "native_growth_activation")
+    require(set(activation) == {"tick", "wait_ticks", "chunk_count", "entities_loaded", "entity_ticking", "person_cursor",
+                                "density", "saved_feet_entities_loaded", "saved_feet_entity_ticking"},
+            "Missing or unknown native activation proof fields")
+    cut = checkpoint["saved_time"]
+    tick = integer(activation, "tick", cut, resume["normal_view_materialized_tick"])
+    require(tick - cut < 2400 and tick - checkpoint["build_started"] < 23999,
+            "Waiting for actual native sections cannot extend either original deadline")
+    integer(activation, "wait_ticks", tick - cut, tick - cut)
+    count = integer(activation, "chunk_count", 1, 4096)
+    integer(activation, "entities_loaded", count, count); integer(activation, "entity_ticking", count, count)
+    integer(activation, "density", 1, 1); integer(activation, "person_cursor", cursor, cursor)
+    require(activation.get("saved_feet_entities_loaded") is True and activation.get("saved_feet_entity_ticking") is True,
+            "Original saved worker feet must be in a loaded ticking native entity section before attachment")
+    return dict(activation)
+
+
+def verify_growth_native_presence(case: Path, checkpoint: dict, resume: dict) -> dict:
+    """Bind readiness and saved presence to the original native witness/owner."""
+    # Reuse the existing bounded read-only decoder; this path runs only for the
+    # explicit growth mode, after the original receipt and file-hash chain.
+    from verify_confirmed_cargo_restart import nbt
+    witness_path = case / "checkpoint.nbt"
+    require(digest(witness_path) == checkpoint["checkpoint_nbt_sha256"], "Native activation witness bytes changed")
+    witness = nbt(witness_path)
+    require(witness.get("run") == checkpoint["run"] and witness.get("scenario") == "growth"
+            and witness.get("seed") == 606 and witness.get("saved_time") == checkpoint["saved_time"],
+            "Native activation proof belongs to another original checkpoint")
+    chunks = witness.get("chunks")
+    require(type(chunks) is list and 1 <= len(chunks) <= 4096
+            and all(type(chunk) is int and -(2**63) <= chunk < 2**63 for chunk in chunks)
+            and len(chunks) == len(set(chunks)), "Original checkpoint lacks unique bounded forced chunks")
+    activation = verify_growth_activation(checkpoint, resume)
+    integer(activation, "chunk_count", len(chunks), len(chunks))
+    services = object_field(witness, "services")
+    encoded = services.get("citylife")
+    require(type(encoded) is bytes, "Original native presence must come from the saved citylife byte-array owner")
+    city = read_object(encoded)
+    density = integer(city, "density", 1, 1); cursor = integer(city, "personCursor", 0, 8192)
+    require(same_json(checkpoint["saved_presence"], {"density": density, "person_cursor": cursor}),
+            "Recorded presence substituted the original native density or cursor")
+    original_owner = case / "checkpoint-native-files/data/hunter_society.dat"
+    require(digest(original_owner) == checkpoint["owner_sha256"]["data/hunter_society.dat"], "Original native presence owner bytes changed")
+    native = nbt(original_owner)
+    require(object_field(object_field(native, "data"), "huntersgates_society_services") == services,
+            "Original native Society owner and checkpoint witness disagree")
+    return {"original_forced_chunks": len(chunks), "density": density, "person_cursor": cursor,
+            "activation_tick": activation["tick"], "wait_ticks": activation["wait_ticks"],
+            "original_services_owner_matches_witness": True}
+
+
 def verify_growth_pair(checkpoint: dict, resume: dict, host: dict) -> dict:
     """Separate explicit annex contract; original acceptance values never change."""
     require(all(type(row) is dict and row.get("scenario") == "growth" for row in (checkpoint, resume, host)),
@@ -495,6 +553,7 @@ def verify_growth_pair(checkpoint: dict, resume: dict, host: dict) -> dict:
     integer(resume, "boot_time", cut, cut); integer(resume, "build_started", began, began); integer(resume, "build_cycle", cycle, cycle)
     require(end - began < 23999, "Annex restart extended the original total-work deadline")
     view = integer(resume, "normal_view_materialized_tick", cut + 1, end)
+    activation = verify_growth_activation(checkpoint, resume)
     money = integer(checkpoint, "money", 1, 2**63 - 1)
     integer(resume, "initial_money", money, money); integer(resume, "money", money, money)
     require(type(resume.get("walked")) in (int, float) and 1 < resume["walked"] < 10000
@@ -511,7 +570,7 @@ def verify_growth_pair(checkpoint: dict, resume: dict, host: dict) -> dict:
     admission = verify_growth_admission(checkpoint, resume, identity)
     return {"scenario": "growth", "run": run, "worker": worker, "target": GROWTH_TARGET,
             "checkpoint_time": cut, "resume_end": end, "paid_placements": 33, "remaining_source_items": 617,
-            "money": money, "native_cells": cells, "automatic_admission": admission,
+            "money": money, "native_cells": cells, "automatic_admission": admission, "native_growth_activation": activation,
             "scope": "Normal dedicated stop/reopen of automatically admitted annex and its 33 held items; authored original prerequisites and finite source inputs; no full-annex or generated-world claim"}
 
 
@@ -543,6 +602,8 @@ def verify_run(path: Path, expected_source: str | None = None) -> dict:
     for relative, checksum in resume["owner_sha256"].items():
         actual = case / "native-world" / relative
         require(actual.resolve().is_relative_to(case.resolve()) and digest(actual) == checksum, "Final native world bytes changed: " + relative)
+    if scenario == "growth":
+        pair["native_presence_witness"] = verify_growth_native_presence(case, checkpoint, resume)
     return {"schema": 1, "status": "passed", "scenario": scenario, "source": source, "source_mode": host["source_mode"], "manifest": manifest, "pair": pair}
 
 

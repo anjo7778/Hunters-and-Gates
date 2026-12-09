@@ -101,6 +101,9 @@ public final class NativeSocietyDevelopmentRestartGameTests {
         int priorCursor,priorCargo;
         double walked,largestStep;
         boolean armed,stopping,finished;
+        boolean growthViewsAttached;
+        int savedGrowthDensity;
+        long savedGrowthPersonCursor;
         long lastProgressTick=-1;
         int progressRecords;
         final Deque<Map<String,Object>> resumeMovement=new ArrayDeque<>();
@@ -195,6 +198,10 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             check(carrier.hg$getQuarantinedServices()==null&&carrier.hg$getServices()!=null,"Saved native Society loaded without reconstruction or quarantine");
             check(services().equals(witness.getCompound("services")),"The full saved service envelope, project, cargo and accounts loaded exactly");
             state=carrier.hg$getServices().cityLife();project=selectedProject();
+            if(growth){
+                savedGrowthDensity=state.density();savedGrowthPersonCursor=number(state,"personCursor");
+                report.put("saved_presence",Map.of("density",savedGrowthDensity,"person_cursor",savedGrowthPersonCursor));
+            }
             check(project!=null&&project.cursor()==checkpointCursor()&&cargo()==checkpointCargo()&&project.escrow()==commitment()-checkpointCursor()
                     &&cargoItem().equals(checkpointItem())&&project.worker()!=null
                     &&project.worker().equals(witness.getUUID("worker")),"Original unpaid project custody survives the process boundary");
@@ -251,14 +258,10 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             report.put("initial_money",baselineMoney);report.put("original_body_absent",true);
             // Admit the exact loaded component view only after every saved
             // owner, native chunk, prefix and player account has been checked.
-            active.put(level,infrastructure);
             if(growth){
-                attachLoadedGrowthRoadView();
-                var reservation=infrastructure.plan().growthReservation(target.id()).orElseThrow();
-                check(InfrastructureGrowthPlanner.accessReady(level,reservation)&&InfrastructureGeneration.developmentClear(level,target,steps,project.cursor()),
-                        "The exact loaded road and actual untouched annex cells satisfy their original production access guards");
-                report.put("native_growth_access_ready_after_reload",true);
-            }
+                check(active.get(level)==null&&RoadConstructionServer.planFor(level).isEmpty()&&RoadConstructionServer.checkpointFor(level).isEmpty(),
+                        "Deferred growth activation requires absent views and never removes an existing native owner");
+            }else active.put(level,infrastructure);
             armed=true;
         }
 
@@ -274,6 +277,7 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             check(sourceMaterials().equals(savedStock)&&money()==baselineMoney&&worker.gold()==workerGold&&company.totalWages()==wages,
                     "Resume conserves material and monetary custody without another pickup or wage");
             assertMaterials();
+            if(growth&&!growthViewsAttached&&!activateLoadedGrowthViews())return;
             var entity=level.getEntity(worker.id());
             if(entity==null)return;
             check(entity instanceof Villager,"Original logical civilian materializes through its ordinary native view owner");
@@ -339,6 +343,7 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             check(read(ownerFile(InfrastructureSavedData.NAME)).getCompound("data").equals(infrastructure.save(new CompoundTag(),level.registryAccess()))
                     &&read(ownerFile(RoadConstructionSavedData.NAME)).getCompound("data").equals(roads.save(new CompoundTag(),level.registryAccess())),"Native DataStorage wrote the exact original infrastructure and road owners");
             if(stage.equals("checkpoint")) {
+                if(growth)report.put("saved_presence",Map.of("density",state.density(),"person_cursor",number(state,"personCursor")));
                 witness=new CompoundTag();witness.putString("run",run);witness.putString("scenario",scenario);witness.putLong("seed",level.getSeed());witness.putLong("saved_time",level.getGameTime());
                 witness.put("services",nativeServices.copy());witness.put("infrastructure",infrastructure.save(new CompoundTag(),level.registryAccess()));
                 witness.put("roads",roads.save(new CompoundTag(),level.registryAccess()));witness.putString("society_name",societyName());
@@ -444,6 +449,43 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             for(String key:List.of("prerequisite","demand","reservation","opening","purchases","events"))result.put(key,value(journey,key));
             result.put("wage_receipts",value(journey,"wageReceipts"));
             result.put("pickups",number(journey,"pickups"));result.put("observed_cursor",number(journey,"observedCursor"));return result;
+        }
+
+        /** Native block loading precedes entity-section activation. Keep this
+         * component's views absent until all original forced sections are ready,
+         * so the saved presence scan cannot consume its cursor during that gap.
+         * Waiting stays inside observeResume's unchanged native deadlines. */
+        @SuppressWarnings("unchecked") boolean activateLoadedGrowthViews() throws Exception {
+            check(growth&&!growthViewsAttached&&InfrastructureServer.planFor(level).isEmpty()
+                    &&RoadConstructionServer.planFor(level).isEmpty()&&RoadConstructionServer.checkpointFor(level).isEmpty(),
+                    "Only absent growth component views may wait for native activation");
+            check(state.density()==savedGrowthDensity&&number(state,"personCursor")==savedGrowthPersonCursor
+                    &&project.cursor()==checkpointCursor()&&cargo()==checkpointCargo()
+                    &&worker.position().equals(new CityLifeState.Position(witness.getInt("worker_x"),witness.getInt("worker_y"),witness.getInt("worker_z")))
+                    &&level.getEntity(worker.id())==null,
+                    "Native activation preserves original density, person cursor, worker position and unpaid custody without publishing a body");
+            int y=worker.position().y();
+            if(!NativeFixtureReadiness.ready(level,chunks,y))return false;
+            var feet=new BlockPos(worker.position().x(),y,worker.position().z());
+            long loaded=chunks.stream().filter(level::areEntitiesLoaded).count();
+            long ticking=chunks.stream().filter(key->level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key)*16+8,y,ChunkPos.getZ(key)*16+8))).count();
+            boolean feetLoaded=level.areEntitiesLoaded(new ChunkPos(feet).toLong()),feetTicking=level.isPositionEntityTicking(feet);
+            check(!chunks.isEmpty()&&chunks.contains(new ChunkPos(feet).toLong())&&chunks.stream().allMatch(level.getForcedChunks()::contains)
+                    &&loaded==chunks.size()&&ticking==chunks.size()&&feetLoaded&&feetTicking,
+                    "Every original saved forced section, including the original worker, is natively loaded and entity ticking before activation");
+            checkGrowthIdentity();
+            var field=InfrastructureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var active=(Map<ServerLevel,InfrastructureSavedData>)field.get(null);
+            check(active.putIfAbsent(level,infrastructure)==null,"The same loaded infrastructure owner attaches once without replacing another view");
+            attachLoadedGrowthRoadView();
+            var reservation=infrastructure.plan().growthReservation(target.id()).orElseThrow();
+            check(InfrastructureGrowthPlanner.accessReady(level,reservation)&&InfrastructureGeneration.developmentClear(level,target,steps,project.cursor()),
+                    "The exact loaded road and actual untouched annex cells satisfy their original production access guards");
+            long now=level.getGameTime();
+            report.put("native_growth_activation",Map.of("tick",now,"wait_ticks",now-bootTime,"chunk_count",chunks.size(),
+                    "entities_loaded",loaded,"entity_ticking",ticking,"person_cursor",number(state,"personCursor"),"density",state.density(),
+                    "saved_feet_entities_loaded",feetLoaded,"saved_feet_entity_ticking",feetTicking));
+            report.put("native_growth_access_ready_after_reload",true);growthViewsAttached=true;return true;
         }
 
         /** Attach only a read-only index of the exact already-loaded native
@@ -611,6 +653,63 @@ public final class NativeSocietyDevelopmentRestartGameTests {
                     :Map.of("present",true,"id",actual.getUUID().toString(),"position",vector(actual.position()),
                     "on_ground",actual.onGround(),"alive",actual.isAlive(),"removed",actual.isRemoved(),
                     "passenger",actual.isPassenger(),"no_ai",actual.isNoAi(),"no_gravity",actual.isNoGravity(),"same_body",actual==body));
+            // Read the original presence owner and publication predicates only.
+            // No view allocation, density/cursor change or chunk request belongs
+            // to this diagnostic snapshot. Compact rows stay bounded at64 IDs.
+            if(growth){
+                var presence=new LinkedHashMap<String,Object>();
+                var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections();
+                var materializedField=CityLifeService.class.getDeclaredField("MATERIALIZED");materializedField.setAccessible(true);
+                var materialized=(Map<?,?>)materializedField.get(null);var owned=materialized.get(server);
+                Set<?> originalIds=owned instanceof Set<?> values?values:Set.of();var identities=new ArrayList<UUID>();
+                var iterator=originalIds.iterator();for(int i=0;i<64&&iterator.hasNext();i++){var id=iterator.next();if(id instanceof UUID uuid)identities.add(uuid);}
+                identities.sort(Comparator.naturalOrder());
+                presence.put("density",state==null?-1:state.density());presence.put("person_cursor",state==null?-1:number(state,"personCursor"));
+                presence.put("materialized_count",originalIds.size());presence.put("materialized_rows_complete",originalIds.size()<=64);
+                presence.put("materialized_columns",List.of("id","known","visible","visible_alive","visible_removed","visible_civilian_tag"));
+                var nativeViews=new ArrayList<List<Object>>();
+                for(int i=0;i<Math.min(64,identities.size());i++){
+                    var id=identities.get(i);var visible=level.getEntity(id);
+                    nativeViews.add(List.of(id.toString(),sections.isLoaded(id),visible!=null,visible!=null&&visible.isAlive(),
+                            visible!=null&&visible.isRemoved(),visible!=null&&visible.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)));
+                }
+                presence.put("materialized",nativeViews);
+                var lastTickField=CityLifeService.class.getDeclaredField("LAST_TICK");lastTickField.setAccessible(true);
+                var lastTick=((Map<?,?>)lastTickField.get(null)).get(server);presence.put("last_city_service_tick",lastTick==null?-1:lastTick);
+                var activePlan=InfrastructureServer.planFor(level).orElse(null);
+                presence.put("infrastructure",Map.of("active",activePlan!=null,
+                        "same_loaded_plan",infrastructure!=null&&activePlan==infrastructure.plan(),
+                        "active_fingerprint",activePlan==null?"":activePlan.fingerprint(),
+                        "city_fingerprint",state==null?"":state.infrastructureFingerprint(),
+                        "binding_matches",activePlan!=null&&state!=null&&activePlan.fingerprint().equals(state.infrastructureFingerprint())));
+                if(worker!=null){
+                    presence.put("worker_known",sections.isLoaded(worker.id()));presence.put("worker_in_materialized",originalIds.contains(worker.id()));
+                    var saved=worker.position();
+                    if(saved!=null){
+                        var feet=new BlockPos(saved.x(),saved.y(),saved.z());
+                        boolean loaded=level.getChunkSource().getChunkNow(feet.getX()>>4,feet.getZ()>>4)!=null;
+                        Object safe="not_checked_unloaded";
+                        if(loaded){
+                            var predicate=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,net.minecraft.world.entity.Entity.class);
+                            predicate.setAccessible(true);safe=predicate.invoke(null,level,feet,null);
+                        }
+                        presence.put("saved_feet",Map.of("position",List.of(feet.getX(),feet.getY(),feet.getZ()),"chunk_loaded",loaded,
+                                "entities_loaded",sections.areEntitiesLoaded(new ChunkPos(feet).toLong()),
+                                "entity_ticking",level.isPositionEntityTicking(feet),"safe_spawn",safe,
+                                "may_publish",CityLifeService.mayPublishView(level,worker.id(),feet),"support",resumeBlock(feet.below())));
+                    }
+                    var location=activePlan==null?null:activePlan.facility(worker.location()).orElse(null);
+                    if(location!=null){
+                        var entrance=location.entrance();var point=entity==null?Vec3.atCenterOf(entrance):entity.position();
+                        var nearest=level.players().stream().filter(player->!player.isSpectator()).mapToDouble(player->player.distanceToSqr(point)).min();
+                        presence.put("location_gate",Map.of("facility",location.id(),"entrance",List.of(entrance.getX(),entrance.getY(),entrance.getZ()),
+                                "entrance_loaded",level.hasChunkAt(entrance),"visibility_point",vector(point),"level_players",level.players().size(),
+                                "near_player",nearest.isPresent()&&nearest.getAsDouble()<=64*64,
+                                "nearest_nonspectator_distance_squared",nearest.isPresent()?nearest.getAsDouble():"none"));
+                    }
+                }
+                row.put("presence",presence);
+            }
             if(actual!=null){
                 row.put("preceding_observed_position",previousPosition==null?List.of():vector(previousPosition));
                 row.put("observed_tick_displacement",previousPosition==null?0:actual.position().distanceTo(previousPosition));

@@ -1,5 +1,6 @@
 """Synthetic parser controls only; these are never native restart evidence."""
 from copy import deepcopy
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_development_restart as reader
 from test_development_restart_evidence import receipts as original_receipts
 from test_growth_journey_evidence import complete_receipt
+from test_confirmed_cargo_restart_evidence import Longs, raw_nbt
 
 
 def receipts():
@@ -42,6 +44,7 @@ def receipts():
         expected_steps=651, expected_commitment=5651, build_tick_limit=23999, resume_tick_limit=2400,
         source_items=617, source_materials=deepcopy(reader.GROWTH_SOURCE), growth=identity,
         road_chunk_proofs={"0": "b" * 64}, native_cells=cells, growth_admission=admission,
+        saved_presence=dict(density=1, person_cursor=9),
         money=10_000_000, build_started=90, build_cycle=1)
     cut.update(deepcopy(common)); resume.update(deepcopy(common)); host["scenario"] = "growth"
     cut.update(cursor=1, cargo=33, cargo_item="minecraft:smooth_stone", escrow=5650, saved_time=142, last_placement=141)
@@ -49,6 +52,8 @@ def receipts():
         initial_escrow=5650, initial_money=cut["money"], boot_time=142, saved_time=803, normal_view_materialized_tick=143,
         last_placement=802, exact_saved_growth_loaded=True, exact_saved_native_cells_loaded=True,
         loaded_immutable_road_view_reattached=True, native_growth_access_ready_after_reload=True,
+        native_growth_activation=dict(tick=143, wait_ticks=1, chunk_count=120, entities_loaded=120, entity_ticking=120,
+                                      person_cursor=9, density=1, saved_feet_entities_loaded=True, saved_feet_entity_ticking=True),
         placements=[dict(tick=162 + i * 20, paid_tick=162 + i * 20, cursor=2 + i, cargo=32 - i,
                          escrow=5649 - i, money=cut["money"], item="minecraft:smooth_stone",
                          position=deepcopy(cells[1 + i]["position"])) for i in range(33)])
@@ -120,6 +125,57 @@ class GrowthRestartReaderTests(unittest.TestCase):
                     "exact_saved_growth_loaded", "exact_saved_native_cells_loaded", "loaded_immutable_road_view_reattached", "native_growth_access_ready_after_reload"):
             cut, resume, host = receipts(); resume[key] = False
             with self.subTest(key=key), self.assertRaises(ValueError): reader.verify_growth_pair(cut, resume, host)
+
+    def test_activation_requires_all_original_sections_and_saved_feet_ready(self):
+        for key, value in (("entities_loaded", 119), ("entity_ticking", 119), ("chunk_count", 0),
+                           ("saved_feet_entities_loaded", False), ("saved_feet_entity_ticking", False),
+                           ("entities_loaded", 120.0), ("saved_feet_entity_ticking", 1)):
+            cut, resume, host = receipts(); resume["native_growth_activation"][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError): reader.verify_growth_pair(cut, resume, host)
+        for missing in ("native_growth_activation", "saved_presence"):
+            cut, resume, host = receipts(); del resume[missing]
+            with self.subTest(missing=missing), self.assertRaises(ValueError): reader.verify_growth_pair(cut, resume, host)
+
+    def test_native_attachment_cannot_change_presence_or_precede_loaded_state(self):
+        for key, value in (("density", 2), ("person_cursor", 10), ("person_cursor", 9.0),
+                           ("tick", 141), ("tick", 144), ("tick", 2542), ("wait_ticks", 0)):
+            cut, resume, host = receipts(); resume["native_growth_activation"][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError): reader.verify_growth_pair(cut, resume, host)
+        cut, resume, host = receipts(); resume["saved_presence"]["person_cursor"] = 10
+        with self.assertRaises(ValueError): reader.verify_growth_pair(cut, resume, host)
+        cut, resume, host = receipts()
+        for row in (cut, resume): row["saved_presence"]["density"] = 2
+        resume["native_growth_activation"]["density"] = 2
+        with self.assertRaises(ValueError): reader.verify_growth_pair(cut, resume, host)
+
+    def test_actual_native_presence_owner_and_forced_count_bind_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            case = Path(directory); cut, resume, host = receipts()
+            native_presence_fixture(case, cut, resume)
+            result = reader.verify_growth_native_presence(case, cut, resume)
+            self.assertEqual((result["original_forced_chunks"], result["person_cursor"], result["density"]), (120, 9, 1))
+            for kind in ("cursor", "count"):
+                a, b = deepcopy(cut), deepcopy(resume)
+                if kind == "cursor":
+                    a["saved_presence"]["person_cursor"] = b["saved_presence"]["person_cursor"] = 10
+                    b["native_growth_activation"]["person_cursor"] = 10
+                else:
+                    for key in ("chunk_count", "entities_loaded", "entity_ticking"): b["native_growth_activation"][key] = 119
+                # Matching JSON claims cannot replace the immutable native owner.
+                reader.verify_growth_activation(a, b)
+                with self.subTest(kind=kind), self.assertRaises(ValueError): reader.verify_growth_native_presence(case, a, b)
+
+    def test_changed_native_owner_duplicate_chunks_and_witness_identity_are_rejected(self):
+        changes = (lambda witness, owner: witness["chunks"].__setitem__(1, witness["chunks"][0]),
+                   lambda witness, owner: witness.update(saved_time=143),
+                   lambda witness, owner: witness.update(run="c80c0fe1-0322-4859-973d-c6273c2e8c10"),
+                   lambda witness, owner: owner.update(citylife=json.dumps(dict(density=1, personCursor=10)).encode()),
+                   lambda witness, owner: witness["services"].update(citylife='{"density":1,"personCursor":9}'))
+        for change in changes:
+            with tempfile.TemporaryDirectory() as directory:
+                case = Path(directory); cut, resume, host = receipts()
+                native_presence_fixture(case, cut, resume, change)
+                with self.assertRaises(ValueError): reader.verify_growth_native_presence(case, cut, resume)
 
     def test_saved_search_reservation_road_and_old_shop_are_immutable(self):
         for key, value in (("search_cursor", 18), ("reservation_fingerprint", "f" * 64),
@@ -214,6 +270,11 @@ class GrowthRestartReaderTests(unittest.TestCase):
                 for folder in (case / "checkpoint-native-files", world):
                     path = folder / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(payload)
             (case / "checkpoint.nbt").write_bytes(payload)
+            native_presence_fixture(case, cut, resume)
+            # This dispatcher control retains identical synthetic Society bytes
+            # for its final owner; gameplay progression is checked separately.
+            (world / "data/hunter_society.dat").write_bytes((case / "checkpoint-native-files/data/hunter_society.dat").read_bytes())
+            resume["owner_sha256"]["data/hunter_society.dat"] = cut["owner_sha256"]["data/hunter_society.dat"]
             for name, row in (("checkpoint-result.json", cut), ("resume-result.json", resume)):
                 (case / name).write_text(json.dumps(row))
             manifest_path = root / "prepared-source.json"; manifest_path.write_text(json.dumps(prepared_growth_manifest()))
@@ -240,11 +301,28 @@ def prepared_growth_manifest():
     compiled = {f"classes/{index}.class": "b" * 64 for index in range(100)}
     for name in ("NativeSocietyGrowthJourneyGameTests.java", "NativeGrowthCycleObservation.java",
                  "InfrastructureGrowthPlanner.java", "InfrastructureSavedData.java", "CityGrowthDevelopment.java",
-                 "verify_development_restart.py", "test_growth_restart_evidence.py"):
+                 "verify_development_restart.py", "verify_confirmed_cargo_restart.py", "test_growth_restart_evidence.py"):
         source["qualified/" + name] = "a" * 64
     for name in ("NativeSocietyGrowthJourneyGameTests.class", "InfrastructureGrowthPlanner.class"):
         compiled["qualified/" + name] = "b" * 64
     return dict(source_files=source, compiled_files=compiled)
+
+
+def native_presence_fixture(case, cut, resume, change=None):
+    """Minimal native-format witness/owner for reader controls, never execution."""
+    services = dict(schema=3, citylife=json.dumps(dict(density=1, personCursor=9)).encode())
+    witness = dict(run=cut["run"], scenario="growth", seed=606, saved_time=cut["saved_time"],
+                   chunks=Longs(range(120)), services=deepcopy(services))
+    owner = deepcopy(services)
+    if change: change(witness, owner)
+    case.mkdir(parents=True, exist_ok=True)
+    witness_file = case / "checkpoint.nbt"
+    witness_file.write_bytes(gzip.compress(raw_nbt(witness), mtime=0))
+    owner_file = case / "checkpoint-native-files/data/hunter_society.dat"
+    owner_file.parent.mkdir(parents=True, exist_ok=True)
+    owner_file.write_bytes(gzip.compress(raw_nbt(dict(data=dict(huntersgates_society_services=owner))), mtime=0))
+    cut["checkpoint_nbt_sha256"] = resume["checkpoint_nbt_sha256"] = reader.digest(witness_file)
+    cut["owner_sha256"]["data/hunter_society.dat"] = reader.digest(owner_file)
 
 
 if __name__ == "__main__":

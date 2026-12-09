@@ -1163,6 +1163,19 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Colossus retirement"):
             client.verify(self.evidence, "abc123")
 
+    def test_hostile_retirement_rig_cannot_skip_the_actual_native_preparation_route(self):
+        self.result["family_retired_ability_denied"]["sans_gaster_colossus"]["hostile_boss"].pop("preparation_path")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            client.verify(self.evidence, "abc123")
+
+    def test_native_preparation_cannot_reuse_direct_server_hall_admission(self):
+        route = self.result["family_retired_ability_denied"]["sans_gaster_colossus"]["hostile_boss"]["preparation_path"]
+        route["hall_entry_input"] = "direct server Hall invocation"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            client.verify(self.evidence, "abc123")
+
     def test_rendered_eye_continuity_contract_is_required(self):
         frame = self.result["screenshots"]["probe_sans_twin_blasters_eye_always_on_end"]
         frame["family_phase"]["window"]["minimum_opacity"] = 0

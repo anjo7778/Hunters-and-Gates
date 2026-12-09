@@ -37,14 +37,65 @@ public final class NativeSocietyMunicipalGenerationGameTests {
         new SettlementWork(helper).start();
     }
 
+    @GameTest(template="empty",batch="huntersgates_operating_scene_reuse",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+81)
+    public static void independentAuthoredPlantSceneCannotInheritPriorNativeFurnaceCustody(GameTestHelper helper)throws Exception{
+        new SceneReuseWork(helper).start();
+    }
+
+    /** Two separately authored scenes deliberately occupy the same coordinates.
+     * Ordinary ticks ignite both scenes; no burn time or native clock is written. */
+    private static final class SceneReuseWork {
+        final GameTestHelper h;
+        OperatingFixture fixture;
+        boolean seeded,replaced,closed;
+        long seededAt;
+        SceneReuseWork(GameTestHelper h)throws Exception{this.h=h;fixture=new OperatingFixture(h);}
+        void start(){NativeFixtureReadiness.run(h,"operating_municipal_scene_reuse",
+                ()->NativeFixtureReadiness.ready(fixture.level,fixture.chunks,81),80,
+                ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,
+                ()->"replaced="+replaced+"/seeded="+seeded+"/seed_tick="+seededAt
+                        +"/game_tick="+fixture.level.getGameTime()+"/plant="+MunicipalGeneration.reading(fixture.level,fixture.source));}
+        void step()throws Exception{
+            if(!seeded){
+                for(int bank=0;bank<MunicipalPowerFixtures.FEEDS;bank++){
+                    h.assertTrue(fixture.furnace(bank).isEmpty(),"Each independently authored scene starts without retained furnace items");
+                    fixture.furnace(bank).setItem(0,new ItemStack(Items.COBBLESTONE));
+                    fixture.furnace(bank).setItem(1,new ItemStack(Items.COAL));fixture.furnace(bank).setChanged();
+                }
+                seededAt=fixture.level.getGameTime();seeded=true;return;
+            }
+            if(MunicipalGeneration.reading(fixture.level,fixture.source).activeMask()!=7)return;
+            h.assertTrue(fixture.level.getGameTime()>seededAt,"Real native ticks ignite the declared coal in each independent scene");
+            for(int bank=0;bank<MunicipalPowerFixtures.FEEDS;bank++)
+                h.assertTrue(fixture.furnace(bank).getItem(1).isEmpty(),"Minecraft consumed each scene's actual declared coal");
+            if(replaced){close();h.succeed();return;}
+            var previous=fixture;
+            var oldBanks=new ArrayList<FurnaceBlockEntity>();
+            for(int bank=0;bank<MunicipalPowerFixtures.FEEDS;bank++)oldBanks.add(previous.furnace(bank));
+            previous.close();fixture=new OperatingFixture(h);
+            h.assertTrue(fixture.source.footprint().equals(previous.source.footprint()),"The second authored scene actually reuses the original test coordinates");
+            for(int bank=0;bank<MunicipalPowerFixtures.FEEDS;bank++){
+                var next=fixture.furnace(bank);
+                h.assertTrue(next!=oldBanks.get(bank)&&oldBanks.get(bank).isRemoved()
+                                &&next.isEmpty()&&next.saveWithoutMetadata(fixture.level.registryAccess()).getInt("BurnTime")==0
+                                &&!next.getBlockState().getValue(AbstractFurnaceBlock.LIT),
+                        "Fresh scene authorship replaces the prior furnace owner and retains no items, burn credit or lit state");
+            }
+            replaced=true;seeded=false;
+        }
+        void close(){if(closed)return;closed=true;fixture.close();}
+    }
+
     private static final class SettlementWork {
         final GameTestHelper h;final OperatingFixture fixture;final ServerLevel level;
         TestHunters actor;boolean started,closed;
+        long seededAt=-1;
+        List<String> initialBanks=List.of(),seededBanks=List.of();
         SettlementWork(GameTestHelper h)throws Exception{this.h=h;fixture=new OperatingFixture(h);level=fixture.level;}
         void start(){NativeFixtureReadiness.run(h,"operating_municipal_settlements",
                 ()->NativeFixtureReadiness.ready(level,fixture.chunks,81),120,
                 ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,
-                ()->"plant="+MunicipalGeneration.reading(level,fixture.source));}
+                this::diagnostic);}
         void step()throws ReflectiveOperationException{
             if(!started){
                 started=true;
@@ -52,10 +103,12 @@ public final class NativeSocietyMunicipalGenerationGameTests {
                 for(var pos:MunicipalWaterFixtures.operatingPositions(fixture.source))fixture.author(fixture.source,pos);
                 for(int i=0;i<MunicipalWaterFixtures.OPERATING_CISTERNS;i++)
                     level.setBlock(MunicipalWaterFixtures.cistern(fixture.source,i),MunicipalWaterFixtures.contents(3),3);
+                initialBanks=nativeBanks();
                 for(int bank=0;bank<3;bank++){
                     fixture.furnace(bank).setItem(0,new ItemStack(Items.COBBLESTONE));
                     fixture.furnace(bank).setItem(1,new ItemStack(Items.COAL));fixture.furnace(bank).setChanged();
                 }
+                seededAt=level.getGameTime();seededBanks=nativeBanks();
                 return;
             }
             if(MunicipalGeneration.reading(level,fixture.source).activeMask()!=7)return;
@@ -105,6 +158,35 @@ public final class NativeSocietyMunicipalGenerationGameTests {
                             &&route.invoke(null,server,state,0,1,fallback).equals(fallback),
                     "A physical pump outage preserves money and stock and leaves recovery at its fallback when no viable clinic remains");
             close();h.succeed();
+        }
+        List<String> nativeBanks(){
+            var rows=new ArrayList<String>();
+            for(int bank=0;bank<MunicipalPowerFixtures.FEEDS;bank++){
+                var pos=MunicipalPlantFixtures.furnace(fixture.source,bank);
+                if(!level.hasChunkAt(pos)){rows.add(bank+":unloaded");continue;}
+                if(!(level.getBlockEntity(pos) instanceof FurnaceBlockEntity furnace)){
+                    rows.add(bank+":missing_furnace/"+level.getBlockState(pos));continue;
+                }
+                var nativeState=furnace.saveWithoutMetadata(level.registryAccess());
+                var slots=new ArrayList<String>();
+                for(int slot=0;slot<3;slot++){
+                    var item=furnace.getItem(slot);
+                    slots.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem())+"x"+item.getCount());
+                }
+                var block=level.getBlockState(pos);
+                rows.add(bank+":"+slots+"/lit="+(block.hasProperty(AbstractFurnaceBlock.LIT)&&block.getValue(AbstractFurnaceBlock.LIT))
+                        +"/burn="+nativeState.getInt("BurnTime")+"/cook="+nativeState.getInt("CookTime")+":"+nativeState.getInt("CookTimeTotal")
+                        +"/removed="+furnace.isRemoved()+"/io="+level.areEntitiesLoaded(new ChunkPos(pos).toLong())
+                        +"/ticking="+level.isPositionEntityTicking(pos));
+            }
+            return List.copyOf(rows);
+        }
+        String diagnostic(){
+            var current=nativeBanks();
+            com.mojang.logging.LogUtils.getLogger().info("HG_OPERATING_MUNICIPAL_SETTLEMENT_DIAGNOSTIC source={} seed_tick={} game_tick={} initial={} seeded={} current={}",
+                    fixture.source.footprint(),seededAt,level.getGameTime(),initialBanks,seededBanks,current);
+            return "plant="+MunicipalGeneration.reading(level,fixture.source)+"/seed_tick="+seededAt+"/game_tick="+level.getGameTime()
+                    +"/initial_banks="+initialBanks+"/seeded_banks="+seededBanks+"/banks="+current;
         }
         int water(boolean wastewater){
             int amount=0;for(int i=0;i<MunicipalWaterFixtures.OPERATING_CISTERNS;i++)
@@ -257,7 +339,18 @@ public final class NativeSocietyMunicipalGenerationGameTests {
                     state.registerFacility(f.id(),f.kind().name(),f.countryId(),f.cityId(),f.address());
                     var entrance=f.entrance();level.setBlock(entrance.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
                     level.setBlock(entrance,Blocks.AIR.defaultBlockState(),3);level.setBlock(entrance.above(),Blocks.AIR.defaultBlockState(),3);
-                    for(var cell:MunicipalPowerFixtures.cells(f))author(f,cell.position());
+                    for(var cell:MunicipalPowerFixtures.cells(f)){
+                        // Native batches may reuse the same authored coordinates.
+                        // Setting the same furnace block merely changes its block
+                        // state and preserves the previous scene's inventory and
+                        // live burn owner. Only fresh scene construction replaces
+                        // that owner; later in-scene author/repair calls retain it.
+                        if(cell.block()==Blocks.FURNACE&&level.getBlockEntity(cell.position())!=null){
+                            level.removeBlockEntity(cell.position());
+                            level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+                        }
+                        author(f,cell.position());
+                    }
                     for(var lamp:MunicipalPlantFixtures.residentialLamps(f))author(f,lamp);
                 }
                 original.active.put(level,saved);

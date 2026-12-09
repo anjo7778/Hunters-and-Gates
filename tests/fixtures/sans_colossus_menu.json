@@ -131,7 +131,43 @@
         "audit_frame": 180,
         "boss_survived": true,
         "trial_abandoned": true,
-        "fixture_restored": true
+        "fixture_restored": true,
+        "preparation_path": {
+          "first_preparation_observed": true,
+          "second_preparation_observed": true,
+          "same_server_player": true,
+          "native_selection_pending": true,
+          "ordinary_screen_free": true,
+          "return_control_input": true,
+          "native_selection_returned": true,
+          "hall_control_input": true,
+          "owner_uuid": "11111111-1111-4111-8111-111111111111",
+          "native_finished": false,
+          "certificate_earned": false,
+          "choice_input": "native VesselSelectionScreen mouse input",
+          "hall_entry_input": "SansControlScreen Job trial mouse input",
+          "native_choice_count": 2,
+          "native_points_before": 1000,
+          "native_points_after": 1000,
+          "native_job_before": 0,
+          "native_job_after": 0,
+          "native_claims_before": 0,
+          "native_claims_after": 0,
+          "progression_before_sha256": "c10b42dcf9cc162fdc590b5d7193ddaa3ad4b5bf8c5521da14c1ce1b32ff0a26",
+          "trial_before_sha256": "f876595b0358ad3dd78bf7e902c5b2d01ebe88b08d42f52ac64326ac997c9984",
+          "native_choice_audit_frames": [
+            110,
+            150
+          ],
+          "native_reopen_interval_ticks": 40,
+          "ordinary_player_tick_start": 400,
+          "ordinary_player_tick_end": 442,
+          "ordinary_world_frames": 20,
+          "ordinary_first_audit_frame": 120,
+          "ordinary_last_audit_frame": 139,
+          "progression_after_sha256": "c10b42dcf9cc162fdc590b5d7193ddaa3ad4b5bf8c5521da14c1ce1b32ff0a26",
+          "trial_after_sha256": "f876595b0358ad3dd78bf7e902c5b2d01ebe88b08d42f52ac64326ac997c9984"
+        }
       }
     }
   },
@@ -153,6 +189,18 @@
     "verify retirement hides only the removed player identity",
     "verify original refinement controls survived retirement",
     "retired cast and menu attempts preserve exact original native state",
+    "prepare actual native selection and disclosed hostile checkpoint",
+    "choose unearned Soul Warden through actual native screen input",
+    "native preparation choice preserves actual job points and certificate",
+    "close actual preparation controls for ordinary play",
+    "retain original native preparation player clock",
+    "ordinary preparation survives a complete native selection reopen interval",
+    "retain actual preparation interval and reopen owner controls",
+    "return through actual Vessel selection control",
+    "native selection return releases only the presentation deferral",
+    "choose preparation again through actual native Soul Warden input",
+    "second native preparation choice preserves the original pending owner",
+    "enter the actual Hall through Job trial pointer input",
     "enter actual hostile Judgment session from disclosed checkpoint fixture",
     "leave actual hostile encounter without earning a certificate and restore setup",
     "preserve retired compatibility owners through actual saved world",
@@ -398,6 +446,74 @@
         "dimension": "huntersgates:judgment_hall",
         "seeded_checkpoint": 5,
         "certificate_earned": false
+      }
+    },
+    "probe_sans_gaster_colossus_retired_native_selection": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "86c094edb770099371da9b3ad97cf0a0eabf8c6769e1d5a143e1a06801ca3698",
+      "construct_kind": -2,
+      "screen_class": "net.solocraft.client.gui.system.VesselSelectionScreen",
+      "viewpoint": "actual production family management screen",
+      "render_frame": 220,
+      "family_screen": {
+        "role": "initial_native_selection",
+        "native_owner": "11111111-1111-4111-8111-111111111111",
+        "native_choice_count": 0,
+        "certificate_earned": false,
+        "choice_identity": "huntersgates:soul_warden",
+        "choice_type": "monarch",
+        "choice_visible": true,
+        "choice_active": true
+      }
+    },
+    "probe_sans_gaster_colossus_retired_trial_preparation": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "bdf43230e5fe8c62eef1a33fbab447e5832a8db4385376d9cddfcb1784275944",
+      "construct_kind": -2,
+      "screen_class": "com.huntersandgates.families.sans.client.SansControlScreen",
+      "viewpoint": "actual production family management screen",
+      "render_frame": 230,
+      "family_screen": {
+        "role": "native_selection_preparation",
+        "native_owner": "11111111-1111-4111-8111-111111111111",
+        "native_choice_count": 1,
+        "certificate_earned": false,
+        "production_page": "PROGRESSION",
+        "widget_labels": [
+          "Loadout",
+          "Blasters",
+          "Automation",
+          "Refinements",
+          "Appearance",
+          "Progression",
+          "Refresh",
+          "Close",
+          "Job trial",
+          "Transcendence trial",
+          "Full progress in chat",
+          "Practice job trial",
+          "Practice Transcendence",
+          "Leave trial",
+          "Vessel selection"
+        ]
+      }
+    },
+    "probe_sans_gaster_colossus_retired_native_selection_return": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "ecd22345040c7de76d737b09119e8758d4d8627d7e6b3008262bf80f7b25fd2f",
+      "construct_kind": -2,
+      "screen_class": "net.solocraft.client.gui.system.VesselSelectionScreen",
+      "viewpoint": "actual production family management screen",
+      "render_frame": 240,
+      "family_screen": {
+        "role": "returned_native_selection",
+        "native_owner": "11111111-1111-4111-8111-111111111111",
+        "native_choice_count": 1,
+        "certificate_earned": false,
+        "choice_identity": "huntersgates:soul_warden",
+        "choice_type": "monarch",
+        "choice_visible": true,
+        "choice_active": true
       }
     }
   }

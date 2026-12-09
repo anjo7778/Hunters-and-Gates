@@ -62,6 +62,13 @@ public final class JudgmentHall {
     private static Session session(Entity entity){
         return entity!=null&&entity.level() instanceof ServerLevel level?ACTIVE.get(level.getServer()):null;
     }
+    /** Native selection remains pending during a real trial. Only its current
+     * living participant defers that screen; eligibility and claims stay native. */
+    public static boolean ownsLiveSession(ServerPlayer player){
+        if(player==null||player.getServer()==null||!player.getServer().isSameThread())return false;
+        var current=session(player);
+        return current!=null&&current.owner==player&&current.live();
+    }
     private static boolean eligible(ServerPlayer p){
         return p!=null&&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()
                 &&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&!HunterMana.isFree(p)&&PowerCombat.eligible(p,com.huntersandgates.power.PowerFamily.SANS);
@@ -102,6 +109,10 @@ public final class JudgmentHall {
         var s=new Session(p,level,proof,practice);ACTIVE.put(server,s);
         try{
             if(!s.start())throw new IllegalStateException("Arena could not admit its real entities");
+            // Use the original native presentation request after actual entry.
+            // Its live-session guard closes any previously opened selection
+            // without changing the pending quest or choosing a native Vessel.
+            net.solocraft.util.JobChangeQuestManager.requestSelectionScreen(p);
             return practice?"Practice entered. Native costs and ordinary death apply; no unique certificate or reward can be earned.":"Trial of Judgment entered. Complete the marked objectives. /hunterjudgment leave keeps completed rooms.";
         }catch(RuntimeException failure){LOG.log(System.Logger.Level.ERROR,"Judgment arena admission failed",failure);finish(s,true);return "Arena admission failed; return recovery retained.";}
     }

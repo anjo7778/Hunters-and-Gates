@@ -25,7 +25,9 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietySansPersonalTrainingGameTests {
-    @GameTest(template="empty",batch="huntersgates_citylife",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+161)
+    // This session spans real server ticks. Other CityLife fixtures replace the
+    // server-wide Society owner and stop every live session during cleanup.
+    @GameTest(template="empty",batch="huntersgates_sans_personal_training",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+161)
     public static void paidNativeTrainingDamageCannotEarnPersonalCombatCertification(GameTestHelper h)throws Exception{
         var city=new NativeSocietyCityLifeGameTests.Fixture(h,true);
         TestHunters actor;
@@ -81,7 +83,9 @@ public final class NativeSocietySansPersonalTrainingGameTests {
                     });
             // Join once through the genuine player-list lifecycle. The formation
             // helper already adds its player to the level and must not be logged in again.
-            actor.observeNativePresences();actor.player.setGameMode(GameType.SURVIVAL);
+            actor.observeNativePresences();
+            int nativeLoginServerTick=actor.player.server.getTickCount();
+            actor.player.setGameMode(GameType.SURVIVAL);
             // Match the existing native-player controls: the original game
             // connection, not manual actor.tick() calls, advances this owner.
             connection.setupInboundProtocol(net.minecraft.network.protocol.game.GameProtocols.SERVERBOUND_TEMPLATE.bind(
@@ -93,6 +97,11 @@ public final class NativeSocietySansPersonalTrainingGameTests {
             long setupStarted=System.nanoTime();boolean[] started={false};
             NativeFixtureReadiness.run(h,"sans_personal_paid_training",
                     ()->NativeFixtureReadiness.ready(city.level,originalForced.keySet(),room.minY())&&actor.player.tickCount>0
+                            // The pinned native login lifecycle refills MP after
+                            // twenty server ticks, independently of mana_refresh.
+                            // Let that genuine queued work finish before declaring
+                            // this scene's mana and measuring its paid cast.
+                            &&actor.player.server.getTickCount()-nativeLoginServerTick>20
                             &&city.level.isPositionEntityTicking(actor.player.blockPosition()),160,()->{
                 if(started[0])return;started[0]=true;
                 try{
@@ -142,7 +151,9 @@ public final class NativeSocietySansPersonalTrainingGameTests {
                     var progress=PowerProgression.get(actor.player).orElseThrow().families().get("sans");
                     h.assertTrue(!progress.completed().contains("sans_cert_blaster_personal")&&!progress.evidence().containsKey("sans_cert_blaster_personal"),
                             "Actual paid training damage cannot create any personal-combat certificate credit");
+                    lifecycle[0].capture("before_normal_stop");
                     h.assertTrue(TrainingService.stop(actor.player,true,"Paid personal root training control").ok(),"The actual owner closes the paid training session normally");
+                    lifecycle[0].capture("after_normal_stop");
                     h.assertTrue(acknowledgeIssuedTeleports(actor,issuedTeleports)>0,"The client acknowledges the actual native exit teleport packet");
                     var report=city.state.reports().stream().filter(r->r.id().equals(reservation.id())).findFirst().orElseThrow();
                     h.assertTrue(report.actor().equals(actor.player.getUUID())&&report.facility().equals(city.training.id())
@@ -155,13 +166,16 @@ public final class NativeSocietySansPersonalTrainingGameTests {
                                     +"; report="+report+"; reservation="+reservation+"; gold="+actor.state().golds
                                     +"; mana="+HunterMana.current(actor.player)+"; expected_mana="+(mana-commits.getFirst().paidAmount())
                                     +"; target_health_before="+health+"; target_health_after="+target.getHealth()
-                                    +"; active="+TrainingService.active(actor.player));
+                                    +"; active="+TrainingService.active(actor.player)
+                                    +"; original_mana_transitions="+lifecycle[0].manaTransitions());
                     h.succeed();
                 }finally{cleanup.run();}
             });
                 }catch(ReflectiveOperationException error){throw new AssertionError("Cannot observe the actual paid training session",error);}
             },cleanup,()->NativeFixtureReadiness.describe(city.level,originalForced.keySet(),room.minY(),setupStarted)
-                    +"/owner_ticks="+actor.player.tickCount+"/owner_position="+actor.player.position());
+                    +"/owner_ticks="+actor.player.tickCount+"/owner_position="+actor.player.position()
+                    +"/native_login_server_tick="+nativeLoginServerTick
+                    +"/native_server_ticks_since_login="+(actor.player.server.getTickCount()-nativeLoginServerTick));
         }catch(Exception|Error error){cleanup.run();throw error;}
     }
 
@@ -184,6 +198,8 @@ public final class NativeSocietySansPersonalTrainingGameTests {
         private final net.minecraft.server.level.ServerLevel level;
         private final net.minecraft.world.phys.AABB bounds;
         private final ArrayList<String> rows=new ArrayList<>();
+        private final ArrayList<String> manaChanges=new ArrayList<>();
+        private double previousMana=Double.NaN;
         private final java.util.function.Consumer<net.neoforged.neoforge.event.tick.ServerTickEvent.Pre> beforeTick;
         private final java.util.function.Consumer<net.neoforged.neoforge.event.tick.ServerTickEvent.Post> beforePost,afterPost;
         private boolean ended;
@@ -224,6 +240,18 @@ public final class NativeSocietySansPersonalTrainingGameTests {
                     for(int z=Math.floorDiv((int)Math.floor(bounds.minZ),16);z<=Math.floorDiv((int)Math.floor(bounds.maxZ),16);z++)
                         if(!level.hasChunk(x,z))missing.add(x+","+z);
                 var feet=actor.player.blockPosition();var chunk=level.getChunkSource().getChunkNow(Math.floorDiv(feet.getX(),16),Math.floorDiv(feet.getZ(),16));
+                double mana=HunterMana.current(actor.player);
+                if(manaChanges.size()<66&&Double.compare(mana,previousMana)!=0){
+                    var state=actor.state();
+                    manaChanges.add("phase="+phase+"; game_tick="+level.getGameTime()+"; player_ticks="+actor.player.tickCount
+                            +"; mana="+mana+"; raw_mp="+state.MP+"; native_maximum="+state.Mana
+                            // Observe the pinned cooldown's actual deadline directly;
+                            // its public remaining-time getter may clear expired metadata.
+                            +"; refresh_deadline="+actor.player.getPersistentData().getLong("cd_mana_refresh")
+                            +"; level="+state.Level+"; previous_level="+state.prevLevel+"; xp="+state.Xp
+                            +"; original_session_live="+live);
+                    previousMana=mana;
+                }
                 rows.add("phase="+phase+"; game_tick="+actor.player.server.overworld().getGameTime()
                         +"; session="+reservation.id()+"; original_session_live="+live+"; mapped_owner_present="+(mapped!=null)
                         +"; mapped_owner_same="+(mapped==actor.player)+"; player_list_contains="+actor.player.server.getPlayerList().getPlayers().contains(actor.player)
@@ -238,6 +266,7 @@ public final class NativeSocietySansPersonalTrainingGameTests {
         }
         boolean continuouslyLoaded(){return continuouslyLoaded;}
         java.util.List<String> observations(){return java.util.List.copyOf(rows);}
+        java.util.List<String> manaTransitions(){return java.util.List.copyOf(manaChanges);}
         @Override public void close(){
             var bus=net.neoforged.neoforge.common.NeoForge.EVENT_BUS;bus.unregister(beforeTick);bus.unregister(beforePost);bus.unregister(afterPost);
         }

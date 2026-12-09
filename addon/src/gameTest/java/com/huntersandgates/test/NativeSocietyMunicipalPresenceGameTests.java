@@ -106,6 +106,11 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                 workerGold=f.worker.gold();var company=f.state.business(f.supplier.id());
                 companyCash=company.cash();wages=company.totalWages();sales=company.totalSales();
             }
+            // The ordinary service may finish the current delivery and retire
+            // its now-unassigned distant view. Retain the last actual native
+            // movement of that same observed body before this lawful removal.
+            if(body!=null&&previous!=null&&f.level.getEntity(f.worker.id())==body&&!body.isRemoved())
+                sampleMovement(body);
             f.service();
             h.assertTrue(f.state.totalGold()==total&&f.state.externalInflow()==0&&f.state.externalOutflow()==0,
                     "Distant municipal work transfers only the original money and never creates capital");
@@ -126,7 +131,7 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                     h.assertTrue(body.isRemoved(),"A later original worker view cannot overlap the native owner of an earlier completed duty");
                     body=current;previous=current.position();bodyReplacements++;
                 }
-                double step=current.position().distanceTo(previous);walked+=step;largestStep=Math.max(largestStep,step);previous=current.position();
+                sampleMovement(current);
             }
             if(phase==0) {
                 var job=f.job();
@@ -192,6 +197,9 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                 com.mojang.logging.LogUtils.getLogger().info("HG_DISTANT_MUNICIPAL_PRESENCE_COMPLETE {}",diagnostic());
                 f.close();h.succeed();
             }
+        }
+        void sampleMovement(Villager current) {
+            double step=current.position().distanceTo(previous);walked+=step;largestStep=Math.max(largestStep,step);previous=current.position();
         }
         void assertMoney(long deliveries) {
             var company=f.state.business(f.supplier.id());

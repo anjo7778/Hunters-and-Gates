@@ -1,10 +1,22 @@
 package com.huntersandgates.families.sans;
 
+import com.huntersandgates.HuntersGates;
+import java.lang.ref.WeakReference;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.vessel.Vessel;
 import net.solocraft.api.vessel.VesselRegistry;
@@ -16,8 +28,13 @@ import net.solocraft.util.JobChangeQuestManager;
  * stored identity and job field updates. This never sets native job fields,
  * creates advancement points or invokes the operator selection bypass.
  */
+@EventBusSubscriber(modid=HuntersGates.ID)
 public final class JudgmentVesselClaim {
     private static final ThreadLocal<Scope> SELECTING=new ThreadLocal<>();
+    // Presentation only: no saved opt-in, quest authorization or certificate.
+    private static final Map<ServerPlayer,Preparation> PREPARING=new WeakHashMap<>();
+    private record Preparation(WeakReference<ServerPlayer> owner,
+            WeakReference<ServerGamePacketListenerImpl> connection,ResourceKey<Level> dimension){}
     private static final class Scope {
         final ServerPlayer owner;
         boolean attempted,assigned;
@@ -36,9 +53,48 @@ public final class JudgmentVesselClaim {
                 &&!owner.getPersistentData().getBoolean("slr_command_vessel_selection_authorized")
                 &&VesselRegistry.byId(JudgmentNativeAccess.SOUL_WARDEN).orElse(null)==JudgmentNativeAccess.definition();
     }
+    private static boolean mayPrepare(ServerPlayer owner){
+        return owner!=null&&owner.getServer()!=null&&owner.getServer().isSameThread()&&owner.connection!=null
+                &&owner.isAlive()&&!owner.isRemoved()&&!owner.isSpectator()&&!owner.isCreative()&&!HunterMana.isFree(owner)
+                &&!owner.level().dimension().equals(JudgmentHall.DIMENSION)&&!JudgmentReturnStore.pending(owner)
+                &&JudgmentTrialStore.jobReady(owner)
+                &&JudgmentTrialStore.read(owner).filter(s->!s.certified(JudgmentTrialProgress.Trial.JOB_CHANGE)).isPresent()
+                &&!owner.getPersistentData().getBoolean("slr_command_vessel_selection_authorized")
+                &&VesselRegistry.byId(JudgmentNativeAccess.SOUL_WARDEN).orElse(null)==JudgmentNativeAccess.definition();
+    }
+    /** Read-only validity of this exact original player's opted-in preparation. */
+    public static boolean preparing(ServerPlayer owner){
+        if(!mayPrepare(owner))return false;
+        var value=PREPARING.get(owner);
+        return value!=null&&value.owner().get()==owner&&value.connection().get()==owner.connection
+                &&value.dimension().equals(owner.level().dimension());
+    }
+    static void releasePreparation(ServerPlayer owner){
+        if(owner!=null&&owner.getServer()!=null&&owner.getServer().isSameThread())PREPARING.remove(owner);
+    }
+    private static boolean prepare(ServerPlayer owner){
+        if(!mayPrepare(owner))return false;
+        // Install only around the actual menu send, and roll back any failed
+        // delivery/throttle before the original native refusal reopens its UI.
+        var previous=PREPARING.put(owner,new Preparation(new WeakReference<>(owner),
+                new WeakReference<>(owner.connection),owner.level().dimension()));
+        boolean sent=false;
+        try{sent=SansMenuNetwork.send(owner,true);}
+        catch(RuntimeException failure){
+            com.mojang.logging.LogUtils.getLogger().warn("Could not open Judgment preparation for {}",owner.getUUID(),failure);
+        }finally{
+            if(!sent){if(previous==null)PREPARING.remove(owner);else PREPARING.put(owner,previous);}
+        }
+        if(!sent)return false;
+        JobChangeQuestManager.requestSelectionScreen(owner);
+        owner.sendSystemMessage(Component.literal("Prepare for Judgment in Sans controls or ordinary play. Preparation grants no job. Use Progression > Vessel selection to return to all native vessel choices."));
+        return true;
+    }
     /** Wrap the actual native selection entry point; all other Vessel requests pass unchanged. */
     public static void select(ServerPlayer owner,String type,String identity,Runnable original){
         if(!isSoulWarden(identity)){original.run();return;}
+        if(SELECTING.get()==null&&Vessel.Kind.MONARCH.legacyType().equalsIgnoreCase(type==null?"":type)
+                &&prepare(owner))return;
         if(SELECTING.get()!=null||!ready(owner)||!Vessel.Kind.MONARCH.legacyType().equalsIgnoreCase(type==null?"":type)){
             if(owner!=null&&owner.getServer()!=null&&owner.getServer().isSameThread()){
                 owner.sendSystemMessage(Component.literal("Soul Warden requires awakened Sans, earned native Job Change eligibility and a completed Trial of Judgment. Return to the Overworld before claiming."));
@@ -46,6 +102,7 @@ public final class JudgmentVesselClaim {
             }
             return;
         }
+        releasePreparation(owner);
         var scope=new Scope(owner);SELECTING.set(scope);
         try{original.run();}finally{SELECTING.remove();}
         // SLR 1.3.3 normally finalizes a contributed job on its next native tick.
@@ -66,4 +123,18 @@ public final class JudgmentVesselClaim {
         scope.assigned=assigned&&VesselRegistry.of(entity).filter(v->v==vessel).isPresent();
         return assigned;
     }
+    @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
+        if(event.getEntity() instanceof ServerPlayer owner&&PREPARING.containsKey(owner)&&!preparing(owner))
+            releasePreparation(owner);
+    }
+    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
+        if(event.getEntity() instanceof ServerPlayer owner)releasePreparation(owner);
+    }
+    @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent event){
+        if(event.getEntity() instanceof ServerPlayer owner)releasePreparation(owner);
+    }
+    @SubscribeEvent public static void death(LivingDeathEvent event){
+        if(event.getEntity() instanceof ServerPlayer owner)releasePreparation(owner);
+    }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){PREPARING.clear();}
 }

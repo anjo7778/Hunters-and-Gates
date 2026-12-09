@@ -8,6 +8,7 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
+import com.huntersandgates.transport.vehicle.RoadTrafficServer;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.lang.reflect.Field;
 import java.util.*;
@@ -21,13 +22,22 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.CollisionGetter;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.border.WorldBorder;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Generated-world observation only. Ordinary bounded FULL exploration and
  * relocation move the disposable customer to safe existing ground. Production owns every worker, assignment,
@@ -45,11 +55,14 @@ final class RenderedMunicipalCommissioning {
     private final Map<UUID,Walk> walks=new TreeMap<>();
     private final Map<String,Object> witnesses=new LinkedHashMap<>(),services=new LinkedHashMap<>();
     private final List<Map<String,Object>> observations=new ArrayList<>(),ready=new ArrayList<>();
+    private final List<Map<String,Object>> vehicleHistory=new ArrayList<>();
     private Map<String,Object> entry=Map.of(),latest=Map.of();
     private Map<String,Object> followDiagnostic=Map.of(),supplyDiagnostic=Map.of(),currentOperatorTrips=Map.of();
+    private Map<String,Object> vehicleDiagnostic=Map.of();
     private volatile Map<String,Object> published=Map.of();
     private UUID followed;
     private long lastTick=Long.MIN_VALUE,lastSupplyTick=Long.MIN_VALUE,totalObservations,observerMoves,observerAnchorRequests,observerMeterRequests;
+    private long lastVehicleTick=Long.MIN_VALUE;
     private int maximumClean;
     private String phase="unbound";
     private long refillEntry=-1,refillDeadline,refillWallStart,refillJobsTick=-1,refillEligibleTick=-1;
@@ -370,12 +383,23 @@ final class RenderedMunicipalCommissioning {
         var state=state(player);var wanted=new LinkedHashSet<UUID>();
         for(var raw:MunicipalPlantCustody.write(state)){JsonObject job=raw.getAsJsonObject();if(job.get("facility").getAsString().equals(source.id()))wanted.add(UUID.fromString(job.get("worker").getAsString()));}
         for(var job:state.repairs())if(job.facility().equals(source.id())&&job.repairWorker()!=null)wanted.add(job.repairWorker());
-        wanted.retainAll(operators);if(followed==null||!wanted.contains(followed))followed=wanted.stream().findFirst().orElseGet(()->operators.stream().findFirst().orElse(null));
         var level=player.serverLevel();var transport=TransportService.state(player.server);
+        wanted.retainAll(operators);UUID previous=followed;String selectionReason;
+        if(!wanted.isEmpty()){
+            if(followed!=null&&wanted.contains(followed))selectionReason="assigned_original_job_owner_retained";
+            else{followed=wanted.iterator().next();selectionReason="assigned_original_job_owner_selected";}
+        }else if(followed!=null&&operators.contains(followed)&&observableOperator(level,state,transport,followed)){
+            selectionReason="visible_original_operator_retained";
+        }else{
+            var visible=operators.stream().filter(id->observableOperator(level,state,transport,id)).findFirst();
+            followed=visible.orElseGet(()->operators.stream().findFirst().orElse(null));
+            selectionReason=visible.isPresent()?"visible_original_operator_selected":"first_original_operator_fallback";
+        }
         var worker=followed==null?null:state.civilian(followed);
         var ticket=worker==null||worker.trip()==null||transport==null?null:transport.trip(worker.trip());
         var body=worker==null?null:CityLifeService.transitBody(level,worker.id());
         var vehicle=liveRoadVehicle(level,transport,worker,ticket);
+        observeVehicle(level,worker,ticket,vehicle);
         Vec3 estimated=worker==null||worker.trip()==null?null:TransportService.currentRoadPosition(player.server,worker.trip()).orElse(null);
         Vec3 anchor=Vec3.atBottomCenterOf(supplier.entrance());String anchorKind="supplier_fallback";
         if(body!=null){anchor=body.position();anchorKind="original_body";}
@@ -390,6 +414,8 @@ final class RenderedMunicipalCommissioning {
         var center=BlockPos.containing(anchor);boolean anchorLoaded=level.hasChunkAt(center);
         var diagnostic=new LinkedHashMap<String,Object>();
         diagnostic.put("game_tick",level.getGameTime());diagnostic.put("worker",followed==null?"":followed.toString());
+        diagnostic.put("selection_reason",selectionReason);
+        diagnostic.put("previous_original_worker",previous!=null&&operators.contains(previous)?previous.toString():"");
         diagnostic.put("trip",worker==null||worker.trip()==null?"":worker.trip().toString());
         diagnostic.put("anchor",vector(anchor));diagnostic.put("anchor_kind",anchorKind);
         diagnostic.put("anchor_loaded_before",anchorLoaded);diagnostic.put("anchor_loading",loading(level,center));
@@ -399,6 +425,8 @@ final class RenderedMunicipalCommissioning {
         diagnostic.put("traffic_density",transport==null?-1:transport.options().trafficDensity());
         diagnostic.put("transport_clock",TransportService.clock(player.server));
         diagnostic.put("ticket",tripObservation(transport,ticket));diagnostic.put("vehicle",vehicleObservation(level,transport,ticket,vehicle));
+        diagnostic.put("native_vehicle_diagnostic",vehicle!=null&&vehicle.getUUID().toString().equals(vehicleDiagnostic.get("entity_uuid"))
+                &&ticket.id().toString().equals(vehicleDiagnostic.get("trip"))?vehicleDiagnostic:Map.of());
         diagnostic.put("body",entityObservation(level,body));
         var visible=worker==null?null:level.getEntity(worker.id());
         diagnostic.put("other_visible_uuid_entity",visible==body?Map.of():entityObservation(level,visible));
@@ -411,10 +439,21 @@ final class RenderedMunicipalCommissioning {
         diagnostic.put("supplier_loading",loading(level,supplier.entrance()));
         diagnostic.put("requested_chunks",List.of());diagnostic.put("standing",List.of());
         diagnostic.put("standing_search_performed",false);diagnostic.put("loaded_standing_found",false);
+        diagnostic.put("deferred_ground",false);diagnostic.put("deferred_ground_reason","");
         boolean near=!player.isSpectator()&&player.distanceToSqr(anchor)<20*20;diagnostic.put("within_follow_radius",near);
         if(near){followDiagnostic=Map.copyOf(diagnostic);publish();return;}
         var point=standing(level,anchor);diagnostic.put("standing_search_performed",true);
         var requested=new ArrayList<List<Integer>>();
+        if(point==null&&anchorKind.equals("original_live_vehicle")&&vehicle!=null&&canWaitOnExistingGround(player,vehicle)){
+            // An elevated native car need not have a nearby standing point.
+            // Existing safe ground inside the real 96-block visibility band is
+            // enough to keep observing it without requesting more chunks. Only
+            // original work milestones can pass, under their unchanged deadlines.
+            require(active.getAsBoolean(),"Municipal observer ground wait outlived its original deadline");
+            diagnostic.put("deferred_ground",true);
+            diagnostic.put("deferred_ground_reason","original loaded ticking vehicle remains within native visibility of existing dry supported observer ground");
+            followDiagnostic=Map.copyOf(diagnostic);publish();return;
+        }
         if(point==null){
             // Earlier exploration did not retain these chunks. In particular,
             // the original employee can still be at a now-unloaded home when
@@ -433,11 +472,62 @@ final class RenderedMunicipalCommissioning {
             }
         }
         diagnostic.put("requested_chunks",List.copyOf(requested));diagnostic.put("loaded_standing_found",point!=null);
-        diagnostic.put("standing",point==null?List.of():vector(point));followDiagnostic=Map.copyOf(diagnostic);
+        diagnostic.put("standing",point==null?List.of():vector(point));
+        followDiagnostic=Map.copyOf(diagnostic);
         if(point==null){publish();throw new IllegalStateException("No loaded existing ground near the original municipal worker/trip; retained exact observer-anchor diagnostic");}
         require(active.getAsBoolean(),"Municipal observer relocation outlived its original deadline");
         player.setGameMode(GameType.SURVIVAL);player.teleportTo(player.serverLevel(),point.x,point.y,point.z,player.getYRot(),0);observerMoves++;
         publish();
+    }
+
+    /** Initial observation follows an existing original view; production still
+     * owns every job assignment, boarding decision and eventual custody witness. */
+    private static boolean observableOperator(ServerLevel level,CityLifeState state,TransportState transport,UUID id){
+        var worker=state.civilian(id);if(worker==null)return false;
+        var body=CityLifeService.transitBody(level,id);
+        if(body!=null&&body.level()==level&&body.isAlive()&&!body.isRemoved())return true;
+        var ticket=transport==null||worker.trip()==null?null:transport.trip(worker.trip());
+        return liveRoadVehicle(level,transport,worker,ticket)!=null;
+    }
+
+    /** Passive original-owner trajectory; never sampled faster than the existing
+     * municipal interval, and no full trip/driver maps are copied into history. */
+    private void observeVehicle(ServerLevel level,CityLifeState.Civilian worker,TransportState.Trip ticket,Entity vehicle){
+        long now=level.getGameTime();
+        if(vehicle==null||worker==null||ticket==null||lastVehicleTick!=Long.MIN_VALUE&&now-lastVehicleTick<INTERVAL)return;
+        lastVehicleTick=now;
+        var row=new LinkedHashMap<String,Object>();row.put("game_tick",now);row.put("worker",worker.id().toString());
+        row.put("trip",ticket.id().toString());row.put("registration",ticket.vehicle().toString());
+        row.put("entity_uuid",vehicle.getUUID().toString());row.put("entity_id",vehicle.getId());row.put("native_ticks",vehicle.tickCount);
+        row.put("position",vector(vehicle.position()));row.put("velocity",vector(vehicle.getDeltaMovement()));row.put("on_ground",vehicle.onGround());
+        row.put("entity_ticking",level.isPositionEntityTicking(vehicle.blockPosition()));
+        row.put("passengers",vehicle.getPassengers().stream().limit(16).map(e->e.getUUID().toString()).toList());
+        row.put("native_progress",vehicle.getPersistentData().getDouble("huntersgates_progress"));
+        if(vehicleHistory.size()==HISTORY)vehicleHistory.removeFirst();vehicleHistory.add(Map.copyOf(row));
+        // The existing bounded, loaded-only native inspection is retained once
+        // with its own tick/identity, rather than duplicated in every snapshot.
+        vehicleDiagnostic=Map.of("game_tick",now,"entity_uuid",vehicle.getUUID().toString(),"trip",ticket.id().toString(),
+                "registration",ticket.vehicle().toString(),"native",RoadTrafficServer.diagnostics(level,ticket.vehicle()));
+    }
+
+    private static boolean canWaitOnExistingGround(ServerPlayer player,Entity vehicle){
+        var level=player.serverLevel();var at=vehicle.blockPosition();
+        if(vehicle.level()!=level||level.getEntity(vehicle.getUUID())!=vehicle||!vehicle.isAlive()||vehicle.isRemoved()
+                ||!level.hasChunkAt(at)||!level.areEntitiesLoaded(new ChunkPos(at).toLong())||!level.isPositionEntityTicking(at)
+                ||!player.isAlive()||player.isRemoved()||player.gameMode.getGameModeForPlayer()!=GameType.SURVIVAL||player.isPassenger()||!player.onGround()
+                ||player.distanceToSqr(vehicle)>=96*96)return false;
+        var feet=player.blockPosition();var bounds=player.getBoundingBox();var border=level.getWorldBorder();
+        if(feet.getY()<=level.getMinBuildHeight()||bounds.minY<level.getMinBuildHeight()||bounds.maxY>level.getMaxBuildHeight()
+                ||bounds.minX<border.getMinX()||bounds.maxX>border.getMaxX()||bounds.minZ<border.getMinZ()||bounds.maxZ>border.getMaxZ())return false;
+        // Check the native collision reader's one-block margin first so these
+        // support/body/fluid reads cannot request a missing terrain chunk.
+        int minX=(((int)Math.floor(bounds.minX-1.0E-7))-1)>>4,maxX=(((int)Math.floor(bounds.maxX+1.0E-7))+1)>>4;
+        int minZ=(((int)Math.floor(bounds.minZ-1.0E-7))-1)>>4,maxZ=(((int)Math.floor(bounds.maxZ+1.0E-7))+1)>>4;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)if(level.getChunkSource().getChunkNow(x,z)==null)return false;
+        var terrain=new LoadedGround(level);
+        boolean safe=terrain.getBlockState(feet.below()).isFaceSturdy(terrain,feet.below(),net.minecraft.core.Direction.UP)
+                &&terrain.noCollision(player,bounds)&&!terrain.containsLiquid(bounds);
+        return safe&&terrain.available;
     }
 
     /** Bounded diagnostics only; no native admission, path request or ticket mutation. */
@@ -523,12 +613,40 @@ final class RenderedMunicipalCommissioning {
             if(dx==0&&dz==0)continue;
             for(int dy=3;dy>=-6;dy--){var pos=center.offset(dx,dy,dz);
                 if(!level.hasChunkAt(pos)||!level.hasChunkAt(pos.above())||!level.hasChunkAt(pos.below())||!level.getWorldBorder().isWithinBounds(pos))continue;
-                if(level.getBlockState(pos).getCollisionShape(level,pos).isEmpty()&&level.getBlockState(pos.above()).getCollisionShape(level,pos.above()).isEmpty()
-                        &&level.getFluidState(pos).isEmpty()&&level.getFluidState(pos.above()).isEmpty()
-                        &&!level.getBlockState(pos.below()).getCollisionShape(level,pos.below()).isEmpty())return Vec3.atBottomCenterOf(pos).add(.0,.05,.0);
+                var terrain=new LoadedGround(level);
+                if(terrain.getBlockState(pos).getCollisionShape(terrain,pos).isEmpty()&&terrain.getBlockState(pos.above()).getCollisionShape(terrain,pos.above()).isEmpty()
+                        &&terrain.getFluidState(pos).isEmpty()&&terrain.getFluidState(pos.above()).isEmpty()
+                        &&!terrain.getBlockState(pos.below()).getCollisionShape(terrain,pos.below()).isEmpty()&&terrain.available)return Vec3.atBottomCenterOf(pos).add(.0,.05,.0);
             }
         }
         return null;
+    }
+
+    /** Native ground shapes may read neighbors. Every such read stays in
+     * completed loaded chunks; any unavailable cell invalidates this candidate. */
+    private static final class LoadedGround implements CollisionGetter {
+        private final ServerLevel level;
+        private boolean available=true;
+        LoadedGround(ServerLevel level){this.level=level;}
+        private LevelChunk chunk(BlockPos pos){
+            if(level.isOutsideBuildHeight(pos)||!level.getWorldBorder().isWithinBounds(pos)){available=false;return null;}
+            var chunk=level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+            if(chunk==null)available=false;return chunk;
+        }
+        @Override public BlockState getBlockState(BlockPos pos){var chunk=chunk(pos);return chunk==null?Blocks.BARRIER.defaultBlockState():chunk.getBlockState(pos);}
+        @Override public FluidState getFluidState(BlockPos pos){return getBlockState(pos).getFluidState();}
+        @Override public BlockEntity getBlockEntity(BlockPos pos){var chunk=chunk(pos);return chunk==null?null:chunk.getBlockEntities().get(pos);}
+        @Override public int getHeight(){return level.getHeight();}
+        @Override public int getMinBuildHeight(){return level.getMinBuildHeight();}
+        @Override public WorldBorder getWorldBorder(){return level.getWorldBorder();}
+        @Override public BlockGetter getChunkForCollisions(int x,int z){return this;}
+        @Override public List<VoxelShape> getEntityCollisions(Entity context,AABB box){return level.getEntityCollisions(context,box);}
+        boolean containsLiquid(AABB box){
+            var min=BlockPos.containing(box.minX,box.minY,box.minZ);
+            var max=BlockPos.containing(Math.nextDown(box.maxX),Math.nextDown(box.maxY),Math.nextDown(box.maxZ));
+            for(var pos:BlockPos.betweenClosed(min,max))if(!getFluidState(pos).isEmpty())return true;
+            return false;
+        }
     }
     private void publish(){
         if(plan==null)return;var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("policy",POLICY);result.put("phase",phase);result.put("infrastructure",plan.fingerprint());
@@ -541,6 +659,7 @@ final class RenderedMunicipalCommissioning {
         result.put("maximum_clean_observed",maximumClean);result.put("observer_relocations",observerMoves);
         result.put("observer_anchor_requests",observerAnchorRequests);
         result.put("observer_follow",followDiagnostic);
+        result.put("observer_vehicle_history",List.copyOf(vehicleHistory));
         result.put("current_operator_trips",currentOperatorTrips);
         result.put("observer_meter_requests",observerMeterRequests);result.put("observer_supply",supplyDiagnostic);
         var schedule=new LinkedHashMap<String,Object>();schedule.put("policy","native_society_refill_eligibility_v2");schedule.put("native_cycle_ticks",SOCIETY_CYCLE_TICKS);

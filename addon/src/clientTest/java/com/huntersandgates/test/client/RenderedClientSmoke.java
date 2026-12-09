@@ -5616,6 +5616,7 @@ public final class RenderedClientSmoke {
                     "local_player_present",mc.player!=null,
                     "local_eye_visibility_allowed",com.huntersandgates.client.appearance.SansPlayerEyeLayer.canRender(mc.player)));
             evidence.put("eye_acceptance_diagnostic",com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.diagnostic());
+            evidence.put("sans_caster_motion_diagnostic",com.huntersandgates.families.sans.clienttest.SansCastClientProbe.diagnostic());
             evidence.put("sans_remote_cue_diagnostic",com.huntersandgates.families.sans.clienttest.SansRemoteCueClientProbe.diagnostic());
             evidence.put("sans_osteoforge_cycle_diagnostic",com.huntersandgates.families.sans.clienttest.OsteoforgeCycleClientProbe.diagnostic());
             evidence.put("field_render_diagnostic",Map.of("source",captureSource==null?"":captureSource,

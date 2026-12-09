@@ -127,6 +127,254 @@ rendered retirement/boss evidence, and the complete original municipal journey.
 The two earlier published-source journeys both failed before first extraction;
 their stock, wages, furnace, refill and paid-service observations remain failed.
 
+## Subsequent hosted retirement-candidate results
+
+Published candidate `5d7c931611e5ded6e2b8994734e0173b23a36f50` has tree
+`7114e9a2a554216a1b732cf77ece42a2de99d09d`, identical to local `7817b231` and
+the original PR merge `48c460c43953b8310e3204280051fc28647a5d97`.
+Its complete Society-absent run passed all 699 cases, with exact source-derived
+name multiplicities, no failures/errors/skips, and preparation/native exits zero.
+The original artifact digest is
+`e2712fd8ee420667753639e475b4af97a5a28abdb8f8a877b81ba42d152bb18b`.
+
+The same candidate's complete Society-present run also passed all 1,287 cases,
+including the original Arsenal and paid-training controls, with no missing,
+extra, failed, errored or skipped cases. Independent replay matched the full
+published-source inventories, canonical launch arguments and 15/14 runtime pins
+for the present/absent profiles. The original present ZIP digest is
+`0acec53523f5d393607152888a4cca91ac9630c3b88aadb0452746da0a7c95e1`.
+Both results belong to [the complete native workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48385594212).
+
+The [ordinary municipal restart](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48385594314)
+passed three genuine dedicated JVMs: partial burn saved at tick 320, exhausted
+save at 1,722 and exhausted reopen at 1,942. Original cargo was delivered once;
+24 stone, two charcoal, four finite clean settlements and 45 same-cycle wages
+were verified. All 3,056 recorded source files match published Git blobs.
+The original ZIP digest is
+`615bcfabcb8ac1aad42f5e750553145ae770d3eb9188de21b40d9d8e74f91a80`.
+This authored component result does not qualify the generated-city journey.
+
+The PR's 1,182-case component run failed only the new asynchronous paid-training
+control. The push run also failed an original laboratory admission. That guard
+rejects the same fixture facility identity while another session is active;
+the retained compound assertion does not identify its exact rejected predicate.
+The original
+training traces show a live, connected owner and loaded room, followed by the
+normal exit teleport and an orphaned-reservation report. Other fixtures in the
+shared `huntersgates_citylife` batch temporarily replace the global Society owner
+and call `CityLifeService.stopped` during cleanup; that call also closes all
+training sessions. The new asynchronous control therefore needs its own native
+batch, as the existing asynchronous residence controls already have. No gameplay
+owner or interrupted-session rule is changed.
+
+The correction changes only that test's batch and explanatory comment. A fresh
+four-case native interaction run passed the original paid-training control and
+all three original laboratory controls. Its actual framework log shows the
+one-case training batch followed by the three-case CityLife batch; exact XML
+contains all four cases once, with no failures/errors/skips and native exit zero.
+The broader local 62-case attempt was killed with exit 137 before final XML; its
+cause is not established, and it remains unqualified. Complete final-source
+hosted validation is still required. Both component workflows skipped authentic
+God acquisition after the earlier native failure, so their later missing-God-
+receipt failures are not independent God-acquisition test results.
+
+The exact-head rendered client also failed before retirement or Eye acceptance.
+Its actual receipt timed out at the Soul Slam caster-motion framebuffer after
+3,002 checks and 314 screenshots. Launcher success did not qualify that failed
+fixture. The original ZIP digest is
+`930a94c040bd11fff56fbe6da51533040a26cc3945e28fd3e2f37b116739eab9`.
+That failure and its original frame/capture observations remain separate from
+any later readiness correction or passing rendered run.
+
+The caster probe now observes genuine server and client action readiness after
+switching the original player's native render mode, inside the same existing
+bounded synchronization step. The preceding gallery readiness check ran before
+that switch, while both native cue boundaries reject busy actors. The correction
+retains the original input, payment, source ownership, motion geometry, PNG and
+expiry assertions. Bounded passive readiness, cue and frame operands are included
+in the result; completed samples release their original server/player references.
+The failed artifact does not establish which cue boundary rejected Soul Slam,
+or prove that this setup gap was its sole cause. A fresh complete rendered run is
+required; no timeout or passing requirement has been relaxed.
+
+The exact-head generated municipal client failed at tick 658, before its first
+extraction witness. The original matching native taxi was at
+`(427.43,119.33,112.78)` while the observer remained on existing ground at
+`(427.5,72,96.5)`. The car was loaded and entity-ticking, about 50 blocks from
+the observer and inside the production 96-block presence band. The observer's
+unchanged local ground search around that elevated car position found no standing
+point and threw before the four-minute physical-work deadline. No original worker
+body, ore depletion, passenger or native road progress was observed. A single
+retained car pose does not establish whether it was descending or persistently
+stuck; boarding and the complete municipal journey remain unverified.
+The original generated-journey ZIP digest is
+`8f6e4de7af06ae827655fb2e260197a10b13aef47c9fafb71ad9566d24670547`.
+
+The equivalent-tree PR journey failed the full original first-extraction deadline
+at 240,035 ms. Its selected original employee remained on a waiting,
+unmaterialized ticket with no observed body or vehicle, while two other original
+operators had materialized taxi trips and moving bodies. The observer remained
+at the first employee's home. No ore, plant work or utility output was observed.
+The PR artifact's actual source is the original merge `48c460c4`, and its ZIP
+digest is `4695823b62b0097251b93e252d74573521b5a3b849859d3ec895081b0b988806`.
+
+The observer correction keeps existing safe ground only when the same authorized
+native vehicle is actually loaded, entity-ticking and inside the original
+96-block visibility band. This guarded wait precedes additional exploration;
+the original ground-search extent, physical-work deadline and work assertions
+remain unchanged. At startup without an assigned plant/repair owner, observation
+prefers an actual visible original operator and retains that choice while visible.
+An assigned original job owner still takes priority. The observer neither creates
+workers nor assigns or completes work. A bounded original-vehicle trajectory and
+one current native-driver diagnostic distinguish future boarding, movement and
+availability failures. Neither correction establishes a successful commute or
+municipal journey until a fresh native/rendered run completes.
+
+The equivalent-tree PR city-runtime prerequisite produced 1,223 cases with three
+failures and no errors/skips. Besides the shared training interruption, the
+hospital presence control completed the exact charcoal delivery but observed only
+1.6504 blocks before the ordinary service retired the now-unassigned remote body.
+The test now samples the same already observed live body before that service call,
+then retains its existing after-service publication sample. The original distance
+greater than two blocks, per-step limit below 2.5, custody, departure and money
+assertions remain unchanged. No production movement changes.
+
+The ordinary medical/retail settlement control timed out with all three banks
+intact but not burning. Its original artifact has no retained inventory operands;
+the cause remains unproven. Bounded initial, seeded and current native furnace
+snapshots now report actual slots, burn/cook state, loading and ticks. Its original
+fuel, stock and 120-tick gameplay budget are unchanged. That failure needs a fresh
+result; diagnostics alone do not resolve it. The original prerequisite failure
+skipped the later city-rendering/rejoin checks. Original ZIP digest:
+`bd15ed361997fcaf59a124c45e6f8c6c50185dd5e76fc658acfc84cceb7608c0`.
+
+A fresh focused native run passed both original hospital-presence and settlement
+cases: two expected cases exactly once, no failures/errors/skips, preparation and
+native exits zero, no timeout. Its 3,523 native source inputs, 5,099 compiled
+inputs, fifteen runtime pins and six launcher files remained unchanged. XML digest:
+`333bde62433beb1f3d209fe06645e5eaccf2e808e8e3e9cbab63bfee74b1f620`.
+The hospital completed departure, preserved cargo and resumed delivery in 145
+native ticks, with 10.8236 blocks observed and maximum step 0.5736. The settlement
+case observed empty original furnaces during this focused run. This does not
+establish the cause of its separate full city-profile failure. The final observer
+and municipal test changes also compiled successfully and passed all 85 selected
+municipal commissioning and complete-journey reader controls on frozen inputs.
+
+The original equivalent-tree PR rendered client reached three required retirement
+frames and passed Soul Slam's original native motion checks, then failed while
+waiting for the actual hostile Hall boss and an unobstructed client. Its failure
+frame shows the native Vessel selection screen. Pinned SLR recovery repeatedly
+opens that screen for a pending eligible native job even inside the original
+live Hall, while the Hall deliberately preserves that eligibility. The original
+hostile renderer was observed, but its required capture/rejoin and Eye acceptance
+were not completed. Original ZIP digest:
+`177cb1af96df4465522e5290c12a2615e006a066c5d28d4ec36f65363403148b`.
+
+The narrowly scoped production guard uses the original native close-state packet
+only while the exact current live Hall session owns that player. It leaves native
+quest ticks, job fields, points and selection/claim validation intact. Actual
+admission requests the native presentation update; ordinary selection can resume
+after actual leave. A fresh native regression passed before-entry open, owned-Hall
+close, foreign-owner open and after-leave open payload checks while preserving
+native resources and earning no certificate or job. XML digest:
+`9e00196431993f768ccb701b333d87bf67b23b64fe7b0a442452eff8e94a43c2`.
+This packet control does not certify rendered client handling. The separate
+pre-entry forced-screen route still requires a usable preparation path; direct
+server admission alone does not prove ordinary player access to the Hall.
+
+After the training-batch and caster-readiness corrections, client and GameTest
+compilation exited zero with all 3,640 source/build inputs unchanged. The 138
+relevant client, family-probe and complete-inventory reader controls passed on
+6,048 unchanged inputs. These are compile/parser results, separate from the
+required actual native and rendered gates for the corrected committed source.
+
+## Corrected continuation awaiting final-source hosted acceptance
+
+The remaining original `5d7c9316` modern-native jobs both completed with the
+exact 1,287-case inventory and one failure. The PR run again lost the asynchronous
+training session to the shared fixture lifecycle. The push run completed its
+original 60-tick paid session, retained the 20-gold fee and recorded one actual
+13.5-damage hit, but ended with 11,000 mana instead of the required 10,560.
+Their original ZIP digests are respectively
+`73fd7c673db0c9173dd6ca5eb178e00a8926603de46234fb437c139f3af93755`
+and `5297d7dd0bf0eb59f7058c7703ce409d500bd4160e6d4abfc7b6e36cced644fa`.
+Both runs passed the original hospital and paid-settlement cases; later
+isolation/absence stages were skipped after the failed full-profile step.
+
+Pinned native `MPRejoinResetProcedure` schedules an actual full mana refill
+twenty server post ticks after login, independently of `mana_refresh`. The
+training fixture's previous readiness condition permitted its paid cast before
+that callback. Readiness now observes strictly more than twenty elapsed native
+server ticks from the original login before declaring the scenario's resources.
+The existing setup bound, 160-tick gameplay budget, 60-tick session, positive
+initial payment and exact final debit assertions remain unchanged. Bounded passive
+MP transitions distinguish any later refill from normal stop. The old artifact
+does not retain the intermediate transitions needed to prove its exact writer.
+
+Independent source review also found that an authored operating fixture could
+reuse a native furnace left at the same test coordinates. Replacing only its
+block state preserves the earlier block entity and live burn time; setting the
+state unlit while that owner is still burning can leave the scene dark. Fresh
+fixture construction now replaces a pre-existing furnace owner before authoring
+its empty equipment. Later repairs within the same scene retain their original
+native owner and custody. A new two-scene control requires actual coal ignition
+in both scenes, the same footprint, distinct native owners and no retained items,
+burn credit or lit state in the newly authored scene. The original paid-service
+case keeps its finite inputs, water/payment assertions and 120-tick budget.
+Missing original NBT prevents attributing the historical city-profile failure to
+this demonstrated fixture hazard with certainty.
+
+The pre-entry native selection trap now has an ordinary player route. An actual
+Soul Warden choice by a naturally eligible, uncertified Sans owner opens existing
+Sans controls for preparation. Missing learned roots and a normal non-Overworld
+dimension do not trap preparation. Temporary presentation ownership is bound to
+the exact player, connection and dimension, and ends on lost eligibility,
+certificate completion, recovery, death, logout or dimension change. Failed menu
+delivery rolls back that ownership. The Progression page's `Vessel selection`
+button and `/hunterjudgment selection` return to the original native choices.
+Actual Hall admission and earned job claims retain their original requirements.
+No job, advancement points, claim, learned root or certificate is awarded by
+preparation.
+
+Three dedicated native controls cover original before/during/foreign/after Hall
+packets; an actual missing-root choice, menu payload, explicit return and real
+same-tick transport throttle; and preparation in the actual Nether followed by
+native dimension-change expiry. The rendered fixture uses actual native mouse
+input, observes ordinary play for more than the native forty-tick reopen interval,
+returns through the production control, and enters the real Hall through `Job
+trial`. Its three added UI captures supplement all four original retirement
+captures and the original hostile boss, leave, restoration and saved-world checks.
+
+The combined production/client build passed 1,069 fresh JUnit cases across 257
+suites, five separate-JVM watchdog controls, support-column checks and 294-holder
+runtime linkage. All 314 relevant evidence-reader controls passed on frozen
+inputs. The subsequent change to native training readiness affects only its
+GameTest setup and is compiled by the canonical focused-native preparation.
+Neither these build/parser results nor a focused native diagnostic substitutes
+for fresh complete native, ordinary restart, rendered retirement/Eye and generated
+municipal journey acceptance against the final published source.
+
+The first six-case native continuation diagnostic retained five passing cases
+and one setup failure: the preparation fixture had already learned all Hall
+roots, contradicting its missing-root premise. Its original native exit remains
+one and XML digest is
+`f8359a0efd479348ccb261126b4999f8c6fd0f772b0fc9d889aa8f719e241f60`.
+The corrected declared setup explicitly forgets Shortcut through the existing
+native skill API and verifies its absence before taking the custody baseline.
+Production behavior and all later selection, payment, claim and certificate
+assertions are unchanged.
+
+The fresh repeat passed all six expected native cases exactly once, with no
+failures, errors, skips, missing or extra cases. Canonical preparation and native
+execution both exited zero; the native run took 39.2 seconds without timeout.
+Independent replay matched all 3,524 native source inputs, 5,105 compiled inputs,
+fifteen runtime pins and six original launcher files. The paid-training readiness
+trace observed fifty actual server ticks since its original login before starting
+the unchanged paid scenario. Final XML digest:
+`acaa620f772b43060d0b5bcf7871cc322c680fe2629c46e83694821fc90d995c`.
+This qualifies the focused controls only. Full final-source hosted and rendered
+acceptance remains outstanding.
+
 ## Recovered source and original results
 
 The starting head for this continuation is `5535dace2dd7193c4ea75bdb6c7bf1658141350b`,

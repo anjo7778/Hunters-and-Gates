@@ -150,6 +150,7 @@ public final class SansControlScreen extends Screen {
         control("Practice job trial",0,4,3,()->send("hunterjudgment practice job",true));
         control("Practice Transcendence",1,4,3,()->send("hunterjudgment practice transcendent",true));
         control("Leave trial",2,4,3,()->send("hunterjudgment leave",true));
+        control("Vessel selection",0,5,1,()->send("hunterjudgment selection",true));
     }
     @Override public void tick(){
         age++;if(minecraft==null||minecraft.player==null||minecraft.level==null||!minecraft.player.getUUID().equals(state.owner())

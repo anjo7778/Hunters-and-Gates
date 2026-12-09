@@ -1,4 +1,16 @@
-# Citylife completion work — December 9, 2026
+# Citylife completion work â€” December 9, 2026
+
+## Physical distribution development checkpoint
+
+This checkout is `review/citylife-distribution-20261209`, based on e78 plus the tested Hunter accounting commit `c19618ef`. The original a8ee diagnostics were independently preserved as `95d59c1d` on `review/citylife-a8ee-diagnostics-20261209`. Main independently has the Hunter recovery and evidence checkpoint `06e0af3d`; its full successor `combined-native-hunter-income-successor-1` is running. Do not change the main checkout during that check. This checkout remains available for further distribution work.
+
+`MunicipalDistributionRoutes` derives finite deterministic routes from exact original same-city LOCAL roads, captured native streets and exact saved facility access spurs. It explicitly holds missing or disconnected access and preserves legitimate annex driveway authority outside scenic-provider chunk bounds. Independent tests check every single route step against original typed same-city owners. `municipal-distribution-routes-unit-3`: 217 selected JVM cases passed, unchanged inputs. Earlier route-unit-1/-2 failed only the new planner because it incorrectly used the scenic chunk box as municipal land authority; original native road/access facts proved the source had valid saved access outside that box.
+
+`MunicipalConduitGeometry` derives separate face-connected native copper/iron channel coordinates below original road grades, with an own-chunk canonical-span index and finite bounds. `municipal-conduit-chunk-index-unit-1`: all 218 selected JVM cases passed, unchanged inputs, including exact full-route/own-chunk union equality across grades and chunk seams, no channel overlap and no foreign/unadmitted route. `MunicipalConduitConstruction` requires exact original road proof and first-generation status, preflights all block entities before writing, changes only its exact own-chunk cells, and restores attempted writes if native mutation throws. `municipal-conduit-construction-compile-1` passed all main/provider/GameTest/client compilation. All three actual native ProtoChunk construction, chest-preservation and post-mutation rollback components passed in both `conduit-and-hunter-income-baseline-2` and `conduit-and-hunter-income-recovery-1` (five cases total with the two Hunter controls). These are authored native components, not a normally generated or operating network or actual disk restart.
+
+Runtime feature activation is absent. Remaining required before physical-network availability: an explicit saved physical-network capability preserving v11/v10 plans, plant/meter interior branches, normal generation hook, bounded persisted physical continuity observations with outage invalidation, original public material/worker repair integration and actual generated/restart qualification. Current v11 source/meter allocation remains a logical network; do not certify these road coordinates alone as supplied power/water. Default fresh generation remains v10. Broader autonomous development, resource supply, reconstruction/freight restart, original visual/transport/performance gates and final exact-source packaging remain open. No push, merge, release, active-pack or user-world change is authorized by this checkpoint.
+
+## Prior checkpoint notes
 
 ## Current checkpoint
 

@@ -278,14 +278,18 @@ public final class RenderedModernTransitJourneys {
         ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" tickets");
         ui.uiAction("filter actual "+ride.name+" departures",a->a.verb().equals("travel_mode")&&a.value().equals(ride.filter));
         if(ride.charter){
+            ui.prepareRow("prepare the actual private aircraft destination before its departure window",
+                    row->row.title().equals("Private flight · country "+ride.destination.countryId()+", city "+ride.destination.cityId()));
             h.nativeWaitFor("wait for a real empty charter aircraft with open doors",()->charterOffer(ride));
-            h.action("refresh actual private aircraft offer",()->h.click("Refresh"));
         }
         h.serverAction("record "+ride.name+" native wallet and existing tickets",p->{
             ride.before=PlayerGuildFunds.balance(p);ride.ticketsBefore=TransportService.state(p.server).trips().stream().map(Trip::id).collect(java.util.stream.Collectors.toSet());
         });
-        ui.uiAction("buy actual "+ride.name+" ticket",a->a.verb().equals(ride.charter?"charter_buy":"ticket")&&a.target().equals(ride.destination.id())
-                &&(ride.charter||a.value().startsWith(ride.filter+":")),reply->ride.ticketReply=reply);
+        if(ride.charter){
+            ui.uiActionOnPreparedPage("buy actual "+ride.name+" ticket",a->a.verb().equals("charter_buy")
+                    &&a.target().equals(ride.destination.id()),reply->ride.ticketReply=reply);
+        }else ui.uiAction("buy actual "+ride.name+" ticket",a->a.verb().equals("ticket")&&a.target().equals(ride.destination.id())
+                &&a.value().startsWith(ride.filter+":"),reply->ride.ticketReply=reply);
         h.serverAction("verify one paid "+ride.name+" ticket",p->{
             var state=TransportService.state(p.server);var actor=new Actor(ActorKind.PLAYER,p.getUUID());
             var created=state.trips().stream().filter(t->!ride.ticketsBefore.contains(t.id())).toList();
@@ -1195,8 +1199,16 @@ public final class RenderedModernTransitJourneys {
                         ride.charterOfferSamples,ride.charterOfferCount,(observedAt-leg.nativeAirWaitStartedAt)/1_000_000L,
                         leg.nativeReading.serverTick(),leg.nativeReading.nativeMillis(),offer.available(),offer.message(),offer.aircraft(),offer.route());
             }
-            if(offer.available()){ride.charterAircraft=offer.aircraft();return true;}
+            if(offer.available()&&ui.preparedActionReady(action->action.verb().equals("charter_buy")
+                    &&action.target().equals(ride.destination.id())&&action.value().startsWith(offer.aircraft()+":"))){
+                ride.charterAircraft=offer.aircraft();return true;
+            }
         }
+        // Refresh the real prepared menu during the existing wait, rather than
+        // begin a new UI round trip only after the short native door window opens.
+        // The original visible-button purchase, fare, exact aircraft and all
+        // authoritative server/client open-door predicates remain mandatory.
+        ui.refreshPreparedPage();
         if(ride.charterOfferPending==null) {
             var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,"Charter availability lost its actual native player/server");
             UUID playerId=mc.player.getUUID();

@@ -578,6 +578,38 @@ public final class RenderedModernRoadJourneys {
     void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
         h.waitFor(description,new NativeActionSearch(description,wanted,received));
     }
+    /** Page the real unavailable destination before its short native offer opens. */
+    void prepareRow(String description,Predicate<CityTerminalNetwork.Row> wanted){
+        h.waitFor(description,new BooleanSupplier(){
+            CityTerminalNetwork.Snapshot pending;boolean reset=true;int pages;
+            public boolean getAsBoolean(){
+                require(mc.screen instanceof CityTerminalScreen,"Native terminal closed during "+description);
+                var screen=(CityTerminalScreen)mc.screen;var snapshot=screen.snapshot();
+                if(pending!=null){if(snapshot==pending)return false;pending=null;}
+                if(!terminalReady()||System.nanoTime()<nextUiClick)return false;
+                if(reset&&snapshot.offset()>0){pending=snapshot;clickButton(button(screen,"Previous"));return false;}reset=false;
+                // The original screen draws this many rows from its five-row reply.
+                int visible=Math.max(1,(Math.min(600,screen.height-20)-144)/76);
+                if(snapshot.rows().stream().limit(visible).anyMatch(wanted))return true;
+                var next=button(screen,"Next");require(next.active,"No visible native destination for "+description);
+                require(++pages<=256,"Native terminal row search exceeded its page budget");
+                pending=snapshot;clickButton(next);return false;
+            }
+        });
+    }
+    void uiActionOnPreparedPage(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
+        var search=new NativeActionSearch(description,wanted,received);search.reset=false;
+        h.waitFor(description,search);
+    }
+    boolean preparedActionReady(Predicate<CityTerminalNetwork.Action> wanted){
+        if(!terminalReady())return false;
+        var screen=(CityTerminalScreen)mc.screen;
+        int actions=buttons(screen).size()-CityTerminalNetwork.Section.values().length-4;
+        return screen.snapshot().rows().stream().flatMap(row->row.actions().stream()).limit(actions).anyMatch(wanted);
+    }
+    void refreshPreparedPage(){
+        if(terminalReady()&&System.nanoTime()>=nextUiClick)clickButton(button((CityTerminalScreen)mc.screen,"Refresh"));
+    }
     /** Pages the real widgets and clicks the exact bound action, including duplicate visible labels. */
     private final class NativeActionSearch implements BooleanSupplier {
         final String description;final Predicate<CityTerminalNetwork.Action> wanted;

@@ -1560,6 +1560,7 @@ public final class NativeSocietyCommerceGameTests {
             observeVisionWallet(f,buyer,wallet,"after_paid_equipment");
             var lamp=new BlockPos(3,3,3);
             helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.GLOWSTONE);
+            completeNativeVisionLighting(helper,lamp);
             var night=net.minecraft.world.effect.MobEffects.NIGHT_VISION;
             helper.startSequence().thenIdle(25).thenExecute(()->{
                 try{
@@ -1573,6 +1574,7 @@ public final class NativeSocietyCommerceGameTests {
                     observeVisionWallet(f,buyer,wallet,"after_bright_control");
                     hunter.setNoAi(true);
                     helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.AIR);
+                    completeNativeVisionLighting(helper,lamp);
                 }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
             }).thenIdle(25).thenExecute(()->{
                 try{
@@ -1650,6 +1652,18 @@ public final class NativeSocietyCommerceGameTests {
                 }finally{cleanup.run();}
             }).thenSucceed();
         }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
+    }
+
+    private static void completeNativeVisionLighting(GameTestHelper helper,BlockPos lamp){
+        // GameTest's accelerated game ticks do not await the separate native
+        // lighting mailbox. Finish its actual queued work, preserving the
+        // original bright/dark levels, observation intervals and game deadline.
+        var level=helper.getLevel();
+        var position=helper.absolutePos(lamp);
+        var lighting=level.getChunkSource().getLightEngine();
+        var ready=lighting.waitForPendingTasks(Math.floorDiv(position.getX(),16),Math.floorDiv(position.getZ(),16));
+        level.getServer().managedBlock(()->{lighting.tryScheduleUpdate();return ready.isDone();});
+        ready.join();
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=100)

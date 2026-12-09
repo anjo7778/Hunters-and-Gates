@@ -61,6 +61,7 @@ public final class FoodRuntime {
     private static final Map<UUID,Lease> LEASES=new HashMap<>();
     private static final Map<MinecraftServer,Integer> BUILD_CURSOR=new WeakHashMap<>();
     private static final Map<MinecraftServer,Integer> ACTOR_CURSOR=new WeakHashMap<>();
+    private static final Map<MinecraftServer,Integer> COURIER_CURSOR=new WeakHashMap<>();
     private static final Map<MinecraftServer,Map<String,NativeCropCatalog.CropSource>> CROPS=new WeakHashMap<>();
     private static final TagKey<net.minecraft.world.entity.EntityType<?>> EDIBLE_MONSTERS=TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"edible_monsters"));
@@ -110,7 +111,7 @@ public final class FoodRuntime {
     @SubscribeEvent public static void stop(ServerStoppedEvent event){
         if(ACTIVE.containsKey(event.getServer()))FoodCollectionTeams.clear(ACTIVE.get(event.getServer()));
         FoodCityDistricts.clear(event.getServer());
-        ACTIVE.remove(event.getServer());BUILD_CURSOR.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
+        ACTIVE.remove(event.getServer());BUILD_CURSOR.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());COURIER_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
         if(ModList.get().isLoaded("hunter_society"))NativeCitySupplyScheduler.clear(event.getServer());
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
@@ -250,9 +251,48 @@ public final class FoodRuntime {
             else if(employee!=null&&employee.onDuty())target=site.workStation(role);
             // A courier with cargo is moved only by its shipment's route, never by its old work schedule.
             boolean carrying=saved.economy.shipments().stream().anyMatch(s->s.courier().equals(c.id()));
-            if(!carrying&&!FoodCollectionTeams.busy(saved,c.id()))moveWorkerToStation(saved,level,c.id(),employee,site,target);
+            if(!carrying&&!FoodCollectionTeams.busy(saved,c.id())&&!availableCourier(c,employee))moveWorkerToStation(saved,level,c.id(),employee,site,target);
         }
         ACTOR_CURSOR.put(server,cursor);
+        continueAvailableCouriers(server,saved);
+    }
+    private static boolean availableCourier(FoodEconomy.CitizenView citizen,FoodEconomy.WorkerView worker){
+        return citizen!=null&&citizen.available()&&worker!=null&&worker.onDuty()
+                &&worker.role()==FoodEconomy.WorkerRole.DRIVER
+                &&citizen.activity()!=FoodEconomy.Activity.DELIVERING
+                &&citizen.activity()!=FoodEconomy.Activity.DINING&&citizen.activity()!=FoodEconomy.Activity.SHOPPING
+                &&(citizen.targetBusiness()==null||worker.businessId().equals(citizen.targetBusiness()));
+    }
+    private record AvailableCourier(ServerLevel level,FoodEconomy.WorkerView worker,FoodDistrictPlan.Site site){}
+    /** View creation rotates separately from continuation of an existing paid
+     * driver's route. Native navigation still owns every step and final arrival;
+     * no absent body is created here and no cargo, clock or account is changed. */
+    private static void continueAvailableCouriers(MinecraftServer server,FoodSavedData saved){
+        var occupied=saved.economy.shipments().stream().map(FoodEconomy.ShipmentView::courier).collect(java.util.stream.Collectors.toSet());
+        var candidates=new ArrayList<AvailableCourier>();
+        for(var business:saved.economy.businesses()){
+            var level=level(server,business.position().dimension());if(level==null)continue;
+            FoodDistrictPlan.Site site=null;
+            for(var worker:business.workers()){
+                if(worker.role()!=FoodEconomy.WorkerRole.DRIVER||!worker.onDuty()||occupied.contains(worker.id())
+                        ||!availableCourier(saved.economy.citizen(worker.id()),worker)||FoodCollectionTeams.busy(saved,worker.id()))continue;
+                var actor=FoodWorldActors.loaded(level,worker.id());
+                if(actor==null||!actor.isAlive()||actor.isNoAi()||actor.isPassenger()
+                        ||!business.id().equals(FoodWorldActors.businessId(actor))||!"DRIVER".equals(FoodWorldActors.role(actor)))continue;
+                if(site==null)site=site(saved,business.id());if(site==null)continue;
+                if(actor.distanceToSqr(Vec3.atBottomCenterOf(site.loadingDock()))<=FoodWorldActors.CITY_ARRIVAL_RADIUS*FoodWorldActors.CITY_ARRIVAL_RADIUS
+                        &&actor.getNavigation().isDone()
+                        &&actor.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).isEmpty())continue;
+                candidates.add(new AvailableCourier(level,worker,site));
+            }
+        }
+        if(candidates.isEmpty())return;
+        int start=Math.floorMod(COURIER_CURSOR.getOrDefault(server,0),candidates.size()),limit=Math.min(12,candidates.size());
+        for(int i=0;i<limit;i++){
+            var courier=candidates.get((start+i)%candidates.size());
+            moveWorkerToStation(saved,courier.level(),courier.worker().id(),courier.worker(),courier.site(),courier.site().loadingDock());
+        }
+        COURIER_CURSOR.put(server,(start+limit)%candidates.size());
     }
     public static final class NativeGate implements FoodEconomy.WorkGate {
         private final MinecraftServer server;private final FoodSavedData saved;

@@ -47,7 +47,7 @@ public final class FoodRuntimeGameTests {
                 // The entire callback is synchronous on the server thread.
                 // Restore controller caches even when a linkage error fails
                 // tick or stop; no world owner file is written by this case.
-                for(String fieldName:java.util.List.of("ACTIVE","ACTOR_CURSOR","CROPS","LEASES")){
+                for(String fieldName:java.util.List.of("ACTIVE","ACTOR_CURSOR","COURIER_CURSOR","CROPS","LEASES")){
                     var field=FoodRuntime.class.getDeclaredField(fieldName);field.setAccessible(true);
                     @SuppressWarnings("unchecked") var map=(Map<Object,Object>)field.get(null);
                     if(fieldName.equals("LEASES")){

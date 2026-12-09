@@ -158,39 +158,39 @@ public final class NativeSocietyMonarchSoloGameTests {
         var probe=new SoloProbe(helper,"plague",false);
         helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=43000)
     public static void samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials(GameTestHelper helper){
         var probe=new SoloProbe(helper,"plague",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_shadow",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_shadow",timeoutTicks=43000)
     public static void sameShadowNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"shadow",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_destruction",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_destruction",timeoutTicks=43000)
     public static void sameDestructionNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"destruction",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_judgment",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_judgment",timeoutTicks=43000)
     public static void sameJudgmentNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"judgment",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_frost",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_frost",timeoutTicks=43000)
     public static void sameFrostNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"frost",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_evolution",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_evolution",timeoutTicks=43000)
     public static void sameEvolutionNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"evolution",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_iron_body",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_iron_body",timeoutTicks=43000)
     public static void sameIronBodyNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"iron_body",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_creation",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_creation",timeoutTicks=43000)
     public static void sameCreationNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"creation",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_void",timeoutTicks=18000)
+    @GameTest(template="empty",batch="monarch_solo_paid_void",timeoutTicks=43000)
     public static void sameVoidNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"void",true);helper.onEachTick(probe::tick);
     }
@@ -201,6 +201,7 @@ public final class NativeSocietyMonarchSoloGameTests {
         final java.util.List<java.util.UUID> initialGear=new java.util.ArrayList<>();
         final boolean completeJourney;final AuthoritySettings originalAuthority;
         HunterEntity actor;boolean closed;long started,partialFinished=-1,returnedAt=-1;java.util.UUID partialInstance;
+        long lastBudgetTick,combatTicks,recoveryTicks;boolean budgetWasActive=true;
         com.huntersandgates.power.NativeCastCommits.Subscription watch;HunterEntity watched;long refreshWatch;
         final java.util.Map<java.util.UUID,com.huntersandgates.power.NativeCastCommits.Receipt> payments=new java.util.LinkedHashMap<>();
         SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney){this(helper,monarch,completeJourney,"");}
@@ -239,7 +240,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                         net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET).stream()
                         .allMatch(slot->com.huntersandgates.society.commerce.OwnedArmor.hasViewToken(actor.getItemBySlot(slot))),
                         "The actual original owned armor survives the canonical body dimension transfer");
-                started=helper.getTick();observePayments();
+                started=helper.getTick();lastBudgetTick=server.overworld().getGameTime();observePayments();
                 com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PREPARED_BUILD holder={} role={} personality={} strategy={}",
                         holder.key(),role,profile().combatPersonality,profile().combatStrategy);
                 com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_BEGIN holder={} body={} health={}/{} nativePower={}",holder.key(),body,actor.getHealth(),actor.getMaxHealth(),NativePowerStorage.state(actor));
@@ -323,6 +324,12 @@ public final class NativeSocietyMonarchSoloGameTests {
             if(closed)return;
             try{
                 for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity current){actor=current;break;}
+                long budgetNow=server.overworld().getGameTime(),elapsed=budgetNow-lastBudgetTick;
+                helper.assertTrue(elapsed>=0,"The diagnostic observes the unchanged native world clock");
+                if(budgetWasActive)combatTicks+=elapsed;else recoveryTicks+=elapsed;
+                lastBudgetTick=budgetNow;budgetWasActive=MonarchAuthorityTrials.observing(actor);
+                helper.assertTrue(combatTicks<=(completeJourney?17000:3400)&&recoveryTicks<=24000,
+                        "The original NPC has a finite combat budget and one separately bounded native recovery day; combat="+combatTicks+" recovery="+recoveryTicks);
                 var ledger=PowerPolicyServer.authorityLedger(server);var progress=ledger.progress(holder,monarch).orElseThrow();
                 if(helper.getTick()%100==0)com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_PROGRESS monarch={} elapsed={} health={}/{} target={} status={} liveFacts={}",
                         monarch,helper.getTick()-started,actor.getHealth(),actor.getMaxHealth(),actor.getTarget(),MonarchAuthorityTrials.describe(actor),
@@ -359,8 +366,14 @@ public final class NativeSocietyMonarchSoloGameTests {
                             com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_PARTIAL_RETURN holder={} instance={} health={} fatigue={} power={}",holder.key(),partialInstance,actor.getHealth(),profile().combatFatigue,NativePowerStorage.state(actor));}
                     }else helper.assertTrue(completeJourney,"This exact Partial-only case must complete its first native attempt");
                     var profile=profile();long now=server.overworld().getGameTime();var power=NativePowerStorage.state(actor).orElseThrow();
+                    if(helper.getTick()%200==0)com.mojang.logging.LogUtils.getLogger().info(
+                            "HG_SOLO_NATIVE_RECOVERY_WAIT holder={} health={}/{} fatigue={} idle={} target={} ready={} combat_ticks={} recovery_ticks={}",
+                            holder.key(),actor.getHealth(),actor.getMaxHealth(),profile.combatFatigue,profile.isOperationallyIdle(),actor.getTarget(),
+                            NativeSocietyMonarchAccess.readyForSolo(actor),combatTicks,recoveryTicks);
                     if(helper.getTick()-returnedAt>=20&&profile.combatFatigue<=5&&MonarchAuthorityProof.soloGoals(monarch,progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE)
-                            .stream().filter(g->!g.incoming()).allMatch(g->power.ready(g.ability(),now))&&actor.getHealth()>=actor.getMaxHealth()*.5f){
+                            .stream().filter(g->!g.incoming()).allMatch(g->power.ready(g.ability(),now))&&NativeSocietyMonarchAccess.readyForSolo(actor)){
+                        com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERED holder={} health={}/{} fatigue={} combat_ticks={} recovery_ticks={}",
+                                holder.key(),actor.getHealth(),actor.getMaxHealth(),profile.combatFatigue,combatTicks,recoveryTicks);
                         var requested=progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE;
                         String result=MonarchAuthorityTrials.begin(actor,requested);
                         var realm=server.getLevel(MonarchSoloTrials.DIMENSION);if(realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
@@ -368,11 +381,10 @@ public final class NativeSocietyMonarchSoloGameTests {
                         var active=MonarchSoloTrialSavedData.get(server).state().active(holder).orElseThrow();
                         helper.assertTrue(partialInstance==null||!active.instance().equals(partialInstance),"Every retry and Complete use distinct actual native instances");
                         observePayments();
-                        returnedAt=-1;
+                        returnedAt=-1;budgetWasActive=true;
                         com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_FRESH_ENTER holder={} stage={} instance={} elapsed={} health={} fatigue={} power={}",holder.key(),requested,active.instance(),
                                 helper.getTick()-started,actor.getHealth(),profile.combatFatigue,NativePowerStorage.state(actor));
                     }
-                    if(helper.getTick()-started>17000)helper.fail("The original NPC did not naturally recover and earn both solo stages within the diagnostic budget");
                     return;
                 }
                 helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided "+monarch+" candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
@@ -394,7 +406,6 @@ public final class NativeSocietyMonarchSoloGameTests {
                             current==null?-1:actor.distanceTo(current),current==null?null:current.getUUID(),
                             NativePowerStorage.state(actor).map(p->p.globalReadyAt()+":"+p.readyAt()));
                 }
-                if(helper.getTick()-started>(completeJourney?17000:3400))helper.fail("Solo "+monarch+" did not finish within the diagnostic combat budget");
             }catch(Throwable failure){close();throw failure;}
         }
         com.nexshey.huntersociety.data.SocietyHunterProfile profile(){

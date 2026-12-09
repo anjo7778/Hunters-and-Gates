@@ -250,8 +250,11 @@ public final class NativeSocietyPowerBridge {
         if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter))return false;
         var plan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         var id=plan.preferredAbility().orElse("");
-        if(!java.util.Set.of("adaptation_1",MonarchTechniques.IRON_REBUKE,MonarchTechniques.JUDGMENT_MANIFESTATION).contains(id))return false;
         var ability=PowerCatalog.get().abilities().get(id);
+        if(ability==null||!java.util.Set.of("adaptation_1",MonarchTechniques.IRON_REBUKE,MonarchTechniques.JUDGMENT_MANIFESTATION).contains(id)
+                &&ability.steps().stream().noneMatch(step->step.type()==PowerCatalog.Operator.BARRIER
+                    ||step.type()==PowerCatalog.Operator.AUTOMATIC_DEFENSE
+                    ||step.type()==PowerCatalog.Operator.TRANSFORMATION&&step.number("armor",0)>0))return false;
         // Original native defense remains the fallback on any declined gate.
         // The actual paid source must still absorb/intercept harm to earn proof.
         return ability!=null&&canUseAbility(hunter,ability)&&allowsAuthorityBudget(hunter,ability,plan)&&tryCast(hunter,ability);

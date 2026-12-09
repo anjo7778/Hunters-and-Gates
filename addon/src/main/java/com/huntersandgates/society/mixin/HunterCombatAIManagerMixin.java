@@ -55,8 +55,23 @@ public abstract class HunterCombatAIManagerMixin {
         // Use the donor's actual profile/rank/injury-adjusted cost. No copied
         // formula, resource debit, cooldown rewrite or successful native action
         // is manufactured when an optional offensive skill would break reserve.
-        if (!NativeSocietyPowerBridge.allowsNativeSkill(hunter, skill, finalFatigueCost(profile, skill))) return false;
-        return original.call(level, hunter, target, profile, team, skill, accuracy);
+        if (!NativeSocietyPowerBridge.allowsNativeSkill(hunter, skill, finalFatigueCost(profile, skill))) {
+            if(com.huntersandgates.monarch.MonarchSoloTrials.active(hunter))selected.set(false);
+            return false;
+        }
+        var tag=hunter.getPersistentData();
+        int fatigue=tag.getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE),profileFatigue=profile.combatFatigue;
+        long ready=tag.getLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY);
+        String previous=tag.getString(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_LAST_SKILL);
+        boolean used=original.call(level, hunter, target, profile, team, skill, accuracy);
+        // A declined, unspent native choice leaves this existing action window unused.
+        // Successful support and every observed native payment/deadline change retain priority.
+        if(!used&&com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)
+                &&fatigue==tag.getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE)
+                &&profileFatigue==profile.combatFatigue
+                &&ready==tag.getLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY)
+                &&previous.equals(tag.getString(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_LAST_SKILL)))selected.set(false);
+        return used;
     }
 
     @Inject(method = "tickEntity(Lnet/solocraft/entity/HunterEntity;)V", at = @At("RETURN"))

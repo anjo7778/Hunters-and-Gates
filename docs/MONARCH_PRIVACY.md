@@ -4,7 +4,7 @@ All nine supported Monarch identities are concealed by default, for players and 
 
 ## Player controls
 
-Use **Power Settings → Mastery → Your Monarch identity** and choose **Conceal**, **Reveal**, or **Status**. The server confirms the result in chat. These personal controls do not require permission to edit world settings.
+Use **Power Settings → NPC mastery → Your Monarch identity** and choose **Conceal**, **Reveal**, or **Status**. The server confirms the result in chat. These personal controls do not require permission to edit world settings.
 
 Commands provide the same controls:
 
@@ -43,4 +43,4 @@ At `f18cbac`, the focused native suite passes all six exact cases: the nine-play
 
 At `28c5054`, all 1,264 JVM tests in 279 suites and client-test compilation pass. All 119 selected native Monarch integration cases pass in three exact batches. At `8467291`, all 633 Society-absent native cases pass in a fresh disposable world after the isolated Iron test fixture received scoped tickets and its own test clock. The prior two 632/633 failures remain retained. Independent inspection of the actual disclosure save retained 87 entries covering all nine identities; this is a disk-save observation, not a process-restart claim.
 
-The intended personal Authority trials are solo, with appropriate owned summons allowed. Earlier party-assisted Plague awards are historical evidence of the older battlefield route, not acceptance of the intended solo progression. Native private entry, original player/NPC body ownership, safe abandonment return, saved NPC presence reservation and copied-tag rejection pass three exact cases at `d20e9e6`. The first actual unaided Plague run at `19506d7` ended early without an award; its interruption is being traced. Solo terminal earning, restart recovery, client rendering and full Monarch completion remain under development.
+Personal Authority trials are solo, with genuine owned summons allowed. See the [current personal-trial guide](MONARCH_SOLO_TRIALS.md) for entry, isolation, original equipment and return recovery. The actual client gallery run `finish-monarch-privacy-client-2` exercises Reveal and Conceal through the rendered settings controls and observes the server's saved disclosure state, with Authority unchanged. It passes 379 focused checks and retains 34 captures; this is a focused gallery result at its recorded source and diff, not complete client acceptance. Overall Monarch development remains active pending final-source checks.

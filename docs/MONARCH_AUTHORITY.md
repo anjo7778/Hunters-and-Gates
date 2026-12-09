@@ -1,6 +1,6 @@
 # Earned Monarch Authority
 
-**Current user direction:** personal advancement trials are solo. The historical party-based battlefield route below is superseded for new entry; its diagnostic awards are not solo acceptance. New candidates use `/huntermonarch authority begin partial|complete` from safe Overworld ground to enter their own private native trial. Player and NPC entry, isolation and abandonment return pass focused native cases; actual solo stage earning and full combat qualification remain open. [Monarch identity privacy](MONARCH_PRIVACY.md) is implemented separately, with private-by-default player/NPC disclosure controls. Overall Monarch completion remains open.
+**Current user direction:** personal advancement trials are solo. Use the [current personal-trial guide](MONARCH_SOLO_TRIALS.md) and [identity privacy controls](MONARCH_PRIVACY.md). The party-based routes and dated diagnostics retained below are historical, superseded for new trial entry, and do not establish solo acceptance. Overall development remains active until the final native and regression gates pass.
 
 The latest native NPC development status is recorded in
 [the active completion record](verification/monarch-authority-20261208/monarch-completion/README.md).

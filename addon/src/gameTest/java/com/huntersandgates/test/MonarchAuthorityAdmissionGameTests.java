@@ -159,15 +159,18 @@ public final class MonarchAuthorityAdmissionGameTests {
         final GameTestHelper helper;
         final FamilyTestFixture fixture;
         final PowerPolicy original;
+        final String primaryFamily;
         MonarchQualificationFixture.Scope qualification;
-        Scene(GameTestHelper helper) {
+        Scene(GameTestHelper helper) {this(helper,IDENTITY);}
+        Scene(GameTestHelper helper,String identity) {
+            primaryFamily=com.huntersandgates.monarch.MonarchRoster.byId(identity).orElseThrow().familyId();
             this.helper = helper; original = PowerPolicyServer.policy(helper.getLevel().getServer());
             fixture = FamilyTestFixture.opposing(helper);
             try {
                 fixture.observeNativePresences();
-                PowerProfiles.assignForTest(fixture.player, PowerFamily.fromId("adaptation").orElseThrow());
+                PowerProfiles.assignForTest(fixture.player, PowerFamily.fromId(primaryFamily).orElseThrow());
                 earned(PowerMastery.MASTER);
-                qualification = MonarchQualificationFixture.prepare(fixture.player, MonarchTechniques.EVOLUTION_MANIFESTATION);
+                qualification = MonarchQualificationFixture.prepare(fixture.player, "monarch_"+(identity.equals("iron_body")?"iron":identity)+"_manifestation");
                 var server = fixture.player.server;
                 var configured = PowerPolicyServer.policy(server).withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 0));
                 PowerPolicyServer.update(server, PowerPolicyServer.revision(server), configured);
@@ -177,9 +180,9 @@ public final class MonarchAuthorityAdmissionGameTests {
         }
         PowerHolder holder() { return PowerHolder.player(fixture.player.getUUID()); }
         void earned(PowerMastery stage) {
-            var before = PowerProgression.get(fixture.player).orElseThrow(); var family = before.families().get("adaptation");
+            var before = PowerProgression.get(fixture.player).orElseThrow(); var family = before.families().get(primaryFamily);
             helper.assertTrue(PowerProgression.updatePlayer(fixture.player, before.revision(),
-                            before.progress("adaptation", family.preserveLegacy(stage, family.legacyAbilities()))),
+                            before.progress(primaryFamily, family.preserveLegacy(stage, family.legacyAbilities()))),
                     "Earned mastery is explicit disposable prerequisite setup, never claimed as natural progression");
         }
         void transcendent() { earned(PowerMastery.TRANSCENDENT); }

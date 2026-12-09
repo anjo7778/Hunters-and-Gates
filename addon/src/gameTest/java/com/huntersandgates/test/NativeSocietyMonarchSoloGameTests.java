@@ -291,6 +291,8 @@ public final class NativeSocietyMonarchSoloGameTests {
                     return;
                 }
                 helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided "+monarch+" candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
+                if(java.util.Set.of("creation","evolution").contains(monarch)&&(helper.getTick()-started)%100==0)
+                    com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_CAST_READINESS monarch={} elapsed={} {}",monarch,helper.getTick()-started,readiness());
                 if(monarch.equals("void")&&(helper.getTick()-started)%20==0){
                     var tag=actor.getPersistentData();var current=actor.getTarget();
                     com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_VOID_INPUTS elapsed={} health={} fatigue={} intent={} until={} now={} nativeReady={} targetDistance={} target={} power={}",
@@ -322,6 +324,24 @@ public final class NativeSocietyMonarchSoloGameTests {
                 com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_PAYMENT holder={} body={} event={} ability={} paid={} tick={} world={} session={} fingerprint={}",
                         holder.key(),body,receipt.eventId(),receipt.abilityId(),receipt.paidAmount(),receipt.tick(),receipt.world().location(),receipt.castSession(),receipt.catalogueFingerprint());
             }).orElseThrow();refreshWatch=now+100;
+        }
+        String readiness(){
+            var plan=MonarchAuthorityTrials.npcCastPlan(actor);String id=plan.preferredAbility().orElse("");
+            var a=com.huntersandgates.platform.PowerCatalog.get().abilities().get(id);if(a==null)return "preferred="+id+" plan="+plan;
+            try{
+                var bridge=com.huntersandgates.society.NativeSocietyPowerBridge.class;
+                var useful=bridge.getDeclaredMethod("useful",HunterEntity.class,com.huntersandgates.platform.PowerCatalog.Ability.class);useful.setAccessible(true);
+                var budget=bridge.getDeclaredMethod("allowsAuthorityBudget",HunterEntity.class,com.huntersandgates.platform.PowerCatalog.Ability.class,MonarchAuthorityProof.NpcCastPlan.class);budget.setAccessible(true);
+                var state=NativePowerStorage.state(actor).orElseThrow();var target=actor.getTarget();var tag=actor.getPersistentData();
+                return "preferred="+id+" owned="+com.huntersandgates.society.NativeSocietyPowerBridge.canUseAbility(actor,a)
+                        +" ready="+state.ready(id,server.overworld().getGameTime())+" budget="+budget.invoke(null,actor,a,plan)
+                        +" useful="+(target!=null&&target.isAlive()?useful.invoke(null,actor,a):false)
+                        +" fatigue="+profile().combatFatigue+" physicalFatigue="+tag.getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE)
+                        +" nativeReady="+tag.getLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY)
+                        +" local="+actor.level().getGameTime()+" world="+server.overworld().getGameTime()+" power="+state.globalReadyAt()+":"+state.readyAt()
+                        +" active="+com.huntersandgates.platform.PowerRuntime.activeCount(actor)+":"+com.huntersandgates.platform.PowerOperations.activeCount(actor)
+                        +" last="+tag.getString(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_LAST_SKILL)+" target="+target+" plan="+plan;
+            }catch(ReflectiveOperationException error){throw new AssertionError("Cannot observe the existing native cast gates",error);}
         }
         void assertPayments(AuthorityLedger.Attempt attempt){
             for(var fact:attempt.facts().values())if(fact.nativeCast()!=null){

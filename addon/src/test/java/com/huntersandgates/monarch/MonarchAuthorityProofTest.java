@@ -403,6 +403,41 @@ final class MonarchAuthorityProofTest {
         for (int bad : new int[]{-1, 101, Integer.MAX_VALUE}) assertFalse(plan.allowsPreferredCast(bad,21,21));
     }
 
+    @Test void completeBudgetIncludesLaterPaymentsAcrossTheSameDomainSpreadObservation(){
+        var attempt=header(NPC,"plague",Stage.COMPLETE,random(),100);
+        var plan=MonarchAuthorityProof.npcCastPlan(attempt);
+        assertEquals(List.of(MonarchTechniques.PLAGUE_DOMAIN,MonarchTechniques.PLAGUE_BROOD,
+                MonarchTechniques.PLAGUE_MANIFESTATION),plan.sequenceAbilities());
+        assertTrue(plan.followUpAbility().isEmpty(),"The spread observation cannot invent another Domain payment");
+        assertFalse(plan.allowsPreferredCast(38,21,42),"Paying Domain must leave both later independent payments fundable");
+        assertTrue(plan.allowsPreferredCast(37,21,42));
+        assertFalse(plan.allowsOptionalCast("unrelated_offense",false,30,12,63));
+        assertTrue(plan.allowsOptionalCast("emergency_heal",true,99,21,63));
+        assertEquals(1,attempt.facts().size(),"Budgeting never writes an observation or payment");
+    }
+    @Test void waitingForPaidDomainSpreadReservesFutureCostsWithoutCastingThemEarly(){
+        var full=objectives(NPC,"plague",Stage.COMPLETE,random(),100);var waiting=full;
+        for(int i=3;i>=1;i--){
+            var outcome=goalFact(full,i);waiting=without(waiting,outcome.event());
+            if(i!=1)waiting=without(waiting,MonarchAuthorityProof.paymentEvent(outcome.nativeCast()));
+        }
+        var facts=waiting.facts();var plan=MonarchAuthorityProof.npcCastPlan(waiting);
+        assertTrue(plan.preferredAbility().isEmpty());
+        assertEquals(MonarchTechniques.PLAGUE_BROOD,plan.budgetAbility().orElseThrow());
+        assertEquals(List.of(MonarchTechniques.PLAGUE_BROOD,MonarchTechniques.PLAGUE_MANIFESTATION),plan.sequenceAbilities());
+        assertFalse(plan.allowsOptionalCast(MonarchTechniques.PLAGUE_BROOD,false));
+        assertFalse(plan.allowsOptionalCast(MonarchTechniques.PLAGUE_MANIFESTATION,false));
+        assertFalse(plan.allowsNativeOffense(50,12,42));
+        assertTrue(plan.allowsOptionalCast("emergency_guard",true));
+        assertEquals(facts,waiting.facts());assertFalse(MonarchAuthorityProof.readyForBoss(waiting));
+    }
+    @Test void paidSequenceReservationIsImmutableAndLeavesPlayerAndIncomingOwnersAlone(){
+        var plan=MonarchAuthorityProof.npcCastPlan(header(NPC,"plague",Stage.COMPLETE,random(),100));
+        assertThrows(UnsupportedOperationException.class,()->plan.sequenceAbilities().clear());
+        assertTrue(MonarchAuthorityProof.npcCastPlan(header(PLAYER,"plague",Stage.COMPLETE,random(),100)).sequenceAbilities().isEmpty());
+        var reactive=MonarchAuthorityProof.npcCastPlan(header(NPC,"judgment",Stage.PARTIAL,random(),100));
+        assertTrue(reactive.sequenceAbilities().isEmpty());assertTrue(reactive.budgetAbility().isEmpty());
+    }
     @Test void plagueColonyUsesOneEstablishedInfectionInsteadOfDamageMagnitudeForBothHolders() {
         for (var holder : List.of(PLAYER, NPC)) for (var stage : List.of(Stage.PARTIAL, Stage.COMPLETE)) {
             var attempt = header(holder, "plague", stage, random(), 100);

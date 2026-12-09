@@ -418,14 +418,16 @@ public final class NativeSocietyPowerBridge {
         // leaves an allowance for its full bounded movement window. The
         // preferred current cast itself only reserves the real global wait.
         return MonarchAuthorityProof.NpcCastPlan.movementAllowance(currentCost,followUpCost,
-                plan.followUpAbility().isPresent()&&followUpCost>0?240:globalDelay(profile));
+                plan.sequenceAbilities().size()>1&&followUpCost>0?240:globalDelay(profile));
     }
 
     private static int authorityFollowUpCost(HunterEntity hunter, MonarchAuthorityProof.NpcCastPlan plan,
                                              SocietyHunterProfile profile, PowerCatalog.Ability preferred) {
-        var follow = plan.followUpAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
-        if (follow == null || !canUseAbility(hunter, follow)) return 0;
-        int cost = fatigueCost(profile, follow.cost());
+        int cost=0;
+        for(var id:plan.sequenceAbilities().stream().skip(1).toList()){
+            var follow=PowerCatalog.get().abilities().get(id);
+            if(follow!=null&&canUseAbility(hunter,follow))cost+=fatigueCost(profile,follow.cost());
+        }
         // A combination larger than the entire native pool cannot create an
         // impossible waiting condition; normal execution and recovery still apply.
         return cost > 0 && fatigueCost(profile, preferred.cost()) + cost <= 100 ? cost : 0;

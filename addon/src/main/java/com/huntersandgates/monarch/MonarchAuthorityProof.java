@@ -184,7 +184,8 @@ public final class MonarchAuthorityProof {
     /** One read supplies priority, original-source dependencies, upcoming cooldown reservations and target relation. */
     public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities,
                               Set<String> futureAbilities, Optional<NpcTargetRule> targetRule,
-                              Optional<String> followUpAbility, Optional<String> reservedAbility) {
+                              Optional<String> followUpAbility, Optional<String> reservedAbility,
+                              List<String> sequenceAbilities) {
         public NpcCastPlan {
             java.util.Objects.requireNonNull(preferredAbility);
             java.util.Objects.requireNonNull(targetRule);
@@ -192,6 +193,15 @@ public final class MonarchAuthorityProof {
             java.util.Objects.requireNonNull(reservedAbility);
             retainedAbilities = Set.copyOf(retainedAbilities);
             futureAbilities = Set.copyOf(futureAbilities);
+            sequenceAbilities = List.copyOf(sequenceAbilities);
+            if(sequenceAbilities.size()>16||!sequenceAbilities.isEmpty()
+                    &&!preferredAbility.or(()->reservedAbility).filter(sequenceAbilities.getFirst()::equals).isPresent())
+                throw new IllegalArgumentException("Invalid bounded native paid sequence");
+        }
+        public NpcCastPlan(Optional<String> preferred, Set<String> retained, Set<String> future,
+                           Optional<NpcTargetRule> target, Optional<String> followUp, Optional<String> reserved) {
+            this(preferred,retained,future,target,followUp,reserved,preferred.or(()->reserved)
+                    .map(first->followUp.map(follow->List.of(first,follow)).orElse(List.of(first))).orElse(List.of()));
         }
         public NpcCastPlan(Optional<String> preferred, Set<String> retained, Set<String> future,
                            Optional<NpcTargetRule> target, Optional<String> followUp) {
@@ -203,7 +213,7 @@ public final class MonarchAuthorityProof {
         }
         /** A short consecutive paid objective must remain fundable after this cast. */
         public boolean allowsPreferredCast(int fatigue, int currentCost, int followUpCost) {
-            return followUpAbility.isEmpty() || followUpCost == 0 || leavesCapacity(fatigue, currentCost, followUpCost);
+            return sequenceAbilities.size()<2 || followUpCost == 0 || leavesCapacity(fatigue, currentCost, followUpCost);
         }
         /** Advisory headroom only. Pinned ordinary movement costs at most two
          * fatigue per sixteen ticks; reactive bursts/support remain independent.
@@ -306,7 +316,18 @@ public final class MonarchAuthorityProof {
                 && !(following.castReference() >= 0 && following.sameCast())
                 && following.maximumGap() <= 240
                 ? Optional.of(following.ability()) : Optional.<String>empty();
-        return new NpcCastPlan(preferred, retained, future, targetRule, followUp);
+        var sequence=new ArrayList<String>();
+        // Preserve all separately paid actions in the short authored chain.
+        // A delayed observation of an already-paid source costs nothing again,
+        // but cannot hide the capacity needed for the actions following it.
+        for(int i=observed;i<goals.size();i++){
+            var pending=goals.get(i);
+            if(pending.incoming()||i>observed&&pending.maximumGap()>240)break;
+            if(pending.castReference()>=0&&pending.sameCast())continue;
+            sequence.add(pending.ability());
+        }
+        var reserved=sequence.isEmpty()?Optional.<String>empty():Optional.of(sequence.getFirst());
+        return new NpcCastPlan(preferred, retained, future, targetRule, followUp, reserved,sequence);
     }
     public static boolean readyForBoss(Attempt attempt) {
         var reviewed = reviewedPrefix(attempt, false);

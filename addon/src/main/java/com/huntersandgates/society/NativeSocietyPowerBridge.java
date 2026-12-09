@@ -264,7 +264,11 @@ public final class NativeSocietyPowerBridge {
     public static boolean allowsNativeSkill(HunterEntity hunter, HunterSkillLibrary.Skill skill, int nativeCost) {
         if (skill == null || !eligible(hunter)) return true;
         switch (skill.kind()) {
-            case HEAL, GROUP_HEAL, DEFENSE, BUFF, STEALTH, ESCAPE -> { return true; }
+            case HEAL, GROUP_HEAL, STEALTH, ESCAPE -> { return true; }
+            case DEFENSE, BUFF -> {
+                if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)
+                        ||nativeSupportNeedsRefresh(hunter,skill))return true;
+            }
             default -> { }
         }
         if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter))return true;
@@ -278,6 +282,34 @@ public final class NativeSocietyPowerBridge {
         return currentProfile != null && plan.allowsNativeOffense(
                 nativeFatigue(hunter.getPersistentData(), -1), nativeCost,
                 currentCost+followUpCost+authorityMovementAllowance(plan,currentProfile,currentCost,followUpCost));
+    }
+
+    /** The pinned native defense grants resistance and absorption; its buff
+     * grants speed and strength. Only a healthy, already fully covered solo
+     * actor may budget a redundant refresh as an optional action. */
+    public static boolean nativeSupportNeedsRefresh(HunterEntity hunter,HunterSkillLibrary.Skill skill){
+        if(hunter==null||skill==null||healthPercent(hunter)<=50)return true;
+        var current=profile(hunter);if(current==null)return true;
+        int horizon=globalDelay(current);
+        if(skill.kind()==HunterSkillLibrary.Kind.DEFENSE){
+            int amplifier=skill.major()?1:0;
+            return !covers(hunter,net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,horizon,amplifier)
+                    ||!covers(hunter,net.minecraft.world.effect.MobEffects.ABSORPTION,horizon,amplifier)
+                    ||hunter.getAbsorptionAmount()<=0;
+        }
+        if(skill.kind()!=HunterSkillLibrary.Kind.BUFF)return true;
+        var allies=hunter.level().getEntitiesOfClass(HunterEntity.class,hunter.getBoundingBox().inflate(15),
+                ally->ally.isAlive()&&GateEntryManager.areRaidAllies(hunter,ally));
+        if(allies.size()>16)return true;
+        if(!allies.contains(hunter))allies.add(hunter);
+        return allies.stream().anyMatch(ally->!covers(ally,net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,horizon,0)
+                ||!covers(ally,net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,horizon,0));
+    }
+
+    private static boolean covers(LivingEntity actor,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
+                                  int horizon,int amplifier){
+        var active=actor.getEffect(effect);
+        return active!=null&&active.getAmplifier()>=amplifier&&(active.isInfiniteDuration()||active.getDuration()>horizon);
     }
 
     /** A healthy actor can walk toward an offensive destination while recovering

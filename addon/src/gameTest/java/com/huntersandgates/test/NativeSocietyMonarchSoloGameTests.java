@@ -13,6 +13,48 @@ import net.neoforged.neoforge.gametest.*;
 /** Earned identity/mastery are explicit prerequisites; admission and body return use production owners. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchSoloGameTests {
+    @GameTest(template="empty",batch="monarch_solo_owned_equipment_return",timeoutTicks=100)
+    public static void originalOwnedArmorAndWeaponKeepTheirWearAcrossActualSoloReturns(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"creation",false);
+        var before=new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack>(net.minecraft.world.entity.EquipmentSlot.class);
+        for(var slot:java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET))before.put(slot,probe.actor.getItemBySlot(slot).copy());
+        try{
+            MonarchAuthorityTrials.abandon(probe.actor);
+            helper.runAfterDelay(60,()->{
+                try{
+                    var returned=(HunterEntity)helper.getLevel().getEntity(probe.body);
+                    helper.assertTrue(returned!=null,"The canonical equipped original body returns");probe.actor=returned;
+                    for(var entry:before.entrySet())helper.assertTrue(net.minecraft.world.item.ItemStack.matches(entry.getValue(),returned.getItemBySlot(entry.getKey())),
+                            "Return preserves the exact owned "+entry.getKey()+" item, token and actual wear");
+                    var state=SocietyServices.state(probe.server).commerce();
+                    var field=com.huntersandgates.society.commerce.CommerceState.class.getDeclaredField("lots");field.setAccessible(true);
+                    @SuppressWarnings("unchecked") var lots=(java.util.Map<java.util.UUID,com.huntersandgates.society.commerce.CommerceState.Lot>)field.get(state);
+                    var original=new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                            net.minecraft.resources.ResourceLocation.parse("huntersgates:aetherium_blade")));original.setDamageValue(17);
+                    var lot=new com.huntersandgates.society.commerce.CommerceState.Lot(java.util.UUID.randomUUID(),
+                            com.huntersandgates.society.commerce.CommerceState.Owner.hunter(probe.holder.id()),
+                            (net.minecraft.nbt.CompoundTag)original.save(probe.server.registryAccess()),"HG TEST ONLY - original worn return-test weapon",0);
+                    lot.equipped=true;lots.put(lot.id,lot);probe.initialGear.add(lot.id);probe.profile().mainWeaponId="huntersgates:aetherium_blade";
+                    helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.equipOwned(returned,net.minecraft.world.entity.EquipmentSlot.MAINHAND,"huntersgates:aetherium_blade"),
+                            "The native owned-equipment owner equips the original worn weapon outside the trial");
+                    var weapon=returned.getMainHandItem().copy();
+                    String message=MonarchAuthorityTrials.begin(returned,AuthorityLedger.Stage.PARTIAL);
+                    var realm=probe.server.getLevel(MonarchSoloTrials.DIMENSION);var entered=(HunterEntity)realm.getEntity(probe.body);
+                    helper.assertTrue(entered!=null&&MonarchSoloTrials.active(entered),"The same actual equipped NPC enters a distinct trial: "+message);probe.actor=entered;
+                    helper.assertTrue(net.minecraft.world.item.ItemStack.matches(weapon,entered.getMainHandItem()),"Entry preserves original weapon wear");
+                    MonarchAuthorityTrials.abandon(entered);var home=(HunterEntity)helper.getLevel().getEntity(probe.body);
+                    helper.assertTrue(home!=null&&net.minecraft.world.item.ItemStack.matches(weapon,home.getMainHandItem())
+                            &&lot.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.STORED&&lot.equipped,
+                            "Actual return neither erases, repairs, consumes nor duplicates the original equipped weapon");
+                    probe.actor=home;for(var entry:before.entrySet())helper.assertTrue(net.minecraft.world.item.ItemStack.matches(entry.getValue(),home.getItemBySlot(entry.getKey())),
+                            "Repeated real transfers preserve the exact original armor item and wear");
+                    helper.assertTrue(!MonarchAuthorityTrials.partialQualified(home),"Lifecycle return creates no later Authority award");
+                    probe.close();helper.succeed();
+                }catch(Throwable failure){probe.close();throw failure instanceof RuntimeException r?r:new IllegalStateException(failure);}
+            });
+        }catch(Throwable failure){probe.close();throw failure;}
+    }
     @GameTest(template="empty",batch="monarch_solo_paid_plague",timeoutTicks=3600)
     public static void plagueNpcEarnsPartialInItsOwnNativeTrialWithoutPartyAssistance(GameTestHelper helper){
         var probe=new SoloProbe(helper,"plague",false);
@@ -75,7 +117,10 @@ public final class NativeSocietyMonarchSoloGameTests {
             PowerPolicyServer.update(server,PowerPolicyServer.revision(server),new PowerPolicy(families,original.playerPools(),original.npcPools(),original.npcMastery(),original.playerStart(),
                     new MonarchRules(MonarchRules.Mode.LIVING_WORLD,false,0)));
             String role=switch(monarch){case "iron_body"->"Tanker";default->"Fighter";};
-            fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId(family).orElseThrow(),"S",role);actor=fixture.hunter;body=actor.getUUID();holder=MonarchDisclosure.holder(actor);
+            // Native personality, skill selection and awakening investment derive from this
+            // stable test-character ID. Re-running a case must not silently test another build.
+            var characterId=java.util.UUID.nameUUIDFromBytes(("huntersgates:solo_fixture:"+monarch+":"+completeJourney).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId(family).orElseThrow(),"S",role,characterId);actor=fixture.hunter;body=actor.getUUID();holder=MonarchDisclosure.holder(actor);
             try{
                 NativeSocietyMonarchFixtures.qualify(helper,actor,monarch);prepareEarlierKit();actor.setNoGravity(false);actor.setHealth(actor.getMaxHealth());
                 helper.getLevel().setBlock(actor.blockPosition().below(),Blocks.STONE.defaultBlockState(),3);
@@ -84,6 +129,10 @@ public final class NativeSocietyMonarchSoloGameTests {
                 var realm=server.getLevel(MonarchSoloTrials.DIMENSION);
                 if(realm!=null&&realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
                 helper.assertTrue(MonarchAuthorityTrials.observing(actor),"The actual attuned "+monarch+" holder enters alone: "+result);
+                helper.assertTrue(java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
+                        net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET).stream()
+                        .allMatch(slot->com.huntersandgates.society.commerce.OwnedArmor.hasViewToken(actor.getItemBySlot(slot))),
+                        "The actual original owned armor survives the canonical body dimension transfer");
                 started=helper.getTick();observePayments();
                 com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_BEGIN holder={} body={} health={}/{} nativePower={}",holder.key(),body,actor.getHealth(),actor.getMaxHealth(),NativePowerStorage.state(actor));
             }catch(Throwable failure){close();throw failure;}
@@ -106,22 +155,59 @@ public final class NativeSocietyMonarchSoloGameTests {
                 var commerce=SocietyServices.state(server).commerce();
                 var field=com.huntersandgates.society.commerce.CommerceState.class.getDeclaredField("lots");field.setAccessible(true);
                 @SuppressWarnings("unchecked") var lots=(java.util.Map<java.util.UUID,com.huntersandgates.society.commerce.CommerceState.Lot>)field.get(commerce);
-                for(String id:java.util.List.of("huntersgates:regeneration_ring","huntersgates:lifeweaver_pendant")){
+                for(String id:java.util.List.of("huntersgates:regeneration_ring","huntersgates:lifeweaver_pendant",
+                        "huntersgates:aetherium_vanguard_helmet","huntersgates:aetherium_vanguard_chestplate",
+                        "huntersgates:aetherium_vanguard_leggings","huntersgates:aetherium_vanguard_boots")){
                     var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
                     var original=new net.minecraft.world.item.ItemStack(item);
+                    if(monarch.equals("creation")&&item instanceof net.minecraft.world.item.ArmorItem)original.setDamageValue(64);
                     helper.assertTrue(!original.isEmpty(),"An actual registered finite earlier expedition item exists: "+id);
                     var lot=new com.huntersandgates.society.commerce.CommerceState.Lot(java.util.UUID.randomUUID(),
                             com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id()),
                             (net.minecraft.nbt.CompoundTag)original.save(server.registryAccess()),"HG TEST ONLY - disclosed finite S-rank expedition supplies",0);
                     helper.assertTrue(lots.putIfAbsent(lot.id,lot)==null,"One original finite gear lot is allocated before the first trial");initialGear.add(lot.id);
                 }
-                com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld()).setDirty();
+                if(completeJourney){
+                    var original=new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                            net.minecraft.resources.ResourceLocation.parse("huntersgates:aetherium_blade")));
+                    var weapon=new com.huntersandgates.society.commerce.CommerceState.Lot(java.util.UUID.randomUUID(),
+                            com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id()),
+                            (net.minecraft.nbt.CompoundTag)original.save(server.registryAccess()),"HG TEST ONLY - original S-rank expedition weapon",0);
+                    weapon.equipped=true;lots.put(weapon.id,weapon);initialGear.add(weapon.id);
+                    profile().mainWeaponId="huntersgates:aetherium_blade";
+                    helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.equipOwned(actor,
+                            net.minecraft.world.entity.EquipmentSlot.MAINHAND,"huntersgates:aetherium_blade"),
+                            "The prepared S-rank candidate equips one original owned weapon before its first trial");
+                }
+                var saved=com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld());
+                var maintain=com.huntersandgates.society.commerce.OwnedArmor.class.getDeclaredMethod("maintain",
+                        net.minecraft.server.MinecraftServer.class,com.nexshey.huntersociety.data.HunterSocietySavedData.class,
+                        com.huntersandgates.society.commerce.CommerceState.class,com.nexshey.huntersociety.data.SocietyHunterProfile.class,
+                        com.huntersandgates.society.commerce.CommerceState.Lot.class,long.class);maintain.setAccessible(true);
+                for(var id:initialGear){var lot=lots.get(id);var stack=net.minecraft.world.item.ItemStack.parseOptional(server.registryAccess(),lot.stack);
+                    if(stack.getItem() instanceof net.minecraft.world.item.ArmorItem)
+                        helper.assertTrue(Boolean.TRUE.equals(maintain.invoke(null,server,saved,commerce,profile(),lot,0L)),
+                                "The original native owned-armor service equips the actual earlier S-rank item");
+                }
+                saved.setDirty();
             }catch(ReflectiveOperationException error){throw new AssertionError("Cannot prepare original finite expedition items",error);}
+            if(monarch.equals("shadow")){
+                for(int n=0;n<2;n++){
+                    var hostile=net.minecraft.world.entity.EntityType.HUSK.create(helper.getLevel());helper.assertTrue(hostile!=null,"An actual earlier Shadow hostile exists");
+                    try{
+                        hostile.setPos(actor.position().add(2,0,n));hostile.setNoAi(true);hostile.setNoGravity(true);
+                        helper.assertTrue(helper.getLevel().addFreshEntity(hostile),"The original earlier hostile joins the native level");actor.setTarget(hostile);
+                        helper.assertTrue(com.huntersandgates.integration.NativeHunterAccess.hurt(actor,hostile,2048)&&hostile.isDeadOrDying(),
+                                "Earlier retainer investment requires a real original hostile defeat");
+                        NativeSocietyShadowRetainers.tick(server);
+                        helper.assertTrue(((NativeGrowthCarrier)(Object)profile()).hg$getMonarch().retainers().stream().anyMatch(r->r.id().equals(hostile.getUUID())),
+                                "The native original-death owner, not a supplied retainer record, saves the earlier soul");
+                    }finally{hostile.discard();actor.setTarget(null);}
+                }
+            }
             if(monarch.equals("creation")){
                 var supplier=((NativeSocietyCombatGameTests.Fixture)fixture.nativeFixture).observer().player;
                 for(int n=0;n<8;n++)stock.add(com.huntersandgates.test.monarch.MonarchMaterialFixture.prepare(actor,supplier,MonarchTechniques.CREATION_WORKSHOP));
-                var armor=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE);armor.setDamageValue(64);
-                actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,armor);
             }
         }
         void tick(){
@@ -134,6 +220,13 @@ public final class NativeSocietyMonarchSoloGameTests {
                         ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.status()==AuthorityLedger.AttemptStatus.ACTIVE)
                             .map(a->a.facts().values().stream().map(AuthorityLedger.Fact::objective).toList()).toList());
                 observePayments();
+                if(monarch.equals("creation")&&helper.getTick()%100==0)com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_SOLO_CREATION_INPUTS elapsed={} equipment={} repairTarget={} ironQuote={} fatigue={} power={}",helper.getTick()-started,
+                        java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
+                            net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET).stream()
+                            .map(slot->slot+":"+actor.getItemBySlot(slot)+":wear="+actor.getItemBySlot(slot).getDamageValue()
+                                +":owned="+com.huntersandgates.society.commerce.OwnedArmor.hasViewToken(actor.getItemBySlot(slot))).toList(),
+                        MonarchFields.hasRepairTarget(actor,6),MonarchMaterials.quote(actor,1).isPresent(),profile().combatFatigue,NativePowerStorage.state(actor));
                 helper.assertTrue(ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.stage()!=AuthorityLedger.Stage.ATTUNED).count()<=12,
                         "The diagnostic campaign has a finite twelve-attempt budget; repeated admission failures must be fixed");
                 if(progress.stage()==AuthorityLedger.Stage.COMPLETE){

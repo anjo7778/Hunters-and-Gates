@@ -16,14 +16,14 @@ import net.solocraft.entity.HunterEntity;
 
 /** Explicit two-process crash/recovery diagnostic; absent from ordinary test discovery. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
-public final class MonarchSoloRestartGameTests {
+public final class NativeSocietyMonarchSoloRestartGameTests {
     private static final Path PREPARED=Path.of("monarch-solo-recovery-prepared.json");
     @GameTestGenerator public static Collection<TestFunction> restart(){
         String phase=System.getProperty("huntersgates.monarchSoloRecoveryPhase","");
         if(phase.isEmpty())return List.of();
         if(!Set.of("prepare","verify").contains(phase))throw new IllegalArgumentException("Unknown recovery diagnostic phase");
         return List.of(new TestFunction("monarch_solo_restart","huntersgates:monarch_solo_recovery_"+phase,
-                "huntersgates:empty",700,0,true,phase.equals("prepare")?MonarchSoloRestartGameTests::prepare:MonarchSoloRestartGameTests::verify));
+                "huntersgates:empty",700,0,true,phase.equals("prepare")?NativeSocietyMonarchSoloRestartGameTests::prepare:NativeSocietyMonarchSoloRestartGameTests::verify));
     }
     private static void isolated(GameTestHelper helper){
         var server=helper.getLevel().getServer();

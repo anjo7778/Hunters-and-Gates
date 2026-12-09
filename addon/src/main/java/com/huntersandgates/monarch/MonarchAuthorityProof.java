@@ -116,11 +116,13 @@ public final class MonarchAuthorityProof {
         };
     }
     /** Solo facts use a new protocol; retained party awards keep their original meaning. */
-    public static String soloHeader(String monarch, Stage stage) { return prefix(monarch, stage) + "solo_expedition_v4"; }
+    public static String soloHeader(String monarch, Stage stage) { return prefix(monarch, stage) + "solo_expedition_v5"; }
+    private static String soloV4Header(String monarch,Stage stage){return prefix(monarch,stage)+"solo_expedition_v4";}
     private static String soloV3Header(String monarch,Stage stage){return prefix(monarch,stage)+"solo_expedition_v3";}
     public static boolean solo(Attempt attempt) {
         return attempt != null && attempt.stage() != Stage.ATTUNED && attempt.facts().values().stream()
                 .anyMatch(f -> f.objective().equals(soloHeader(attempt.monarch(), attempt.stage()))
+                        ||f.objective().equals(soloV4Header(attempt.monarch(),attempt.stage()))
                         ||f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage())));
     }
     private static List<Goal> soloV3Goals(String monarch, Stage stage) {
@@ -144,6 +146,16 @@ public final class MonarchAuthorityProof {
     /** Personal mastery in one continuous guardian encounter. Health, source lifetime,
      * native cooldowns and owned payment remain authoritative; old v3 journals retain their choreography. */
     public static List<Goal> soloGoals(String monarch,Stage stage){
+        if("creation".equals(monarch)&&stage==Stage.COMPLETE)return List.of(
+                g("construct_engages_alone",CREATION_CONSTRUCT,Kind.SUMMON_ASSIST),
+                g("own_equipment_restored",CREATION_WORKSHOP,Kind.REPAIR).amount(2).within(600),
+                g("maker_answers",CREATION_MANIFESTATION,Kind.TRANSFORMATION).within(600),
+                // A guardian lasts 240 ticks. Rebuild with a new paid cast and owned material;
+                // do not wait for an expired original source or extend its lifetime.
+                g("construct_rebuilt",CREATION_CONSTRUCT,Kind.SUMMON_ASSIST).cast(0,false).within(600));
+        return soloV4Goals(monarch,stage);
+    }
+    private static List<Goal> soloV4Goals(String monarch,Stage stage){
         if(stage==Stage.PARTIAL)return switch(monarch){
             case "shadow"->List.of(g("retinue_pressure",SHADOW_RETINUE,Kind.SUMMON_ASSIST),
                     g("mantle_reckoning",SHADOW_MANIFESTATION,Kind.TRANSFORMATION).within(600));
@@ -185,6 +197,8 @@ public final class MonarchAuthorityProof {
         if(attempt==null)return List.of();
         if(attempt.facts().values().stream().anyMatch(f->f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage()))))
             return soloV3Goals(attempt.monarch(),attempt.stage());
+        if(attempt.facts().values().stream().anyMatch(f->f.objective().equals(soloV4Header(attempt.monarch(),attempt.stage()))))
+            return soloV4Goals(attempt.monarch(),attempt.stage());
         return solo(attempt)?soloGoals(attempt.monarch(),attempt.stage()):goals(attempt.monarch(),attempt.stage());
     }
     public static String attunement(String monarch) { return "authority_" + monarch + "_attuned_original_v1"; }
@@ -210,6 +224,7 @@ public final class MonarchAuthorityProof {
         var headers = attempt.facts().values().stream().filter(f ->
                 f.objective().equals(header(attempt.monarch(), attempt.stage()))
                         || f.objective().equals(soloHeader(attempt.monarch(), attempt.stage()))
+                        || f.objective().equals(soloV4Header(attempt.monarch(),attempt.stage()))
                         || f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage()))
                         || plagueBattlefieldTrial(attempt) && f.objective().equals(prefix("plague", attempt.stage()) + EXPEDITION_V1))
                 .limit(2).toList();
@@ -385,10 +400,11 @@ public final class MonarchAuthorityProof {
                 ? Optional.of(new NpcTargetRule(
                         reviewed.objectives().get(next.targetReference()).target(), next.sameTarget()))
                 : Optional.<NpcTargetRule>empty();
+        int combinationWindow=solo(attempt)?600:240;
         var following = observed + 1 < goals.size() ? goals.get(observed + 1) : null;
         var followUp = preferred.isPresent() && following != null && !following.incoming()
                 && !(following.castReference() >= 0 && following.sameCast())
-                && following.maximumGap() <= 240
+                && following.maximumGap() <= combinationWindow
                 ? Optional.of(following.ability()) : Optional.<String>empty();
         var sequence=new ArrayList<String>();
         // Preserve all separately paid actions in the short authored chain.
@@ -396,7 +412,7 @@ public final class MonarchAuthorityProof {
         // but cannot hide the capacity needed for the actions following it.
         for(int i=observed;i<goals.size();i++){
             var pending=goals.get(i);
-            if(pending.incoming()||i>observed&&pending.maximumGap()>240)break;
+            if(pending.incoming()||i>observed&&pending.maximumGap()>combinationWindow)break;
             if(pending.castReference()>=0&&pending.sameCast())continue;
             sequence.add(pending.ability());
         }

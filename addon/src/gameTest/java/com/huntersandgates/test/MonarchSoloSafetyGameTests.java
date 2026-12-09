@@ -12,6 +12,31 @@ import net.neoforged.neoforge.gametest.*;
 /** Actual outsiders and copied tags cannot help the original candidate or certify a solo award. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class MonarchSoloSafetyGameTests {
+    @GameTest(template="empty",batch="monarch_solo_safe_return",timeoutTicks=100)
+    public static void anUnsafeOriginalReturnPointUsesSupportedWorldSpawnWithoutGrantingPower(GameTestHelper helper){
+        try(var scene=new MonarchAuthorityAdmissionGameTests.Scene(helper)){
+            scene.transcendent();var actor=scene.fixture.player;var entry=helper.absolutePos(new BlockPos(2,3,2));
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+                helper.getLevel().setBlock(entry.offset(dx,-1,dz),Blocks.STONE.defaultBlockState(),3);
+                for(int dy=0;dy<3;dy++)helper.getLevel().setBlock(entry.offset(dx,dy,dz),Blocks.AIR.defaultBlockState(),3);
+            }
+            actor.connection.teleport(entry.getX()+.5,entry.getY(),entry.getZ()+.5,0,0);
+            AuthorityFragmentFixture.issue(helper,actor,"evolution");MonarchAuthorityTrials.attune(actor);
+            var home=actor.position();String message=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
+            helper.assertTrue(MonarchSoloTrials.active(actor),"The actual candidate enters before its old floor is lost: "+message);
+            var saved=MonarchSoloTrialSavedData.get(actor.server);var visit=saved.state().active(scene.holder()).orElseThrow();
+            for(int dx=-3;dx<=3;dx++)for(int dz=-3;dz<=3;dz++)
+                helper.getLevel().setBlock(entry.offset(dx,-1,dz),Blocks.AIR.defaultBlockState(),3);
+            MonarchAuthorityTrials.abandon(actor);
+            helper.assertTrue(actor.level()==helper.getLevel()&&actor.position().distanceToSqr(home)>.01
+                    &&actor.level().getBlockState(actor.blockPosition().below()).isFaceSturdy(actor.level(),actor.blockPosition().below(),net.minecraft.core.Direction.UP)
+                    &&actor.level().noCollision(actor,actor.getBoundingBox()),"The same original player returns to actual supported clear Overworld ground");
+            helper.assertTrue(saved.state().visits().get(visit.instance()).status()==MonarchSoloTrialState.Status.CLOSED
+                    &&!saved.state().visits().get(visit.instance()).victory()&&!MonarchAuthorityTrials.partialQualified(actor),
+                    "Rescue closes only the failed return reservation and never supplies an Authority award");
+        }
+        helper.succeed();
+    }
     @GameTest(template="empty",batch="monarch_solo_journal_codec",timeoutTicks=40)
     public static void actualPersonalJournalRoundTripsAndPreservesMalformedOriginals(GameTestHelper helper){
         var registry=helper.getLevel().registryAccess();var server=helper.getLevel().getServer();

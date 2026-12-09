@@ -35,12 +35,32 @@ class MonarchSoloProofTest {
     @Test void retainedV3JournalsUseTheirOriginalRequirementsAndCannotBeRelabeledV4(){
         for(String identity:List.of("iron_body","frost","creation")){
             var currentHeader=MonarchAuthorityProof.soloHeader(identity,Stage.COMPLETE);
-            var old=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()),currentHeader.replace("_v4","_v3"));
+            var old=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()),currentHeader.replace("_v5","_v3"));
             assertFalse(MonarchAuthorityProof.qualifyingFacts(old).isEmpty(),"The original v3 proof remains valid: "+identity);
             var facts=new LinkedHashMap<>(old.facts());var header=MonarchAuthorityProof.headerFact(old);
             facts.put(header.event(),new Fact(header.event(),currentHeader,header.encounter(),header.target(),null,header.tick()));
             assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(old,facts)).isEmpty(),"Changing the stored protocol cannot retrofit its old actions: "+identity);
         }
+    }
+    @Test void creationRebuildNeedsANewPaidCastAndRetainedV4CannotBeRelabeled(){
+        var holder=PowerHolder.nativeHunter(UUID.randomUUID());
+        var header=MonarchAuthorityProof.soloHeader("creation",Stage.COMPLETE);
+        var old=complete("creation",Stage.COMPLETE,holder,header.replace("_v5","_v4"));
+        assertFalse(MonarchAuthorityProof.qualifyingFacts(old).isEmpty());
+        var facts=new LinkedHashMap<>(old.facts());var original=MonarchAuthorityProof.headerFact(old);
+        facts.put(original.event(),new Fact(original.event(),header,original.encounter(),original.target(),null,original.tick()));
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(old,facts)).isEmpty());
+        var current=complete("creation",Stage.COMPLETE,holder);
+        var goals=MonarchAuthorityProof.goals(current);
+        assertEquals("construct_rebuilt",goals.getLast().name());
+        assertEquals(0,goals.getLast().castReference());assertFalse(goals.getLast().sameCast());
+        assertFalse(MonarchAuthorityProof.qualifyingFacts(current).isEmpty());
+        var originalHeader=MonarchAuthorityProof.headerFact(current);
+        var plan=MonarchAuthorityProof.npcCastPlan(copy(current,Map.of(originalHeader.event(),originalHeader)));
+        assertEquals(List.of(MonarchTechniques.CREATION_CONSTRUCT,MonarchTechniques.CREATION_WORKSHOP,
+                MonarchTechniques.CREATION_MANIFESTATION,MonarchTechniques.CREATION_CONSTRUCT),plan.sequenceAbilities());
+        assertFalse(plan.allowsPreferredCast(20,21,63));
+        assertTrue(plan.allowsPreferredCast(10,21,63));
     }
     @Test void allNinePersonalProtocolsRequireOwnedPaymentsAndRejectAnotherInstanceOrBody(){
         for(String identity:MonarchAuthorityProof.IDENTITIES)for(var holder:List.of(PowerHolder.player(UUID.randomUUID()),PowerHolder.nativeHunter(UUID.randomUUID())))

@@ -98,6 +98,13 @@ public final class NativeSocietyMonarchAccess {
         finally{profile.presenceX=x;profile.presenceY=y;profile.presenceZ=z;profile.presenceYaw=yaw;}
         var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
     }
+    /** A real safe-spawn rescue updates the actual physical presence anchor through its native owner. */
+    public static void checkpointSafeReturn(HunterEntity hunter){
+        var profile=profile(hunter);
+        if(profile==null||!soloHeld(profile)||!hunter.isAlive()||!hunter.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD))return;
+        com.huntersandgates.society.mixin.CityHunterPresenceInvoker.hg$save(profile,hunter,hunter.level().getGameTime());
+        var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
+    }
 
     public static void refreshDisclosure(HunterEntity hunter) {
         var profile=profile(hunter);

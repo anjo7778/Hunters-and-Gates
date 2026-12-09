@@ -25,11 +25,14 @@ final class ManagedFamilyFixture implements AutoCloseable {
         this(helper,family,nativeRank,"Fighter");
     }
     ManagedFamilyFixture(GameTestHelper helper,PowerFamily family,String nativeRank,String nativeRole){
+        this(helper,family,nativeRank,nativeRole,java.util.UUID.randomUUID());
+    }
+    ManagedFamilyFixture(GameTestHelper helper,PowerFamily family,String nativeRank,String nativeRole,java.util.UUID characterId){
         this.helper=helper;
         try{
             var type=Class.forName("com.huntersandgates.test.NativeSocietyCombatGameTests");
-            Method create=type.getDeclaredMethod("fixture",GameTestHelper.class,PowerFamily.class,String.class,String.class);create.setAccessible(true);
-            nativeFixture=create.invoke(null,helper,family,nativeRank,nativeRole);
+            Method create=type.getDeclaredMethod("fixture",GameTestHelper.class,PowerFamily.class,String.class,String.class,java.util.UUID.class);create.setAccessible(true);
+            nativeFixture=create.invoke(null,helper,family,nativeRank,nativeRole,characterId);
             hunter=(HunterEntity)access("hunter");target=(LivingEntity)access("target");profile=access("profile");
             observer=TestHunters.awakened(helper);observer.observeNativePresences();
             observer.player.connection.teleport(hunter.getX(),hunter.getY(),hunter.getZ()-3,0,0);observer.player.setNoGravity(true);

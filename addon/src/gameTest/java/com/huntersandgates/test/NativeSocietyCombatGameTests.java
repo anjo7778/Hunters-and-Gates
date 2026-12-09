@@ -500,6 +500,9 @@ public final class NativeSocietyCombatGameTests {
         return fixture(helper,family,nativeRank,"Fighter");
     }
     static Fixture fixture(GameTestHelper helper, PowerFamily family,String nativeRank,String nativeRole) {
+        return fixture(helper,family,nativeRank,nativeRole,UUID.randomUUID());
+    }
+    static Fixture fixture(GameTestHelper helper, PowerFamily family,String nativeRank,String nativeRole,UUID characterId) {
         var server = helper.getLevel().getServer();
         NpcGuildBootstrap.ensureNpcGuildsNow(server);
         var data = HunterSocietySavedData.get(server.overworld());
@@ -507,7 +510,7 @@ public final class NativeSocietyCombatGameTests {
         helper.assertTrue(NpcGuildBootstrap.isComplete(server) && data.isWorldAgeInitialized(),
                 "Native initialization completes before character enrollment");
         NativeSocietyGrowthBridge.start(server);
-        var profile = new SocietyHunterProfile(UUID.randomUUID(), null, "HG combat fixture", nativeRank, nativeRole);
+        var profile = new SocietyHunterProfile(characterId, null, "HG combat fixture", nativeRank, nativeRole);
         profile.level = 1;
         profile.potential = 50;
         if(nativeRank.equals("E")){profile.awakeningPower = 100;profile.powerCeiling = 200;}

@@ -61,6 +61,15 @@ public final class MonarchSoloSafetyGameTests {
     }
     private static void probe(GameTestHelper helper,boolean attack){
         var scene=new MonarchAuthorityAdmissionGameTests.Scene(helper);
+        LivingEntity[] foreign={null};boolean[] finished={false};
+        var observer=new java.util.concurrent.atomic.AtomicReference<java.util.function.Consumer<net.neoforged.neoforge.event.tick.ServerTickEvent.Post>>();
+        Runnable cleanup=()->{
+            if(finished[0])return;finished[0]=true;
+            PvpBatchFixture.cleanupAll(()->{if(observer.get()!=null)net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observer.get());},
+                    ()->{if(foreign[0]!=null)foreign[0].discard();},
+                    ()->MonarchAuthorityTrials.abandon(scene.fixture.player),scene::close);
+        };
+        PvpBatchFixture.observe(helper,false,cleanup);
         try{
             scene.transcendent();var actor=scene.fixture.player;
             var entry=helper.absolutePos(new BlockPos(2,3,2));
@@ -75,17 +84,17 @@ public final class MonarchSoloSafetyGameTests {
             var realm=actor.serverLevel();var saved=MonarchSoloTrialSavedData.get(actor.server);
             var visit=saved.state().active(scene.holder()).orElseThrow();
             var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(realm).getInstance(visit.instance()).orElseThrow();
-            var guardId=instance.encounter("vanguard").orElseThrow().trackedMobs().iterator().next();
-            // Pre-schedule one polling phase: adding callbacks while the native scheduler
-            // iterates its task map can remove or repeat the wrong map entry.
-            LivingEntity[] foreign={null};
+            var originals=java.util.Set.copyOf(instance.encounter("vanguard").orElseThrow().trackedMobs());
+            helper.assertTrue(originals.size()==4,"The actual native encounter owns four original guards");
             long[] verifyAt={Long.MAX_VALUE};
-            boolean[] finished={false};
-            helper.onEachTick(()->{
-                if(finished[0])return;
+            // Observe actual server post ticks, after the room owner, rather
+            // than losing a later helper callback during a dimension transfer.
+            java.util.function.Consumer<net.neoforged.neoforge.event.tick.ServerTickEvent.Post> tick=event->{
+                if(finished[0]||event.getServer()!=actor.server)return;
                 try{
                     if(foreign[0]==null){
-                        var guard=(LivingEntity)realm.getEntity(guardId);
+                        var guard=originals.stream().map(realm::getEntity).filter(e->e instanceof LivingEntity&&e.isAlive())
+                                .map(e->(LivingEntity)e).findFirst().orElse(null);
                         if(guard==null)return;
                         helper.assertTrue(guard.isAlive(),"The original spawned guard is alive before the foreign attack");
                         var outsider=EntityType.HUSK.create(realm);
@@ -100,25 +109,26 @@ public final class MonarchSoloSafetyGameTests {
                             guard.hurt(outsider.damageSources().mobAttack(outsider),20);
                             helper.assertTrue(guard.getHealth()==before,"The foreign attack is rejected before it can reduce original guard health");
                         }
-                        verifyAt[0]=helper.getTick()+3;
+                        verifyAt[0]=realm.getGameTime()+3;
                         return;
                     }
-                    if(helper.getTick()<verifyAt[0])return;
+                    if(realm.getGameTime()<verifyAt[0])return;
                     helper.assertTrue(!MonarchAuthorityTrials.observing(actor)&&actor.level()==helper.getLevel()
                             &&saved.state().visits().get(visit.instance()).status()==MonarchSoloTrialState.Status.CLOSED
                             &&!saved.state().visits().get(visit.instance()).victory(),"The original candidate returns and the failed solo reservation closes");
                     var progress=PowerPolicyServer.authorityLedger(actor.server).progress(scene.holder(),"evolution").orElseThrow();
                     helper.assertTrue(progress.stage()==AuthorityLedger.Stage.ATTUNED&&!MonarchAuthorityTrials.partialQualified(actor)
                             &&!MonarchAuthorityTrials.completeQualified(actor),"Foreign help neither refunds the original fragment nor grants Authority");
-                    finished[0]=true;
-                    foreign[0].discard();MonarchAuthorityTrials.abandon(actor);scene.close();
+                    cleanup.run();
                     helper.succeed();
                 }catch(Throwable failure){
-                    finished[0]=true;
-                    if(foreign[0]!=null)foreign[0].discard();
-                    MonarchAuthorityTrials.abandon(actor);scene.close();throw failure;
+                    try{cleanup.run();}catch(Throwable close){failure.addSuppressed(close);}
+                    helper.testInfo.fail(failure);
                 }
-            });
-        }catch(Throwable failure){MonarchAuthorityTrials.abandon(scene.fixture.player);scene.close();throw failure;}
+            };
+            observer.set(tick);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,false,
+                    net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class,tick);
+        }catch(Throwable failure){cleanup.run();throw failure;}
     }
 }

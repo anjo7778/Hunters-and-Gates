@@ -18,10 +18,17 @@ public final class MonarchPersonalPlayerEntryGameTests {
     public static void originalPersonalPlayerExpiresThroughOrdinaryNativeTicksWithoutAward(GameTestHelper helper){
         var scene=new MonarchAuthorityAdmissionGameTests.Scene(helper,"evolution");
         var actor=scene.fixture.player;boolean[] closed={false};
+        var connection=actor.connection.getConnection();
         Runnable cleanup=()->{if(closed[0])return;closed[0]=true;
-            PvpBatchFixture.cleanupAll(()->MonarchAuthorityTrials.abandon(actor),scene::close);};
+            PvpBatchFixture.cleanupAll(()->actor.server.getConnection().getConnections().remove(connection),
+                    ()->MonarchAuthorityTrials.abandon(actor),scene::close);};
         PvpBatchFixture.observe(helper,false,cleanup);
         try{
+            // The real PlayerList login already installed its game protocol;
+            // register that exact connection without configuring it twice.
+            helper.assertTrue(connection.isConnected()&&connection.getPacketListener()==actor.connection,
+                    "The original native game-protocol connection owns ordinary player ticks");
+            actor.server.getConnection().getConnections().add(connection);
             scene.transcendent();
             var entry=helper.absolutePos(new BlockPos(2,3,2));
             for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
@@ -56,6 +63,8 @@ public final class MonarchPersonalPlayerEntryGameTests {
                 if(closed[0])return;
                 try{
                     scene.fixture.acknowledgeNativeKeepAlives();scene.fixture.acknowledgeNativeTeleports();
+                    actor.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(
+                            actor.getX(),actor.getY(),actor.getZ(),actor.getYRot(),actor.getXRot(),actor.onGround()));
                     long now=actor.server.overworld().getGameTime();
                     var current=PowerPolicyServer.authorityLedger(actor.server).attempts().get(attempt.id());
                     helper.assertTrue(current.facts().equals(facts)&&!MonarchAuthorityTrials.partialQualified(actor)

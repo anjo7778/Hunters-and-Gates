@@ -1092,6 +1092,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         int playerOnlyRouteSteps,nativeBodyMovementObservations;
         int bossPlannerCalls,bossPlannerSuccesses;
         int transitPlannerCalls,transitPlannerSuccesses;
+        int failedTransitTargetRestorations;
         int nativeBossMovementUpdates;
         final List<HunterEntity> originalCover=new ArrayList<>();
         final Map<UUID,Long> coverStartingSkills=new LinkedHashMap<>();
@@ -1256,8 +1257,20 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     .filter(enemy->{int next=originalRouteRoom(enemy.position());return next>=0&&originalLairDistance[next]<=originalLairDistance[room];})
                     .min(Comparator.comparingDouble(raidBody::distanceToSqr)).orElse(null);
             if(target==null)return;
+            var original=raidBody.getTarget();
             raidBody.setTarget(target);refreshPlannerWatch();transitPlannerCalls++;
-            if(NativeSocietyPowerBridge.tickCombat(raidBody))transitPlannerSuccesses++;
+            boolean cast=false;
+            try{
+                cast=NativeSocietyPowerBridge.tickCombat(raidBody);
+                if(cast)transitPlannerSuccesses++;
+            }finally{
+                // A refused optional offer cannot leave the actor chasing an
+                // incidental corridor opponent instead of its original boss.
+                // Preserve any distinct retarget made by a native callback.
+                if(!cast&&original!=target&&raidBody.getTarget()==target&&NativeSocietyPowerBridge.validTarget(raidBody,original)){
+                    raidBody.setTarget(original);failedTransitTargetRestorations++;
+                }
+            }
         }
         @Override void retainAdditionalCombatChunks(Set<Long> chunks){
             // Keep the exact original companions tracked across their next
@@ -1544,6 +1557,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("original_body_movement_during_player_only_routes",nativeBodyMovementObservations);
             row.put("boss_phase_planner_calls",bossPlannerCalls);row.put("boss_phase_planner_successes",bossPlannerSuccesses);
             row.put("transit_planner_calls",transitPlannerCalls);row.put("transit_planner_successes",transitPlannerSuccesses);
+            row.put("failed_transit_target_restorations",failedTransitTargetRestorations);
             row.put("boss_damage_scope","original_native_melee_ranged_and_attributed_magic");row.put("native_boss_movement_updates",nativeBossMovementUpdates);
             row.put("original_party_cover",originalCoverEvidence());
             row.put("saved_world_readback",true);
@@ -1724,6 +1738,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("boss_damage_scope","original_native_melee_ranged_and_attributed_magic");row.put("second_native_boss_movement_updates",nativeBossMovementUpdates);
             row.put("second_original_party_cover",originalCoverEvidence());
             row.put("second_original_boss_health",initialBossHealth);row.put("second_original_boss_max_health",initialBossMaxHealth);
+            row.put("second_failed_transit_target_restorations",failedTransitTargetRestorations);
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));completeSaved=true;return true;
         }
         void checkpointJourney(String filename)throws Exception{
@@ -1755,6 +1770,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             damage=initialBossHealth=initialBossMaxHealth=0;lastAttack=Long.MIN_VALUE;
             bossPlayerRoute.clear();bossBodyRoute.clear();visitedBossWaypoints.clear();originalRoomBounds=null;originalLairDistance=null;originalLairRoom=-1;originalRoomGraph.clear();
             transitPlannerCalls=transitPlannerSuccesses=0;
+            failedTransitTargetRestorations=0;
             nativeBossMovementUpdates=0;
             originalCover.clear();coverStartingSkills.clear();coverConfigured=coverFinalPause=false;
             coverBossHits=0;coverBossDamage=0;

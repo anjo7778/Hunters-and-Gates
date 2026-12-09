@@ -22,7 +22,8 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.AABB;
 
 /** Real native sugar cane growth and top-stalk harvesting for one current
- * lectern. No forced random ticks, automatic item grants or new work clock. */
+ * lectern repair or funded construction input. No forced random ticks,
+ * automatic item grants or new work clock. */
 final class MunicipalRegionalCaneSupply {
     private MunicipalRegionalCaneSupply(){}
     enum Kind { HARVEST, PLANT }
@@ -70,6 +71,41 @@ final class MunicipalRegionalCaneSupply {
                 ||!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
                 ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.LECTERN,before)!=null
                 ||!feasible(level,f,before))return null;
+        return nativeTask(level,f,before,stock->feasible(level,f,stock));
+    }
+    static MunicipalRegionalStoneSupply.ConstructionDemand constructionDemand(ServerLevel level,CityLifeState state,
+            InfrastructurePlan plan,InfrastructurePlan.Facility donor){
+        return donor!=null&&donor.regionalCane()
+                ?MunicipalRegionalStoneSupply.constructionProjectDemand(level,state,plan,donor,"minecraft:sugar_cane"):null;
+    }
+    /** The same three native stems and storage owner supply the bounded
+     * current consumer shortage, after retaining hardware and seed stock. */
+    static Task constructionPlan(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,int shortage){
+        if(!level.getServer().isSameThread()||!f.regionalCane()||before.size()!=27
+                ||MunicipalRegionalProduction.workpoint(level,f,Items.LECTERN)==null
+                ||!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
+                ||!MunicipalConstructionCanePolicy.needsHarvest(MunicipalRawSupply.count(before,Items.SUGAR_CANE),shortage))return null;
+        return nativeTask(level,f,before,stock->MunicipalConstructionCanePolicy.needsHarvest(
+                MunicipalRawSupply.count(stock,Items.SUGAR_CANE),shortage));
+    }
+    static Task constructionTask(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f,
+            BarrelBlockEntity stock,MunicipalRegionalStoneSupply.ConstructionDemand demand){
+        if(demand==null||stock==null||MunicipalStorageRecovery.donorStock(level,state,f)!=stock)return null;
+        return constructionPlan(level,f,MunicipalRawSupply.snapshot(stock),demand.count());
+    }
+    static int constructionOffer(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,
+            InfrastructurePlan.Facility destination,ItemStack held,int wanted){
+        if(!donor.regionalCane()||!held.is(Items.SUGAR_CANE))return wanted;
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        var source=MunicipalRegionalStoneSupply.constructionSource(level,state,plan);
+        if(source==null||!source.equals(destination)||!plan.regionalRecoveryDonors().contains(donor)
+                ||!plan.municipalFreightOrigin(donor,source)||!MunicipalRepairSupply.matches(held,Items.SUGAR_CANE))return 0;
+        var stock=MunicipalStorageRecovery.donorStock(level,state,donor);if(stock==null)return 0;
+        return MunicipalConstructionCanePolicy.offer(MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),Items.SUGAR_CANE),
+                held.getCount(),wanted);
+    }
+    private static Task nativeTask(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,
+                                   java.util.function.Predicate<List<ItemStack>> stillNeeded){
         boolean live=false;BlockPos empty=null;
         for(var root:MunicipalRegionalCaneYard.roots(f)){
             if(!ready(level,root))continue;
@@ -93,7 +129,7 @@ final class MunicipalRegionalCaneSupply {
         // surviving ready stem, and consume one actual held cane.
         if(live||empty==null)return null;
         var afterSeed=new ArrayList<>(before);
-        if(!MunicipalRawSupply.remove(afterSeed,Items.SUGAR_CANE,1)||!feasible(level,f,afterSeed))return null;
+        if(!MunicipalRawSupply.remove(afterSeed,Items.SUGAR_CANE,1)||!stillNeeded.test(afterSeed))return null;
         return new Task(Kind.PLANT,empty);
     }
 
@@ -101,13 +137,25 @@ final class MunicipalRegionalCaneSupply {
                         Civilian person,Villager body,BarrelBlockEntity stock,Task requested){
         var infrastructure=InfrastructureServer.planFor(level).orElse(null);
         if(state.reconstructionCommit||job==null||infrastructure==null||requested==null
-                ||MunicipalRegionalProduction.currentDemand(level,state,infrastructure,Items.LECTERN)!=job
-                ||!f.equals(MunicipalRegionalProduction.donor(level,state,infrastructure,person))
+                ||MunicipalRegionalProduction.currentDemand(level,state,infrastructure,Items.LECTERN)!=job)return false;
+        return perform(level,state,infrastructure,f,person,body,stock,requested,before->plan(level,f,before));
+    }
+    static boolean constructionWork(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f,
+            Civilian person,Villager body,BarrelBlockEntity stock,MunicipalRegionalStoneSupply.ConstructionDemand demand,Task requested){
+        var infrastructure=InfrastructureServer.planFor(level).orElse(null);
+        if(state.reconstructionCommit||infrastructure==null||demand==null||requested==null
+                ||!demand.equals(constructionDemand(level,state,infrastructure,f)))return false;
+        return perform(level,state,infrastructure,f,person,body,stock,requested,before->constructionPlan(level,f,before,demand.count()));
+    }
+    private static boolean perform(ServerLevel level,CityLifeState state,InfrastructurePlan infrastructure,
+            InfrastructurePlan.Facility f,Civilian person,Villager body,BarrelBlockEntity stock,Task requested,
+            java.util.function.Function<List<ItemStack>,Task> planner){
+        if(state.reconstructionCommit||person==null||!f.equals(MunicipalRegionalProduction.donor(level,state,infrastructure,person))
                 ||body!=CityLifeService.transitBody(level,person.id)
                 ||!CityRepairCrew.present(level,body,f,requested.position())||body.isOnFire()||body.isInWater()
                 ||MunicipalStorageRecovery.donorStock(level,state,f)!=stock)return false;
         var before=MunicipalRawSupply.snapshot(stock);
-        if(!requested.equals(plan(level,f,before))||!MunicipalRawSupply.unchanged(stock,before))return false;
+        if(!requested.equals(planner.apply(before))||!MunicipalRawSupply.unchanged(stock,before))return false;
         var pos=requested.position();
         if(requested.kind()==Kind.PLANT){
             int slot=-1;

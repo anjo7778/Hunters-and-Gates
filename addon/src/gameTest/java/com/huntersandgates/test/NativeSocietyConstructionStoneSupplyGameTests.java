@@ -150,6 +150,69 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         h.succeed();
     }
 
+    /** Explicit grown-stalk fixture. Native harvesting and seed custody
+     * are exercised without claiming naturally elapsed growth or delivery. */
+    @GameTest(template="empty",batch="huntersgates_construction_cane_controls",timeoutTicks=300)
+    public static void constructionCaneHarvestUsesRealStockAndRetainsSeedReserve(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,InfrastructurePlan.REGIONAL_CANE_TEMPLATE_POLICY,Items.LECTERN)){
+            var stock=f.donorStock;
+            f.stock(0).setItem(1,new ItemStack(Items.OAK_PLANKS,32));
+            f.stock(0).setItem(2,new ItemStack(Items.LEATHER,3));
+            var roots=MunicipalRegionalCaneYard.roots(f.donor);var root=roots.getFirst();var top=root.above();
+            stock.setItem(0,new ItemStack(Items.SUGAR_CANE,10));
+            f.level.setBlock(top,Blocks.SUGAR_CANE.defaultBlockState(),18);
+            var demand=method("MunicipalRegionalCaneSupply","constructionDemand",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.class,InfrastructurePlan.Facility.class);
+            var task=method("MunicipalRegionalCaneSupply","constructionTask",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,BarrelBlockEntity.class,demandType());
+            var taskType=Class.forName("com.huntersandgates.citylife.MunicipalRegionalCaneSupply$Task");
+            var work=method("MunicipalRegionalCaneSupply","constructionWork",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,Civilian.class,Villager.class,BarrelBlockEntity.class,demandType(),taskType);
+            var offer=method("MunicipalRegionalCaneSupply","constructionOffer",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,InfrastructurePlan.Facility.class,ItemStack.class,int.class);
+            var original=demand.invoke(null,f.level,f.state,f.plan,f.donor);
+            var planned=task.invoke(null,f.level,f.state,f.donor,stock,original);
+            h.assertTrue(original!=null&&planned!=null&&f.state.repairs().isEmpty(),
+                    "The funded native lectern recipe admits the original regional cane farm");
+            long money=f.state.totalGold(),escrow=f.project(0).escrow();int cursor=f.project(0).cursor();
+            h.assertTrue((Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(0),16)==0,
+                    "Construction cannot export the nine hardware inputs and one seed");
+            var stance=root.north(2);
+            f.level.setBlock(stance.below(),Blocks.SMOOTH_STONE.defaultBlockState(),18);
+            f.level.setBlock(stance,Blocks.AIR.defaultBlockState(),18);
+            f.level.setBlock(stance.above(),Blocks.AIR.defaultBlockState(),18);
+            f.publishBody(stance);
+            h.assertTrue((Boolean)work.invoke(null,f.level,f.state,f.donor,f.clerk,f.body,stock,original,planned)
+                            &&f.level.getBlockState(top).isAir()&&f.level.getBlockState(root).is(Blocks.SUGAR_CANE)
+                            &&count(stock,Items.SUGAR_CANE)==11,
+                    "The existing attending clerk removes exactly one actual upper stalk and retains its native base");
+            h.assertTrue(task.invoke(null,f.level,f.state,f.donor,stock,original)==null
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(0),16)==1
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(1,FacilityKind.WORKSHOP),stock.getItem(0),16)==0,
+                    "Living bases without upper growth produce nothing; only actual surplus can be offered to the original workshop");
+            // Explicit fixture damage removes the surviving stems; the
+            // original paid worker must use an actual held seed to replant.
+            for(var p:roots)f.level.setBlock(p,Blocks.AIR.defaultBlockState(),18);
+            var seed=task.invoke(null,f.level,f.state,f.donor,stock,original);
+            h.assertTrue(seed!=null&&(Boolean)work.invoke(null,f.level,f.state,f.donor,f.clerk,f.body,stock,original,seed)
+                            &&f.level.getBlockState(root).is(Blocks.SUGAR_CANE)
+                            &&count(stock,Items.SUGAR_CANE)==10&&task.invoke(null,f.level,f.state,f.donor,stock,original)==null,
+                    "Replanting consumes one held item and does not create mature growth");
+            f.level.setBlock(top,Blocks.SUGAR_CANE.defaultBlockState(),18);
+            var stale=task.invoke(null,f.level,f.state,f.donor,stock,original);
+            var next=DevelopmentBlueprint.steps(f.site(0,FacilityKind.SHOP)).get(cursor).position();
+            f.level.setBlock(next,Blocks.DIAMOND_BLOCK.defaultBlockState(),18);
+            h.assertTrue(stale!=null&&demand.invoke(null,f.level,f.state,f.plan,f.donor)==null
+                            &&!(Boolean)work.invoke(null,f.level,f.state,f.donor,f.clerk,f.body,stock,original,stale)
+                            &&f.level.getBlockState(top).is(Blocks.SUGAR_CANE)&&count(stock,Items.SUGAR_CANE)==10
+                            &&f.project(0).cursor()==cursor&&f.project(0).escrow()==escrow
+                            &&f.state.totalGold()==money&&f.state.parcels().isEmpty(),
+                    "Obstructed original construction invalidates stale harvesting without minting stock, money or freight");
+            f.level.setBlock(next,Blocks.AIR.defaultBlockState(),18);
+        }
+        h.succeed();
+    }
+
     private static final class Extraction implements AutoCloseable {
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;
@@ -230,6 +293,10 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         Villager body;boolean closed;
         Fixture(GameTestHelper h)throws Exception{this(h,false);}
         Fixture(GameTestHelper h,boolean forestry)throws Exception{
+            this(h,forestry?InfrastructurePlan.REGIONAL_FORESTRY_TEMPLATE_POLICY:InfrastructurePlan.REGIONAL_EXTRACTION_TEMPLATE_POLICY,
+                    forestry?Items.BARREL:Items.SMOOTH_STONE_SLAB);
+        }
+        Fixture(GameTestHelper h,String donorPolicy,Item currentMaterial)throws Exception{
             this.h=h;original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             mobGriefing=level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
             try{
@@ -246,7 +313,7 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                     facilities.add(facility(city,FacilityKind.APARTMENT,dx+208,z,InfrastructurePlan.TEMPLATE_POLICY));
                     facilities.add(facility(city,FacilityKind.HOUSE,dx+64,z+48,policy));
                 }
-                donor=facility(2,FacilityKind.GOVERNMENT,x,z+192,forestry?InfrastructurePlan.REGIONAL_FORESTRY_TEMPLATE_POLICY:InfrastructurePlan.REGIONAL_EXTRACTION_TEMPLATE_POLICY);facilities.add(donor);
+                donor=facility(2,FacilityKind.GOVERNMENT,x,z+192,donorPolicy);facilities.add(donor);
                 var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
                 plan=((InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),facilities,List.of(),List.of())).withConstructionWorkshops();
                 var saved=InfrastructureSavedData.create(plan);original.active.put(level,saved);h.assertTrue(state.bind(plan.fingerprint()),"Original Society state binds the explicit finite native plan");
@@ -267,7 +334,7 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                     h.assertTrue(paid==16,"Real purchases create the existing city's funded current demand");
                 }
                 CityDevelopment.advance(level,state,3);
-                for(int city=0;city<2;city++){declareBefore(city,forestry?Items.BARREL:Items.SMOOTH_STONE_SLAB);stock(city).setItem(0,new ItemStack(Items.COAL));}
+                for(int city=0;city<2;city++){declareBefore(city,currentMaterial);stock(city).setItem(0,new ItemStack(Items.COAL));}
                 donorStock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(donor));
                 h.assertTrue(donorStock!=null&&donorStock.isEmpty()&&MunicipalRegionalStoneYard.cells(donor).size()==16,
                         "The original regional donor owns an initially empty native locker and only its sixteen existing source cells");

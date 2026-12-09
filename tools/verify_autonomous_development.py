@@ -56,6 +56,7 @@ GROWTH_NATIVE = (
     "fundedconstructionminesoriginalstonewithnativeattendanceandcustody",
     "constructionstonepreservesrecoveryreserveandrejectschangedorforeigndemand",
     "constructiontimberretainshardwarereserveandrejectsstaledemand",
+    "constructioncaneharvestusesrealstockandretainsseedreserve",
 )
 GROWTH_JOURNEY = (
     "originalengineerautomaticallyreservesbuildsandopensanadditionalshopfromnewsales",
@@ -69,6 +70,10 @@ NATIVE_GROUPS = {
     "growth_journey": GROWTH_JOURNEY,
 }
 JVM_REQUIRED = {
+    "MunicipalConstructionCanePolicyTest": (
+        "repeatedShortagesRetainNineHardwareInputsAndOneSeed",
+        "actualSlotStockAndDemandBoundEveryCaneOffer",
+    ),
     "MunicipalConstructionTimberPolicyTest": (
         "ongoingDemandCanHarvestAgainAfterEachActualShipment",
         "demandAndRealStockBoundEveryOffer",

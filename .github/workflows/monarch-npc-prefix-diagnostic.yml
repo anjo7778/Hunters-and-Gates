@@ -1,11 +1,5 @@
 name: Monarch personal trial campaigns
 on:
-  push:
-    branches: ['diagnostic/monarch-preserve-paid-trial-source-20261207', 'diagnostic/monarch-void-pursuit-viability-20261207']
-    paths:
-      - 'addon/**'
-      - 'tools/*monarch*solo*.py'
-      - '.github/workflows/monarch-npc-prefix-diagnostic.yml'
   workflow_dispatch:
   workflow_call:
 permissions:

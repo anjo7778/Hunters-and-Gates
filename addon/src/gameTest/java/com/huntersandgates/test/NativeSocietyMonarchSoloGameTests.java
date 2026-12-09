@@ -13,6 +13,23 @@ import net.neoforged.neoforge.gametest.*;
 /** Earned identity/mastery are explicit prerequisites; admission and body return use production owners. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchSoloGameTests {
+    /** Long real-combat journeys run only in their fresh audited campaign,
+     * independently of the ordinary native safety/control suite. */
+    @GameTestGenerator public static java.util.Collection<TestFunction> preparedPersonalCampaigns(){
+        if(!Boolean.getBoolean("huntersgates.monarchSoloCampaigns"))return java.util.List.of();
+        return java.util.List.of(
+                new TestFunction("monarch_solo_paid_plague","plaguenpcearnspartialinitsownnativetrialwithoutpartyassistance","huntersgates:empty",3600,0,true,NativeSocietyMonarchSoloGameTests::plagueNpcEarnsPartialInItsOwnNativeTrialWithoutPartyAssistance),
+                new TestFunction("monarch_solo_paid_plague_complete","sameplaguenpcearnspartialandcompleteacrossdistinctsolotrials","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials),
+                new TestFunction("monarch_solo_paid_shadow","sameshadownpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameShadowNpcEarnsBothStagesAlone),
+                new TestFunction("monarch_solo_paid_destruction","samedestructionnpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameDestructionNpcEarnsBothStagesAlone),
+                new TestFunction("monarch_solo_paid_judgment","samejudgmentnpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameJudgmentNpcEarnsBothStagesAlone),
+                new TestFunction("monarch_solo_paid_frost","samefrostnpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameFrostNpcEarnsBothStagesAlone),
+                new TestFunction("monarch_solo_paid_evolution","sameevolutionnpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameEvolutionNpcEarnsBothStagesAlone),
+                new TestFunction("monarch_solo_paid_iron_body","sameironbodynpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameIronBodyNpcEarnsBothStagesAlone),
+                new TestFunction("monarch_solo_paid_creation","samecreationnpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameCreationNpcEarnsBothStagesAlone),
+                new TestFunction("monarch_solo_paid_void","samevoidnpcearnsbothstagesalone","huntersgates:empty",67000,0,true,NativeSocietyMonarchSoloGameTests::sameVoidNpcEarnsBothStagesAlone)
+        );
+    }
     @GameTest(template="empty",batch="monarch_solo_recovery_gear",timeoutTicks=6000)
     public static void attunedNpcSpendsOnlyOriginalRecoveryChargesBeforeAnotherPermittedTrial(GameTestHelper helper){
         var probe=new SoloProbe(helper,"judgment",false,"owned_recovery_control");
@@ -210,44 +227,34 @@ public final class NativeSocietyMonarchSoloGameTests {
             });
         }catch(Throwable failure){probe.close();throw failure;}
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_plague",timeoutTicks=3600)
     public static void plagueNpcEarnsPartialInItsOwnNativeTrialWithoutPartyAssistance(GameTestHelper helper){
         var probe=new SoloProbe(helper,"plague",false);
         helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=67000)
     public static void samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials(GameTestHelper helper){
         var probe=new SoloProbe(helper,"plague",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_shadow",timeoutTicks=67000)
     public static void sameShadowNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"shadow",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_destruction",timeoutTicks=67000)
     public static void sameDestructionNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"destruction",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_judgment",timeoutTicks=67000)
     public static void sameJudgmentNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"judgment",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_frost",timeoutTicks=67000)
     public static void sameFrostNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"frost",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_evolution",timeoutTicks=67000)
     public static void sameEvolutionNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"evolution",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_iron_body",timeoutTicks=67000)
     public static void sameIronBodyNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"iron_body",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_creation",timeoutTicks=67000)
     public static void sameCreationNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"creation",true);helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_void",timeoutTicks=67000)
     public static void sameVoidNpcEarnsBothStagesAlone(GameTestHelper helper){
         var probe=new SoloProbe(helper,"void",true);helper.onEachTick(probe::tick);
     }

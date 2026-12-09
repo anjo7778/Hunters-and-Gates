@@ -14,7 +14,7 @@ def main():
     env=dict(os.environ);env["GITHUB_SHA"]=source
     pattern="same.*NpcEarnsBothStagesAlone|samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials"
     env["ORG_GRADLE_PROJECT_gameTestFilter"]=pattern
-    command=[str(root/("addon/gradlew.bat" if os.name=="nt" else "addon/gradlew")),"--no-daemon","--no-parallel","--max-workers=2","--console=plain","-PfullPackRuntime=true",":runGameTestServer"]
+    command=[str(root/("addon/gradlew.bat" if os.name=="nt" else "addon/gradlew")),"--no-daemon","--no-parallel","--max-workers=2","--console=plain","-PfullPackRuntime=true","-PmonarchSoloCampaigns=true",":runGameTestServer"]
     if args.offline:command.insert(1,"--offline")
     record=dict(source=source,diff=diff,filter=pattern,command=command,started=datetime.datetime.now(datetime.timezone.utc).isoformat(),scope="nine_disclosed_prepared_native_personal_campaigns",ci_acceptance=os.environ.get("GITHUB_ACTIONS")=="true")
     def write(): (out/"launch.json").write_text(json.dumps(record,indent=2)+"\n",encoding="utf8")

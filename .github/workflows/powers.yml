@@ -14,6 +14,8 @@ on:
       - 'tools/verify_god_acquisition.py'
       - 'tools/verify_monarch_authority_expedition.py'
       - 'tools/verify_monarch_authority_expiry.py'
+      - 'tools/*monarch*solo*.py'
+      - '.github/workflows/monarch-npc-prefix-diagnostic.yml'
       - 'tools/verify_judgment_authority_gallery.py'
       - 'tools/judgment_authority_evidence.py'
       - 'tools/verify_monarch_gallery.py'

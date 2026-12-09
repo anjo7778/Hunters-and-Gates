@@ -804,6 +804,10 @@ neoForge {
             def foodSupplyProof = providers.gradleProperty('cityFoodSupplyProof').getOrElse('false').toBoolean()
             if (foodSupplyProof && !cityConstructionProof) throw new GradleException('Generated Food supply requires the explicit full construction native proof.')
             systemProperty 'huntersgates.cityFoodSupplyProof', foodSupplyProof.toString()
+            def foodSupplyStage = providers.gradleProperty('cityFoodSupplyStage').getOrElse(cityConstructionReopen ? 'deliver' : 'setup')
+            if (foodSupplyProof && (!(foodSupplyStage in ['setup','deliver','verify']) || (foodSupplyStage == 'setup') == cityConstructionReopen))
+                throw new GradleException('Generated Food supply uses a fresh setup, reopened delivery, then reopened saved-receipt verification.')
+            systemProperty 'huntersgates.cityFoodSupplyStage', foodSupplyStage
             def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
             if (deferredProof && !cityConstructionProof) throw new GradleException('Native deferred terrain proof requires explicit isolated full construction proof.')
             systemProperty 'huntersgates.cityTellusDeferredProof', deferredProof.toString()

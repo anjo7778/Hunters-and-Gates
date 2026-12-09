@@ -22,8 +22,8 @@ def example():
                     quantity=8, payment=16, position=dict(dimension='minecraft:overworld', x=40, y=80, z=0))
     journeys = [dict(manifest=shipment(i), driver=source['workers'][0], samples=200, walked=30.0,
                      largest_step=.2, arrived=True, paid=True, returned=True) for i in (1, 2)]
-    data['food_supply'] = dict(schema=1, scope='Synthetic test only', retail=district['retail'], supplier=source['id'],
-                               ordinary_ticks=1000, reopen=False, last_paid=shipment(2), journeys=journeys)
+    data['food_supply'] = dict(schema=2, stage='deliver', scope='Synthetic test only', retail=district['retail'], supplier=source['id'],
+                               ordinary_ticks=1000, reopen=True, last_paid=shipment(2), journeys=journeys)
     return data
 
 
@@ -100,11 +100,18 @@ class GeneratedSupplyEvidenceTests(unittest.TestCase):
     def test_reopen_preserves_original_binding_and_monotonic_paid_sequence(self):
         first = example()
         reopened = deepcopy(first)
-        reopened['food_supply'].update(reopen=True, journeys=[])
-        gate.observation(reopened, reopened['food_district'], True, first)
+        reopened['food_supply'].update(stage='verify', journeys=[])
+        gate.observation(reopened, reopened['food_district'], 'verify', first)
         reopened['food_supply']['last_paid']['sequence'] = 1
         with self.assertRaisesRegex(ValueError, 'rolled back'):
-            gate.observation(reopened, reopened['food_district'], True, first)
+            gate.observation(reopened, reopened['food_district'], 'verify', first)
+
+    def test_setup_cannot_be_promoted_to_deliveries_or_final_receipt_reopen(self):
+        data=example();row=data['food_supply'];row.update(stage='setup',reopen=False,supplier='',journeys=[]);row.pop('last_paid')
+        gate.observation(data,data['food_district'],'setup')
+        with self.assertRaises(ValueError):gate.observation(data,data['food_district'],'deliver')
+        completed=example();completed['food_supply'].update(stage='verify',journeys=[])
+        with self.assertRaises(ValueError):gate.observation(completed,completed['food_district'],'verify',data)
 
 
 if __name__ == '__main__':

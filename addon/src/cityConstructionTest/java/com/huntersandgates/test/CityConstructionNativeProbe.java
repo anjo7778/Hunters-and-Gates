@@ -32,6 +32,8 @@ public final class CityConstructionNativeProbe {
     private static final boolean REOPEN=Boolean.getBoolean("huntersgates.cityConstructionReopen");
     private static com.google.gson.JsonObject previous;
     private static String previousHash;
+    private static String previousSupplyHash;
+    private static final Map<net.minecraft.world.level.block.state.BlockState,byte[]> BLOCK_ENCODINGS=new HashMap<>();
     private static final List<Map<String,Object>> CHECKS=new ArrayList<>();
     private static final List<net.minecraft.world.level.ChunkPos> chunks=new ArrayList<>();
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
@@ -106,7 +108,20 @@ public final class CityConstructionNativeProbe {
                 foodTrial=new NativeFoodDistrictTrial(level,REOPEN?previous.getAsJsonObject("food_district"):null);
                 if(Boolean.getBoolean("huntersgates.cityFoodSupplyProof")){
                     if(REOPEN)require(previous.has("food_supply")&&previous.get("food_supply").isJsonObject(),"Generated supply reopen requires its original delivery observation");
-                    foodSupplyTrial=new NativeGeneratedFoodSupplyTrial(level,REOPEN?previous.getAsJsonObject("food_supply"):null);
+                    var stage=System.getProperty("huntersgates.cityFoodSupplyStage","setup");
+                    require(stage.equals("setup")!=REOPEN,"Generated supply phase does not match native process mode");
+                    var priorSupply=REOPEN?previous.getAsJsonObject("food_supply"):null;
+                    if(stage.equals("verify")){
+                        byte[] bytes=Files.readAllBytes(FMLPaths.GAMEDIR.get().resolve("city-construction-reopen-result.json"));
+                        var delivered=com.google.gson.JsonParser.parseString(new String(bytes,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                        require(delivered.get("status").getAsString().equals("passed")&&delivered.get("native_stop_completed").getAsBoolean()
+                                &&delivered.get("mode").getAsString().equals("reopen")&&delivered.get("source").equals(previous.get("source"))
+                                &&delivered.get("previous_result_sha256").getAsString().equals(previousHash)
+                                &&delivered.get("food_district").equals(previous.get("food_district")),"Receipt reopen requires the original successful same-source delivery process");
+                        previousSupplyHash=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+                        priorSupply=delivered.getAsJsonObject("food_supply");
+                    }
+                    foodSupplyTrial=new NativeGeneratedFoodSupplyTrial(level,priorSupply);
                 }
             }
             if(NativeTellusTerrainPair.ENABLED)terrainPair=NativeTellusTerrainPair.begin(level,roadSample,REOPEN?previous:null);
@@ -131,7 +146,10 @@ public final class CityConstructionNativeProbe {
             var digest=java.security.MessageDigest.getInstance("SHA-256");
             for(int y=hospital.groundY();y<=hospital.groundY()+12;y++)for(int z=box.minZ();z<=box.maxZ();z++)for(int x=box.minX();x<=box.maxX();x++){
                 var state=level.getBlockState(new BlockPos(x,y,z));if(state.getBlock() instanceof BedBlock)beds++;if(state.getBlock() instanceof DoorBlock)doors++;
-                digest.update((state.toString()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                // Native BlockState values and their text are immutable. Keep
+                // every original block read and exact byte/hash comparison;
+                // avoid allocating the same state strings on every tick.
+                digest.update(BLOCK_ENCODINGS.computeIfAbsent(state,s->(s.toString()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8)));
             }
             require(beds>=2&&doors>=2,"Actual native hospital lacks its original furnished beds/entrance");
             for(var room:hospital.rooms()){
@@ -206,6 +224,7 @@ public final class CityConstructionNativeProbe {
         data.put("development_reservation",developmentTrial==null?Map.of():developmentTrial.record());
         data.put("food_district",foodTrial==null?Map.of():foodTrial.record());
         if(foodSupplyTrial!=null)data.put("food_supply",foodSupplyTrial.record());
+        if(previousSupplyHash!=null)data.put("food_supply_previous_sha256",previousSupplyHash);
         data.put("traffic_corners",NativeConstructionTrafficTrial.CORNERS);
         if(!trafficFailure.isEmpty())data.put("traffic_failure_diagnostics",trafficFailure);
         data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));
@@ -216,6 +235,7 @@ public final class CityConstructionNativeProbe {
                 try{
                     net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
                     if(foodTrial!=null)foodTrial.verifySaved();
+                    if(foodSupplyTrial!=null)data.put("food_supply_native_owner_sha256",foodSupplyTrial.verifySaved());
                     var files=new TreeMap<String,String>();
                     try(var paths=Files.list(server.getWorldPath(LevelResource.ROOT).resolve("data"))){
                         for(var path:paths.filter(p->p.getFileName().toString().startsWith("huntersgates_")&&p.toString().endsWith(".dat")).toList())files.put(path.getFileName().toString(),java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))));

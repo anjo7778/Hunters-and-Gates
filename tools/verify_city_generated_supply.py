@@ -6,6 +6,7 @@ customer purchases have separate acceptance requirements.
 from pathlib import Path
 from uuid import UUID
 import argparse
+import hashlib
 import json
 import math
 from verify_city_food_generation import verify as generation, observation as district_observation, require
@@ -31,22 +32,30 @@ def manifest(value, supplier, retail):
     return value
 
 
-def observation(data, district, reopen=False, original=None):
+def observation(data, district, stage='deliver', original=None):
     row = data.get('food_supply')
-    require(type(row) is dict and set(row) == {'schema', 'scope', 'retail', 'supplier', 'ordinary_ticks', 'reopen', 'last_paid', 'journeys'}
-            and type(row['schema']) is int and row['schema'] == 1 and row['reopen'] is reopen
+    fields = {'schema', 'stage', 'scope', 'retail', 'supplier', 'ordinary_ticks', 'reopen', 'journeys'}
+    if stage != 'setup':
+        fields.add('last_paid')
+    require(stage in ('setup', 'deliver', 'verify') and type(row) is dict and set(row) == fields
+            and type(row['schema']) is int and row['schema'] == 2 and row['stage'] == stage and row['reopen'] is (stage != 'setup')
             and type(row['ordinary_ticks']) is int and 1 <= row['ordinary_ticks'] <= 6000,
             'Missing bounded normally generated automatic supply observation')
     require(row['retail'] == district['retail'] and type(row['scope']) is str and row['scope'], 'Supply belongs to another original shop')
+    if stage == 'setup':
+        require(row['journeys'] == [] and type(row['supplier']) is str, 'Setup cannot claim delivery journeys')
+        require(not row['supplier'] or row['supplier'] in {p['id'] for p in district['premises']
+                if p['kind'] in ('WAREHOUSE', 'AGRICULTURAL_CENTER')}, 'Setup binding names another source')
+        return row
     sources = [p for p in district['premises'] if p['id'] == row['supplier'] and p['kind'] in ('WAREHOUSE', 'AGRICULTURAL_CENTER')]
     require(len(sources) == 1, 'Supply was not bound to its original generated source')
     workers = set(sources[0]['workers'])
     manifest(row['last_paid'], row['supplier'], row['retail'])
     journeys = row['journeys']
     require(type(journeys) is list and len(journeys) <= 32, 'Unbounded generated journey inventory')
-    if reopen:
+    if stage == 'verify':
         require(not journeys and original is not None, 'Reopen requires original fresh observations, not replacement journeys')
-        first = observation(original, district_observation(original))
+        first = observation(original, district_observation(original), 'deliver')
         require(first['retail'] == row['retail'] and first['supplier'] == row['supplier']
                 and row['last_paid']['sequence'] >= first['last_paid']['sequence'], 'Reopen changed or rolled back the original binding or paid sequence')
         return row
@@ -76,28 +85,46 @@ def saved_owners(world, row):
     food = tag(read_nbt(world / 'data/huntersgates_food_economy.dat', limit=8 * 1024 * 1024), 'data', 10)
     require(tag(food, 'automatic_city_supply', 1) == 1 and tag(food, 'city_supply_activated', 1) == 1,
             'Original automatic binding policy was not durably saved')
-    economy = parse_json(tag(food, 'economy', 7).decode('utf-8'))
-    paid = row['last_paid']
-    require(economy.get('citySupplyAcknowledgements', {}).get(row['retail']) == paid
-            and economy.get('deliveryCount', 0) >= 2 and economy.get('shipmentSequence', 0) >= paid['sequence']
-            and f"shipment:{paid['sequence']}" not in economy.get('shipments', {}), 'Original Food primary lacks the exact retired paid receipt')
     native = tag(read_nbt(world / 'data/hunter_society.dat'), 'data', 10)
     require(tag(native, 'worldAgeInitialized', 1) == 1, 'Original native Society bootstrap did not complete')
     services = tag(native, 'huntersgates_society_services', 10)
     city = parse_json(tag(services, 'citylife', 7).decode('utf-8'))
     businesses = [b for b in city['businesses'] if b['facility'] == row['retail']]
+    if row['stage'] == 'setup':
+        require(len(businesses) == 1 and (businesses[0].get('finiteFoodSupplier') or '') == row['supplier'],
+                'Original Society primary lost the generated ready shop or its existing binding')
+        return
+    economy = parse_json(tag(food, 'economy', 7).decode('utf-8'))
+    paid = row['last_paid']
+    require(economy.get('citySupplyAcknowledgements', {}).get(row['retail']) == paid
+            and economy.get('deliveryCount', 0) >= 2 and economy.get('shipmentSequence', 0) >= paid['sequence']
+            and f"shipment:{paid['sequence']}" not in economy.get('shipments', {}), 'Original Food primary lacks the exact retired paid receipt')
     expected = dict(shipmentSequence=paid['sequence'], source=paid['source'], destination=paid['destination'],
                     good=GOODS[paid['commodity']], quantity=paid['quantity'], payment=paid['payment'])
     require(len(businesses) == 1 and businesses[0].get('finiteFoodSupplier') == row['supplier']
             and businesses[0].get('lastFoodIntake') == expected, 'Original Society primary differs from its finite binding or paid receipt')
 
 
-def verify(result, world, source, reopen=False, original=None):
+def verify(result, world, source, stage='setup', original=None, setup_world=None, delivery=None, delivery_world=None):
+    reopen = stage != 'setup'
+    require(stage in ('setup', 'deliver', 'verify'), 'Unknown generated supply phase')
+    if reopen:
+        require(original is not None and setup_world is not None, 'Reopened proof requires preserved original setup owner bytes')
+        verify(original, setup_world, source, 'setup')
     district = generation(result, world, source, reopen, original)
     data = json.loads(result.read_bytes())
-    first = json.loads(original.read_bytes()) if original else None
-    row = observation(data, district, reopen, first)
-    require('hunter_society.dat' in data['saved_owner_sha256'], 'Stopped proof omits original Society primary bytes')
+    first = None
+    if stage == 'verify':
+        require(delivery is not None and delivery_world is not None, 'Final verification requires the preceding actual delivery process and its stopped bytes')
+        verify(delivery, delivery_world, source, 'deliver', original, setup_world)
+        first = json.loads(delivery.read_bytes())
+        require(data.get('food_supply_previous_sha256') == hashlib.sha256(delivery.read_bytes()).hexdigest(),
+                'Final process is not bound to the exact original completed delivery report')
+    row = observation(data, district, stage, first)
+    hashes = data.get('food_supply_native_owner_sha256')
+    require(type(hashes) is dict and set(hashes) == {'hunter_society.dat'}
+            and hashes['hunter_society.dat'] == hashlib.sha256((world/'data/hunter_society.dat').read_bytes()).hexdigest(),
+            'Stopped proof omits or mismatches the original Society primary bytes')
     saved_owners(world, row)
     return row
 
@@ -107,11 +134,14 @@ def main():
     p.add_argument('result', type=Path)
     p.add_argument('--world', type=Path, required=True)
     p.add_argument('--source', required=True)
-    p.add_argument('--reopen', action='store_true')
+    p.add_argument('--stage', choices=['setup', 'deliver', 'verify'], required=True)
     p.add_argument('--original', type=Path)
+    p.add_argument('--setup-world', type=Path)
+    p.add_argument('--delivery', type=Path)
+    p.add_argument('--delivery-world', type=Path)
     args = p.parse_args()
-    row = verify(args.result, args.world, args.source, args.reopen, args.original)
-    print('Verified generated automatic local Food supply:', row['retail'])
+    row = verify(args.result, args.world, args.source, args.stage, args.original, args.setup_world, args.delivery, args.delivery_world)
+    print('Verified generated automatic local Food supply phase:', row['stage'], row['retail'])
 
 
 if __name__ == '__main__':

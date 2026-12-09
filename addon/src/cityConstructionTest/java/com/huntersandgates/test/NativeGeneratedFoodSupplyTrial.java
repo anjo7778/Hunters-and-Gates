@@ -8,6 +8,11 @@ import com.huntersandgates.food.*;
 import com.huntersandgates.food.economy.*;
 import com.huntersandgates.food.world.*;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesStorage;
+import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.LinkOption;
 import java.util.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.LevelResource;
@@ -19,8 +24,11 @@ final class NativeGeneratedFoodSupplyTrial {
     private final ServerLevel level;
     private final InfrastructurePlan.Facility facility,retail;
     private final JsonObject previous;
+    private final String stage=System.getProperty("huntersgates.cityFoodSupplyStage","setup");
     private final Map<Long,Journey> journeys=new LinkedHashMap<>();
     private String supplier;
+    private Path nativeOwnerFile;
+    private String infrastructure;
     private int ticks;
     private Map<String,Object> observation;
     private record Sample(long tick,Vec3 position){}
@@ -35,6 +43,10 @@ final class NativeGeneratedFoodSupplyTrial {
     }
     NativeGeneratedFoodSupplyTrial(ServerLevel level,JsonObject previous){
         this.level=level;this.previous=previous;
+        require(Set.of("setup","deliver","verify").contains(stage),"Unknown generated supply phase");
+        require(stage.equals("setup")?previous==null:previous!=null&&previous.get("schema").getAsInt()==2
+                &&previous.get("stage").getAsString().equals(stage.equals("deliver")?"setup":"deliver"),
+                "Generated supply requires its preceding actual native process phase");
         var plan=InfrastructureServer.planFor(level).orElseThrow();
         facility=plan.foodDistricts().getFirst();
         retail=plan.facility(FoodDistrictReservations.retailId(facility.site())).orElseThrow();
@@ -48,6 +60,19 @@ final class NativeGeneratedFoodSupplyTrial {
         if(city==null||city.business(retail.id())==null)return false;
         require(InfrastructureServer.isReady(level,retail.id()),"Generated shop owner precedes actual commissioning");
         var business=city.business(retail.id());
+        if(nativeOwnerFile==null){
+            var owner=SocietyServices.publishedNativeOwner(level.getServer()).orElseThrow();
+            var access=(WorkshopDataStorageAccessor)(Object)level.getDataStorage();
+            var names=access.huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==owner).map(Map.Entry::getKey).toList();
+            require(names.size()==1,"Original native Society owner is not uniquely cached");
+            nativeOwnerFile=access.huntersgates$dataFile(names.getFirst()).toPath().toAbsolutePath().normalize();
+            require(nativeOwnerFile.getParent().equals(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").toAbsolutePath().normalize()),
+                    "Original Society primary escaped its native world data directory");
+            infrastructure=city.infrastructureFingerprint();
+        }
+        if(stage.equals("setup")){
+            supplier=business.finiteFoodSupplier();observation=record(null);return true;
+        }
         if(business.finiteFoodSupplier()==null)return false;
         if(supplier==null)supplier=business.finiteFoodSupplier();
         require(supplier.equals(business.finiteFoodSupplier()),"Automatic supply switched the original bound source");
@@ -56,7 +81,7 @@ final class NativeGeneratedFoodSupplyTrial {
         double separation=source.loadingDock().distSqr(retail.entrance());
         require(separation>9&&separation<=FoodWorldActors.MAX_CITY_WALK*FoodWorldActors.MAX_CITY_WALK,
                 "Generated route exceeds the unchanged local courier limit");
-        if(previous!=null){
+        if(stage.equals("verify")){
             require(previous.get("supplier").getAsString().equals(supplier)&&previous.get("retail").getAsString().equals(retail.id()),
                     "Actual process reopen changed the original finite binding");
             var paid=food.economy().latestCitySupplyAcknowledgement(retail.id());
@@ -109,10 +134,31 @@ final class NativeGeneratedFoodSupplyTrial {
                 &&CitySupplyCoordinator.receiverEvidence(savedCity,CitySupplyCoordinator.receipt(paid))==CitySupplyRecovery.Receiver.APPLIED;
     }
     private Map<String,Object> record(FoodEconomy.CitySupplyManifest paid){
-        return Map.of("schema",1,"scope","Generated normal scheduler and original native couriers; no regional freight claim",
-                "retail",retail.id(),"supplier",supplier,"ordinary_ticks",ticks,"reopen",previous!=null,"last_paid",paid,
-                "journeys",journeys.values().stream().map(j->Map.of("manifest",j.manifest,"driver",j.driver,"samples",j.samples,
-                        "walked",j.walked,"largest_step",j.largestStep,"arrived",j.arrived,"paid",j.paid,"returned",j.returned)).toList());
+        var row=new LinkedHashMap<String,Object>();row.put("schema",2);row.put("stage",stage);
+        row.put("scope","Three original native processes: generated readiness/save, actual deliveries, persisted receipt reopen; no regional freight claim");
+        row.put("retail",retail.id());row.put("supplier",supplier==null?"":supplier);row.put("ordinary_ticks",ticks);
+        row.put("reopen",!stage.equals("setup"));if(paid!=null)row.put("last_paid",paid);
+        row.put("journeys",journeys.values().stream().map(j->Map.of("manifest",j.manifest,"driver",j.driver,"samples",j.samples,
+                "walked",j.walked,"largest_step",j.largestStep,"arrived",j.arrived,"paid",j.paid,"returned",j.returned)).toList());
+        return Map.copyOf(row);
+    }
+    Map<String,String> verifySaved()throws Exception{
+        require(observation!=null&&nativeOwnerFile!=null&&Files.isRegularFile(nativeOwnerFile,LinkOption.NOFOLLOW_LINKS),
+                "Original native Society primary was not saved by normal server stop");
+        var saved=SocietyServicesStorage.readPrimaryCity(nativeOwnerFile).orElseThrow();
+        require(saved.infrastructureFingerprint().equals(infrastructure)&&saved.business(retail.id())!=null,
+                "Normal native stop lost the original registered generated shop");
+        if(!stage.equals("setup")){
+            var food=FoodSavedData.readPrimary(nativeOwnerFile.getParent(),level.registryAccess()).orElseThrow();
+            var paid=food.economy().latestCitySupplyAcknowledgement(retail.id());
+            require(food.healthy()&&new Gson().toJsonTree(paid).equals(new Gson().toJsonTree(observation.get("last_paid")))
+                    &&saved.hasFiniteFoodSupplier(retail.id(),supplier)
+                    &&food.economy().citySupplyEvidence(paid)==CitySupplyRecovery.Source.RETIRED
+                    &&CitySupplyCoordinator.receiverEvidence(saved,CitySupplyCoordinator.receipt(paid))==CitySupplyRecovery.Receiver.APPLIED,
+                    "Normal native stop lost the exact original retired source and paid receiver receipt");
+        }
+        return Map.of(nativeOwnerFile.getFileName().toString(),java.util.HexFormat.of().formatHex(
+                java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(nativeOwnerFile))));
     }
     private String diagnostics(){
         var food=FoodRuntime.existingData(level.getServer());var city=SocietyServices.publishedCityState(level.getServer()).orElse(null);

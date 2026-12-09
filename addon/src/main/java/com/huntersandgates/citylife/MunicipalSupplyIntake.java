@@ -82,7 +82,7 @@ public final class MunicipalSupplyIntake {
                 ||player.isCreative()||player.isSpectator()||TrainingService.active(player))return null;
         var state=CityLifeService.state(player.server);var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan)||!enabled(plan)||state.reconstructionCommit)return null;
-        var source=plan.repairSupplier().orElse(null);
+        var source=plan.facility(facility).filter(InfrastructurePlan.Facility::municipalRepairSupplier).orElse(null);
         if(source==null||!source.id().equals(facility))return null;
         var terminal=source.terminal();
         if(emergency){

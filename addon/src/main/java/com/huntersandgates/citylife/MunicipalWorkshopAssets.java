@@ -106,7 +106,7 @@ final class MunicipalWorkshopAssets {
                 ||job.work!=CityLifeState.RepairWork.RESTORE_BLOCK)return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return null;
-        var source=plan.repairSupplier().orElse(null);
+        var source=plan.facility(job.facility).filter(InfrastructurePlan.Facility::municipalRepairSupplier).orElse(null);
         if(source==null||!source.municipalWorkshopAssetRepair()||!source.id().equals(job.facility)
                 ||company==null||company!=state.business(source.id())||company.cash>=CityLifeState.MAX_MONEY
                 ||state.publicBalance(source.countryId())<1)return null;

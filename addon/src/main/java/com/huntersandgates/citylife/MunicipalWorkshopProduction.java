@@ -72,7 +72,7 @@ final class MunicipalWorkshopProduction {
                 ||job.work!=CityLifeState.RepairWork.RESTORE_BLOCK||job.paidAhead.contains(job.cursor))return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return null;
-        var source=plan.repairSupplier().orElse(null);
+        var source=plan.facility(job.facility).filter(InfrastructurePlan.Facility::municipalRepairSupplier).orElse(null);
         if(source==null||!source.municipalWorkshopAutonomy()||!source.id().equals(job.facility))return null;
         var record=job.blocks.get(job.cursor);var p=record.position();var position=new BlockPos(p.x(),p.y(),p.z());
         var required=MunicipalWorkshopAssets.required(source,position,CityReconstruction.restore(record));

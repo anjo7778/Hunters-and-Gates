@@ -61,13 +61,13 @@ public final class CityDevelopment {
     /** Include the prospective consumer in the same bounded allocation order.
      * Both existing consumers must have real commissioned intact observations. */
     private static boolean spareUtilities(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility target){
-        MunicipalPowerService.refresh(level,state,plan);MunicipalWaterService.refresh(level,state,plan);
-        var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
+        MunicipalPowerService.refresh(level,state,plan,target.site());MunicipalWaterService.refresh(level,state,plan,target.site());
+        var source=plan.powerFacilities(target.site()).stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
         if(source==null||!MunicipalPowerService.commissioned(level,state,source))return false;
         int power=MunicipalPowerService.capacity(state.municipalPowerObservation(source.id()));
         int water=state.municipalWaterObservation(source.id());if(power<0||water<0)return false;
         var powerRequests=new ArrayList<MunicipalUtilityAllocation.Request>();var waterRequests=new ArrayList<MunicipalUtilityAllocation.Request>();
-        for(var f:plan.powerFacilities().stream().filter(x->MunicipalPowerFixtures.consumer(x))
+        for(var f:plan.powerFacilities(target.site()).stream().filter(x->MunicipalPowerFixtures.consumer(x))
                 .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id)).toList()){
             if(!f.id().equals(target.id())&&f.municipalHousingLot()
                     &&(state.development(f.id())==null||!state.development(f.id()).commissioned))continue;
@@ -89,21 +89,26 @@ public final class CityDevelopment {
     public static void advance(ServerLevel level,CityLifeState state,long cycle){
         if(state.reconstructionCommit)return;
         var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan))return;
-        var shop=plan.powerFacilities().stream().filter(f->f.municipalDevelopmentLot()&&f.kind()==FacilityKind.SHOP).findFirst().orElse(null);
-        if(shop==null)return;
-        advanceProject(level,state,cycle,plan,shop,state.development);
-        if(state.development==null||!state.development.commissioned)return;
-        var house=plan.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalHousingLot).findFirst().orElse(null);
-        if(house==null)return;
-        CityHousingDemand.advance(level,state,plan,house,cycle);
-        advanceProject(level,state,cycle,plan,house,state.housingDevelopment);
+        if(!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan)||!state.initializeDistricts(plan))return;
+        var shops=plan.powerFacilities().stream().filter(f->f.municipalDevelopmentLot()&&f.kind()==FacilityKind.SHOP).toList();
+        if(shops.isEmpty())return;
+        int start=state.municipalDistricts.isEmpty()?0:state.municipalDistrictCursor;
+        for(int i=0;i<Math.min(4,shops.size());i++){
+            var shop=shops.get((start+i)%shops.size());var project=state.development(shop.id());
+            advanceProject(level,state,cycle,plan,shop,project);project=state.development(shop.id());
+            if(project==null||!project.commissioned)continue;
+            var house=plan.powerFacilities(shop.site()).stream().filter(InfrastructurePlan.Facility::municipalHousingLot).findFirst().orElse(null);
+            if(house==null)continue;
+            CityHousingDemand.advance(level,state,plan,house,cycle);
+            advanceProject(level,state,cycle,plan,house,state.development(house.id()));
+        }
+        if(!state.municipalDistricts.isEmpty()){state.municipalDistrictCursor=(start+Math.min(4,shops.size()))%shops.size();changed(level,state);}
     }
     private static void advanceProject(ServerLevel level,CityLifeState state,long cycle,InfrastructurePlan plan,
                                        InfrastructurePlan.Facility target,DevelopmentProject project){
         var infrastructure=InfrastructureServer.checkpointFor(level).orElse(null);
         if(infrastructure==null||!infrastructure.landReady(target.id()))return;
-        var source=plan.repairSupplier().orElse(null);
+        var source=plan.repairSupplier(target.site()).orElse(null);
         if(!sourceReady(level,state,source))return;
         boolean housing=target.municipalHousingLot();var steps=DevelopmentBlueprint.steps(target);
         if(project==null){
@@ -115,9 +120,9 @@ public final class CityDevelopment {
                     &&f.entrance().distSqr(target.entrance())<=96*96)
                     .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->f.entrance().distSqr(target.entrance())).thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
             if(anchor==null||!InfrastructureGeneration.developmentClear(level,target,steps,0))return;
-            project=new DevelopmentProject(target.id(),source.id(),anchor.id(),sales,cycle,steps.size(),housing?state.housing.household:null);
+            project=new DevelopmentProject(target.id(),source.id(),anchor.id(),sales,cycle,steps.size(),housing?state.housingFor(target.id()).household:null);
             state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-cost);
-            if(housing)state.housingDevelopment=project;else state.development=project;changed(level,state);
+            state.recordDevelopment(target.id(),project);changed(level,state);
         }
         if(!project.facility.equals(target.id())||!project.supplier.equals(source.id())||project.steps!=steps.size()||project.housing()!=housing)return;
         if(!project.commissioned)refreshDamage(level,state,project,steps);
@@ -138,7 +143,7 @@ public final class CityDevelopment {
             if(!state.registerFacility(target.id(),target.kind().name(),target.countryId(),target.cityId(),target.address()))
                 throw new IllegalStateException("Development registration rejected after admitted funding");
             if(housing){
-                if(!state.settleHousingDeed())throw new IllegalStateException("Housing deed rejected after admitted reservation");
+                if(!state.settleHousingDeed(target.id()))throw new IllegalStateException("Housing deed rejected after admitted reservation");
             }else state.business(target.id()).stock.clear();
             release(state,project);project.commissioned=true;
             infrastructure.markDevelopmentComplete(target.id());changed(level,state);return;
@@ -748,9 +753,9 @@ public final class CityDevelopment {
     }
     private static List<String> shopStatus(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){
         var plan=InfrastructureServer.planFor(level).orElse(null);if(!MunicipalPowerService.bound(state,plan))return List.of();
-        var target=plan.powerFacilities().stream().filter(f->f.municipalDevelopmentLot()&&f.kind()==FacilityKind.SHOP).findFirst().orElse(null);
+        var target=plan.powerFacilities(viewed.site()).stream().filter(f->f.municipalDevelopmentLot()&&f.kind()==FacilityKind.SHOP).findFirst().orElse(null);
         if(target==null||!viewed.site().equals(target.site()))return List.of();
-        var p=state.development;
+        var p=state.development(target.id());
         if(p==null)return List.of("Reserved shop expansion: "+realizedSales(state,target)+"/"+DevelopmentPolicy.SALES_THRESHOLD+" gold of completed local retail sales.",
                 "Funding, loaded clear land, an admitted nearby stop and spare electricity/water are required before construction.");
         if(p.commissioned)return List.of("New shop commissioned after "+p.steps+" funded material placements: "+target.address()+".");

@@ -52,14 +52,14 @@ public final class CityHousingDemand {
                 ||level.getEntity(body.getUUID())!=body||!level.hasChunkAt(home.pos()))return false;
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan)||state.reconstructionCommit)return false;
-        var demand=state.housing;var person=state.civilian(body.getUUID());
+        var demand=state.housingFor(body.getUUID());var person=state.civilian(body.getUUID());
         if(demand==null||!demand.purchased||person==null||!demand.members.contains(person.id)
                 ||!demand.household.equals(person.household)
                 ||!(demand.occupied?demand.facility:demand.origin).equals(person.home)
                 ||!demand.facility.equals(person.location)||person.trip!=null||!person.destination.isEmpty()
                 ||person.health<16||person.recoveryUntil>=0
                 ||person.routine!=Routine.HOME&&person.routine!=Routine.COMMUTING
-                ||(!demand.occupied&&!state.housingApplicantIntact())||!CityRepairCrew.incidentFree(state,person)
+                ||(!demand.occupied&&!state.housingApplicantIntact(demand))||!CityRepairCrew.incidentFree(state,person)
                 ||CityDevelopment.assigned(state,person)||CityRepairProcurement.carriedJob(state,person)!=null
                 ||state.repairs.values().stream().anyMatch(job->person.id.equals(job.repairWorker)))return false;
         if(demand.occupied){
@@ -73,7 +73,7 @@ public final class CityHousingDemand {
         }
         var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
         if(transport!=null&&transport.activeMedicalCrew(person.id)!=null)return false;
-        var project=state.housingDevelopment;var target=plan.facility(demand.facility).orElse(null);
+        var project=state.development(demand.facility);var target=plan.facility(demand.facility).orElse(null);
         var origin=plan.facility(demand.origin).orElse(null);var property=state.property(demand.facility);
         if(project==null||!project.commissioned||!project.facility.equals(demand.facility)
                 ||target==null||!target.municipalHousingLot()||!InfrastructureServer.isReady(level,target.id())
@@ -87,9 +87,9 @@ public final class CityHousingDemand {
     }
     static void advance(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility target,long cycle){
         if(state.reconstructionCommit||!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan)
-                ||!target.municipalHousingLot()||state.development==null||!state.development.commissioned)return;
+                ||!target.municipalHousingLot()||state.districtShop(target.id())==null||!state.districtShop(target.id()).commissioned)return;
         long before=state.changes();
-        if(state.housing==null){
+        if(state.housingFor(target.id())==null){
             // One original apartment exists in the admitted cohort. Bound
             // malformed/unusual larger owner sets without a demand timer.
             for(var family:state.households.values().stream().filter(h->{var home=state.property(h.home());return home!=null
@@ -101,9 +101,9 @@ public final class CityHousingDemand {
                 if(state.reserveHousing(family,target.id(),target.countryId(),target.cityId(),cycle))break;
             }
         }
-        var demand=state.housing;
+        var demand=state.housingFor(target.id());
         if(demand!=null&&demand.purchased&&!demand.occupied&&demand.facility.equals(target.id())
-                &&InfrastructureServer.isReady(level,target.id())&&state.housingApplicantIntact()
+                &&InfrastructureServer.isReady(level,target.id())&&state.housingApplicantIntact(demand)
                 &&MunicipalPowerService.allowsOrdinaryRetail(level,state,plan,target.id())
                 &&MunicipalWaterService.allowsOrdinaryRetail(level,state,plan,target.id())){
             var steps=DevelopmentBlueprint.steps(target);
@@ -115,7 +115,7 @@ public final class CityHousingDemand {
                             &&entity instanceof Villager body&&body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&body.onGround()
                             &&target.usableBounds().contains(body.position()))witnessed.add(id);
                 }
-                state.completeHousingOccupancy(cycle,witnessed);
+                state.completeHousingOccupancy(demand,cycle,witnessed);
             }
         }
         if(state.changes()!=before)SocietyServices.changed(level.getServer());
@@ -123,14 +123,14 @@ public final class CityHousingDemand {
     /** The ordinary civilian loop gives emergency/repair/construction duties
      * precedence. Only this purchased household's unfinished move is claimed. */
     static boolean duty(ServerLevel level,CityLifeState state,Civilian person){
-        var demand=state.housing;
+        var demand=state.housingFor(person.id);
         if(state.reconstructionCommit||demand==null||!demand.purchased||demand.occupied||!demand.members.contains(person.id)
                 ||person.health<16||person.recoveryUntil>=0||!CityRepairCrew.incidentFree(state,person))return false;
         var plan=InfrastructureServer.planFor(level).orElse(null);var target=plan==null?null:plan.facility(demand.facility).orElse(null);
         var property=state.property(demand.facility);
         if(!MunicipalPowerService.bound(state,plan)||target==null||!target.municipalHousingLot()
                 ||property==null||!InfrastructureServer.isReady(level,target.id())||!property.mayEnter(person.id,CityLifeService.cycle(level.getServer()))
-                ||!state.housingApplicantIntact())return false;
+                ||!state.housingApplicantIntact(demand))return false;
         if(person.trip!=null)CityLifeService.updateTrip(level.getServer(),state,person);
         if(person.trip==null){
             if(person.location.equals(target.id())&&person.destination.isEmpty())person.routine=Routine.HOME;
@@ -140,12 +140,12 @@ public final class CityHousingDemand {
     }
     static List<String> status(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){
         var plan=InfrastructureServer.planFor(level).orElse(null);if(!MunicipalPowerService.bound(state,plan))return List.of();
-        var house=plan.powerFacilities().stream().filter(InfrastructurePlan.Facility::municipalHousingLot).findFirst().orElse(null);
+        var house=plan.powerFacilities(viewed.site()).stream().filter(InfrastructurePlan.Facility::municipalHousingLot).findFirst().orElse(null);
         if(house==null||!viewed.site().equals(house.site()))return List.of();
-        var demand=state.housing;
+        var demand=state.housingFor(house.id());
         if(demand==null)return List.of("Reserved home: waiting for an existing household to fund the "+CityLifeState.price("HOUSE")+"-gold deed from its savings.");
         if(demand.occupied)return List.of("Home occupied by the original "+demand.members.size()+" household members at "+house.address()+".");
-        var rows=new ArrayList<String>();var project=state.housingDevelopment;
+        var rows=new ArrayList<String>();var project=state.development(house.id());
         if(!demand.purchased)rows.add("Household deed reservation: "+demand.heldGold()+" gold held from existing savings.");
         if(project==null)rows.add("Home construction awaits clear loaded land, existing treasury labor funds, a reachable stop and spare utilities.");
         else if(!project.commissioned){
@@ -154,7 +154,7 @@ public final class CityHousingDemand {
             if(!InfrastructureGeneration.developmentClear(level,house,steps,project.cursor,project.repairIndex))rows.add("Home construction held for loaded-site inspection; changed blocks are preserved.");
             rows.add(project.worker==null?"Waiting for an original available workshop engineer.":project.cargoReturn?"Engineer returning retained material to its original supplier.":project.cargoCount>0?"Engineer carries "+project.cargoCount+" × "+project.cargoItem+".":"Engineer collecting actual supplier materials.");
         }else rows.add("Home deed settled. The same household members must travel to and enter the completed house before their saved home changes.");
-        if(!state.housingApplicantIntact())rows.add("Household move held: original residents or property permissions changed; existing ownership is preserved.");
+        if(!state.housingApplicantIntact(demand))rows.add("Household move held: original residents or property permissions changed; existing ownership is preserved.");
         return List.copyOf(rows);
     }
 }

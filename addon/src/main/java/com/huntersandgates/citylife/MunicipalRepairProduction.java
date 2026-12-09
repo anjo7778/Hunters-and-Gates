@@ -137,7 +137,7 @@ final class MunicipalRepairProduction {
         if(state.reconstructionCommit||demand==null||source==null||worker==null||!workerAtBench(level,state,source,worker))return false;
         var job=demand.job();
         return job.repairCargo==null&&worker.id.equals(job.repairWorker)
-                &&source.equals(CityRepairProcurement.supplier(level,state))
+                &&source.equals(CityRepairProcurement.supplier(level,state,demand.facility().id()))
                 &&demand.equals(CityRepairProcurement.destination(level,state,job))
                 &&CityRepairProcurement.needsWork(level,demand)&&!CityRepairProcurement.alreadySupplied(level,state,demand)
                 &&MunicipalRepairSelection.ready(level,demand.facility(),job)

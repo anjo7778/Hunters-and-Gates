@@ -1,0 +1,28 @@
+package com.huntersandgates.citylife;
+
+import com.huntersandgates.citylife.CityLifeState.DevelopmentProject;
+import com.huntersandgates.citylife.CityLifeState.HousingReservation;
+
+/** Bounded work receipts for one admitted city, inside the original Society
+ * owner. Accounts, residents and actual material inventories remain shared
+ * authoritative Citylife/native objects, never copies in this record. */
+final class MunicipalDistrict {
+    static final int MAX_DISTRICTS=288;
+    final String supplier;
+    final int country,city;
+    DevelopmentProject development,housingDevelopment;
+    HousingReservation housing;
+    long oreMask;
+
+    MunicipalDistrict(String supplier){
+        if(supplier==null||!supplier.matches("f/(?:[0-9]|[12][0-9]|3[01])/[0-8]/workshop/0"))
+            throw new IllegalArgumentException("Invalid municipal district supplier");
+        this.supplier=supplier;var parts=supplier.split("/");
+        country=Integer.parseInt(parts[1]);city=Integer.parseInt(parts[2]);
+    }
+    String prefix(){return "f/"+country+"/"+city+"/";}
+    static String supplierFor(String facility){
+        if(facility==null)return "";var parts=facility.split("/",4);
+        return parts.length==4&&parts[0].equals("f")?"f/"+parts[1]+"/"+parts[2]+"/workshop/0":"";
+    }
+}

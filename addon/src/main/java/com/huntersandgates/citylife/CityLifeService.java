@@ -171,7 +171,7 @@ public final class CityLifeService {
         LAST_TICK.put(server, now);
         CityWorkCargoRecovery.flush(level,state);
         var plan = InfrastructureServer.planFor(level).orElse(null);
-        if (plan == null || !state.bind(plan.fingerprint())) return;
+        if (plan == null || !state.bind(plan.fingerprint())||!state.initializeDistricts(plan)) return;
         if(now%20==0){
             MunicipalPowerService.refresh(level,state,plan);
             MunicipalWaterService.refresh(level,state,plan);

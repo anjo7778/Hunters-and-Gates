@@ -33,7 +33,7 @@ final class MunicipalBucketReturn {
     }
 
     private static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state,RepairJob job){
-        var site=worksite(level,state,job);var source=CityRepairProcurement.supplier(level,state);
+        var site=worksite(level,state,job);var source=CityRepairProcurement.supplier(level,state,job==null?null:job.facility);
         if(site==null||source==null||!source.site().equals(site.site())||source.id().equals(site.id()))return null;
         var property=state.property(source.id());
         return property!=null&&property.owner.equals(Owner.publicOwner(source.countryId()))

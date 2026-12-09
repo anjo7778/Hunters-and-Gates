@@ -116,7 +116,7 @@ public final class CityLifeEvents {
         var city=CityLifeService.state(level.getServer());
         if(MunicipalSupplyIntake.managedLocker(level,city,plan,pos)){
             event.setCanceled(true);
-            var source=plan.repairSupplier().filter(f->MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
+            var source=plan.repairSuppliers().stream().filter(f->MunicipalRepairSupply.locker(f).equals(pos)).findFirst().orElse(null);
             if(source!=null&&source.municipalWorkshopAssetRepair()&&city!=null
                     &&MunicipalWorkshopAssets.terminalRecoveryDemand(level,city,source)){
                 if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()
@@ -127,9 +127,9 @@ public final class CityLifeEvents {
             }else player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);
             return;
         }
-        if(MunicipalPowerService.bound(city,plan)&&plan.repairSupplier().filter(f->f.municipalOreSupplier()
+        if(MunicipalPowerService.bound(city,plan)&&plan.repairSuppliers().stream().anyMatch(f->f.municipalOreSupplier()
                 &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))
-                &&city.property(f.id())!=null&&city.property(f.id()).owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))).isPresent()){
+                &&city.property(f.id())!=null&&city.property(f.id()).owner().equals(CityLifeState.Owner.publicOwner(f.countryId())))){
             event.setCanceled(true);player.displayClientMessage(Component.literal(MunicipalSupplyIntake.enabled(plan)
                     ?"Municipal furnace: use the public supplier terminal.":"Municipal furnace: use its public supplier barrel for material deliveries."),true);return;
         }

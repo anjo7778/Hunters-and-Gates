@@ -212,7 +212,7 @@ final class MunicipalRawSupply {
         if(state.reconstructionCommit||d==null||source==null||worker==null)return false;
         var job=d.job();var company=state.business(source.id());
         var plan=InfrastructureServer.planFor(level).orElse(null);
-        return MunicipalPowerService.bound(state,plan)&&plan.repairSupplier().filter(source::equals).isPresent()
+        return MunicipalPowerService.bound(state,plan)&&plan.repairSupplier(source.site()).filter(source::equals).isPresent()
                 &&source.municipalOreSupplier()&&state.repairs.get(job.id)==job&&!job.complete()&&job.repairCargo==null
                 &&worker.id.equals(job.repairWorker)&&worker.job==Job.ENGINEER&&worker.health>=16&&worker.recoveryUntil<0
                 &&worker.trip==null&&worker.destination.isEmpty()&&worker.routine==Routine.WORKING
@@ -244,7 +244,7 @@ final class MunicipalRawSupply {
                 ||state.repairs.values().stream().anyMatch(job->worker.id.equals(job.repairWorker))
                 ||state.developments().stream().anyMatch(other->other!=project&&worker.id.equals(other.worker)))return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);var company=state.business(source.id());
-        if(!MunicipalPowerService.bound(state,plan)||plan.repairSupplier().filter(source::equals).isEmpty()
+        if(!MunicipalPowerService.bound(state,plan)||plan.repairSupplier(source.site()).filter(source::equals).isEmpty()
                 ||company==null||company.job!=Job.ENGINEER||!company.employees.contains(worker.id)
                 ||company.cash>=CityLifeState.MAX_MONEY
                 ||project.repairIndex>=0&&state.publicBalance(source.countryId())<1)return null;

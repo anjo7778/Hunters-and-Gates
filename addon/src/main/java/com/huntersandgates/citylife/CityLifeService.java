@@ -879,7 +879,8 @@ public final class CityLifeService {
             if(property==null||!property.kind.equals("WORKSHOP")||property.country!=life.country()
                     ||property.owner.kind()==OwnerKind.PLAYER||property.locked
                     ||!InfrastructureServer.isReady(server.overworld(),shop.facility)||plan.facility(shop.facility).isEmpty()
-                    ||shop.stock.getOrDefault(good,0)<count||shop.cash>CityLifeState.MAX_MONEY-price||shop.totalSales>Long.MAX_VALUE-price)continue;
+                    ||shop.stock.getOrDefault(good,0)<count||shop.cash>CityLifeState.MAX_MONEY-price||shop.totalSales>Long.MAX_VALUE-price
+                    ||!MunicipalServiceAccess.available(server,shop.facility,true,false))continue;
             boolean staffed=shop.employees.stream().map(state::civilian).anyMatch(c->c!=null&&c.health>0&&c.trip==null
                     &&c.routine==Routine.WORKING&&shop.facility.equals(c.location)&&shop.facility.equals(c.workplace));
             if(!staffed)continue;
@@ -920,6 +921,8 @@ public final class CityLifeService {
         CountryServer.requireThread(player.server);
         CityLifeState state=state(player.server);Property property=state==null?null:state.property(id);
         if(property==null||!Set.of("HOSPITAL","CLINIC").contains(property.kind)||!nearService(player,id))return fail("Visit a commissioned hospital or clinic for treatment.");
+        String service=MunicipalServiceAccess.unavailable(player.server,id,true,true);
+        if(!service.isEmpty())return fail("Medical treatment unavailable. "+service);
         return settleMedicalCare(player,state,property,false);
     }
     /** Only the authenticated on-scene response owner may enter this package-private

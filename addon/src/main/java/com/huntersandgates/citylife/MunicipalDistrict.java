@@ -8,13 +8,17 @@ import com.huntersandgates.citylife.CityLifeState.HousingReservation;
  * authoritative Citylife/native objects, never copies in this record. */
 final class MunicipalDistrict {
     static final int MAX_DISTRICTS=288;
+    static final String SERVICES_POLICY="all_primary_v1";
+    final boolean services;
     final String supplier;
     final int country,city;
     DevelopmentProject development,housingDevelopment;
     HousingReservation housing;
     long oreMask;
 
-    MunicipalDistrict(String supplier){
+    MunicipalDistrict(String supplier){this(supplier,false);}
+    MunicipalDistrict(String supplier,boolean services){
+        this.services=services;
         if(supplier==null||!supplier.matches("f/(?:[0-9]|[12][0-9]|3[01])/[0-8]/workshop/0"))
             throw new IllegalArgumentException("Invalid municipal district supplier");
         this.supplier=supplier;var parts=supplier.split("/");

@@ -24,7 +24,7 @@ public final class CityLifeCodec {
     private CityLifeCodec() {}
 
     public static String encode(CityLifeState s) {
-        JsonObject root = new JsonObject(); root.addProperty("schema", s.municipalDistricts.isEmpty()?1:2);
+        JsonObject root = new JsonObject(); root.addProperty("schema", s.municipalDistricts.isEmpty()?1:s.municipalDistricts.values().stream().anyMatch(d->d.services)?3:2);
         root.addProperty("infrastructure", s.infrastructureFingerprint);
         root.addProperty("initialCapital", s.initialCapital); root.addProperty("externalInflow", s.externalInflow);
         root.addProperty("externalOutflow", s.externalOutflow); root.addProperty("facilityCursor", s.facilityCursor);
@@ -54,6 +54,7 @@ public final class CityLifeCodec {
             var districts=new JsonArray();
             for(var d:s.municipalDistricts.values()){
                 var row=new JsonObject();row.addProperty("supplier",d.supplier);row.addProperty("oreMask",d.oreMask);
+                if(d.services)row.addProperty("utilityPolicy",MunicipalDistrict.SERVICES_POLICY);
                 if(d.development!=null)row.add("development",JSON.toJsonTree(d.development));
                 if(d.housingDevelopment!=null)row.add("housingDevelopment",JSON.toJsonTree(d.housingDevelopment));
                 if(d.housing!=null)row.add("housing",housing(d.housing));districts.add(row);
@@ -93,8 +94,8 @@ public final class CityLifeCodec {
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
         optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","development","housingDevelopment","housing","districts","districtCursor"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
-        long schema=number(root,"schema",1,2);
-        if((schema==2)!=root.has("districts")||(schema==2)!=root.has("districtCursor"))throw invalid();
+        long schema=number(root,"schema",1,3);
+        if((schema>=2)!=root.has("districts")||(schema>=2)!=root.has("districtCursor"))throw invalid();
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
         if (!s.infrastructureFingerprint.isEmpty() && !s.infrastructureFingerprint.matches("[a-f0-9]{64}")) throw invalid();
@@ -227,7 +228,7 @@ public final class CityLifeCodec {
                 var purchase=object(row.get("municipal"));fields(purchase,"country","price","escrow","stop","lastAttemptTick");
                 var order=new MunicipalPurchase(integer(purchase,"country",0,31),number(purchase,"price",1,CityLifeState.MAX_MONEY),text(purchase,"stop",128,false));
                 order.escrow=number(purchase,"escrow",0,order.price);order.lastAttemptTick=number(purchase,"lastAttemptTick",-1,Long.MAX_VALUE);parcel.municipal=order;
-                if(schema!=2||row.has("commerceLot")||row.has("guildCrystalRank")||!parcel.sender.equals(order.actor())||!parcel.recipient.equals(order.actor())
+                if(schema<2||row.has("commerceLot")||row.has("guildCrystalRank")||!parcel.sender.equals(order.actor())||!parcel.recipient.equals(order.actor())
                         ||order.escrow!=(parcel.status==ParcelStatus.CLAIMED?0:order.price)
                         ||parcel.status!=ParcelStatus.CLAIMED&&!activeMunicipalCargo.add(parcel.destination))throw invalid();
             }
@@ -264,10 +265,14 @@ public final class CityLifeCodec {
             if(journey.stage==JourneyStage.TRAVELLING&&journey.trip==null)throw invalid();
             put(s.hunterJourneys,journey.hunter,journey);
         }
-        if(schema==2){
+        if(schema>=2){
             for(var raw:array(root,"districts",MunicipalDistrict.MAX_DISTRICTS)){
-                var row=object(raw);optionalFields(row,Set.of("development","housingDevelopment","housing"),"supplier","oreMask");
-                var d=new MunicipalDistrict(text(row,"supplier",128,false));d.oreMask=number(row,"oreMask",0,MunicipalOrePolicy.MASK);
+                var row=object(raw);
+                if(schema==3){
+                    optionalFields(row,Set.of("development","housingDevelopment","housing"),"supplier","oreMask","utilityPolicy");
+                    if(!MunicipalDistrict.SERVICES_POLICY.equals(text(row,"utilityPolicy",64,false)))throw invalid();
+                }else optionalFields(row,Set.of("development","housingDevelopment","housing"),"supplier","oreMask");
+                var d=new MunicipalDistrict(text(row,"supplier",128,false),schema==3);d.oreMask=number(row,"oreMask",0,MunicipalOrePolicy.MASK);
                 if(row.has("development"))d.development=development(object(row.get("development")),false);
                 if(row.has("housingDevelopment"))d.housingDevelopment=development(object(row.get("housingDevelopment")),true);
                 if(row.has("housing"))d.housing=housing(object(row.get("housing")));put(s.municipalDistricts,d.supplier,d);
@@ -275,17 +280,17 @@ public final class CityLifeCodec {
             if(s.municipalDistricts.isEmpty())throw invalid();
             s.municipalDistrictCursor=integer(root,"districtCursor",0,s.municipalDistricts.size()-1);
         }
-        int observationLimit=s.municipalDistricts.isEmpty()?5:s.municipalDistricts.size()*5;
+        int observationLimit=s.municipalDistricts.isEmpty()?5:s.utilityObservationLimit();
         if(root.has("powerObservations"))for(JsonElement raw:array(root,"powerObservations",observationLimit)){
             JsonObject row=object(raw);fields(row,"facility","mask");
-            String id=text(row,"facility",128,false);int mask=integer(row,"mask",0,7);
-            if(!CityLifeState.validPowerObservation(s.property(id),mask))throw invalid();
+            String id=text(row,"facility",128,false);int mask=integer(row,"mask",0,schema==3?Integer.MAX_VALUE:7);
+            if(!s.validPowerObservationFor(s.property(id),mask))throw invalid();
             put(s.powerObservations,id,mask);
         }
         if(root.has("waterObservations"))for(JsonElement raw:array(root,"waterObservations",observationLimit)){
             JsonObject row=object(raw);fields(row,"facility","value");
-            String id=text(row,"facility",128,false);int value=integer(row,"value",0,6);
-            if(!CityLifeState.validWaterObservation(s.property(id),value))throw invalid();
+            String id=text(row,"facility",128,false);int value=integer(row,"value",0,schema==3?72:6);
+            if(!s.validWaterObservationFor(s.property(id),value))throw invalid();
             put(s.waterObservations,id,value);
         }
         if(root.has("municipalOre")){
@@ -345,6 +350,7 @@ public final class CityLifeCodec {
     }
     static void validate(CityLifeState s) {
         if(!s.municipalDistricts.isEmpty()){
+            if(s.municipalDistricts.values().stream().map(d->d.services).distinct().count()!=1)throw invalid();
             if(s.municipalDistricts.size()>MunicipalDistrict.MAX_DISTRICTS||s.municipalDistrictCursor<0||s.municipalDistrictCursor>=s.municipalDistricts.size()
                     ||s.development!=null||s.housingDevelopment!=null||s.housing!=null||!s.municipalOreSource.isEmpty()||s.municipalOreMask!=0
                     ||s.infrastructureFingerprint.isEmpty())throw invalid();
@@ -446,8 +452,8 @@ public final class CityLifeCodec {
         Set<UUID> housingFamilies=new HashSet<>(),housingMembers=new HashSet<>();
         for(var h:s.housingReservations())if(!housingFamilies.add(h.household)||h.members.stream().anyMatch(id->!housingMembers.add(id)))throw invalid();
         int utilityLimit=s.utilityObservationLimit();
-        if(s.powerObservations.size()>utilityLimit||s.powerObservations.entrySet().stream().anyMatch(e->!CityLifeState.validPowerObservation(s.property(e.getKey()),e.getValue())))throw invalid();
-        if(s.waterObservations.size()>utilityLimit||s.waterObservations.entrySet().stream().anyMatch(e->!CityLifeState.validWaterObservation(s.property(e.getKey()),e.getValue())))throw invalid();
+        if(s.powerObservations.size()>utilityLimit||s.powerObservations.entrySet().stream().anyMatch(e->!s.validPowerObservationFor(s.property(e.getKey()),e.getValue())))throw invalid();
+        if(s.waterObservations.size()>utilityLimit||s.waterObservations.entrySet().stream().anyMatch(e->!s.validWaterObservationFor(s.property(e.getKey()),e.getValue())))throw invalid();
         var utilityIds=new HashSet<>(s.powerObservations.keySet());utilityIds.addAll(s.waterObservations.keySet());
         if(utilityIds.stream().anyMatch(id->s.property(id).kind.equals("HOUSE")&&!s.housingObservation(id))
                 ||utilityIds.size()>utilityLimit)throw invalid();

@@ -79,6 +79,8 @@ public final class TrainingService {
         if(property==null||facility==null||!actor.level().dimension().equals(Level.OVERWORLD)
                 ||!InfrastructureServer.isReady(actor.serverLevel(),facilityId)||!property.mayEnter(actor.getUUID(),CityLifeService.cycle(actor.server)))
             return CityLifeService.fail("Enter an available training facility you are permitted to use.");
+        String service=MunicipalServiceAccess.unavailable(actor.server,facilityId,true,scenario==Equipment.RECOVERY);
+        if(!service.isEmpty())return CityLifeService.fail("Training unavailable. "+service);
         if(!property.equipment.contains(scenario)||grade.ordinal()>property.grade.ordinal())
             return CityLifeService.fail("The facility lacks that equipment or containment grade.");
         var arena=facility.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElse(null);
@@ -155,6 +157,9 @@ public final class TrainingService {
             long elapsed=server.overworld().getGameTime()-session.reservation.startedTick();
             if(actor==null||!actor.isAlive()||actor.level()!=session.level||!session.bounds.contains(actor.position())||!loaded(session.level,session.bounds)){
                 finish(server,state,session,false,"Session left or participant unavailable",actor);continue;
+            }
+            if(elapsed%20==0&&!MunicipalServiceAccess.available(server,session.reservation.facility(),true,session.reservation.scenario()==Equipment.RECOVERY)){
+                finish(server,state,session,false,"Safety stop: facility service unavailable",actor);continue;
             }
             if(actor.getHealth()<=4){finish(server,state,session,false,"Safety stop: low health",actor);continue;}
             session.entities.removeIf(id->{Entity entity=session.level.getEntity(id);if(entity==null)return true;if(!session.bounds.contains(entity.position())){entity.discard();return true;}return false;});

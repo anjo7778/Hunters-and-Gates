@@ -24,10 +24,10 @@ public final class MunicipalWaterService {
         SOURCE_UNOBSERVED("The civic cistern source has no retained physical observation.",false),
         SOURCE_ONLINE("The civic cistern source has observed usable capacity.",true),
         SOURCE_OFFLINE("The civic cistern source is dry or disconnected.",false),
-        CONNECTION_PENDING("The retail property or water valve has not been commissioned or observed.",false),
-        DISCONNECTED("The observed retail water valve is damaged or disconnected.",false),
-        CAPACITY_LIMIT("The observed cistern capacity cannot supply this retail connection.",false),
-        SUPPLIED("The retail water connection has an allocation from the observed civic cisterns.",true);
+        CONNECTION_PENDING("The facility or water valve has not been commissioned or observed.",false),
+        DISCONNECTED("The observed facility water valve is damaged or disconnected.",false),
+        CAPACITY_LIMIT("The observed cistern capacity cannot supply this facility connection.",false),
+        SUPPLIED("The facility water connection has an allocation from the observed civic cisterns.",true);
         private final String message;private final boolean available;
         Status(String message,boolean available){this.message=message;this.available=available;}
         public String message(){return message;}
@@ -53,8 +53,8 @@ public final class MunicipalWaterService {
             if(cells.isEmpty()||cells.stream().anyMatch(c->!level.hasChunkAt(c.position())))continue;
             int value;
             if(f.kind()==FacilityKind.GOVERNMENT){
-                int[] contents=new int[MunicipalWaterFixtures.CISTERNS];
-                boolean[] connected=new boolean[MunicipalWaterFixtures.CISTERNS];
+                int[] contents=new int[MunicipalWaterFixtures.cisterns(f)];
+                boolean[] connected=new boolean[MunicipalWaterFixtures.cisterns(f)];
                 for(var cell:cells){
                     var actual=level.getBlockState(cell.position());
                     if(cell.block()==Blocks.WATER_CAULDRON)contents[cell.module()]=MunicipalWaterFixtures.waterLevel(actual);
@@ -85,7 +85,7 @@ public final class MunicipalWaterService {
     private static Reading reading(ServerLevel level,CityLifeState state,InfrastructurePlan plan,String id){
         var facility=plan==null?null:plan.facility(id).orElse(null);
         if(facility==null||!facility.municipalWaterPilot())return new Reading(Status.NOT_ENROLLED,-1,0,0);
-        int demand=MunicipalWaterFixtures.demand(facility.kind());
+        int demand=MunicipalWaterFixtures.demand(facility);
         if(!MunicipalPowerService.bound(state,plan)||!level.getServer().isSameThread())return new Reading(Status.SOURCE_PENDING,-1,0,demand);
         refresh(level,state,plan,facility.site());
         var group=plan.powerFacilities(facility.site()).stream().filter(InfrastructurePlan.Facility::municipalWaterPilot).toList();
@@ -95,9 +95,9 @@ public final class MunicipalWaterService {
         if(capacity<0)return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);
         var requests=group.stream().filter(f->MunicipalPowerFixtures.consumer(f)
                 &&MunicipalPowerService.commissioned(level,state,f)&&state.municipalWaterObservation(f.id())==1)
-                .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id))
-                .map(f->new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f.kind()))).toList();
-        var allocation=MunicipalUtilityAllocation.allocate(capacity,requests,group.stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
+                .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f)).thenComparing(InfrastructurePlan.Facility::id))
+                .map(f->new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f))).toList();
+        var allocation=facility.municipalServices()?MunicipalUtilityAllocation.allocateServices(capacity,requests):MunicipalUtilityAllocation.allocate(capacity,requests,group.stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
         Status status;
         if(facility.kind()==FacilityKind.GOVERNMENT)status=capacity==0?Status.SOURCE_OFFLINE:Status.SOURCE_ONLINE;
         else if(!MunicipalPowerService.commissioned(level,state,facility)||state.municipalWaterObservation(id)<0)status=Status.CONNECTION_PENDING;

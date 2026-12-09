@@ -570,12 +570,13 @@ public final class CityLifeState {
     boolean initializeDistricts(com.huntersandgates.city.infrastructure.InfrastructurePlan plan){
         var sources=plan.repairSuppliers().stream().filter(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistrictSupplier).toList();
         if(sources.isEmpty())return municipalDistricts.isEmpty();
-        if(!municipalDistricts.isEmpty())return municipalDistricts.keySet().equals(sources.stream().map(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::id).collect(java.util.stream.Collectors.toSet()));
+        if(!municipalDistricts.isEmpty())return municipalDistricts.keySet().equals(sources.stream().map(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::id).collect(java.util.stream.Collectors.toSet()))
+                &&sources.stream().allMatch(f->municipalDistricts.get(f.id()).services==f.municipalServices());
         if(!plan.fingerprint().equals(infrastructureFingerprint)||sources.size()>MunicipalDistrict.MAX_DISTRICTS
                 ||development!=null||housingDevelopment!=null||housing!=null||!municipalOreSource.isEmpty()||municipalOreMask!=0
                 ||!powerObservations.isEmpty()||!waterObservations.isEmpty())return false;
         var prepared=new LinkedHashMap<String,MunicipalDistrict>();
-        for(var source:sources)prepared.put(source.id(),new MunicipalDistrict(source.id()));
+        for(var source:sources)prepared.put(source.id(),new MunicipalDistrict(source.id(),source.municipalServices()));
         municipalDistricts.putAll(prepared);changed();return true;
     }
     HousingReservation housingFor(String facility){return housingReservations().stream().filter(h->h.facility.equals(facility)).findFirst().orElse(null);}
@@ -588,7 +589,7 @@ public final class CityLifeState {
         else if(municipalDistricts.isEmpty()){if(project.housing())housingDevelopment=project;else development=project;}
         else throw new IllegalArgumentException("Development belongs to an unenrolled city");
     }
-    int utilityObservationLimit(){return municipalDistricts.isEmpty()?housingDevelopment!=null&&housingDevelopment.commissioned?5:4:municipalDistricts.size()*5;}
+    int utilityObservationLimit(){return municipalDistricts.isEmpty()?housingDevelopment!=null&&housingDevelopment.commissioned?5:4:municipalDistricts.values().stream().mapToInt(d->d.services?com.huntersandgates.city.infrastructure.FacilityKind.values().length-1:5).sum();}
     boolean housingObservation(String id){var project=development(id);return project!=null&&project.housing()&&project.commissioned;}
 
     /** -1 means no retained physical observation, not an intact connection. */
@@ -597,9 +598,24 @@ public final class CityLifeState {
         return p!=null&&mask>=0&&(p.kind.equals("GOVERNMENT")?mask<=7:
                 Set.of("SHOP","SUPERMARKET","RESTAURANT","HOUSE").contains(p.kind)&&mask<=1);
     }
+    private boolean serviceObservation(Property p){
+        if(p==null)return false;
+        var district=district(p.id);
+        if(district==null||!district.services||!p.id.equals(district.prefix()+p.kind.toLowerCase(java.util.Locale.ROOT)+"/0"))return false;
+        try{return com.huntersandgates.city.infrastructure.FacilityKind.valueOf(p.kind)!=com.huntersandgates.city.infrastructure.FacilityKind.FOOD_DISTRICT;}
+        catch(IllegalArgumentException invalid){return false;}
+    }
+    boolean validPowerObservationFor(Property p,int mask){
+        var d=p==null?null:district(p.id);
+        return d!=null&&d.services?serviceObservation(p)&&mask>=0&&(p.kind.equals("GOVERNMENT")||mask<=1):validPowerObservation(p,mask);
+    }
+    boolean validWaterObservationFor(Property p,int value){
+        var d=p==null?null:district(p.id);
+        return d!=null&&d.services?serviceObservation(p)&&value>=0&&value<=(p.kind.equals("GOVERNMENT")?72:1):validWaterObservation(p,value);
+    }
     boolean recordPowerObservation(String facility,int mask){
         if(!municipalDistricts.isEmpty()&&district(facility)==null)throw new IllegalArgumentException("Unenrolled municipal power observation");
-        if(!validPowerObservation(properties.get(facility),mask)||properties.get(facility).kind.equals("HOUSE")&&!housingObservation(facility))throw new IllegalArgumentException("Invalid municipal power observation");
+        if(!validPowerObservationFor(properties.get(facility),mask)||properties.get(facility).kind.equals("HOUSE")&&!housingObservation(facility))throw new IllegalArgumentException("Invalid municipal power observation");
         if(!powerObservations.containsKey(facility)&&powerObservations.size()>=utilityObservationLimit())throw new IllegalStateException("Municipal pilot observation bound exceeded");
         Integer old=powerObservations.put(facility,mask);
         if(old!=null&&old==mask)return false;
@@ -617,7 +633,7 @@ public final class CityLifeState {
     }
     boolean recordWaterObservation(String facility,int value){
         if(!municipalDistricts.isEmpty()&&district(facility)==null)throw new IllegalArgumentException("Unenrolled municipal water observation");
-        if(!validWaterObservation(properties.get(facility),value)||properties.get(facility).kind.equals("HOUSE")&&!housingObservation(facility))throw new IllegalArgumentException("Invalid municipal water observation");
+        if(!validWaterObservationFor(properties.get(facility),value)||properties.get(facility).kind.equals("HOUSE")&&!housingObservation(facility))throw new IllegalArgumentException("Invalid municipal water observation");
         if(!waterObservations.containsKey(facility)&&waterObservations.size()>=utilityObservationLimit())throw new IllegalStateException("Municipal water observation bound exceeded");
         Integer old=waterObservations.put(facility,value);
         if(old!=null&&old==value)return false;

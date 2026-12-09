@@ -68,7 +68,16 @@ public final class CityDevelopment {
         int water=state.municipalWaterObservation(source.id());if(power<0||water<0)return false;
         var powerRequests=new ArrayList<MunicipalUtilityAllocation.Request>();var waterRequests=new ArrayList<MunicipalUtilityAllocation.Request>();
         for(var f:plan.powerFacilities(target.site()).stream().filter(x->MunicipalPowerFixtures.consumer(x))
-                .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f.kind())).thenComparing(InfrastructurePlan.Facility::id)).toList()){
+                .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f)).thenComparing(InfrastructurePlan.Facility::id)).toList()){
+            if(target.municipalServices()){
+                boolean prospective=f.id().equals(target.id());
+                if(!prospective&&!MunicipalPowerService.commissioned(level,state,f))continue;
+                int p=state.municipalPowerObservation(f.id()),w=state.municipalWaterObservation(f.id());
+                if(!prospective&&(p<0||w<0))return false;
+                if(prospective||p==1)powerRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalPowerFixtures.demand(f)));
+                if(prospective||w==1)waterRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f)));
+                continue;
+            }
             if(!f.id().equals(target.id())&&f.municipalHousingLot()
                     &&(state.development(f.id())==null||!state.development(f.id()).commissioned))continue;
             if(!f.id().equals(target.id())&&(!MunicipalPowerService.commissioned(level,state,f)
@@ -76,6 +85,8 @@ public final class CityDevelopment {
             powerRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalPowerFixtures.demand(f.kind())));
             waterRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f.kind())));
         }
+        if(target.municipalServices())return MunicipalUtilityAllocation.allocateServices(power,powerRequests).served().contains(target.id())
+                &&MunicipalUtilityAllocation.allocateServices(water,waterRequests).served().contains(target.id());
         return MunicipalUtilityAllocation.allocate(power,powerRequests,target.municipalHousingPilot()).served().contains(target.id())
                 &&MunicipalUtilityAllocation.allocate(water,waterRequests,target.municipalHousingPilot()).served().contains(target.id());
     }

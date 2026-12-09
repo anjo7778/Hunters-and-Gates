@@ -11,11 +11,33 @@ import net.minecraft.world.level.block.state.BlockState;
  * The inter-facility connection is an abstract grid link, not a claimed cable. */
 public final class MunicipalPowerFixtures {
     public static final int FEEDS=3, UNITS_PER_FEED=2;
+    public static final int SERVICE_FEEDS=31;
+    public static int feeds(InfrastructurePlan.Facility f){return f.municipalServices()?SERVICE_FEEDS:FEEDS;}
+    public static int sourceMask(InfrastructurePlan.Facility f){return f.municipalServices()?Integer.MAX_VALUE:(1<<FEEDS)-1;}
+    public static int demand(InfrastructurePlan.Facility f){
+        if(!f.municipalServices())return demand(f.kind());
+        return switch(f.kind()){
+            case GOVERNMENT,FOOD_DISTRICT->0;
+            case HOSPITAL,AIRPORT->4;
+            case WORKSHOP,PORT,FREIGHT_TERMINAL->3;
+            case SUPERMARKET,RESTAURANT,RAIL_STATION,RAIL_DEPOT,METRO_STATION,TRAINING_CENTER,ACADEMY,LABORATORY->2;
+            default->1;
+        };
+    }
+    public static int priority(InfrastructurePlan.Facility f){
+        if(!f.municipalServices())return priority(f.kind());
+        return switch(f.kind()){
+            case HOSPITAL,CLINIC,FIRE_STATION,POLICE,CONTAINMENT->0;
+            case WORKSHOP,SUPERMARKET,RESTAURANT,RESOURCE_DEPOT->1;
+            case APARTMENT,HOUSE,HOTEL,PENTHOUSE,MANSION,ISLAND_ESTATE->2;
+            default->3;
+        };
+    }
     private MunicipalPowerFixtures(){}
     public static boolean consumer(FacilityKind kind){
         return kind==FacilityKind.SUPERMARKET||kind==FacilityKind.RESTAURANT||kind==FacilityKind.SHOP;
     }
-    public static boolean consumer(InfrastructurePlan.Facility facility){return consumer(facility.kind())||facility.municipalHousingLot();}
+    public static boolean consumer(InfrastructurePlan.Facility facility){return facility.municipalServices()?facility.kind()!=FacilityKind.GOVERNMENT&&facility.kind()!=FacilityKind.FOOD_DISTRICT:consumer(facility.kind())||facility.municipalHousingLot();}
     public static boolean supported(FacilityKind kind){return kind==FacilityKind.GOVERNMENT||consumer(kind);}
     public static int demand(FacilityKind kind){return switch(kind){
         case SUPERMARKET,RESTAURANT->2;
@@ -41,6 +63,14 @@ public final class MunicipalPowerFixtures {
     static BlockState block(InfrastructurePlan.Facility f,int x,int h,int z){
         if(!f.municipalPowerPilot()||h!=1)return null;
         if(f.kind()==FacilityKind.GOVERNMENT){
+            if(f.municipalServices()){
+                for(int i=0;i<SERVICE_FEEDS;i++)if(x==8+2*(i%8)){
+                    int row=12+2*(i/8);
+                    if(z==row)return Blocks.REDSTONE_BLOCK.defaultBlockState();
+                    if(z==row+1)return Blocks.COPPER_BLOCK.defaultBlockState();
+                }
+                return null;
+            }
             if(x>=8&&x<=12&&(x-8)%2==0){
                 if(z==12)return Blocks.REDSTONE_BLOCK.defaultBlockState();
                 if(z==13)return Blocks.COPPER_BLOCK.defaultBlockState();
@@ -55,9 +85,10 @@ public final class MunicipalPowerFixtures {
         if(!f.municipalPowerPilot())return List.of();
         var box=f.footprint();var result=new ArrayList<Cell>();
         if(f.kind()==FacilityKind.GOVERNMENT){
-            for(int i=0;i<FEEDS;i++){
-                result.add(new Cell(new BlockPos(box.minX()+8+2*i,f.groundY()+1,box.minZ()+12),Blocks.REDSTONE_BLOCK,i));
-                result.add(new Cell(new BlockPos(box.minX()+8+2*i,f.groundY()+1,box.minZ()+13),Blocks.COPPER_BLOCK,i));
+            for(int i=0;i<feeds(f);i++){
+                int x=8+2*(f.municipalServices()?i%8:i),z=f.municipalServices()?12+2*(i/8):12;
+                result.add(new Cell(new BlockPos(box.minX()+x,f.groundY()+1,box.minZ()+z),Blocks.REDSTONE_BLOCK,i));
+                result.add(new Cell(new BlockPos(box.minX()+x,f.groundY()+1,box.minZ()+z+1),Blocks.COPPER_BLOCK,i));
             }
         }else if(consumer(f)){
             result.add(new Cell(new BlockPos(box.maxX()-4,f.groundY()+1,box.maxZ()-4),Blocks.COPPER_BLOCK,0));

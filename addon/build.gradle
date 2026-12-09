@@ -509,6 +509,7 @@ sourceSets {
             // its native fixture; they are not optional-absence controls.
             java.exclude '**/NativeRegionalFreightRoadGameTests.java'
             java.exclude '**/NativeMunicipalDistrictGameTests.java'
+            java.exclude '**/NativeMunicipalServicesGameTests.java'
             java.exclude '**/NativeMunicipalMaterialFreightGameTests.java'
             java.exclude '**/NativeMunicipalMaterialIntakeGameTests.java'
             java.exclude '**/NativeCityLargeDisasterGameTests.java'

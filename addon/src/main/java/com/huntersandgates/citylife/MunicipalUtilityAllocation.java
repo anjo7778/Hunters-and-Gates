@@ -18,7 +18,13 @@ final class MunicipalUtilityAllocation {
     private MunicipalUtilityAllocation(){}
     static Result allocate(int capacity,List<Request> requests){return allocate(capacity,requests,false);}
     static Result allocate(int capacity,List<Request> requests,boolean housingCohort){
-        if(capacity<0||capacity>6||requests.size()>(housingCohort?4:3))throw new IllegalArgumentException("Invalid utility allocation bound");
+        return allocateBounded(capacity,requests,6,housingCohort?4:3);
+    }
+    static Result allocateServices(int capacity,List<Request> requests){
+        return allocateBounded(capacity,requests,72,com.huntersandgates.city.infrastructure.FacilityKind.values().length-2);
+    }
+    private static Result allocateBounded(int capacity,List<Request> requests,int capacityLimit,int connectionLimit){
+        if(capacity<0||capacity>capacityLimit||requests.size()>connectionLimit)throw new IllegalArgumentException("Invalid utility allocation bound");
         int remaining=capacity;Set<String> seen=new HashSet<>(),served=new HashSet<>();
         for(var request:requests){
             if(!seen.add(request.facility()))throw new IllegalArgumentException("Duplicate utility connection");

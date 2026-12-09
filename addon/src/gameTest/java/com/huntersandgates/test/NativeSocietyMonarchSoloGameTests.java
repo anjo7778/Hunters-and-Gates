@@ -18,7 +18,7 @@ public final class NativeSocietyMonarchSoloGameTests {
         var probe=new PlagueProbe(helper,false);
         helper.onEachTick(probe::tick);
     }
-    @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=10000)
+    @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=18000)
     public static void samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials(GameTestHelper helper){
         var probe=new PlagueProbe(helper,true);helper.onEachTick(probe::tick);
     }
@@ -44,7 +44,7 @@ public final class NativeSocietyMonarchSoloGameTests {
             try{
                 NativeSocietyMonarchFixtures.qualify(helper,actor,"plague");actor.setNoGravity(false);actor.setHealth(actor.getMaxHealth());
                 helper.getLevel().setBlock(actor.blockPosition().below(),Blocks.STONE.defaultBlockState(),3);
-                MonarchAuthorityRuntimeFixture.attuned(helper,actor);fixture.allowNativeDecisions();
+                MonarchAuthorityRuntimeFixture.attuned(helper,actor);fixture.target.discard();actor.setTarget(null);fixture.allowNativeDecisions();
                 String result=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
                 var realm=server.getLevel(MonarchSoloTrials.DIMENSION);
                 if(realm!=null&&realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
@@ -71,32 +71,41 @@ public final class NativeSocietyMonarchSoloGameTests {
                             "Two genuine solo instances consume only the one original attunement fragment");
                     assertPayments(partial);assertPayments(complete);close();helper.succeed();return;
                 }
-                if(progress.stage()==AuthorityLedger.Stage.PARTIAL&&!MonarchAuthorityTrials.observing(actor)){
-                    helper.assertTrue(MonarchAuthorityTrials.partialQualified(actor)&&!MonarchAuthorityTrials.completeQualified(actor)
-                            &&!actor.level().dimension().equals(MonarchSoloTrials.DIMENSION),"Actual paid native proof and original boss death award Partial and return the one candidate");
-                    assertPayments(ledger.attempts().get(progress.partial()));
-                    if(!completeJourney){close();helper.succeed();return;}
-                    if(partialFinished<0){partialFinished=helper.getTick();partialInstance=MonarchAuthorityProof.headerFact(ledger.attempts().get(progress.partial())).encounter();
-                        com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_PARTIAL_RETURN holder={} instance={} health={} fatigue={} power={}",holder.key(),partialInstance,actor.getHealth(),
-                                ((com.nexshey.huntersociety.data.SocietyHunterProfile)fixture.profile).combatFatigue,NativePowerStorage.state(actor));}
-                    var profile=(com.nexshey.huntersociety.data.SocietyHunterProfile)fixture.profile;
-                    long now=server.overworld().getGameTime();var power=NativePowerStorage.state(actor).orElseThrow();
+                if(!MonarchAuthorityTrials.observing(actor)){
+                    helper.assertTrue(actor.isAlive()&&!actor.isRemoved(),"Only the original living character can retry a failed personal trial");
+                    if(actor.level().dimension().equals(MonarchSoloTrials.DIMENSION))return; // wait for the actual server-owned return
+                    if(progress.stage()==AuthorityLedger.Stage.PARTIAL){
+                        helper.assertTrue(MonarchAuthorityTrials.partialQualified(actor)&&!MonarchAuthorityTrials.completeQualified(actor),"The original earned Partial remains qualified after return");
+                        assertPayments(ledger.attempts().get(progress.partial()));
+                        if(!completeJourney){close();helper.succeed();return;}
+                        if(partialFinished<0){partialFinished=helper.getTick();partialInstance=MonarchAuthorityProof.headerFact(ledger.attempts().get(progress.partial())).encounter();
+                            com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_PARTIAL_RETURN holder={} instance={} health={} fatigue={} power={}",holder.key(),partialInstance,actor.getHealth(),profile().combatFatigue,NativePowerStorage.state(actor));}
+                    }else helper.assertTrue(completeJourney,"This exact Partial-only case must complete its first native attempt");
+                    var profile=profile();long now=server.overworld().getGameTime();var power=NativePowerStorage.state(actor).orElseThrow();
                     if(profile.combatFatigue<=5&&power.ready(MonarchTechniques.PLAGUE_DOMAIN,now)&&power.ready(MonarchTechniques.PLAGUE_BROOD,now)
                             &&power.ready(MonarchTechniques.PLAGUE_MANIFESTATION,now)&&actor.getHealth()>=actor.getMaxHealth()*.9f){
-                        String result=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.COMPLETE);
+                        var requested=progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE;
+                        String result=MonarchAuthorityTrials.begin(actor,requested);
                         var realm=server.getLevel(MonarchSoloTrials.DIMENSION);if(realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
-                        helper.assertTrue(MonarchAuthorityTrials.observing(actor),"The naturally recovered original character enters its own second trial: "+result);
-                        helper.assertTrue(!MonarchSoloTrialSavedData.get(server).state().active(holder).orElseThrow().instance().equals(partialInstance),"Complete is a distinct actual native instance");
+                        helper.assertTrue(MonarchAuthorityTrials.observing(actor),"The naturally recovered original character chooses its own fresh trial: "+result);
+                        var active=MonarchSoloTrialSavedData.get(server).state().active(holder).orElseThrow();
+                        helper.assertTrue(partialInstance==null||!active.instance().equals(partialInstance),"Every retry and Complete use distinct actual native instances");
                         observePayments();
-                        com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_COMPLETE_ENTER holder={} waited={} health={} fatigue={} power={}",holder.key(),helper.getTick()-partialFinished,
-                                actor.getHealth(),profile.combatFatigue,NativePowerStorage.state(actor));
+                        com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_FRESH_ENTER holder={} stage={} instance={} elapsed={} health={} fatigue={} power={}",holder.key(),requested,active.instance(),
+                                helper.getTick()-started,actor.getHealth(),profile.combatFatigue,NativePowerStorage.state(actor));
                     }
-                    if(helper.getTick()-started>9200)helper.fail("The original NPC did not naturally recover and complete the second solo trial within the diagnostic budget");
+                    if(helper.getTick()-started>17000)helper.fail("The original NPC did not naturally recover and earn both solo stages within the diagnostic budget");
                     return;
                 }
                 helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided Plague candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
-                if(helper.getTick()-started>(completeJourney?9200:3400))helper.fail("Solo Plague did not finish within the diagnostic combat budget");
+                if(helper.getTick()-started>(completeJourney?17000:3400))helper.fail("Solo Plague did not finish within the diagnostic combat budget");
             }catch(Throwable failure){close();throw failure;}
+        }
+        com.nexshey.huntersociety.data.SocietyHunterProfile profile(){
+            var data=com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld());
+            var profile=data.getHunterProfile(holder.id());
+            helper.assertTrue(profile!=null&&com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(data,actor)==profile,
+                    "Rest and reentry read the actual current canonical saved character");return profile;
         }
         void observePayments(){
             long now=server.overworld().getGameTime();

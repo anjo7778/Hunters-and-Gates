@@ -309,11 +309,14 @@ public final class PowerRuntime {
                 &&STATUSES.getOrDefault(actor,List.of()).stream().anyMatch(status->status.lease==lease&&status.effect.target==target
                     &&status.effect.owned.getEffect().equals(effect)&&statusLive(actor,status));
     }
-    /** Native status ticks have no attacker entity. The live source ledger still identifies their real owner. */
-    public static boolean ownsLiveStatus(LivingEntity actor,LivingEntity target,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect){
+    /** Attribution only: a native tick may precede cleanup after leaving its field.
+     * Exact installed object identity still belongs to this source; this never authorizes an outcome or extends the effect. */
+    public static boolean ownsPhysicalStatus(LivingEntity actor,LivingEntity target,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect){
         return actor!=null&&target!=null&&effect!=null&&actor.getServer()!=null&&actor.getServer().isSameThread()
-                &&STATUSES.getOrDefault(actor,List.of()).stream().anyMatch(status->status.effect.target==target
-                    &&status.effect.owned.getEffect().equals(effect)&&statusLive(actor,status));
+                &&actor.isAlive()&&!actor.isRemoved()&&actor.level()==target.level()
+                &&STATUSES.getOrDefault(actor,List.of()).stream().anyMatch(status->!status.removed&&status.effect.target==target
+                    &&status.effect.contributed&&status.effect.owned.getEffect().equals(effect)
+                    &&target.getEffect(effect)==status.effect.carrier);
     }
     private static StatusRelease retireStatuses(LivingEntity actor,PowerEngine.StepLease exact){
         boolean found=false,pending=false;

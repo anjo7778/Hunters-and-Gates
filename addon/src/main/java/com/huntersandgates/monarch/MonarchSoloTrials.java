@@ -278,7 +278,7 @@ public final class MonarchSoloTrials {
         for(var run:List.copyOf(runs(level.getServer()).values()))if(run.mobs.contains(victim.getUUID())){
             if(source!=null&&run.mobs.contains(source.getUUID())&&source.level()==level)return;
             if(source==null&&event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MAGIC)
-                    &&PowerRuntime.ownsLiveStatus(run.actor,victim,net.minecraft.world.effect.MobEffects.POISON))return;
+                    &&PowerRuntime.ownsPhysicalStatus(run.actor,victim,net.minecraft.world.effect.MobEffects.POISON))return;
             if(source!=run.actor&&!PowerRuntime.liveOwnedSummons(run.actor).contains(source)){
                 com.mojang.logging.LogUtils.getLogger().warn("Monarch solo foreign damage instance={} victim={} source={} type={}",run.visit.instance(),victim,source,event.getSource().type());
                 event.setCanceled(true);finish(run,false);

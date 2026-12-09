@@ -131,7 +131,11 @@ public final class NativeSocietyGrowthBridge {
             if (!state.hunterId().equals(profile.hunterId)) throw new IllegalArgumentException("Growth identity mismatch");
             carrier(profile).hg$setGrowth(state);
             carrier(profile).hg$setQuarantinedGrowth(null);
-            if (onServerThread()) HunterProgressionRules.recalculatePower(profile);
+            // The native loader has restored its core fields. This detached
+            // character is not yet authenticated by a published owner, and
+            // its other extension records have not all been read. Restore
+            // growth here without recalculating native economy/progression;
+            // the existing bounded owner sweep applies live projections.
         } catch (RuntimeException invalid) {
             // Native SavedData catches load exceptions and can recreate the
             // entire society. Never let one extension record trigger that path.

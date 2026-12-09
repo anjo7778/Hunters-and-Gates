@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.NativeBoundedGrowthTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:58.773Z" hostname="BROWNIE" time="0.021">
+  <properties/>
+  <testcase name="earnedMonarchActivityCanExceedNativeMasteryOneHundredWithoutChangingHumanPotential()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.015"/>
+  <testcase name="regressionIsNotAResetAndInvalidDeltasFailBeforeMutatingState()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.001"/>
+  <testcase name="sequenceAndMonarchArithmeticSaturateAndProjectionNeverWraps()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.001"/>
+  <testcase name="monarchIdentityCheckpointsPreviousActivityThenEarnsIndependentUncappedLevels()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.0"/>
+  <testcase name="exceptionalWinningRaidAuthorizesOnlyOneBandWhichLaterActivityMustEarn()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.001"/>
+  <testcase name="delayedFirstLegacyBindingPreservesItsCeilingWithoutAuthorizingRoutineRawGrowth()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.0"/>
+  <testcase name="explicitAdoptionPreservesAllEarnedStateAndConsumesOnlyExistingHistory()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.0"/>
+  <testcase name="policyPauseAndReenableNeverRestoreLegacyGrowthOrReplayBacklog()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.0"/>
+  <testcase name="trainingCannotRollExceptionalRawGrowthAndClockChangesGrantNoStrength()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.001"/>
+  <testcase name="ordinaryOutcomesKeepRawPowerFixedEvenWithLargeUnlockedPotentialAndBacklog()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.0"/>
+  <testcase name="missingOrChangedMonarchProofSuspendsAndConsumesOutcomesWithoutRerolling()" classname="com.huntersandgates.society.NativeBoundedGrowthTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

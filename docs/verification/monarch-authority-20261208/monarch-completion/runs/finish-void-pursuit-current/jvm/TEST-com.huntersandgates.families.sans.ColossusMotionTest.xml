@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.ColossusMotionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:33.136Z" hostname="BROWNIE" time="0.002">
+  <properties/>
+  <testcase name="movementIsBoundedAndChecksLoadedGeometry()" classname="com.huntersandgates.families.sans.ColossusMotionTest" time="0.002"/>
+  <system-out><![CDATA[Colossus movement: 3652 checks passed
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

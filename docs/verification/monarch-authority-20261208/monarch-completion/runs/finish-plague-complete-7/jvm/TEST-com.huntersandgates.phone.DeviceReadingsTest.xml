@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.phone.DeviceReadingsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:30:45.623Z" hostname="BROWNIE" time="0.008">
+  <properties/>
+  <testcase name="watchAndSurveyBounds()" classname="com.huntersandgates.phone.DeviceReadingsTest" time="0.005"/>
+  <testcase name="registrationPrivacyAndUnknownRanksFailClosed()" classname="com.huntersandgates.phone.DeviceReadingsTest" time="0.001"/>
+  <testcase name="coarseManaNeverExceedsDisclosedOrSuppressedCalibration()" classname="com.huntersandgates.phone.DeviceReadingsTest" time="0.001"/>
+  <testcase name="boundedWearableRatiosDoNotOverflowOrInventHealth()" classname="com.huntersandgates.phone.DeviceReadingsTest" time="0.0"/>
+  <testcase name="detectorUsesThreeDimensionalRangeAndMinecraftCardinals()" classname="com.huntersandgates.phone.DeviceReadingsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

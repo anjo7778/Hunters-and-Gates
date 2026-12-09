@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.MonsterSocietyStateTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:36.599Z" hostname="BROWNIE" time="2.818">
+  <properties/>
+  <testcase name="physicalGuardLeases()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.112"/>
+  <testcase name="speciesAndValidation()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.002"/>
+  <testcase name="ecologyAndPersistence()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.086"/>
+  <testcase name="futureFounderAndCap()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.179"/>
+  <testcase name="neighboringFactionsAndMigration()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.002"/>
+  <testcase name="factionExpeditions()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.002"/>
+  <testcase name="successionAndAlliedLogistics()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.003"/>
+  <testcase name="autonomousDiplomacy()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.019"/>
+  <testcase name="longRunBoundedEcology()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="2.387"/>
+  <testcase name="exceptionalMonstersAndCastes()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.021"/>
+  <testcase name="organizedRaids()" classname="com.huntersandgates.monster.MonsterSocietyStateTest" time="0.003"/>
+  <system-out><![CDATA[360-day stress: 1024 region records, 30182 population, 349560 checkpoint bytes
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.CivicLayoutTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:40.013Z" hostname="BROWNIE" time="0.194">
+  <properties/>
+  <testcase name="sourceArtworkIsAnActualDecodableTexture()" classname="com.huntersandgates.client.settings.CivicLayoutTest" time="0.065"/>
+  <testcase name="normalAutoScaleCanUseCompactAndScaleTwoCanUseDesktop()" classname="com.huntersandgates.client.settings.CivicLayoutTest" time="0.003"/>
+  <testcase name="higherResolutionPanoramaDecodes()" classname="com.huntersandgates.client.settings.CivicLayoutTest" time="0.008"/>
+  <testcase name="originalDetailedAtlasAndTwelveTileGridRemainValid()" classname="com.huntersandgates.client.settings.CivicLayoutTest" time="0.07"/>
+  <testcase name="compactAndDesktopPanelsRemainWithinViewport()" classname="com.huntersandgates.client.settings.CivicLayoutTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

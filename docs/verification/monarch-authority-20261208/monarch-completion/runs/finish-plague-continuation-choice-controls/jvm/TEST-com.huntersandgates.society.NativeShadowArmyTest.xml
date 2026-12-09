@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.NativeShadowArmyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:58.827Z" hostname="BROWNIE" time="0.018">
+  <properties/>
+  <testcase name="impossibleOrUnboundedServiceRecordsFailClosed()" classname="com.huntersandgates.society.NativeShadowArmyTest" time="0.002"/>
+  <testcase name="fullEarlyEncounterDoesNotPermanentlyBlockLaterGenuineDevelopment()" classname="com.huntersandgates.society.NativeShadowArmyTest" time="0.004"/>
+  <testcase name="oneTargetCannotAwardEachBodyOrRestartAnEncounterDuringContinuingCombat()" classname="com.huntersandgates.society.NativeShadowArmyTest" time="0.001"/>
+  <testcase name="armyAndCareerChangesPreserveTheSameOwnedCharacterWithoutGrantingRecords()" classname="com.huntersandgates.society.NativeShadowArmyTest" time="0.006"/>
+  <testcase name="tacticalOrdersRespectNativeTargetAndHealthAndNeverTurnUnlearnedSquadsIntoCommanders()" classname="com.huntersandgates.society.NativeShadowArmyTest" time="0.002"/>
+  <testcase name="usefulServiceEarnsGeneralCommandAndAnActuallyLargerFiniteLegion()" classname="com.huntersandgates.society.NativeShadowArmyTest" time="0.001"/>
+  <testcase name="recoveryIsRecordSpecificSurvivesExpiryAndCannotWrapOrRefund()" classname="com.huntersandgates.society.NativeShadowArmyTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

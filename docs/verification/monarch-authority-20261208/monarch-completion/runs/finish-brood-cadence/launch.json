@@ -1,0 +1,30 @@
+{
+  "source": "29b68e07a4dc0ce6f1962b5fbfda54fbc4588782",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    "compileJava",
+    "compileTestJava",
+    "compileGameTestJava",
+    "test",
+    "--tests",
+    "com.huntersandgates.monarch.*",
+    "--tests",
+    "com.huntersandgates.society.NativeMonarchStateTest",
+    "runMonarchNpcTrialPrefixGameTest"
+  ],
+  "filter": "",
+  "started": "2026-12-08T19:51:25.042543+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-08T19:52:16.627060+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-trial-prefix",
+  "fresh_native_outputs": false
+}

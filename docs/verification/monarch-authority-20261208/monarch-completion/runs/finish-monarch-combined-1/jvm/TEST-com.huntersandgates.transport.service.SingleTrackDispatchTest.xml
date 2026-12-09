@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.SingleTrackDispatchTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:50.176Z" hostname="BROWNIE" time="0.005">
+  <properties/>
+  <testcase name="physicalConnectionsIncludeBranchesAndLeaveIndependentComponentsConcurrent()" classname="com.huntersandgates.transport.service.SingleTrackDispatchTest" time="0.003"/>
+  <testcase name="unsuccessfulNativeStartupDoesNotConsumeTheTurnOrAcceptAnUnknownTrain()" classname="com.huntersandgates.transport.service.SingleTrackDispatchTest" time="0.001"/>
+  <testcase name="twoParkedVehiclesPerSidingKeepCapacityButCannotClaimTheSameOccupiedService()" classname="com.huntersandgates.transport.service.SingleTrackDispatchTest" time="0.0"/>
+  <testcase name="actualOnRouteTrainBlocksEveryOtherDepotUntilItReturns()" classname="com.huntersandgates.transport.service.SingleTrackDispatchTest" time="0.0"/>
+  <testcase name="firstActualTimetableOpportunityWinsBeforeStrictRotationAndSameQuantumExclusion()" classname="com.huntersandgates.transport.service.SingleTrackDispatchTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

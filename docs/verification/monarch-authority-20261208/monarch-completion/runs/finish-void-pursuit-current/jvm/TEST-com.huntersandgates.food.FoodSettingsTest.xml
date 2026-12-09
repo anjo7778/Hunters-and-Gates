@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.FoodSettingsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:33.442Z" hostname="BROWNIE" time="0.004">
+  <properties/>
+  <testcase name="confirmedCreationCannotLeakToAnotherWorldOrOwner()" classname="com.huntersandgates.food.FoodSettingsTest" time="0.004"/>
+  <testcase name="defaultIsDormantAndRelaxedWhenEnabled()" classname="com.huntersandgates.food.FoodSettingsTest" time="0.0"/>
+  <testcase name="modesAndRationScaleOnlyNewActivity()" classname="com.huntersandgates.food.FoodSettingsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

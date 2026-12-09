@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.generation.FoundingGuildMemberRosterTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:42.611Z" hostname="BROWNIE" time="0.083">
+  <properties/>
+  <testcase name="rejectsMissingQuotasOverBudgetAndCrossRosterCollisions()" classname="com.huntersandgates.society.generation.FoundingGuildMemberRosterTest" time="0.002"/>
+  <testcase name="combinedWorldwideNamesRemainUniqueAndIndependentOfEnumeration()" classname="com.huntersandgates.society.generation.FoundingGuildMemberRosterTest" time="0.081"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

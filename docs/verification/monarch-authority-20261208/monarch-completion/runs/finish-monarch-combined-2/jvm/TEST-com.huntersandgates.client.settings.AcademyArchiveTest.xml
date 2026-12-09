@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.AcademyArchiveTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:43:20.200Z" hostname="BROWNIE" time="0.13">
+  <properties/>
+  <testcase name="compactAcademyCardsKeepSpecialtiesAndActionsReadable()" classname="com.huntersandgates.client.settings.AcademyArchiveTest" time="0.024"/>
+  <testcase name="articlesPreservePublicationRatherThanInventingVerification()" classname="com.huntersandgates.client.settings.AcademyArchiveTest" time="0.003"/>
+  <testcase name="academyAssignmentTargetsAreOwnerOnlyAndBounded()" classname="com.huntersandgates.client.settings.AcademyArchiveTest" time="0.004"/>
+  <testcase name="readingPagesKeepEveryRecordAboveTheControls()" classname="com.huntersandgates.client.settings.AcademyArchiveTest" time="0.009"/>
+  <testcase name="shortQualificationAndAdministrationPanelsKeepControlsAndReadingSeparate()" classname="com.huntersandgates.client.settings.AcademyArchiveTest" time="0.043"/>
+  <testcase name="guildRecordsPageWithoutCrossingManagementControls()" classname="com.huntersandgates.client.settings.AcademyArchiveTest" time="0.042"/>
+  <testcase name="transactionReviewHasNoOverlappingTermsOrActions()" classname="com.huntersandgates.client.settings.AcademyArchiveTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

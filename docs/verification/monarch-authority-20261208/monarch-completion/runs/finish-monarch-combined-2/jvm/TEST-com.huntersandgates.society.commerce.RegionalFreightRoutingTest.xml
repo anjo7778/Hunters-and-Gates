@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.commerce.RegionalFreightRoutingTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:43:32.153Z" hostname="BROWNIE" time="0.036">
+  <properties/>
+  <testcase name="everyDirectedBorderPatternMatchesIndependentShortestPathOracle()" classname="com.huntersandgates.society.commerce.RegionalFreightRoutingTest" time="0.026"/>
+  <testcase name="pausedAndRepeatedCyclesNeverCreditExtraTravel()" classname="com.huntersandgates.society.commerce.RegionalFreightRoutingTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

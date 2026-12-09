@@ -1,0 +1,36 @@
+{
+  "ready_at": 3360,
+  "original_profiles_and_canonical_bodies": {
+    "bf571a22-aff7-3c59-af4a-54debc2b4652": "54c11f57-30ee-4156-b6ff-8e1829e3b011",
+    "217bf30c-7cb1-3265-88b6-675995d459e7": "854028fa-178e-4a04-a3a1-528f349ba943",
+    "d911005f-6a9d-4930-a397-c469e14b34d0": "d8ecc8a3-cebf-4852-abd8-ff6068c1feec",
+    "3fdeaeeb-da0e-4daf-a76c-d7c8cde200bd": "e5b95e0c-8500-40db-acd5-b82985325950",
+    "11de50af-7ed2-4cde-bac5-336fd9b0c139": "af171f76-4325-466b-b94b-db32d261baa1",
+    "cc983695-df36-4987-9a41-e2489e1626b4": "46af6806-2e64-4f6e-a7fe-69edabe5cb89",
+    "242da96a-0715-46e1-ad78-562f57a0c231": "55efb1dd-76eb-4ea7-83f1-663fe6234864",
+    "ed4b929c-b8b2-4441-b661-4c2b2732f7ec": "0aa99391-e159-4927-9bc2-0906392e3808"
+  },
+  "resource_fields_written": false,
+  "started_at": 2925,
+  "observed_native_fatigue": {
+    "bf571a22-aff7-3c59-af4a-54debc2b4652": 0,
+    "217bf30c-7cb1-3265-88b6-675995d459e7": 0,
+    "d911005f-6a9d-4930-a397-c469e14b34d0": 0,
+    "3fdeaeeb-da0e-4daf-a76c-d7c8cde200bd": 0,
+    "11de50af-7ed2-4cde-bac5-336fd9b0c139": 0,
+    "cc983695-df36-4987-9a41-e2489e1626b4": 0,
+    "242da96a-0715-46e1-ad78-562f57a0c231": 0,
+    "ed4b929c-b8b2-4441-b661-4c2b2732f7ec": 0
+  },
+  "fatigue_before": {
+    "bf571a22-aff7-3c59-af4a-54debc2b4652": 100,
+    "217bf30c-7cb1-3265-88b6-675995d459e7": 13,
+    "d911005f-6a9d-4930-a397-c469e14b34d0": 20,
+    "3fdeaeeb-da0e-4daf-a76c-d7c8cde200bd": 100,
+    "11de50af-7ed2-4cde-bac5-336fd9b0c139": 18,
+    "cc983695-df36-4987-9a41-e2489e1626b4": 0,
+    "242da96a-0715-46e1-ad78-562f57a0c231": 0,
+    "ed4b929c-b8b2-4441-b661-4c2b2732f7ec": 0
+  },
+  "cooldowns_reset": false
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.FaceAnimationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:38.355Z" hostname="BROWNIE" time="0.044">
+  <properties/>
+  <testcase name="timingAndCompositionAreIndependent()" classname="com.huntersandgates.appearance.FaceAnimationTest" time="0.004"/>
+  <testcase name="importsAndPersistsAuthoredFrames()" classname="com.huntersandgates.appearance.FaceAnimationTest" time="0.032"/>
+  <testcase name="rejectsWrongSizeRemoteUriAndMalformedCount()" classname="com.huntersandgates.appearance.FaceAnimationTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

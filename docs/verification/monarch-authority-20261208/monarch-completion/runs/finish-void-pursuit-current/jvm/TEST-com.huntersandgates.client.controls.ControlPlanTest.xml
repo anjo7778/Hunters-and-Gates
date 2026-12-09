@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.controls.ControlPlanTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:30.987Z" hostname="BROWNIE" time="0.032">
+  <properties/>
+  <testcase name="samePrimaryConflictMovesEnableShortcutAndPreservesBothRunChordsThroughUndo()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.018"/>
+  <testcase name="separatesPowerCrawlModeAndGuardWhileKeepingNativeTraversalGroups()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.006"/>
+  <testcase name="customizedSplitTraversalKeysStaySplitAndUnboundActionsStayUnbound()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.001"/>
+  <testcase name="anyStaleNativeInventoryRejectsApplyWithoutMutation()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.0"/>
+  <testcase name="occupiedFKeysAndOtherModsAreNeverTaken()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.0"/>
+  <testcase name="keyUsedAsModifierIsNotSuggestedAndAltExchangeMovesAwayFromDodge()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.0"/>
+  <testcase name="retainsIntentionalAttackJumpSprintAndCreativeChords()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.001"/>
+  <testcase name="retainedRunCarrierDoesNotExemptOtherShortcutsOrSamePrimaryActions()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.001"/>
+  <testcase name="preservesActualModifierAndDistinguishesGuiContext()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.0"/>
+  <testcase name="undoDoesNotCreateConflictWithLaterOccupantOfOriginalKey()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.0"/>
+  <testcase name="partialSelectionIntroducesNoNewCollisions()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.001"/>
+  <testcase name="undoRestoresOriginalGroupsButRetainsSubsequentPersonalEdit()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.001"/>
+  <testcase name="nativeControlCarrierRetainsSharedSprintAndFastRun()" classname="com.huntersandgates.client.controls.ControlPlanTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

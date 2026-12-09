@@ -1,0 +1,42 @@
+{
+  "source": "d6111f69e5c7d995b900e615d309a0504da5d30e",
+  "selection": [
+    "monarch_creation_construct",
+    "monarch_creation_manifestation",
+    "monarch_creation_workshop",
+    "monarch_destruction_breath",
+    "monarch_destruction_manifestation",
+    "monarch_evolution_manifestation",
+    "monarch_evolution_pack",
+    "monarch_frost_domain",
+    "monarch_frost_manifestation",
+    "monarch_iron_manifestation",
+    "monarch_iron_rebuke",
+    "monarch_judgment_domain",
+    "monarch_judgment_manifestation",
+    "monarch_plague_brood",
+    "monarch_plague_domain",
+    "monarch_plague_manifestation",
+    "monarch_shadow_manifestation",
+    "monarch_shadow_retinue",
+    "monarch_void_domain",
+    "monarch_void_manifestation",
+    "monarch_void_route"
+  ],
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runClientSmoke"
+  ],
+  "started": "2026-12-08T22:36:13.295414+00:00",
+  "diff": "",
+  "scope": "focused_actual_monarch_client_rendering",
+  "exit_code": 0,
+  "finished": "2026-12-08T22:38:15.351302+00:00"
+}

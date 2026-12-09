@@ -1,0 +1,24 @@
+{
+  "source": "7dd85b3c675017690b5be6640c6a145da7bb2512",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runMonarchNpcTrialPrefixGameTest",
+    "-PmonarchNpcCompleteTrial=true"
+  ],
+  "filter": "",
+  "started": "2026-12-08T22:51:27.445257+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-08T22:52:18.481770+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-plague-complete",
+  "fresh_native_outputs": false,
+  "verification_error": "No fresh native result was written; Gradle exit alone is not acceptance."
+}

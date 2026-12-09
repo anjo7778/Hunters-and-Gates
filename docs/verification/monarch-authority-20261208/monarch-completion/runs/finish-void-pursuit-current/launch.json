@@ -1,0 +1,25 @@
+{
+  "source": "d6111f69e5c7d995b900e615d309a0504da5d30e",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    "compileClientTestJava",
+    "test",
+    ":runMonarchNpcTrialPrefixGameTest",
+    "-PmonarchNpcVoidPursuit=true"
+  ],
+  "filter": "",
+  "started": "2026-12-08T22:21:10.018879+00:00",
+  "ci_acceptance": false,
+  "exit_code": 0,
+  "finished": "2026-12-08T22:22:28.768181+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-void-pursuit",
+  "fresh_native_outputs": true
+}

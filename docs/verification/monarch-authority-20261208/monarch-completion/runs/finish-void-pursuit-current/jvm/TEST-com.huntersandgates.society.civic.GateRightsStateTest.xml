@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.civic.GateRightsStateTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:41.647Z" hostname="BROWNIE" time="0.13">
+  <properties/>
+  <testcase name="civicCodecRejectsMalformedRightsWithoutCoercingAuthorityModeIdentityOrTime()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.009"/>
+  <testcase name="fullRuleBookRejectsNewRestrictionsWithoutEvictingExistingAuthority()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.103"/>
+  <testcase name="recordWidthsAndAllRightsCapsFitTheSharedStrictCheckpointBudget()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <testcase name="guildPermissionsBindGateDimensionRecipientModeOwnerAndExactWorldTime()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.0"/>
+  <testcase name="defaultsAddNoRestrictionOrPermissionAndQueriesNeverConsumeOrCleanRecords()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <testcase name="nativeOwnerTransitionInvalidationPreventsTransferBackReuse()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.0"/>
+  <testcase name="civicCodecRejectsDuplicateOrMismatchedGrantRuleReferences()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.003"/>
+  <testcase name="civicCheckpointPreservesBothGrantAuthoritiesWithoutInventingNativeOwnersOrRegisteredPeople()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.0"/>
+  <testcase name="fullGrantBookRetainsLiveRightsAllowsReplacementAndReclaimsOnlyExpiredEntries()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.007"/>
+  <testcase name="dimensionsAndTimeBoundsAreStrictAndDoNotOverflow()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <testcase name="regrantReplacesOnlyItsAuthorityAndCannotBackdateOverANewerGrant()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.0"/>
+  <testcase name="legacyCivicShapeMigratesOnlyToEmptyRightsWithoutChangingExistingRecords()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.002"/>
+  <testcase name="mandateAndOwnerFieldsCannotForgeCivicOrGuildAuthority()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <testcase name="civicRuleChangesRotateMandatesAndRemoveOnlyObsoleteCivicGrants()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "scope": "root_jvm_results_only",
+  "source_commit": "c30dc7928249c197187834e2455de51e9557d6ac",
+  "suites": 1,
+  "counts": {
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "xml_sha256": {
+    "TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": "5c8fc7f049007b718db06a0e8bf46414d097d45a6390109151a800bfd8016089"
+  }
+}

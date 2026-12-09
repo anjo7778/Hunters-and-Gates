@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.NativePowerMigrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:43:31.291Z" hostname="BROWNIE" time="0.003">
+  <properties/>
+  <testcase name="captureCannotWrapOrAcceptCorruptClocks()" classname="com.huntersandgates.society.NativePowerMigrationTest" time="0.001"/>
+  <testcase name="pendingFormsCannotMixAssignmentOrAcceptMalformedDeadlineEvidence()" classname="com.huntersandgates.society.NativePowerMigrationTest" time="0.001"/>
+  <testcase name="anEmptyAcquisitionPoolStillPreservesPotentialAndAbsoluteDeadlines()" classname="com.huntersandgates.society.NativePowerMigrationTest" time="0.001"/>
+  <testcase name="captureConvertsRemainingDurationFromTheSourceClockOnce()" classname="com.huntersandgates.society.NativePowerMigrationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.country.CountryInitialCitySitesTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:43:20.862Z" hostname="BROWNIE" time="0.026">
+  <properties/>
+  <testcase name="validationCanonicalizesACompleteCoordinateOnlyProposalWithoutMutationOrConsumption()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.01"/>
+  <testcase name="countryAndCityCountsMustRemainCompleteWithNoDuplicateOrMissingCountryIds()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.001"/>
+  <testcase name="cityNamesRadiusIdentityAndCapitalClassificationArePreserved()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.001"/>
+  <testcase name="restoreNeverRecreatesInitialPlacementEligibilityForEmptyOrActiveCheckpoints()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.005"/>
+  <testcase name="countryIdentityNamesGovernmentAssociationBoundsAndPolicyCannotChange()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.003"/>
+  <testcase name="validBatchMovesEverySiteAtomicallyWithOneRevisionAndPreservedMetadata()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.001"/>
+  <testcase name="invalidLaterCountryCannotPartiallyCommitEarlierValidMoves()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.001"/>
+  <testcase name="unchangedApplyConsumesOneShotEligibilityWithoutInventingARevision()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.0"/>
+  <testcase name="anyPriorRegionalActivityRejectsInitialPlacementEvenWhenPolicyRevisionIsZero()" classname="com.huntersandgates.country.CountryInitialCitySitesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

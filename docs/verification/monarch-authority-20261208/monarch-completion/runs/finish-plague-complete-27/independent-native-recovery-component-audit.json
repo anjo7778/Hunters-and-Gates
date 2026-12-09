@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "scope": "actual_native_first_return_and_home_recovery_only",
+  "source_commit": "1af9e1f41457dd921688f27e2be6ee986bd20152",
+  "complete_earned": false,
+  "combined_native_case_passed": false,
+  "second_hunter_body_bound": false,
+  "native_recovery_ticks": 399,
+  "original_profiles": 8,
+  "first_partial_audit_reference_sha256": "9e34bb5f4da5022373c26040c7e8628ef7ce36431363cda65d8150242951037e",
+  "note": "This component audit validates actual return/recovery records and timing against the saved first award; it does not re-run the prior source/class-byte audit or accept the failed second binding."
+}

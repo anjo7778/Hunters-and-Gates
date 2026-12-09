@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.ColossusBeamGeometryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:43.714Z" hostname="BROWNIE" time="0.006">
+  <properties/>
+  <testcase name="mouthAlignmentAndOcclusion()" classname="com.huntersandgates.families.sans.ColossusBeamGeometryTest" time="0.006"/>
+  <system-out><![CDATA[Colossus beam geometry: 319 checks passed
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

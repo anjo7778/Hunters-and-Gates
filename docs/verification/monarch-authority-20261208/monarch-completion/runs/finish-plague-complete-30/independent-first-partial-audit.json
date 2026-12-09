@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "scope": "saved_first_partial_inside_failed_combined_journey",
+  "source_commit": "a7617e5eeaeb86d8d9c111484eee696f89db9f13",
+  "fresh_world_run": "02c2400a-8778-4d3d-853d-d1000121c6f0",
+  "partial_earned": true,
+  "complete_earned": false,
+  "combined_native_case_passed": false,
+  "attempt": "1435216a-0ca2-4b29-982b-269cfc0be5b7",
+  "actual_brood_damage": 6.166748,
+  "native_boss_hits": 93,
+  "native_boss_damage": 5275.703704833984,
+  "source_manifest": {
+    "source_manifest_sha256": "764d71f58a3fe9e91a5ab9a1abb8ac9f1802776aee1252ddb461be5b0e16a4e9",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "source_files": 3173,
+    "compiled_files": 3624,
+    "workspace_bytes_verified": true
+  }
+}

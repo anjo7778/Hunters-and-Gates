@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.RoadVehicleRouteTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:50.154Z" hostname="BROWNIE" time="0.022">
+  <properties/>
+  <testcase name="existingClosuresSelectAnActualConnectedDetourAndPreserveFrozenGeometry()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.005"/>
+  <testcase name="anOpenApronAndCenterlineCannotCrossClosedCellsBetweenThem()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.0"/>
+  <testcase name="midSpanRerouteBacktracksOnTheSameRoadInsteadOfSkippingAClosedSection()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.002"/>
+  <testcase name="blockedAndOffRoadStartsCannotInventAConnectionOrLoadTerrain()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.0"/>
+  <testcase name="shortTerminalClustersMeetEverySharedCenterAndBothExactEndpoints()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.001"/>
+  <testcase name="oppositeCornerLanesStaySeparateAndContinuousWithoutChangingSavedRouteIdentity()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.005"/>
+  <testcase name="savedShortSCornersRetainOneBoundedLaneOffsetThroughOverlappingTransitions()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.002"/>
+  <testcase name="privateMedicalMidspanRoutesRestoreBothDirectionsWithoutWeakeningOrdinaryRestore()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.0"/>
+  <testcase name="savedShortUAndItsFullApproachPreserveTheOriginalCenterTaper()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.004"/>
+  <testcase name="remainingRouteRetainsTheCurrentClosureCellButOmitsCellsAlreadyPassed()" classname="com.huntersandgates.transport.service.RoadVehicleRouteTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

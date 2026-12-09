@@ -1,0 +1,35 @@
+{
+  "scope": "independent-native-prefix-journal-and-provenance-audit",
+  "source_commit": "1f4e28ef448dae21fc3d09894b7a6544445b1e57",
+  "fresh_world_run": "64920d8e-8b04-4921-a878-eff586b411ce",
+  "ordered_paid_outcomes": [
+    {
+      "outcome_tick": 200,
+      "ability": "monarch_plague_domain",
+      "objective": "colony_takes_hold",
+      "native_cast": "3bff25bd-0ebd-4f8b-8fc9-ecf7b6e8ed52",
+      "target": "32c4ea28-ae05-49b9-aa09-2f9a11c29d28",
+      "event": "ddcb4dda-b4c5-4917-84e0-0d0300005cdd",
+      "payment_tick": 183,
+      "planner_receipt": "3bff25bd-0ebd-4f8b-8fc9-ecf7b6e8ed52",
+      "paid_fatigue": 21
+    },
+    {
+      "outcome_tick": 228,
+      "ability": "monarch_plague_brood",
+      "objective": "brood_converges",
+      "native_cast": "af8775ab-fbcd-4bad-bc49-ca5b09d90e18",
+      "target": "32c4ea28-ae05-49b9-aa09-2f9a11c29d28",
+      "event": "a35b50b1-1e3c-49ad-bdf7-94b49a68d0d8",
+      "payment_tick": 210,
+      "planner_receipt": "af8775ab-fbcd-4bad-bc49-ca5b09d90e18",
+      "paid_fatigue": 21
+    }
+  ],
+  "source_files": 3169,
+  "compiled_files": 3614,
+  "observed_brood_damage": 2.126709,
+  "partial_earned": false,
+  "complete_earned": false,
+  "status": "pass"
+}

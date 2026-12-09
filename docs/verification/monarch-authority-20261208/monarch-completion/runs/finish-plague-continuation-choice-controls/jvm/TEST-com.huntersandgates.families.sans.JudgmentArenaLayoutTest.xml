@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.JudgmentArenaLayoutTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:43.942Z" hostname="BROWNIE" time="0.009">
+  <properties/>
+  <testcase name="bossCannotSkipItsThreeAttackPhases()" classname="com.huntersandgates.families.sans.JudgmentArenaLayoutTest" time="0.003"/>
+  <testcase name="roomsAreIsolatedAndAllEntryAndEnemyCellsStayInside()" classname="com.huntersandgates.families.sans.JudgmentArenaLayoutTest" time="0.003"/>
+  <testcase name="nativeGameTestPresetUsesTheExactProductionHallDefinition()" classname="com.huntersandgates.families.sans.JudgmentArenaLayoutTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

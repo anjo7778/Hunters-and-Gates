@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.commerce.WorkshopFuelTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:42.217Z" hostname="BROWNIE" time="0.008">
+  <properties/>
+  <testcase name="exactCrystalCustodySurvivesInterruptionAndConsumesOneUnitOnly()" classname="com.huntersandgates.society.commerce.WorkshopFuelTest" time="0.007"/>
+  <testcase name="ambiguousPartialFuelTransferRemainsLockedAndExcludesOtherJobs()" classname="com.huntersandgates.society.commerce.WorkshopFuelTest" time="0.0"/>
+  <testcase name="exhaustedCrystalAndOrphanedLocksCannotBeRefundedOrReplayed()" classname="com.huntersandgates.society.commerce.WorkshopFuelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

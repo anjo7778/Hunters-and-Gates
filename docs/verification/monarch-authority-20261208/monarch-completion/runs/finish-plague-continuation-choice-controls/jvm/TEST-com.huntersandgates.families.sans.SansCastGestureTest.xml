@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.SansCastGestureTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:44.326Z" hostname="BROWNIE" time="0.007">
+  <properties/>
+  <testcase name="originalClipsAreFiniteArmOnlyAndReturnToRest()" classname="com.huntersandgates.families.sans.SansCastGestureTest" time="0.005"/>
+  <testcase name="raisedAndDownwardMotionsHaveDifferentDirectionsAndBoundedSamples()" classname="com.huntersandgates.families.sans.SansCastGestureTest" time="0.001"/>
+  <testcase name="automaticMobilityAndOtherFamiliesDoNotAcquireCastGestures()" classname="com.huntersandgates.families.sans.SansCastGestureTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.commerce.AuthorityFragmentPersistenceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:30:48.830Z" hostname="BROWNIE" time="0.132">
+  <properties/>
+  <testcase name="nativePlayerReadbackRequiresOriginalInventoryAndExactReceiptJournal()" classname="com.huntersandgates.society.commerce.AuthorityFragmentPersistenceTest" time="0.005"/>
+  <testcase name="futureOrMismatchedNativeMarkersAreRejectedWithoutErasingTheInput()" classname="com.huntersandgates.society.commerce.AuthorityFragmentPersistenceTest" time="0.126"/>
+  <testcase name="pendingPhysicalRemovalSurvivesNativeSaveAndOrdinaryClaimPruning()" classname="com.huntersandgates.society.commerce.AuthorityFragmentPersistenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

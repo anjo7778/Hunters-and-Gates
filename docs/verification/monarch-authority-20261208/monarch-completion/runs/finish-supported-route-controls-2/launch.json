@@ -1,0 +1,24 @@
+{
+  "source": "e299925307b3772e43dcf0d2a1b6ff4a4c0f310d",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer",
+    "-PgameTestFilter=flatTrialGuidanceDetoursAroundRaisedDecorations|trialRouteCrossesSupportedLowStepsButRefusesWallsAndGaps"
+  ],
+  "filter": "",
+  "started": "2026-12-08T21:29:31.469915+00:00",
+  "ci_acceptance": false,
+  "exit_code": 255,
+  "finished": "2026-12-08T21:29:31.529009+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": false,
+  "verification_error": "No fresh native result was written; Gradle exit alone is not acceptance."
+}

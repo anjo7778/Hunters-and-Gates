@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.currency.NewWorldCurrencyHandoffTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:32.096Z" hostname="BROWNIE" time="0.005">
+  <properties/>
+  <testcase name="existingWorldCannotAcquireAStagedNewWorldCurrencyChoice()" classname="com.huntersandgates.currency.NewWorldCurrencyHandoffTest" time="0.003"/>
+  <testcase name="classicChoiceRetainsGoldAndCreditsSelectTheActuallyPresentProvider()" classname="com.huntersandgates.currency.NewWorldCurrencyHandoffTest" time="0.0"/>
+  <testcase name="mismatchOrCancellationCannotLeakIntoAnotherStartup()" classname="com.huntersandgates.currency.NewWorldCurrencyHandoffTest" time="0.0"/>
+  <testcase name="laterConfirmedChoiceReplacesTheEarlierUnconsumedDraft()" classname="com.huntersandgates.currency.NewWorldCurrencyHandoffTest" time="0.001"/>
+  <testcase name="confirmedChoiceUsesTheExactOwnerAndCanonicalWorldOnce()" classname="com.huntersandgates.currency.NewWorldCurrencyHandoffTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

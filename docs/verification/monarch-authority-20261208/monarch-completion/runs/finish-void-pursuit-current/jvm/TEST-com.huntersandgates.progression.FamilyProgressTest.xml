@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.progression.FamilyProgressTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:39.952Z" hostname="BROWNIE" time="0.002">
+  <properties/>
+  <testcase name="migratedNativePortfoliosDoNotGainFamilyMasteryFromNativeLevels()" classname="com.huntersandgates.progression.FamilyProgressTest" time="0.001"/>
+  <testcase name="multipleFamiliesKeepIndependentEarnedProgressAndLegacySkills()" classname="com.huntersandgates.progression.FamilyProgressTest" time="0.0"/>
+  <testcase name="distinctUsefulEncountersUnlockOnlyTheNextStageAndReleaseWitnessStorage()" classname="com.huntersandgates.progression.FamilyProgressTest" time="0.001"/>
+  <testcase name="repetitionReplayTemporaryTargetsAndClockRollbackCannotFarmMastery()" classname="com.huntersandgates.progression.FamilyProgressTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

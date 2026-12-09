@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.MasteryPresentationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:40.710Z" hostname="BROWNIE" time="0.009">
+  <properties/>
+  <testcase name="aptitudeDependentPolicyDoesNotImplyKnownProgress()" classname="com.huntersandgates.client.settings.MasteryPresentationTest" time="0.005"/>
+  <testcase name="restrictedPolicyMarksOnlyStagesAtOrBelowItsCap()" classname="com.huntersandgates.client.settings.MasteryPresentationTest" time="0.002"/>
+  <testcase name="stageStripFitsBothRowHeights()" classname="com.huntersandgates.client.settings.MasteryPresentationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

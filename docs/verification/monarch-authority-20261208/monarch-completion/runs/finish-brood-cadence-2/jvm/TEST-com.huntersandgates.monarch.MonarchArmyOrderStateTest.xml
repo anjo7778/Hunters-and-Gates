@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchArmyOrderStateTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T19:53:22.199Z" hostname="BROWNIE" time="1.006">
+  <properties/>
+  <testcase name="explicitChoicesSurviveSerializationAndAutomaticRetainsCrouchControl()" classname="com.huntersandgates.monarch.MonarchArmyOrderStateTest" time="0.993"/>
+  <testcase name="unreadableRecordsAndExhaustedRevisionsCannotBeSilentlyRewritten()" classname="com.huntersandgates.monarch.MonarchArmyOrderStateTest" time="0.012"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

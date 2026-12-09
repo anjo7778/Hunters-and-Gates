@@ -1,7 +1,7 @@
 # Earned Monarch Authority
 
 The latest native NPC development status is recorded in
-[the December 8 local NPC scheduling checkpoint](#local-npc-scheduling-and-summon-alliances--december-8-2026).
+[the active completion record](verification/monarch-authority-20261208/monarch-completion/README.md).
 Earlier pending-compilation statements describe their original publication
 checkpoints; the current source-specific result table supersedes those statuses.
 
@@ -825,3 +825,7 @@ Final executed source `1291b500e8fd5e8cbdcb30f89164d40681f0d638` passes 117 sele
 One fresh two-objective prefix execution passed an independent source/journal/payment/damage audit. Other fresh runs failed from route/resource pressure or legitimate enemy ground-hazard damage; the latest prefix fails. The positive evidence includes a real same-target Brood hit of 1.7558594 paired damage at source `98bedadb`. No terminal boss event, Partial award or Complete award was observed. The controlled prefix ends before the original boss and retains supplied earlier prerequisites and controlled survival/navigation.
 
 See the [complete source-specific pass/failure record](verification/monarch-authority-20261208/plague-sequence-combat/README.md) for retained originals, audits, exact runtime, final controls and the correction to historical nominal-damage logging. Consistent acquisition, full trials, autonomous earning and broader balance remain open. No merge, release, installed-pack activation or user-world change was performed.
+
+## Active completion work — December 8, 2026
+
+Plague Partial now has independently verified native saved awards. NPC Complete and overall Monarch completion remain open. The [current source-specific record](verification/monarch-authority-20261208/monarch-completion/README.md) supersedes earlier pending and no-award status statements while retaining their original evidence. It distinguishes actual saved first-stage awards inside failed combined journeys, current native/JVM controls, genuine return and second admission, unverified successors, native counterplay failures, and remaining autonomous/balance/release gates.

@@ -1,0 +1,22 @@
+{
+  "source": "57341dd5f1c74db69ddacdfaaa06077a437a1793",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "(?:nativeControlImmunityDeniesSentenceWithoutChangingTheExistingPaidAid|partialShadowInterchangesOnlyItsOriginalPaidOwnerAndBody|completeShadowRescueHonorsBothNativeTeleportVetoes|completeDragonLaneSplitsOneOriginalNativeStrike|completeEvolutionInterpositionSpendsOnlyActualOriginalBearHealth|authorityStageIsSnapshottedAndCurrentPolicyStillRevalidates|earnedFrostAscensionFundsWinterAndRetainsPowerAcrossWorldModes|earnedIronAscensionFundsFiniteRebukeAndCleansItsManifestation|briefHeatAndExitBetweenWinterPulsesResetShatterBuildup|partialWinterOrdersOnlyTheOriginalPaidGuardian|completeWinterReformsTheExistingWallOnceWithoutRestoringHealth|completePlagueRedirectsTheOriginalHealAndBoundsCarrierHealingDenial|completeCreationSharesOriginalGuardianHealthAndRelaysOnePaidWorkshop|completeVoidRecallsOnlyAfterRealHarmAndRechecksNativeTeleportListeners|partialIronReadsTheActualProjectileSegmentAndSharesItsOriginalReserve|shadowCandidacyCannotSubstituteDarknessForItsRestrictedNecromancyPrimary|nativeMonarchAuthenticationDoesNotReloadAnUnpublishedSocietyOwner|nativeProfileRoundtripPreservesCandidateAndQuarantinesForeignIdentity|completedNativeCareerCreatesAnHonestPendingCandidateWithoutAFreeMonarchClaim|ruinLocksItsConeAndCreditsOnlyRealPostIdentityCombat|evolutionRequiresLearnedBeastsBeforeAnyDeployment|paidBeastCombatStartsCommandResearchWithoutGrantingReserves|learnedBeastCommandChoosesGuardAtLowHealth|learnedDragonCommandChoosesAssaultAtHighHealth|paidVoidDomainStartsSpatialDragResearchWithoutGrantingIt|paidJudgmentEarnsAidResearchButCannotAidWithoutCertificate|learnedJudgmentAidsActualWoundedAllyFromSharedVerdictReserve|judgmentNeedsActualHarmLosesEscapedDebtAndExhaustsFiniteReturn|nativeFatigueAdmitsOneOriginalAllowanceAndSourceCleanupRetainsOnlyItsSavedCertificate|paidBroodCrossesASupportedCarpetStepToItsActualTarget|paidNpcBroodWaitsForTheActualNativeHurtWindow|paidBroodBitesOnFirstReachAndRetainsItsFullAttackInterval|paidPlagueSeedsTheNativeTargetBeforeCloserEligibleEnemies|paidPlagueNeedsAnEligibleSeedAndSpreadsThroughLaterGenerations|nativeCleanseBreaksPlagueBeforeItsNextPulse|briefHeatAndExitBreakBothCarriersBeforeTheirNextPulse|paidPlagueEarnsRecoveryEvidenceButCannotReseedBeforeLearning|learnedRecoveryReseedsOneFreshCarrierAfterExtinction|sixRealEncountersEarnCommandGeneralLegionAndPaidRecovery)",
+  "started": "2026-12-08T20:52:22.410112+00:00",
+  "ci_acceptance": false,
+  "exit_code": 0,
+  "finished": "2026-12-08T20:54:04.403088+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

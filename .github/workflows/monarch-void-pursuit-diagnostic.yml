@@ -6,8 +6,8 @@ on:
       - 'diagnostic/monarch-void-pursuit-viability-20261207'
     paths:
       - 'addon/**'
-      - 'tools/verify_monarch_void_pursuit.py'
-      - 'tests/test_verify_monarch_void_pursuit.py'
+      - 'tools/verify_monarch*.py'
+      - 'tests/*monarch*.py'
       - '.github/workflows/monarch-void-pursuit-diagnostic.yml'
   workflow_dispatch:
 permissions:
@@ -30,8 +30,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Verify the independent receipt validator
-        run: python -m unittest discover -s tests -p test_verify_monarch_void_pursuit.py -v
+      - name: Verify Monarch receipt validators and actual rejection controls
+        run: PYTHONPATH=tools python -m unittest discover -s tests -p '*monarch*.py' -v
       - name: Prepare exact pinned full runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Exercise native crowded-hostile query and controlled Void pursuit handoff

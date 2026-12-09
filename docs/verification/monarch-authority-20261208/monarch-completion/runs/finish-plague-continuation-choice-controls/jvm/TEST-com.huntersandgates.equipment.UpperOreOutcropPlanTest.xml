@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.equipment.UpperOreOutcropPlanTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:43.396Z" hostname="BROWNIE" time="0.257">
+  <properties/>
+  <testcase name="fourHighColumnsRecoverOneCellShortBudgetWithoutRemovingOverhead()" classname="com.huntersandgates.equipment.UpperOreOutcropPlanTest" time="0.019"/>
+  <testcase name="compactClustersKeepClearanceAndMineOnlySupportedPrefixes()" classname="com.huntersandgates.equipment.UpperOreOutcropPlanTest" time="0.012"/>
+  <testcase name="deterministicBoundedSelectionPreservesOtherNodesClearance()" classname="com.huntersandgates.equipment.UpperOreOutcropPlanTest" time="0.217"/>
+  <testcase name="addsOnlyExplicitAirWithIndependentWideAccess()" classname="com.huntersandgates.equipment.UpperOreOutcropPlanTest" time="0.003"/>
+  <testcase name="finiteExactAllOrNothingUpperRankQuotas()" classname="com.huntersandgates.equipment.UpperOreOutcropPlanTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

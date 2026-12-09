@@ -1,0 +1,1276 @@
+{
+  "schema": 1,
+  "policy": "supported_block_waypoints_then_original_altar_scan",
+  "source_commit": "2f00ab759a9abb260cb3c12a176978eb2789557c",
+  "fresh_world_run": "9811d03a-0aea-443b-9819-3edf3e61de10",
+  "scope": "original_native_altar_ground_route",
+  "diagnostic_only": true,
+  "stage": 4,
+  "first_unready_original_altar_set": {},
+  "last_unready_original_altar_set": {},
+  "instance": "1a493b94-32ff-4014-bcef-62dda3965cb8",
+  "player": "7f611c7d-bf2b-4d0a-b29d-ec5031dc1537",
+  "finder": "142439cf-2e25-448f-aa68-c7097d8974a3",
+  "lair_min": [
+    4000,
+    96,
+    4132
+  ],
+  "lair_max": [
+    4030,
+    109,
+    4162
+  ],
+  "caps": {
+    "drop": 1,
+    "replan_ticks": 20,
+    "support_faces_per_probe": 128,
+    "edges": 8192,
+    "support_levels_per_probe": 16,
+    "rows": 16,
+    "player_segment": 4,
+    "bytes": 32768,
+    "nodes": 1024,
+    "waypoints": 128
+  },
+  "original_scan_positions_per_altar": 49,
+  "original_scan_ray_pairs": 392,
+  "route_prospective_pick_rays": 0,
+  "plans": 20,
+  "moves": 94,
+  "invalidations": 0,
+  "ground_goal_geometry_changes": 28,
+  "old_geometry_goals_retired": 7,
+  "minimum_replan_interval": 20,
+  "minimum_move_interval": 1,
+  "transitions_started": 72,
+  "completed_transitions": 72,
+  "downward_projections": 0,
+  "waits": 0,
+  "maximum_nodes": 43,
+  "maximum_edges": 322,
+  "maximum_neighbor_support_probes": 126,
+  "maximum_waypoints": 12,
+  "maximum_segment": 2.0,
+  "maximum_rise": 2.0,
+  "maximum_drop": 1.0,
+  "maximum_finder_displacement": 0.0,
+  "first_plan": {
+    "blocked_edges": 38,
+    "edge_candidates": 116,
+    "tried_goals": 0,
+    "native_max_up_step": 2.200000047683716,
+    "start": [
+      4008.4174703248136,
+      97.5,
+      4149.78954912393
+    ],
+    "ready_altars": 3,
+    "combat_elapsed_ticks": 594,
+    "game_time": 708,
+    "expanded_nodes": 13,
+    "plan": 1,
+    "result": "found",
+    "waypoints": 11,
+    "neighbor_support_probes": 95,
+    "nodes": 36,
+    "reach": 3.0,
+    "prospective_pick_rays": 0,
+    "goal": [
+      4019.5,
+      97.4375,
+      4147.5
+    ],
+    "support_faces_examined": 116
+  },
+  "last_plan": {
+    "blocked_edges": 77,
+    "edge_candidates": 155,
+    "tried_goals": 0,
+    "native_max_up_step": 2.200000047683716,
+    "start": [
+      4015.5,
+      97.0,
+      4147.900000023842
+    ],
+    "ready_altars": 2,
+    "combat_elapsed_ticks": 3498,
+    "game_time": 3612,
+    "expanded_nodes": 11,
+    "plan": 20,
+    "result": "found",
+    "waypoints": 10,
+    "neighbor_support_probes": 79,
+    "nodes": 43,
+    "reach": 3.0,
+    "prospective_pick_rays": 0,
+    "goal": [
+      4025.5,
+      97.0,
+      4151.5
+    ],
+    "support_faces_examined": 155
+  },
+  "last_wait": {},
+  "last_unavailable_altar_geometry": {
+    "ground_goal_geometry_changes": 28,
+    "candidates": {
+      "ray_pairs": 0,
+      "outside_native_reach": 18,
+      "native_pick_blocked": 0,
+      "selectable": 0,
+      "unclear_candidate": 39,
+      "positions": 98,
+      "unclear_swept_path": 41,
+      "unready_altars": 0
+    },
+    "first_blocked_native_returns": [],
+    "tried_ground_goals": 0,
+    "original_altars": [
+      {
+        "ready": true,
+        "id": "fc064b59-d6a8-416f-add8-b21b712d95e6",
+        "index": 0,
+        "bounds": [
+          4027.850000023842,
+          97.0,
+          4150.850000023842,
+          4029.149999976158,
+          99.20000004768372,
+          4152.149999976158
+        ],
+        "position": [
+          4028.5,
+          97.0,
+          4151.5
+        ]
+      },
+      {
+        "ready": true,
+        "id": "4260c8bc-ec1b-4b14-a831-ad93670019ce",
+        "index": 1,
+        "bounds": [
+          4028.850000023842,
+          97.0,
+          4136.850000023842,
+          4030.149999976158,
+          99.20000004768372,
+          4138.149999976158
+        ],
+        "position": [
+          4029.5,
+          97.0,
+          4137.5
+        ]
+      }
+    ],
+    "player": [
+      4016.5,
+      97.0,
+      4148.5
+    ],
+    "combat_elapsed_ticks": 3500,
+    "boss": [
+      4022.963333481143,
+      97.0,
+      4144.061592563132
+    ],
+    "game_time": 3614
+  },
+  "pending_transition": false,
+  "recovery_required": false,
+  "vertical_recovery": {
+    "caps": {
+      "segments_per_landing": 16,
+      "support_windows": 16,
+      "downward_segment": 1,
+      "search_ticks": 20,
+      "rows": 2
+    },
+    "searches": 0,
+    "support_windows": 0,
+    "maximum_support_windows": 0,
+    "started": 0,
+    "completed": 0,
+    "invalidations": 0,
+    "pending": false,
+    "moves": 0,
+    "minimum_search_interval": 0,
+    "minimum_move_interval": 0,
+    "maximum_segment": 0.0,
+    "maximum_descent": 0.0,
+    "first_search": {},
+    "last_search": {},
+    "first_segment": {},
+    "last_segment": {}
+  },
+  "recovery_attempts": 126,
+  "recovery_rejections": 0,
+  "recovery_observation_errors": 0,
+  "recovery_observation_caps": {
+    "diagnostic_faces_per_attempt": 8,
+    "bytes_per_rejection": 6144,
+    "samples": 2
+  },
+  "first_recovery_rejection": {},
+  "last_recovery_rejection": {},
+  "segments": [
+    {
+      "ticket_count": 9,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4008.0,
+        97.0,
+        4150.0,
+        4009.0,
+        97.5,
+        4151.0
+      ],
+      "transition": 1,
+      "game_time": 708,
+      "from": [
+        4008.4174703248136,
+        97.5,
+        4149.78954912393
+      ],
+      "plan": 1,
+      "segments": 2,
+      "invalidations_before": 0,
+      "end_support": [
+        4009.0,
+        96.0,
+        4149.0,
+        4010.0,
+        97.0,
+        4150.0
+      ],
+      "segment": 1,
+      "to": [
+        4009.5,
+        97.5,
+        4149.5
+      ],
+      "player_bounds_before": [
+        4008.1174703128927,
+        97.5,
+        4149.489549112009,
+        4008.7174703367346,
+        99.29999995231628,
+        4150.089549135851
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4009.5,
+        97.0,
+        4149.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4008.4174703248136,
+        97.5,
+        4149.78954912393
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 594,
+      "sequence": 1,
+      "npc_displacement": 0.0,
+      "to_supported": false,
+      "complete": false,
+      "displacement": 1.1205843086655964
+    },
+    {
+      "ticket_count": 9,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4008.0,
+        97.0,
+        4150.0,
+        4009.0,
+        97.5,
+        4151.0
+      ],
+      "transition": 1,
+      "game_time": 709,
+      "from": [
+        4009.5,
+        97.5,
+        4149.5
+      ],
+      "plan": 1,
+      "segments": 2,
+      "invalidations_before": 0,
+      "end_support": [
+        4009.0,
+        96.0,
+        4149.0,
+        4010.0,
+        97.0,
+        4150.0
+      ],
+      "segment": 2,
+      "to": [
+        4009.5,
+        97.0,
+        4149.5
+      ],
+      "player_bounds_before": [
+        4009.199999988079,
+        97.5,
+        4149.199999988079,
+        4009.800000011921,
+        99.29999995231628,
+        4149.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": false,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4009.5,
+        97.0,
+        4149.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4008.4174703248136,
+        97.5,
+        4149.78954912393
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 595,
+      "sequence": 2,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 0.5
+    },
+    {
+      "ticket_count": 9,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4009.0,
+        96.0,
+        4149.0,
+        4010.0,
+        97.0,
+        4150.0
+      ],
+      "transition": 2,
+      "game_time": 710,
+      "from": [
+        4009.5,
+        97.0,
+        4149.5
+      ],
+      "plan": 1,
+      "segments": 1,
+      "invalidations_before": 0,
+      "end_support": [
+        4010.0,
+        96.0,
+        4148.0,
+        4011.0,
+        97.0,
+        4149.0
+      ],
+      "segment": 1,
+      "to": [
+        4010.5,
+        97.0,
+        4148.5
+      ],
+      "player_bounds_before": [
+        4009.199999988079,
+        97.0,
+        4149.199999988079,
+        4009.800000011921,
+        98.79999995231628,
+        4149.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4010.5,
+        97.0,
+        4148.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4009.5,
+        97.0,
+        4149.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 596,
+      "sequence": 3,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.4142135623730951
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4010.0,
+        96.0,
+        4148.0,
+        4011.0,
+        97.0,
+        4149.0
+      ],
+      "transition": 3,
+      "game_time": 712,
+      "from": [
+        4010.5,
+        97.0,
+        4148.5
+      ],
+      "plan": 1,
+      "segments": 1,
+      "invalidations_before": 0,
+      "end_support": [
+        4011.0,
+        96.0,
+        4148.0,
+        4012.0,
+        97.0,
+        4149.0
+      ],
+      "segment": 1,
+      "to": [
+        4011.5,
+        97.0,
+        4148.5
+      ],
+      "player_bounds_before": [
+        4010.199999988079,
+        97.0,
+        4148.199999988079,
+        4010.800000011921,
+        98.79999995231628,
+        4148.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4011.5,
+        97.0,
+        4148.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4010.5,
+        97.0,
+        4148.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 598,
+      "sequence": 4,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.0
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4029.0,
+        96.0,
+        4143.0,
+        4030.0,
+        97.0,
+        4144.0
+      ],
+      "transition": 64,
+      "game_time": 3072,
+      "from": [
+        4029.5,
+        97.0,
+        4143.5
+      ],
+      "plan": 18,
+      "segments": 2,
+      "invalidations_before": 0,
+      "end_support": [
+        4029.0,
+        97.0,
+        4142.0,
+        4030.0,
+        98.0,
+        4143.0
+      ],
+      "segment": 1,
+      "to": [
+        4029.5,
+        98.0,
+        4143.5
+      ],
+      "player_bounds_before": [
+        4029.199999988079,
+        97.0,
+        4143.199999988079,
+        4029.800000011921,
+        98.79999995231628,
+        4143.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4029.5,
+        98.0,
+        4142.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4029.5,
+        97.0,
+        4143.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 2958,
+      "sequence": 83,
+      "npc_displacement": 0.0,
+      "to_supported": false,
+      "complete": false,
+      "displacement": 1.0
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4029.0,
+        96.0,
+        4143.0,
+        4030.0,
+        97.0,
+        4144.0
+      ],
+      "transition": 64,
+      "game_time": 3073,
+      "from": [
+        4029.5,
+        98.0,
+        4143.5
+      ],
+      "plan": 18,
+      "segments": 2,
+      "invalidations_before": 0,
+      "end_support": [
+        4029.0,
+        97.0,
+        4142.0,
+        4030.0,
+        98.0,
+        4143.0
+      ],
+      "segment": 2,
+      "to": [
+        4029.5,
+        98.0,
+        4142.5
+      ],
+      "player_bounds_before": [
+        4029.199999988079,
+        98.0,
+        4143.199999988079,
+        4029.800000011921,
+        99.79999995231628,
+        4143.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": false,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4029.5,
+        98.0,
+        4142.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4029.5,
+        97.0,
+        4143.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 2959,
+      "sequence": 84,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.0
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4028.0,
+        96.0,
+        4148.0,
+        4029.0,
+        97.0,
+        4149.0
+      ],
+      "transition": 65,
+      "game_time": 3110,
+      "from": [
+        4028.5,
+        97.0,
+        4148.900000023842
+      ],
+      "plan": 19,
+      "segments": 1,
+      "invalidations_before": 0,
+      "end_support": [
+        4027.0,
+        96.0,
+        4149.0,
+        4028.0,
+        97.0,
+        4150.0
+      ],
+      "segment": 1,
+      "to": [
+        4027.5,
+        97.0,
+        4149.5
+      ],
+      "player_bounds_before": [
+        4028.199999988079,
+        97.0,
+        4148.600000011921,
+        4028.800000011921,
+        98.79999995231628,
+        4149.200000035763
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4027.5,
+        97.0,
+        4149.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4028.5,
+        97.0,
+        4148.900000023842
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 2996,
+      "sequence": 85,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.166190366702432
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4027.0,
+        96.0,
+        4149.0,
+        4028.0,
+        97.0,
+        4150.0
+      ],
+      "transition": 66,
+      "game_time": 3112,
+      "from": [
+        4027.5,
+        97.0,
+        4149.5
+      ],
+      "plan": 19,
+      "segments": 1,
+      "invalidations_before": 0,
+      "end_support": [
+        4026.0,
+        96.0,
+        4150.0,
+        4027.0,
+        97.0,
+        4151.0
+      ],
+      "segment": 1,
+      "to": [
+        4026.5,
+        97.0,
+        4150.5
+      ],
+      "player_bounds_before": [
+        4027.199999988079,
+        97.0,
+        4149.199999988079,
+        4027.800000011921,
+        98.79999995231628,
+        4149.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4026.5,
+        97.0,
+        4150.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4027.5,
+        97.0,
+        4149.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 2998,
+      "sequence": 86,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.4142135623730951
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4026.0,
+        96.0,
+        4150.0,
+        4027.0,
+        97.0,
+        4151.0
+      ],
+      "transition": 67,
+      "game_time": 3114,
+      "from": [
+        4026.5,
+        97.0,
+        4150.5
+      ],
+      "plan": 19,
+      "segments": 1,
+      "invalidations_before": 0,
+      "end_support": [
+        4025.0,
+        96.0,
+        4150.0,
+        4026.0,
+        97.0,
+        4151.0
+      ],
+      "segment": 1,
+      "to": [
+        4025.5,
+        97.0,
+        4150.5
+      ],
+      "player_bounds_before": [
+        4026.199999988079,
+        97.0,
+        4150.199999988079,
+        4026.800000011921,
+        98.79999995231628,
+        4150.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4025.5,
+        97.0,
+        4150.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4026.5,
+        97.0,
+        4150.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 3000,
+      "sequence": 87,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.0
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4025.0,
+        96.0,
+        4150.0,
+        4026.0,
+        97.0,
+        4151.0
+      ],
+      "transition": 68,
+      "game_time": 3116,
+      "from": [
+        4025.5,
+        97.0,
+        4150.5
+      ],
+      "plan": 19,
+      "segments": 1,
+      "invalidations_before": 0,
+      "end_support": [
+        4024.0,
+        96.0,
+        4150.0,
+        4025.0,
+        97.0,
+        4151.0
+      ],
+      "segment": 1,
+      "to": [
+        4024.5,
+        97.0,
+        4150.5
+      ],
+      "player_bounds_before": [
+        4025.199999988079,
+        97.0,
+        4150.199999988079,
+        4025.800000011921,
+        98.79999995231628,
+        4150.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4024.5,
+        97.0,
+        4150.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4025.5,
+        97.0,
+        4150.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 3002,
+      "sequence": 88,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.0
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4024.0,
+        96.0,
+        4150.0,
+        4025.0,
+        97.0,
+        4151.0
+      ],
+      "transition": 69,
+      "game_time": 3118,
+      "from": [
+        4024.5,
+        97.0,
+        4150.5
+      ],
+      "plan": 19,
+      "segments": 1,
+      "invalidations_before": 0,
+      "end_support": [
+        4023.0,
+        96.0,
+        4150.0,
+        4024.0,
+        97.0,
+        4151.0
+      ],
+      "segment": 1,
+      "to": [
+        4023.5,
+        97.0,
+        4150.5
+      ],
+      "player_bounds_before": [
+        4024.199999988079,
+        97.0,
+        4150.199999988079,
+        4024.800000011921,
+        98.79999995231628,
+        4150.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4023.5,
+        97.0,
+        4150.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4024.5,
+        97.0,
+        4150.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 3004,
+      "sequence": 89,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.0
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4023.0,
+        96.0,
+        4150.0,
+        4024.0,
+        97.0,
+        4151.0
+      ],
+      "transition": 70,
+      "game_time": 3120,
+      "from": [
+        4023.5,
+        97.0,
+        4150.5
+      ],
+      "plan": 19,
+      "segments": 2,
+      "invalidations_before": 0,
+      "end_support": [
+        4022.0,
+        97.5,
+        4150.5,
+        4022.5,
+        98.0,
+        4151.0
+      ],
+      "segment": 1,
+      "to": [
+        4023.5,
+        98.0,
+        4150.5
+      ],
+      "player_bounds_before": [
+        4023.199999988079,
+        97.0,
+        4150.199999988079,
+        4023.800000011921,
+        98.79999995231628,
+        4150.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4022.5,
+        98.0,
+        4150.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4023.5,
+        97.0,
+        4150.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 3006,
+      "sequence": 90,
+      "npc_displacement": 0.0,
+      "to_supported": false,
+      "complete": false,
+      "displacement": 1.0
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4023.0,
+        96.0,
+        4150.0,
+        4024.0,
+        97.0,
+        4151.0
+      ],
+      "transition": 70,
+      "game_time": 3121,
+      "from": [
+        4023.5,
+        98.0,
+        4150.5
+      ],
+      "plan": 19,
+      "segments": 2,
+      "invalidations_before": 0,
+      "end_support": [
+        4022.0,
+        97.5,
+        4150.5,
+        4022.5,
+        98.0,
+        4151.0
+      ],
+      "segment": 2,
+      "to": [
+        4022.5,
+        98.0,
+        4150.5
+      ],
+      "player_bounds_before": [
+        4023.199999988079,
+        98.0,
+        4150.199999988079,
+        4023.800000011921,
+        99.79999995231628,
+        4150.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": false,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4022.5,
+        98.0,
+        4150.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4023.5,
+        97.0,
+        4150.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 3007,
+      "sequence": 91,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.0
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4015.0,
+        96.0,
+        4147.0,
+        4016.0,
+        97.0,
+        4148.0
+      ],
+      "transition": 71,
+      "game_time": 3612,
+      "from": [
+        4015.5,
+        97.0,
+        4147.900000023842
+      ],
+      "plan": 20,
+      "segments": 1,
+      "invalidations_before": 0,
+      "end_support": [
+        4016.0,
+        96.0,
+        4148.0,
+        4017.0,
+        97.0,
+        4149.0
+      ],
+      "segment": 1,
+      "to": [
+        4016.5,
+        97.0,
+        4148.5
+      ],
+      "player_bounds_before": [
+        4015.199999988079,
+        97.0,
+        4147.600000011921,
+        4015.800000011921,
+        98.79999995231628,
+        4148.200000035763
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4016.5,
+        97.0,
+        4148.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4015.5,
+        97.0,
+        4147.900000023842
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 3498,
+      "sequence": 92,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.166190366702432
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4016.0,
+        96.0,
+        4148.0,
+        4017.0,
+        97.0,
+        4149.0
+      ],
+      "transition": 72,
+      "game_time": 3614,
+      "from": [
+        4016.5,
+        97.0,
+        4148.5
+      ],
+      "plan": 20,
+      "segments": 2,
+      "invalidations_before": 0,
+      "end_support": [
+        4017.1875,
+        97.0,
+        4149.1875,
+        4017.8125,
+        97.4375,
+        4149.8125
+      ],
+      "segment": 1,
+      "to": [
+        4016.5,
+        97.4375,
+        4148.5
+      ],
+      "player_bounds_before": [
+        4016.199999988079,
+        97.0,
+        4148.199999988079,
+        4016.800000011921,
+        98.79999995231628,
+        4148.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": true,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4017.5,
+        97.4375,
+        4149.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4016.5,
+        97.0,
+        4148.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 3500,
+      "sequence": 93,
+      "npc_displacement": 0.0,
+      "to_supported": false,
+      "complete": false,
+      "displacement": 0.4375
+    },
+    {
+      "ticket_count": 7,
+      "native_max_up_step": 2.200000047683716,
+      "start_support": [
+        4016.0,
+        96.0,
+        4148.0,
+        4017.0,
+        97.0,
+        4149.0
+      ],
+      "transition": 72,
+      "game_time": 3615,
+      "from": [
+        4016.5,
+        97.4375,
+        4148.5
+      ],
+      "plan": 20,
+      "segments": 2,
+      "invalidations_before": 0,
+      "end_support": [
+        4017.1875,
+        97.0,
+        4149.1875,
+        4017.8125,
+        97.4375,
+        4149.8125
+      ],
+      "segment": 2,
+      "to": [
+        4017.5,
+        97.4375,
+        4149.5
+      ],
+      "player_bounds_before": [
+        4016.199999988079,
+        97.4375,
+        4148.199999988079,
+        4016.800000011921,
+        99.23749995231628,
+        4148.800000011921
+      ],
+      "remaining_sweeps_revalidated": true,
+      "from_supported": false,
+      "npc_motion_target_ai_unchanged": true,
+      "transition_end": [
+        4017.5,
+        97.4375,
+        4149.5
+      ],
+      "captured_max_up_step": 2.200000047683716,
+      "transition_start": [
+        4016.5,
+        97.0,
+        4148.5
+      ],
+      "kind": "standing_edge",
+      "standing_endpoints_revalidated": true,
+      "combat_elapsed_ticks": 3501,
+      "sequence": 94,
+      "npc_displacement": 0.0,
+      "to_supported": true,
+      "complete": true,
+      "displacement": 1.4142135623730951
+    }
+  ],
+  "omitted_segments": 78
+}

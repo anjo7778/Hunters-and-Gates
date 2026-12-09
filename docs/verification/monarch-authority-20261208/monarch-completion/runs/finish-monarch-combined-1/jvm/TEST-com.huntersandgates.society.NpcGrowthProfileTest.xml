@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.NpcGrowthProfileTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:42.872Z" hostname="BROWNIE" time="0.004">
+  <properties/>
+  <testcase name="largeTrainingAmountsDoNotOverflow()" classname="com.huntersandgates.society.NpcGrowthProfileTest" time="0.0"/>
+  <testcase name="rejectsInconsistentAndInvalidState()" classname="com.huntersandgates.society.NpcGrowthProfileTest" time="0.002"/>
+  <testcase name="reawakeningPreservesOriginalPotentialAndExistingTraining()" classname="com.huntersandgates.society.NpcGrowthProfileTest" time="0.0"/>
+  <testcase name="publicViewDoesNotExposePrivateGrowthState()" classname="com.huntersandgates.society.NpcGrowthProfileTest" time="0.0"/>
+  <testcase name="trainingAdvancesRankWithoutChangingRegistration()" classname="com.huntersandgates.society.NpcGrowthProfileTest" time="0.0"/>
+  <testcase name="trainingCanAdvanceMultipleRanksButCannotBankAtLockedCeiling()" classname="com.huntersandgates.society.NpcGrowthProfileTest" time="0.0"/>
+  <testcase name="noHumanNpcCanExceedX()" classname="com.huntersandgates.society.NpcGrowthProfileTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

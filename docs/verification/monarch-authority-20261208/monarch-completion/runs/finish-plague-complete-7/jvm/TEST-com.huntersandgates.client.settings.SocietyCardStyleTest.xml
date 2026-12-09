@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.SocietyCardStyleTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:30:34.766Z" hostname="BROWNIE" time="0.009">
+  <properties/>
+  <testcase name="fixedPriceRowsRemainDistinctFromAuctionsAndWarehouse()" classname="com.huntersandgates.client.settings.SocietyCardStyleTest" time="0.004"/>
+  <testcase name="malformedRankAndOtherTitlesStayIntact()" classname="com.huntersandgates.client.settings.SocietyCardStyleTest" time="0.0"/>
+  <testcase name="actualOfferActionOverridesPageAndNotJustUserTitle()" classname="com.huntersandgates.client.settings.SocietyCardStyleTest" time="0.001"/>
+  <testcase name="projectedRankRemainsTextAndNameIsNotAltered()" classname="com.huntersandgates.client.settings.SocietyCardStyleTest" time="0.0"/>
+  <testcase name="everyPageHasDistinctDirectoryIdentity()" classname="com.huntersandgates.client.settings.SocietyCardStyleTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

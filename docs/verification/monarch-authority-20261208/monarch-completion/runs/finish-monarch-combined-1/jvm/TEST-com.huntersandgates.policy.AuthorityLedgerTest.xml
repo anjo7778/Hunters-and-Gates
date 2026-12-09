@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.policy.AuthorityLedgerTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:41.166Z" hostname="BROWNIE" time="0.017">
+  <properties/>
+  <testcase name="activeAttunementOwnsCustodyUntilAbandonedAndHasNoFreeGrant()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="nativeHunterCompleteIsOffByDefaultAndIdentityPolicyCanSuspendWithoutErasingProof()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="cancelledTransferPreservesCustodyAndCannotOverlapAReplacement()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.0"/>
+  <testcase name="durableEmptyDiscoveryCannotBeRerolledByRestartSettingsOrAnotherEventId()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="knownNpcDiscoveriesStayWithTheOriginalTypedFinderAcrossTransfersAndSnapshots()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.002"/>
+  <testcase name="issueAndTransferIncrementPhysicalRevisionOnlyOnCommit()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="nativePaymentAndOutcomeCommitInOneRevisionWithoutPartialBatchOrReplay()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="attunementRequiresCurrentTypedOwnerAndMaterializedIdentity()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.002"/>
+  <testcase name="immutableSnapshotsAndExhaustedRevisionCannotLoseExistingEvidence()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="foreignFactsReceiptsAndConflictingReplaysCannotBecomeQualifications()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="forgedFinalCustodyAndDuplicateRevisionSpendAreRejectedBeforeBecomingState()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="nativeReceiptCannotPayTwoCustodyTransactionsAndFailureLeavesOriginalReservation()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.0"/>
+  <testcase name="preparedIssuanceIsReservedAndCancellationLeavesAnUnusableTombstone()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="laterAuthorityStagesRequireDistinctCompletedAttemptsAndOriginalConsumedFragment()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="privateDiscoveryResearchRequiresCommittedOriginalIssuance()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.002"/>
+  <testcase name="originalFactsFreezeBeforePhysicalConsumptionAndCannotBeRetrofitted()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.001"/>
+  <testcase name="provenCancelledConsumptionAllowsContinuingTheOriginalAttemptWithoutRefund()" classname="com.huntersandgates.policy.AuthorityLedgerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.AtomicSocietySaveProviderTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:30:46.420Z" hostname="BROWNIE" time="1.337">
+  <properties/>
+  <testcase name="failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.072"/>
+  <testcase name="failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="1.151"/>
+  <testcase name="nativeDeleteSharingPolicyPreservesOriginalAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.057"/>
+  <testcase name="realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.056"/>
+  <system-out><![CDATA[HG_WORKSHOP_RESTART_PATH=fail_then_halt:QzpcVXNlcnNcam9uYXRcQXBwRGF0YVxMb2NhbFxUZW1wXGp1bml0LTk4NjU3NjA2MjIzMjA2MzU5MDZcd29ybGQtc2F2ZS3kuJbnlYwtw6Vcc29jaWV0eS5kYXQ=
+HG_WORKSHOP_RESTART_PATH=read_then_retry:QzpcVXNlcnNcam9uYXRcQXBwRGF0YVxMb2NhbFxUZW1wXGp1bml0LTk4NjU3NjA2MjIzMjA2MzU5MDZcd29ybGQtc2F2ZS3kuJbnlYwtw6Vcc29jaWV0eS5kYXQ=
+HG_WORKSHOP_SAVE_PROVIDER={"os_name":"Windows 11","java_specification":"21","java_version":"21.0.7","provider":"sun.nio.fs.WindowsFileSystemProvider","file_store_type":"NTFS","windows_lock_outcome":"denied_then_recovered","original_bytes_preserved":true}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

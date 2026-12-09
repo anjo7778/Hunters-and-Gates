@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.equipment.GateDepositPlanTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:30:36.332Z" hostname="BROWNIE" time="0.008">
+  <properties/>
+  <testcase name="placementIsStableAcrossOrderingAndDoesNotFillDuplicateCells()" classname="com.huntersandgates.equipment.GateDepositPlanTest" time="0.004"/>
+  <testcase name="allNativeThreatsHaveExplicitFiniteQuotas()" classname="com.huntersandgates.equipment.GateDepositPlanTest" time="0.003"/>
+  <testcase name="boundsRejectOverlargeAndUnreviewedInputs()" classname="com.huntersandgates.equipment.GateDepositPlanTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

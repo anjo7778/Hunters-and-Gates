@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.SkinShellEdgesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:30:33.429Z" hostname="BROWNIE" time="0.029">
+  <properties/>
+  <testcase name="transparentAndOpaqueMasks()" classname="com.huntersandgates.appearance.SkinShellEdgesTest" time="0.003"/>
+  <testcase name="splitAcrossNativeTrianglesCoversEntireEdge()" classname="com.huntersandgates.appearance.SkinShellEdgesTest" time="0.003"/>
+  <testcase name="boundEndpointsStayOnTriangleAndTransparentFaceIsExcluded()" classname="com.huntersandgates.appearance.SkinShellEdgesTest" time="0.0"/>
+  <testcase name="oneOpaqueCellProducesFourWallsWithActualColorSample()" classname="com.huntersandgates.appearance.SkinShellEdgesTest" time="0.013"/>
+  <testcase name="eightKSamplingIsBounded()" classname="com.huntersandgates.appearance.SkinShellEdgesTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

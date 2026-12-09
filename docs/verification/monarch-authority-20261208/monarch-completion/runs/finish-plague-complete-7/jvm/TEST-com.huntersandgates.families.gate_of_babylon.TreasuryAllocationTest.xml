@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:30:36.637Z" hostname="BROWNIE" time="0.005">
+  <properties/>
+  <testcase name="aCommandOnlyReallocatesReadiedChannels()" classname="com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest" time="0.003"/>
+  <testcase name="retirementCannotBeReversedByRecallOrPatternCommands()" classname="com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest" time="0.0"/>
+  <testcase name="invalidAndUnboundedAllocationsAreRejected()" classname="com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest" time="0.001"/>
+  <testcase name="aFlyingArmamentCannotKeepAnApertureOrBeLaunchedTwice()" classname="com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest" time="0.0"/>
+  <testcase name="aPinOccupiesItsOnlyChannelUntilReleased()" classname="com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

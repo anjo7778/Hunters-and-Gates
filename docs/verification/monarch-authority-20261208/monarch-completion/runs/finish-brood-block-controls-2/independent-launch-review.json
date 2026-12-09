@@ -1,0 +1,10 @@
+{
+  "status": "failed_bootstrap",
+  "native_acceptance": false,
+  "executed_source": "c26fbfdae83fb7e2fc0ad043fdbb0666ce28cfe9",
+  "raw_gradle_exit": 0,
+  "original_marker_freshness_claim": false,
+  "reason": "Original Minecraft startup refused unsupported step_height catalogue parameter; no passing native case exists.",
+  "gradle_log_sha256": "cdbe7f00a6e3d8bb7e30732c02d87c807bbb81e78293cd95d912d644183d8e01",
+  "runner_correction": "All isolated native tasks now require both a fresh marker and fresh test XML. Original launch record is retained unchanged."
+}

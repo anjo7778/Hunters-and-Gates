@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.SocietyNetworkUxTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:40.916Z" hostname="BROWNIE" time="0.06">
+  <properties/>
+  <testcase name="selectedNpcEnrollmentRequiresExplicitReviewWithoutAnEditableIdentity()" classname="com.huntersandgates.client.settings.SocietyNetworkUxTest" time="0.004"/>
+  <testcase name="navigationFits()" classname="com.huntersandgates.client.settings.SocietyNetworkUxTest" time="0.05"/>
+  <testcase name="everyTabHasDistinctPurpose()" classname="com.huntersandgates.client.settings.SocietyNetworkUxTest" time="0.004"/>
+  <testcase name="actionValuesAreScopedAndValidated()" classname="com.huntersandgates.client.settings.SocietyNetworkUxTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

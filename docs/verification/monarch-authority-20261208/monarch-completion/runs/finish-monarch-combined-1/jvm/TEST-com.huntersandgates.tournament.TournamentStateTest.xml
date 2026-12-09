@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.tournament.TournamentStateTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:45.972Z" hostname="BROWNIE" time="0.395">
+  <properties/>
+  <testcase name="unplayedDisqualificationsAndByesCannotCreateChampionsRewardsOrStandings()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.022"/>
+  <testcase name="genuineNewcomersAndStrongSuppressedEntrantsHaveDifferentAdmission()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.002"/>
+  <testcase name="admissionPreviewAndEnrollmentRejectPausedOrExhaustedRecordsWithoutMutation()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <testcase name="boundedEventHistoryCannotReplayEvictedEventOrDiscardUnclaimedEscrow()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.013"/>
+  <testcase name="overflowRejectsBeforeTournamentMutation()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <testcase name="scheduleUsesNativeDaysAndNeverCatchesUpClosedWorldTime()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <testcase name="activeCheckpointRestoresWithoutResolvingOrRewardingMissingPhysicalRuntime()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <testcase name="cancellationKeepsObservedResultsAndRefundsSponsorWithoutReplayingWins()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.002"/>
+  <testcase name="malformedTypedFieldsDuplicateKeysFutureSchemaAndUnknownFieldsFailClosed()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.002"/>
+  <testcase name="surrenderAndRingoutBeforeEngagementConcludeWithoutInflatingCompetitionResults()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <testcase name="trainingNeverInflatesOfficialResultsPrizesOrNewcomerHistory()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <testcase name="singleActiveEntryArenaOccupancyAndRoundOrderAreEnforced()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.0"/>
+  <testcase name="seasonRollsOverWithoutErasingCareerAndGuildWinsComeFromActualRepresentatives()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.004"/>
+  <testcase name="nationalInternationalAndGuildEligibilityUseSnapshots()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.0"/>
+  <testcase name="forgedBracketsAwardsStandingsAndDuplicateIdentityAreRejected()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.015"/>
+  <testcase name="bracketSeedIsIndependentOfEnrollmentOrderAndEverySizeCompletes()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.324"/>
+  <testcase name="allDrawnBoutsFinishWithoutInventingAWinner()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <testcase name="admissionPreviewDoesNotMutateOrReserveTheLastPlaces()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.0"/>
+  <testcase name="sponsorEscrowHasExactlyOneLegitimatePayoutAndSurvivesReopening()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <testcase name="admissionPreviewRetainsRealNewcomerCountryGuildAndCommitmentRules()" classname="com.huntersandgates.tournament.TournamentStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

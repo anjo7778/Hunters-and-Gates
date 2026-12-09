@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "scope": "native_void_pursuit_handoff_only",
+  "status": "pass",
+  "test": "huntersgates:monarch_npc_void_native_pursuit_handoff",
+  "fresh_world_run": "1128809e-3e19-4d2a-b360-260318c13042",
+  "identity": "void",
+  "holder": "NATIVE_HUNTER:a4135fa0-00c8-4604-b5be-380b9a08d77c",
+  "original_body": "c1c58a2b-cd5a-42e2-8a2b-9f0d90eeb4ff",
+  "instance": "c9d7da1b-d035-438b-aa88-8be388e9fe1e",
+  "attempt": "a21c5db6-bb8c-4f5d-82be-61c1f8c751ad",
+  "supplied_partial_and_first_two_complete_objectives": true,
+  "old_target": "1bfdf75b-398c-4151-87bf-2c13f0d36509",
+  "selected_target": "135b3787-5503-4703-a7f1-6e9b3057ab26",
+  "old_intent": "CHASE",
+  "old_deadline": 282,
+  "offered_at": 258,
+  "new_intent": "CHASE",
+  "new_deadline": 283,
+  "native_intent_stale_after_offer": true,
+  "offer_preserved_position_payment_and_journal": true,
+  "complete_earned": false
+}

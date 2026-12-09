@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.CreatureMeshTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:30.101Z" hostname="BROWNIE" time="0.242">
+  <properties/>
+  <testcase name="malformedInfluencesAndUnboundedAnimationCannotEnterTheRenderer()" classname="com.huntersandgates.appearance.CreatureMeshTest" time="0.146"/>
+  <testcase name="importedAuthoredClipsKeepFiniteAnatomyAndActuallyAnimateTheOriginalGeometry()" classname="com.huntersandgates.appearance.CreatureMeshTest" time="0.095"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

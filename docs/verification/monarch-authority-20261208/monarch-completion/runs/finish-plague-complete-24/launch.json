@@ -1,0 +1,16 @@
+{
+  "source": "aeef9da379d92dc2342acac404e8be30ae35d8a9",
+  "command": [
+    "python",
+    "work/run_stage.py",
+    "finish-plague-complete-24",
+    ":runMonarchNpcTrialPrefixGameTest",
+    "-PmonarchNpcCompleteTrial=true"
+  ],
+  "started": "2026-12-09T01:47:33.687088+00:00",
+  "exit_code": 1,
+  "finished": "2026-12-09T01:48:42.777206+00:00",
+  "native_execution_started": false,
+  "fresh_native_outputs": false,
+  "verification_error": "Launch setup failed before native execution: git diff stdout was decoded using Windows cp1252 and raised UnicodeDecodeError at byte0x9d. This is a supplemental record of the observed tool traceback, not native execution evidence."
+}

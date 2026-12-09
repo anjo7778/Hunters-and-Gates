@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.MarketCurrencyFormatTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:30.550Z" hostname="BROWNIE" time="0.007">
+  <properties/>
+  <testcase name="parsingDoesNotFreezeTheFirstConnectionsDisplayUnit()" classname="com.huntersandgates.client.settings.MarketCurrencyFormatTest" time="0.006"/>
+  <testcase name="legacyAndCreditsServerQuotesKeepTheirExactNumbers()" classname="com.huntersandgates.client.settings.MarketCurrencyFormatTest" time="0.001"/>
+  <testcase name="unknownCurrencyDoesNotInventAuctionTerms()" classname="com.huntersandgates.client.settings.MarketCurrencyFormatTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

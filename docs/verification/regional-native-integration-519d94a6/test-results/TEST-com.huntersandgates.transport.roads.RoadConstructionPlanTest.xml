@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.roads.RoadConstructionPlanTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:35.742Z" hostname="0b90cb3e02d9" time="3.577">
+  <properties/>
+  <testcase name="turningApronsCoverTheWholeVehicleFootprintAndReserveAdjacentChunks()" classname="com.huntersandgates.transport.roads.RoadConstructionPlanTest" time="0.016"/>
+  <testcase name="shortConflictingFixedGradesAndDisconnectedStreetAreRefusedRatherThanFlattened()" classname="com.huntersandgates.transport.roads.RoadConstructionPlanTest" time="0.003"/>
+  <testcase name="frozenSurveyReloadIsExactAndDoesNotRequestAnyNewTerrain()" classname="com.huntersandgates.transport.roads.RoadConstructionPlanTest" time="0.006"/>
+  <testcase name="terrainGradeHasContinuousHalfBlockStepsAcrossCitiesBordersAndAllSampleSeams()" classname="com.huntersandgates.transport.roads.RoadConstructionPlanTest" time="0.044"/>
+  <testcase name="maximumCountryGraphUsesFiniteSamplesWithoutEnumeratingEveryRoadBlockOrChunk()" classname="com.huntersandgates.transport.roads.RoadConstructionPlanTest" time="3.496"/>
+  <testcase name="signedImpossibleGeometryIsStillRejectedByCanonicalRestore()" classname="com.huntersandgates.transport.roads.RoadConstructionPlanTest" time="0.007"/>
+  <testcase name="facilitySpurSharesRealJunctionAndFixedEntranceGrade()" classname="com.huntersandgates.transport.roads.RoadConstructionPlanTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

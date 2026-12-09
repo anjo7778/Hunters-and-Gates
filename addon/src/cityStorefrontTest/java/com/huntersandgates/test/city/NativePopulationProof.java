@@ -65,6 +65,7 @@ final class NativePopulationProof {
     private final List<ChunkPos> chunks=new ArrayList<>();
     private final List<String> checks=new ArrayList<>();
     private final List<Map<String,Object>> inventory=new ArrayList<>(),fixtures=new ArrayList<>();
+    private List<Map<String,Object>> metadataSearch=List.of();private long metadataMillis;
     private final Map<UUID,Walk> walks=new LinkedHashMap<>();
     private final List<Observer> observers=new ArrayList<>();
     private MinecraftServer server;private ServerLevel level;private CityGenerationProvider provider;
@@ -91,12 +92,7 @@ final class NativePopulationProof {
                         &&NativeStorefrontObservation.observePolice(level,120_000,-120_000).isEmpty()
                         &&loaded==level.getChunkSource().getLoadedChunksCount()&&forced.equals(forced()),"Cold building observation loaded or fabricated native premises");
                 checks.add("cold_home_and_police_observation_requested_no_chunks");
-                pending=CompletableFuture.supplyAsync(()->{
-                    var center=CityWorldAPI.nearestCity(level,BlockPos.ZERO,4096,120_000L).orElseThrow();
-                    return CityWorldAPI.findLots(level,center,lot->lot.lotClass().equals("HouseLot")
-                            ||lot.lotClass().equals("GovernmentBuildingLot")
-                            ||lot.lotClass().equals("StoreBuildingLot")&&lot.isShop(),1536,512,90_000L);
-                });
+                pending=CompletableFuture.supplyAsync(()->NativePopulationMetadata.find(level,lots->cluster(lots).isPresent()));
             }else{
                 previous=read(directory.resolve("population-fresh.json"));stopped=read(directory.resolve("population-fresh-stopped.json"));
                 require(previous.get("status").getAsString().equals("passed")&&stopped.get("status").getAsString().equals("passed")
@@ -135,7 +131,10 @@ final class NativePopulationProof {
             require(System.nanoTime()-started<1_200_000_000_000L,"Native population proof exceeded 20 minutes at stage "+stage);
             for(var observer:observers)observer.acknowledge();
             if(stage==0){
-                if(!pending.isDone())return;var lots=(List<LotInfo>)pending.join();pending=null;choose(lots);stage=1;
+                if(!pending.isDone())return;var found=(NativePopulationMetadata.Result)pending.join();pending=null;
+                metadataSearch=found.trace();metadataMillis=found.elapsedMillis();
+                require(found.failure().isEmpty(),"Original bounded population metadata query failed: "+found.failure());
+                choose(found.lots());stage=1;
             }else if(stage==1){
                 if(cursor==chunks.size()){
                     if(chunks.stream().anyMatch(c->level.getChunkSource().getChunkNow(c.x,c.z)==null||!level.areEntitiesLoaded(c.toLong())))return;
@@ -177,8 +176,7 @@ final class NativePopulationProof {
         var originalGovernments=lots.stream().filter(l->l.lotClass().equals("GovernmentBuildingLot")).toList();
         var governments=lots.stream().filter(l->l.lotClass().equals("GovernmentBuildingLot")&&Set.of("City hall","Courthouse").contains(l.interior())&&!l.isSchematic()).toList();
         var stores=lots.stream().filter(l->l.lotClass().equals("StoreBuildingLot")&&l.isShop()&&!l.isSchematic()).toList();
-        neighborhood=homes.stream().flatMap(h->governments.stream().filter(g->near(h,g)).flatMap(g->stores.stream().filter(s->near(h,s))
-                .map(s->new Neighborhood(h,g,s)))).min(Comparator.comparingLong(n->distance(n.home,n.police)+distance(n.home,n.workshop))).orElseThrow(
+        neighborhood=cluster(lots).orElseThrow(
                 ()->new IllegalStateException("The bounded original metadata search found no local native HouseLot/government/store cluster; homes="+homes.size()+", civic="+governments.size()+", stores="+stores.size()
                         +", government_lots="+originalGovernments.size()+", original_government_interiors="+originalGovernments.stream().map(g->Objects.toString(g.interior(),"")).distinct().toList()));
         var points=List.of(neighborhood.home.chunk(),neighborhood.police.chunk(),neighborhood.workshop.chunk());
@@ -188,6 +186,13 @@ final class NativePopulationProof {
         for(int z=minZ;z<=maxZ;z++)for(int x=minX;x<=maxX;x++)chunks.add(new ChunkPos(x,z));
         checks.add("bounded_original_metadata_selected_real_house_store_and_eligible_government");
         progress();
+    }
+    private static Optional<Neighborhood> cluster(List<LotInfo> lots){
+        var homes=lots.stream().filter(l->l.lotClass().equals("HouseLot")&&!l.isSchematic()).toList();
+        var governments=lots.stream().filter(l->l.lotClass().equals("GovernmentBuildingLot")&&Set.of("City hall","Courthouse").contains(l.interior())&&!l.isSchematic()).toList();
+        var stores=lots.stream().filter(l->l.lotClass().equals("StoreBuildingLot")&&l.isShop()&&!l.isSchematic()).toList();
+        return homes.stream().flatMap(h->governments.stream().filter(g->near(h,g)).flatMap(g->stores.stream().filter(s->near(h,s))
+                .map(s->new Neighborhood(h,g,s)))).min(Comparator.comparingLong(n->distance(n.home,n.police)+distance(n.home,n.workshop)));
     }
     private static long distance(LotInfo a,LotInfo b){long x=(long)a.chunk().x-b.chunk().x,z=(long)a.chunk().z-b.chunk().z;return x*x+z*z;}
     private static boolean near(LotInfo a,LotInfo b){return distance(a,b)>0&&distance(a,b)<=25;}
@@ -374,7 +379,7 @@ final class NativePopulationProof {
         row.put("actual_distance",w.distance);row.put("pending_observed",w.pending);row.put("paid",w.paid);row.put("first_tick",w.firstTick);row.put("paid_tick",w.paidTick);row.put("samples",w.samples);return (Map<String,Object>)row;}).toList();}
     private void progress(){
         lastProgress=System.nanoTime();
-        try{Files.writeString(directory.resolve("population-progress.json"),JSON.toJson(Map.of("phase",phase,"source",source,"stage",stage,"chunks_loaded",cursor,"chunks_declared",chunks.size(),"metadata",inventory,"walks",walkRows()))+"\n");}
+        try{Files.writeString(directory.resolve("population-progress.json"),JSON.toJson(Map.of("phase",phase,"source",source,"stage",stage,"chunks_loaded",cursor,"chunks_declared",chunks.size(),"metadata",inventory,"walks",walkRows(),"metadata_search",metadataSearch,"metadata_elapsed_ms",metadataMillis))+"\n");}
         catch(Exception failure){throw new IllegalStateException("Cannot preserve native population progress",failure);}
     }
     private final class Observer {
@@ -400,6 +405,7 @@ final class NativePopulationProof {
             report.put("infrastructure",infrastructure);report.put("infrastructure_primary_sha256",rootHash);report.put("registry_primary_sha256",registryHash);
             report.put("home_id",home==null?null:home.facilityId());report.put("police_id",police==null?null:police.facilityId());report.put("workshop_id",workshop==null?null:workshop.facilityId());
             report.put("chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());report.put("native_metadata",inventory);report.put("declared_furniture",fixtures);report.put("checks",checks);report.put("walks",walkRows());
+            report.put("metadata_search",metadataSearch);report.put("metadata_elapsed_ms",metadataMillis);
             if(server!=null){report.put("city_json",CityLifeCodec.encode(city()));report.put("initial_capital",city().initialCapital());report.put("total_gold",city().totalGold());}
             if(failure!=null)report.put("failure",failure.toString());Files.writeString(directory.resolve("population-"+phase+".json"),JSON.toJson(report)+"\n");
             if(passed)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_POPULATION_PASSED phase={} checks={}",phase,checks);

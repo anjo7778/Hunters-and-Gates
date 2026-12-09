@@ -1,0 +1,15 @@
+{
+  "source_revision": "519d94a66655aab29e683e1ab9d0841e3ba2b618",
+  "head_after": "519d94a66655aab29e683e1ab9d0841e3ba2b618",
+  "exit_code": 0,
+  "elapsed_seconds": 50.72,
+  "xml_files": 337,
+  "counts": {
+    "tests": 1667,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "clean_after": true,
+  "qualified": true
+}

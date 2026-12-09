@@ -252,7 +252,10 @@ The retained source-scoped results are:
 
 | Verification | Observed result | Scope |
 | --- | --- | --- |
+| [Integrated ordinary build at `519d94a6`](verification/regional-native-integration-519d94a6/README.md) | 1,667 tests in 337 classes passed; all original production and native test profiles compiled | Includes the original checkpoint authority, cold native join, final cancellation retry and destruction safeguards; retains the preceding ordinary-runtime linkage failure and correction |
+| [Four actual native body controls at `519d94a6`](verification/regional-native-body-controls-519d94a6-passed/README.md) | All four selected tests passed with normal shutdown | Receiver/body lifecycle plus exact Automobile checkpoint replay, HIDDEN registration, inventory preservation, conflict refusal and stale-trip unload retention; earlier shutdown stall retained |
 | [Integrated ordinary build at `4c48e103`](verification/regional-native-integration-4c48e103/README.md) | 1,643 tests in 335 classes passed; all original production and native test profiles compiled | Original domain regression and actual native API compilation, including roadside dispatch and hidden recovery guards |
+| [Actual native body lifecycle at `cb47729b`](verification/regional-native-body-controls-cb47729b/README.md) | Both selected native tests passed with normal shutdown | Original receiver publication, HIDDEN vehicle ownership, pending recovery snapshot retention and actual inventory destruction; earlier incomplete attempts retained |
 | [Native Food runtime at `017c3d15`](verification/regional-food-native-017c3d15/README.md) | 54 of 54 cases passed | Actual original Food cases plus native bamboo, cane, recipe and original chunk-save controls in the optional-cuisine-absent profile |
 | [Native workshop at `510f23ec`](verification/native-workshop-510f23ec/README.md) | Fresh process, stopped owners, cold reopen and reopened stopped owners passed | Actual original generated workshop, physical admission, readiness refusals, schema preservation and original business/account replay |
 

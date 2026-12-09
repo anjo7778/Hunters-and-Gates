@@ -1,0 +1,18 @@
+{
+  "README.md": "005f8b78b6c2fbd8080618922b5d4af4a85098ef3dd07e8106561e29616981ab",
+  "metadata-analysis-regional-04.json": "9cddaa4d69967b2d0f00bd0d41c5564cbc0e942badbc4ee5f58d57afc53d59d4",
+  "original-region-digests.json": "0daada99aa8bbb726b9fb90e278210d18a32bd158c173fad90350344e8d68aa3",
+  "regional-02-report.json": "afb527a76047f1c1b1b2b49e16d39b1fd2db04ee680e2d71ff18e926ba7f6575",
+  "regional-02-runtime.log.gz": "8119d4f9b8895438bd883562924b72c02287f39ef7ca6d3c91a3fa54eec429a3",
+  "regional-02-source.json.gz": "b98845b4f60298418df010a074d161bc309302fac9f90b460b2731c5baa59132",
+  "regional-03-report.json": "a8f3741d9e0c267507b01c2353286b08640fe08d253c0742b41cb8ff6f29abbe",
+  "regional-03-runtime.log.gz": "b1682d74628ef0b6ccc612334a64d2e9a395e853a4ff923104865e92c08d87b9",
+  "regional-03-source.json.gz": "c5aa3cd41c4f282158201c955510ca3061143fb7ebf743685edb823dcc5d8857",
+  "regional-03-stopped.json": "2d093d61c44e343206a68067b6c860866d8a318830d56602d67fb7f42ce7bb4b",
+  "regional-04-report.json": "b76eb53c4edc82a98abd7aaa2a820c3b3cbbb8c40c72f6dfb2ada62d9432ecf1",
+  "regional-04-runtime.log.gz": "61738e6ccbc7264c1a3acbb6d20f46a447af30b4a87196a3b53396e8b454ca6f",
+  "regional-04-source.json.gz": "e124e3fa1561868523996d6232184a4e43d85386cf90861cb0f56150a4ae1b2d",
+  "regional-04-stopped.json": "354f24dc115a523cf39a0a502cca5954008d4e8ad156b57b338ca5daf25e4dfe",
+  "siting-analysis.json": "9a5846f152e9a79b531022f8e7e165b7281747f1eb816338810d0a75eb09f217",
+  "summary.json": "ef3a31c9178c310c2d0e4d19c5cdae35ca0eadbffeffdab8c0fdcfd1909e79ff"
+}

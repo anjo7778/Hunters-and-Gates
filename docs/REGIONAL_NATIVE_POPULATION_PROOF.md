@@ -7,10 +7,26 @@ two-shop or workshop acceptance profiles.
 
 The fixture performs a bounded original CityWorld metadata search for a real
 `HouseLot`, an eligible `GovernmentBuildingLot` (`City hall` or `Courthouse`),
-and a `StoreBuildingLot` within the normal local employment radius. It loads
-only its declared rectangle, capped at 196 chunks. Absence of such a native
-neighborhood fails qualification; it does not reclassify another lot, widen
-the commute radius or replace generated terrain.
+and a `StoreBuildingLot` within the normal local employment radius. The
+unchanged original nearest-city query has a 4,096-block discovery radius and
+120-second budget. The fixture then reads only the original accepted site
+verdicts already cached by that query, retaining only centers inside the
+discovery radius. Reading those verdicts does not judge another site or load
+world chunks.
+
+With this preset, the nearest accepted city can legitimately have no municipal
+district. The fixture uses the actual accepted site's radius and the original
+vanilla selector's macro odds to forecast municipal map origins. This forecast
+only chooses an original metadata query: the original planned map must report
+`MunicipalContext`, and the original lot API must independently return the
+eligible buildings. All local queries share one 90-second budget, a
+1,536-block local radius and a total cap of 512 retained unique matching lots.
+Reports preserve cached verdicts, forecast draws, actual planned contexts and
+query timing, including failures. No forecast admits a property or employee.
+
+The fixture loads only its declared rectangle, capped at 196 chunks. Absence
+of a suitable native neighborhood fails qualification; it does not reclassify
+another lot, widen the 96-block commute radius or replace generated terrain.
 
 Declared fixture furniture consists of two complete beds, a lectern, a bell,
 and the three workshop stations, placed only in existing empty supported

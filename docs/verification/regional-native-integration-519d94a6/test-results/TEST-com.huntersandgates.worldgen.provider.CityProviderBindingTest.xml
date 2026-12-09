@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.worldgen.provider.CityProviderBindingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:40.781Z" hostname="0b90cb3e02d9" time="0.003">
+  <properties/>
+  <testcase name="differentProviderTerrainSettingsSeedOrDimensionCannotSilentlyReplaceSavedWorld()" classname="com.huntersandgates.worldgen.provider.CityProviderBindingTest" time="0.001"/>
+  <testcase name="missingSeedAndUnknownSchemaCannotBecomeDefaultSeedOrNewWorld()" classname="com.huntersandgates.worldgen.provider.CityProviderBindingTest" time="0.0"/>
+  <testcase name="wrongFieldTypesAndUnknownKeysCannotBecomeAnAdmittedProvider()" classname="com.huntersandgates.worldgen.provider.CityProviderBindingTest" time="0.001"/>
+  <testcase name="exactBindingSurvivesNativeNbtAndAllowsSeedZero()" classname="com.huntersandgates.worldgen.provider.CityProviderBindingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

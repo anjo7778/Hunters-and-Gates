@@ -1,0 +1,11 @@
+{
+  "source_revision": "d0b938bc5cebc76a70f1d99455b8f1dd2abb341c",
+  "head_after": "d0b938bc5cebc76a70f1d99455b8f1dd2abb341c",
+  "working_tree_after": "",
+  "exit_code": 0,
+  "elapsed_seconds": 46.837,
+  "gradle_log_sha256": "d5f98378f62600a00aa82d6ef3b70fcb1c972300bcafab562cd3f760ea918fdd",
+  "outcome": "FAILED_SELECTION_NO_NATIVE_REPORT",
+  "selected_case_count": 0,
+  "required_case_count": 2
+}

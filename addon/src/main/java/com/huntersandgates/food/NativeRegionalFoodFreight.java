@@ -32,11 +32,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -241,8 +243,7 @@ public final class NativeRegionalFoodFreight {
                 &&(facility==null||s.manifest().destination().equals(facility)));
     }
     private static CitySupplyRecovery.Receiver received(CityLifeState city,FoodEconomy.CitySupplyManifest manifest){
-        return FoodEconomy.cityFood(manifest.commodity())?CitySupplyCoordinator.receiverEvidence(city,CitySupplyCoordinator.receipt(manifest))
-                :FiniteGoodsSupplyCoordinator.receiverEvidence(city,FoodFiniteGoodsSource.receipt(manifest));
+        return RegionalRecoveryCheckpoint.received(city,manifest);
     }
     private static boolean sameTicket(TransportState.Trip a,TransportState.Trip b){
         return a!=null&&b!=null&&a.id().equals(b.id())&&a.actor().equals(b.actor())&&a.purpose()==b.purpose()
@@ -251,8 +252,7 @@ public final class NativeRegionalFoodFreight {
                 &&(!b.terminal()||a.status()==b.status());
     }
     private static boolean matches(RegionalShipment s,TransportState.Trip trip){
-        var carrier=s==null?null:s.carrier();var cargo=carrier==null?null:BusinessFreightManifest.parse(carrier.cargo());
-        return cargo!=null&&cargo.matches(trip)&&carrier.origin().equals(trip.origin())&&carrier.destination().equals(trip.destination());
+        return RegionalRecoveryCheckpoint.matches(s,trip);
     }
     private static void authorize(Context c,RegionalShipment s,RegionalSupplyCheckpoint.View disk){
         if(s.carrier()==null)return;
@@ -523,13 +523,25 @@ public final class NativeRegionalFoodFreight {
         var s=key==null?null:c.food.economy().regionalShipment(key.sequence()).orElse(null);
         if(s==null||!matches(s,trip)||!Set.of(CargoPhase.CARRIER,CargoPhase.AT_DESTINATION,CargoPhase.RECOVERY).contains(s.phase()))return false;
         if(c.transport.changes()>Long.MAX_VALUE-2||nativeData==null||nativeData.isBlank()||nativeData.length()>131_072)return false;
+        if(!com.huntersandgates.transport.vehicle.NativeRegionalVehicleCheckpoint.markObserved(
+                automobile,vehicleId,incidentId,generation,trip.id()))return false;
         // A source recovery reference must never outlive an unsaved incident
         // identity. Retain the actual original body snapshot and incident in
         // Society before Food can point at them, then cancel the paid ticket.
         String snapshot;
-        try{snapshot=AutomobilityAdapter.capture(automobile).toString();}
+        try{
+            var observed=AutomobilityAdapter.capture(automobile);
+            var marker=com.huntersandgates.transport.service.RegionalVehicleCheckpoint.marker(observed).orElse(null);
+            if(marker==null||!com.huntersandgates.transport.service.RegionalVehicleCheckpoint.complete(observed,marker))return false;
+            snapshot=observed.toString();
+            // Both saved cuts retain one actual observation and the same
+            // components. Detaching the ticket cannot normalize attachments
+            // or reuse the caller's older pre-checkpoint body serialization.
+            var detached=observed.copy();detached.getCompound("NeoForgeData").remove(AutomobilityAdapter.TRIP_TAG);
+            nativeData=detached.toString();
+        }
         catch(Exception unavailable){return false;}
-        if(snapshot.length()>131_072)return false;
+        if(snapshot.length()>131_072||nativeData.length()>131_072)return false;
         c.transport.captureVehicle(vehicleId,snapshot,
                 original.odometer(),original.condition(),original.status());
         SocietyServices.changed(level.getServer());
@@ -541,6 +553,33 @@ public final class NativeRegionalFoodFreight {
         SocietyServices.changed(level.getServer());return c.checkpoint.saveSociety();
     }
 
+    /** A native disk row can predate the independently saved actual accident
+     * observation. Return only that exact original snapshot; the road owner
+     * alone may reconcile the same incoming, not-yet-published native body.
+     * This read performs no owner write, ticket progress, arrival or pickup. */
+    public static Optional<CompoundTag> recoveryBodyCheckpoint(ServerLevel level,UUID vehicleId,UUID entityId,long generation){
+        var c=level==null?null:context(level.getServer());
+        if(c==null||c.level!=level||vehicleId==null||entityId==null||generation<1)return Optional.empty();
+        var attachments=recoveryAttachments(c.food,c.transport,vehicleId);
+        if(attachments.size()!=1||mapping(c,attachments.getFirst().route())==null)return Optional.empty();
+        var disk=c.checkpoint.read();
+        return disk==null?Optional.empty():RegionalRecoveryCheckpoint.recoveryBodyCheckpoint(c.food.economy(),c.city,c.transport,
+                disk.food().economy(),disk.city(),disk.transport(),vehicleId,entityId,generation);
+    }
+    /** A body may save its new marker before the first Society write succeeds.
+     * Only the exact unchanged pre-incident owners can authorize removing that
+     * unrecorded marker. A recorded, conflicting or recovered incident cannot
+     * be forgotten to make a later drive or accident appear eligible. */
+    public static boolean mayClearUnrecordedRecoveryCheckpoint(ServerLevel level,UUID vehicleId,
+            com.huntersandgates.transport.service.RegionalVehicleCheckpoint.Marker marker){
+        var c=level==null?null:context(level.getServer());
+        if(c==null||c.level!=level||vehicleId==null||marker==null)return false;
+        var attachments=recoveryAttachments(c.food,c.transport,vehicleId);
+        if(attachments.size()!=1||mapping(c,attachments.getFirst().route())==null)return false;
+        var disk=c.checkpoint.read();
+        return disk!=null&&RegionalRecoveryCheckpoint.mayClearUnrecordedRecoveryCheckpoint(c.food.economy(),c.city,c.transport,
+                disk.food().economy(),disk.city(),disk.transport(),vehicleId,marker);
+    }
     /** Read-only authorization for the original police dispatcher. Both
      * primaries must retain the same unpaid cargo and original accident;
      * this predicate supplies no employee, arrival or recovery receipt. */
@@ -551,11 +590,10 @@ public final class NativeRegionalFoodFreight {
         return matches.size()==1&&recoveryCustody(c,matches.getFirst(),c.checkpoint.read(),vehicleId,incidentId,generation);
     }
     private static List<RegionalShipment> recoveryAttachments(FoodSavedData food,TransportState transport,UUID vehicle){
-        return food.economy().regionalShipments().stream().filter(s->{
-            if(s.recovery()!=null&&s.recovery().vehicle().equals(vehicle))return true;
-            var trip=s.carrier()==null||transport==null?null:transport.trip(s.carrier().trip());
-            return trip!=null&&vehicle.equals(trip.vehicle());
-        }).toList();
+        return recoveryAttachments(food.economy(),transport,vehicle);
+    }
+    private static List<RegionalShipment> recoveryAttachments(FoodEconomy food,TransportState transport,UUID vehicle){
+        return RegionalRecoveryCheckpoint.recoveryAttachments(food,transport,vehicle);
     }
     private static boolean recoveryVehicle(TransportState.Vehicle live,TransportState.Vehicle saved,long generation){
         if(live==null||saved==null||!live.id().equals(saved.id())||!live.entityId().equals(saved.entityId())

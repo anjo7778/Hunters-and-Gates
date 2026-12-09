@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.intelligence.model.MonsterMindTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:30.331Z" hostname="0b90cb3e02d9" time="0.03">
+  <properties/>
+  <testcase name="perceptionDoesNotRevealHiddenTruth()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.002"/>
+  <testcase name="retentionDoesNotTrackThroughWalls()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.0"/>
+  <testcase name="reactionAndNativeCommitment()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.001"/>
+  <testcase name="moraleAndLocalLeadership()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.0"/>
+  <testcase name="malformedAndUnknownStateIsRejected()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.001"/>
+  <testcase name="countersNeedRealCapabilities()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.001"/>
+  <testcase name="sophisticationDoesNotGrantPowers()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.0"/>
+  <testcase name="unidentifiedImpactDoesNotIdentifyItsAttacker()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.0"/>
+  <testcase name="communicatedFactsKeepProvenance()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.0"/>
+  <testcase name="ordinarySightRefreshDoesNotTrain()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.001"/>
+  <testcase name="speciesAndIndividualTraits()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.0"/>
+  <testcase name="receiptEvictionAndReloadDoNotRelearn()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.002"/>
+  <testcase name="repeatedExperienceChangesTactics()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.0"/>
+  <testcase name="lifetimeMemoryRemainsBounded()" classname="com.huntersandgates.monster.intelligence.model.MonsterMindTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

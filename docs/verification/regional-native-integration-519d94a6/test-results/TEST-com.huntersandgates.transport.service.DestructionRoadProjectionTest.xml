@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.DestructionRoadProjectionTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:39.321Z" hostname="0b90cb3e02d9" time="0.071">
+  <properties/>
+  <testcase name="historyRecordsOnlyAuthenticatedActualDamageAndFundedPhysicalRestoration()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.007"/>
+  <testcase name="closureCapacityFailureIsAtomicAndDeniesUnreconciledRoadServices()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.052"/>
+  <testcase name="abortedUncommittedWriteRequiresItsActualClearOriginalSurface()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.001"/>
+  <testcase name="journalCellsFollowNativePositionsAcrossSignedCellBoundaries()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.002"/>
+  <testcase name="boundedJournalObservationVisitsEverySavedEntryWithoutChangingOwnership()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.002"/>
+  <testcase name="combatResolutionCannotReopenJournalDamageAndPaidRepairPreservesEveryOtherSource()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.002"/>
+  <testcase name="receiptRequiresExactNativePaymentIdentityAndSurvivesTheExistingCodec()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.001"/>
+  <testcase name="unloadedConflictedAndUnfundedSurfacesNeverBecomeClearance()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.0"/>
+  <testcase name="startupBarrierDeniesRoadServicesUntilSavedJournalReconciliationCompletes()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.002"/>
+  <testcase name="replayCorrectsOnlyItsOwnProjectedCellWithoutRewritingTheJournalOrOtherClosures()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.001"/>
+  <testcase name="observationAuthenticatesExactJournalRowRevisionAndCurrentServiceCycle()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.0"/>
+  <testcase name="recordedDamageStopsObservedAndOffscreenTravelWithoutSpendingEscrowOrCatchingUp()" classname="com.huntersandgates.transport.service.DestructionRoadProjectionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

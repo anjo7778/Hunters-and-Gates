@@ -1,0 +1,12 @@
+{
+  "source": "cb47729bdef77cef3e9dde60d8e9e24e88f5f0cb",
+  "observed_utc": "2026-12-09T01:52:50.042309+00:00",
+  "required_cases": 2,
+  "actual_cases": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "native_log_outcome": "All 2 required tests passed; server then stopped logging after Saving worlds.",
+  "process_completion": "Not observed. Do not label a completed native process pass.",
+  "xml_sha256": "4c2c9896bacb4f9336e3f376de5c92b3edd41aceb73aae23ab8354d69445fbf9"
+}

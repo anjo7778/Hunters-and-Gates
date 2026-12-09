@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:24.038Z" hostname="0b90cb3e02d9" time="0.107">
+  <properties/>
+  <testcase name="unboundProspectiveReceiptRequiresOriginalPriceAndCurrentMappedDestination()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.002"/>
+  <testcase name="allGoodsAndReceiversShareTheOriginalSupplierReservationAndSequence()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.007"/>
+  <testcase name="originalFactoryBooksRequireBothUpstreamPaperAndFiniteLeatherBeforeShopIntake()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.059"/>
+  <testcase name="changedReceiptNamespaceQuantityPriceOrItemCannotConsumeOriginalCargo()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.002"/>
+  <testcase name="paperUsesOriginalStockDriverAndTwoOwnerReceiptBarriers()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.005"/>
+  <testcase name="zeroInvalidOrUnavailableGoodsBudgetLeavesBothOriginalOwnersUntouched()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.005"/>
+  <testcase name="savedCargoKeepsExactDestinationWhenLiveMappingChangesOrDisappears()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.004"/>
+  <testcase name="absentStockUnavailableDriverAndMissingMappingDoNotEnrollOrReserve()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.004"/>
+  <testcase name="exactFoodReceiptsRemainOutsideTheNonfoodAdapter()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.0"/>
+  <testcase name="originalGoodsInvoiceCapPreservesRoomForTheActualRoadFare()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.007"/>
+  <testcase name="factoryReordersRealCaneAndWarehouseCollectsPaperEvenWithALargeCuisineCatalog()" classname="com.huntersandgates.food.economy.FoodFiniteGoodsSourceTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

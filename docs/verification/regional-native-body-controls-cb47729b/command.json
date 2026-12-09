@@ -1,0 +1,15 @@
+{
+  "source_revision": "cb47729bdef77cef3e9dde60d8e9e24e88f5f0cb",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PgameTestFilter=reservedReceiverRepublishesOnlyItsSavedObservedCellAndNeverDuplicatesHiddenBodies|hiddenOriginalVehicleCannotErasePendingRegionalRecoveryOrQualifyAsAbsent",
+    ":runGameTestServer"
+  ],
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-regional-body-controls/addon",
+  "started_utc": "2026-12-09T01:57:08.128748+00:00",
+  "monitor": "Read-only JDK thread dumps after actual tests complete and native shutdown fails to finish for 60 seconds. Diagnostic interruption is not a completed-process pass."
+}

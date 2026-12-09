@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "phase": "fresh",
+  "source": "ec54241f802ad9176b8985188749e217da23dc66",
+  "run_id": "62a8ef94-2a01-4c9f-baec-e5604b022796",
+  "session": "992dfe26-a904-479b-ade6-d55710916186",
+  "process_id": 154,
+  "started_utc": "2026-12-09T01:32:26.560497617Z",
+  "checks": [
+    "cold_observation_requested_no_chunks_or_tickets"
+  ],
+  "stage": 0,
+  "chunks": [],
+  "maximum_chunks": 144,
+  "maximum_parking_observations": 64,
+  "parking_observations": 0,
+  "infrastructure": null,
+  "origin": null,
+  "destination_parking": null,
+  "store": null,
+  "owner": null,
+  "observer": null,
+  "receiver": null,
+  "observations": {
+    "metadata_scene_selection": {
+      "scope": "original metadata ranking only; physical approval remains mandatory; no terrain edits",
+      "seed": 9,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "native_city_center": [
+        2656,
+        75,
+        -576
+      ],
+      "nearest_city_radius": 4096,
+      "lot_search_radius": 512,
+      "maximum_parking_lots": 16,
+      "maximum_storefront_lots": 16,
+      "maximum_additional_metadata_queries": 1024,
+      "additional_metadata_queries": 89,
+      "complete_normal_footprint_columns": 8486,
+      "parking_chunks": [
+        [
+          165,
+          -31
+        ],
+        [
+          166,
+          -31
+        ],
+        [
+          164,
+          -31
+        ],
+        [
+          163,
+          -31
+        ],
+        [
+          161,
+          -32
+        ],
+        [
+          162,
+          -31
+        ],
+        [
+          161,
+          -31
+        ]
+      ],
+      "storefront_chunks": [
+        [
+          165,
+          -36
+        ],
+        [
+          166,
+          -36
+        ],
+        [
+          164,
+          -36
+        ],
+        [
+          165,
+          -35
+        ],
+        [
+          166,
+          -35
+        ],
+        [
+          164,
+          -35
+        ],
+        [
+          163,
+          -37
+        ],
+        [
+          163,
+          -36
+        ],
+        [
+          165,
+          -34
+        ],
+        [
+          166,
+          -34
+        ],
+        [
+          163,
+          -35
+        ],
+        [
+          164,
+          -34
+        ],
+        [
+          168,
+          -35
+        ],
+        [
+          163,
+          -34
+        ],
+        [
+          168,
+          -34
+        ],
+        [
+          169,
+          -35
+        ]
+      ],
+      "maximum_candidate_cases": 64,
+      "candidates": []
+    }
+  },
+  "full_district_preflight_rejections": [],
+  "declared_pedestrian_steps": [],
+  "original_native_scenes": {},
+  "startup_owner_sha256": {},
+  "deliveries": [],
+  "closure": {},
+  "unfinished_journey": null,
+  "original_regional_custody": [],
+  "failure": "java.lang.IllegalStateException: No bounded native metadata neighborhood contains the complete district and receiving endpoints"
+}

@@ -1,0 +1,7 @@
+{
+  "regions": {
+    "region/r.-2.1.mca": "d51a996e2986242373e64b91c74434975d9af75ddd4d6d5efd117834729793b1"
+  },
+  "scope": "Independent read-only post-stop diagnostic hashes; not replacements for a native stopped receipt.",
+  "world": "addon/build/city-regional-food-native-regional-03/world"
+}

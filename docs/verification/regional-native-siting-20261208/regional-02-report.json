@@ -1,0 +1,1029 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "phase": "fresh",
+  "source": "3890e6f7f6050767c4383b5b5fba4367d8ec1bee",
+  "run_id": "9984651c-3827-4f11-a570-148e216e6c10",
+  "session": "079fc97d-7e0c-47f1-939f-455efb233784",
+  "process_id": 223,
+  "started_utc": "2026-12-09T00:20:49.406432934Z",
+  "checks": [
+    "cold_observation_requested_no_chunks_or_tickets"
+  ],
+  "stage": 2,
+  "chunks": [
+    [
+      -41,
+      45
+    ],
+    [
+      -40,
+      45
+    ],
+    [
+      -39,
+      45
+    ],
+    [
+      -38,
+      45
+    ],
+    [
+      -37,
+      45
+    ],
+    [
+      -36,
+      45
+    ],
+    [
+      -35,
+      45
+    ],
+    [
+      -34,
+      45
+    ],
+    [
+      -33,
+      45
+    ],
+    [
+      -32,
+      45
+    ],
+    [
+      -31,
+      45
+    ],
+    [
+      -30,
+      45
+    ],
+    [
+      -41,
+      46
+    ],
+    [
+      -40,
+      46
+    ],
+    [
+      -39,
+      46
+    ],
+    [
+      -38,
+      46
+    ],
+    [
+      -37,
+      46
+    ],
+    [
+      -36,
+      46
+    ],
+    [
+      -35,
+      46
+    ],
+    [
+      -34,
+      46
+    ],
+    [
+      -33,
+      46
+    ],
+    [
+      -32,
+      46
+    ],
+    [
+      -31,
+      46
+    ],
+    [
+      -30,
+      46
+    ],
+    [
+      -41,
+      47
+    ],
+    [
+      -40,
+      47
+    ],
+    [
+      -39,
+      47
+    ],
+    [
+      -38,
+      47
+    ],
+    [
+      -37,
+      47
+    ],
+    [
+      -36,
+      47
+    ],
+    [
+      -35,
+      47
+    ],
+    [
+      -34,
+      47
+    ],
+    [
+      -33,
+      47
+    ],
+    [
+      -32,
+      47
+    ],
+    [
+      -31,
+      47
+    ],
+    [
+      -30,
+      47
+    ],
+    [
+      -41,
+      48
+    ],
+    [
+      -40,
+      48
+    ],
+    [
+      -39,
+      48
+    ],
+    [
+      -38,
+      48
+    ],
+    [
+      -37,
+      48
+    ],
+    [
+      -36,
+      48
+    ],
+    [
+      -35,
+      48
+    ],
+    [
+      -34,
+      48
+    ],
+    [
+      -33,
+      48
+    ],
+    [
+      -32,
+      48
+    ],
+    [
+      -31,
+      48
+    ],
+    [
+      -30,
+      48
+    ],
+    [
+      -41,
+      49
+    ],
+    [
+      -40,
+      49
+    ],
+    [
+      -39,
+      49
+    ],
+    [
+      -38,
+      49
+    ],
+    [
+      -37,
+      49
+    ],
+    [
+      -36,
+      49
+    ],
+    [
+      -35,
+      49
+    ],
+    [
+      -34,
+      49
+    ],
+    [
+      -33,
+      49
+    ],
+    [
+      -32,
+      49
+    ],
+    [
+      -31,
+      49
+    ],
+    [
+      -30,
+      49
+    ],
+    [
+      -41,
+      50
+    ],
+    [
+      -40,
+      50
+    ],
+    [
+      -39,
+      50
+    ],
+    [
+      -38,
+      50
+    ],
+    [
+      -37,
+      50
+    ],
+    [
+      -36,
+      50
+    ],
+    [
+      -35,
+      50
+    ],
+    [
+      -34,
+      50
+    ],
+    [
+      -33,
+      50
+    ],
+    [
+      -32,
+      50
+    ],
+    [
+      -31,
+      50
+    ],
+    [
+      -30,
+      50
+    ],
+    [
+      -41,
+      51
+    ],
+    [
+      -40,
+      51
+    ],
+    [
+      -39,
+      51
+    ],
+    [
+      -38,
+      51
+    ],
+    [
+      -37,
+      51
+    ],
+    [
+      -36,
+      51
+    ],
+    [
+      -35,
+      51
+    ],
+    [
+      -34,
+      51
+    ],
+    [
+      -33,
+      51
+    ],
+    [
+      -32,
+      51
+    ],
+    [
+      -31,
+      51
+    ],
+    [
+      -30,
+      51
+    ],
+    [
+      -41,
+      52
+    ],
+    [
+      -40,
+      52
+    ],
+    [
+      -39,
+      52
+    ],
+    [
+      -38,
+      52
+    ],
+    [
+      -37,
+      52
+    ],
+    [
+      -36,
+      52
+    ],
+    [
+      -35,
+      52
+    ],
+    [
+      -34,
+      52
+    ],
+    [
+      -33,
+      52
+    ],
+    [
+      -32,
+      52
+    ],
+    [
+      -31,
+      52
+    ],
+    [
+      -30,
+      52
+    ],
+    [
+      -41,
+      53
+    ],
+    [
+      -40,
+      53
+    ],
+    [
+      -39,
+      53
+    ],
+    [
+      -38,
+      53
+    ],
+    [
+      -37,
+      53
+    ],
+    [
+      -36,
+      53
+    ],
+    [
+      -35,
+      53
+    ],
+    [
+      -34,
+      53
+    ],
+    [
+      -33,
+      53
+    ],
+    [
+      -32,
+      53
+    ],
+    [
+      -31,
+      53
+    ],
+    [
+      -30,
+      53
+    ],
+    [
+      -41,
+      54
+    ],
+    [
+      -40,
+      54
+    ],
+    [
+      -39,
+      54
+    ],
+    [
+      -38,
+      54
+    ],
+    [
+      -37,
+      54
+    ],
+    [
+      -36,
+      54
+    ],
+    [
+      -35,
+      54
+    ],
+    [
+      -34,
+      54
+    ],
+    [
+      -33,
+      54
+    ],
+    [
+      -32,
+      54
+    ],
+    [
+      -31,
+      54
+    ],
+    [
+      -30,
+      54
+    ],
+    [
+      -41,
+      55
+    ],
+    [
+      -40,
+      55
+    ],
+    [
+      -39,
+      55
+    ],
+    [
+      -38,
+      55
+    ],
+    [
+      -37,
+      55
+    ],
+    [
+      -36,
+      55
+    ],
+    [
+      -35,
+      55
+    ],
+    [
+      -34,
+      55
+    ],
+    [
+      -33,
+      55
+    ],
+    [
+      -32,
+      55
+    ],
+    [
+      -31,
+      55
+    ],
+    [
+      -30,
+      55
+    ],
+    [
+      -41,
+      56
+    ],
+    [
+      -40,
+      56
+    ],
+    [
+      -39,
+      56
+    ],
+    [
+      -38,
+      56
+    ],
+    [
+      -37,
+      56
+    ],
+    [
+      -36,
+      56
+    ],
+    [
+      -35,
+      56
+    ],
+    [
+      -34,
+      56
+    ],
+    [
+      -33,
+      56
+    ],
+    [
+      -32,
+      56
+    ],
+    [
+      -31,
+      56
+    ],
+    [
+      -30,
+      56
+    ]
+  ],
+  "maximum_chunks": 144,
+  "maximum_parking_observations": 64,
+  "parking_observations": 12,
+  "infrastructure": null,
+  "origin": null,
+  "destination_parking": null,
+  "store": null,
+  "owner": null,
+  "observer": null,
+  "receiver": null,
+  "observations": {},
+  "full_district_preflight_rejections": [
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -563,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -563,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -563,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -563,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -563,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -563,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -563,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -563,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -562,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -562,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -562,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -562,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -562,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -562,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -562,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -562,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -566,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -566,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -566,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -566,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -566,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -566,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -566,
+        71,
+        748
+      ],
+      "obstruction": [
+        -561,
+        71,
+        750
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -566,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -559,
+        71,
+        748
+      ],
+      "obstruction": [
+        -558,
+        71,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -559,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -559,
+        71,
+        748
+      ],
+      "obstruction": [
+        -558,
+        71,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -559,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -559,
+        71,
+        748
+      ],
+      "obstruction": [
+        -558,
+        71,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -559,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -559,
+        71,
+        748
+      ],
+      "obstruction": [
+        -558,
+        71,
+        754
+      ]
+    },
+    {
+      "reason": "Site overlaps an existing block or fluid",
+      "origin": [
+        -559,
+        72,
+        748
+      ],
+      "obstruction": [
+        -558,
+        72,
+        754
+      ]
+    }
+  ],
+  "declared_pedestrian_steps": [],
+  "original_native_scenes": {},
+  "startup_owner_sha256": {},
+  "deliveries": [],
+  "closure": {},
+  "unfinished_journey": null,
+  "original_regional_custody": [],
+  "failure": "java.lang.IllegalStateException: No complete normal Food district passed original preflight beside two actual native parking endpoints and a \u003c\u003d24-block storefront; [{reason\u003dSite overlaps an existing block or fluid, origin\u003d[-563, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-563, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-563, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-563, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-563, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-563, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-563, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-563, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-562, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-562, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-562, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-562, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-562, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-562, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-562, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-562, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-566, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-566, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-566, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-566, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-566, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-566, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-566, 71, 748], obstruction\u003d[-561, 71, 750]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-566, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-559, 71, 748], obstruction\u003d[-558, 71, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-559, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-559, 71, 748], obstruction\u003d[-558, 71, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-559, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-559, 71, 748], obstruction\u003d[-558, 71, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-559, 72, 748], obstruction\u003d[-558, 72, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-559, 71, 748], obstruction\u003d[-558, 71, 754]}, {reason\u003dSite overlaps an existing block or fluid, origin\u003d[-559, 72, 748], obstruction\u003d[-558, 72, 754]}]"
+}

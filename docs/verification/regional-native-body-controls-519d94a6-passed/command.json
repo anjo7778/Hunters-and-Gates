@@ -1,0 +1,21 @@
+{
+  "source_revision": "519d94a66655aab29e683e1ab9d0841e3ba2b618",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PgameTestFilter=reservedReceiverRepublishesOnlyItsSavedObservedCellAndNeverDuplicatesHiddenBodies|hiddenOriginalVehicleCannotErasePendingRegionalRecoveryOrQualifyAsAbsent|staleNativeBodyRestoresExactCheckpointBeforeHiddenRegistrationWithoutInventoryDrops|matchingNativeMarkerPreservesLaterObservationAndConflictsRemainUnpublished",
+    ":runGameTestServer"
+  ],
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-regional-final-body-controls/addon",
+  "started_utc": "2026-12-09T02:19:10.198525+00:00",
+  "methods": [
+    "reservedReceiverRepublishesOnlyItsSavedObservedCellAndNeverDuplicatesHiddenBodies",
+    "hiddenOriginalVehicleCannotErasePendingRegionalRecoveryOrQualifyAsAbsent",
+    "staleNativeBodyRestoresExactCheckpointBeforeHiddenRegistrationWithoutInventoryDrops",
+    "matchingNativeMarkerPreservesLaterObservationAndConflictsRemainUnpublished"
+  ],
+  "monitor": "Read-only SIGQUIT and JDK thread dumps if shutdown remains unfinished for 60 seconds after actual tests complete. An interrupted invocation never qualifies as a completed process pass."
+}

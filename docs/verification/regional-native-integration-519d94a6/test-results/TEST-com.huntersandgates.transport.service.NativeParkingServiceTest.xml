@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.NativeParkingServiceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:39.597Z" hostname="0b90cb3e02d9" time="0.125">
+  <properties/>
+  <testcase name="originalSavedFreightLedgerKeepsExactRouteEscrowAndMaterializedBodyDuringObservedHold()" classname="com.huntersandgates.transport.service.NativeParkingServiceTest" time="0.011"/>
+  <testcase name="nativeServiceIdentityBindsFrozenManifestModeAndExactOriginalRouteReferences()" classname="com.huntersandgates.transport.service.NativeParkingServiceTest" time="0.02"/>
+  <testcase name="boundedQuoteEvictionRetainsEverySavedTicketRouteAndEveryOtherOwner()" classname="com.huntersandgates.transport.service.NativeParkingServiceTest" time="0.094"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -33,6 +33,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -135,6 +136,7 @@ public final class NativeRegionalRecoveryGameTests {
                 helper.assertTrue(status.recovering()&&status.elapsed()==0&&status.duration()==14
                                 &&goods.equals(food.economy().toJson())&&money==fixture.state.totalGold(),
                         "Section transitions and codec reloads award no tow arrival, payment, inventory or recovery progress");
+                destructionControl(helper,fixture,foodOwners);
             }finally{
                 sections.updateChunkStatus(chunk,Visibility.TICKING);
                 if(lookalike!=null){lookalike.hitboxes.forEach(Entity::discard);lookalike.discard();}
@@ -142,6 +144,51 @@ public final class NativeRegionalRecoveryGameTests {
                 if(previousFood==null)foodOwners.remove(server);else foodOwners.put(server,previousFood);
             }
         });
+    }
+
+    /** Native destruction is materially different from an unloaded view: the
+     * original attachment drops inventory before the departure callback. */
+    private static void destructionControl(GameTestHelper helper,NativeSocietyCityLifeGameTests.Fixture fixture,
+            Map<MinecraftServer,FoodSavedData> foodOwners){
+        var level=fixture.level;var server=level.getServer();var state=TransportService.state(server);
+        var food=new FoodSavedData();var previous=foodOwners.put(server,food);
+        UUID id=UUID.randomUUID(),entity=UUID.randomUUID(),incident=UUID.randomUUID();
+        var at=Vec3.atBottomCenterOf(fixture.apartment.entrance()).add(4,0,0);
+        var name=Component.literal("Destroyed original regional cargo "+id);
+        AutomobileEntity body=null;
+        try{
+            body=AutomobilityAdapter.create(level,entity,"huntersgates:city_taxi",at,0,true);
+            body.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG,id);
+            body.getPersistentData().putLong("huntersgates_generation",1);
+            body.setRearAttachment(RearAttachmentType.CHEST);
+            var cargo=new ItemStack(Items.DIAMOND,7);cargo.set(DataComponents.CUSTOM_NAME,name);
+            ((Container)body.getRearAttachment()).setItem(0,cargo);
+            var snapshot=AutomobilityAdapter.capture(body);
+            state.registerVehicle(vehicle(id,entity,fixture.apartment.id(),TransportState.VehicleStatus.PARKED,snapshot));
+            helper.assertTrue(level.addFreshEntity(body)&&NativeEntityRegistration.contains(level,body),
+                    "A separate declared destruction control uses the actual registered native automobile");
+            snapshot.put("HuntersGatesRecovery",pendingJob(id,incident,fixture.apartment.id()));
+            var pending=vehicle(id,entity,fixture.apartment.id(),TransportState.VehicleStatus.RECOVERING,snapshot);
+            state.registerVehicle(pending);attachRecovery(helper,fixture,food,id,incident);
+            helper.assertTrue(NativeRegionalFoodFreight.retainsRecoverySnapshot(level,pending),
+                    "The pending record would be preserved for a non-destroying departure");
+            var goods=food.economy().toJson();long money=fixture.state.totalGold();
+            body.destroyAutomobile(false,Entity.RemovalReason.KILLED);
+            int dropped=level.getEntitiesOfClass(ItemEntity.class,new net.minecraft.world.phys.AABB(at,at).inflate(12),
+                    item->item.getItem().is(Items.DIAMOND)&&name.equals(item.getItem().get(DataComponents.CUSTOM_NAME)))
+                    .stream().mapToInt(item->item.getItem().getCount()).sum();
+            var wreck=state.vehicle(id);
+            helper.assertTrue(body.isRemoved()&&dropped==7&&wreck.status()==TransportState.VehicleStatus.WRECKED
+                            &&wreck.nativeData().isEmpty()&&!VehicleRecoveryService.status(level,id).recovering(),
+                    "Genuine native destruction drops the original chest contents and cannot retain a second recoverable inventory snapshot");
+            helper.assertTrue(goods.equals(food.economy().toJson())&&money==fixture.state.totalGold(),
+                    "Actual destruction cannot become a delivered invoice, returned source stock or additional payment");
+        }finally{
+            if(body!=null){body.hitboxes.forEach(Entity::discard);if(!body.isRemoved())body.discard();}
+            level.getEntitiesOfClass(ItemEntity.class,new net.minecraft.world.phys.AABB(at,at).inflate(12),
+                    item->name.equals(item.getItem().get(DataComponents.CUSTOM_NAME))).forEach(Entity::discard);
+            foodOwners.put(server,previous);
+        }
     }
 
     private static boolean bodyGate(ServerLevel level,UUID entity)throws ReflectiveOperationException{

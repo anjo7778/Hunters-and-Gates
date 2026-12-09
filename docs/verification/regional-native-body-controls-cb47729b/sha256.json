@@ -1,0 +1,15 @@
+{
+  "README.md": "30c95d8d6006c34c5946421a43e9c3ed87f050b324bc8bf48587c447e2e068a2",
+  "command.json": "e85489f60c392a46d85e5de5360a2e5875fd7493a0dbf07478f35f7313e76a5d",
+  "gametest-results.xml": "aaf1212ad81efe9d1a9d5a0ea0f6255868ae7d74776c9e2ade42ba771cc1028a",
+  "interrupted-assertions.xml": "4c2c9896bacb4f9336e3f376de5c92b3edd41aceb73aae23ab8354d69445fbf9",
+  "interrupted-command.json": "1492c2bf786b7c2bca9c837be3988ad7f61650e58e19d6a0e7c2deb1807e0f00",
+  "interrupted-observation.json": "dbaf632298c1e2dc935781bd24c9e0370de3ca9d9cfd7800dc0eb45602139e77",
+  "interrupted-runtime.log.gz": "37664968aea766e0b20bad8d592cf79e09ae7b1837ff7aaa2b42d900ea57d4a6",
+  "passed-runtime.log.gz": "457d9e3e2010f72469059da11f6cd0e06bee13f5245421a6b033c6a692633419",
+  "selection-failure-command.json": "aeea92ff5923924e0c4b5bc0b5dfefea3ff50d9425f6031d34b7c9f6ff861ce7",
+  "selection-failure-summary.json": "a11a5181d5cb91177d6586e82911aa7aba420118d11bb69be3a45a1360a4bcc8",
+  "selection-failure.log.gz": "bbfb4e6e61d6453ba116eb8640e6d7e9f43d3fb50032c24b223ad477b453f27a",
+  "source-manifest.json.gz": "91f338a661f6c236e8475411890ab0d29142aebe6d4ef70455d9d8e49f15df37",
+  "summary.json": "6c3ce0be02debb04c8da101bd88c8244077080210abd905b2c1fc862f57b6f51"
+}

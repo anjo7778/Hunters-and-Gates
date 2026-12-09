@@ -52,7 +52,7 @@ public final class NativeSocietyPresentationBridge {
         String role = com.huntersandgates.immersion.AssociationRolePresentation.publicLabel(
                 level.getServer(), profile.hunterId);
         String visible = "[" + tier + "] " + name + (role.isEmpty() ? "" : " • " + role);
-        String progression = publicProgressionLabel(level.getServer(), profile.hunterId);
+        String progression = progressionLabel(level.getServer(), profile.hunterId, true);
         if (!progression.isEmpty()) visible += " • " + progression;
         var mark = com.huntersandgates.immersion.GuildBrandingService.publicMemberMark(level.getServer(),profile);
         var projected = Component.literal(visible).setStyle(original.getStyle());
@@ -72,6 +72,11 @@ public final class NativeSocietyPresentationBridge {
      * identity and matching earned progress. Reads never enroll or reassess.
      */
     public static String publicProgressionLabel(MinecraftServer server, UUID hunterId) {
+        // Association rosters and remote rankings never learn an identity merely
+        // because a character chose to display it elsewhere in the world.
+        return progressionLabel(server,hunterId,false);
+    }
+    private static String progressionLabel(MinecraftServer server, UUID hunterId, boolean liveNameplate) {
         if (server == null || hunterId == null || !server.isSameThread() || server.overworld() == null) return "";
         var data = HunterSocietySavedData.get(server.overworld());
         var profile = data.getHunterProfile(hunterId);
@@ -88,7 +93,10 @@ public final class NativeSocietyPresentationBridge {
         }
         var sovereign = NativeSocietyMonarchAccess.identity(server, profile).orElse(null);
         var monarch = growth.boundedProgress().monarch();
-        if (monarch.authenticates(sovereign)) return "Monarch Lv. " + monarch.level();
+        if (liveNameplate && monarch.authenticates(sovereign)
+                && com.huntersandgates.monarch.MonarchDisclosure.displayed(server,
+                    com.huntersandgates.policy.PowerHolder.nativeHunter(hunterId),sovereign))
+            return com.huntersandgates.monarch.MonarchRoster.byId(sovereign).orElseThrow().name()+" • Lv. "+monarch.level();
         var person = services == null ? null : services.life().person(hunterId);
         if (person != null && (!person.active() || person.dead())) return "";
         if (person != null && !person.career().combat()

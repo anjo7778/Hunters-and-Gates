@@ -60,6 +60,31 @@ public final class NativeSocietyMonarchAccess {
         return profile == null ? Optional.empty() : identity(hunter.getServer(), profile);
     }
 
+    /** Stable canonical ownership for private disclosure, including ordinary witnesses. */
+    public static UUID stableHunterId(HunterEntity hunter) {
+        var profile=profile(hunter);return profile==null?null:profile.hunterId;
+    }
+
+    public static void refreshDisclosure(HunterEntity hunter) {
+        var profile=profile(hunter);
+        if(profile!=null)NativeSocietyPresentationBridge.refreshNameplate(hunter,profile);
+    }
+
+    /** A character may expose its power under pressure; disciplined low-profile characters do not. */
+    public static void considerDisclosure(HunterEntity hunter) {
+        var profile=profile(hunter);
+        var id=com.huntersandgates.monarch.MonarchDisclosure.identity(hunter).orElse(null);
+        if(profile==null||id==null)return;
+        var data=com.huntersandgates.monarch.MonarchDisclosureSavedData.get(hunter.getServer());
+        if(!data.healthy())return;
+        var entry=data.state().entry(id);if(entry.manual())return;
+        var target=hunter.getTarget();
+        boolean reveal=profile.ambition>=70&&profile.discipline<50
+                &&target!=null&&target.isAlive()&&hunter.getHealth()<hunter.getMaxHealth()*.5f
+                &&com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,target);
+        if(reveal!=entry.revealed())com.huntersandgates.monarch.MonarchDisclosure.choose(hunter,reveal,false);
+    }
+
     static SocietyHunterProfile profile(HunterEntity hunter) {
         if (hunter == null || hunter.getServer() == null || !hunter.getServer().isSameThread()
                 || !HunterPresenceManager.isSocietyCombatant(hunter)) return null;

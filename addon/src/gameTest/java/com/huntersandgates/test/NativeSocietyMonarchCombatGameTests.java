@@ -493,8 +493,8 @@ public final class NativeSocietyMonarchCombatGameTests {
             helper.assertTrue(((NativeGrowthCarrier) (Object) loaded).hg$getMonarch().equals(carrier(main).hg$getMonarch())
                             && ((NativeGrowthCarrier) (Object) loaded).hg$getGrowth().equals(carrier(main).hg$getGrowth()),
                     "The real native profile serializer retains sovereign ownership evidence and numeric progression together");
-            helper.assertTrue(NativeSocietyPresentationBridge.publicProgressionLabel(server, main.profile().hunterId).equals("Monarch Lv. 2"),
-                    "Public numeric progression appears only after a genuine claimed sovereign identity");
+            helper.assertTrue(!NativeSocietyPresentationBridge.publicProgressionLabel(server, main.profile().hunterId).contains("Monarch"),
+                    "A genuine sovereign identity still remains private in remote public progression records");
 
             completeCareer(rival);
             helper.assertTrue(carrier(rival).hg$getMonarch().stage() == NativeMonarchState.Stage.TRIAL_COMPLETE

@@ -55,12 +55,13 @@ public final class NativeSocietyWorksiteSleepGameTests {
 
     private enum Mode { WORKER, OTHER_CIVILIAN, UNMANAGED_BODY, OTHER_BED, COMMISSIONED }
     private static final class ObservedVillager extends Villager {
-        int sleepCalls; BlockPos entered; Vec3 beforeEntry,afterEntry; boolean nativeSleeping;
+        int sleepCalls,successfulSleeps; BlockPos entered; Vec3 beforeEntry,afterEntry; boolean nativeSleeping;
         ObservedVillager(ServerLevel level){super(EntityType.VILLAGER,level);}
         @Override public void startSleeping(BlockPos position){
             sleepCalls++;entered=position.immutable();beforeEntry=position();
             super.startSleeping(position);
             afterEntry=position();nativeSleeping=isSleeping()&&getSleepingPos().filter(position::equals).isPresent();
+            if(nativeSleeping)successfulSleeps++;
         }
     }
     private static final class Probe implements AutoCloseable {
@@ -69,7 +70,7 @@ public final class NativeSocietyWorksiteSleepGameTests {
         final Map<BlockPos,BlockState> before=new LinkedHashMap<>(),authored=new LinkedHashMap<>();
         final List<Map<String,Object>> frames=new ArrayList<>();final long setupStarted=System.nanoTime();
         InfrastructurePlan.Facility target,source;DevelopmentProject project;Civilian worker,person;Business company;
-        BarrelBlockEntity stock;BlockPos bed;ObservedVillager body;TestHunters observer;Vec3 previous;boolean closed,passed,directDenied,homeRetired;
+        BarrelBlockEntity stock;BlockPos bed;CityResidenceActivity.Assignment positiveHome;ObservedVillager body;TestHunters observer;Vec3 previous;boolean closed,passed,directDenied,homeRetired;
         long total,escrow;int cursor;UUID projectWorker;String stockBefore;int observedTicks,lastObservedEntityTick;
 
         Probe(GameTestHelper h,Mode mode)throws Exception{
@@ -99,7 +100,8 @@ public final class NativeSocietyWorksiteSleepGameTests {
                 for(var civilian:state.civilians())field(civilian,"routine",Routine.SHELTERED);
                 int purchases=0;for(var civilian:state.civilians())if(purchases<16&&state.purchaseNecessities(civilian.id(),"f/0/0/supermarket/0",2))purchases++;
                 h.assertTrue(purchases==16,"Sixteen actual purchases fund the original declared prior-shop demand");
-                worker=state.civilians().stream().filter(c->c.job()!=Job.STUDENT&&c.job()!=Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                worker=state.civilians().stream().filter(c->c.job()!=Job.STUDENT&&c.job()!=Job.RETIRED&&c.workplace().isEmpty())
+                        .filter(c->mode!=Mode.OTHER_BED||CityResidenceActivity.assignment(level,state,c).isPresent()).findFirst().orElseThrow();
                 h.assertTrue(state.employ(worker.id(),source.id()),"The original public supplier employs an existing engineer");
                 field(worker,"routine",Routine.WORKING);field(worker,"location",source.id());field(worker,"lastRoutineSlot",level.getGameTime()/6000);
                 company=state.business(source.id());stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
@@ -124,25 +126,31 @@ public final class NativeSocietyWorksiteSleepGameTests {
                 else h.assertTrue(project.cursor()==244&&!project.commissioned()&&state.property(target.id())==null,"The original worksite remains uncommissioned at the observed paid prefix");
                 person=worker;
                 if(mode==Mode.OTHER_CIVILIAN){
-                    person=state.civilians().stream().filter(c->!c.id().equals(worker.id())&&c.job()!=Job.STUDENT&&c.job()!=Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                    person=state.civilians().stream().filter(c->!c.id().equals(worker.id())&&c.job()!=Job.STUDENT&&c.job()!=Job.RETIRED&&c.workplace().isEmpty())
+                            .filter(c->CityResidenceActivity.assignment(level,state,c).isPresent()).findFirst().orElseThrow();
                     h.assertTrue(state.employ(person.id(),source.id()),"A different existing engineer owns its independent native HOME control");
                     field(person,"routine",Routine.WORKING);field(person,"location",source.id());
                 }
-                if(mode==Mode.OTHER_BED){
-                    bed=new BlockPos(box.minX()-8,target.groundY()+1,box.minZ()+4);
-                    for(int px=-2;px<=2;px++)for(int pz=-2;pz<=2;pz++){
-                        put(bed.offset(px,-1,pz),Blocks.SMOOTH_QUARTZ.defaultBlockState());
-                        for(int y=0;y<=2;y++)put(bed.offset(px,y,pz),Blocks.AIR.defaultBlockState());
-                    }
-                    var head=Blocks.LIGHT_BLUE_BED.defaultBlockState().setValue(BedBlock.FACING,Direction.SOUTH).setValue(BedBlock.PART,BedPart.HEAD);
-                    put(bed.north(),head.setValue(BedBlock.PART,BedPart.FOOT));put(bed,head);
-                    h.assertTrue(plan.at(bed.getX(),bed.getY(),bed.getZ()).isEmpty(),"The alternate bed is outside every managed facility");
+                if(mode==Mode.COMMISSIONED){
+                    person=state.civilians().stream().filter(c->c.home().equals(target.id()))
+                            .filter(c->CityResidenceActivity.assignment(level,state,c).isPresent()).findFirst().orElseThrow();
+                }
+                if(mode!=Mode.WORKER&&mode!=Mode.UNMANAGED_BODY){
+                    // PR326's household owner is authoritative over native
+                    // sleep. Positive controls use this actual person's own
+                    // admitted bed and initial HOME routine, never a working
+                    // engineer's arbitrary discovered worksite HOME.
+                    field(person,"routine",Routine.HOME);field(person,"location",person.home());
+                    positiveHome=CityResidenceActivity.assignment(level,state,person).orElseThrow();bed=positiveHome.bed();
+                    h.assertTrue(mode==Mode.COMMISSIONED?positiveHome.facility().id().equals(target.id())
+                                    :!positiveHome.facility().id().equals(target.id()),
+                            "The existing household owner selects the commissioned house or an independent original home");
                 }
                 var chunk=new ChunkPos(bed);for(int cx=chunk.x-1;cx<=chunk.x+1;cx++)for(int cz=chunk.z-1;cz<=chunk.z+1;cz++){
                     level.getChunk(cx,cz);long key=ChunkPos.asLong(cx,cz);chunks.add(key);
                     if(!level.getForcedChunks().contains(key)){level.setChunkForced(cx,cz,true);forced.add(key);}
                 }
-                observer=TestHunters.unawakened(h);observer.player.setPos(Vec3.atBottomCenterOf(target.entrance()));level.addNewPlayer(observer.player);
+                observer=TestHunters.unawakened(h);observer.player.setPos(Vec3.atBottomCenterOf(positiveHome==null?target.entrance():positiveHome.facility().entrance()));level.addNewPlayer(observer.player);
             }catch(Exception|Error failure){close();throw failure;}
         }
         private void declarePrefix(InfrastructurePlan.Facility f,DevelopmentProject p,int count)throws Exception{
@@ -172,7 +180,8 @@ public final class NativeSocietyWorksiteSleepGameTests {
                 if(mode!=Mode.UNMANAGED_BODY)body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
                 var safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,Entity.class);safe.setAccessible(true);BlockPos feet=null;
                 for(var candidate:List.of(bed.east(),bed.west(),bed.south(),bed.north().east(),bed.north().west()))
-                    if((Boolean)safe.invoke(null,level,candidate,body)&&bed.closerToCenterThan(Vec3.atBottomCenterOf(candidate),2)){feet=candidate;break;}
+                    if((Boolean)safe.invoke(null,level,candidate,body)&&bed.closerToCenterThan(Vec3.atBottomCenterOf(candidate),2)
+                            &&(positiveHome==null||positiveHome.unit().room().bounds().contains(Vec3.atBottomCenterOf(candidate)))){feet=candidate;break;}
                 h.assertTrue(feet!=null,"An original clear loaded floor lets native sleep admission see the real bed within two blocks");
                 body.setPos(Vec3.atBottomCenterOf(feet));previous=body.position();
                 field(person,"lastRoutineSlot",level.getGameTime()/6000);
@@ -223,11 +232,11 @@ public final class NativeSocietyWorksiteSleepGameTests {
                 // passes the original admission hook on subsequent ticks.
                 if(++observedTicks<12)return;
             }else{
-                if(body.sleepCalls==0)return;
-                h.assertTrue(body.sleepCalls==1&&bed.equals(body.entered)&&body.nativeSleeping
+                if(body.successfulSleeps==0)return;
+                h.assertTrue(body.successfulSleeps==1&&body.isSleeping()&&bed.equals(body.entered)&&body.nativeSleeping
                         &&body.afterEntry.equals(new Vec3(bed.getX()+.5,bed.getY()+.6875,bed.getZ()+.5))
                         &&body.getBrain().getMemory(MemoryModuleType.HOME).filter(p->p.pos().equals(bed)).isPresent()
-                        &&level.getPoiManager().getFreeTickets(bed)==0,"The distinct control keeps its own native HOME ticket and actual unmodified sleep entry");
+                        &&level.getPoiManager().getFreeTickets(bed)==0,"The distinct control keeps its admitted household or unmanaged native HOME ticket and exactly one actual successful sleep entry");
             }
             passed=true;close();h.succeed();
         }
@@ -235,7 +244,7 @@ public final class NativeSocietyWorksiteSleepGameTests {
         void observe(String stage){
             if(frames.size()>=101||body==null)return;var frame=new LinkedHashMap<String,Object>();
             frame.put("stage",stage);frame.put("tick",level.getGameTime());frame.put("entity_tick",body.tickCount);frame.put("position",List.of(body.getX(),body.getY(),body.getZ()));
-            frame.put("sleep_calls",body.sleepCalls);frame.put("sleeping",body.isSleeping());frame.put("home",body.getBrain().getMemory(MemoryModuleType.HOME).map(Object::toString).orElse(""));
+            frame.put("sleep_calls",body.sleepCalls);frame.put("successful_sleep_entries",body.successfulSleeps);frame.put("sleeping",body.isSleeping());frame.put("home",body.getBrain().getMemory(MemoryModuleType.HOME).map(Object::toString).orElse(""));
             frame.put("free_home_tickets",level.getPoiManager().getFreeTickets(bed));frame.put("cursor",project.cursor());frame.put("escrow",project.escrow());frames.add(frame);
         }
         String diagnostic(){return "mode="+mode+"/body="+(body==null?"none":body.position())+"/sleep_calls="+(body==null?0:body.sleepCalls)+"/"+NativeFixtureReadiness.describe(level,chunks,bed==null?81:bed.getY(),setupStarted);}

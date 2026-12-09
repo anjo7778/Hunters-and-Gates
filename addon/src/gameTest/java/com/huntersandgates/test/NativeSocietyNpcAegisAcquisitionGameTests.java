@@ -333,7 +333,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             spawnProvenance=NpcNativeSpawnProvenanceObservation.open(dungeon,runId);
             commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
             for(int i=0;i<8;i++){
-                var p=new SocietyHunterProfile(UUID.randomUUID(),null,"Native Aegis party "+i,"S","Fighter");
+                var p=prerequisiteProfile(i);
                 p.markIndependent();p.level=HunterProgressionRules.naturalMaxLevel(p.rank);p.potential=100;
                 HunterProgressionRules.ensureAwakeningPowerModel(p);HunterProgressionRules.recalculatePower(p);
                 p.marketGold=100_000;p.greed=20;p.aggression=0;
@@ -377,6 +377,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,
                 net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post.class,altarDefenseDamageObserver);
+        }
+        SocietyHunterProfile prerequisiteProfile(int index){
+            return new SocietyHunterProfile(UUID.randomUUID(),null,"Native Aegis party "+index,"S","Fighter");
         }
         @Override void confirmEntry(){
             GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"public_team");

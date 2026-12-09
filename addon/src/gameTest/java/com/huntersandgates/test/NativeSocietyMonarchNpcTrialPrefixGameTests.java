@@ -168,6 +168,11 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override boolean desiredFinder(SocietyHunterProfile profile) { return profile == chosen; }
         String trialIdentity() { return "plague"; }
         String trialFamily() { return "poison"; }
+        @Override SocietyHunterProfile prerequisiteProfile(int index){
+            if(index!=0||!trialIdentity().equals("plague"))return super.prerequisiteProfile(index);
+            return new SocietyHunterProfile(UUID.nameUUIDFromBytes("huntersgates:plague_authority:original_caster".getBytes(
+                    java.nio.charset.StandardCharsets.UTF_8)),null,"Plague Authority native caster","S","Mage");
+        }
         Stage trialStage() { return Stage.PARTIAL; }
         void prepareEarlierHistory() {}
         @Override void beforeEntry() {
@@ -1396,6 +1401,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("scope","native_npc_planner_partial_authority_trial");
             row.put("fresh_world_run",runId.toString()); row.put("source_commit",System.getenv("GITHUB_SHA"));
             row.put("holder",holder().key()); row.put("original_body",raidBody.getStringUUID());
+            row.put("original_native_class",finderProfile.hunterClass);
             row.put("instance",instance.id().toString()); row.put("boss",boss.getStringUUID());
             row.put("attempt",attempt().id().toString()); row.put("fragment",originalFragment.toString());
             row.put("partial_earned",true); row.put("complete_earned",false); row.put("terminal_observed",true);
@@ -1559,6 +1565,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             var row=new LinkedHashMap<String,Object>();
             row.put("schema",1);row.put("status","pass");row.put("test",COMPLETE_TEST);row.put("scope","native_npc_plague_two_original_expeditions");
             row.put("fresh_world_run",runId.toString());row.put("source_commit",System.getenv("GITHUB_SHA"));row.put("holder",holder().key());
+            row.put("original_native_class",finderProfile.hunterClass);
             row.put("fragment",originalFragment.toString());row.put("partial_attempt",firstAttempt.toString());row.put("complete_attempt",attempt().id().toString());
             row.put("first_instance",firstInstance.toString());row.put("second_instance",instance.id().toString());row.put("first_native_return",firstReturnObserved);
             row.put("first_body",firstBody.toString());row.put("second_body",raidBody.getStringUUID());row.put("second_boss",boss.getStringUUID());

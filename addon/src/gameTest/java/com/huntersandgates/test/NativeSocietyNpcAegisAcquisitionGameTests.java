@@ -2784,6 +2784,23 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("stage_wall_elapsed_nanos",System.nanoTime()-custodyDiagnosticStarted);
             row.put("original_instance",instance.id().toString());row.put("original_drop",String.valueOf(originalDrop));
             row.put("player",custodyEntity(hunter.player));row.put("raid_body",custodyEntity(raidBody));
+            if(afterPhase>0){
+                row.put("home_body",custodyEntity(homeBody));row.put("home_game_time",home.getGameTime());
+                row.put("ward_used_at",usedAt);row.put("world_cooldown_ready_at",readyAt);
+                if(homeBody!=null){
+                    var ward=homeBody.getEffect(MobEffects.ABSORPTION);
+                    row.put("home_ward_present",ward!=null);row.put("home_ward_duration",ward==null?0:ward.getDuration());
+                    row.put("home_absorption",homeBody.getAbsorptionAmount());
+                    row.put("home_body_entity_ticking",home.isPositionEntityTicking(homeBody.blockPosition()));
+                }
+                row.put("native_simulation_cycle",civic.data.getSimulationCycle());
+                if(frame!=null){
+                    row.put("frame_status",frame.status.name());row.put("frame_last_action_cycle",frame.lastActionCycle);
+                    row.put("frame_owned_since_cycle",frame.ownedSinceCycle);row.put("frame_ends_cycle",frame.endsCycle);
+                    row.put("frame_accessory_slot",frame.accessorySlot);row.put("frame_accessory_selected_at",frame.accessorySelectedAt);
+                }
+                if(alternative!=null){row.put("alternative_status",alternative.status.name());row.put("alternative_accessory_slot",alternative.accessorySlot);}
+            }
             row.put("drop",custodyEntity(custodyObservedDrop));
             if(custodyObservedDrop!=null){
                 var item=custodyObservedDrop.getItem();

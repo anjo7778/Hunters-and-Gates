@@ -251,7 +251,7 @@ public final class NativeSocietyPowerBridge {
             default -> { }
         }
         var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
-        var preferred = plan.preferredAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
+        var preferred = plan.budgetAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
         if (preferred == null || !canUseAbility(hunter, preferred)) return true;
         if(skill.kind()==HunterSkillLibrary.Kind.TAUNT&&nativeTauntProtectsParty(hunter))return true;
         var currentProfile = profile(hunter);
@@ -267,16 +267,25 @@ public final class NativeSocietyPowerBridge {
     public static boolean prefersAuthorityWalk(HunterEntity hunter, HunterCombatMovementManager.Intent intent) {
         if (!eligible(hunter) || healthPercent(hunter) <= 50 || intent == null) return false;
         switch (intent) {
-            case ENGAGE, CHASE, PROBE, STRAFE, FLANK -> { }
+            case ENGAGE, CHASE, PROBE, STRAFE, FLANK, HOLD_DISTANCE -> { }
             default -> { return false; }
         }
         var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
-        var preferred = plan.preferredAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
+        var preferred = plan.budgetAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
         var currentProfile = profile(hunter);
         if (preferred == null || currentProfile == null || !canUseAbility(hunter, preferred)) return false;
+        // A healthy Mage can keep its original backline destination at a walk
+        // while already safely spaced. Close threats and all evasive/support
+        // intents retain their native movement and speed.
+        if(intent==HunterCombatMovementManager.Intent.HOLD_DISTANCE
+                &&(!"Mage".equalsIgnoreCase(currentProfile.hunterClass)||!validTarget(hunter,hunter.getTarget())
+                    ||hunter.distanceToSqr(hunter.getTarget())<100
+                    ||!com.huntersandgates.platform.PowerTargets.hostiles(hunter,8,1).isEmpty()))return false;
+        int fatigue=nativeFatigue(hunter.getPersistentData(),-1);
+        if(fatigue<0||fatigue>100)return false;
         int cost = fatigueCost(currentProfile, preferred.cost());
         int follow = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
-        return !plan.allowsNativeOffense(nativeFatigue(hunter.getPersistentData(), -1), 2,
+        return !plan.allowsNativeOffense(fatigue, 2,
                 cost + follow + authorityMovementAllowance(plan, currentProfile, cost, follow));
     }
 
@@ -386,16 +395,16 @@ public final class NativeSocietyPowerBridge {
                                                   MonarchAuthorityProof.NpcCastPlan plan) {
         boolean emergency = tacticalPriority(hunter, ability) > 0;
         if (!plan.allowsOptionalCast(ability.id(), emergency)) return false;
-        var preferredId = plan.preferredAbility().orElse(null);
-        if (emergency || preferredId == null) return true;
-        var preferred = PowerCatalog.get().abilities().get(preferredId);
+        var budgetId = plan.budgetAbility().orElse(null);
+        if (emergency || budgetId == null) return true;
+        var preferred = PowerCatalog.get().abilities().get(budgetId);
         // An unavailable next action cannot reserve this character's resources.
         if (preferred == null || !canUseAbility(hunter, preferred)) return true;
         var currentProfile = profile(hunter);
         if (currentProfile == null) return false;
         int preferredCost = fatigueCost(currentProfile, preferred.cost());
         int followUpCost = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
-        if (preferredId.equals(ability.id())) return plan.allowsPreferredCast(
+        if (plan.preferredAbility().filter(ability.id()::equals).isPresent()) return plan.allowsPreferredCast(
                 nativeFatigue(hunter.getPersistentData(), -1), preferredCost, followUpCost+(followUpCost>0
                         ?MonarchAuthorityProof.NpcCastPlan.movementAllowance(preferredCost,followUpCost,globalDelay(currentProfile)):0));
         return plan.allowsOptionalCast(ability.id(), false,

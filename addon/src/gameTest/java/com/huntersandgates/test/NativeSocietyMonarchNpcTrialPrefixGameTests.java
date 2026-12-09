@@ -488,7 +488,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 var owner = HunterPresenceManager.profileFor(civic.data, raidBody);
                 var attempt = attempt(); var goal = MonarchAuthorityProof.next(attempt).orElse(null);
                 var ability = goal == null ? null : PowerCatalog.get().abilities().get(goal.ability());
-                var plan = MonarchAuthorityProof.npcCastPlan(attempt);
+                var plan = MonarchAuthorityProof.npcCastPlan(attempt,now);
                 int cost = owner == null || ability == null || plagueFatigueCost == null ? -1
                         : (int) plagueFatigueCost.invoke(null, owner, ability.cost());
                 int delay = owner == null || plagueGlobalDelay == null ? -1 : (int) plagueGlobalDelay.invoke(null, owner);
@@ -519,6 +519,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 state.put("goal_ready", ability != null && powers != null && powers.ready(ability.id(), now));
                 state.put("goal_can_use", ability != null && NativeSocietyPowerBridge.canUseAbility(raidBody, ability));
                 state.put("preferred", plan.preferredAbility().orElse("none"));
+                state.put("budget_ability",plan.budgetAbility().orElse("none"));
                 state.put("retained_abilities", plan.retainedAbilities()); state.put("future_abilities", plan.futureAbilities());
                 state.put("native_target", target == null ? "none" : target.getUUID().toString());
                 state.put("target_actual_hostile", target != null && actualHostile(target));
@@ -1174,6 +1175,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                 row.put("loaded_los",PowerCombat.hasLoadedLineOfSight(raidBody,boss));row.put("native_los",raidBody.hasLineOfSight(boss));
                 row.put("distance_squared",raidBody.distanceToSqr(boss));row.put("preferred",MonarchAuthorityTrials.preferredAbility(raidBody).orElse("none"));
                 row.put("last_proven",MonarchAuthorityProof.lastProvenActivity(a));
+                row.put("budget_ability",MonarchAuthorityTrials.npcCastPlan(raidBody).budgetAbility().orElse("none"));
                 com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_BOSS_PLANNER {}",new GsonBuilder().create().toJson(row));
             }
             if(MonarchAuthorityTrials.preferredAbility(raidBody).isPresent()){

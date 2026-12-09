@@ -679,7 +679,7 @@ final class MonarchAuthorityProofTest {
         var skipped = replace(activity, MonarchAuthorityProof.continuation("frost", Stage.PARTIAL, 2, ability), activity.encounter(), activity.target(), cast, activity.tick());
         assertFalse(MonarchAuthorityProof.readyForBoss(with(attempt, payment, skipped)));
     }
-    @Test void npcBossPhaseReservesAnExistingHostileContinuationOnlyWhenDue(){
+    @Test void npcBossPhasePrefersAnExistingHostileContinuationOnlyWhenDue(){
         var attempt=objectives(NPC,"plague",Stage.PARTIAL,random(),100);
         long last=MonarchAuthorityProof.lastProvenActivity(attempt);int facts=attempt.facts().size();
         assertTrue(MonarchAuthorityProof.npcCastPlan(attempt,last+599).preferredAbility().isEmpty());
@@ -690,6 +690,36 @@ final class MonarchAuthorityProofTest {
         assertTrue(plan.allowsOptionalCast("emergency_heal",true));
         assertEquals(facts,attempt.facts().size());assertEquals(last,MonarchAuthorityProof.lastProvenActivity(attempt));
         assertTrue(MonarchAuthorityProof.qualifyingFacts(attempt).isEmpty());
+    }
+    @Test void npcBossBudgetProtectsTheNextPaidContinuationWithoutCastingItEarly(){
+        var attempt=objectives(NPC,"plague",Stage.PARTIAL,random(),100);
+        long last=MonarchAuthorityProof.lastProvenActivity(attempt);var originalFacts=attempt.facts();
+        for(long gap:new long[]{0,1,380,599}){
+            var plan=MonarchAuthorityProof.npcCastPlan(attempt,last+gap);
+            assertTrue(plan.preferredAbility().isEmpty());
+            assertEquals(MonarchTechniques.PLAGUE_BROOD,plan.budgetAbility().orElseThrow());
+            assertFalse(plan.allowsOptionalCast(MonarchTechniques.PLAGUE_BROOD,false),
+                    "An available cooldown cannot spend the reserved source before its real continuation interval");
+            assertFalse(plan.allowsNativeOffense(74,2,25));
+            assertFalse(plan.allowsOptionalCast("unrelated_offense",false,74,2,25));
+            assertTrue(plan.allowsNativeOffense(60,10,25));
+            assertTrue(plan.allowsOptionalCast("emergency_heal",true,99,20,25));
+            assertEquals(originalFacts,attempt.facts());assertEquals(last,MonarchAuthorityProof.lastProvenActivity(attempt));
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(attempt).isEmpty());
+        }
+        var due=MonarchAuthorityProof.npcCastPlan(attempt,last+600);
+        assertEquals(MonarchTechniques.PLAGUE_BROOD,due.preferredAbility().orElseThrow());
+        assertTrue(due.allowsOptionalCast(MonarchTechniques.PLAGUE_BROOD,false));
+    }
+    @Test void aFutureContinuationBudgetCannotSurviveInvalidExpiredOrFinishedProof(){
+        var attempt=objectives(NPC,"plague",Stage.PARTIAL,random(),100);
+        long last=MonarchAuthorityProof.lastProvenActivity(attempt);
+        assertTrue(MonarchAuthorityProof.npcCastPlan(attempt,last-1).budgetAbility().isEmpty());
+        assertTrue(MonarchAuthorityProof.npcCastPlan(attempt,last+2401).budgetAbility().isEmpty());
+        assertTrue(MonarchAuthorityProof.npcCastPlan(terminal(attempt,last+1),last+2).budgetAbility().isEmpty());
+        var missing=without(attempt,MonarchAuthorityProof.paymentEvent(goalFact(attempt,1).nativeCast()));
+        assertTrue(MonarchAuthorityProof.npcCastPlan(missing,last+1).budgetAbility().isEmpty());
+        assertTrue(MonarchAuthorityProof.npcCastPlan(objectives(PLAYER,"plague",Stage.PARTIAL,random(),100),last+1).budgetAbility().isEmpty());
     }
     @Test void npcBossContinuationPreferenceNeverRevivesExpiredFinishedOrInvalidProof(){
         var attempt=objectives(NPC,"plague",Stage.PARTIAL,random(),100);

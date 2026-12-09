@@ -184,13 +184,18 @@ public final class MonarchAuthorityProof {
     /** One read supplies priority, original-source dependencies, upcoming cooldown reservations and target relation. */
     public record NpcCastPlan(Optional<String> preferredAbility, Set<String> retainedAbilities,
                               Set<String> futureAbilities, Optional<NpcTargetRule> targetRule,
-                              Optional<String> followUpAbility) {
+                              Optional<String> followUpAbility, Optional<String> reservedAbility) {
         public NpcCastPlan {
             java.util.Objects.requireNonNull(preferredAbility);
             java.util.Objects.requireNonNull(targetRule);
             java.util.Objects.requireNonNull(followUpAbility);
+            java.util.Objects.requireNonNull(reservedAbility);
             retainedAbilities = Set.copyOf(retainedAbilities);
             futureAbilities = Set.copyOf(futureAbilities);
+        }
+        public NpcCastPlan(Optional<String> preferred, Set<String> retained, Set<String> future,
+                           Optional<NpcTargetRule> target, Optional<String> followUp) {
+            this(preferred,retained,future,target,followUp,preferred);
         }
         public NpcCastPlan(Optional<String> preferred, Set<String> retained, Set<String> future,
                            Optional<NpcTargetRule> target) {
@@ -212,6 +217,8 @@ public final class MonarchAuthorityProof {
         public static NpcCastPlan empty() {
             return new NpcCastPlan(Optional.empty(), Set.of(), Set.of(), Optional.empty());
         }
+        /** A future reservation cannot authorize an early cast or a proof fact. */
+        public Optional<String> budgetAbility(){return preferredAbility.or(()->reservedAbility);}
         public boolean allowsOptionalCast(String ability, boolean emergency) {
             return emergency || !retainedAbilities.contains(ability) && !futureAbilities.contains(ability);
         }
@@ -224,12 +231,12 @@ public final class MonarchAuthorityProof {
         public boolean allowsOptionalCast(String ability, boolean emergency, int fatigue,
                                           int candidateCost, int reservedCost) {
             if (!allowsOptionalCast(ability, emergency)) return false;
-            if (emergency || preferredAbility.isEmpty() || preferredAbility.filter(ability::equals).isPresent()) return true;
+            if (emergency || budgetAbility().isEmpty() || preferredAbility.filter(ability::equals).isPresent()) return true;
             return leavesCapacity(fatigue, candidateCost, reservedCost);
         }
         /** Native offensive skills share the same resource; support selection remains outside this predicate. */
         public boolean allowsNativeOffense(int fatigue, int candidateCost, int reservedCost) {
-            return preferredAbility.isEmpty() || candidateCost == 0 || leavesCapacity(fatigue, candidateCost, reservedCost);
+            return budgetAbility().isEmpty() || candidateCost == 0 || leavesCapacity(fatigue, candidateCost, reservedCost);
         }
         private static boolean leavesCapacity(int fatigue, int candidateCost, int reservedCost) {
             return fatigue >= 0 && fatigue <= 100 && candidateCost > 0 && candidateCost <= 100
@@ -251,15 +258,18 @@ public final class MonarchAuthorityProof {
         int observed = reviewed.objectives().size();
         if (observed >= goals.size()) {
             if(reviewed.continuations()>=30||now<attempt.startedAt()||now<reviewed.lastActivity()
-                    ||now-reviewed.lastActivity()<600||now-reviewed.lastActivity()>MAX_IDLE_TICKS
+                    ||now-reviewed.lastActivity()>MAX_IDLE_TICKS
                     ||now-attempt.startedAt()>MAX_TRIAL_TICKS)return NpcCastPlan.empty();
             // Prefer the latest authored hostile source. In Plague Partial
             // this is the paid Brood, which can actually contribute to the
             // original boss even when that boss cannot carry an infection.
             for(int i=goals.size()-1;i>=0;i--){
                 var goal=goals.get(i);
-                if(!goal.incoming()&&goal.kinds().stream().anyMatch(kind->kind!=Kind.HEAL&&kind!=Kind.REPAIR))
-                    return new NpcCastPlan(Optional.of(goal.ability()),Set.of(),Set.of(),Optional.empty());
+                if(!goal.incoming()&&goal.kinds().stream().anyMatch(kind->kind!=Kind.HEAL&&kind!=Kind.REPAIR)){
+                    boolean due=now-reviewed.lastActivity()>=600;
+                    return new NpcCastPlan(due?Optional.of(goal.ability()):Optional.empty(),Set.of(),
+                            due?Set.of():Set.of(goal.ability()),Optional.empty(),Optional.empty(),Optional.of(goal.ability()));
+                }
             }
             return NpcCastPlan.empty();
         }

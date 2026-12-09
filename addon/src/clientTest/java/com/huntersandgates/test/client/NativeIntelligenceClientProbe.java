@@ -68,6 +68,8 @@ public final class NativeIntelligenceClientProbe {
     private static float healthBefore;
     private static volatile boolean outcomeChecked;
     private static String lastDecision = "";
+    private static long sampledDecisionTick = -1;
+    private static final List<Map<String,Object>> cueDecisionSamples = new ArrayList<>();
     // Client-only state, reset at the real RenderFrameEvent.Pre boundary.
     private static boolean bodyDrawn, currentFrameReady;
     private static String bodyRenderer;
@@ -118,6 +120,7 @@ public final class NativeIntelligenceClientProbe {
         CooldownManager.set(player, "mana_refresh", 12000);
         vars.syncPlayerVariables(player);
         preparedAt = now(player); active = true;
+        sampledDecisionTick=-1;cueDecisionSamples.clear();
         var record = new LinkedHashMap<String, Object>();
         record.put("ability", ABILITY); record.put("caster_uuid", player.getUUID().toString());
         record.put("observer_type", "minecraft:cave_spider");
@@ -209,6 +212,14 @@ public final class NativeIntelligenceClientProbe {
         record.put("mana_before", manaBefore); record.put("mana_after", manaAfter); record.put("mana_cost", cost);
         record.put("native_cooldown", true); record.put("can_see_caster_at_cast", true);
         record.put("start_position", point(start)); record.put("beam_direction", point(beam.visualDirection()));
+        record.put("construct_position_at_cast",point(beam.position()));
+        record.put("construct_center_at_cast",point(beam.getBoundingBox().getCenter()));
+        record.put("can_see_construct_at_cast",MonsterIntelligenceRuntime.canSee(observer,beam));
+        record.put("observer_eye_at_cast",point(observer.getEyePosition()));
+        record.put("observer_head_yaw_at_cast",observer.getYHeadRot());record.put("observer_pitch_at_cast",observer.getXRot());
+        record.put("native_charge_ticks",beam.chargeTicks());
+        record.put("native_decision_interval",originalSettings.decisionIntervalTicks());
+        record.put("native_decision_tick_at_cast",MonsterIntelligenceRuntime.lastDecisionTick(observer));
         serverEvidence = Map.copyOf(record);
     }
 
@@ -223,6 +234,24 @@ public final class NativeIntelligenceClientProbe {
                 var chosen = decision.orElseThrow();
                 long decidedAt = MonsterIntelligenceRuntime.lastDecisionTick(observer);
                 require(decidedAt >= 0 && decidedAt <= lastSample, "The observed native decision must have its actual server timestamp");
+                if(decidedAt>=castAt&&decidedAt!=sampledDecisionTick&&cueDecisionSamples.size()<8){
+                    sampledDecisionTick=decidedAt;
+                    var sample=new LinkedHashMap<String,Object>();
+                    sample.put("sample_tick",lastSample);sample.put("decision_tick",decidedAt);
+                    sample.put("action",chosen.action().name());sample.put("reason",chosen.reason());
+                    sample.put("observer_position",point(observer.position()));sample.put("observer_head_yaw",observer.getYHeadRot());
+                    sample.put("observer_pitch",observer.getXRot());sample.put("on_ground",observer.onGround());
+                    sample.put("can_see_caster",MonsterIntelligenceRuntime.canSee(observer,player));
+                    sample.put("native_movement",MonsterIntelligenceRuntime.movementDiagnostics(observer));
+                    var visual=player.serverLevel().getEntity(constructId);
+                    sample.put("construct_loaded",visual!=null);
+                    if(visual!=null){sample.put("construct_position",point(visual.position()));
+                        sample.put("can_see_construct",MonsterIntelligenceRuntime.canSee(observer,visual));}
+                    var mind=MonsterIntelligenceRuntime.mind(observer);
+                    sample.put("observed_original_cue_facts",mind.isEmpty()?0:mind.orElseThrow()
+                        .observationsForSharing(lastSample,originalSettings).stream().filter(f->f.cue().equals(ABILITY)&&f.observedTick()>=castAt).count());
+                    cueDecisionSamples.add(Map.copyOf(sample));
+                }
                 String key = chosen.action() + "/" + chosen.reason() + "/" + chosen.targetId();
                 if (!key.equals(lastDecision) && decisions.size() < 16) {
                     decisions.add(Map.of("game_tick", decidedAt, "sample_game_tick", lastSample,
@@ -269,6 +298,7 @@ public final class NativeIntelligenceClientProbe {
         } finally {
             var record = new LinkedHashMap<>(serverEvidence);
             record.put("decision_history", List.copyOf(decisions));
+            record.put("native_cue_decision_samples",List.copyOf(cueDecisionSamples));
             serverEvidence = Map.copyOf(record);
         }
     }

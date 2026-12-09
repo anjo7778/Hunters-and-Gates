@@ -2,6 +2,7 @@ package com.huntersandgates.society;
 import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 
 import com.huntersandgates.monarch.MonarchAuthorityProof;
+import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.platform.HumanPotential;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;

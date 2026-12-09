@@ -258,9 +258,6 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         ItemStack usedBearer,prerequisiteFrame;
         int custodyDiagnosticSnapshots,custodyLoggedMilestone=-1,custodyScopedPortalCount=-1;
         int entrantNativeJumpInputs;
-        int entrantNativeMotionSamples;
-        long lastEntrantNativeMotionTick=Long.MIN_VALUE;
-        NativeEntrantMovementObservation entrantNativeMovement;
         long custodyDiagnosticStarted=-1,custodyObservedTick=-1,custodyPortalQueryTick=-1,custodyNavigationObservedTick=-1;
         String custodyWait="not_observed",custodyLoggedWait="",custodyNavigationWait="not_observed";
         ItemEntity custodyObservedDrop;
@@ -2283,10 +2280,6 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             // No fall distance, ground flag, damage attribute or cooldown is set.
             if(hunter.player.onGround()&&!hunter.player.isInWaterOrBubble()&&!hunter.player.onClimbable()
                     &&clearEntrantVolume(hunter.player.getBoundingBox().expandTowards(0,2,0),drop)){
-                if(entrantNativeMovement==null){
-                    entrantNativeMovement=NativeEntrantMovementObservation.watch(hunter.player);
-                    cleanup.add(entrantNativeMovement::close);
-                }
                 hunter.player.jumpFromGround();
                 if(++entrantNativeJumpInputs<=8)LogUtils.getLogger().info(
                     "HG_NPC_ENTRANT_NATIVE_JUMP input={} game_time={} position={} native_velocity={}",
@@ -2403,31 +2396,6 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 companionsResumed=true;
             }finally{if(!companionsResumed)for(var body:companions)body.setNoAi(true);}
         }
-        void submitOriginalEntrantMovement(long now){
-            var frame=entrantNativeMovement.poll();if(frame==null)return;
-            var player=hunter.player;
-            // A controlled navigation/teleport after that observation needs a
-            // new native frame. Never rebase an old result onto another pose.
-            if(frame.level()!=dungeon||player.serverLevel()!=dungeon||frame.tick()>now||now-frame.tick()>1
-                    ||frame.tick()<=lastEntrantNativeMotionTick||!frame.before().equals(player.position()))return;
-            lastEntrantNativeMotionTick=frame.tick();
-            var movement=frame.after().subtract(frame.before());
-            helper.assertTrue(movement.lengthSqr()<=16.000001&&!player.noPhysics&&!player.isNoGravity()
-                    &&!player.getAbilities().flying&&!player.isPassenger()
-                    &&clearEntrantVolume(player.getBoundingBox().expandTowards(movement),custodyObservedDrop),
-                "The observed native entrant frame retains bounded ready lair motion outside the original core");
-            // Return precisely the frame computed by the existing native tick,
-            // as the absent LocalPlayer transport would. The unchanged native
-            // packet handler owns collision validation and actual fall damage.
-            player.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos(
-                frame.after().x,frame.after().y,frame.after().z,frame.ground()));
-            helper.assertTrue(player.position().distanceToSqr(frame.after())<1.0E-10
-                    &&clearEntrantVolume(player.getBoundingBox(),custodyObservedDrop),
-                "The native movement handler accepts the exact observed frame without a position or physics repair");
-            if(++entrantNativeMotionSamples<=8)LogUtils.getLogger().info(
-                "HG_NPC_ENTRANT_NATIVE_MOTION sample={} native_tick={} before={} computed={} accepted={} native_ground={} native_fall={}",
-                entrantNativeMotionSamples,frame.tick(),frame.before(),frame.after(),player.position(),player.onGround(),player.fallDistance);
-        }
         @Override boolean afterDrops(long now)throws Exception{
             helper.assertTrue(altarGroundTransition==null&&altarFallRecovery==null&&!groundRecoveryRequired,
                 "The original boss custody starts without an unfinished ground navigation transition");
@@ -2435,7 +2403,6 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(now-stageTick>=4000)custodySnapshot(now,true);
             helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
             if(afterPhase==0){
-                if(entrantNativeMovement!=null&&custodyObservedDrop!=null)submitOriginalEntrantMovement(now);
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
                 var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)
                     ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();

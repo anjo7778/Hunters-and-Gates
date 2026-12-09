@@ -17,8 +17,7 @@
     "JudgmentDamageObservationMixin",
     "NpcNativeAbilitySpawnObservationMixin",
     "NativeWeaponFundsMarketObservationMixin",
-    "NativeEncounterRollbackSpawnObservationMixin",
-    "NativeEntrantMovementObservationMixin"
+    "NativeEncounterRollbackSpawnObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

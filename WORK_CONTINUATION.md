@@ -36,6 +36,8 @@ The second original unfiltered preserved-wallet native run completed all 1,478 c
 
 Outstanding implementation includes regional freight/resource replenishment, wider municipal service coverage and storage-loss recovery, population-driven expansion beyond the existing reserved pilots, larger material-backed disaster reconstruction journeys, and full normal-generated retail/delivery/rendered acceptance. Preserve original failed evidence. Do not merge, release, activate the pack, or claim Citylife finished while any accepted scope remains open.
 
+An explicit isolated `cityFoodSupplyProof` continuation now observes normally generated original Food workers after commissioning, waits for the ordinary automatic enrollment owner, and requires two observed native delivery/return journeys and matching independent Food/Society primary receipts. It supplies no stock, money, actors, bindings, extra simulation ticks or arrival claims. The original twenty-minute construction cap, local 24-block courier limit and native movement remain. Its native/provider/client sources compile; nine focused Python reader controls passed, including duplicate/foreign courier, missing motion, forged source/receiver and rolled-back reopen evidence. Actual fresh-world and process-reopen runs are still required; the earlier generation-only runs do not qualify automatic generated deliveries.
+
 ---
 
 # Unified gameplay and system integration — December 7, 2026

@@ -38,6 +38,7 @@ public final class CityConstructionNativeProbe {
     private static NativeConstructionTrafficTrial trafficTrial;private static boolean trafficCompleted;
     private static NativeDevelopmentReservationTrial developmentTrial;
     private static NativeFoodDistrictTrial foodTrial;
+    private static NativeGeneratedFoodSupplyTrial foodSupplyTrial;
     private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
     private static long began;private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
@@ -99,9 +100,14 @@ public final class CityConstructionNativeProbe {
             if(REOPEN)require(previous.has("development_reservation")&&previous.get("development_reservation").isJsonObject(),
                     "Native shop reopen requires its original physical observation");
             developmentTrial=new NativeDevelopmentReservationTrial(level,REOPEN?previous.getAsJsonObject("development_reservation"):null);
+            if(Boolean.getBoolean("huntersgates.cityFoodSupplyProof"))require(!facilities.foodDistricts().isEmpty(),"Generated supply proof requires normally planned Food districts");
             if(!facilities.foodDistricts().isEmpty()){
                 if(REOPEN)require(previous.has("food_district")&&previous.get("food_district").isJsonObject(),"Generated Food reopen requires its original physical observation");
                 foodTrial=new NativeFoodDistrictTrial(level,REOPEN?previous.getAsJsonObject("food_district"):null);
+                if(Boolean.getBoolean("huntersgates.cityFoodSupplyProof")){
+                    if(REOPEN)require(previous.has("food_supply")&&previous.get("food_supply").isJsonObject(),"Generated supply reopen requires its original delivery observation");
+                    foodSupplyTrial=new NativeGeneratedFoodSupplyTrial(level,REOPEN?previous.getAsJsonObject("food_supply"):null);
+                }
             }
             if(NativeTellusTerrainPair.ENABLED)terrainPair=NativeTellusTerrainPair.begin(level,roadSample,REOPEN?previous:null);
             started=true;
@@ -141,6 +147,7 @@ public final class CityConstructionNativeProbe {
             require(firstHospitalHash.equals(physical),"A late native callback changed the original hospital blocks");
             if(!developmentTrial.tick())return;
             if(foodTrial!=null&&!foodTrial.tick())return;
+            if(foodSupplyTrial!=null&&!foodSupplyTrial.tick())return;
             if(terrainPair!=null){
                 if(!terrainPair.ready())return;
                 // Re-observe the original actual asphalt and hospital after the native deferred jobs.
@@ -198,6 +205,7 @@ public final class CityConstructionNativeProbe {
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
         data.put("development_reservation",developmentTrial==null?Map.of():developmentTrial.record());
         data.put("food_district",foodTrial==null?Map.of():foodTrial.record());
+        if(foodSupplyTrial!=null)data.put("food_supply",foodSupplyTrial.record());
         data.put("traffic_corners",NativeConstructionTrafficTrial.CORNERS);
         if(!trafficFailure.isEmpty())data.put("traffic_failure_diagnostics",trafficFailure);
         data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));

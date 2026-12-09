@@ -801,6 +801,9 @@ neoForge {
             if (cityDevelopmentCompatibilityProof) systemProperty 'huntersgates.cityDevelopmentCompatibilityComponents', layout.buildDirectory.file(gameTestDirectoryName + '/gametest-results.xml').get().asFile.absolutePath
             systemProperty 'huntersgates.cityConstructionNative', cityConstructionProof.toString()
             systemProperty 'huntersgates.cityConstructionReopen', cityConstructionReopen.toString()
+            def foodSupplyProof = providers.gradleProperty('cityFoodSupplyProof').getOrElse('false').toBoolean()
+            if (foodSupplyProof && !cityConstructionProof) throw new GradleException('Generated Food supply requires the explicit full construction native proof.')
+            systemProperty 'huntersgates.cityFoodSupplyProof', foodSupplyProof.toString()
             def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
             if (deferredProof && !cityConstructionProof) throw new GradleException('Native deferred terrain proof requires explicit isolated full construction proof.')
             systemProperty 'huntersgates.cityTellusDeferredProof', deferredProof.toString()

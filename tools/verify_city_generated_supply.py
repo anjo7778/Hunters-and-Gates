@@ -1,0 +1,118 @@
+"""Check generated automatic local supply in addition to original Food generation.
+
+Requires actual stopped native owner bytes. Regional freight and natural
+customer purchases have separate acceptance requirements.
+"""
+from pathlib import Path
+from uuid import UUID
+import argparse
+import json
+import math
+from verify_city_food_generation import verify as generation, observation as district_observation, require
+from verify_native_parking_commission import read_nbt, tag, parse_json
+
+GOODS = {'minecraft:bread': 'BREAD', 'minecraft:apple': 'APPLE',
+         'minecraft:baked_potato': 'BAKED_POTATO', 'minecraft:cooked_beef': 'COOKED_BEEF'}
+
+
+def manifest(value, supplier, retail):
+    require(type(value) is dict and set(value) == {'sequence', 'source', 'destination', 'commodity', 'quantity', 'payment', 'position'},
+            'Missing exact original generated shipment manifest')
+    require(value['source'] == supplier and value['destination'] == retail and value['commodity'] in GOODS,
+            'Generated shipment changed original source, destination or food identity')
+    require(type(value['sequence']) is int and value['sequence'] > 0 and type(value['quantity']) is int
+            and 1 <= value['quantity'] <= 8 and type(value['payment']) is int
+            and 1 <= value['payment'] <= 100000 * value['quantity'], 'Invalid finite shipment amount or sequence')
+    p = value['position']
+    require(type(p) is dict and set(p) == {'dimension', 'x', 'y', 'z'} and p['dimension'] == 'minecraft:overworld'
+            and all(type(p[k]) is int for k in ('x', 'y', 'z'))
+            and abs(p['x']) <= 2000000 and abs(p['z']) <= 2000000 and -64 <= p['y'] <= 319,
+            'Generated shipment lacks its actual native destination')
+    return value
+
+
+def observation(data, district, reopen=False, original=None):
+    row = data.get('food_supply')
+    require(type(row) is dict and set(row) == {'schema', 'scope', 'retail', 'supplier', 'ordinary_ticks', 'reopen', 'last_paid', 'journeys'}
+            and type(row['schema']) is int and row['schema'] == 1 and row['reopen'] is reopen
+            and type(row['ordinary_ticks']) is int and 1 <= row['ordinary_ticks'] <= 6000,
+            'Missing bounded normally generated automatic supply observation')
+    require(row['retail'] == district['retail'] and type(row['scope']) is str and row['scope'], 'Supply belongs to another original shop')
+    sources = [p for p in district['premises'] if p['id'] == row['supplier'] and p['kind'] in ('WAREHOUSE', 'AGRICULTURAL_CENTER')]
+    require(len(sources) == 1, 'Supply was not bound to its original generated source')
+    workers = set(sources[0]['workers'])
+    manifest(row['last_paid'], row['supplier'], row['retail'])
+    journeys = row['journeys']
+    require(type(journeys) is list and len(journeys) <= 32, 'Unbounded generated journey inventory')
+    if reopen:
+        require(not journeys and original is not None, 'Reopen requires original fresh observations, not replacement journeys')
+        first = observation(original, district_observation(original))
+        require(first['retail'] == row['retail'] and first['supplier'] == row['supplier']
+                and row['last_paid']['sequence'] >= first['last_paid']['sequence'], 'Reopen changed or rolled back the original binding or paid sequence')
+        return row
+    sequences = set()
+    completed = 0
+    for j in journeys:
+        require(type(j) is dict and set(j) == {'manifest', 'driver', 'samples', 'walked', 'largest_step', 'arrived', 'paid', 'returned'},
+                'Missing native generated courier observation')
+        m = manifest(j['manifest'], row['supplier'], row['retail'])
+        require(m['sequence'] not in sequences and m['position'] == row['last_paid']['position'], 'Duplicate or remapped generated shipment')
+        sequences.add(m['sequence'])
+        require(type(j['driver']) is str and str(UUID(j['driver'])) == j['driver'] and j['driver'] in workers,
+                'Generated courier is not an original source worker')
+        require(type(j['samples']) is int and 1 <= j['samples'] <= 6000
+                and all(type(j[k]) in (int, float) and math.isfinite(j[k]) and j[k] >= 0 for k in ('walked', 'largest_step'))
+                and j['largest_step'] <= 1.5 and all(type(j[k]) is bool for k in ('arrived', 'paid', 'returned')),
+                'Missing bounded continuous native courier movement')
+        require(not j['paid'] or j['arrived'] and j['walked'] > 3 and m['sequence'] <= row['last_paid']['sequence'],
+                'Generated payment precedes actual observed native arrival')
+        require(not j['returned'] or j['paid'], 'Generated return precedes payment')
+        completed += int(j['returned'])
+    require(completed >= 2 and row['last_paid']['sequence'] in sequences, 'Two actual generated deliveries and returns are required')
+    return row
+
+
+def saved_owners(world, row):
+    food = tag(read_nbt(world / 'data/huntersgates_food_economy.dat', limit=8 * 1024 * 1024), 'data', 10)
+    require(tag(food, 'automatic_city_supply', 1) == 1 and tag(food, 'city_supply_activated', 1) == 1,
+            'Original automatic binding policy was not durably saved')
+    economy = parse_json(tag(food, 'economy', 7).decode('utf-8'))
+    paid = row['last_paid']
+    require(economy.get('citySupplyAcknowledgements', {}).get(row['retail']) == paid
+            and economy.get('deliveryCount', 0) >= 2 and economy.get('shipmentSequence', 0) >= paid['sequence']
+            and f"shipment:{paid['sequence']}" not in economy.get('shipments', {}), 'Original Food primary lacks the exact retired paid receipt')
+    native = tag(read_nbt(world / 'data/hunter_society.dat'), 'data', 10)
+    require(tag(native, 'worldAgeInitialized', 1) == 1, 'Original native Society bootstrap did not complete')
+    services = tag(native, 'huntersgates_society_services', 10)
+    city = parse_json(tag(services, 'citylife', 7).decode('utf-8'))
+    businesses = [b for b in city['businesses'] if b['facility'] == row['retail']]
+    expected = dict(shipmentSequence=paid['sequence'], source=paid['source'], destination=paid['destination'],
+                    good=GOODS[paid['commodity']], quantity=paid['quantity'], payment=paid['payment'])
+    require(len(businesses) == 1 and businesses[0].get('finiteFoodSupplier') == row['supplier']
+            and businesses[0].get('lastFoodIntake') == expected, 'Original Society primary differs from its finite binding or paid receipt')
+
+
+def verify(result, world, source, reopen=False, original=None):
+    district = generation(result, world, source, reopen, original)
+    data = json.loads(result.read_bytes())
+    first = json.loads(original.read_bytes()) if original else None
+    row = observation(data, district, reopen, first)
+    require('hunter_society.dat' in data['saved_owner_sha256'], 'Stopped proof omits original Society primary bytes')
+    saved_owners(world, row)
+    return row
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('result', type=Path)
+    p.add_argument('--world', type=Path, required=True)
+    p.add_argument('--source', required=True)
+    p.add_argument('--reopen', action='store_true')
+    p.add_argument('--original', type=Path)
+    args = p.parse_args()
+    row = verify(args.result, args.world, args.source, args.reopen, args.original)
+    print('Verified generated automatic local Food supply:', row['retail'])
+
+
+if __name__ == '__main__':
+    main()

@@ -236,6 +236,8 @@ public final class MonarchSoloTrials {
         var victim=event.getEntity();if(!(victim.level() instanceof ServerLevel level)||!level.dimension().equals(DIMENSION))return;
         var source=event.getSource().getEntity();
         for(var run:List.copyOf(runs(level.getServer()).values()))if(run.mobs.contains(victim.getUUID())){
+            if(source==null&&event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MAGIC)
+                    &&PowerRuntime.ownsLiveStatus(run.actor,victim,net.minecraft.world.effect.MobEffects.POISON))return;
             if(source!=run.actor&&!PowerRuntime.liveOwnedSummons(run.actor).contains(source)){event.setCanceled(true);finish(run,false);}return;
         }
     }

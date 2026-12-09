@@ -1,0 +1,62 @@
+package com.huntersandgates.monarch;
+
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.progression.MasteryEvidence.Kind;
+import java.util.*;
+import org.junit.jupiter.api.Test;
+import static com.huntersandgates.policy.AuthorityLedger.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Synthetic journals validate rejection rules; these are not native earning evidence. */
+class MonarchSoloProofTest {
+    private static Attempt copy(Attempt a,Map<UUID,Fact> facts){return new Attempt(a.id(),a.holder(),a.monarch(),a.stage(),a.fragment(),a.startedAt(),facts,a.status(),a.endedAt(),a.qualifyingFacts(),a.consumedBy());}
+    private static Attempt complete(String identity,Stage stage,PowerHolder holder){
+        var attempt=UUID.randomUUID();var instance=UUID.randomUUID();var body=holder.npc()?UUID.randomUUID():holder.id();
+        var facts=new LinkedHashMap<UUID,Fact>();
+        facts.put(attempt,new Fact(attempt,MonarchAuthorityProof.soloHeader(identity,stage),instance,body,null,100));
+        var original=new Attempt(attempt,holder,identity,stage,UUID.randomUUID(),100,facts,AttemptStatus.ACTIVE,-1,Set.of(),null);
+        var prior=new ArrayList<Fact>();long tick=110;
+        for(var goal:MonarchAuthorityProof.soloGoals(identity,stage)){
+            UUID target=goal.kinds().contains(Kind.REPAIR)||goal.kinds().contains(Kind.HEAL)?body:
+                    goal.targetReference()>=0&&goal.sameTarget()?prior.get(goal.targetReference()).target():UUID.randomUUID();
+            UUID cast=goal.incoming()?null:goal.castReference()>=0&&goal.sameCast()?prior.get(goal.castReference()).nativeCast():UUID.randomUUID();
+            var current=copy(original,facts);
+            assertTrue(MonarchAuthorityProof.matches(current,goal,target,cast,goal.ability(),goal.kinds().iterator().next(),goal.minimum(),tick,goal.incoming()));
+            if(cast!=null)facts.putIfAbsent(MonarchAuthorityProof.paymentEvent(cast),new Fact(MonarchAuthorityProof.paymentEvent(cast),MonarchAuthorityProof.paymentObjective(holder,goal.ability()),instance,body,cast,tick-1));
+            var fact=new Fact(UUID.randomUUID(),MonarchAuthorityProof.objective(identity,stage,goal),instance,target,cast,tick);
+            facts.put(fact.event(),fact);prior.add(fact);tick+=10;
+        }
+        facts.put(MonarchAuthorityProof.terminalEvent(holder,instance),new Fact(MonarchAuthorityProof.terminalEvent(holder,instance),MonarchAuthorityProof.terminal(identity,stage),instance,UUID.randomUUID(),null,tick+10));
+        return copy(original,facts);
+    }
+    @Test void allNinePersonalProtocolsRequireOwnedPaymentsAndRejectAnotherInstanceOrBody(){
+        for(String identity:MonarchAuthorityProof.IDENTITIES)for(var holder:List.of(PowerHolder.player(UUID.randomUUID()),PowerHolder.nativeHunter(UUID.randomUUID())))
+            for(Stage stage:List.of(Stage.PARTIAL,Stage.COMPLETE)){
+                if(!MonarchAuthorityProof.supported(holder,identity))continue;
+                var attempt=complete(identity,stage,holder);assertFalse(MonarchAuthorityProof.qualifyingFacts(attempt).isEmpty());
+                var payment=attempt.facts().values().stream().filter(f->f.objective().startsWith("authority_payment/")).findFirst();
+                // Payment prefixes are owned by the protocol, not caller-supplied receipt strings.
+                var paid=attempt.facts().values().stream().filter(f->f.nativeCast()!=null&&f.event().equals(MonarchAuthorityProof.paymentEvent(f.nativeCast()))).findFirst().orElseThrow();
+                var missing=new LinkedHashMap<>(attempt.facts());missing.remove(paid.event());
+                assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(attempt,missing)).isEmpty(),identity+" unpaid");
+                var stolen=new LinkedHashMap<>(attempt.facts());stolen.put(paid.event(),new Fact(paid.event(),paid.objective(),paid.encounter(),UUID.randomUUID(),paid.nativeCast(),paid.tick()));
+                assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(attempt,stolen)).isEmpty(),identity+" foreign payer");
+                var moved=new LinkedHashMap<>(attempt.facts());moved.put(paid.event(),new Fact(paid.event(),paid.objective(),UUID.randomUUID(),paid.target(),paid.nativeCast(),paid.tick()));
+                assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(attempt,moved)).isEmpty(),identity+" foreign instance");
+            }
+    }
+    @Test void personalGoalsNeverRequireAnotherPatientAndDoNotRelabelPartyObjectives(){
+        for(String identity:MonarchAuthorityProof.IDENTITIES)for(Stage stage:List.of(Stage.PARTIAL,Stage.COMPLETE))
+            assertTrue(MonarchAuthorityProof.soloGoals(identity,stage).stream().noneMatch(MonarchAuthorityProof.Goal::otherPatient));
+        assertEquals("rampart_endures_alone",MonarchAuthorityProof.soloGoals("iron_body",Stage.COMPLETE).getFirst().name());
+        assertEquals(Set.of(Kind.GUARD),MonarchAuthorityProof.soloGoals("iron_body",Stage.COMPLETE).getFirst().kinds());
+        assertEquals("own_equipment_restored",MonarchAuthorityProof.soloGoals("creation",Stage.COMPLETE).get(1).name());
+        assertEquals("own_wounds_restored",MonarchAuthorityProof.soloGoals("judgment",Stage.COMPLETE).get(2).name());
+        for(String identity:List.of("iron_body","creation","judgment")){
+            var solo=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()));
+            var header=MonarchAuthorityProof.headerFact(solo);var legacy=new LinkedHashMap<>(solo.facts());
+            legacy.put(header.event(),new Fact(header.event(),MonarchAuthorityProof.header(identity,Stage.COMPLETE),header.encounter(),header.target(),null,header.tick()));
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(solo,legacy)).isEmpty(),"A solo award cannot be read as the old party protocol");
+        }
+    }
+}

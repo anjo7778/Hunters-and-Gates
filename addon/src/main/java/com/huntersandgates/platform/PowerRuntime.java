@@ -309,6 +309,12 @@ public final class PowerRuntime {
                 &&STATUSES.getOrDefault(actor,List.of()).stream().anyMatch(status->status.lease==lease&&status.effect.target==target
                     &&status.effect.owned.getEffect().equals(effect)&&statusLive(actor,status));
     }
+    /** Native status ticks have no attacker entity. The live source ledger still identifies their real owner. */
+    public static boolean ownsLiveStatus(LivingEntity actor,LivingEntity target,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect){
+        return actor!=null&&target!=null&&effect!=null&&actor.getServer()!=null&&actor.getServer().isSameThread()
+                &&STATUSES.getOrDefault(actor,List.of()).stream().anyMatch(status->status.effect.target==target
+                    &&status.effect.owned.getEffect().equals(effect)&&statusLive(actor,status));
+    }
     private static StatusRelease retireStatuses(LivingEntity actor,PowerEngine.StepLease exact){
         boolean found=false,pending=false;
         for(var status:List.copyOf(STATUSES.getOrDefault(actor,List.of())))if(exact==null||status.lease==exact){

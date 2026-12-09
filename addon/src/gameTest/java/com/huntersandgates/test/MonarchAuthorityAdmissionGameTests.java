@@ -38,7 +38,14 @@ public final class MonarchAuthorityAdmissionGameTests {
     public static void personalTrialOpensItsOwnNativeInstanceAndReturnsWithoutCompanions(GameTestHelper helper){
         try(var scene=new Scene(helper)){
             scene.transcendent();var actor=scene.fixture.player;
-            helper.getLevel().setBlock(actor.blockPosition().below(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);
+            var entry=helper.absolutePos(new net.minecraft.core.BlockPos(2,3,2));
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+                helper.getLevel().setBlock(entry.offset(dx,-1,dz),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);
+                for(int dy=0;dy<3;dy++)helper.getLevel().setBlock(entry.offset(dx,dy,dz),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+            }
+            actor.connection.teleport(entry.getX()+.5,entry.getY(),entry.getZ()+.5,0,0);
+            helper.assertTrue(!actor.isCreative()&&!actor.isSpectator(),"The entry fixture is survival after real login");
+            helper.assertTrue(helper.getLevel().noCollision(actor,actor.getBoundingBox()),"The entry fixture occupies clear supported ground");
             AuthorityFragmentFixture.issue(helper,actor,IDENTITY);MonarchAuthorityTrials.attune(actor);
             var home=actor.position();var level=actor.serverLevel();
             String message=MonarchAuthorityTrials.begin(actor,Stage.PARTIAL);

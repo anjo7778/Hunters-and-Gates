@@ -219,7 +219,12 @@ public final class FoodWorldActors {
         if (source == null) source = plan.sites().stream().min(Comparator.comparingDouble(s -> s.entrance().distSqr(current))).orElseThrow();
         FoodDistrictPlan.Site target = plan.siteAt(destination);
         if (target == null) target = plan.sites().stream().min(Comparator.comparingDouble(s -> s.entrance().distSqr(destination))).orElseThrow();
-        if (source.id().equals(target.id()) && source.contains(current)) return List.of(destination.immutable());
+        // Native entrances sit one block outside the site bounds. A worker
+        // at its own doorway can enter through ordinary navigation; sending
+        // it to the district's far service corridor first adds a whole circuit
+        // before every initial work/pickup approach. Farther outside bodies
+        // still use the existing cross-district corridor itinerary.
+        if (source.id().equals(target.id()) && (source.contains(current)||source.entrance().distSqr(current)<=4)) return List.of(destination.immutable());
         var corners = new ArrayList<BlockPos>();
         corners.add(source.entrance());
         corners.add(source.floorOrigin().offset(8, 1, -2));

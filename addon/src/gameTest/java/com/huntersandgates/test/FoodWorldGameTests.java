@@ -482,6 +482,36 @@ public final class FoodWorldGameTests {
         });
     }
 
+    @GameTest(template="food_street",timeoutTicks=600)
+    public static void foodWorkerAtOwnEntranceUsesNativeDoorWithoutDistrictCircuit(GameTestHelper helper){
+        var level=helper.getLevel();
+        var plan=FoodDistrictPlan.plan(helper.absolutePos(new BlockPos(5,8,6)),List.of(
+                new FoodDistrictPlan.BusinessSpec("own-door-warehouse","WAREHOUSE","Door route warehouse"),
+                new FoodDistrictPlan.BusinessSpec("own-door-agriculture","AGRICULTURAL_CENTER","Door route agriculture"),
+                new FoodDistrictPlan.BusinessSpec("own-door-factory","FOOD_FACTORY","Door route factory")));
+        helper.assertTrue(FoodDistrictBuilder.preflight(level,plan).allowed(),"The declared original three-site compound is clear");place(helper,plan);
+        var site=plan.sites().getLast();var destination=site.workStation("CHEF");UUID id=UUID.randomUUID();
+        helper.assertTrue(!site.contains(site.entrance()),"The original native doorway is just outside its own site bounds");
+        var result=FoodWorldActors.ensureOnce(level,id,"Own-door chef",site.id(),"CHEF",site.entrance(),true);
+        helper.assertTrue(result.created()&&result.actor()!=null,"One declared native chef starts at the original factory entrance");
+        var actor=result.actor();var initial=actor.position();final net.minecraft.world.phys.Vec3[] previous={initial};final double[] walked={0};
+        helper.testInfo.addListener(new GameTestListener(){
+            public void testStructureLoaded(GameTestInfo t){}
+            public void testPassed(GameTestInfo t,GameTestRunner r){actor.discard();}
+            public void testFailed(GameTestInfo t,GameTestRunner r){actor.discard();}
+            public void testAddedForRerun(GameTestInfo a,GameTestInfo b,GameTestRunner r){actor.discard();}
+        });
+        helper.succeedWhen(()->{
+            double step=actor.position().distanceTo(previous[0]);walked[0]+=step;previous[0]=actor.position();
+            helper.assertTrue(level.getEntity(id)==actor&&actor.isAlive()&&!actor.isNoAi()&&step<=1.5,
+                    "Only continuous native movement of the same ordinary chef may reach work");
+            helper.assertTrue(walked[0]<=40,"An actor outside its own doorway must not take a complete district circuit before entering: "+routeDiagnostics(actor));
+            var status=FoodWorldActors.moveAlongDistrict(level,id,plan,destination,1.4);
+            helper.assertTrue(status==FoodWorldActors.Status.ARRIVED,"The original native doorway and interior must reach the actual work station: "+routeDiagnostics(actor));
+            helper.assertTrue(actor.position().distanceToSqr(initial)>3&&walked[0]>3,"Arrival requires actual native walking through the unchanged original doorway");
+        });
+    }
+
     private static String routeDiagnostics(net.minecraft.world.entity.npc.Villager actor) {
         var data=actor.getPersistentData();var brain=actor.getBrain();var path=actor.getNavigation().getPath();
         return "position="+actor.blockPosition().toShortString()+", alive="+actor.isAlive()+", health="+actor.getHealth()

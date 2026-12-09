@@ -1731,8 +1731,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     nativeRecoveryDays++;
                 }
                 if(!profiles.stream().allMatch(p->p.isAvailableForPublicContract(now)))return false;
-                HunterPresenceManager.materializeNearPlayer(hunter.player,chosen);
-                if(chosen.presenceEntityId==null||!(home.getEntity(chosen.presenceEntityId) instanceof HunterEntity body))return false;
+                var body=originalRestPresence(chosen);
+                if(body==null)return false;
                 helper.assertTrue(HunterPresenceManager.profileFor(civic.data,body)==chosen&&MonarchAuthorityTrials.partialQualified(body),
                         "The actual returning canonical presence keeps its original profile and earned Partial qualification");
                 homeBody=body;
@@ -1767,17 +1767,26 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("second_failed_transit_target_restorations",failedTransitTargetRestorations);
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));completeSaved=true;return true;
         }
+        HunterEntity originalRestPresence(SocietyHunterProfile profile){
+            var original=nativeRestBodies.get(profile.hunterId);
+            if(original!=null){
+                helper.assertTrue(!original.isRemoved()&&home.getEntity(original.getUUID())==original
+                                &&original.getUUID().equals(profile.presenceEntityId)
+                                &&HunterPresenceManager.profileFor(civic.data,original)==profile,
+                        "Native recovery retains each exact canonical home body");
+                return original;
+            }
+            nativeRestFatigueBefore.putIfAbsent(profile.hunterId.toString(),profile.combatFatigue);
+            var existing=profile.presenceEntityId==null?null:home.getEntity(profile.presenceEntityId);
+            if(!(existing instanceof HunterEntity))HunterPresenceManager.materializeNearPlayer(hunter.player,profile);
+            if(profile.presenceEntityId==null||!(home.getEntity(profile.presenceEntityId) instanceof HunterEntity canonical))return null;
+            helper.assertTrue(HunterPresenceManager.profileFor(civic.data,canonical)==profile,
+                    "Only each returning original profile's actual canonical native presence may rest");
+            nativeRestBodies.put(profile.hunterId,canonical);return canonical;
+        }
         boolean restOriginalPartyBeforeSecondEntry(long now)throws Exception{
             if(nativeRestStarted<0)nativeRestStarted=now;
-            for(var profile:profiles){
-                HunterPresenceManager.materializeNearPlayer(hunter.player,profile);
-                if(profile.presenceEntityId==null||!(home.getEntity(profile.presenceEntityId) instanceof HunterEntity canonical))return false;
-                helper.assertTrue(HunterPresenceManager.profileFor(civic.data,canonical)==profile,
-                        "Only each returning original profile's actual canonical native presence may rest");
-                var original=nativeRestBodies.putIfAbsent(profile.hunterId,canonical);
-                helper.assertTrue(original==null||original==canonical,"Native recovery retains each exact canonical home body");
-                nativeRestFatigueBefore.putIfAbsent(profile.hunterId.toString(),profile.combatFatigue);
-            }
+            for(var profile:profiles)if(originalRestPresence(profile)==null)return false;
             boolean ready=true;
             for(var profile:profiles){
                 var canonical=nativeRestBodies.get(profile.hunterId);var tag=canonical.getPersistentData();

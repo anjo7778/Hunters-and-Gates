@@ -1305,7 +1305,12 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                         "Cover retains the same living original party bodies: body="+body.getStringUUID()+" reason="+body.getRemovalReason()
                                 +" alive="+body.isAlive()+" same_loaded="+(dungeon.getEntity(body.getUUID())==body));
                 body.setNoAi(coverFinalPause);
-                if(!coverFinalPause){
+                if(coverFinalPause){
+                    // Native Society combat can retain a target after vanilla
+                    // NoAI is set. Pause its actual combat intent as well;
+                    // already-paid finite effects keep their original lifetime.
+                    body.setTarget(null);body.getNavigation().stop();
+                }else{
                     var target=PowerTargets.hostiles(body,16,8,enemy->enemy!=boss).stream().findFirst().orElse(null);
                     if(target==null&&body.distanceToSqr(boss)<=16*16&&NativeSocietyPowerBridge.validTarget(body,boss)
                             &&PowerCombat.hasLoadedLineOfSight(body,boss))target=boss;

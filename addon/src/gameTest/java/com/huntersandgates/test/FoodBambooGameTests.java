@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.huntersandgates.food.FoodRuntime;
 import com.huntersandgates.food.FoodSavedData;
 import com.huntersandgates.food.compat.NativeBambooProduction;
+import com.huntersandgates.food.compat.NativeCropCatalog;
 import com.huntersandgates.food.compat.NativeFoodCatalog;
 import com.huntersandgates.food.compat.NativeRiceFarm;
 import com.huntersandgates.food.economy.FoodCatalog;
@@ -254,6 +255,9 @@ public final class FoodBambooGameTests {
     private static FoodSavedData owner(GameTestHelper helper,FoodDistrictPlan.Site site){
         var saved=new FoodSavedData();var economy=saved.economy();
         NativeFoodCatalog.apply(helper.getLevel(),economy);NativeRiceFarm.apply(helper.getLevel(),economy);NativeBambooProduction.apply(economy);
+        // Original founding also reads the server's optional crop sources. The detached
+        // owner needs their real seed/product identities before any finite seed import.
+        NativeCropCatalog.apply(helper.getLevel(),economy);
         economy.addBusiness(site.id(),FoodEconomy.BusinessKind.GREENHOUSE,site.name(),position(helper,site.counter()),1000,256,0);
         return saved;
     }

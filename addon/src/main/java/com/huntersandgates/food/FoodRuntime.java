@@ -107,7 +107,9 @@ public final class FoodRuntime {
         if(ACTIVE.containsKey(event.getServer()))FoodCollectionTeams.clear(ACTIVE.get(event.getServer()));
         ACTIVE.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
         if(ModList.get().isLoaded("hunter_society")){
-            NativeCitySupplyScheduler.clear(event.getServer());NativeRegionalFoodFreight.clear(event.getServer());
+            NativeCitySupplyScheduler.clear(event.getServer());
+            // The road adapter must not link its native vehicle types in a food-only runtime.
+            if(ModList.get().isLoaded("automobility"))NativeRegionalFoodFreight.clear(event.getServer());
         }
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
@@ -126,7 +128,8 @@ public final class FoodRuntime {
         saved.setDirty();
         if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled())
             NativeCitySupplyScheduler.advance(server,saved,now);
-        if(ModList.get().isLoaded("hunter_society"))NativeRegionalFoodFreight.advance(server,saved,now);
+        if(ModList.get().isLoaded("hunter_society")&&ModList.get().isLoaded("automobility"))
+            NativeRegionalFoodFreight.advance(server,saved,now);
         LEASES.entrySet().removeIf(entry->entry.getValue().expires()<now);
     }
     @SubscribeEvent public static void hunger(PlayerTickEvent.Pre event){

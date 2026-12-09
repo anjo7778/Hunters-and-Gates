@@ -19,6 +19,7 @@ from uuid import UUID
 import verify_modern_smoke as foundation
 import verify_native_timetable
 import verify_air_timetable
+import verify_municipal_commissioning
 from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, digest, finite_vector, integer, mapping, require
 
 MODELS = {
@@ -521,6 +522,7 @@ def verify(evidence=foundation.EVIDENCE, expected_source=None, expected_seed=24,
     evidence = Path(evidence)
     facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)
     result = json.loads(_read_file(evidence / "result.json", 64, 2_000_000), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+    facts.update(verify_municipal_commissioning.validate(result))
     journey_facts = validate_journeys(result)
     screenshots = mapping(result.get("screenshots"), "Actual passenger captures")
     for name, view in journey_facts.pop("expected_images").items():

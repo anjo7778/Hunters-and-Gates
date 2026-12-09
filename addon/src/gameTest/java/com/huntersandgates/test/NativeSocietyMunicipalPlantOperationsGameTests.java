@@ -78,11 +78,12 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         final InfrastructurePlan.Facility source,employer;
         final Set<Long> chunks,forced;
         final BarrelBlockEntity stock,filter,workshopStock;
-        CityLifeState.Civilian worker;
+        CityLifeState.Civilian worker,crossCityWorker;
         Villager body;
         TestHunters observer;
         private boolean closed;
-        PlantFixture(GameTestHelper helper)throws Exception{
+        PlantFixture(GameTestHelper helper)throws Exception{this(helper,false);}
+        PlantFixture(GameTestHelper helper,boolean crossCityEmployee)throws Exception{
             utilities=new NativeSocietyMunicipalGenerationGameTests.OperatingFixture(helper);
             level=utilities.level;state=utilities.state;source=utilities.source;
             chunks=new LinkedHashSet<>(utilities.chunks);forced=utilities.forced;
@@ -90,6 +91,14 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 employer=NativeSocietyMunicipalGenerationGameTests.OperatingFixture.facility(FacilityKind.WORKSHOP,source.cityId(),
                         source.footprint().minX(),source.footprint().minZ()+64,InfrastructurePlan.OPERATING_SUPPLIER_TEMPLATE_POLICY);
                 var all=new ArrayList<>(utilities.plan.facilities());all.add(employer);
+                InfrastructurePlan.Facility otherHome=null;
+                if(crossCityEmployee){
+                    var home=NativeSocietyMunicipalGenerationGameTests.OperatingFixture.facility(FacilityKind.HOUSE,0,
+                            source.footprint().minX()+128,source.footprint().minZ()-96,InfrastructurePlan.TEMPLATE_POLICY);
+                    otherHome=new InfrastructurePlan.Facility("f/0/0/house/1",home.site(),home.kind(),home.footprint(),
+                            home.groundY(),home.facing(),home.templateId(),home.rooms());
+                    all.add(otherHome);
+                }
                 var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);
                 constructor.setAccessible(true);plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
                 // The shared base has not run gameplay. Complete this fresh
@@ -105,10 +114,12 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                         }
                 }
                 state.registerFacility(employer.id(),employer.kind().name(),employer.countryId(),employer.cityId(),employer.address());
+                if(otherHome!=null)state.registerFacility(otherHome.id(),otherHome.kind().name(),otherHome.countryId(),otherHome.cityId(),otherHome.address());
                 utilities.original.active.put(level,saved);
                 // Keep original workroom walls, equipment and obstacles. The
                 // authored ground floor is enough for this local walking test.
-                for(var facility:List.of(source,employer)){
+                var furnished=new ArrayList<>(List.of(source,employer));if(otherHome!=null)furnished.add(otherHome);
+                for(var facility:furnished){
                     var box=facility.footprint();
                     for(int y=facility.groundY();y<=facility.groundY()+4;y++)
                         for(int x=box.minX();x<=box.maxX();x++)for(int z=box.minZ();z<=box.maxZ();z++){
@@ -122,6 +133,14 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 // Select this declared component employee synchronously before
                 // ordinary staffing runs during native chunk readiness.
                 employ();
+                if(otherHome!=null){
+                    String homeId=otherHome.id();
+                    crossCityWorker=state.civilians().stream().filter(c->c.home().equals(homeId)
+                            &&c.job()!=CityLifeState.Job.STUDENT&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                    if(!state.employ(crossCityWorker.id(),employer.id()))throw new IllegalStateException("Original cross-city workshop employment failed");
+                    field(crossCityWorker,"location",source.id());field(crossCityWorker,"routine",CityLifeState.Routine.WORKING);
+                    field(crossCityWorker,"lastRoutineSlot",level.getGameTime()/6_000);
+                }
             }catch(Exception|Error failure){close();throw failure;}
         }
         private BarrelBlockEntity barrel(BlockPos pos){
@@ -268,7 +287,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
     }
     private static final class Guards {
         final GameTestHelper h;final PlantFixture f;int stage;long treasury,total;
-        Guards(GameTestHelper h)throws Exception{this.h=h;f=new PlantFixture(h);}
+        Guards(GameTestHelper h)throws Exception{this.h=h;f=new PlantFixture(h,true);}
         void start(){NativeFixtureReadiness.run(h,"plant_owner_capacity_guards",()->NativeFixtureReadiness.ready(f.level,f.chunks,81),80,
                 ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},f::close,
                 ()->"stage="+stage+"/routine="+f.worker.routine()+"/location="+f.worker.location()+"/destination="+f.worker.destination()
@@ -279,6 +298,34 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 for(var cell:MunicipalPlantFixtures.cells(f.source))if(cell.bit()>0&&cell.block()==Blocks.IRON_BLOCK)
                     f.level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
                 treasury=f.state.publicBalance(0);total=f.state.totalGold();var p=f.state.property(f.source.id());var owner=p.owner();
+                var remote=f.crossCityWorker;var company=f.state.business(f.employer.id());
+                h.assertTrue(remote.trip()==null&&f.level.getEntity(remote.id())==null,
+                        "Fresh cross-city duty cannot replace an existing native body or travel owner");
+                // Native readiness may cross a schedule boundary. Declare this
+                // bodyless component duty here, just as for the local worker.
+                field(remote,"location",f.source.id());field(remote,"destination","");field(remote,"routine",CityLifeState.Routine.WORKING);
+                field(remote,"lastRoutineSlot",f.level.getGameTime()/6_000);
+                h.assertTrue(remote.country()==f.source.countryId()&&remote.city()!=f.source.cityId()
+                                &&remote.job()==CityLifeState.Job.ENGINEER&&company.employees().contains(remote.id())
+                                &&remote.workplace().equals(f.employer.id())&&remote.health()>=16
+                                &&remote.routine()==CityLifeState.Routine.WORKING&&remote.location().equals(f.source.id())
+                                &&remote.trip()==null&&remote.destination().isEmpty()&&routineSlot(remote)==f.level.getGameTime()/6_000,
+                        "The legitimate other-city employee is otherwise ready for a current original plant duty");
+                long remoteGold=remote.gold(),companyCash=company.cash(),sales=company.totalSales(),wages=company.totalWages();
+                // Isolate this legitimate employee while the existing local
+                // employee is ineligible; their native clocks remain intact.
+                var routine=f.worker.routine();field(f.worker,"routine",CityLifeState.Routine.HOME);f.advance();
+                h.assertTrue(f.job()==null&&!MunicipalPlantOperations.duty(f.level,f.state,remote)
+                                &&count(f.stock,Items.OAK_LOG)==12&&f.state.publicBalance(0)==treasury
+                                &&remote.gold()==remoteGold&&company.cash()==companyCash
+                                &&company.totalSales()==sales&&company.totalWages()==wages&&f.state.totalGold()==total,
+                        "Cross-city employment cannot create unsavable plant custody, withdraw native stock or receive a plant payment");
+                var crossCitySaved=CityLifeCodec.decode(CityLifeCodec.encode(f.state));
+                h.assertTrue(PlantFixture.jobs(crossCitySaved).isEmpty()
+                                &&crossCitySaved.civilian(remote.id()).workplace().equals(f.employer.id())
+                                &&crossCitySaved.civilian(remote.id()).city()==remote.city(),
+                        "Ordinary cross-city employment remains saveable without a foreign-city plant assignment");
+                field(f.worker,"routine",routine);
                 var clean=f.stock.saveWithoutMetadata(f.level.registryAccess());var named=clean.copy();
                 named.putString("CustomName","{\"text\":\"Player-labelled stock\"}");f.stock.loadWithComponents(named,f.level.registryAccess());f.advance();
                 h.assertTrue(f.job()==null,"A named native stock container is not municipal operating inventory");

@@ -159,7 +159,10 @@ public final class MunicipalPlantOperations {
                 &&InfrastructureServer.isReady(level,company.facility);
     }
     private static boolean eligible(CityLifeState state,Civilian worker,Business company){
+        // Ordinary employment may cross cities; saved plant custody may not.
+        var workplace=company==null?null:state.property(company.facility);
         return worker!=null&&company!=null&&state.civilian(worker.id)==worker&&state.business(company.facility)==company
+                &&workplace!=null&&worker.country==workplace.country&&worker.city==workplace.city
                 &&worker.job==CityLifeState.Job.ENGINEER&&worker.health>=16&&worker.recoveryUntil<0
                 &&company.employees.contains(worker.id)&&company.facility.equals(worker.workplace)
                 &&(worker.routine==Routine.WORKING||worker.routine==Routine.COMMUTING)

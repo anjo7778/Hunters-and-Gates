@@ -661,6 +661,12 @@ public final class MonarchAuthorityTrials {
         if(session.level.dimension().equals(MonarchSoloTrials.DIMENSION))com.mojang.logging.LogUtils.getLogger().info(
                 "Monarch solo proof retired attempt={} admission={} originalSession={} clock={} local={} start={} useful={} expedition={}",session.attempt,admission(actor,session.stage)!=null,
                 PowerCombat.isCurrentSession(actor,session.castSession),clock(actor),session.level.getGameTime(),session.startedAt,session.lastUseful,expedition(actor,session.instance,false)!=null);
+        if(session.level.dimension().equals(MonarchSoloTrials.DIMENSION)){
+            var original=DungeonInstanceSavedData.get(session.level).getInstance(session.instance);
+            com.mojang.logging.LogUtils.getLogger().info("Monarch solo original state instance={} registeredBody={} nativePresent={} nativeCompleted={} participants={} holder={} position={}",
+                    session.instance,session.level.getEntity(actor.getUUID())==actor,original.isPresent(),original.map(i->i.completed()).orElse(false),
+                    original.map(i->i.participants()).orElse(Set.of()),session.holder,actor.position());
+        }
         try {
             var server = actor.getServer(); long revision = PowerPolicyServer.revision(server); var ledger = PowerPolicyServer.authorityLedger(server);
             var attempt = ledger.attempts().get(session.attempt);

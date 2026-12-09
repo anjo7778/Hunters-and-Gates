@@ -333,7 +333,16 @@ public final class MonarchAuthorityProof {
         }
         /** A short consecutive paid objective must remain fundable after this cast. */
         public boolean allowsPreferredCast(int fatigue, int currentCost, int followUpCost) {
-            return sequenceAbilities.size()<2 || followUpCost == 0 || leavesCapacity(fatigue, currentCost, followUpCost);
+            return allowsPreferredCast(fatigue,currentCost,followUpCost,0);
+        }
+        /** A paid form's native weapon execution and its next independent
+         * payment share one pool. Testing each reserve separately can approve
+         * a form that cannot fund both actual actions. */
+        public boolean allowsPreferredCast(int fatigue,int currentCost,int followUpCost,int nativeExecutionCost){
+            if(nativeExecutionCost<0||nativeExecutionCost>100)return false;
+            if(nativeExecutionCost>0&&!leavesCapacity(fatigue,currentCost,nativeExecutionCost))return false;
+            return sequenceAbilities.size()<2||followUpCost==0
+                    ||leavesCapacity(fatigue,currentCost,followUpCost+nativeExecutionCost);
         }
         /** Advisory headroom only. Pinned ordinary movement costs at most two
          * fatigue per sixteen ticks; reactive bursts/support remain independent.

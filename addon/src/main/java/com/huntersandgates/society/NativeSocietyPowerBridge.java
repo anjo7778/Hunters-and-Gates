@@ -278,9 +278,20 @@ public final class NativeSocietyPowerBridge {
         if(skill.kind()==HunterSkillLibrary.Kind.TAUNT
                 &&(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)||healthPercent(hunter)<=50)
                 &&nativeTauntProtectsParty(hunter))return true;
-        if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(hunter))return switch(skill.kind()){
-            case DEFENSE,BUFF,TAUNT->false;default->true;
-        };
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(hunter)){
+            switch(skill.kind()){case DEFENSE,BUFF,TAUNT->{return false;}default->{}}
+            // A real weapon hit must not spend a following independent paid
+            // action's reserve. The current form is already paid, so only its
+            // actual outstanding follow-up is reserved here, never charged twice.
+            if(!com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter))return true;
+            var paidPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+            var paidForm=com.huntersandgates.monarch.MonarchAuthorityTrials.requiredManifestedHit(hunter)
+                    .map(PowerCatalog.get().abilities()::get).orElse(null);
+            var paidProfile=profile(hunter);
+            if(paidForm==null||paidProfile==null)return true;
+            int remaining=authorityFollowUpCost(hunter,paidPlan,paidProfile,paidForm);
+            return remaining==0||paidPlan.allowsNativeOffense(nativeFatigue(hunter.getPersistentData(),-1),nativeCost,remaining);
+        }
         var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
         var preferred = plan.budgetAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
         if (preferred == null || !canUseAbility(hunter, preferred)) return true;
@@ -444,9 +455,8 @@ public final class NativeSocietyPowerBridge {
         if (plan.preferredAbility().filter(ability.id()::equals).isPresent()) {
             int fatigue=nativeFatigue(hunter.getPersistentData(),-1);
             int execution=manifestationExecutionCost(hunter,currentProfile,ability);
-            return (execution==0||plan.allowsNativeOffense(fatigue,preferredCost,execution))
-                    &&plan.allowsPreferredCast(fatigue,preferredCost,followUpCost+(followUpCost>0
-                        ?MonarchAuthorityProof.NpcCastPlan.movementAllowance(preferredCost,followUpCost,globalDelay(currentProfile)):0));
+            return plan.allowsPreferredCast(fatigue,preferredCost,followUpCost+(followUpCost>0
+                    ?MonarchAuthorityProof.NpcCastPlan.movementAllowance(preferredCost,followUpCost,globalDelay(currentProfile)):0),execution);
         }
         return plan.allowsOptionalCast(ability.id(), false,
                 nativeFatigue(hunter.getPersistentData(), -1), fatigueCost(currentProfile, ability.cost()),

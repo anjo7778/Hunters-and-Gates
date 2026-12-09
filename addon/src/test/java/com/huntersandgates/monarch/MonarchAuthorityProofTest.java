@@ -17,6 +17,32 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Synthetic proof fixtures test journal validation; they do not claim to earn a native trial. */
 final class MonarchAuthorityProofTest {
+    @Test void aPaidFormFundsItsNativeHitAndNextIndependentCastTogether(){
+        var plan=new MonarchAuthorityProof.NpcCastPlan(java.util.Optional.of(MonarchTechniques.CREATION_MANIFESTATION),Set.of(),
+                Set.of(),java.util.Optional.empty(),java.util.Optional.of(MonarchTechniques.CREATION_CONSTRUCT));
+        // Each former separate check approves this state, although performing
+        // both original actions would exceed the actual hundred-point pool.
+        assertTrue(plan.allowsPreferredCast(54,21,25));
+        assertTrue(plan.allowsNativeOffense(54,21,16));
+        assertFalse(plan.allowsPreferredCast(54,21,25,16));
+        assertTrue(plan.allowsPreferredCast(38,21,25,16));
+        assertFalse(plan.allowsPreferredCast(39,21,25,16));
+        for(int fatigue=0;fatigue<=100;fatigue++)for(int execution=1;execution<=40;execution++)
+            if(plan.allowsPreferredCast(fatigue,21,25,execution))assertTrue(fatigue+21+25+execution<=100);
+        assertFalse(plan.allowsPreferredCast(0,21,21,-1));
+        assertFalse(plan.allowsPreferredCast(0,21,21,101));
+        // Once the form is paid, native skills reserve only the actual future
+        // Construct payment. A cheaper original strike remains a real option.
+        assertTrue(plan.allowsNativeOffense(73,6,21));
+        assertFalse(plan.allowsNativeOffense(73,12,21));
+    }
+    @Test void aFinalPaidFormStillFundsItsNativeHitWithoutInventingAnotherPayment(){
+        var plan=new MonarchAuthorityProof.NpcCastPlan(java.util.Optional.of(MonarchTechniques.CREATION_MANIFESTATION),Set.of(),
+                Set.of(),java.util.Optional.empty());
+        assertTrue(plan.allowsPreferredCast(63,21,0,16));
+        assertFalse(plan.allowsPreferredCast(64,21,0,16));
+        assertTrue(plan.allowsPreferredCast(79,21,0,0));
+    }
     @org.junit.jupiter.api.Test void movementHeadroomPreservesAReadyPairAfterItsNativeWait() {
         var plan=new MonarchAuthorityProof.NpcCastPlan(java.util.Optional.of("domain"),java.util.Set.of(),
                 java.util.Set.of("brood"),java.util.Optional.empty(),java.util.Optional.of("brood"));

@@ -146,6 +146,55 @@ public final class NativeSocietyDestructionRepairGameTests {
         h.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=60,batch="huntersgates_repair_idle_hunter")
+    public static void knownIdleNativeHunterDoesNotBlockClearedPaidReconstruction(GameTestHelper h){hunterObstruction(h,0);}
+    @GameTest(template="empty",timeoutTicks=60,batch="huntersgates_repair_active_hunter")
+    public static void knownCombatHunterStillBlocksClearedPaidReconstruction(GameTestHelper h){hunterObstruction(h,1);}
+    @GameTest(template="empty",timeoutTicks=60,batch="huntersgates_repair_escape_hunter")
+    public static void gateMarkedHunterStillBlocksClearedPaidReconstruction(GameTestHelper h){hunterObstruction(h,2);}
+    @GameTest(template="empty",timeoutTicks=60,batch="huntersgates_repair_unknown_hunter")
+    public static void unknownIdleHunterStillBlocksClearedPaidReconstruction(GameTestHelper h){hunterObstruction(h,3);}
+    @GameTest(template="empty",timeoutTicks=60,batch="huntersgates_repair_occupied_hunter")
+    public static void knownIdleHunterInActualRepairCellStillBlocksItsReplacement(GameTestHelper h){hunterObstruction(h,4);}
+    private static void hunterObstruction(GameTestHelper h,int mode){
+        net.solocraft.entity.HunterEntity body=null;
+        net.minecraft.world.entity.monster.Zombie opponent=null;
+        com.nexshey.huntersociety.data.SocietyHunterProfile profile=null;
+        var data=com.huntersandgates.society.SocietyServices.nativeData(h.getLevel().getServer());
+        try(var f=new Fixture(h,20,true)){
+            f.defeatSource();
+            body=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(f.level);
+            h.assertTrue(body!=null,"A declared real native Hunter supplies the observed category boundary");
+            body.setPos(Vec3.atBottomCenterOf(mode==4?f.wall:f.wall.east(8)));
+            if(mode!=3){
+                profile=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,"Repair-boundary observer","E","Fighter");
+                profile.ambition=50;profile.markIndependent();data.putHunterProfile(profile);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(profile,body,f.level.getGameTime());
+                profile.presenceEntityId=body.getUUID();
+            }
+            if(mode==2)body.getPersistentData().putUUID("hs_gate_break_id",UUID.randomUUID());
+            h.assertTrue(f.level.addFreshEntity(body)&&body.isAlive()&&body.getType().getCategory()==MobCategory.MONSTER,
+                    "The unchanged native Hunter type is genuinely in the monster category, with its declared initial pose and intent");
+            f.sponsor();f.clearGate();
+            if(mode==1){
+                opponent=EntityType.ZOMBIE.create(f.level);h.assertTrue(opponent!=null,"A declared hostile target exists outside the repair exclusion radius");
+                opponent.setPos(Vec3.atBottomCenterOf(f.wall.east(24)));f.level.getChunkAt(opponent.blockPosition());
+                h.assertTrue(f.level.addFreshEntity(opponent),"The combat target is an actual living published native monster");
+                body.setTarget(opponent);h.assertTrue(body.getTarget()==opponent,"The known Hunter genuinely retains an active hostile target at repair time");
+            }
+            f.repairs();
+            if(mode==0)h.assertTrue(f.level.getBlockState(f.wall).is(Blocks.STONE)&&PlayerGuildFunds.balance(f.hunter.player)==19,
+                    "A known idle Hunter outside the actual cell does not prevent the original funded repair after native gate clearance");
+            else h.assertTrue(f.level.getBlockState(f.wall).isAir()&&PlayerGuildFunds.balance(f.hunter.player)==20,
+                    "Combat, escape provenance, unknown identity or actual occupancy retains the original unpaid reconstruction hold");
+        }finally{
+            if(body!=null&&!body.isRemoved())body.discard();
+            if(opponent!=null&&!opponent.isRemoved())opponent.discard();
+            if(profile!=null)data.allHunterProfiles().remove(profile);
+        }
+        h.succeed();
+    }
+
     private static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final ServerLevel level;

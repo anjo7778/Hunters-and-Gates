@@ -31,6 +31,24 @@ import net.neoforged.fml.ModList;
 
 /** Read-through boundary to the existing city and incident owners. No missing record is clearance. */
 public final class DestructionCityBridge {
+    /** A native Hunter uses the monster category even while acting as an
+     * idle Society citizen. Exempt only its already-published exact identity;
+     * unknown actors, combat, escape provenance and cell collision still hold. */
+    public static boolean idleKnownHunter(Entity entity){
+        if(!(entity instanceof net.solocraft.entity.HunterEntity hunter)||!ModList.get().isLoaded("hunter_society")
+                ||!(hunter.level() instanceof ServerLevel level)||!hunter.isAlive()||hunter.isRemoved()
+                ||level.getEntity(hunter.getUUID())!=hunter||hunter.getTarget()!=null
+                ||hunter.getPersistentData().hasUUID("hs_gate_break_id"))return false;
+        return NativeHunterAccess.idle(hunter,level);
+    }
+    private static final class NativeHunterAccess {
+        static boolean idle(net.solocraft.entity.HunterEntity hunter,ServerLevel level){
+            var owner=com.huntersandgates.society.SocietyServices.publishedNativeOwner(level.getServer()).orElse(null);
+            var profile=owner==null?null:com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(owner,hunter);
+            return profile!=null&&hunter.getUUID().equals(profile.presenceEntityId)
+                    &&profile.status==com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE&&profile.isOperationallyIdle();
+        }
+    }
     public enum PropertyKind { UNAVAILABLE, OUTSIDE, PUBLIC, PRIVATE }
     public enum LegacyOwnership { ABSENT, OWNED, UNKNOWN }
     public record PropertyInfo(PropertyKind kind, String facilityId, int country, int city,

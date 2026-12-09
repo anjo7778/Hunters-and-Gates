@@ -496,7 +496,8 @@ public final class DestructionService {
             if(session.pending.stream().anyMatch(job->job.incident.equals(entry.incident()))
                     ||saved.sections().stream().anyMatch(s->s.triggered&&!s.cancelled&&s.cursor<s.volume()&&entry.incident().equals(s.incident)))continue;
             if(!level.getEntitiesOfClass(Mob.class,new AABB(pos).inflate(16),mob->mob.isAlive()
-                    &&(mob.getTarget()!=null||mob.getType().getCategory()==MobCategory.MONSTER||mob.getPersistentData().hasUUID("hs_gate_break_id"))).isEmpty())continue;
+                    &&(mob.getTarget()!=null||mob.getPersistentData().hasUUID("hs_gate_break_id")
+                        ||mob.getType().getCategory()==MobCategory.MONSTER&&!DestructionCityBridge.idleKnownHunter(mob))).isEmpty())continue;
             if(!level.getEntities((net.minecraft.world.entity.Entity)null,new AABB(pos),entity->entity instanceof LivingEntity||entity.canBeCollidedWith()).isEmpty())continue;
             BlockState original=DestructionBlockStates.decode(entry.original()).orElse(null);
             if(original==null||original.hasBlockEntity()||!original.getFluidState().isEmpty()){ledger.markConflict(entry.id(),now);continue;}

@@ -294,12 +294,16 @@ public final class RenderedModernWorldSmoke {
             check(!simulator.stations.isEmpty()&&!simulator.platforms.isEmpty()&&!simulator.routes.isEmpty()&&!simulator.depots.isEmpty()&&!simulator.sidings.isEmpty(),"Native rail registry is incomplete");
             Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put("native_stations",simulator.stations.size());updated.put("native_platforms",simulator.platforms.size());updated.put("native_routes",simulator.routes.size());updated.put("native_depots",simulator.depots.size());updated.put("native_sidings",simulator.sidings.size());serviceEvidence=Map.copyOf(updated);
         });
-        transitJourneys.appendPublicJourneys();
-        // The real fleet keeps running while the customer completes the
-        // independent owned-aircraft purchases, flights and storage. Do that
-        // required work before opening the return charter's one native wait;
-        // otherwise this entire block sits after an idle fleet cycle.
-        privateAircraftJourneys.appendJourneysAndGallery();
+        // Complete the same independent aircraft work between whole passenger
+        // journeys while the native fleets continue their original schedules.
+        // No active ticket, boarding window or piloted flight is interrupted.
+        transitJourneys.appendOutboundTrain();
+        privateAircraftJourneys.appendHangarJourneyAndGallery();
+        transitJourneys.appendReturnTrain();
+        privateAircraftJourneys.appendHelicopterJourneyAndGallery();
+        transitJourneys.appendMetroAndFlight();
+        privateAircraftJourneys.appendPlaneJourneyAndGallery();
+        privateAircraftJourneys.appendCheckpoint();
         transitJourneys.appendCharterJourney();
         serverAction("remove the disposable observer guard before the real checkpoint",observerProtection::end);
         serverAction("checkpoint the original wallet deed and native fleet",p->{

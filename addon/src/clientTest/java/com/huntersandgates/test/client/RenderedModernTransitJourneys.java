@@ -249,9 +249,10 @@ public final class RenderedModernTransitJourneys {
                 "scope","Geometry equivalence only; no native journey or movement acceptance"));
     }
 
-    public void appendPublicJourneys(){
-        append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);
-    }
+    public void appendPublicJourneys(){appendOutboundTrain();appendReturnTrain();appendMetroAndFlight();}
+    public void appendOutboundTrain(){append(train,null);}
+    public void appendReturnTrain(){append(returnTrain,train);}
+    public void appendMetroAndFlight(){append(metro,null);append(flight,null);}
     public void appendCharterJourney(){append(charter,flight);}
     public void appendFerryJourneys(){append(ferry,null);append(returnFerry,ferry);}
     public void appendReloadVerification(){

@@ -76,6 +76,7 @@ public final class CommerceState {
         public int stockCountry = -1;
         public boolean regionalBid;
         public RegionalFreightRouting.Transit freight;
+        public RoadFreight roadFreight;
         public RefiningJob refining;
         public UUID refiningFor;
         UUID workshopFor;
@@ -86,6 +87,15 @@ public final class CommerceState {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
             this.createdCycle = nonnegative(cycle); this.ownedSinceCycle=this.createdCycle;
+        }
+    }
+
+    /** The parcel is a non-owning reference to this original lot, never a
+     * second serialized item. Origin freezes a real previously reached stop. */
+    public record RoadFreight(UUID parcel,long lastAttemptTick,String origin){
+        public RoadFreight{
+            if(lastAttemptTick< -1||origin==null||origin.length()>128||origin.chars().anyMatch(c->c<32)
+                    ||parcel!=null&&(lastAttemptTick<0||origin.isBlank()))throw new IllegalArgumentException("Invalid physical freight checkpoint");
         }
     }
 
@@ -314,9 +324,14 @@ public final class CommerceState {
     public long insuranceReserve() { return insuranceReserve; }
     public int pendingActors() { return pendingHunters.size() - hunterCursor; }
     void changed() { changes = changes == Long.MAX_VALUE ? 1 : changes + 1; }
+    /** Native freight joins two domains of this same original Society owner. */
+    public void changedRegionalFreight(Lot lot){
+        if(lot==null||lots.get(lot.id)!=lot)throw new IllegalArgumentException("Foreign regional item owner");
+        changed();
+    }
 
     public CompoundTag toTag() {
-        CompoundTag root = new CompoundTag(); root.putInt("schema", 1);
+        CompoundTag root = new CompoundTag(); root.putInt("schema", lots.values().stream().anyMatch(l->l.roadFreight!=null)?2:1);
         root.putLong("insurance_reserve", insuranceReserve); root.putLong("pending_cycle", pendingCycle);
         root.putInt("hunter_cursor", hunterCursor); root.putInt("lot_cursor", lotCursor);
         root.putInt("order_cursor", orderCursor); root.putInt("contract_cursor", contractCursor);
@@ -370,6 +385,10 @@ public final class CommerceState {
             tag.putLong("accessory_selected_at",lot.accessorySelectedAt);
             tag.putLong("last_action", lot.lastActionCycle);
             tag.putInt("stock_country", lot.stockCountry); tag.putBoolean("regional_bid", lot.regionalBid);
+            if(lot.roadFreight!=null){
+                var road=new CompoundTag();road.putLong("last_attempt",lot.roadFreight.lastAttemptTick());road.putString("origin",lot.roadFreight.origin());
+                if(lot.roadFreight.parcel()!=null)road.putUUID("parcel",lot.roadFreight.parcel());tag.put("road_freight",road);
+            }
             if (lot.freight != null) {
                 var transit = lot.freight; CompoundTag freight = new CompoundTag();
                 freight.putInt("from", transit.leg().from()); freight.putInt("to", transit.leg().to());
@@ -439,7 +458,7 @@ public final class CommerceState {
 
     /** Invalid/future records must be quarantined by the enclosing native carrier. */
     public static CommerceState fromTag(CompoundTag root) {
-        if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") != 1) throw new IllegalArgumentException("Unknown commerce schema");
+        if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") < 1 || root.getInt("schema") > 2) throw new IllegalArgumentException("Unknown commerce schema");
         CommerceState state = new CommerceState();
         if(root.contains("organizations"))state.organizations=OrganizationsState.fromTag(compound(root,"organizations"));
         state.insuranceReserve = number(root, "insurance_reserve", 0, MAX_PRICE);
@@ -481,6 +500,7 @@ public final class CommerceState {
                     first,number(tag,"last",first,Long.MAX_VALUE)));
             }
         var armorSlots=new java.util.HashSet<String>();
+        var roadParcels=new java.util.HashSet<UUID>();
         var accessorySlots=new java.util.HashSet<String>();
         boolean liveUnique=false;
         for (Tag entry : list(root, "lots", MAX_LOTS)) {
@@ -539,6 +559,18 @@ public final class CommerceState {
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
             if (tag.contains("stock_country")) lot.stockCountry = integer(tag, "stock_country", -1, 31);
             if (tag.contains("regional_bid")) lot.regionalBid = flag(tag, "regional_bid");
+            if(tag.contains("road_freight")){
+                var road=compound(tag,"road_freight");
+                if(root.getInt("schema")!=2||!road.getAllKeys().equals(road.contains("parcel")
+                        ?java.util.Set.of("last_attempt","origin","parcel"):java.util.Set.of("last_attempt","origin")))
+                    throw new IllegalArgumentException("Unknown physical freight checkpoint");
+                lot.roadFreight=new RoadFreight(road.contains("parcel")?uuid(road,"parcel"):null,
+                        number(road,"last_attempt",-1,Long.MAX_VALUE),string(road,"origin",128));
+                if(lot.roadFreight.parcel()!=null&&!roadParcels.add(lot.roadFreight.parcel()))
+                    throw new IllegalArgumentException("Duplicate physical freight parcel");
+                if(lot.status!=LotStatus.IN_TRANSIT||lot.owner.kind()!=Kind.HUNTER||lot.stockCountry<0||tag.contains("freight"))
+                    throw new IllegalArgumentException("Invalid physical regional custody");
+            }
             if (tag.contains("freight")) {
                 var freight = compound(tag, "freight");
                 if (!freight.getAllKeys().equals(java.util.Set.of("from","to","days","worked","last_cycle")))
@@ -701,6 +733,8 @@ public final class CommerceState {
         WorkshopCollection.load(state,root);
         WorkshopCityFurnishing.load(state,root);
         WorkshopFuel.load(state,root);
+        if(root.getInt("schema")==2&&state.lots.values().stream().noneMatch(l->l.roadFreight!=null))
+            throw new IllegalArgumentException("Unknown empty physical commerce schema");
         return state;
     }
 

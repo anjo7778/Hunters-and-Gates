@@ -703,6 +703,36 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void physicalRegionalCargoHasStrictSingleOwnerSaveReferences(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Physical freight owner",1000);var exact=markedSword();
+            var lot=f.sellToNpc(seller,buyer,exact);
+            lot.equipped=false;lot.status=CommerceState.LotStatus.IN_TRANSIT;lot.stockCountry=0;
+            lot.roadFreight=new CommerceState.RoadFreight(null,-1,"");
+            var planned=f.state.toTag();
+            helper.assertTrue(planned.getInt("schema")==2&&planned.equals(CommerceState.fromTag(planned).toTag())
+                    &&f.state.lots().size()==1&&ItemStack.matches(exact,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                    "A planned physical shipment retains the one exact previously paid item in its original lot");
+            lot.roadFreight=new CommerceState.RoadFreight(UUID.randomUUID(),f.server.overworld().getGameTime(),"f/0/0/auction_house/0");
+            var saved=f.state.toTag();var loaded=CommerceState.fromTag(saved);
+            helper.assertTrue(saved.equals(loaded.toTag())&&lot.roadFreight.equals(loaded.lot(lot.id).roadFreight),
+                    "Exact parcel reference, original origin and retry checkpoint survive native strict NBT round-trip");
+            var controls=new ArrayList<CompoundTag>();
+            var legacy=saved.copy();legacy.putInt("schema",1);controls.add(legacy);
+            var unknown=saved.copy();unknown.getList("lots",Tag.TAG_COMPOUND).getCompound(0).getCompound("road_freight").putInt("future",1);controls.add(unknown);
+            var mistyped=saved.copy();mistyped.getList("lots",Tag.TAG_COMPOUND).getCompound(0).getCompound("road_freight").putInt("last_attempt",0);controls.add(mistyped);
+            var mixed=saved.copy();mixed.getList("lots",Tag.TAG_COMPOUND).getCompound(0).put("freight",new CompoundTag());controls.add(mixed);
+            var duplicate=saved.copy();var clone=duplicate.getList("lots",Tag.TAG_COMPOUND).getCompound(0).copy();clone.putUUID("id",UUID.randomUUID());
+            duplicate.getList("lots",Tag.TAG_COMPOUND).add(clone);controls.add(duplicate);
+            for(var invalid:controls){
+                boolean rejected=false;try{CommerceState.fromTag(invalid);}catch(IllegalArgumentException expected){rejected=true;}
+                helper.assertTrue(rejected,"Legacy schema, unknown/mistyped checkpoint, mixed time-based custody and duplicate carrier references are quarantinable");
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
     public static void malformedEscrowIsRejectedRatherThanInventingMoney(GameTestHelper helper) {
         CommerceState state=new CommerceState();CompoundTag future=state.toTag();future.putInt("schema",2);

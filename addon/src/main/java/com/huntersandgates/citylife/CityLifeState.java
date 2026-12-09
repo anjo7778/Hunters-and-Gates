@@ -412,15 +412,22 @@ public final class CityLifeState {
         ParcelRecovery recovery;
         String returnFacility;
         Integer guildCrystalRank;
+        UUID commerceLot;
         Parcel(UUID id,UUID sender,UUID recipient,String origin,String destination,String item,long cycle){
+            this(id,sender,recipient,origin,destination,item,cycle,null);
+        }
+        Parcel(UUID id,UUID sender,UUID recipient,String origin,String destination,String item,long cycle,UUID commerceLot){
             this.id=Objects.requireNonNull(id);this.sender=Objects.requireNonNull(sender);this.recipient=Objects.requireNonNull(recipient);
             this.origin=key(origin);this.destination=key(destination);if(origin.equals(destination))throw new IllegalArgumentException("Parcel must have a destination");
-            if(item==null||item.isEmpty()||item.length()>65_536)throw new IllegalArgumentException("Invalid parcel contents");this.item=item;nonnegative(cycle);openedCycle=cycle;
+            if(item==null||item.length()>65_536||item.isEmpty()!=(commerceLot!=null))throw new IllegalArgumentException("Invalid parcel contents");
+            this.item=item;this.commerceLot=commerceLot;nonnegative(cycle);openedCycle=cycle;
         }
         public UUID id(){return id;}public UUID sender(){return sender;}public UUID recipient(){return recipient;}
         public String origin(){return origin;}public String destination(){return destination;}public UUID trip(){return trip;}
         public ParcelStatus status(){return status;}public long openedCycle(){return openedCycle;}public long completedCycle(){return completedCycle;}
         public boolean guildOwned(){return guildCrystalRank!=null;}
+        public boolean commerceOwned(){return commerceLot!=null;}
+        public UUID commerceLot(){return commerceLot;}
         public Integer guildCrystalRank(){return guildCrystalRank;}
         public boolean recovering(){return recovery!=null&&status==ParcelStatus.IN_TRANSIT;}
         public ParcelRecovery recovery(){return recovery;}

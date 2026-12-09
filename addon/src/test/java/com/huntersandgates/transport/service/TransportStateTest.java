@@ -9,6 +9,17 @@ final class TransportStateTest {
     private static final Actor ACTOR=new Actor(ActorKind.CIVILIAN,UUID.fromString("00000000-0000-0000-0000-000000000001"));
     private static Route route(String id,String from,String to,long price,long duration){return new Route(id,from,to,Mode.BUS,0,100,price,duration,1,ServiceStatus.READY,"verified",List.of("cell/0/0"));}
     private static TransportState state(){var s=new TransportState();s.register(route("a","home","station",5,2));s.register(route("b","station","work",7,3));return s;}
+    @Test void regionalMarketFreightCannotAdvanceOrEarnFareFromElapsedTime(){
+        var s=new TransportState();var actor=new Actor(ActorKind.HUNTER,UUID.randomUUID());
+        var road=new Route("market/road","source","destination",Mode.FREIGHT_ROAD,0,100,7,2,1,ServiceStatus.READY,"verified",List.of("cell/0/0"));
+        s.register(road);var trip=s.book(UUID.randomUUID(),actor,Purpose.FREIGHT,List.of(road),0,UUID.randomUUID().toString());
+        long before=s.changes();
+        s.advanceOffscreen(trip.id(),10_000);
+        assertSame(trip,s.trip(trip.id()));assertEquals(before,s.changes());assertEquals(0,s.revenue(0));assertEquals(7,s.trip(trip.id()).refundable());
+        s.holdObserved(trip.id(),20_000);var held=s.trip(trip.id());
+        s.advanceOffscreen(trip.id(),30_000);
+        assertSame(held,s.trip(trip.id()));assertEquals(0,held.elapsed());assertEquals(Status.WAITING,held.status());
+    }
     @Test void domesticAndInternationalPassportPolicyAreIndependent(){
         var s=new TransportState();
         assertFalse(s.passportChecks());s.configurePassportChecks(true);assertTrue(s.passportChecks());

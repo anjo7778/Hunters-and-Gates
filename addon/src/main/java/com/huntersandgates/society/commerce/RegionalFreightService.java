@@ -2,15 +2,34 @@ package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.citylife.CityFreightService;
+import com.huntersandgates.society.SocietyServices;
 import java.util.List;
 import net.minecraft.server.MinecraftServer;
 import static com.huntersandgates.society.commerce.CommerceState.*;
 import static com.huntersandgates.society.commerce.RegionalFreightRouting.*;
 
 /** Regional custody of the existing unique auction stack. No new item or payment owner. */
-final class RegionalFreightService {
+public final class RegionalFreightService {
     record BidCheck(boolean allowed, boolean regional) {}
     private RegionalFreightService() {}
+
+    static boolean physicalPolicy(MinecraftServer server){
+        return InfrastructureServer.planFor(server.overworld()).filter(p->!p.nativePlan())
+                .flatMap(p->p.repairSupplier()).filter(f->f.municipalRegionalFreight()).isPresent();
+    }
+
+    /** Read-only check of the next lawful existing regional leg. The native
+     * shipment owner additionally authenticates the exact lot and endpoints. */
+    public static boolean roadLegAllowed(MinecraftServer server,Lot lot,int from,int to){
+        if(lot==null||lot.roadFreight==null||lot.freight!=null||lot.status!=LotStatus.IN_TRANSIT
+                ||lot.stockCountry!=from||!physicalPolicy(server))return false;
+        var countries=countries(server);int destination=residence(countries,lot.owner);
+        return valid(countries,from)&&destination>=0&&nextLeg(regions(countries),from,destination,
+                (a,b)->permits(countries,a,b)).filter(l->l.from()==from&&l.to()==to).isPresent();
+    }
 
     private static CountryState countries(MinecraftServer server) {
         var saved = CountryServer.data(server);
@@ -66,6 +85,7 @@ final class RegionalFreightService {
     static void receive(MinecraftServer server, Lot lot, boolean regional, long cycle) {
         lot.regionalBid = false;
         lot.freight = null;
+        lot.roadFreight = null;
         if (!regional) {
             lot.stockCountry = -1;
             lot.status = LotStatus.STORED;
@@ -75,10 +95,17 @@ final class RegionalFreightService {
         int destination = residence(server, lot.owner);
         lot.status = destination >= 0 && destination == lot.stockCountry ? LotStatus.STORED : LotStatus.IN_TRANSIT;
         lot.lastActionCycle = cycle;
+        if(lot.status==LotStatus.IN_TRANSIT&&physicalPolicy(server))lot.roadFreight=new RoadFreight(null,-1,"");
     }
 
     /** One observed native day per owned lot. Reroute at a stop, never teleport a partially traveled leg. */
     static void advance(MinecraftServer server, CommerceState state, Lot lot, long cycle) {
+        if(lot.status==LotStatus.IN_TRANSIT&&(lot.roadFreight!=null||physicalPolicy(server))){
+            // Never grant the abstract day clock as a fallback for a physical
+            // shipment, an unavailable native carrier, or a mixed checkpoint.
+            if(lot.roadFreight!=null)advancePhysical(server,state,lot,cycle);
+            return;
+        }
         if (lot.status != LotStatus.IN_TRANSIT || cycle <= lot.lastActionCycle) return;
         lot.lastActionCycle = cycle;
         state.changed();
@@ -112,5 +139,27 @@ final class RegionalFreightService {
                 lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
             }
         }
+    }
+
+    private static void advancePhysical(MinecraftServer server,CommerceState state,Lot lot,long cycle){
+        if(lot.roadFreight.parcel()!=null){CityFreightService.completeCommerceShipment(server,state,lot,cycle);return;}
+        if(!physicalPolicy(server)||lot.freight!=null)return;
+        long now=server.overworld().getGameTime(),previous=lot.roadFreight.lastAttemptTick();
+        if(previous>=0&&(now<previous||now-previous<200))return;
+        lot.roadFreight=new RoadFreight(null,now,lot.roadFreight.origin());state.changed();
+        var countries=countries(server);int destination=residence(countries,lot.owner);
+        if(!valid(countries,lot.stockCountry)||destination<0)return;
+        if(destination==lot.stockCountry){lot.status=LotStatus.STORED;lot.roadFreight=null;lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);state.changed();return;}
+        var leg=nextLeg(regions(countries),lot.stockCountry,destination,(a,b)->permits(countries,a,b)).orElse(null);
+        var plan=InfrastructureServer.planFor(server.overworld()).orElse(null);
+        if(leg==null||plan==null)return;
+        var source=lot.roadFreight.origin().isEmpty()?plan.facilities().stream()
+                .filter(f->f.countryId()==lot.stockCountry&&f.kind()==FacilityKind.AUCTION_HOUSE)
+                .sorted(java.util.Comparator.comparing(f->f.id())).findFirst().orElse(null):plan.facility(lot.roadFreight.origin()).orElse(null);
+        var target=plan.facilities().stream().filter(f->f.countryId()==leg.to()&&f.kind()==FacilityKind.AUCTION_HOUSE)
+                .sorted(java.util.Comparator.comparing(f->f.id())).findFirst().orElse(null);
+        var profile=SocietyServices.nativeData(server).getHunterProfile(lot.owner.id());
+        if(source==null||target==null||profile==null)return;
+        CityFreightService.dispatchCommerceLot(server,state,lot,source.id(),target.id(),Math.max(0L,profile.marketGold-100L));
     }
 }

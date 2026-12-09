@@ -2,6 +2,9 @@ package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.society.commerce.CommerceState;
+import com.huntersandgates.society.commerce.RegionalFreightService;
 import com.huntersandgates.country.CountryServer;
 import com.nexshey.huntersociety.economy.GuildTreasuryManager;
 import java.util.Comparator;
@@ -34,6 +37,82 @@ import net.minecraft.world.phys.Vec3;
 /** Exact single-stack native item escrow linked to an actual service trip; labels never stand in for cargo. */
 public final class CityFreightService {
     private CityFreightService() {}
+
+    /** The original commerce lot remains the only serialized item owner.
+     * This parcel joins the existing vehicle/recovery lifecycle by reference,
+     * with the same native Society primary owning both sides of the link. */
+    public static boolean dispatchCommerceLot(MinecraftServer server,CommerceState commerce,CommerceState.Lot lot,
+                                               String origin,String destination,long maximumFare){
+        if(server==null||!server.isSameThread()||maximumFare<0||commerce==null||lot==null)return false;
+        var services=SocietyServices.state(server);var city=services==null?null:services.cityLife();
+        if(services==null||services.commerce()!=commerce||commerce.lot(lot.id)!=lot||city.parcels.size()>=512
+                ||lot.status!=CommerceState.LotStatus.IN_TRANSIT||lot.owner.kind()!=CommerceState.Kind.HUNTER
+                ||lot.roadFreight==null||lot.roadFreight.parcel()!=null||lot.freight!=null||lot.stack.isEmpty())return false;
+        var from=InfrastructureServer.facility(server.overworld(),origin).orElse(null);
+        var to=InfrastructureServer.facility(server.overworld(),destination).orElse(null);
+        if(from==null||to==null||to.kind()!=FacilityKind.AUCTION_HOUSE||city.property(origin)==null||city.property(destination)==null
+                ||!lot.roadFreight.origin().isEmpty()&&!lot.roadFreight.origin().equals(origin)
+                ||lot.roadFreight.origin().isEmpty()&&from.kind()!=FacilityKind.AUCTION_HOUSE
+                ||!RegionalFreightService.roadLegAllowed(server,lot,from.countryId(),to.countryId())
+                ||!InfrastructureServer.isReady(server.overworld(),origin)||!InfrastructureServer.isReady(server.overworld(),destination)
+                ||ItemStack.parseOptional(server.overworld().registryAccess(),lot.stack).isEmpty())return false;
+        var profile=SocietyServices.nativeData(server).getHunterProfile(lot.owner.id());
+        if(profile==null||profile.status!=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE)return false;
+        var previous=lot.roadFreight;UUID id=UUID.randomUUID();
+        var parcel=new Parcel(id,lot.owner.id(),lot.owner.id(),origin,destination,"",CityLifeService.cycle(server),lot.id);
+        lot.roadFreight=new CommerceState.RoadFreight(id,server.overworld().getGameTime(),origin);city.parcels.put(id,parcel);
+        var booked=TransportService.requestCommerceFreight(server,lot.owner.id(),origin,destination,id,maximumFare);
+        if(!booked.ok()){city.parcels.remove(id);lot.roadFreight=previous;return false;}
+        parcel.trip=booked.tripId();commerce.changedRegionalFreight(lot);city.changed();SocietyServices.changed(server);return true;
+    }
+
+    /** Internal booking preflight; a client label cannot nominate cargo. */
+    public static boolean commerceDispatchCandidate(MinecraftServer server,UUID buyer,String origin,String destination,UUID id){
+        if(server==null||!server.isSameThread()||buyer==null||id==null)return false;
+        var city=CityLifeService.state(server);var parcel=city==null?null:city.parcel(id);
+        var lot=commerceLot(server,parcel);
+        return lot!=null&&parcel.trip==null&&parcel.status==ParcelStatus.IN_TRANSIT&&parcel.sender.equals(buyer)
+                &&parcel.origin.equals(origin)&&parcel.destination.equals(destination);
+    }
+    private static CommerceState.Lot commerceLot(MinecraftServer server,Parcel parcel){
+        if(parcel==null||!parcel.commerceOwned()||parcel.guildOwned()||!parcel.item.isEmpty()
+                ||!parcel.sender.equals(parcel.recipient))return null;
+        var services=SocietyServices.state(server);var lot=services==null?null:services.commerce().lot(parcel.commerceLot);
+        return lot!=null&&lot.status==CommerceState.LotStatus.IN_TRANSIT&&lot.owner.kind()==CommerceState.Kind.HUNTER
+                &&lot.owner.id().equals(parcel.sender)&&lot.freight==null&&!lot.stack.isEmpty()&&lot.roadFreight!=null
+                &&parcel.id.equals(lot.roadFreight.parcel())&&parcel.origin.equals(lot.roadFreight.origin())?lot:null;
+    }
+    private static TransportState.ActorKind parcelActor(Parcel parcel){
+        return parcel.commerceOwned()?TransportState.ActorKind.HUNTER:parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER;
+    }
+
+    /** Releases the exact regional lot only after the original native ticket
+     * or matching incident tow reaches its recorded terminal. No item copy is
+     * moved into the parcel, a vehicle inventory, or an invented account. */
+    public static boolean completeCommerceShipment(MinecraftServer server,CommerceState commerce,CommerceState.Lot lot,long cycle){
+        if(server==null||!server.isSameThread()||lot==null||lot.roadFreight==null||lot.roadFreight.parcel()==null||cycle<0)return false;
+        var services=SocietyServices.state(server);var city=services==null?null:services.cityLife();
+        if(services==null||services.commerce()!=commerce||commerce.lot(lot.id)!=lot)return false;
+        var parcel=city.parcel(lot.roadFreight.parcel());if(commerceLot(server,parcel)!=lot||cycle<parcel.openedCycle)return false;
+        update(server,city,parcel,cycle);
+        if(parcel.status!=ParcelStatus.READY&&parcel.status!=ParcelStatus.RETURNED)return false;
+        var trip=TransportService.trip(server,parcel.trip);
+        if(trip==null||!trip.terminal()||trip.materialized()||trip.actor().kind()!=TransportState.ActorKind.HUNTER
+                ||!trip.actor().id().equals(lot.owner.id())||trip.purpose()!=TransportState.Purpose.FREIGHT
+                ||!trip.cargo().equals(parcel.id.toString())||!trip.origin().equals(parcel.origin)||!trip.destination().equals(parcel.destination))return false;
+        var terminal=InfrastructureServer.facility(server.overworld(),parcel.collectionFacility()).orElse(null);
+        var countries=CountryServer.data(server);var citizen=countries.healthy()?countries.state().citizen(lot.owner.id()):null;
+        if(terminal==null||citizen==null||!InfrastructureServer.isReady(server.overworld(),terminal.id())
+                ||ItemStack.parseOptional(server.overworld().registryAccess(),lot.stack).isEmpty())return false;
+        var transport=TransportService.state(server);
+        if(transport.refund(trip.actor())>0&&!TransportService.claimRefund(server,trip.actor()))return false;
+        lot.stockCountry=terminal.countryId();lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
+        boolean delivered=lot.stockCountry==citizen.residence();
+        lot.status=delivered?CommerceState.LotStatus.STORED:CommerceState.LotStatus.IN_TRANSIT;
+        lot.roadFreight=delivered?null:new CommerceState.RoadFreight(null,server.overworld().getGameTime(),terminal.id());
+        parcel.status=ParcelStatus.CLAIMED;parcel.completedCycle=cycle;commerce.changedRegionalFreight(lot);city.changed();
+        TransportService.retireFreight(server,trip.id(),parcel.id.toString());SocietyServices.changed(server);return true;
+    }
     public static Outcome send(ServerPlayer sender,String origin,String destination,UUID recipient,long maximumFare){
         var state=CityLifeService.state(sender.server);if(state==null)return CityLifeService.fail("Delivery records are unavailable.");
         if(state.parcels.size()>=512||state.parcels.values().stream().filter(p->p.sender.equals(sender.getUUID())&&p.status!=ParcelStatus.CLAIMED).count()>=16)
@@ -152,13 +231,15 @@ public final class CityFreightService {
      * creating the vehicle never copies the item into another inventory. */
     public static boolean carriesParcel(MinecraftServer server,TransportState.Trip trip){
         if(trip==null||trip.terminal()||trip.purpose()!=TransportState.Purpose.FREIGHT
-                ||(trip.actor().kind()!=TransportState.ActorKind.PLAYER&&trip.actor().kind()!=TransportState.ActorKind.GUILD))return false;
+                ||(trip.actor().kind()!=TransportState.ActorKind.PLAYER&&trip.actor().kind()!=TransportState.ActorKind.GUILD
+                    &&trip.actor().kind()!=TransportState.ActorKind.HUNTER))return false;
         var state=CityLifeService.state(server);if(state==null)return false;
         try{
             var parcel=state.parcel(UUID.fromString(trip.cargo()));
-            return parcel!=null&&parcel.status==ParcelStatus.IN_TRANSIT&&parcel.recovery==null&&!parcel.item.isEmpty()
+            return parcel!=null&&parcel.status==ParcelStatus.IN_TRANSIT&&parcel.recovery==null
+                    &&(parcel.commerceOwned()?commerceLot(server,parcel)!=null:!parcel.item.isEmpty())
                     &&trip.id().equals(parcel.trip)&&trip.actor().id().equals(parcel.sender)
-                    &&trip.actor().kind()==(parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER);
+                    &&trip.actor().kind()==parcelActor(parcel);
         }catch(IllegalArgumentException malformed){return false;}
     }
     /** The stopped original carrier and its exact parcel are committed in one
@@ -185,7 +266,7 @@ public final class CityFreightService {
         if(parcel.status!=ParcelStatus.IN_TRANSIT)return;
         var trip=TransportService.trip(server,parcel.trip);
         if(trip==null||!trip.cargo().equals(parcel.id.toString())||!trip.actor().id().equals(parcel.sender)||trip.purpose()!=TransportState.Purpose.FREIGHT
-                ||trip.actor().kind()!=(parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER))return;
+                ||trip.actor().kind()!=parcelActor(parcel))return;
         if(trip.status()==TransportState.Status.ARRIVED){parcel.status=ParcelStatus.READY;parcel.completedCycle=cycle;state.changed();}
         else if(trip.status()==TransportState.Status.CANCELLED){
             if(parcel.recovery!=null){
@@ -236,7 +317,7 @@ public final class CityFreightService {
 
     public static Outcome claim(ServerPlayer actor,UUID id){
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
-        if(parcel==null||parcel.guildOwned())return CityLifeService.fail("Parcel not found.");
+        if(parcel==null||parcel.guildOwned()||parcel.commerceOwned())return CityLifeService.fail("Parcel not found.");
         update(actor.server,state,parcel,CityLifeService.cycle(actor.server));
         UUID recipient=parcel.status==ParcelStatus.RETURNED?parcel.sender:parcel.recipient;
         String terminal=parcel.collectionFacility();
@@ -253,7 +334,7 @@ public final class CityFreightService {
     }
     public static Outcome cancel(ServerPlayer actor,UUID id){
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
-        if(parcel==null||parcel.guildOwned()||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
+        if(parcel==null||parcel.guildOwned()||parcel.commerceOwned()||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
         var trip=TransportService.trip(actor.server,parcel.trip);
         if(trip==null||trip.status()!=TransportState.Status.WAITING&&trip.status()!=TransportState.Status.BOARDING||trip.elapsed()>0||trip.leg()>0)
             return CityLifeService.fail("This cargo has already departed and must reach its next safe terminal.");

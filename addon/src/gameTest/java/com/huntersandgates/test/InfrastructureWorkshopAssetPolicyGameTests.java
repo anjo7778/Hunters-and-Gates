@@ -35,6 +35,14 @@ public final class InfrastructureWorkshopAssetPolicyGameTests {
         // autonomy policy before ordinary road admission.
         var fresh=rain.withWorkshopAssetRepair();
         var autonomous=fresh.withWorkshopAutonomy();
+        var processing=autonomous.withMaterialProcessing();var regional=processing.withRegionalFreight();
+        h.assertTrue(regional.repairSupplier().orElseThrow().municipalRegionalFreight()
+                &&regional.repairSupplier().orElseThrow().municipalMaterialProcessing()
+                &&regional.repairSupplier().orElseThrow().municipalStorageRecovery()
+                &&!processing.repairSupplier().orElseThrow().municipalRegionalFreight()
+                &&regional.withRegionalFreight().fingerprint().equals(regional.fingerprint())
+                &&!processing.fingerprint().equals(regional.fingerprint()),
+                "Physical regional freight has a fresh-only saved policy while retaining finite native processing and salvage");
         h.assertTrue(autonomous.repairSupplier().orElseThrow().municipalWorkshopAutonomy()
                 &&autonomous.withWorkshopAutonomy().fingerprint().equals(autonomous.fingerprint())
                 &&!autonomous.fingerprint().equals(fresh.fingerprint())
@@ -70,12 +78,12 @@ public final class InfrastructureWorkshopAssetPolicyGameTests {
                 for(int x=source.footprint().minX();x<=source.footprint().maxX();x++)
                     h.assertTrue(Objects.equals(ModernFacilityTemplates.block(before,x,y,z),ModernFacilityTemplates.block(source,x,y,z)),
                             "Every native cell retains its original layout; the new policy adds no replacement inventory or hardware");
-        for(var original:List.of(finite,rain,fresh,autonomous)){
+        for(var original:List.of(finite,rain,fresh,autonomous,processing,regional)){
             var tag=InfrastructureSavedData.create(original).save(new CompoundTag(),h.getLevel().registryAccess());
             var saved=InfrastructureSavedData.load(tag,h.getLevel().registryAccess());
             h.assertTrue(saved.healthy()&&tag.equals(saved.save(new CompoundTag(),h.getLevel().registryAccess())),
                     "Each old and new native saved template policy round-trips exactly");
-            for(var selected:List.of(absent,finite,rain,fresh,autonomous)){
+            for(var selected:List.of(absent,finite,rain,fresh,autonomous,processing,regional)){
                 var reopened=selected.withSavedTemplatePolicies(saved.plan());
                 h.assertTrue(reopened.fingerprint().equals(original.fingerprint())&&reopened.facilities().equals(original.facilities()),
                         "Reopening retains the saved policy and fingerprint regardless of a current fresh selection");

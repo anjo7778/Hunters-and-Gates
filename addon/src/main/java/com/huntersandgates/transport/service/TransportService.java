@@ -282,6 +282,14 @@ public final class TransportService {
                 cargoId.toString(),EnumSet.of(Mode.FREIGHT_ROAD));
     }
 
+    /** Internal exact-lot freight, charged to the original buyer's native
+     * wallet and sharing the original one-active-trip admission bound. */
+    public static TripResult requestCommerceFreight(MinecraftServer server,UUID buyer,String origin,String destination,UUID parcel,long maximumFare){
+        if(!com.huntersandgates.citylife.CityFreightService.commerceDispatchCandidate(server,buyer,origin,destination,parcel))
+            return fail("No original owned regional market shipment admits this booking.");
+        return request(server,buyer,ActorKind.HUNTER,origin,destination,Purpose.FREIGHT,maximumFare,parcel.toString(),EnumSet.of(Mode.FREIGHT_ROAD));
+    }
+
     public static TripResult requestPassengerTrip(ServerPlayer player,String origin,String destination,Set<Mode> modes,long maximumFare) {
         if(modes==null||modes.isEmpty())return fail("Choose at least one passenger transport mode.");
         Set<Mode> accepted=EnumSet.copyOf(modes);accepted.removeAll(EnumSet.of(Mode.WALK,Mode.CAR,Mode.FREIGHT_ROAD,Mode.FREIGHT_RAIL,Mode.FREIGHT_WATER,Mode.FREIGHT_AIR));
@@ -388,6 +396,10 @@ public final class TransportService {
             }
             if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
             Route route=state.route(trip.currentRoute());
+            if(trip.purpose()==Purpose.FREIGHT&&trip.actor().kind()==ActorKind.HUNTER){
+                // Regional market custody has no elapsed-time delivery lane.
+                state.holdObserved(id,cycle);continue;
+            }
             if(nativeRoadService(route)){
                 // An elapsed estimate cannot deliver original native parcels or
                 // passengers. The physical vehicle owner is the only arrival source.

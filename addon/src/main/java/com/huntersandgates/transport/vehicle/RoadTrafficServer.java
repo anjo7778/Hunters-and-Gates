@@ -578,6 +578,7 @@ public final class RoadTrafficServer {
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
         if (path == null || !state.available(route) || path.nativeObserved()
                 && (path.nativeHalfWidth() < 3 || path.distance() < 8)) return null;
+        if(trip.purpose()==Purpose.FREIGHT&&!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip))return null;
         if(TransportService.nativeRoadService(route)&&(trip.actor().kind()!=ActorKind.PLAYER
                 ||trip.purpose()!=Purpose.PERSONAL&&trip.purpose()!=Purpose.FREIGHT
                 ||trip.purpose()==Purpose.FREIGHT&&!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip)))return null;

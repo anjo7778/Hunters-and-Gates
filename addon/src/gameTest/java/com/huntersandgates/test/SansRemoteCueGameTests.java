@@ -47,7 +47,13 @@ public final class SansRemoteCueGameTests {
             double before=HunterMana.current(f.player);
             HunterAbilityRegistry.cast(f.player,PowerCatalog.get().abilities().get("gaster_blaster").name());
             var source=h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,f.player.getBoundingBox().inflate(8),e->e.ownedBy(f.player)&&e.kind()==PowerConstructEntity.BLASTER).getFirst();
-            viewer.player.setPos(source.muzzlePosition().add(0,-1,110));
+            // Observe the authentic paid ray at the original 110-block distance.
+            // Personal placement and target-directed aim can offset the muzzle or
+            // angle from world +Z; being in the audience is not a beam intersection.
+            var observationPoint=source.muzzlePosition().add(source.visualDirection().scale(110));
+            viewer.player.setPos(observationPoint.subtract(0,viewer.player.getBbHeight()/2.0,0));
+            h.assertTrue(!SansRemoteCues.ordinaryDistanceVisible(source,viewer.player.getEyePosition()),
+                    "The original listener is outside the ordinary native renderer before the paid warning");
             h.assertTrue(HunterMana.current(f.player)<before&&source.renderAdmitted(),"The exact source is actually paid before any cue is emitted");
             h.runAfterDelay(2,()->{try{
                 var packets=receive(h,viewer,source.getUUID());
@@ -57,10 +63,13 @@ public final class SansRemoteCueGameTests {
                 h.assertTrue(frame.world().equals(h.getLevel().dimension().location())&&frame.owner().equals(f.player.getUUID())
                         &&node.origin().distanceToSqr(source.muzzlePosition())<.0001&&node.length()==0&&node.previewLength()>110
                         &&node.profile()==SansBlasterProfiles.Profile.TITAN.ordinal(),"Registered codec preserves actual source/world/owner, paid profile and clipped charging geometry");
+                h.assertTrue(viewer.player.getBoundingBox().clip(node.origin(),node.previewEnd()).isPresent(),
+                        "The actual first registered warning crosses the original remote listener's native body: ray="+node.origin()+" -> "+node.previewEnd()+", body="+viewer.player.getBoundingBox());
                 h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"A newly arriving remote warning cannot authorize an immediate unseen hit");
             }catch(RuntimeException|Error error){close.run();throw error;}});
             h.runAfterDelay(7,()->{try{
-                h.assertTrue(SansRemoteCues.canAffect(source,viewer.player,0),"The still-live native paid source has a fresh warning older than four ticks");
+                var refreshes=receive(h,viewer,source.getUUID());
+                h.assertTrue(SansRemoteCues.canAffect(source,viewer.player,0),"The still-live native paid source has a fresh warning older than four ticks: age="+source.visualAge()+", removed="+source.isRemoved()+", direction="+source.visualDirection()+", body="+viewer.player.getBoundingBox()+", receivedRefreshes="+refreshes.stream().map(frame->frame.tick()+":"+frame.nodes()).toList());
                 viewer.player.setPos(f.player.position().add(0,0,-240));receive(h,viewer,source.getUUID());
             }catch(RuntimeException|Error error){close.run();throw error;}});
             h.runAfterDelay(18,()->{try{

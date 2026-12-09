@@ -16,6 +16,7 @@ import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
@@ -97,11 +98,35 @@ public final class NativePedestrianStairGameTests {
             h.assertTrue(full!=null&&full.surface16()==(at.getY()+1)*16,"The existing full-step fallback remains measured");
             scene.set(at,Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(SlabBlock.WATERLOGGED,true));
             h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at,LOT,s->true)==null,"Waterlogged flat support still refuses");
+            scene.clearColumn(at);scene.set(at,Blocks.STONE.defaultBlockState());
+            var clear=NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE));
+            h.assertTrue(clear!=null&&clear.physicalFingerprint().equals(ORIGINAL_FLAT_HASH),
+                    "Clear original full-height support retains its fixed receipt");
+            scene.set(at.above(),Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS,1));
+            h.assertTrue(scene.level.getBlockState(at.above()).getCollisionShape(scene.level,at.above()).isEmpty()
+                    &&clear.equals(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))),
+                    "One actual collision-free snow layer preserves the same floor, height and receipt");
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->false)==null,
+                    "Snow clearance cannot bypass the original support material predicate");
+            scene.set(at.above(2),Blocks.STONE.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))==null,
+                    "A solid overhead obstruction remains refused above a single snow layer");
+            scene.set(at.above(2),Blocks.AIR.defaultBlockState());
+            scene.set(at.above(),Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS,2));
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))==null,
+                    "A colliding snow layer is not accepted as clear original floor space");
+            scene.set(at.above(),Blocks.WATER.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))==null,
+                    "Fluid above the original floor remains refused");
+            scene.set(at.above(),Blocks.AIR.defaultBlockState());
+            h.assertTrue(clear.equals(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))),
+                    "Melting restores the original exact physical receipt");
             int standingControls=standingControls(h,scene,at);
             report(scene.level,"columns",Map.of("native_orientations",4,"unsupported_stair_cases",refusals,
                     "original_flat_fingerprint",ORIGINAL_FLAT_HASH,"original_lower_flat_choice_retained",true,
                     "half_and_full_flat_up_steps_measured",true,"waterlogged_flat_refused",true,
-                    "actual_citylife_standing_controls",standingControls));
+                    "actual_citylife_standing_controls",standingControls,
+                    "collision_free_single_snow_layer_controls",true));
             finished[0]=true;h.succeed();
         },scene::close,scene::diagnostic);
     }

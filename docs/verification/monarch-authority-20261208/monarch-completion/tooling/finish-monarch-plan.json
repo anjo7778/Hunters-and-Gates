@@ -312,15 +312,28 @@
   ],
   "current_source": "a7617e5eeaeb86d8d9c111484eee696f89db9f13",
   "latest_native_status": {
-    "run": "finish-plague-complete-30",
-    "source": "a7617e5",
-    "first_partial_audit": "pass",
+    "run": "finish-plague-complete-33",
+    "source": "c231933e48dd9f6c49d2ccf39b892a3093ba173b",
+    "first_partial_earned": false,
     "combined_case": "fail",
     "complete_earned": false,
-    "initial_complete_infection_tick": 3920,
-    "spread_deadline": 4040,
-    "next_run": "finish-plague-complete-31",
-    "next_source": "6454fb7",
-    "next_change": "choose an original seed with an existing infectable neighbor in unchanged spread geometry"
+    "failure": "original first boss altar route stalls while protection remains; finite 10000-tick combat bound rejects",
+    "next_work": [
+      "diagnose actual blocked altar route without weakening boss protection",
+      "exercise genuine first Complete seed, same-source spread, paid follow-ups and original second terminal",
+      "independent frozen saved-proof audit before further source/classes changes"
+    ],
+    "native_journey_running": false
+  },
+  "latest_current_controls": {
+    "source": "5882c00",
+    "jvm_cases": 1259,
+    "jvm_suites": 278,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "client_test_compilation": "pass",
+    "exact_native_cases": 39,
+    "native_failures": 0
   }
 }

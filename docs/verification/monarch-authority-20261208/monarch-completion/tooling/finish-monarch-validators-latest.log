@@ -96,6 +96,6 @@ test_symlink_rejected (test_verify_monarch_void_pursuit.VoidPursuitVerifierTests
 test_valid_synthetic_evidence (test_verify_monarch_void_pursuit.VoidPursuitVerifierTests.test_valid_synthetic_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 96 tests in 7.411s
+Ran 96 tests in 10.476s
 
 OK (skipped=1)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.policy.AuthoritySavedDataTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:41:00.516Z" hostname="BROWNIE" time="0.063">
+  <properties/>
+  <testcase name="exactWorldRevisionAndOriginalSnapshotAreRequiredForEachAuthorityMutation()" classname="com.huntersandgates.policy.AuthoritySavedDataTest" time="0.006"/>
+  <testcase name="existingWorldWithoutAuthorityKeepsPolicyHoldingsAndNoNewTag()" classname="com.huntersandgates.policy.AuthoritySavedDataTest" time="0.003"/>
+  <testcase name="saturatedWorldRevisionRejectsAuthorityMutationWithoutLosingLegacyOrExtensionData()" classname="com.huntersandgates.policy.AuthoritySavedDataTest" time="0.005"/>
+  <testcase name="futureOrMalformedExtensionQuarantinesAndPreservesTheEntireOriginalWorldTag()" classname="com.huntersandgates.policy.AuthoritySavedDataTest" time="0.049"/>
+  <system-out><![CDATA[[21:41:00] [Test worker/ERROR] [co.hu.po.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Unknown Authority extension schema
+[21:41:00] [Test worker/ERROR] [co.hu.po.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Fragment state disagrees with original native custody receipts
+[21:41:00] [Test worker/ERROR] [co.hu.po.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: No enum constant com.huntersandgates.policy.AuthorityLedger.Stage.UNKNOWN
+[21:41:00] [Test worker/ERROR] [co.hu.po.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Invalid world power field: authority_v1
+[21:41:00] [Test worker/ERROR] [co.hu.po.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Authority revision exceeds its world save owner
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

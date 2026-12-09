@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.country.CountryStateTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:40:43.834Z" hostname="BROWNIE" time="0.522">
+  <properties/>
+  <testcase name="busyAndGuildHuntersDoNotReceiveSecondAutonomousActivityDecisions()" classname="com.huntersandgates.country.CountryStateTest" time="0.009"/>
+  <testcase name="malformedNumbersFlagsMissingFieldsAndDuplicateIdentityAreRejected()" classname="com.huntersandgates.country.CountryStateTest" time="0.067"/>
+  <testcase name="settingsNamesAndSitesCannotCorruptExistingGeography()" classname="com.huntersandgates.country.CountryStateTest" time="0.005"/>
+  <testcase name="saturatedAidTotalsRejectBeforeAnyLedgerOrDiplomacyMutation()" classname="com.huntersandgates.country.CountryStateTest" time="0.005"/>
+  <testcase name="interruptedRegionalDaysResumeEveryCitizenOnceWithoutRerollingMigration()" classname="com.huntersandgates.country.CountryStateTest" time="0.411"/>
+  <testcase name="invalidWorkCursorAndUnknownCitizenDoNotDiscardUnfinishedDay()" classname="com.huntersandgates.country.CountryStateTest" time="0.011"/>
+  <testcase name="nationalityOriginAndGuildSurviveMigrationAndReconciliation()" classname="com.huntersandgates.country.CountryStateTest" time="0.002"/>
+  <testcase name="nativeOperationIdsPreventRepeatedAidAndSuccessfulAidDevelopsDiplomacy()" classname="com.huntersandgates.country.CountryStateTest" time="0.004"/>
+  <testcase name="lawsGovernMigrationWithoutRequiringGuildsAndDoNotCreateHostility()" classname="com.huntersandgates.country.CountryStateTest" time="0.0"/>
+  <testcase name="seedsProduceStableBoundedCountriesAndNonOverlappingCityFootprints()" classname="com.huntersandgates.country.CountryStateTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

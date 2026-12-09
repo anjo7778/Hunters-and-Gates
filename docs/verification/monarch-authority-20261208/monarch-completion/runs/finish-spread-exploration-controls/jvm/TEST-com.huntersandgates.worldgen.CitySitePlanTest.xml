@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.worldgen.CitySitePlanTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:41:15.017Z" hostname="BROWNIE" time="0.309">
+  <properties/>
+  <testcase name="ambiguousNationalGeometryAndUnboundedInputsFailClosed()" classname="com.huntersandgates.worldgen.CitySitePlanTest" time="0.002"/>
+  <testcase name="adjacentCountriesKeepIdentityAndRejectPartialBorderFootprints()" classname="com.huntersandgates.worldgen.CitySitePlanTest" time="0.0"/>
+  <testcase name="generationOrderDoesNotChangeCoverageOrIdentityAcrossSeedsAndConfigExtremes()" classname="com.huntersandgates.worldgen.CitySitePlanTest" time="0.304"/>
+  <testcase name="largeFootprintsKeepOnlyBoundedSiteRecords()" classname="com.huntersandgates.worldgen.CitySitePlanTest" time="0.001"/>
+  <testcase name="arbitraryChunkIntegersCannotOverflowBackIntoACity()" classname="com.huntersandgates.worldgen.CitySitePlanTest" time="0.0"/>
+  <testcase name="planIsAnImmutableSnapshotAndNamesAndLawsDoNotChangeGeometry()" classname="com.huntersandgates.worldgen.CitySitePlanTest" time="0.001"/>
+  <testcase name="partialEdgeChunksAreExcludedOnBothSidesOfZero()" classname="com.huntersandgates.worldgen.CitySitePlanTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

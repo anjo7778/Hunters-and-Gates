@@ -77,7 +77,9 @@ public final class MonarchJudgmentDomain extends LeasedFamilyController {
     }
 
     private boolean eligiblePatient(LivingEntity patient) {
-        return source != null && patient != null && patient != source.actor() && patient.isAlive() && !patient.isRemoved()
+        return source != null && patient != null
+                && (patient != source.actor() || com.huntersandgates.monarch.MonarchSoloTrials.active(source.actor()))
+                && patient.isAlive() && !patient.isRemoved()
                 && patient.level() == level() && patient.distanceToSqr(source.actor()) <= 49
                 && !(patient instanceof com.huntersandgates.entity.PowerDecoyEntity)
                 && !patient.getPersistentData().contains("huntersgates_summoner")

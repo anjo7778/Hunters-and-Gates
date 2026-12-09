@@ -267,6 +267,16 @@ public final class NativeSocietyMonarchSoloGameTests {
                     return;
                 }
                 helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided "+monarch+" candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
+                if(monarch.equals("void")&&(helper.getTick()-started)%20==0){
+                    var tag=actor.getPersistentData();var current=actor.getTarget();
+                    com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_VOID_INPUTS elapsed={} health={} fatigue={} intent={} until={} now={} nativeReady={} targetDistance={} target={} power={}",
+                            helper.getTick()-started,actor.getHealth()/actor.getMaxHealth(),profile().combatFatigue,
+                            tag.getString(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT),
+                            tag.getLong(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT_UNTIL),actor.level().getGameTime(),
+                            tag.getLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY),
+                            current==null?-1:actor.distanceTo(current),current==null?null:current.getUUID(),
+                            NativePowerStorage.state(actor).map(p->p.globalReadyAt()+":"+p.readyAt()));
+                }
                 if(helper.getTick()-started>(completeJourney?17000:3400))helper.fail("Solo "+monarch+" did not finish within the diagnostic combat budget");
             }catch(Throwable failure){close();throw failure;}
         }

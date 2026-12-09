@@ -407,13 +407,13 @@ public final class MonarchAuthorityTrials {
                 PowerPolicyServer.authorityLedger(hunter.getServer()).attempts().get(session.attempt));
         var rule = plan.targetRule().orElse(null);
         if (plan.preferredAbility().filter(MonarchAuthorityProof.VOID_EVASION::equals).isEmpty()
-                || rule == null || rule.sameTarget()) return null;
+                || rule != null && rule.sameTarget()) return null;
         var current = hunter.getTarget();
         if (!eligibleTrialTarget(session, hunter, current)) return null;
-        if (VoidTrialTravelRules.keepPursuitTarget(rule.matches(current.getUUID()),
+        if (VoidTrialTravelRules.keepPursuitTarget(rule == null || rule.matches(current.getUUID()),
                 hunter.distanceToSqr(current), range)) return null;
         return PowerTargets.hostiles(hunter, 16, 8,
-                candidate -> candidate != current && rule.matches(candidate.getUUID())
+                candidate -> candidate != current && (rule == null || rule.matches(candidate.getUUID()))
                         && VoidTrialTravelRules.pursuitCandidate(hunter.distanceToSqr(candidate), range)
                         && eligibleTrialTarget(session, hunter, candidate))
                 .stream().findFirst().orElse(null);

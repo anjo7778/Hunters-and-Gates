@@ -46,6 +46,8 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
         var moved=(HunterEntity)realm.getEntity(body);var holder=MonarchDisclosure.holder(moved);
         var visit=MonarchSoloTrialSavedData.get(server).state().active(holder).orElseThrow();
         helper.assertTrue(MonarchSoloTrials.active(moved)&&!MonarchAuthorityTrials.partialQualified(moved),"Only an unfinished original trial exists before the process exit");
+        helper.assertTrue(MonarchDisclosure.choose(moved,true,true).isPresent()
+                &&MonarchDisclosure.displayed(server,holder,"evolution"),"An actual voluntary reveal is saved before the process exit");
         var metadata=new JsonObject();metadata.addProperty("source",System.getenv("GITHUB_SHA"));
         metadata.addProperty("holder",holder.key());metadata.addProperty("body",body.toString());metadata.addProperty("instance",visit.instance().toString());
         metadata.addProperty("native_power",NativePowerCodec.write(NativePowerStorage.state(moved).orElseThrow()).toString());
@@ -90,6 +92,8 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
                     helper.assertTrue(!MonarchAuthorityTrials.observing(actor)&&!MonarchAuthorityTrials.partialQualified(actor)
                             &&NativePowerCodec.write(NativePowerStorage.state(actor).orElseThrow()).equals(powerBefore),
                             "Restart retains the original powers and resources without resuming or awarding the old trial");
+                    helper.assertTrue(MonarchDisclosure.displayed(server,holder,"evolution"),
+                            "The same original character's voluntary reveal survives an actual process restart");
                     if(returned[0]<0)returned[0]=helper.getTick();if(helper.getTick()-returned[0]<20)return;
                     String message=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
                     var realm=server.getLevel(MonarchSoloTrials.DIMENSION);var moved=(HunterEntity)realm.getEntity(body);

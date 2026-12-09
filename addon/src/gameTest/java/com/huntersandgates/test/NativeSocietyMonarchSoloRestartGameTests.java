@@ -80,15 +80,19 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
         var data=MonarchSoloTrialSavedData.get(server);var visit=data.state().visits().get(instance);
         helper.assertTrue(visit!=null&&visit.body().equals(body)&&visit.holder().equals(holder),"The original durable reservation survives the process exit");
         var observer=TestHunters.awakened(helper);observer.observeNativePresences();
-        observer.player.teleportTo(visit.home().x()+2,visit.home().y(),visit.home().z());observer.player.setNoGravity(true);
+        observer.player.connection.teleport(visit.home().x()+2,visit.home().y(),visit.home().z(),0,0);
+        observer.acknowledgeNativeTeleports();observer.player.setNoGravity(true);
         final net.minecraft.nbt.CompoundTag powerBefore;
         try{powerBefore=net.minecraft.nbt.TagParser.parseTag(original.get("native_power").getAsString());}
         catch(com.mojang.brigadier.exceptions.CommandSyntaxException error){throw new IllegalStateException("Invalid original native power snapshot",error);}
         boolean[] reentered={false};long[] returned={-1};UUID[] fresh={null};
         helper.onEachTick(()->{
             try{
+                observer.acknowledgeNativeTeleports();observer.acknowledgeNativeKeepAlives();
                 HunterEntity actor=null;for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity candidate){actor=candidate;break;}
-                if(actor==null){if(helper.getTick()>600)helper.fail("Original saved NPC body did not recover");return;}
+                if(actor==null){if(helper.getTick()>600)helper.fail("Original saved NPC body did not recover"
+                        +" visit="+data.state().visits().get(instance).status()+" nativeTime="+server.overworld().getGameTime()
+                        +" observer="+observer.player.position()+" originalHome="+visit.home());return;}
                 var current=data.state().visits().get(instance);
                 if(current.status()!=MonarchSoloTrialState.Status.CLOSED)return;
                 helper.assertTrue(!current.victory(),"An unfinished interrupted trial cannot become a victory on restart");

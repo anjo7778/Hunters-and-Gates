@@ -22,6 +22,9 @@ def model():
              controlled_survival_targeting_and_navigation=True,direct_ability_calls=0,first_partial_award=first,
              second_native_deaths=1,second_native_drops=1,second_native_hits=3,second_native_damage=1000,
              second_original_boss_health=1000,second_original_boss_max_health=1000)
+    row['first_native_return_observation']=dict(holder=row['holder'],instance=row['first_instance'],retired_body=row['first_body'],
+        original_body_retired=True,wins_before=5,wins_after=6,losses_before=0,losses_after=0,
+        raids_before=6,raids_after=7,public_successes_before=0,public_successes_after=1)
     outcomes=[]
     for i,(ability,cast,target,payment,tick) in enumerate((
             ('domain',30,40,310,320),('domain',30,41,310,330),
@@ -77,6 +80,14 @@ class CompleteReceiptTests(unittest.TestCase):
         for key,value in (('supplied_partial_or_complete_facts',True),('direct_ability_calls',1),('direct_ability_calls',False)):
             row,_,_=model();row[key]=value
             with self.assertRaises(ValueError):self.check(row)
+    def test_rejects_missing_replayed_or_unsuccessful_native_return(self):
+        for key,value in (('wins_after',5),('wins_after',7),('losses_after',1),('raids_after',6),
+                          ('public_successes_after',0),('wins_before',True),('retired_body',ident(99)),
+                          ('original_body_retired',False),('holder','foreign')):
+            row,_,_=model();row['first_native_return_observation'][key]=value
+            with self.assertRaises(ValueError):self.check(row)
+        row,_,_=model();del row['first_native_return_observation']
+        with self.assertRaises(ValueError):self.check(row)
     def test_rejects_reused_instance_body_and_attempt(self):
         for key,value in (('second_instance','first_instance'),('second_body','first_body'),('complete_attempt','partial_attempt')):
             row,_,_=model();row[key]=row[value]

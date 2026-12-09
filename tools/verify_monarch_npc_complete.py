@@ -23,6 +23,14 @@ def receipt(row,marker,source):
             and row['direct_ability_calls']==0,'Supplied trial proof or selected-ability bypass')
     partial=row.get('first_partial_award');require(type(partial) is dict,'Missing actually earned first Partial')
     verify_receipt(partial,marker,source,expected_test=TEST)
+    returned=row.get('first_native_return_observation')
+    require(type(returned) is dict and returned.get('holder')==row.get('holder')
+            and returned.get('instance')==row.get('first_instance') and returned.get('retired_body')==row.get('first_body')
+            and returned.get('original_body_retired') is True,'Missing original native return observation')
+    for counter in ('wins','losses','raids','public_successes'):
+        before,after=returned.get(counter+'_before'),returned.get(counter+'_after')
+        require(type(before) is int and type(after) is int and 0<=before<2**63-1
+                and after==before+(0 if counter=='losses' else 1),'The native return did not record exactly one real successful raid: '+counter)
     for key,original in (('holder','holder'),('fragment','fragment'),('partial_attempt','attempt'),
                          ('first_instance','instance'),('first_body','original_body')):
         require(row.get(key)==partial[original],'The later journey replaced the first '+key)

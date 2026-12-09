@@ -1583,6 +1583,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         int expedition=1,nativeRecoveryDays;
         boolean returning,returnRequested,firstReturnObserved,completeSaved;
         long returnStarted;
+        long winsBeforeFirstRaid,lossesBeforeFirstRaid,raidsBeforeFirstRaid,publicSuccessesBeforeFirstRaid;
+        Map<String,Object> firstReturnObservation=Map.of();
         UUID firstInstance,firstAttempt,firstBody,firstCore;
         com.google.gson.JsonObject firstAward;
         PlagueCompleteFixture(GameTestHelper helper){super(helper);}
@@ -1596,6 +1598,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override boolean firstCoreExpected(){return expedition==1;}
         @Override void beforeEntry(){
             super.beforeEntry();
+            winsBeforeFirstRaid=chosen.wins;lossesBeforeFirstRaid=chosen.losses;
+            raidsBeforeFirstRaid=chosen.raids;publicSuccessesBeforeFirstRaid=chosen.publicContractSuccesses;
             var current=PowerPolicyServer.authorityLedger(server).settings();var rules=new LinkedHashMap<>(current.npcAccess());
             var previous=rules.get("plague");rules.put("plague",new AuthoritySettings.NpcRule(previous.fragments(),previous.trading(),true,true));
             setAuthority(new AuthoritySettings(current.npcFragmentOwnership(),current.npcTrading(),true,true,current.discoveryChancePerMillion(),rules));
@@ -1668,7 +1672,20 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     exits.getFirst().mobInteract(hunter.player,net.minecraft.world.InteractionHand.MAIN_HAND);returnRequested=true;return false;
                 }
                 if(hunter.player.serverLevel()!=home||hunter.player.getPersistentData().hasUUID("hs_active_gate")||hunter.player.isChangingDimension())return false;
-                helper.assertTrue(raidBody.isRemoved()&&chosen.wins==1,"The native first return retires the actual raid body and records its real victory");
+                helper.assertTrue(raidBody.isRemoved()&&chosen.wins==winsBeforeFirstRaid+1&&chosen.losses==lossesBeforeFirstRaid
+                                &&chosen.raids==raidsBeforeFirstRaid+1&&chosen.publicContractSuccesses==publicSuccessesBeforeFirstRaid+1,
+                        "The native first return retires its actual body and adds exactly one real victory after the supplied earlier career: wins="
+                                +winsBeforeFirstRaid+"/"+chosen.wins+" losses="+lossesBeforeFirstRaid+"/"+chosen.losses
+                                +" raids="+raidsBeforeFirstRaid+"/"+chosen.raids+" public_successes="+publicSuccessesBeforeFirstRaid+"/"+chosen.publicContractSuccesses);
+                if(!firstReturnObserved){
+                    var observed=new LinkedHashMap<String,Object>();observed.put("holder",holder().key());
+                    observed.put("instance",firstInstance.toString());observed.put("retired_body",firstBody.toString());
+                    observed.put("wins_before",winsBeforeFirstRaid);observed.put("wins_after",chosen.wins);
+                    observed.put("losses_before",lossesBeforeFirstRaid);observed.put("losses_after",chosen.losses);
+                    observed.put("raids_before",raidsBeforeFirstRaid);observed.put("raids_after",chosen.raids);
+                    observed.put("public_successes_before",publicSuccessesBeforeFirstRaid);observed.put("public_successes_after",chosen.publicContractSuccesses);
+                    observed.put("original_body_retired",true);firstReturnObservation=Map.copyOf(observed);
+                }
                 firstReturnObserved=true;
                 while(profiles.stream().anyMatch(p->p.status==com.nexshey.huntersociety.data.HunterLifeStatus.INJURED||p.injuryDaysRemaining>0)){
                     helper.assertTrue(nativeRecoveryDays<7,"Only the pinned native maximum injury recovery is advanced");
@@ -1692,6 +1709,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     "Both actual native stages retain one original fragment consumption");
             var row=new LinkedHashMap<String,Object>();
             row.put("schema",1);row.put("status","pass");row.put("test",COMPLETE_TEST);row.put("scope","native_npc_plague_two_original_expeditions");
+            row.put("first_native_return_observation",firstReturnObservation);
             row.put("fresh_world_run",runId.toString());row.put("source_commit",System.getenv("GITHUB_SHA"));row.put("holder",holder().key());
             row.put("original_native_class",finderProfile.hunterClass);
             row.put("fragment",originalFragment.toString());row.put("partial_attempt",firstAttempt.toString());row.put("complete_attempt",attempt().id().toString());

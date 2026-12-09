@@ -1,15 +1,19 @@
 """Synthetic reader and host controls; none of these records are native gameplay evidence."""
 from copy import deepcopy
+import gzip
 import hashlib
 import json
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from verify_municipal_restart import OBSERVER_PROPERTIES, PROFILE, verify_chain, verify_manifest, verify_run
+from verify_municipal_restart import (OBSERVER_PROPERTIES, PROFILE, project_departure, read_nbt,
+                                     verify_chain, verify_departure_owners, verify_manifest, verify_run)
 from run_municipal_restart import launch, retain_checkpoint
 
 RUN = "8ae344a7-e6f8-4bec-8354-8fe47a571724"
@@ -55,6 +59,9 @@ def receipts():
                    boot_time=0 if index == 0 else times[index - 1], saved_time=at, fuel_started=100,
                    capture_phase="stop_request_before_native_shutdown", stop_requested_time=at,
                    native_cells_verified_from_disk=True, no_native_ticks_after_stop_request=True,
+                   stop_request_artifact=stage+"-request.nbt", stop_request_sha256="9"*64,
+                   saved_services_match_stop_request=False, saved_services_match_native_departure_projection=True,
+                   native_departure_projection_verified=True,
                    worker=WORKER, source_facility=SOURCE, plan="a" * 64,
                    resources=resources(stage), operator=operator(int(index > 0), index == 0),
                    funds=dict(FUNDS, public=FUNDS["public"] - int(index > 0)), policy=deepcopy(POLICY),
@@ -79,6 +86,76 @@ def receipts():
     host = dict(schema=1, run=RUN, observer_properties=OBSERVER_PROPERTIES.copy(), native_stage_tick_budget=2000)
     for index, stage in enumerate(stages): host.update({stage + "_pid": 201 + index, stage + "_exit": 0, stage + "_timed_out": False})
     return [*rows, host]
+
+
+def nbt_uuid(value):
+    raw = uuid.UUID(value).int
+    return 11, [part if part < 2**31 else part - 2**32 for part in
+                ((raw >> shift) & 0xffffffff for shift in (96, 64, 32, 0))]
+
+
+def nbt_payload(node):
+    """Small explicit writer for synthetic controls, never native evidence."""
+    kind, value = node
+    if kind in range(1, 7): return struct.pack(">" + {1:"b", 2:"h", 3:"i", 4:"q", 5:"f", 6:"d"}[kind], value)
+    if kind == 7: return struct.pack(">i", len(value)) + value
+    if kind == 8:
+        raw = value.encode("utf-8"); return struct.pack(">H", len(raw)) + raw
+    if kind == 9:
+        child, rows = value
+        return struct.pack(">Bi", child, len(rows)) + b"".join(nbt_payload((child, row)) for row in rows)
+    if kind == 10:
+        return b"".join(bytes([child[0]]) + nbt_payload((8, key)) + nbt_payload(child)
+                        for key, child in value.items()) + b"\0"
+    if kind in (11, 12): return struct.pack(">i", len(value)) + b"".join(struct.pack(">i" if kind == 11 else ">q", n) for n in value)
+    raise AssertionError(kind)
+
+
+def write_nbt(path, node):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(gzip.compress(bytes([node[0]]) + b"\0\0" + nbt_payload(node), mtime=0))
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def native_request(row=None):
+    row = row or receipts()[0]
+    city = dict(civilians=[dict(id=WORKER, position=dict(x=10, y=81, z=20), health=18,
+                               gold=200, cargo=7, untouched='Preserve \\"quotes\\" and 雪')], publicFunds=900_000)
+    # Deliberate spacing/escapes ensure the independent projection preserves
+    # original bytes instead of serializing an allegedly equivalent whole owner.
+    raw = json.dumps(city, ensure_ascii=False, separators=(", ", ": ")).encode()
+    services = 10, dict(citylife=(7, raw), civic=(7, b'{"unchanged":true}'), schema=(3, 1))
+    player = dict(id=nbt_uuid(PLAYER), name=(8, "SyntheticObserver"), gold=(4, 123),
+                  x=(6, 1.5), y=(6, 81.0), z=(6, 1.5))
+    snapshot = dict(run=(8, row["run"]), seed=(4, 707), saved_time=(4, row["saved_time"]), worker=nbt_uuid(WORKER),
+                    services=services, infrastructure=(10, dict(fingerprint=(8, "synthetic-original"))),
+                    cells=(10, dict(original=(8, "synthetic cells"))), players=(9, (10, [player])))
+    body = dict(logical_id=nbt_uuid(WORKER), native_id=nbt_uuid(WORKER), observed_tick=(4, row["saved_time"]),
+                operator=(1, 1), civilian_tag=(1, 1), alive=(1, 1), removed=(1, 0),
+                block_x=(3, 11), block_y=(3, 81), block_z=(3, 20),
+                x=(6, 11.5), y=(6, 81.0), z=(6, 20.25), health=(5, 19.25))
+    return 10, dict(schema=(3, 1), run=(8, row["run"]), stage=(8, row["stage"]),
+                    status=(8, "incomplete_stop_request"), native_stop_returned=(1, 0),
+                    snapshot=(10, snapshot), native_bodies=(9, (10, [body])))
+
+
+def native_files(case, owner_root, row):
+    request = native_request(row); snapshot = request[1]["snapshot"][1]
+    projected, _ = project_departure(request)
+    row["stop_request_sha256"] = write_nbt(case / row["stop_request_artifact"], request)
+    witness = deepcopy(snapshot); witness["services"] = projected
+    player = 10, dict(UUID=nbt_uuid(PLAYER), Pos=(9, (6, [1.5, 81.0, 1.5])), synthetic=(8, "original native observer"))
+    witness["players"][1][1][0]["native_data"] = player
+    row["witness_sha256"] = write_nbt(case / (row["stage"] + ".nbt"), (10, witness))
+    for relative in row["owner_sha256"]:
+        path = owner_root / relative
+        if relative == "data/hunter_society.dat": node = 10, dict(data=(10, dict(huntersgates_society_services=projected)))
+        elif relative == "data/huntersgates_infrastructure.dat": node = 10, dict(data=snapshot["infrastructure"])
+        elif relative == "level.dat": node = 10, dict(Data=(10, dict(Time=(4, row["saved_time"]))))
+        elif relative == "playerdata/" + PLAYER + ".dat": node = player
+        else: node = 10, dict(synthetic=(8, row["stage"] + relative))
+        row["owner_sha256"][relative] = write_nbt(path, node)
+    return request
 
 
 def manifest():
@@ -117,9 +194,13 @@ class EvidenceTests(unittest.TestCase):
 
     def test_pre_stop_snapshot_alone_or_a_later_saved_tick_cannot_qualify(self):
         for index, key, value in ((0,"capture_phase","after_world_close"), (1,"native_cells_verified_from_disk",False),
-                                  (2,"no_native_ticks_after_stop_request",False), (2,"stop_requested_time",1959)):
+                                  (2,"no_native_ticks_after_stop_request",False), (2,"stop_requested_time",1959),
+                                  (1,"native_departure_projection_verified",False),
+                                  (2,"saved_services_match_native_departure_projection",False),
+                                  (0,"stop_request_artifact","another-request.nbt")):
             with self.subTest(key=key): self.rejected(lambda r:r[index].__setitem__(key,value))
         self.rejected(lambda r:r[1].pop("native_cells_verified_from_disk"))
+        self.rejected(lambda r:r[2].pop("stop_request_sha256"))
 
     def test_same_jvm_clock_reset_or_other_world_cannot_qualify(self):
         for index, key, value in ((1,"process_started","2026-12-09T01:00:00Z"), (1,"world","/another/native-world"),
@@ -171,29 +252,138 @@ class EvidenceTests(unittest.TestCase):
         self.rejected(lambda r:r[1]["owner_sha256"].update({"../foreign.dat":"a"*64}))
 
 
+class NativeDepartureControls(unittest.TestCase):
+    def test_observed_position_and_ceiling_health_preserve_every_other_original_byte(self):
+        request = native_request(); original = deepcopy(request)
+        projected, observation = project_departure(request)
+        before = request[1]["snapshot"][1]["services"][1]["citylife"][1]
+        expected = before.replace(b'"x": 10', b'"x": 11').replace(b'"health": 18', b'"health": 20')
+        self.assertEqual(projected[1]["citylife"], (7, expected))
+        self.assertEqual(observation["changed_scalar_count"], 2)
+        self.assertEqual((observation["before_health"], observation["native_health"], observation["saved_health"]), (18, 19.25, 20))
+        self.assertEqual(request, original)
+        request[1]["native_bodies"][1][1][0]["health"] = (5, 0.25)
+        self.assertEqual(project_departure(request)[1]["saved_health"], 1)
+        request[1]["native_bodies"][1][1][0]["health"] = (5, 24.25)
+        self.assertEqual(project_departure(request)[1]["saved_health"], 20)
+
+    def test_wrong_body_identity_time_tag_liveness_coordinates_or_types_cannot_project(self):
+        mutations = [("native_id", nbt_uuid(PLAYER)), ("logical_id", nbt_uuid(PLAYER)), ("observed_tick", (4, 351)),
+                     ("operator", (1, 0)), ("civilian_tag", (1, 0)), ("alive", (1, 0)), ("removed", (1, 1)),
+                     ("block_x", (3, 12)), ("x", (6, 12.5)), ("y", (6, float("nan"))),
+                     ("block_x", (2, 11)), ("health", (6, 19.25)), ("health", (5, float("inf"))), ("health", (5, 0.0))]
+        for key, value in mutations:
+            request = native_request(); request[1]["native_bodies"][1][1][0][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError): project_departure(request)
+        for count in (0, 2):
+            request = native_request(); bodies = request[1]["native_bodies"][1][1]; bodies[:] = bodies * count
+            with self.subTest(body_count=count), self.assertRaises(ValueError): project_departure(request)
+        for axis, outside in (("x", 2_000_001), ("z", -2_000_001), ("y", -65), ("y", 4096)):
+            request = native_request(); body = request[1]["native_bodies"][1][1][0]
+            body["block_" + axis] = (3, outside); body[axis] = (6, float(outside))
+            with self.subTest(axis=axis, outside=outside), self.assertRaises(ValueError): project_departure(request)
+
+    def test_duplicate_identity_or_untyped_original_scalar_cannot_project(self):
+        for change in (lambda city:city["civilians"].append(deepcopy(city["civilians"][0])),
+                       lambda city:city["civilians"][0]["position"].update(x="10"),
+                       lambda city:city["civilians"][0].update(health=True),
+                       lambda city:city["civilians"][0].pop("position")):
+            request = native_request(); services = request[1]["snapshot"][1]["services"][1]
+            city = json.loads(services["citylife"][1]); change(city); services["citylife"] = (7, json.dumps(city).encode())
+            with self.assertRaises(ValueError): project_departure(request)
+        request = native_request(); services = request[1]["snapshot"][1]["services"][1]
+        services["citylife"] = (7, services["citylife"][1].replace(b'"x": 10', b'"x": 10, "x": 10'))
+        with self.assertRaises(ValueError): project_departure(request)
+
+    def test_independent_native_owner_reader_rejects_money_cargo_or_other_scalar_changes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            case = Path(temporary); owner_root = case / "burning-native-files"; row = receipts()[0]
+            native_files(case, owner_root, row)
+            self.assertEqual(verify_departure_owners(case, owner_root, row)["saved_health"], 20)
+            path = owner_root / "data/hunter_society.dat"; original = read_nbt(path)
+            for old, replacement in ((b'"gold": 200', b'"gold": 201'), (b'"cargo": 7', b'"cargo": 8'),
+                                     (b'"publicFunds": 900000', b'"publicFunds": 900001'),
+                                     (b'"y": 81', b'"y": 82')):
+                changed = deepcopy(original); services = changed[1]["data"][1]["huntersgates_society_services"][1]
+                raw = services["citylife"][1]; self.assertIn(old, raw); services["citylife"] = (7, raw.replace(old, replacement))
+                write_nbt(path, changed)
+                with self.subTest(replacement=replacement), self.assertRaisesRegex(ValueError, "independently observed native departure"):
+                    verify_departure_owners(case, owner_root, row)
+            changed = deepcopy(original); changed[1]["data"][1]["huntersgates_society_services"][1]["civic"] = (7, b'{"unchanged":false}')
+            write_nbt(path, changed)
+            with self.assertRaises(ValueError): verify_departure_owners(case, owner_root, row)
+
+    def test_missing_rewritten_request_or_other_witness_field_cannot_be_substituted(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            case = Path(temporary); owner_root = case / "burning-native-files"; row = receipts()[0]
+            native_files(case, owner_root, row); request_path = case / row["stop_request_artifact"]
+            original = request_path.read_bytes(); request_path.unlink()
+            with self.assertRaises(ValueError): verify_departure_owners(case, owner_root, row)
+            request_path.write_bytes(original); request = read_nbt(request_path)
+            request[1]["native_bodies"][1][1][0]["block_x"] = (3, 12); write_nbt(request_path, request)
+            with self.assertRaisesRegex(ValueError, "stop-request bytes changed"): verify_departure_owners(case, owner_root, row)
+            # Even with an updated digest, forged exact/native coordinates do
+            # not grant permission to accept different original saved owners.
+            row["stop_request_sha256"] = hashlib.sha256(request_path.read_bytes()).hexdigest()
+            with self.assertRaises(ValueError): verify_departure_owners(case, owner_root, row)
+            request_path.write_bytes(original); row["stop_request_sha256"] = hashlib.sha256(original).hexdigest()
+            witness_path = case / "burning.nbt"; witness = read_nbt(witness_path); witness[1]["cells"] = (10, {})
+            write_nbt(witness_path, witness)
+            with self.assertRaisesRegex(ValueError, "another original stop-request field"):
+                verify_departure_owners(case, owner_root, row)
+
+    def test_bounded_native_parser_rejects_truncation_trailing_bytes_and_wrong_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "native.nbt"
+            for raw in (b"\x0a\x00\x00", b"\x0a\x00\x00\x00extra", b"\x03\x00\x00\x00\x00\x00\x00",
+                        b"\x0a\x00\x00\x09\x00\x01x\x03\x7f\xff\xff\xff"):
+                path.write_bytes(gzip.compress(raw))
+                with self.subTest(raw=raw), self.assertRaises(ValueError): read_nbt(path)
+
+
 class HostControls(unittest.TestCase):
+    def synthetic_run(self, root, recorded_root=None):
+        case=root/"native-case";case.mkdir(parents=True);rows=receipts();host=rows[-1]
+        manifest_path=root/"prepared-source.json";manifest_path.write_text(json.dumps(manifest()))
+        host.update(status="passed",source="a"*40,source_mode="exact_committed",
+                    prepared_manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest())
+        for index,row in enumerate(rows[:3]):
+            stage=row["stage"];row["world"]=str((recorded_root or root)/"native-case/native-world")
+            owner_root=case/(stage+"-native-files") if index<2 else case/"native-world"
+            native_files(case,owner_root,row)
+            if index:row["previous_witness_sha256"]=rows[index-1]["witness_sha256"]
+            if index<2:host["before_"+rows[index+1]["stage"]+"_owner_sha256"]=deepcopy(row["owner_sha256"])
+            (case/(stage+"-result.json")).write_text(json.dumps(row))
+        report=root/"host-result.json";report.write_text(json.dumps(host))
+        return report,case
+
     def test_independent_reader_rejects_changed_original_native_disk_bytes(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary);case=root/"native-case";case.mkdir();rows=receipts();host=rows[-1]
-            manifest_path=root/"prepared-source.json";manifest_path.write_text(json.dumps(manifest()))
-            host.update(status="passed",source="a"*40,source_mode="exact_committed",
-                        prepared_manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest())
-            for index,row in enumerate(rows[:3]):
-                stage=row["stage"];row["world"]=str(case/"native-world")
-                witness=case/(stage+".nbt");witness.write_bytes(("synthetic control witness "+stage).encode())
-                row["witness_sha256"]=hashlib.sha256(witness.read_bytes()).hexdigest()
-                if index:row["previous_witness_sha256"]=rows[index-1]["witness_sha256"]
-                owner_root=case/(stage+"-native-files") if index<2 else case/"native-world"
-                for relative in row["owner_sha256"]:
-                    owner=owner_root/relative;owner.parent.mkdir(parents=True,exist_ok=True)
-                    owner.write_bytes(("synthetic original "+stage+relative).encode())
-                    row["owner_sha256"][relative]=hashlib.sha256(owner.read_bytes()).hexdigest()
-                if index<2:host["before_"+rows[index+1]["stage"]+"_owner_sha256"]=deepcopy(row["owner_sha256"])
-                (case/(stage+"-result.json")).write_text(json.dumps(row))
-            report=root/"host-result.json";report.write_text(json.dumps(host))
+            report,case=self.synthetic_run(Path(temporary))
             self.assertEqual(verify_run(report,"a"*40)["status"],"passed")
             (case/"burning-native-files/data/hunter_society.dat").write_bytes(b"synthetic replacement")
             with self.assertRaisesRegex(ValueError,"original saved owner"):verify_run(report,"a"*40)
+
+    def test_explicit_archive_relocation_keeps_original_receipts_and_rejects_other_roots(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)/"downloaded-evidence"
+            recorded=Path("/original/addon/build/municipal-restart/runs")/RUN
+            report,case=self.synthetic_run(root,recorded)
+            originals={p:p.read_bytes() for p in case.glob("*-result.json")}
+            with self.assertRaisesRegex(ValueError,"another native world"):verify_run(report,"a"*40)
+            result=verify_run(report,"a"*40,recorded)
+            self.assertEqual(result["status"],"passed")
+            self.assertEqual(result["relocation"],dict(enabled=True,recorded_run_root=str(recorded),
+                                                      actual_run_root=str(root.resolve()),original_receipts_rewritten=False))
+            self.assertEqual(originals,{p:p.read_bytes() for p in originals})
+            for wrong in (Path("relative/runs")/RUN,recorded.parent/PLAYER,recorded.parent/"not-a-uuid",
+                          recorded.parent/".."/"runs"/RUN):
+                with self.subTest(root=str(wrong)),self.assertRaises(ValueError):verify_run(report,"a"*40,wrong)
+            # Even a consistent forged world across all three receipts cannot
+            # redirect byte reads or qualify against the explicit original root.
+            for p,raw in originals.items():
+                row=json.loads(raw);row["world"]=str(recorded/"other-case/native-world");p.write_text(json.dumps(row))
+            with self.assertRaisesRegex(ValueError,"another recorded native world"):verify_run(report,"a"*40,recorded)
 
     def test_checkpoint_retains_original_bytes_and_rejects_changed_or_replaced_files(self):
         with tempfile.TemporaryDirectory() as temporary:

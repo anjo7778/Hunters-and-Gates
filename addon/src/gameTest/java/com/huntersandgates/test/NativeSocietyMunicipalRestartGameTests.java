@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -326,26 +327,40 @@ public final class NativeSocietyMunicipalRestartGameTests {
         void finishSaved()throws Exception {
             check(stoppedWitness!=null,"Only an observed live stop request can produce a stopped witness");
             var saved=stoppedWitness.copy();
+            Path requestPath=directory.resolve(stage+"-request.nbt");
+            check(sha(requestPath).equals(report.get("stop_request_sha256")),"The original incomplete stop request remains byte-for-byte immutable");
+            var request=read(requestPath);
+            check(request.contains("schema",Tag.TAG_INT)&&request.getInt("schema")==1&&request.getString("run").equals(run)&&request.getString("stage").equals(stage)
+                    &&request.getString("status").equals("incomplete_stop_request")&&request.contains("native_stop_returned",Tag.TAG_BYTE)
+                    &&request.getByte("native_stop_returned")==0&&request.contains("snapshot",Tag.TAG_COMPOUND)
+                    &&request.getCompound("snapshot").equals(stoppedWitness),"The original request is only an unchanged pre-stop observation");
+            report.put("native_departure_projection_verified",false);
+            // Derive the expected copy solely from the immutable live observation,
+            // before reading either actual stopped SavedData owner.
+            var projectedServices=nativeDepartureServices(request);
             check(read(world.resolve("level.dat")).getCompound("Data").getLong("Time")==saved.getLong("saved_time"),"Native level.dat saved the stop-request clock without another native tick");
             var nativeServices=read(societyFile).getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY);
             var nativeInfrastructure=read(infrastructureFile).getCompound("data");
-            boolean servicesMatch=nativeServices.equals(saved.getCompound("services"));
+            boolean servicesMatch=nativeServices.equals(projectedServices);
             boolean infrastructureMatch=nativeInfrastructure.equals(saved.getCompound("infrastructure"));
-            report.put("saved_services_match_stop_request",servicesMatch);report.put("saved_infrastructure_match_stop_request",infrastructureMatch);
+            report.put("saved_services_match_stop_request",nativeServices.equals(saved.getCompound("services")));
+            report.put("saved_services_match_native_departure_projection",servicesMatch);report.put("saved_infrastructure_match_stop_request",infrastructureMatch);
             if(!servicesMatch||!infrastructureMatch){
                 var actual=new CompoundTag();actual.putInt("schema",1);actual.putString("run",run);actual.putString("stage",stage);
                 actual.putString("status","failed_owner_comparison");actual.putBoolean("native_stop_return_observed",true);
                 actual.put("services",nativeServices.copy());actual.put("infrastructure",nativeInfrastructure.copy());
+                actual.put("expected_native_departure_services",projectedServices.copy());
                 Path actualPath=directory.resolve(stage+"-saved-owner-diagnostic.nbt");check(!Files.exists(actualPath),"A saved-owner diagnostic is immutable");
                 NbtIo.writeCompressed(actual,actualPath);force(actualPath);
                 report.put("saved_owner_diagnostic_artifact",actualPath.getFileName().toString());report.put("saved_owner_diagnostic_sha256",sha(actualPath));
                 var differences=new ArrayList<Map<String,Object>>();
-                tagDifferences(saved.getCompound("services"),nativeServices,"/services",0,differences);
+                tagDifferences(projectedServices,nativeServices,"/services",0,differences);
                 tagDifferences(saved.getCompound("infrastructure"),nativeInfrastructure,"/infrastructure",0,differences);
                 report.put("saved_owner_differences",differences);report.put("saved_owner_difference_limit_reached",differences.size()>=64);
             }
-            check(servicesMatch,"Native DataStorage persisted the exact stop-request services, accounts and policy");
+            check(servicesMatch,"Native DataStorage persisted exactly the independently observed native departure projection and every other services byte");
             check(infrastructureMatch,"Native DataStorage persisted the exact stop-request infrastructure");
+            report.put("native_departure_projection_verified",true);saved.put("services",projectedServices);
             verifyStoppedCells(saved.getCompound("cells"));
             for(var raw:saved.getList("players",Tag.TAG_COMPOUND)){var row=(CompoundTag)raw;
                 row.put("native_data",read(world.resolve("playerdata").resolve(row.getUUID("id")+".dat")));}
@@ -369,6 +384,84 @@ public final class NativeSocietyMunicipalRestartGameTests {
                 row.putFloat("health",nativeBody.getHealth());rows.add(row);
             }
             return rows;
+        }
+
+        /** Original CityLifeService.leaving copies the final native block position
+         * and ceil-clamped health. Project only those four observed integer scalars
+         * in an expected copy; retain every other JSON byte and NBT field. This
+         * never synchronizes a live civilian or writes a native SavedData owner. */
+        CompoundTag nativeDepartureServices(CompoundTag request)throws Exception {
+            var snapshot=request.getCompound("snapshot");
+            check(request.contains("native_bodies",Tag.TAG_LIST)&&request.getList("native_bodies",Tag.TAG_COMPOUND).size()==1,
+                    "This authored component has exactly one observed original native operator");
+            var body=request.getList("native_bodies",Tag.TAG_COMPOUND).getCompound(0);
+            check(snapshot.hasUUID("worker")&&body.hasUUID("logical_id")&&body.hasUUID("native_id")
+                    &&body.getUUID("logical_id").equals(snapshot.getUUID("worker"))&&body.getUUID("native_id").equals(snapshot.getUUID("worker")),
+                    "Observed logical and native UUIDs both identify the original operator");
+            for(String key:List.of("operator","civilian_tag","alive","removed"))
+                check(body.contains(key,Tag.TAG_BYTE)&&body.getByte(key)==(key.equals("removed")?0:1),"Only the tagged alive nonremoved operator can be projected");
+            check(snapshot.contains("saved_time",Tag.TAG_LONG)&&body.contains("observed_tick",Tag.TAG_LONG)
+                    &&body.getLong("observed_tick")==snapshot.getLong("saved_time"),"The native body observation is from the exact stop-request tick");
+            for(String axis:List.of("x","y","z")){
+                check(body.contains("block_"+axis,Tag.TAG_INT)&&body.contains(axis,Tag.TAG_DOUBLE)&&Double.isFinite(body.getDouble(axis))
+                        &&Math.floor(body.getDouble(axis))==body.getInt("block_"+axis),"Typed native block coordinates equal the finite observed exact position");
+                int coordinate=body.getInt("block_"+axis);check(coordinate>=(axis.equals("y")?-64:-2_000_000)
+                        &&coordinate<=(axis.equals("y")?4095:2_000_000),"Native departure position stays within the original civilian codec bounds");
+            }
+            check(body.contains("health",Tag.TAG_FLOAT)&&Float.isFinite(body.getFloat("health"))&&body.getFloat("health")>0,
+                    "The observed alive native operator has typed finite positive health");
+            int health=Math.clamp((int)Math.ceil(body.getFloat("health")),0,20);
+            var services=snapshot.getCompound("services").copy();
+            check(services.contains("citylife",Tag.TAG_BYTE_ARRAY),"Original services own the exact saved citylife bytes");
+            byte[] original=services.getByteArray("citylife");check(original.length>0&&original.length<=CityLifeCodec.MAX_BYTES,"Original citylife bytes are bounded");
+            String text=new String(original,StandardCharsets.UTF_8);var parsed=JsonParser.parseString(text);
+            check(parsed.isJsonObject()&&Arrays.equals(original,JSON.toJson(parsed).getBytes(StandardCharsets.UTF_8)),
+                    "The unchanged original citylife JSON has an exact canonical byte representation");
+            var root=parsed.getAsJsonObject();check(root.has("civilians")&&root.get("civilians").isJsonArray(),"Original civilian records remain an array");
+            var civilians=root.getAsJsonArray("civilians");var identities=new HashSet<UUID>();int operatorIndex=-1;
+            int rowOffset=jsonMemberOffset(root,"civilians")+1,operatorOffset=-1;
+            for(int index=0;index<civilians.size();index++){
+                var value=civilians.get(index);check(value.isJsonObject(),"Every original civilian record is an object");var row=value.getAsJsonObject();
+                check(row.has("id")&&row.get("id").isJsonPrimitive()&&row.getAsJsonPrimitive("id").isString(),"Every original civilian has its string identity");
+                String id=row.get("id").getAsString();var uuid=UUID.fromString(id);
+                check(id.equals(uuid.toString())&&identities.add(uuid),"Original civilian identities are canonical and unique");
+                if(uuid.equals(body.getUUID("logical_id"))){operatorIndex=index;operatorOffset=rowOffset;}
+                rowOffset+=JSON.toJson(row).length()+1;
+            }
+            check(operatorIndex>=0,"The independently observed native operator exists exactly once in the saved civilians");
+            var operator=civilians.get(operatorIndex).getAsJsonObject();check(operator.has("position")&&operator.get("position").isJsonObject(),"The original operator has an existing saved position");
+            var position=operator.getAsJsonObject("position");check(position.keySet().equals(Set.of("x","y","z")),"Only the three existing civilian position scalars are present");
+            int beforeX=jsonInteger(position,"x",-2_000_000,2_000_000),beforeY=jsonInteger(position,"y",-64,4095),beforeZ=jsonInteger(position,"z",-2_000_000,2_000_000);
+            int beforeHealth=jsonInteger(operator,"health",0,20),positionOffset=operatorOffset+jsonMemberOffset(operator,"position");
+            var changes=new ArrayList<>(List.of(
+                    new JsonScalar(positionOffset+jsonMemberOffset(position,"x"),Integer.toString(beforeX),Integer.toString(body.getInt("block_x"))),
+                    new JsonScalar(positionOffset+jsonMemberOffset(position,"y"),Integer.toString(beforeY),Integer.toString(body.getInt("block_y"))),
+                    new JsonScalar(positionOffset+jsonMemberOffset(position,"z"),Integer.toString(beforeZ),Integer.toString(body.getInt("block_z"))),
+                    new JsonScalar(operatorOffset+jsonMemberOffset(operator,"health"),Integer.toString(beforeHealth),Integer.toString(health))));
+            changes.sort(Comparator.comparingInt(JsonScalar::offset).reversed());var projected=new StringBuilder(text);int previous=text.length();
+            for(var change:changes){
+                check(change.offset()>=0&&change.offset()+change.before().length()<=previous
+                        &&text.startsWith(change.before(),change.offset()),"Each projected scalar occupies its exact disjoint original JSON token");
+                projected.replace(change.offset(),change.offset()+change.before().length(),change.after());previous=change.offset();
+            }
+            byte[] expected=projected.toString().getBytes(StandardCharsets.UTF_8);check(expected.length<=CityLifeCodec.MAX_BYTES,"Expected departure bytes retain the original codec bound");
+            services.putByteArray("citylife",expected);
+            report.put("native_departure_projection",List.of(Map.of("logical_id",body.getUUID("logical_id").toString(),"native_id",body.getUUID("native_id").toString(),
+                    "civilian_index",operatorIndex,"observed_tick",body.getLong("observed_tick"),"position_before",Map.of("x",beforeX,"y",beforeY,"z",beforeZ),
+                    "position_expected",Map.of("x",body.getInt("block_x"),"y",body.getInt("block_y"),"z",body.getInt("block_z")),"health_before",beforeHealth,"health_expected",health)));
+            return services;
+        }
+        private record JsonScalar(int offset,String before,String after) {}
+        int jsonMemberOffset(JsonObject object,String name){
+            int offset=1;for(var entry:object.entrySet()){
+                int prefix=JSON.toJson(entry.getKey()).length()+1;if(entry.getKey().equals(name))return offset+prefix;
+                offset+=prefix+JSON.toJson(entry.getValue()).length()+1;
+            }throw new AssertionError("A projected scalar must already exist in the original JSON object");
+        }
+        int jsonInteger(JsonObject object,String name,int minimum,int maximum){
+            var value=object.get(name);check(value!=null&&value.isJsonPrimitive()&&value.getAsJsonPrimitive().isNumber(),"A projected source field is an existing JSON number");
+            int number=value.getAsBigDecimal().intValueExact();check(number>=minimum&&number<=maximum&&JSON.toJson(value).equals(Integer.toString(number)),
+                    "A projected source field is an exact bounded integer token");return number;
         }
 
         /** Diagnostics never participate in admission: exact native equality

@@ -141,8 +141,15 @@ def state(value: object, base: dict, sleeping: bool) -> dict:
             require(body.get("sleeping") is True and body.get("bed") == assignments[body["id"]]["bed"]
                     and type(body.get("health")) in (int, float) and body["health"] == 20, "Resident is not physically sleeping in its own native bed")
             pos = vector(body.get("position")); bed = body["bed"]
-            require(abs(pos[0] - bed[0] - .5) < 1e-6 and abs(pos[1] - bed[1] - .6875) < 1e-6 and abs(pos[2] - bed[2] - .5) < 1e-6,
-                    "Native sleeping body pose is not the actual assigned bed pose")
+            # Pinned 1.21.1 BedBlock's native top is 9/16; LivingEntity starts
+            # sleeping at 11/16, then ordinary gravity/collision can settle it.
+            # Keep the body over its exact assigned head, allowing native drift
+            # inside that block rather than requiring its one-time start pose.
+            epsilon = 1e-6
+            require(bed[0] - epsilon <= pos[0] <= bed[0] + 1 + epsilon
+                    and bed[2] - epsilon <= pos[2] <= bed[2] + 1 + epsilon
+                    and bed[1] + 9 / 16 - epsilon <= pos[1] <= bed[1] + 11 / 16 + epsilon,
+                    "Native sleeping body is outside its assigned head or native bed height envelope")
     return value
 
 

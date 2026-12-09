@@ -17,6 +17,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.ClipContext;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -37,6 +39,12 @@ public final class CityResidenceActivity {
     public record Assignment(InfrastructurePlan.Facility facility,ResidentialFixtures.Unit unit,
                              BlockPos bed,List<BlockPos> storage) {
         public Assignment { storage=List.copyOf(storage); }
+    }
+    /** Native WALK_TARGET has no saved codec. Keep the approach owner and its
+     * exact native path together, without a second resident or movement ledger. */
+    private static final class ResidenceWalkTarget extends WalkTarget {
+        private Path path;
+        ResidenceWalkTarget(BlockPos target){super(target,.65F,0);}
     }
     private CityResidenceActivity(){}
 
@@ -113,7 +121,9 @@ public final class CityResidenceActivity {
             var person=state==null?null:state.civilian(body.getUUID());
             var home=activeHome(level,state,person,body);
             if(home!=null&&home.bed().equals(bed)&&readyToSleep(level,home,body,standing(level,home,body))
-                    &&claimHome(level,body,bed))return true;
+                    &&claimHome(level,body,bed)){
+                releaseWalk(body);return true;
+            }
         }
         forgetHome(body);
         return false;
@@ -211,27 +221,59 @@ public final class CityResidenceActivity {
     }
 
     private static void walk(ServerLevel level,Villager body,BlockPos target){
-        if(target==null){body.getNavigation().stop();return;}
+        if(target==null){releaseWalk(body);body.getNavigation().stop();return;}
         var point=Vec3.atBottomCenterOf(target);
         if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),point)){
-            body.getNavigation().stop();return;
+            releaseWalk(body);body.getNavigation().stop();return;
+        }
+        var brain=body.getBrain();var navigation=body.getNavigation();
+        var previous=brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);
+        var intent=previous instanceof ResidenceWalkTarget owned&&owned.getTarget().currentBlockPosition().equals(target)
+                ?owned:new ResidenceWalkTarget(target);
+        if(intent!=previous){
+            brain.setMemory(MemoryModuleType.WALK_TARGET,intent);
+            brain.eraseMemory(MemoryModuleType.PATH);
+            navigation.stop();
         }
         double distance=body.distanceToSqr(point);
         if(distance>1){
-            if(body.getNavigation().isDone())body.getNavigation().moveTo(point.x,point.y,point.z,.65);
+            var path=navigation.getPath();
+            if(navigation.isDone()||!target.equals(path.getTarget())){
+                // A native Rest goal may own an unfinished partial path to a
+                // wall/roof. The cached navigation target can still name our
+                // bedside, and the native sink ignores target changes <=2
+                // blocks. Invalidate the actual path before native replanning.
+                navigation.stop();brain.eraseMemory(MemoryModuleType.PATH);
+                navigation.moveTo(point.x,point.y,point.z,.65);
+            }
+            intent.path=navigation.getPath();
         }else if(distance>.01){
             // Native path waypoint tolerance can finish with the body still
             // overlapping the bed edge, supported at bed-top height. Keep the
             // strict floor/arrival sleep check; native movement and collision
             // finish the small approach to the supported bedside center.
-            body.getNavigation().stop();
+            navigation.stop();brain.eraseMemory(MemoryModuleType.PATH);intent.path=null;
             body.getMoveControl().setWantedPosition(point.x,point.y,point.z,.65);
+        }
+    }
+
+    private static void releaseWalk(Villager body){
+        var brain=body.getBrain();
+        if(!(brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null) instanceof ResidenceWalkTarget intent))return;
+        brain.eraseMemory(MemoryModuleType.WALK_TARGET);
+        // Another duty may already have replaced either the whole request or
+        // just native navigation. Retire only this request's recorded path;
+        // the native sink remains responsible for its own later behavior stop.
+        if(intent.path!=null){
+            if(body.getNavigation().getPath()==intent.path)body.getNavigation().stop();
+            if(brain.getMemory(MemoryModuleType.PATH).orElse(null)==intent.path)brain.eraseMemory(MemoryModuleType.PATH);
         }
     }
 
     /** Native view retirement must release an occupied bed before its body
      * disappears. No household, inventory, money or saved home is recreated. */
     static void release(Villager body){
+        releaseWalk(body);
         forgetHome(body);
         if(!body.isSleeping())return;
         var bed=body.getSleepingPos().orElseThrow();

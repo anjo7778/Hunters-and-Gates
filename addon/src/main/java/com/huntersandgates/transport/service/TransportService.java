@@ -59,7 +59,32 @@ public final class TransportService {
 
     /** Ordinary public tickets cannot consume private rescue, charter or owned-vehicle services. */
     public static Quote quotePassenger(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes) {
-        return quote(server, origin, destination, budget, modes, TransportState::publicPassengerRoute);
+        return quote(server, origin, destination, budget, modes, route -> TransportState.publicPassengerRoute(route)
+                || provisionedPassengerRoad(server.overworld(), route));
+    }
+
+    /** Local terminals retain the original reservation contract for surveyed
+     * roads whose remote corridor is still unexplored. This does not change the
+     * stricter commissioned-road requirement of registered phone itineraries. */
+    private static boolean provisionedPassengerRoad(ServerLevel level, Route route) {
+        if (route == null || route.status() != ServiceStatus.PROVISIONED
+                || route.mode() != Mode.BUS && route.mode() != Mode.TAXI
+                || !route.id().startsWith("road/")
+                || !ModList.get().isLoaded("automobility")) return false;
+        var state = state(level.getServer());
+        if (state == null || !route.equals(state.route(route.id()))) return false;
+        var from = InfrastructureServer.facility(level, route.origin()).orElse(null);
+        var to = InfrastructureServer.facility(level, route.destination()).orElse(null);
+        if (from == null || to == null || route.mode() == Mode.BUS
+                && (!(from.kind() == FacilityKind.BUS_STOP || from.kind() == FacilityKind.BUS_TERMINAL)
+                    || !(to.kind() == FacilityKind.BUS_STOP || to.kind() == FacilityKind.BUS_TERMINAL))) return false;
+        var path = roadPath(level, route);
+        // roadPath may reuse its ID-keyed geometry cache. Recheck all saved
+        // evidence against that actual path before admitting a provisioned road.
+        return path != null && route.distance() == path.distance()
+                && route.verification().equals(path.fingerprint()) && route.roadEdges().equals(path.references())
+                && path.points().getFirst().equals(point(from)) && path.points().getLast().equals(point(to))
+                && route.equals(roadService(from, to, route.mode(), path, ServiceStatus.PROVISIONED));
     }
 
     private static Quote quote(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes,
@@ -521,14 +546,20 @@ public final class TransportService {
                 && (to.kind() == FacilityKind.BUS_STOP || to.kind() == FacilityKind.BUS_TERMINAL)) modes.add(Mode.BUS);
         for (Mode mode : modes) {
             if (mode != Mode.WALK && !ModList.get().isLoaded("automobility")) continue;
-            String id = "road/" + UUID.nameUUIDFromBytes((from.id() + ">" + to.id() + ":" + mode + ":" + path.fingerprint()).getBytes(StandardCharsets.UTF_8));
-            long fare = mode == Mode.WALK ? 0 : Math.max(1, 1 + path.distance() / (mode == Mode.TAXI ? 128 : 512));
-            Route route = new Route(id, from.id(), to.id(), mode, from.countryId(), path.distance(), fare,
-                    Math.max(1, (path.distance()+(mode==Mode.WALK?3:7)) / (mode == Mode.WALK ? 4 : 8))+(mode==Mode.BUS?4:0), mode == Mode.BUS ? 20 : 1,
-                    RoadConstructionServer.isReady(level, path.points()) ? ServiceStatus.READY : ServiceStatus.PROVISIONED, path.fingerprint(), path.references());
-            if (state.routes.size() >= TransportState.MAX_ROUTES && state.route(id) == null) continue;
-            state.register(route); geometry.paths.put(id, path);
+            Route route = roadService(from, to, mode, path,
+                    RoadConstructionServer.isReady(level, path.points()) ? ServiceStatus.READY : ServiceStatus.PROVISIONED);
+            if (state.routes.size() >= TransportState.MAX_ROUTES && state.route(route.id()) == null) continue;
+            state.register(route); geometry.paths.put(route.id(), path);
         }
+    }
+
+    private static Route roadService(InfrastructurePlan.Facility from, InfrastructurePlan.Facility to,
+                                     Mode mode, RoadVehicleRoute.Path path, ServiceStatus status) {
+        String id = "road/" + UUID.nameUUIDFromBytes((from.id() + ">" + to.id() + ":" + mode + ":" + path.fingerprint()).getBytes(StandardCharsets.UTF_8));
+        long fare = mode == Mode.WALK ? 0 : Math.max(1, 1 + path.distance() / (mode == Mode.TAXI ? 128 : 512));
+        return new Route(id, from.id(), to.id(), mode, from.countryId(), path.distance(), fare,
+                Math.max(1, (path.distance()+(mode==Mode.WALK?3:7)) / (mode == Mode.WALK ? 4 : 8))+(mode==Mode.BUS?4:0), mode == Mode.BUS ? 20 : 1,
+                status, path.fingerprint(), path.references());
     }
 
     private static Geometry geometry(ServerLevel level) {

@@ -196,6 +196,25 @@ class ResidenceRestartEvidenceTest(unittest.TestCase):
         self.assertTrue(result["automatic_shutdown_of_sleepers"])
         self.assertFalse(result["natural_generation"]); self.assertFalse(result["walking_journey"]); self.assertFalse(result["crash_atomicity"])
 
+    def test_accepts_native_bed_top_settle_and_bounded_horizontal_drift(self):
+        a, b, host = pair()
+        for phase in (a, b):
+            for name in ("sleeping_observation", "before_retirement"):
+                for body in phase[name]["bodies"]:
+                    bed = body["bed"]
+                    body["position"] = [bed[0] + .6338062992, bed[1] + 9 / 16, bed[2] + .6337934651]
+        self.assertTrue(verify_pair(a, b, host)["automatic_shutdown_of_sleepers"])
+
+    def test_rejects_sleeping_body_outside_head_or_native_height_envelope(self):
+        for offset in ((-.001, 9 / 16, .5), (1.001, 9 / 16, .5),
+                       (.5, 9 / 16, -.001), (.5, 9 / 16, 1.001),
+                       (.5, 9 / 16 - .001, .5), (.5, 11 / 16 + .001, .5)):
+            with self.subTest(offset=offset):
+                def mutate(a, b, host):
+                    body = b["before_retirement"]["bodies"][0]
+                    body["position"] = [value + delta for value, delta in zip(body["bed"], offset)]
+                self.reject(mutate)
+
     def test_rejects_same_process_or_unsaved_stop(self):
         self.reject(lambda a, b, h: (b.update(pid=a["pid"]), h.update(resume_pid=a["pid"])))
         self.reject(lambda a, b, h: b.update(native_stop_returned=False))

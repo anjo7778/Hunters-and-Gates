@@ -24,7 +24,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.behavior.MoveToTargetSink;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
@@ -33,11 +35,12 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Authored residence components and one elapsed native walking/sleeping case.
+/** Authored residence components and elapsed native walking/sleeping cases.
  * Fixture construction and endpoint placement are explicit setup, never evidence
  * of natural generation, a transport arrival, or a second-process world reopen. */
 @GameTestHolder("huntersgates")
@@ -242,6 +245,216 @@ public final class NativeSocietyResidenceGameTests {
         });
     }
 
+    @GameTest(template="empty",batch="huntersgates_residence_native_goal",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
+    public static void residentReplacesTheObservedRoofPathAndWalksToItsOwnBedOnNativeTicks(GameTestHelper helper)throws Exception{
+        whenReady(helper,"residence_native_goal",240,(fixture,progress)->{
+            var level=fixture.base.level;var person=fixture.person(1,1);
+            var assigned=CityResidenceActivity.assignment(level,fixture.base.state,person).orElseThrow();
+            var bedside=assigned.bed().east();var foreign=assigned.bed().offset(2,1,1);
+            var roof=new BlockPos(foreign.getX(),fixture.apartment.groundY()+16,foreign.getZ());
+            if(progress.body==null){
+                set(person,"lastRoutineSlot",level.getGameTime()/6_000);fixture.base.state.density(1);
+                // Declared nearby initial stance stays inside the real unit.
+                // The extra clear cell permits a measured awake approach.
+                progress.body=fixture.body(person,bedside.north(3),false);
+                var body=progress.body;var start=body.blockPosition();
+                helper.assertTrue(assigned.unit().index()==1&&level.noCollision(body,body.getBoundingBox())
+                        &&level.getBlockState(start.below()).isFaceSturdy(level,start.below(),Direction.UP),
+                        "Unit one's second member starts on its actual clear, supported floor");
+                progress.foreign=new WalkTarget(foreign,.5F,0);
+                var path=body.getNavigation().createPath(foreign,0);
+                helper.assertTrue(path!=null&&!path.isDone()&&path.getTarget().equals(roof)
+                        &&body.getNavigation().moveTo(path,.5),
+                        "The observed solid partition target produces a real unfinished native roof path");
+                body.getBrain().setMemory(MemoryModuleType.WALK_TARGET,progress.foreign);
+                // PATH is deliberately absent: the original native sink must
+                // start and publish its own shared path on an ordinary tick.
+                progress.phase=1;return;
+            }
+            var body=progress.body;var brain=body.getBrain();var navigation=body.getNavigation();
+            helper.assertTrue(level.getEntity(person.id())==body&&body.isAlive()&&!body.isNoAi()&&!body.isNoGravity(),
+                    "The same original body, native AI and gravity own this approach");
+            if(progress.phase==1){
+                if(!nativeWalkRunning(body))return;
+                var path=navigation.getPath();
+                helper.assertTrue(path!=null&&!path.isDone()&&path.getTarget().equals(roof)
+                        &&brain.getMemory(MemoryModuleType.PATH).orElse(null)==path
+                        &&brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null)==progress.foreign,
+                        "The original running sink owns the observed foreign request and actual roof path");
+                // Ground navigation rejects a new path query until ordinary
+                // collision/gravity establishes support. This wait consumes
+                // the same gameplay budget and preserves the foreign owner.
+                if(!body.onGround())return;
+                // Reproduce the receipt's stale cache through a real native
+                // path query; leave the running foreign path itself intact.
+                var cachedBefore=navigation.getTargetPos();
+                var actualBefore=nativePathDescription(path);
+                var brainBefore=nativePathDescription(brain.getMemory(MemoryModuleType.PATH).orElse(null));
+                var candidate=navigation.createPath(bedside,0);
+                var actualAfter=navigation.getPath();var brainAfter=brain.getMemory(MemoryModuleType.PATH).orElse(null);
+                String observation="/candidate="+nativePathDescription(candidate)+"/candidate_is_original="+(candidate==path)
+                        +"/cached_before="+cachedBefore+"/cached_after="+navigation.getTargetPos()
+                        +"/actual_before="+actualBefore+"/actual_after="+nativePathDescription(actualAfter)
+                        +"/actual_unchanged="+(actualAfter==path)+"/brain_before="+brainBefore
+                        +"/brain_after="+nativePathDescription(brainAfter)+"/brain_is_original="+(brainAfter==path)
+                        +"/body="+body.position()+"/on_ground="+body.onGround()+"/native_ticks="+body.tickCount;
+                // A matching stale cache may return the original roof path.
+                // The required setup is the actual path/cache conflict, not a
+                // fresh or reachable result from this native query.
+                helper.assertTrue(nativeWalkRunning(body)&&actualAfter==path&&!path.isDone()&&path.getTarget().equals(roof)
+                        &&brainAfter==path&&brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null)==progress.foreign
+                        &&bedside.equals(navigation.getTargetPos())&&foreign.distSqr(bedside)==3,
+                        "The actual roof path survives a bedside cache query inside the sink's retarget threshold"+observation);
+                set(person,"routine",CityLifeState.Routine.HOME);
+                progress.start=body.position();progress.started=level.getGameTime();progress.nativeStart=body.tickCount;
+                progress.phase=2;return;
+            }
+            if(!body.isSleeping()){
+                progress.walked=Math.max(progress.walked,body.position().distanceTo(progress.start));
+                var goal=brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);var path=navigation.getPath();
+                if(goal!=null&&goal!=progress.foreign&&goal.getTarget().currentBlockPosition().equals(bedside)
+                        &&goal.getSpeedModifier()==.65F&&goal.getCloseEnoughDist()==0&&path!=null&&!path.isDone()
+                        &&path.getTarget().equals(bedside))progress.reconciled=true;
+                return;
+            }
+            helper.assertTrue(progress.reconciled&&body.tickCount-progress.nativeStart>10&&progress.walked>1.25
+                    &&level.getGameTime()>progress.started&&body.getSleepingPos().filter(assigned.bed()::equals).isPresent()
+                    &&brain.getMemory(MemoryModuleType.HOME).filter(GlobalPos.of(level.dimension(),assigned.bed())::equals).isPresent()
+                    &&level.getBlockState(assigned.bed()).getValue(BedBlock.OCCUPIED)
+                    &&level.getPoiManager().getFreeTickets(assigned.bed())==0&&body.getHealth()==20&&person.health()==20,
+                    "Ordinary ticks replace the conflicting path, move the awake original resident, then admit only its assigned native bed and POI");
+            progress.complete=true;
+        });
+    }
+
+    @GameTest(template="empty",batch="huntersgates_residence_walk_release",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+80)
+    public static void residenceReleaseRetiresOnlyItsOwnNativeWalkingPath(GameTestHelper helper)throws Exception{
+        whenReady(helper,"residence_walk_release",40,(fixture,progress)->{
+            var person=fixture.person(1,1);set(person,"routine",CityLifeState.Routine.HOME);
+            var assigned=CityResidenceActivity.assignment(fixture.base.level,fixture.base.state,person).orElseThrow();
+            var body=fixture.body(person,assigned.bed().east().north(3),true);var brain=body.getBrain();var navigation=body.getNavigation();
+            physical(body);var owned=navigation.getPath();
+            helper.assertTrue(owned!=null&&!owned.isDone()&&brain.hasMemoryValue(MemoryModuleType.WALK_TARGET),
+                    "The component begins with the actual residence request and native approach path");
+            brain.setMemory(MemoryModuleType.PATH,owned);
+            set(person,"routine",CityLifeState.Routine.COMMUTING);set(person,"destination","pending-workplace");physical(body);
+            helper.assertTrue(!brain.hasMemoryValue(MemoryModuleType.WALK_TARGET)&&!brain.hasMemoryValue(MemoryModuleType.PATH)
+                    &&navigation.getPath()==null,"Residence release clears its own native intent and exact path");
+            set(person,"routine",CityLifeState.Routine.HOME);set(person,"destination","");physical(body);
+            owned=navigation.getPath();brain.setMemory(MemoryModuleType.PATH,owned);
+            navigation.stop();var replacement=navigation.createPath(assigned.bed().offset(-1,0,6),0);
+            helper.assertTrue(replacement!=null&&replacement.canReach()&&!replacement.isDone()&&navigation.moveTo(replacement,.65),
+                    "A direct replacement duty owns a separate real native path");
+            set(person,"routine",CityLifeState.Routine.COMMUTING);set(person,"destination","pending-workplace");physical(body);
+            helper.assertTrue(navigation.getPath()==replacement&&!brain.hasMemoryValue(MemoryModuleType.WALK_TARGET)
+                    &&!brain.hasMemoryValue(MemoryModuleType.PATH),
+                    "The release call preserves a replacement navigation path while removing only its former intent and path memory");
+            // This endpoint component tests synchronous release only. A native
+            // sink can later stop its own behavior when its target disappears.
+            progress.complete=true;
+        });
+    }
+
+    @GameTest(template="empty",batch="huntersgates_residence_native_handoff",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
+    public static void replacementNativeWalkingGoalSurvivesResidenceDepartureOnOrdinaryTicks(GameTestHelper helper)throws Exception{
+        var setupSnapshot=new String[1];var installedPath=new Path[1];var initialBrain=new Object[1];
+        whenReady(helper,"residence_native_handoff",240,(fixture,progress)->{
+            var level=fixture.base.level;var person=fixture.person(1,1);
+            var assigned=CityResidenceActivity.assignment(level,fixture.base.state,person).orElseThrow();
+            var bedside=assigned.bed().east();var next=assigned.bed().offset(-1,0,6);
+            if(progress.body==null){
+                set(person,"routine",CityLifeState.Routine.HOME);set(person,"lastRoutineSlot",level.getGameTime()/6_000);
+                fixture.base.state.density(1);progress.body=fixture.body(person,bedside.north(3),false);return;
+            }
+            var body=progress.body;var brain=body.getBrain();var navigation=body.getNavigation();
+            helper.assertTrue(level.getEntity(person.id())==body&&body.isAlive()&&!body.isNoAi()&&!body.isNoGravity()&&!body.isSleeping(),
+                    "The original awake native body remains the walking owner during the duty handoff");
+            java.util.function.Supplier<String> snapshot=()->{
+                var walk=brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);
+                var actual=navigation.getPath();var remembered=brain.getMemory(MemoryModuleType.PATH).orElse(null);
+                String goal=walk==null?"null":"{class="+walk.getClass().getName()+",identity="+System.identityHashCode(walk)
+                        +",target="+walk.getTarget().currentBlockPosition()+",speed="+walk.getSpeedModifier()+",close="+walk.getCloseEnoughDist()+"}";
+                return "/game_tick="+level.getGameTime()+"/day_time="+level.getDayTime()+"/native_ticks="+body.tickCount
+                        +"/elapsed_native_ticks="+(body.tickCount-progress.nativeStart)+"/body="+body.position()+"/on_ground="+body.onGround()
+                        +"/body_health="+body.getHealth()+"/person_health="+person.health()+"/body_uuid="+body.getUUID()
+                        +"/goal="+goal+"/expected_goal_identity="+System.identityHashCode(progress.foreign)+"/goal_is_expected="+(walk==progress.foreign)
+                        +"/actual="+nativePathDescription(actual)+"/actual_identity="+System.identityHashCode(actual)
+                        +"/actual_is_installed="+(actual!=null&&actual==installedPath[0])
+                        +"/actual_next="+(actual!=null&&!actual.isDone()?actual.getNextNodePos():"none")
+                        +"/brain_path="+nativePathDescription(remembered)+"/brain_path_identity="+System.identityHashCode(remembered)
+                        +"/brain_path_is_actual="+(remembered!=null&&remembered==actual)
+                        +"/brain_path_same_as_actual="+(remembered!=null&&actual!=null&&remembered.sameAs(actual))
+                        +"/brain_path_is_installed="+(remembered!=null&&remembered==installedPath[0])
+                        +"/installed_identity="+System.identityHashCode(installedPath[0])+"/cached_target="+navigation.getTargetPos()
+                        +"/expected_target="+next+"/expected_target_manhattan="+body.blockPosition().distManhattan(next)
+                        +"/brain_identity="+System.identityHashCode(brain)+"/same_brain_as_setup="+(brain==initialBrain[0])
+                        +"/activities="+brain.getActiveActivities().stream().map(Object::toString).sorted().toList()
+                        +"/running_behaviors="+brain.getRunningBehaviors().stream().map(behavior->behavior.debugString()
+                            +"@"+System.identityHashCode(behavior)+":"+behavior.getStatus()).sorted().toList()
+                        +"/profession="+net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION.getKey(body.getVillagerData().getProfession())
+                        +"/villager_xp="+body.getVillagerXp()+"/job_site="+brain.getMemory(MemoryModuleType.JOB_SITE).orElse(null)
+                        +"/potential_job_site="+brain.getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).orElse(null)
+                        +"/native_home="+brain.getMemory(MemoryModuleType.HOME).orElse(null)
+                        +"/hurt_by="+brain.hasMemoryValue(MemoryModuleType.HURT_BY)+"/nearest_hostile="+brain.hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE)
+                        +"/routine="+person.routine()+"/job="+person.job()+"/workplace="+person.workplace()
+                        +"/location="+person.location()+"/destination="+person.destination()+"/trip="+person.trip()+"/home="+person.home();
+            };
+            if(!progress.departing){
+                var goal=brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);var path=navigation.getPath();
+                if(goal==null||!goal.getTarget().currentBlockPosition().equals(bedside)||path==null||path.isDone()
+                        ||!path.getTarget().equals(bedside)||brain.getMemory(MemoryModuleType.PATH).orElse(null)!=path||!nativeWalkRunning(body))return;
+                // Let ordinary native support become ready before stopping
+                // the proven running approach or querying a ground path.
+                if(!body.onGround())return;
+                var cachedBefore=navigation.getTargetPos();var actualBefore=nativePathDescription(path);
+                var brainBefore=nativePathDescription(brain.getMemory(MemoryModuleType.PATH).orElse(null));
+                navigation.stop();var replacement=navigation.createPath(next,0);
+                var candidateBefore=nativePathDescription(replacement);
+                boolean installAttempted=replacement!=null&&replacement.canReach()&&!replacement.isDone();
+                boolean installed=installAttempted&&navigation.moveTo(replacement,.65);
+                var actualAfter=navigation.getPath();var brainAfter=brain.getMemory(MemoryModuleType.PATH).orElse(null);
+                String observation="/candidate="+candidateBefore+"/candidate_after="+nativePathDescription(replacement)
+                        +"/move_to_attempted="+installAttempted+"/move_to_result="+(installAttempted?Boolean.toString(installed):"not_called")
+                        +"/cached_before="+cachedBefore+"/cached_after="+navigation.getTargetPos()
+                        +"/actual_before="+actualBefore+"/actual_after="+nativePathDescription(actualAfter)
+                        +"/actual_is_candidate="+(actualAfter==replacement)+"/brain_before="+brainBefore
+                        +"/brain_after="+nativePathDescription(brainAfter)+"/brain_is_original="+(brainAfter==path)
+                        +"/body="+body.position()+"/on_ground="+body.onGround()+"/native_ticks="+body.tickCount;
+                helper.assertTrue(installed,
+                        "The declared next duty uses a reachable native path through the original common hall"+observation);
+                progress.foreign=new WalkTarget(next,.65F,0);brain.setMemory(MemoryModuleType.WALK_TARGET,progress.foreign);
+                brain.setMemory(MemoryModuleType.PATH,replacement);
+                set(person,"routine",CityLifeState.Routine.COMMUTING);set(person,"destination","pending-workplace");
+                progress.nativeStart=body.tickCount;progress.start=body.position();progress.departing=true;
+                installedPath[0]=replacement;initialBrain[0]=brain;setupSnapshot[0]=snapshot.get();return;
+            }
+            var path=navigation.getPath();var remembered=brain.getMemory(MemoryModuleType.PATH).orElse(null);
+            // Native sink.start publishes its candidate before moveTo keeps
+            // an existing sameAs path. The next sink tick adopts that actual
+            // path; distinct objects can briefly describe the same route.
+            helper.assertTrue(brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null)==progress.foreign
+                    &&path!=null&&!path.isDone()&&path.getTarget().equals(next)&&remembered!=null&&remembered.getTarget().equals(next)
+                    &&path.canReach()&&remembered.canReach()&&remembered.sameAs(path),
+                    "Ordinary residence cleanup and native Brain ticks retain the complete replacement walking goal"
+                            +"/setup={"+setupSnapshot[0]+"}/outcome={"+snapshot.get()+"}");
+            progress.walked=Math.max(progress.walked,body.position().distanceTo(progress.start));
+            if(body.tickCount-progress.nativeStart<=10||remembered!=path)return;
+            helper.assertTrue(progress.walked>.1&&body.getHealth()==20&&person.health()==20,
+                    "The replacement goal keeps moving the same healthy body beyond a complete residence callback interval");
+            com.mojang.logging.LogUtils.getLogger().info("HG_RESIDENCE_HANDOFF_NATIVE_SUCCESS setup={} outcome={}",setupSnapshot[0],snapshot.get());
+            progress.complete=true;
+        });
+    }
+
+    private static boolean nativeWalkRunning(Villager body){
+        return body.getBrain().getRunningBehaviors().stream().anyMatch(behavior->behavior instanceof MoveToTargetSink);
+    }
+
+    private static String nativePathDescription(Path path){
+        return path==null?"null":"{target="+path.getTarget()+",reachable="+path.canReach()+",done="+path.isDone()
+                +",nodes="+path.getNodeCount()+",next="+path.getNextNodeIndex()+"}";
+    }
+
     private static void physical(Villager body){body.tickCount=10;CityLifeService.tickPhysical(body);}
     private static void claimHome(GameTestHelper helper,Residence fixture,Villager body,BlockPos bed){
         helper.assertTrue(fixture.base.level.getPoiManager().take(type->type.is(PoiTypes.HOME),(type,pos)->pos.equals(bed),bed,1)
@@ -252,7 +465,8 @@ public final class NativeSocietyResidenceGameTests {
         var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
     }
     private static final class Progress {
-        Villager body;Vec3 start;long started;double walked;boolean initialized,departing,complete;
+        Villager body;Vec3 start;WalkTarget foreign;long started;int phase,nativeStart;double walked;
+        boolean initialized,departing,reconciled,complete;
     }
     @FunctionalInterface private interface Step { void run(Residence fixture,Progress progress)throws Exception; }
     private static void whenReady(GameTestHelper helper,String name,int ticks,Step step)throws Exception{
@@ -279,7 +493,11 @@ public final class NativeSocietyResidenceGameTests {
                 try{step.run(fixture,progress);if(progress.complete){cleanup.run();helper.succeed();}}
                 catch(Exception error){throw new RuntimeException(error);}
             },cleanup,()->NativeFixtureReadiness.describe(fixture.base.level,required,81,started)
-                    +"/body="+(progress.body==null?"unpublished":progress.body.position()+"/sleep="+progress.body.isSleeping()+"/walked="+progress.walked));
+                    +"/body="+(progress.body==null?"unpublished":progress.body.position()+"/sleep="+progress.body.isSleeping()+"/walked="+progress.walked
+                    +"/native_ticks="+progress.body.tickCount+"/phase="+progress.phase+"/reconciled="+progress.reconciled
+                    +"/walk_target="+progress.body.getBrain().getMemory(MemoryModuleType.WALK_TARGET).map(goal->goal.getTarget().currentBlockPosition()).orElse(null)
+                    +"/actual_path="+(progress.body.getNavigation().getPath()==null?"none":progress.body.getNavigation().getPath().getTarget())
+                    +"/cached_target="+progress.body.getNavigation().getTargetPos()));
         }catch(Exception|Error error){cleanup.run();throw error;}
     }
 

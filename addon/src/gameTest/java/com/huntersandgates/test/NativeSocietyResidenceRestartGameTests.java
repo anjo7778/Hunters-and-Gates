@@ -16,6 +16,8 @@ import java.time.Instant;
 import java.util.*;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
@@ -40,6 +42,7 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.*;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.bus.api.EventPriority;
@@ -60,6 +63,11 @@ public final class NativeSocietyResidenceRestartGameTests {
     private static final Gson JSON=new GsonBuilder().serializeNulls().disableHtmlEscaping().create();
     private static final int PHASE_TICKS=240,STABLE_TICKS=20;
     private static final long NBT_BUDGET=64L*1024*1024;
+    private static final java.lang.reflect.Method STANDING=readMethod(CityResidenceActivity.class,"standing",ServerLevel.class,CityResidenceActivity.Assignment.class,Entity.class);
+    private static final java.lang.reflect.Method ACTIVE_HOME=readMethod(CityResidenceActivity.class,"activeHome",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);
+    private static final java.lang.reflect.Method REAL_BED=readMethod(CityResidenceActivity.class,"realBed",ServerLevel.class,CityResidenceActivity.Assignment.class);
+    private static final java.lang.reflect.Method READY_TO_SLEEP=readMethod(CityResidenceActivity.class,"readyToSleep",ServerLevel.class,CityResidenceActivity.Assignment.class,Villager.class,BlockPos.class);
+    private static final java.lang.reflect.Method SAFE_SPAWN=readMethod(CityLifeService.class,"safeSpawn",ServerLevel.class,BlockPos.class,Entity.class);
     private static Scenario active;
     private NativeSocietyResidenceRestartGameTests(){}
 
@@ -85,6 +93,7 @@ public final class NativeSocietyResidenceRestartGameTests {
         final Map<String,Object> report=new LinkedHashMap<>();final Set<Long> chunks=new TreeSet<>();
         final Map<UUID,CityResidenceActivity.Assignment> assignments=new LinkedHashMap<>();
         final Map<UUID,Villager> bodies=new LinkedHashMap<>();final Map<String,Long> publications=new LinkedHashMap<>();
+        final Map<String,Map<String,Object>> publicationObservations=new TreeMap<>(),lastAwake=new TreeMap<>();
         final Map<Long,LevelChunk> retainedChunks=new LinkedHashMap<>();final Set<Long> unloadedChunks=new HashSet<>();
         final Map<String,Map<String,Object>> nativeLeaves=new TreeMap<>();final List<Map<String,Object>> nativeUnloads=new ArrayList<>();
         final Map<BlockPos,Integer> releasedTickets=new HashMap<>();
@@ -107,6 +116,7 @@ public final class NativeSocietyResidenceRestartGameTests {
             report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());report.put("started",Instant.now().toString());
             report.put("world",world.toString());report.put("native_seed",level.getSeed());report.put("boot_time",bootTime);report.put("tick_rate",20);
             report.put("phase_tick_limit",PHASE_TICKS);report.put("stable_tick_limit",STABLE_TICKS);report.put("publications",publications);
+            report.put("publication_observations",publicationObservations);report.put("last_awake_observations",lastAwake);
             report.put("native_leaves",nativeLeaves);report.put("native_chunk_unloads",nativeUnloads);
             report.put("scope","Declared v6 residence stops with twenty-four sleepers; native shutdown releases and retires them before same-world new-JVM recovery");
         }
@@ -153,7 +163,8 @@ public final class NativeSocietyResidenceRestartGameTests {
             baseline.addProperty("template",apartment.templateId());baseline.addProperty("money",state.totalGold());baseline.add("owners",owners());
             baseline.add("assignments",JSON.toJsonTree(assignmentRows()));baseline.addProperty("initial_day",18_000);
             report.put("fresh_fixture_constructions",1);report.put("fresh_night_changes",1);report.put("resume_night_changes",0);
-            preparedTick=level.getGameTime();bound=true;watch();armed=true;SocietyServices.changed(server);
+            preparedTick=level.getGameTime();report.put("baseline",baseline);report.put("prepared_tick",preparedTick);
+            bound=true;watch();armed=true;SocietyServices.changed(server);
         }
 
         @SuppressWarnings("unchecked") void resume()throws Exception{
@@ -179,7 +190,7 @@ public final class NativeSocietyResidenceRestartGameTests {
             report.put("exact_saved_infrastructure_loaded",true);report.put("original_forced_chunks_loaded",true);report.put("native_playerdata_loaded",true);
             report.put("original_bodies_absent",true);report.put("resume_fixture_constructions",0);report.put("resume_chunk_tickets_added",0);
             report.put("resume_item_assignments",0);report.put("resume_population_assignments",0);report.put("resume_night_changes",0);
-            preparedTick=bootTime;armed=true;
+            preparedTick=bootTime;report.put("baseline",baseline);report.put("prepared_tick",preparedTick);armed=true;
         }
 
         @SuppressWarnings("unchecked") void admitLoadedComponent()throws Exception{
@@ -206,6 +217,7 @@ public final class NativeSocietyResidenceRestartGameTests {
                 for(var body:present){
                     var prior=bodies.putIfAbsent(body.getUUID(),body);check(prior==null||prior==body,"A resident cannot be replaced during its bounded native activity");
                     var bed=assignments.get(body.getUUID()).bed();
+                    if(!body.isSleeping())lastAwake.put(body.getUUID().toString(),diagnostic(body));
                     sleeping&=body.isSleeping()&&body.getSleepingPos().filter(bed::equals).isPresent()
                             &&level.getBlockState(bed).getValue(BedBlock.OCCUPIED)&&level.getPoiManager().getFreeTickets(bed)==0;
                 }
@@ -221,7 +233,8 @@ public final class NativeSocietyResidenceRestartGameTests {
             publication=event->{
                 if(event.getLevel()!=level||!(event.getEntity() instanceof Villager body)||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))return;
                 try{check(assignments.containsKey(body.getUUID())&&publications.putIfAbsent(body.getUUID().toString(),level.getGameTime())==null,
-                        "Only one publication of each original residence identity is permitted");}
+                        "Only one publication of each original residence identity is permitted");
+                    publicationObservations.put(body.getUUID().toString(),diagnostic(body));}
                 catch(Throwable failure){callbackError=failure.toString();}
             };
             NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class,publication);
@@ -360,13 +373,99 @@ public final class NativeSocietyResidenceRestartGameTests {
             check(visible.size()==result.size()&&new HashSet<>(visible).equals(new HashSet<>(result)),"No duplicate or foreign civilian view occupies the apartment");return List.copyOf(result);
         }
         Map<String,Object> snapshot(){
-            var live=liveBodies();var rows=live.stream().map(b->Map.<String,Object>of("id",b.getUUID().toString(),"tick_count",b.tickCount,
+            var live=liveBodies();for(var body:live)if(!body.isSleeping())lastAwake.put(body.getUUID().toString(),diagnostic(body));
+            var rows=live.stream().map(b->Map.<String,Object>of("id",b.getUUID().toString(),"tick_count",b.tickCount,
                     "position",List.of(b.getX(),b.getY(),b.getZ()),"sleeping",b.isSleeping(),"bed",b.getSleepingPos().map(NativeSocietyResidenceRestartGameTests::xyz).orElse(List.of()),
                     "health",b.getHealth())).sorted(Comparator.comparing(row->row.get("id").toString())).toList();
             int occupied=0,taken=0;for(var unit:ResidentialFixtures.units(apartment))for(var bed:unit.beds()){
                 if(level.getBlockState(bed).getValue(BedBlock.OCCUPIED))occupied++;if(level.getPoiManager().getFreeTickets(bed)==0)taken++;}
             return Map.of("tick",level.getGameTime(),"day",level.getDayTime(),"bodies",rows,"occupied_beds",occupied,"reserved_beds",taken,
                     "people",state.civilians().size(),"households",state.households().size(),"money",state.totalGold());
+        }
+
+        /** Bounded passive diagnostics: one publication and one last-awake row
+         * per original UUID. These reads never call sleep/claim, navigation,
+         * body placement, a clock setter or a chunk-acquiring API. */
+        Map<String,Object> diagnostic(Villager body){
+            var row=new LinkedHashMap<String,Object>();
+            try{
+                row.put("tick",level.getGameTime());row.put("tick_count",body.tickCount);
+                row.put("position",vector(body.position()));row.put("velocity",vector(body.getDeltaMovement()));
+                row.put("on_ground",body.onGround());row.put("pose",body.getPose().name());row.put("sleeping",body.isSleeping());
+                row.put("sleeping_pos",body.getSleepingPos().map(NativeSocietyResidenceRestartGameTests::xyz).orElse(List.of()));
+                row.put("health",body.getHealth());row.put("no_ai",body.isNoAi());row.put("no_gravity",body.isNoGravity());
+                row.put("canonical",level.getEntity(body.getUUID())==body);row.put("passenger",body.isPassenger());
+                row.put("attack_target",body.getTarget()==null?null:body.getTarget().getUUID().toString());
+                var person=state.civilian(body.getUUID());var home=assignments.get(body.getUUID());
+                if(person!=null){
+                    var personRow=new LinkedHashMap<String,Object>();var saved=person.position();
+                    personRow.put("position",saved==null?null:List.of(saved.x(),saved.y(),saved.z()));
+                    personRow.put("routine",person.routine().name());personRow.put("home",person.home());personRow.put("location",person.location());
+                    personRow.put("destination",person.destination());personRow.put("trip",person.trip()==null?null:person.trip().toString());
+                    personRow.put("recovery_until",value(person,"recoveryUntil"));row.put("person",personRow);
+                }
+                var brain=body.getBrain();var walk=brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);
+                var navigation=body.getNavigation();var path=navigation.getPath();
+                var brainPath=brain.getMemory(MemoryModuleType.PATH).orElse(null);
+                var brainRow=new LinkedHashMap<String,Object>();
+                brainRow.put("home",global(brain.getMemory(MemoryModuleType.HOME).orElse(null)));
+                brainRow.put("job_site",global(brain.getMemory(MemoryModuleType.JOB_SITE).orElse(null)));
+                brainRow.put("potential_job_site",global(brain.getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).orElse(null)));
+                brainRow.put("meeting_point",global(brain.getMemory(MemoryModuleType.MEETING_POINT).orElse(null)));
+                brainRow.put("active_noncore",brain.getActiveNonCoreActivity().map(Object::toString).orElse("none"));
+                brainRow.put("hurt_by",brain.hasMemoryValue(MemoryModuleType.HURT_BY));
+                brainRow.put("nearest_hostile",brain.hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE));
+                brainRow.put("cannot_reach_since",brain.getMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE).orElse(null));
+                brainRow.put("last_slept",brain.getMemory(MemoryModuleType.LAST_SLEPT).orElse(null));
+                brainRow.put("last_woken",brain.getMemory(MemoryModuleType.LAST_WOKEN).orElse(null));
+                brainRow.put("walk_target",walk==null?null:Map.of("position",vector(walk.getTarget().currentPosition()),
+                        "block",xyz(walk.getTarget().currentBlockPosition()),"close_enough",walk.getCloseEnoughDist(),"speed",walk.getSpeedModifier()));
+                brainRow.put("path",pathDiagnostic(brainPath));brainRow.put("path_is_navigation",brainPath!=null&&brainPath==path);row.put("brain",brainRow);
+                var navigationRow=new LinkedHashMap<String,Object>();navigationRow.put("done",navigation.isDone());
+                navigationRow.put("cached_target",navigation.getTargetPos()==null?null:xyz(navigation.getTargetPos()));
+                navigationRow.put("path",pathDiagnostic(path));row.put("navigation",navigationRow);
+                var move=body.getMoveControl();row.put("move_control",Map.of("wanted",List.of(move.getWantedX(),move.getWantedY(),move.getWantedZ()),
+                        "has_wanted",move.hasWanted(),"speed",move.getSpeedModifier()));
+                if(home!=null){
+                    var bed=home.bed();var room=home.unit().room();
+                    row.put("assignment",Map.of("unit",home.unit().index(),"bed",xyz(bed),
+                            "room",List.of(room.minX(),room.minY(),room.minZ(),room.maxX(),room.maxY(),room.maxZ())));
+                    var target=(BlockPos)STANDING.invoke(null,level,home,body);
+                    row.put("standing",target==null?null:xyz(target));row.put("real_bed",REAL_BED.invoke(null,level,home));
+                    row.put("canonical_active_home",ACTIVE_HOME.invoke(null,level,state,person,body)!=null);
+                    var candidates=new ArrayList<Map<String,Object>>();
+                    for(var direction:List.of(Direction.EAST,Direction.WEST,Direction.SOUTH,Direction.NORTH)){
+                        var pos=bed.relative(direction);var candidate=new LinkedHashMap<String,Object>();
+                        candidate.put("position",xyz(pos));candidate.put("inside_room",room.bounds().contains(Vec3.atBottomCenterOf(pos)));
+                        boolean loaded=level.hasChunkAt(pos)&&level.hasChunkAt(pos.above())&&level.hasChunkAt(pos.below());candidate.put("loaded",loaded);
+                        if(loaded){
+                            var bounds=new AABB(pos.getX()+.2,pos.getY(),pos.getZ()+.2,pos.getX()+.8,pos.getY()+1.95,pos.getZ()+.8);
+                            candidate.put("block",level.getBlockState(pos).toString());candidate.put("above",level.getBlockState(pos.above()).toString());
+                            candidate.put("below",level.getBlockState(pos.below()).toString());candidate.put("below_sturdy",level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),Direction.UP));
+                            candidate.put("no_collision",level.noCollision(body,bounds));candidate.put("liquid",level.containsAnyLiquid(bounds));
+                            var entities=level.getEntities(body,bounds,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity);
+                            candidate.put("living_count",entities.size());candidate.put("living",entities.stream().limit(8).map(e->e.getUUID().toString()).toList());
+                            candidate.put("safe_spawn",SAFE_SPAWN.invoke(null,level,pos,body));
+                        }
+                        candidates.add(candidate);
+                    }
+                    row.put("standing_candidates",candidates);
+                    boolean loaded=loadedBetween(body.blockPosition(),bed);row.put("admission_read_envelope_loaded",loaded);
+                    // This private predicate only reads admission conditions;
+                    // maySleep and claimHome would mutate native POI claims.
+                    row.put("read_only_ready_to_sleep",loaded?READY_TO_SLEEP.invoke(null,level,home,body,target):null);
+                }
+            }catch(Throwable failure){row.put("diagnostic_error",failure.toString());}
+            return row;
+        }
+
+        boolean loadedBetween(BlockPos from,BlockPos to){
+            int minX=Math.min(from.getX(),to.getX())>>4,maxX=Math.max(from.getX(),to.getX())>>4;
+            int minZ=Math.min(from.getZ(),to.getZ())>>4,maxZ=Math.max(from.getZ(),to.getZ())>>4;
+            if((long)(maxX-minX+1)*(maxZ-minZ+1)>16)return false;
+            for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)
+                if(!chunks.contains(ChunkPos.asLong(x,z))||level.getChunkSource().getChunkNow(x,z)==null)return false;
+            return true;
         }
         void assertFreeBeds(){for(var unit:ResidentialFixtures.units(apartment))for(var bed:unit.beds())check(
                 !level.getBlockState(bed).getValue(BedBlock.OCCUPIED)&&!level.getBlockState(bed.north()).getValue(BedBlock.OCCUPIED)
@@ -411,6 +510,19 @@ public final class NativeSocietyResidenceRestartGameTests {
         }
     }
     private static List<Integer> xyz(BlockPos pos){return List.of(pos.getX(),pos.getY(),pos.getZ());}
+    private static List<Double> vector(Vec3 pos){return List.of(pos.x,pos.y,pos.z);}
+    private static Map<String,Object> global(GlobalPos position){return position==null?null:Map.of("dimension",position.dimension().location().toString(),"position",xyz(position.pos()));}
+    private static Map<String,Object> pathDiagnostic(net.minecraft.world.level.pathfinder.Path path){
+        if(path==null)return null;var row=new LinkedHashMap<String,Object>();int next=path.getNextNodeIndex();
+        row.put("target",xyz(path.getTarget()));row.put("can_reach",path.canReach());row.put("done",path.isDone());
+        row.put("nodes",path.getNodeCount());row.put("next_index",next);
+        row.put("next",next>=0&&next<path.getNodeCount()?xyz(path.getNode(next).asBlockPos()):null);
+        row.put("end",path.getEndNode()==null?null:xyz(path.getEndNode().asBlockPos()));return row;
+    }
+    private static java.lang.reflect.Method readMethod(Class<?> owner,String name,Class<?>...arguments){
+        try{var method=owner.getDeclaredMethod(name,arguments);method.setAccessible(true);return method;}
+        catch(ReflectiveOperationException failure){throw new IllegalStateException("Missing passive residence diagnostic method: "+name,failure);}
+    }
     private static Object value(Object owner,String name)throws Exception{var f=owner.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(owner);}
     private static void field(Object owner,String name,Object value)throws Exception{var f=owner.getClass().getDeclaredField(name);f.setAccessible(true);f.set(owner,value);}
     private static Set<Long> longSet(long[] values){var result=new TreeSet<Long>();for(long value:values)check(result.add(value),"Unique saved native chunk ticket");return result;}

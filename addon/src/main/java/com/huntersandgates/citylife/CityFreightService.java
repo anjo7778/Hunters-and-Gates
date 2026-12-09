@@ -165,7 +165,10 @@ public final class CityFreightService {
         if(!server.isSameThread()||state.reconstructionCommit||state.parcels.size()>=512)return;
         var level=server.overworld();var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return;
-        for(var to:plan.repairSuppliers())if(dispatchMunicipalSupply(server,state,cycle,plan,to))return;
+        var suppliers=plan.repairSuppliers();
+        int next=MunicipalFreightDispatchOrder.next(state.municipalFreightCursor,suppliers.size(),
+                index->dispatchMunicipalSupply(server,state,cycle,plan,suppliers.get(index)));
+        if(state.municipalFreightCursor!=next){state.municipalFreightCursor=next;state.changed();}
     }
     private static boolean dispatchMunicipalSupply(MinecraftServer server,CityLifeState state,long cycle,
                                                     InfrastructurePlan plan,InfrastructurePlan.Facility to){

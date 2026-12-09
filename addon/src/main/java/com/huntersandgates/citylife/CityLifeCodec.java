@@ -32,6 +32,7 @@ public final class CityLifeCodec {
         root.addProperty("businessCursor",s.businessCursor);
         if(s.developmentCursor!=0)root.addProperty("developmentCursor",s.developmentCursor);
         if(s.cityGrowthCursor!=0)root.addProperty("cityGrowthCursor",s.cityGrowthCursor);
+        if(s.municipalFreightCursor!=0)root.addProperty("municipalFreightCursor",s.municipalFreightCursor);
         root.addProperty("parcelCursor",s.parcelCursor);
         root.addProperty("hunterCursor",s.hunterCursor);
         root.add("properties", JSON.toJsonTree(s.properties.values())); root.add("civilians", JSON.toJsonTree(s.civilians.values()));
@@ -96,7 +97,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","additionalMunicipalOre","development","housingDevelopment","housing","additionalDevelopments","additionalHousing","developmentCursor","constructionWorks","cityGrowthCursor"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","additionalMunicipalOre","development","housingDevelopment","housing","additionalDevelopments","additionalHousing","developmentCursor","constructionWorks","cityGrowthCursor","municipalFreightCursor"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -110,6 +111,7 @@ public final class CityLifeCodec {
         s.businessCursor=integer(root,"businessCursor",0,CityLifeState.MAX_BUSINESSES);
         s.developmentCursor=root.has("developmentCursor")?integer(root,"developmentCursor",0,CityLifeState.MAX_DEVELOPMENTS):0;
         s.cityGrowthCursor=root.has("cityGrowthCursor")?integer(root,"cityGrowthCursor",0,CityLifeState.MAX_DEVELOPMENT_SITES-1):0;
+        s.municipalFreightCursor=root.has("municipalFreightCursor")?integer(root,"municipalFreightCursor",0,CityLifeState.MAX_DEVELOPMENT_SITES-1):0;
         s.parcelCursor=integer(root,"parcelCursor",0,512);
         s.hunterCursor=integer(root,"hunterCursor",0,512);
         s.density = integer(root, "density", 0, 64);
@@ -449,6 +451,7 @@ public final class CityLifeCodec {
                     ||repairCrew.contains(cargo.carrier())&&!cargo.carrier().equals(job.repairWorker))throw invalid();
         }
         if(s.cityGrowthCursor<0||s.cityGrowthCursor>=CityLifeState.MAX_DEVELOPMENT_SITES
+                ||s.municipalFreightCursor<0||s.municipalFreightCursor>=CityLifeState.MAX_DEVELOPMENT_SITES
                 ||s.developmentCursor<0||s.developmentCursor>CityLifeState.MAX_DEVELOPMENTS
                 ||s.developments().size()>CityLifeState.MAX_DEVELOPMENTS
                 ||s.housingReservations().size()>CityLifeState.MAX_HOUSING_RESERVATIONS

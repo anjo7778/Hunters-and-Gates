@@ -554,6 +554,7 @@ public final class CityLifeState {
     int density = 24;
 
     int cityGrowthCursor;
+    int municipalFreightCursor;
     final LinkedHashMap<String,ConstructionWork> constructionWorks=new LinkedHashMap<>();
     public CityLifeState() {}
     public long changes() { return changes; }

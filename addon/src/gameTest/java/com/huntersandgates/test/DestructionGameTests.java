@@ -43,6 +43,19 @@ public final class DestructionGameTests {
     private static final String BATCH="huntersgates_destruction";
     private DestructionGameTests() {}
 
+    @GameTest(template="empty",timeoutTicks=100,batch="huntersgates_unknown_hunter_identity")
+    public static void unknownNativeHunterCannotGrantAnIdleSocietyRepairExemption(GameTestHelper h){
+        var level=h.getLevel();var body=net.solocraft.init.SololevelingModEntities.HUNTER.get().create(level);
+        h.assertTrue(body!=null,"The required native Hunter type exists independently of optional Society");
+        try{
+            body.setPos(Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(2,2,2))));
+            h.assertTrue(level.addFreshEntity(body),"One original unmanaged native body is published");
+            h.assertTrue(!com.huntersandgates.destruction.DestructionCityBridge.idleKnownHunter(body),
+                    "An unmanaged actor cannot acquire Society identity or bypass a repair hold, including when Society is absent");
+        }finally{body.discard();}
+        h.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=40,batch=BATCH)
     public static void defaultOffPreservesBlocksAndCreatesNoDamage(GameTestHelper h){
         h.assertTrue(DestructionPolicy.defaults().mode()==DestructionPolicy.Mode.OFF,"New worlds default to no destruction");

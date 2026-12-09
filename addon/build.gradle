@@ -505,6 +505,14 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
+            // These finite components require the actual Society owner and
+            // its native fixture; they are not optional-absence controls.
+            java.exclude '**/NativeRegionalFreightRoadGameTests.java'
+            java.exclude '**/NativeMunicipalDistrictGameTests.java'
+            java.exclude '**/NativeMunicipalMaterialFreightGameTests.java'
+            java.exclude '**/NativeMunicipalMaterialIntakeGameTests.java'
+            java.exclude '**/NativeCityLargeDisasterGameTests.java'
+            java.exclude '**/NativeGrowthProfileReadOnlyGameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
             java.exclude '**/NativeTransportDriverVisibilityGameTests.java'

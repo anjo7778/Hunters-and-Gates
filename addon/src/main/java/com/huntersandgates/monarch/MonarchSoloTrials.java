@@ -46,6 +46,7 @@ public final class MonarchSoloTrials {
     private static final class Run {
         final ServerLevel level;final Visit visit;final LivingEntity actor;
         final Set<ChunkPos> chunks=new HashSet<>();final Set<UUID> mobs=new HashSet<>();
+        final Map<UUID,LivingEntity> vanguard=new HashMap<>();
         final Map<UUID,Long> ownedFire=new HashMap<>();
         UUID boss;boolean returning;
         Run(ServerLevel level,Visit visit,LivingEntity actor){this.level=level;this.visit=visit;this.actor=actor;}
@@ -152,6 +153,7 @@ public final class MonarchSoloTrials {
             var result=DungeonMobLevelAdapter.spawnExact(run.level,boss?EntityType.RAVAGER:EntityType.VINDICATOR,BlockPos.containing(point(position)),180,spec);
             if(!result.succeeded())throw new IllegalStateException(result.message());
             var mob=result.mob();mob.setPersistenceRequired();encounter.trackMob(mob.getUUID());run.mobs.add(mob.getUUID());
+            if(!boss)run.vanguard.put(mob.getUUID(),mob);
             com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_SOLO_ORIGINAL_SPAWN instance={} body={} encounter={} marker={} role={} level={} type={}",
                     instance.id(),mob.getUUID(),key,marker,spec.role(),result.appliedLevel(),net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()));
             if(boss)run.boss=mob.getUUID();mob.setTarget(run.actor);
@@ -334,11 +336,15 @@ public final class MonarchSoloTrials {
                 com.mojang.logging.LogUtils.getLogger().warn("Monarch solo foreign presence instance={} bodies={}",run.visit.instance(),outsiders);
                 finish(run,false);continue;
             }
-            // The guardian is also a real opportunity to demonstrate personal mastery.
-            // Clearing the vanguard may open its encounter; only the full paid proof plus
-            // original guardian defeat can award a stage.
-            boolean vanguardDefeated=run.boss==null&&run.mobs.stream().noneMatch(id->run.level.getEntity(id) instanceof LivingEntity mob&&mob.isAlive());
-            if(run.boss==null&&(vanguardDefeated||MonarchAuthorityTrials.readyForSoloBoss(run.actor)))spawn(run,"sovereign",true);
+            // Finish the first native encounter before opening the guardian.
+            // Original body references distinguish a real death from a fresh
+            // entity which has not joined the loaded UUID index yet.
+            boolean vanguardDefeated=run.boss==null&&run.vanguard.size()==4
+                    &&run.vanguard.values().stream().allMatch(LivingEntity::isDeadOrDying);
+            if(vanguardDefeated){
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_SOLO_BOSS_GATE instance={} original_vanguard=4 confirmed_dead=4",run.visit.instance());
+                spawn(run,"sovereign",true);
+            }
             if(run.boss!=null&&run.level.getEntity(run.boss) instanceof LivingEntity boss&&!boss.isAlive()){
                 finish(run,false);continue;
             }

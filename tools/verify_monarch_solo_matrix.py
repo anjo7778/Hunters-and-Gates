@@ -103,6 +103,8 @@ def audit(run):
             header=one(prefix+("solo_expedition_v7" if identity=="evolution" and stage=="COMPLETE" else "solo_expedition_v6"));instance=header["encounter"];body=header["target"]
             require(header["event"]==aid and header["native_cast"] is None and header["tick"]==field(a,"started_at",4) and all(x["encounter"]==instance for x in fs),"Changed original body, clock or instance")
             require(instance not in all_instances,"Reused trial instance");all_instances.add(instance)
+            require(log.count("HG_MONARCH_SOLO_BOSS_GATE instance="+instance+" original_vanguard=4 confirmed_dead=4")==1,
+                    "Guardian did not open through the original vanguard death gate")
             visit=visits[instance]
             require(field(visit,"holder",8)==holder and uid(visit,"body")==body and field(visit,"monarch",8)==identity and field(visit,"stage",8)==stage and field(visit,"status",8)=="CLOSED" and field(visit,"victory",1)==1,"Not a closed same-body personal victory")
             require(field(field(visit,"home",10),"dimension",8)=="minecraft:overworld","Changed original return realm")

@@ -363,6 +363,12 @@ public final class NativeSocietyMonarchSoloGameTests {
                     return;
                 }
                 helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided "+monarch+" candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
+                var personal=MonarchSoloTrials.admitted(actor,MonarchSoloTrials.instance(actor),false);
+                if(personal!=null&&personal.encounter("sovereign").orElseThrow().activated())
+                    helper.assertTrue(((net.minecraft.server.level.ServerLevel)actor.level()).getEntitiesOfClass(net.minecraft.world.entity.monster.Vindicator.class,
+                            actor.getBoundingBox().inflate(48),enemy->enemy.isAlive()&&personal.id().toString().equals(enemy.getPersistentData().getString(
+                                net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.INSTANCE_TAG))).isEmpty(),
+                            "The original guardian opens only after all four original vanguard enemies die");
                 if(java.util.Set.of("creation","evolution","judgment").contains(monarch)&&(helper.getTick()-started)%100==0)
                     com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_CAST_READINESS monarch={} elapsed={} {}",monarch,helper.getTick()-started,readiness());
                 if(monarch.equals("void")&&(helper.getTick()-started)%20==0){

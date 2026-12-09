@@ -30,6 +30,8 @@ public final class FoodDriverReturnGameTests {
     public static void foodFreeReturnContinuationCannotGrantAnUnpaidDriverWork(GameTestHelper h)throws Exception{run(h,2);}
     @GameTest(template="food_street",batch="huntersgates_food_driver_dining",timeoutTicks=1800)
     public static void foodFreeReturnContinuationCannotReplaceAnActualDiningOrder(GameTestHelper h)throws Exception{run(h,3);}
+    @GameTest(template="food_street",batch="huntersgates_food_internal_travel",timeoutTicks=1800)
+    public static void foodInternalShipmentWalksDuringItsMinimumTimeAndKeepsOriginalArrivalAndEscrow(GameTestHelper h)throws Exception{run(h,4);}
     private static void run(GameTestHelper h,int control)throws Exception{
         var work=new Work(h,control);
         h.testInfo.addListener(new GameTestListener(){
@@ -48,6 +50,7 @@ public final class FoodDriverReturnGameTests {
         final Map<String,Map<Object,Object>> maps=new LinkedHashMap<>();final Map<String,Object> previous=new HashMap<>();
         final Set<String> present=new HashSet<>();final UUID driver=UUID.randomUUID();
         Villager body;Vec3 position;long began=-1;int setup,cursor;double walked;boolean closed,installed;
+        long travelDue=-1,originalMoney,originalBread;boolean earlyNativeMovement;FoodDistrictPlan.Site internalTarget;
         Work(GameTestHelper h,int control){
             this.h=h;this.control=control;level=h.getLevel();server=level.getServer();
             district=new FoodSavedData.District("driver_return_component",level.dimension().location().toString(),
@@ -79,12 +82,18 @@ public final class FoodDriverReturnGameTests {
                 food.addCitizen(id,"Inactive declared row "+i,FoodEconomy.CitizenKind.CIVILIAN,FoodRuntime.position(level,source.counter()),0);
                 food.setCitizenAvailability(id,false);
             }
-            food.addCitizen(driver,"Returning original driver",FoodEconomy.CitizenKind.CIVILIAN,FoodRuntime.position(level,start.entrance()),40);
+            var initial=control==4?source.loadingDock():start.entrance();
+            food.addCitizen(driver,"Returning original driver",FoodEconomy.CitizenKind.CIVILIAN,FoodRuntime.position(level,initial),40);
             food.assignWorker(driver,source.id(),FoodEconomy.WorkerRole.DRIVER,0,0);
             food.tick(level.getGameTime(),128,FoodEconomy.UNLOADED);
             h.assertTrue(food.citizens().size()==124&&food.business(source.id()).workers().getFirst().onDuty()==(control!=2),
                     "The appearance queue has 124 original rows and only an actually funded driver is paid");
-            var result=FoodWorldActors.ensureOnce(level,driver,"Returning original driver",source.id(),"DRIVER",start.entrance(),true);
+            if(control==4){
+                internalTarget=plan.sites().stream().filter(s->s.kind().equals("AGRICULTURAL_CENTER")).findFirst().orElseThrow();
+                food.addBusiness(internalTarget.id(),FoodEconomy.BusinessKind.AGRICULTURAL_CENTER,"Finite internal buyer",FoodRuntime.position(level,internalTarget.counter()),1000,2048,0);
+                food.importStock(source.id(),"minecraft:bread",8);originalMoney=food.totalMoney();originalBread=food.totalCommodity("minecraft:bread");
+            }
+            var result=FoodWorldActors.ensureOnce(level,driver,"Returning original driver",source.id(),"DRIVER",initial,true);
             h.assertTrue(result.created()&&result.actor()!=null,"Only one declared original native body is created");body=result.actor();position=body.position();
             installed=true;
             for(String name:List.of("ACTIVE","ACTOR_CURSOR","COURIER_CURSOR")){
@@ -133,16 +142,44 @@ public final class FoodDriverReturnGameTests {
                     level.getChunk(chunk.x,chunk.z,ChunkStatus.FULL,true);return;
                 }
                 if(!NativeFixtureReadiness.ready(level,chunks.stream().map(ChunkPos::toLong).toList(),plan.origin().getY()+1))return;
-                begin();if(control>0)control();return;
+                begin();if(control>0&&control<4)control();return;
             }
             double step=body.position().distanceTo(position);walked+=step;position=body.position();
             h.assertTrue(level.getEntity(driver)==body&&body.isAlive()&&!body.isNoAi()&&!body.isPassenger()&&step<=1.5,
                     "Every observed step retains one living original body and native navigation/physics");
+            if(control==4){internalTravel();return;}
             h.assertTrue(saved.economy().shipments().isEmpty()&&saved.economy().completedDeliveries()==0&&saved.economy().business(source.id()).stock().isEmpty(),
                     "Returning an empty driver grants no cargo, stock, delivery receipt or payment");
             boolean arrived=body.distanceToSqr(Vec3.atBottomCenterOf(source.loadingDock()))<=1.7*1.7;
             h.assertTrue(level.getGameTime()-began<=1000,"The free driver's route must progress independently of the 124-row appearance cursor: walked="+walked+" body="+position);
             if(arrived){h.assertTrue(walked>48,"Only an actual continuous native walk completes this return");close();h.succeed();}
+        }
+        void internalTravel(){
+            var food=saved.economy();
+            h.assertTrue(level.getGameTime()-began<=1000,"The original finite internal native journey retains its ordinary-tick guard");
+            var shipment=food.shipments().stream().findFirst().orElse(null);
+            if(shipment!=null){
+                h.assertTrue(shipment.courier().equals(driver)&&shipment.fromBusiness().equals(source.id())
+                                &&shipment.toBusiness().equals(internalTarget.id())&&shipment.quantity()==8&&shipment.escrow()>0,
+                        "Only the original driver's finite eight-loaf order and original buyer escrow own this native journey");
+                if(shipment.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_PICKUP&&travelDue<0){
+                    travelDue=shipment.dueAt();h.assertTrue(travelDue>level.getGameTime(),"Actual pickup starts the unchanged future minimum arrival clock");
+                }
+            }
+            if(travelDue>=0&&level.getGameTime()<travelDue&&walked>1)earlyNativeMovement=true;
+            if(travelDue>=0&&level.getGameTime()>=travelDue)h.assertTrue(earlyNativeMovement,
+                    "A loaded internal driver must physically walk during its minimum travel interval, rather than idle then begin a second interval");
+            if(travelDue<0||level.getGameTime()<travelDue)h.assertTrue(food.completedDeliveries()==0
+                            &&food.business(internalTarget.id()).stock().getOrDefault("minecraft:bread",0)==0,
+                    "Early native walking or actual arrival cannot bypass the original minimum clock and escrow custody");
+            h.assertTrue(food.totalMoney()==originalMoney&&food.totalCommodity("minecraft:bread")==originalBread,
+                    "All walking and waiting conserve the original accounts, cargo and finite native fixture stock");
+            if(food.completedDeliveries()==0)return;
+            h.assertTrue(earlyNativeMovement&&food.completedDeliveries()==1&&shipment==null&&walked>20
+                            &&body.distanceToSqr(Vec3.atBottomCenterOf(internalTarget.loadingDock()))<=1.7*1.7
+                            &&food.business(internalTarget.id()).stock().getOrDefault("minecraft:bread",0)==8,
+                    "Only minimum time plus actual native dock arrival releases exactly the original cargo and payment");
+            close();h.succeed();
         }
         public void close(){
             if(closed)return;closed=true;if(body!=null&&!body.isRemoved())body.discard();

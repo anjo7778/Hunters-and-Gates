@@ -646,11 +646,15 @@ public final class FoodEconomy {
             s.status=ShipmentStatus.IN_TRANSIT;s.dueAt=safeTime(now,s.travelTicks);
             Citizen courier=citizens.get(s.courier);if(courier!=null)courier.targetBusiness=s.to;
         }
-        if(now<s.dueAt)return;
         Business source=businesses.get(s.from),destination=businesses.get(s.to);
         if(source==null||destination==null)throw new IllegalStateException("Shipment lost its registered owner");
         ShipmentView view=view(s);
-        if(gate.requiresPhysicalDelivery(view)&&!gate.deliveryArrived(view)){s.status=ShipmentStatus.WAITING_FOR_ARRIVAL;return;}
+        // Loaded internal cargo uses its original travel interval for actual
+        // walking, just like City deliveries. Time and real final arrival are
+        // still both required before stock or escrow can change hands.
+        boolean arrived=!gate.requiresPhysicalDelivery(view)||gate.deliveryArrived(view);
+        if(now<s.dueAt)return;
+        if(!arrived){s.status=ShipmentStatus.WAITING_FOR_ARRIVAL;return;}
         if(freeSpace(destination)<s.quantity||source.balance>MAX_BALANCE-s.escrow){s.status=ShipmentStatus.WAITING_FOR_SPACE;return;}
         add(destination.stock,s.item,s.quantity);source.balance+=s.escrow;shipments.remove(s.id);deliveryCount++;
         Citizen courier=citizens.get(s.courier);if(courier!=null){courier.activity=Activity.IDLE;courier.targetBusiness=source.id;}

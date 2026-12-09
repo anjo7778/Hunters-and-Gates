@@ -252,6 +252,28 @@ class FoodEconomyTest {
         FoodEconomy e=shipping();e.tick(0,128,UNLOADED);e.tick(0,128,UNLOADED);long due=e.shipments().getFirst().dueAt();
         e.tick(due-1,128,UNLOADED);assertEquals(0,e.completedDeliveries());e.tick(due,128,UNLOADED);assertEquals(1,e.completedDeliveries());
     }
+    @Test void loadedInternalCourierTravelsDuringMinimumTimeButCannotSettleBeforeTimeAndActualArrival(){
+        var e=shipping();var requests=new AtomicInteger();var arrived=new AtomicBoolean(false);
+        WorkGate nativeGate=new WorkGate(){
+            public boolean workAllowed(BusinessView b){return true;}
+            public boolean requiresPhysicalDelivery(ShipmentView s){return true;}
+            public boolean deliveryArrived(ShipmentView s){requests.incrementAndGet();return arrived.get();}
+            public boolean customerPresent(UUID id,String b){return true;}
+            public boolean pickupAllowed(ShipmentView s){return true;}
+        };
+        e.tick(0,128,nativeGate);e.tick(0,128,nativeGate);
+        long due=e.shipments().getFirst().dueAt(),money=e.totalMoney(),bread=e.totalCommodity(mc("bread"));
+        assertTrue(due>1);requests.set(0);e.tick(1,128,nativeGate);
+        assertTrue(requests.get()>0,"A loaded courier must receive native movement requests during its original travel interval");
+        assertEquals(0,e.completedDeliveries());assertEquals(0,e.business("target").stock().getOrDefault(mc("bread"),0));
+        arrived.set(true);e.tick(due-1,128,nativeGate);
+        assertEquals(0,e.completedDeliveries(),"Early actual arrival still cannot bypass the original minimum time");
+        arrived.set(false);e.tick(due,128,nativeGate);
+        assertEquals(ShipmentStatus.WAITING_FOR_ARRIVAL,e.shipments().getFirst().status());assertEquals(0,e.completedDeliveries());
+        arrived.set(true);e.tick(due+1,128,nativeGate);e.tick(due+1,128,nativeGate);
+        assertEquals(1,e.completedDeliveries());assertTrue(e.shipments().isEmpty());assertEquals(10,e.business("target").stock().get(mc("bread")));
+        assertEquals(money,e.totalMoney());assertEquals(bread,e.totalCommodity(mc("bread")));
+    }
     @Test void courierMustCollectReservedCargoBeforeTravelClockStarts(){
         FoodEconomy e=shipping();AtomicBoolean pickup=new AtomicBoolean(false);
         WorkGate nativeGate=new WorkGate(){

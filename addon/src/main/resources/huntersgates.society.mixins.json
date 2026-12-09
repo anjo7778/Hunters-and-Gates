@@ -55,6 +55,7 @@
     "HunterAIHelperMixin",
     "HunterCombatAIManagerMixin",
     "NativeCombatCostInvoker",
+    "NativeMovementAttackInvoker",
     "NativeSummonThreatMixin",
     "HunterCombatMovementManagerMixin",
     "HunterPresenceManagerMixin",

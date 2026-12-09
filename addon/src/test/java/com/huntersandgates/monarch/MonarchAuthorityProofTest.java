@@ -17,6 +17,20 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Synthetic proof fixtures test journal validation; they do not claim to earn a native trial. */
 final class MonarchAuthorityProofTest {
+    @Test void unchargedNativeMeleeHeadroomOverlapsRatherThanSpendsTheNextCastReserve(){
+        var plan=new MonarchAuthorityProof.NpcCastPlan(java.util.Optional.of(MonarchTechniques.CREATION_MANIFESTATION),Set.of(),
+                Set.of(),java.util.Optional.empty(),java.util.Optional.of(MonarchTechniques.CREATION_CONSTRUCT));
+        assertTrue(plan.allowsPreferredCast(54,21,25,16,true));
+        assertFalse(plan.allowsPreferredCast(55,21,25,16,true));
+        assertFalse(plan.allowsPreferredCast(54,21,25,16,false));
+        // A headroom requirement larger than the following cast still wins;
+        // knowing that the weapon is free cannot authorize an exhausted form.
+        assertFalse(plan.allowsPreferredCast(60,21,10,20,true));
+        for(int fatigue=0;fatigue<=100;fatigue++)for(int headroom=1;headroom<=40;headroom++)
+            if(plan.allowsPreferredCast(fatigue,21,25,headroom,true)){
+                assertTrue(fatigue+21+25<=100);assertTrue(fatigue+21+headroom<=100);
+            }
+    }
     @Test void aPaidFormFundsItsNativeHitAndNextIndependentCastTogether(){
         var plan=new MonarchAuthorityProof.NpcCastPlan(java.util.Optional.of(MonarchTechniques.CREATION_MANIFESTATION),Set.of(),
                 Set.of(),java.util.Optional.empty(),java.util.Optional.of(MonarchTechniques.CREATION_CONSTRUCT));

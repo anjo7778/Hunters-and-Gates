@@ -455,8 +455,9 @@ public final class NativeSocietyPowerBridge {
         if (plan.preferredAbility().filter(ability.id()::equals).isPresent()) {
             int fatigue=nativeFatigue(hunter.getPersistentData(),-1);
             int execution=manifestationExecutionCost(hunter,currentProfile,ability);
+            boolean freeWeapon=execution>0&&com.huntersandgates.society.mixin.NativeMovementAttackInvoker.hg$hasBasicMelee(currentProfile);
             return plan.allowsPreferredCast(fatigue,preferredCost,followUpCost+(followUpCost>0
-                    ?MonarchAuthorityProof.NpcCastPlan.movementAllowance(preferredCost,followUpCost,globalDelay(currentProfile)):0),execution);
+                    ?MonarchAuthorityProof.NpcCastPlan.movementAllowance(preferredCost,followUpCost,globalDelay(currentProfile)):0),execution,freeWeapon);
         }
         return plan.allowsOptionalCast(ability.id(), false,
                 nativeFatigue(hunter.getPersistentData(), -1), fatigueCost(currentProfile, ability.cost()),

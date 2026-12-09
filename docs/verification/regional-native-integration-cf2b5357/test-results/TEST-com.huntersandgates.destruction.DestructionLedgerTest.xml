@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.destruction.DestructionLedgerTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:24.118Z" hostname="0b90cb3e02d9" time="1.228">
+  <properties/>
+  <testcase name="duplicateAttackCallbacksRemainRejectedThroughSaveAndReload()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.004"/>
+  <testcase name="changingWorldModePreservesExistingDamageAndRepairWork()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.007"/>
+  <testcase name="laterPlaceAndRemoveKeepsPermanentConflictEvenWhenTheWorldBecomesAirAgain()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.001"/>
+  <testcase name="entryAndPayloadCapsRejectBeforeUnsaveableMutationIsAdmitted()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.446"/>
+  <testcase name="journalOwnsBeforeMutationAndFailedMutationReleasesOnlyItsUncommittedClaim()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.003"/>
+  <testcase name="restorationIsConsumedOnceAndANewAttackGetsANewSnapshot()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.0"/>
+  <testcase name="boundedFractureExpiryRotatesPastFreshRecordsAndReclaimsCapacity()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.035"/>
+  <testcase name="codecRejectsUnknownSchemaTrailingDataTruncationAndInvalidPolicyWithoutRepairingPayload()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.003"/>
+  <testcase name="fullDedupWindowRejectsNewWorkInsteadOfDroppingRecentProtection()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.009"/>
+  <testcase name="nativeFundingReceiptsCannotBeDuplicatedSpentAcrossIncidentsOrRefundedTwice()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.001"/>
+  <testcase name="exhaustingPaymentReceiptsLeavesRoomToRefundEveryUnspentJob()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.065"/>
+  <testcase name="repairCursorAndStableRequestIdentitySurviveReplay()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.001"/>
+  <testcase name="freshDamageInACompletedIncidentCreatesANewFunderJobAfterReload()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.001"/>
+  <testcase name="allAdmittedEntriesCanBePaidWithoutReceiptCapacityDeadlock()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.352"/>
+  <testcase name="oldFracturesExpireAndClockRollbackDoesNotAddDamage()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.0"/>
+  <testcase name="damageByteLimitPreservesSpaceForEveryRepairReceipt()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.276"/>
+  <testcase name="fundingRequestsCannotOutliveCanceledUncommittedDamage()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.003"/>
+  <testcase name="partialDamageSurvivesReloadButCannotTransferIntoReplacementMaterials()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.001"/>
+  <testcase name="invalidStatesDamageAndDimensionsCannotEnterTheLedger()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.006"/>
+  <testcase name="acknowledgingOneIncidentCannotEraseAnotherIncidentsLatestCell()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.002"/>
+  <testcase name="fundingCannotMakeConflictedCellsRestorable()" classname="com.huntersandgates.destruction.DestructionLedgerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

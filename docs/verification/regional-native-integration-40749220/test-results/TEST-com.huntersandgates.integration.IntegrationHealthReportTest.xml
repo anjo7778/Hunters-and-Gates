@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.integration.IntegrationHealthReportTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:16:11.753Z" hostname="0b90cb3e02d9" time="0.004">
+  <properties/>
+  <testcase name="nativeInitializationIsDifferentFromFailureAndReady()" classname="com.huntersandgates.integration.IntegrationHealthReportTest" time="0.002"/>
+  <testcase name="activeModernWorldRequiresItsProvidersAndPublishedPlans()" classname="com.huntersandgates.integration.IntegrationHealthReportTest" time="0.001"/>
+  <testcase name="validatedNativeManifestQualifiesIdentityWithoutInventingLegacyConstructionOrTravel()" classname="com.huntersandgates.integration.IntegrationHealthReportTest" time="0.0"/>
+  <testcase name="nativeGeneratorAdmissionNeverMasqueradesAsCommissionedTransport()" classname="com.huntersandgates.integration.IntegrationHealthReportTest" time="0.0"/>
+  <testcase name="saveAndPerformanceWarningsNeverMaskARecoveryBlock()" classname="com.huntersandgates.integration.IntegrationHealthReportTest" time="0.001"/>
+  <testcase name="optionalAbsenceInNonModernWorldIsNotAnErrorOrReadinessClaim()" classname="com.huntersandgates.integration.IntegrationHealthReportTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

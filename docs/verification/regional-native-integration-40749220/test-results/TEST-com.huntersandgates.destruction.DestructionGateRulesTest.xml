@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.destruction.DestructionGateRulesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:16:04.735Z" hostname="0b90cb3e02d9" time="0.044">
+  <properties/>
+  <testcase name="missingStateAndUnrecognizedIncidentNeverAuthorizeReconstruction()" classname="com.huntersandgates.destruction.DestructionGateRulesTest" time="0.034"/>
+  <testcase name="actualDeathsStillRequireNativeResponseAcknowledgement()" classname="com.huntersandgates.destruction.DestructionGateRulesTest" time="0.005"/>
+  <testcase name="unloadAndReloadDoNotClearAnObservedMonster()" classname="com.huntersandgates.destruction.DestructionGateRulesTest" time="0.0"/>
+  <testcase name="newEscapeStopsRepairsEvenWhenPreviousAcknowledgementWasClear()" classname="com.huntersandgates.destruction.DestructionGateRulesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

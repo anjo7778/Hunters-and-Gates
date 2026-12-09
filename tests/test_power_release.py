@@ -288,6 +288,7 @@ class ReleaseTests(unittest.TestCase):
         files = {path.name: path.read_bytes() for path in resources.glob("*.mixins.json")}
         files[release.SLS_MIXIN_CLASS] = CLASS
         files["com/huntersandgates/food/mixin/FoodExhaustionMixin.class"] = CLASS
+        files["com/huntersandgates/food/mixin/FoodChunkMapInvoker.class"] = CLASS
         for name in (release.KOREAN_PRESSER_MIXIN, release.KOREAN_PRESSER_TABLE, release.KOREAN_PRESSER_BRIDGE):
             files[name] = CLASS
         config = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
@@ -304,6 +305,7 @@ class ReleaseTests(unittest.TestCase):
         files = {path.name: path.read_bytes() for path in resources.glob("*.mixins.json")}
         files[release.SLS_MIXIN_CLASS] = CLASS
         files["com/huntersandgates/food/mixin/FoodExhaustionMixin.class"] = CLASS
+        files["com/huntersandgates/food/mixin/FoodChunkMapInvoker.class"] = CLASS
         for name in (release.KOREAN_PRESSER_MIXIN, release.KOREAN_PRESSER_TABLE, release.KOREAN_PRESSER_BRIDGE):
             files[name] = CLASS
         lost = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
@@ -492,7 +494,8 @@ class ReleaseTests(unittest.TestCase):
         name = "huntersgates.food.mixins.json"
         config = json.loads((Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name).read_text())
         metadata = METADATA + '\n[[mixins]]\nconfig="huntersgates.food.mixins.json"\n'
-        contents = {name: json.dumps(config), "com/huntersandgates/food/mixin/FoodExhaustionMixin.class": CLASS}
+        contents = {name: json.dumps(config), "com/huntersandgates/food/mixin/FoodExhaustionMixin.class": CLASS,
+                    "com/huntersandgates/food/mixin/FoodChunkMapInvoker.class": CLASS}
         release.inspect_jar(make_jar(contents, metadata=metadata), VERSION)
         for invalid in (dict(contents, **{name: json.dumps(dict(config, package="foreign.mixins"))}),
                         {name: json.dumps(config)}):
@@ -500,6 +503,28 @@ class ReleaseTests(unittest.TestCase):
                 release.inspect_jar(make_jar(invalid, metadata=metadata), VERSION)
         with self.assertRaisesRegex(release.ReleaseError, "sole metadata"):
             release.inspect_jar(make_jar(contents), VERSION)
+
+    def test_food_chunk_checkpoint_requires_its_exact_declaration_and_owned_class(self):
+        name = "huntersgates.food.mixins.json"
+        config = json.loads((Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name).read_text())
+        metadata = METADATA + '\n[[mixins]]\nconfig="huntersgates.food.mixins.json"\n'
+        hunger = "com/huntersandgates/food/mixin/FoodExhaustionMixin.class"
+        checkpoint = "com/huntersandgates/food/mixin/FoodChunkMapInvoker.class"
+        contents = {name: json.dumps(config), hunger: CLASS, checkpoint: CLASS}
+        release.inspect_jar(make_jar(contents, metadata=metadata), VERSION)
+        for missing in (hunger, checkpoint):
+            with self.subTest(missing=missing), self.assertRaisesRegex(release.ReleaseError, "Food mixin classes"):
+                release.inspect_jar(make_jar({key: value for key, value in contents.items() if key != missing}, metadata), VERSION)
+        for changed in (dict(config, mixins=["FoodExhaustionMixin"]),
+                        dict(config, mixins=["FoodExhaustionMixin", "UnreviewedChunkInvoker"]),
+                        dict(config, mixins=[*config["mixins"], "UnreviewedChunkInvoker"]),
+                        dict(config, required=1), dict(config, injectors={"defaultRequire": True})):
+            with self.subTest(config=changed), self.assertRaisesRegex(release.ReleaseError, "Food mixin configuration"):
+                release.inspect_jar(make_jar(dict(contents, **{name: json.dumps(changed)}), metadata), VERSION)
+        wrong_case = {key: value for key, value in contents.items() if key != checkpoint}
+        wrong_case[checkpoint.lower()] = CLASS
+        with self.assertRaisesRegex(release.ReleaseError, "Food mixin classes"):
+            release.inspect_jar(make_jar(wrong_case, metadata), VERSION)
 
     def test_korean_presser_requires_exact_optional_metadata_and_owned_classes(self):
         name = release.KOREAN_PRESSER_CONFIG

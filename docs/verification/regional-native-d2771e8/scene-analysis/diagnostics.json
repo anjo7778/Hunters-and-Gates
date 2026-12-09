@@ -1,0 +1,7715 @@
+{
+  "candidates": [
+    {
+      "definite_blocker_points": 4433,
+      "external_walk_squared": 404,
+      "family": "west_row_0",
+      "fresh_chunk_union": 146,
+      "guard_chunks": 146,
+      "known_nature_columns": 1270,
+      "known_occupied_columns": 890,
+      "known_occupied_types": {
+        "ClipboardLot": 880,
+        "OfficeBuildingLot": 8,
+        "RoadLot": 2
+      },
+      "origin": [
+        2472,
+        76,
+        -509
+      ],
+      "physical_known_points": 30511,
+      "physical_unknown_points": 5652,
+      "saved_non_air_types": {
+        "minecraft:black_wool": 6,
+        "minecraft:coal_ore": 13,
+        "minecraft:cobblestone_wall": 10,
+        "minecraft:dirt": 1727,
+        "minecraft:glass": 47,
+        "minecraft:glass_pane": 17,
+        "minecraft:glowstone": 20,
+        "minecraft:grass_block": 1291,
+        "minecraft:gravel": 85,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 4,
+        "minecraft:nether_brick_fence": 36,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_wall_sign": 18,
+        "minecraft:short_grass": 26,
+        "minecraft:smooth_stone": 41,
+        "minecraft:smooth_stone_slab": 131,
+        "minecraft:snow": 1409,
+        "minecraft:spruce_leaves": 143,
+        "minecraft:spruce_log": 13,
+        "minecraft:spruce_slab": 75,
+        "minecraft:stone": 796,
+        "minecraft:stone_slab": 72,
+        "minecraft:water": 4
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 146,
+      "unknown_columns": 6326,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2470,
+            76,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2471,
+            76,
+            -459
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2471,
+            76,
+            -458
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2950,
+      "external_walk_squared": 409,
+      "family": "west_row_0",
+      "fresh_chunk_union": 146,
+      "guard_chunks": 146,
+      "known_nature_columns": 1270,
+      "known_occupied_columns": 890,
+      "known_occupied_types": {
+        "ClipboardLot": 880,
+        "OfficeBuildingLot": 8,
+        "RoadLot": 2
+      },
+      "origin": [
+        2472,
+        77,
+        -509
+      ],
+      "physical_known_points": 30511,
+      "physical_unknown_points": 5652,
+      "saved_non_air_types": {
+        "minecraft:cobblestone_wall": 8,
+        "minecraft:dirt": 920,
+        "minecraft:glass": 35,
+        "minecraft:glass_pane": 13,
+        "minecraft:glowstone": 20,
+        "minecraft:grass_block": 1081,
+        "minecraft:nether_brick_fence": 14,
+        "minecraft:oak_door": 4,
+        "minecraft:oak_wall_sign": 11,
+        "minecraft:short_grass": 28,
+        "minecraft:smooth_stone": 41,
+        "minecraft:smooth_stone_slab": 135,
+        "minecraft:snow": 1274,
+        "minecraft:spruce_leaves": 121,
+        "minecraft:spruce_log": 12,
+        "minecraft:spruce_slab": 30,
+        "minecraft:stone": 508,
+        "minecraft:stone_slab": 12
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 146,
+      "unknown_columns": 6326,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2471,
+            77,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2472,
+            78,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 4536,
+      "external_walk_squared": 404,
+      "family": "west_row_0",
+      "fresh_chunk_union": 139,
+      "guard_chunks": 139,
+      "known_nature_columns": 1177,
+      "known_occupied_columns": 989,
+      "known_occupied_types": {
+        "ClipboardLot": 926,
+        "OfficeBuildingLot": 55,
+        "RoadLot": 8
+      },
+      "origin": [
+        2475,
+        76,
+        -509
+      ],
+      "physical_known_points": 30349,
+      "physical_unknown_points": 5814,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:coal_ore": 14,
+        "minecraft:cobblestone_wall": 7,
+        "minecraft:dirt": 1699,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 50,
+        "minecraft:glass_pane": 17,
+        "minecraft:glowstone": 20,
+        "minecraft:grass_block": 1337,
+        "minecraft:gravel": 78,
+        "minecraft:gray_wool": 3,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 36,
+        "minecraft:oak_door": 4,
+        "minecraft:oak_wall_sign": 23,
+        "minecraft:short_grass": 25,
+        "minecraft:smooth_stone": 45,
+        "minecraft:smooth_stone_slab": 202,
+        "minecraft:snow": 1473,
+        "minecraft:spruce_leaves": 150,
+        "minecraft:spruce_log": 12,
+        "minecraft:spruce_slab": 75,
+        "minecraft:stone": 817,
+        "minecraft:stone_slab": 48,
+        "minecraft:water": 4
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 145,
+      "unknown_columns": 6320,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2472,
+            76,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 3010,
+      "external_walk_squared": 409,
+      "family": "west_row_0",
+      "fresh_chunk_union": 139,
+      "guard_chunks": 139,
+      "known_nature_columns": 1177,
+      "known_occupied_columns": 989,
+      "known_occupied_types": {
+        "ClipboardLot": 926,
+        "OfficeBuildingLot": 55,
+        "RoadLot": 8
+      },
+      "origin": [
+        2475,
+        77,
+        -509
+      ],
+      "physical_known_points": 30349,
+      "physical_unknown_points": 5814,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:dirt": 930,
+        "minecraft:glass": 34,
+        "minecraft:glass_pane": 13,
+        "minecraft:glowstone": 20,
+        "minecraft:grass_block": 1048,
+        "minecraft:gray_wool": 3,
+        "minecraft:nether_brick_fence": 14,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:short_grass": 27,
+        "minecraft:smooth_stone": 45,
+        "minecraft:smooth_stone_slab": 196,
+        "minecraft:snow": 1328,
+        "minecraft:spruce_leaves": 130,
+        "minecraft:spruce_log": 11,
+        "minecraft:spruce_slab": 30,
+        "minecraft:stone": 518,
+        "minecraft:stone_slab": 12
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 145,
+      "unknown_columns": 6320,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 4589,
+      "external_walk_squared": 404,
+      "family": "west_row_0",
+      "fresh_chunk_union": 139,
+      "guard_chunks": 139,
+      "known_nature_columns": 1146,
+      "known_occupied_columns": 1022,
+      "known_occupied_types": {
+        "ClipboardLot": 926,
+        "OfficeBuildingLot": 86,
+        "RoadLot": 10
+      },
+      "origin": [
+        2476,
+        76,
+        -509
+      ],
+      "physical_known_points": 30349,
+      "physical_unknown_points": 5814,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:coal_ore": 12,
+        "minecraft:cobblestone_wall": 7,
+        "minecraft:dark_prismarine": 30,
+        "minecraft:dirt": 1701,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 53,
+        "minecraft:glass_pane": 17,
+        "minecraft:glowstone": 20,
+        "minecraft:grass_block": 1363,
+        "minecraft:gravel": 81,
+        "minecraft:gray_wool": 44,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 36,
+        "minecraft:oak_door": 4,
+        "minecraft:oak_wall_sign": 23,
+        "minecraft:short_grass": 26,
+        "minecraft:smooth_stone": 50,
+        "minecraft:smooth_stone_slab": 192,
+        "minecraft:snow": 1482,
+        "minecraft:spruce_leaves": 149,
+        "minecraft:spruce_log": 12,
+        "minecraft:spruce_slab": 74,
+        "minecraft:stone": 787,
+        "minecraft:stone_slab": 36,
+        "minecraft:water": 4
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 145,
+      "unknown_columns": 6318,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 3046,
+      "external_walk_squared": 409,
+      "family": "west_row_0",
+      "fresh_chunk_union": 139,
+      "guard_chunks": 139,
+      "known_nature_columns": 1146,
+      "known_occupied_columns": 1022,
+      "known_occupied_types": {
+        "ClipboardLot": 926,
+        "OfficeBuildingLot": 86,
+        "RoadLot": 10
+      },
+      "origin": [
+        2476,
+        77,
+        -509
+      ],
+      "physical_known_points": 30349,
+      "physical_unknown_points": 5814,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:dark_prismarine": 22,
+        "minecraft:dirt": 921,
+        "minecraft:glass": 51,
+        "minecraft:glass_pane": 13,
+        "minecraft:glowstone": 20,
+        "minecraft:grass_block": 1054,
+        "minecraft:gray_wool": 31,
+        "minecraft:nether_brick_fence": 14,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:short_grass": 28,
+        "minecraft:smooth_stone": 50,
+        "minecraft:smooth_stone_slab": 192,
+        "minecraft:snow": 1353,
+        "minecraft:soul_lantern": 1,
+        "minecraft:spruce_leaves": 130,
+        "minecraft:spruce_log": 11,
+        "minecraft:spruce_slab": 28,
+        "minecraft:stone": 495,
+        "minecraft:stone_slab": 8
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 145,
+      "unknown_columns": 6318,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 4754,
+      "external_walk_squared": 404,
+      "family": "west_row_0",
+      "fresh_chunk_union": 139,
+      "guard_chunks": 139,
+      "known_nature_columns": 1053,
+      "known_occupied_columns": 1121,
+      "known_occupied_types": {
+        "ClipboardLot": 926,
+        "OfficeBuildingLot": 179,
+        "RoadLot": 16
+      },
+      "origin": [
+        2479,
+        76,
+        -509
+      ],
+      "physical_known_points": 30344,
+      "physical_unknown_points": 5819,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:coal_ore": 9,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 120,
+        "minecraft:dirt": 1728,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 70,
+        "minecraft:glass_pane": 14,
+        "minecraft:glowstone": 17,
+        "minecraft:grass_block": 1398,
+        "minecraft:gravel": 73,
+        "minecraft:gray_wool": 97,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 35,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 23,
+        "minecraft:short_grass": 24,
+        "minecraft:smooth_stone": 79,
+        "minecraft:smooth_stone_slab": 202,
+        "minecraft:snow": 1496,
+        "minecraft:soul_lantern": 4,
+        "minecraft:spruce_leaves": 149,
+        "minecraft:spruce_log": 12,
+        "minecraft:spruce_slab": 73,
+        "minecraft:stone": 693,
+        "minecraft:stone_slab": 45
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 145,
+      "unknown_columns": 6312,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 3186,
+      "external_walk_squared": 409,
+      "family": "west_row_0",
+      "fresh_chunk_union": 139,
+      "guard_chunks": 139,
+      "known_nature_columns": 1053,
+      "known_occupied_columns": 1121,
+      "known_occupied_types": {
+        "ClipboardLot": 926,
+        "OfficeBuildingLot": 179,
+        "RoadLot": 16
+      },
+      "origin": [
+        2479,
+        77,
+        -509
+      ],
+      "physical_known_points": 30344,
+      "physical_unknown_points": 5819,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:cobblestone_wall": 5,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 106,
+        "minecraft:dirt": 897,
+        "minecraft:glass": 63,
+        "minecraft:glass_pane": 13,
+        "minecraft:glowstone": 17,
+        "minecraft:grass_block": 1087,
+        "minecraft:gray_wool": 100,
+        "minecraft:lantern": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:nether_brick_fence": 13,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:short_grass": 27,
+        "minecraft:smooth_stone": 79,
+        "minecraft:smooth_stone_slab": 202,
+        "minecraft:snow": 1389,
+        "minecraft:soul_lantern": 7,
+        "minecraft:spruce_leaves": 130,
+        "minecraft:spruce_log": 11,
+        "minecraft:spruce_slab": 26,
+        "minecraft:stone": 431,
+        "minecraft:stone_slab": 4,
+        "minecraft:wall_torch": 1
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 145,
+      "unknown_columns": 6312,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 3745,
+      "external_walk_squared": 404,
+      "family": "west_row_1",
+      "fresh_chunk_union": 133,
+      "guard_chunks": 133,
+      "known_nature_columns": 1645,
+      "known_occupied_columns": 1163,
+      "known_occupied_types": {
+        "ClipboardLot": 1148,
+        "LibraryBuildingLot": 5,
+        "OfficeBuildingLot": 8,
+        "RoadLot": 2
+      },
+      "origin": [
+        2472,
+        76,
+        -532
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:bricks": 95,
+        "minecraft:cherry_fence": 14,
+        "minecraft:coal_ore": 7,
+        "minecraft:cobblestone_wall": 10,
+        "minecraft:dirt": 1251,
+        "minecraft:glass": 45,
+        "minecraft:glass_pane": 21,
+        "minecraft:glowstone": 36,
+        "minecraft:grass_block": 1042,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 4,
+        "minecraft:nether_brick_fence": 28,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 24,
+        "minecraft:oak_leaves": 10,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 20,
+        "minecraft:orange_wool": 24,
+        "minecraft:quartz_block": 12,
+        "minecraft:short_grass": 24,
+        "minecraft:smooth_stone": 44,
+        "minecraft:smooth_stone_slab": 135,
+        "minecraft:snow": 1199,
+        "minecraft:spruce_fence": 3,
+        "minecraft:spruce_leaves": 143,
+        "minecraft:spruce_log": 13,
+        "minecraft:spruce_slab": 58,
+        "minecraft:stone": 613,
+        "minecraft:stone_slab": 82,
+        "minecraft:water": 4,
+        "minecraft:white_wool": 45,
+        "roads:asphalt": 66
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 134,
+      "unknown_columns": 5678,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2470,
+            76,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2471,
+            76,
+            -459
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2471,
+            76,
+            -458
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2427,
+      "external_walk_squared": 409,
+      "family": "west_row_1",
+      "fresh_chunk_union": 133,
+      "guard_chunks": 133,
+      "known_nature_columns": 1645,
+      "known_occupied_columns": 1163,
+      "known_occupied_types": {
+        "ClipboardLot": 1148,
+        "LibraryBuildingLot": 5,
+        "OfficeBuildingLot": 8,
+        "RoadLot": 2
+      },
+      "origin": [
+        2472,
+        77,
+        -532
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:bricks": 82,
+        "minecraft:cobblestone_wall": 8,
+        "minecraft:dirt": 587,
+        "minecraft:glass": 29,
+        "minecraft:glass_pane": 15,
+        "minecraft:glowstone": 36,
+        "minecraft:grass_block": 795,
+        "minecraft:oak_fence": 14,
+        "minecraft:oak_leaves": 18,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 11,
+        "minecraft:orange_wool": 24,
+        "minecraft:short_grass": 23,
+        "minecraft:smooth_stone": 41,
+        "minecraft:smooth_stone_slab": 135,
+        "minecraft:snow": 1030,
+        "minecraft:spruce_fence": 2,
+        "minecraft:spruce_leaves": 121,
+        "minecraft:spruce_log": 12,
+        "minecraft:stone": 449,
+        "minecraft:stone_slab": 13,
+        "minecraft:white_wool": 45
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 134,
+      "unknown_columns": 5678,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2471,
+            77,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2472,
+            78,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 3820,
+      "external_walk_squared": 404,
+      "family": "west_row_1",
+      "fresh_chunk_union": 128,
+      "guard_chunks": 128,
+      "known_nature_columns": 1525,
+      "known_occupied_columns": 1302,
+      "known_occupied_types": {
+        "ClipboardLot": 1202,
+        "LibraryBuildingLot": 24,
+        "OfficeBuildingLot": 55,
+        "RoadLot": 21
+      },
+      "origin": [
+        2475,
+        76,
+        -532
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:birch_leaves": 7,
+        "minecraft:bricks": 99,
+        "minecraft:cherry_fence": 14,
+        "minecraft:coal_ore": 2,
+        "minecraft:cobblestone_wall": 7,
+        "minecraft:dark_prismarine": 5,
+        "minecraft:dirt": 1201,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 50,
+        "minecraft:glass_pane": 21,
+        "minecraft:glowstone": 37,
+        "minecraft:grass_block": 1117,
+        "minecraft:gray_wool": 3,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 28,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 24,
+        "minecraft:oak_leaves": 10,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_wool": 24,
+        "minecraft:quartz_block": 12,
+        "minecraft:short_grass": 22,
+        "minecraft:smooth_stone": 48,
+        "minecraft:smooth_stone_slab": 190,
+        "minecraft:snow": 1269,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 7,
+        "minecraft:spruce_leaves": 150,
+        "minecraft:spruce_log": 12,
+        "minecraft:spruce_slab": 58,
+        "minecraft:stone": 590,
+        "minecraft:stone_slab": 50,
+        "minecraft:water": 4,
+        "minecraft:white_wool": 49,
+        "roads:asphalt": 66
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 134,
+      "unknown_columns": 5659,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2472,
+            76,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2442,
+      "external_walk_squared": 409,
+      "family": "west_row_1",
+      "fresh_chunk_union": 128,
+      "guard_chunks": 128,
+      "known_nature_columns": 1525,
+      "known_occupied_columns": 1302,
+      "known_occupied_types": {
+        "ClipboardLot": 1202,
+        "LibraryBuildingLot": 24,
+        "OfficeBuildingLot": 55,
+        "RoadLot": 21
+      },
+      "origin": [
+        2475,
+        77,
+        -532
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:birch_leaves": 7,
+        "minecraft:bricks": 85,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:dark_prismarine": 4,
+        "minecraft:dirt": 478,
+        "minecraft:glass": 35,
+        "minecraft:glass_pane": 15,
+        "minecraft:glowstone": 37,
+        "minecraft:grass_block": 826,
+        "minecraft:gray_wool": 3,
+        "minecraft:oak_fence": 13,
+        "minecraft:oak_leaves": 18,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 24,
+        "minecraft:short_grass": 21,
+        "minecraft:smooth_stone": 45,
+        "minecraft:smooth_stone_slab": 190,
+        "minecraft:snow": 1114,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 4,
+        "minecraft:spruce_leaves": 130,
+        "minecraft:spruce_log": 11,
+        "minecraft:stone": 449,
+        "minecraft:stone_slab": 12,
+        "minecraft:white_wool": 49
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 134,
+      "unknown_columns": 5659,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 3844,
+      "external_walk_squared": 404,
+      "family": "west_row_1",
+      "fresh_chunk_union": 128,
+      "guard_chunks": 128,
+      "known_nature_columns": 1485,
+      "known_occupied_columns": 1357,
+      "known_occupied_types": {
+        "ClipboardLot": 1202,
+        "LibraryBuildingLot": 33,
+        "OfficeBuildingLot": 86,
+        "RoadLot": 36
+      },
+      "origin": [
+        2476,
+        76,
+        -532
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:birch_leaves": 7,
+        "minecraft:bricks": 99,
+        "minecraft:cherry_fence": 15,
+        "minecraft:coal_ore": 3,
+        "minecraft:cobblestone_wall": 8,
+        "minecraft:crimson_planks": 3,
+        "minecraft:dark_prismarine": 28,
+        "minecraft:dirt": 1191,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 53,
+        "minecraft:glass_pane": 21,
+        "minecraft:glowstone": 37,
+        "minecraft:grass_block": 1130,
+        "minecraft:gravel": 3,
+        "minecraft:gray_wool": 44,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 28,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 24,
+        "minecraft:oak_leaves": 8,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_wool": 24,
+        "minecraft:quartz_block": 12,
+        "minecraft:short_grass": 22,
+        "minecraft:smooth_stone": 52,
+        "minecraft:smooth_stone_slab": 180,
+        "minecraft:snow": 1279,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 13,
+        "minecraft:spruce_leaves": 149,
+        "minecraft:spruce_log": 12,
+        "minecraft:spruce_slab": 58,
+        "minecraft:stone": 553,
+        "minecraft:stone_slab": 39,
+        "minecraft:water": 4,
+        "minecraft:white_wool": 49,
+        "roads:asphalt": 66
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 134,
+      "unknown_columns": 5644,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2462,
+      "external_walk_squared": 409,
+      "family": "west_row_1",
+      "fresh_chunk_union": 128,
+      "guard_chunks": 128,
+      "known_nature_columns": 1485,
+      "known_occupied_columns": 1357,
+      "known_occupied_types": {
+        "ClipboardLot": 1202,
+        "LibraryBuildingLot": 33,
+        "OfficeBuildingLot": 86,
+        "RoadLot": 36
+      },
+      "origin": [
+        2476,
+        77,
+        -532
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:birch_leaves": 7,
+        "minecraft:black_carpet": 1,
+        "minecraft:bricks": 85,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:crimson_planks": 3,
+        "minecraft:dark_prismarine": 27,
+        "minecraft:dirt": 453,
+        "minecraft:glass": 52,
+        "minecraft:glass_pane": 15,
+        "minecraft:glowstone": 37,
+        "minecraft:grass_block": 836,
+        "minecraft:gray_wool": 31,
+        "minecraft:oak_fence": 13,
+        "minecraft:oak_leaves": 15,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 24,
+        "minecraft:short_grass": 21,
+        "minecraft:smooth_stone": 50,
+        "minecraft:smooth_stone_slab": 180,
+        "minecraft:snow": 1127,
+        "minecraft:soul_lantern": 1,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 7,
+        "minecraft:spruce_leaves": 130,
+        "minecraft:spruce_log": 11,
+        "minecraft:stone": 422,
+        "minecraft:stone_slab": 8,
+        "minecraft:white_wool": 49
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 134,
+      "unknown_columns": 5644,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 3953,
+      "external_walk_squared": 404,
+      "family": "west_row_1",
+      "fresh_chunk_union": 128,
+      "guard_chunks": 128,
+      "known_nature_columns": 1365,
+      "known_occupied_columns": 1522,
+      "known_occupied_types": {
+        "ClipboardLot": 1202,
+        "LibraryBuildingLot": 60,
+        "OfficeBuildingLot": 179,
+        "RoadLot": 81
+      },
+      "origin": [
+        2479,
+        76,
+        -532
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:birch_leaves": 7,
+        "minecraft:birch_stairs": 1,
+        "minecraft:bricks": 111,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 17,
+        "minecraft:coal_ore": 5,
+        "minecraft:cobblestone_wall": 7,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 12,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 95,
+        "minecraft:dirt": 1161,
+        "minecraft:exposed_copper_grate": 2,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 70,
+        "minecraft:glass_pane": 16,
+        "minecraft:glowstone": 41,
+        "minecraft:grass_block": 1160,
+        "minecraft:gravel": 13,
+        "minecraft:gray_wool": 91,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_wool": 15,
+        "minecraft:nether_brick_fence": 28,
+        "minecraft:oak_door": 2,
+        "minecraft:oak_fence": 27,
+        "minecraft:oak_leaves": 2,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 25,
+        "minecraft:orange_wool": 23,
+        "minecraft:quartz_block": 12,
+        "minecraft:short_grass": 19,
+        "minecraft:smooth_stone": 83,
+        "minecraft:smooth_stone_slab": 190,
+        "minecraft:snow": 1316,
+        "minecraft:soul_lantern": 5,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 22,
+        "minecraft:spruce_leaves": 149,
+        "minecraft:spruce_log": 12,
+        "minecraft:spruce_slab": 59,
+        "minecraft:stone": 453,
+        "minecraft:stone_slab": 48,
+        "minecraft:white_wool": 47,
+        "roads:asphalt": 66
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 134,
+      "unknown_columns": 5599,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2543,
+      "external_walk_squared": 409,
+      "family": "west_row_1",
+      "fresh_chunk_union": 128,
+      "guard_chunks": 128,
+      "known_nature_columns": 1365,
+      "known_occupied_columns": 1522,
+      "known_occupied_types": {
+        "ClipboardLot": 1202,
+        "LibraryBuildingLot": 60,
+        "OfficeBuildingLot": 179,
+        "RoadLot": 81
+      },
+      "origin": [
+        2479,
+        77,
+        -532
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:birch_leaves": 7,
+        "minecraft:black_carpet": 1,
+        "minecraft:bricks": 96,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 1,
+        "minecraft:cobblestone_wall": 5,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 12,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 94,
+        "minecraft:dirt": 425,
+        "minecraft:exposed_copper_grate": 1,
+        "minecraft:glass": 62,
+        "minecraft:glass_pane": 15,
+        "minecraft:glowstone": 41,
+        "minecraft:grass_block": 839,
+        "minecraft:gray_wool": 93,
+        "minecraft:lantern": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_wool": 1,
+        "minecraft:oak_fence": 13,
+        "minecraft:oak_leaves": 3,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 23,
+        "minecraft:short_grass": 18,
+        "minecraft:smooth_stone": 79,
+        "minecraft:smooth_stone_slab": 190,
+        "minecraft:snow": 1160,
+        "minecraft:soul_lantern": 9,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 13,
+        "minecraft:spruce_leaves": 130,
+        "minecraft:spruce_log": 11,
+        "minecraft:stone": 334,
+        "minecraft:stone_slab": 4,
+        "minecraft:wall_torch": 1,
+        "minecraft:white_candle": 1,
+        "minecraft:white_wool": 47
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 134,
+      "unknown_columns": 5599,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2066,
+      "external_walk_squared": 404,
+      "family": "west_row_2",
+      "fresh_chunk_union": 134,
+      "guard_chunks": 134,
+      "known_nature_columns": 2546,
+      "known_occupied_columns": 1772,
+      "known_occupied_types": {
+        "ClipboardLot": 1295,
+        "ConcreteLot": 223,
+        "LibraryBuildingLot": 10,
+        "OfficeBuildingLot": 8,
+        "ParkLot": 234,
+        "RoadLot": 2
+      },
+      "origin": [
+        2472,
+        76,
+        -555
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_leaves": 6,
+        "minecraft:birch_log": 1,
+        "minecraft:bricks": 226,
+        "minecraft:cherry_fence": 46,
+        "minecraft:cobblestone_wall": 10,
+        "minecraft:copper_ore": 5,
+        "minecraft:dirt": 287,
+        "minecraft:dirt_path": 8,
+        "minecraft:glass": 45,
+        "minecraft:glass_pane": 25,
+        "minecraft:glowstone": 61,
+        "minecraft:grass_block": 308,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 4,
+        "minecraft:nether_brick_fence": 28,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 28,
+        "minecraft:oak_leaves": 10,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 20,
+        "minecraft:orange_wool": 58,
+        "minecraft:polished_basalt": 4,
+        "minecraft:short_grass": 3,
+        "minecraft:smooth_stone": 64,
+        "minecraft:smooth_stone_slab": 137,
+        "minecraft:snow": 432,
+        "minecraft:spruce_fence": 3,
+        "minecraft:spruce_leaves": 28,
+        "minecraft:spruce_log": 5,
+        "minecraft:spruce_slab": 58,
+        "minecraft:stone": 427,
+        "minecraft:stone_slab": 84,
+        "minecraft:water": 10,
+        "minecraft:white_wool": 106
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 143,
+      "unknown_columns": 4168,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2472,
+            76,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2472,
+            78,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2481,
+            76,
+            -560
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1425,
+      "external_walk_squared": 409,
+      "family": "west_row_2",
+      "fresh_chunk_union": 134,
+      "guard_chunks": 134,
+      "known_nature_columns": 2546,
+      "known_occupied_columns": 1772,
+      "known_occupied_types": {
+        "ClipboardLot": 1295,
+        "ConcreteLot": 223,
+        "LibraryBuildingLot": 10,
+        "OfficeBuildingLot": 8,
+        "ParkLot": 234,
+        "RoadLot": 2
+      },
+      "origin": [
+        2472,
+        77,
+        -555
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_leaves": 6,
+        "minecraft:birch_log": 1,
+        "minecraft:bricks": 196,
+        "minecraft:cherry_fence": 14,
+        "minecraft:cobblestone_wall": 8,
+        "minecraft:dirt": 110,
+        "minecraft:glass": 29,
+        "minecraft:glass_pane": 19,
+        "minecraft:glowstone": 61,
+        "minecraft:grass_block": 181,
+        "minecraft:oak_fence": 15,
+        "minecraft:oak_leaves": 18,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 11,
+        "minecraft:orange_wool": 58,
+        "minecraft:short_grass": 3,
+        "minecraft:smooth_stone": 56,
+        "minecraft:smooth_stone_slab": 136,
+        "minecraft:snow": 306,
+        "minecraft:spruce_fence": 2,
+        "minecraft:spruce_leaves": 22,
+        "minecraft:spruce_log": 3,
+        "minecraft:stone": 363,
+        "minecraft:stone_slab": 18,
+        "minecraft:water": 2,
+        "minecraft:white_wool": 106
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 143,
+      "unknown_columns": 4168,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            154,
+            -29
+          ],
+          "position": [
+            2472,
+            78,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            77,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2219,
+      "external_walk_squared": 404,
+      "family": "west_row_2",
+      "fresh_chunk_union": 127,
+      "guard_chunks": 127,
+      "known_nature_columns": 2360,
+      "known_occupied_columns": 1977,
+      "known_occupied_types": {
+        "ClipboardLot": 1361,
+        "ConcreteLot": 223,
+        "LibraryBuildingLot": 61,
+        "OfficeBuildingLot": 55,
+        "ParkLot": 256,
+        "RoadLot": 21
+      },
+      "origin": [
+        2475,
+        76,
+        -555
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 1,
+        "minecraft:birch_door": 1,
+        "minecraft:birch_leaves": 20,
+        "minecraft:birch_stairs": 1,
+        "minecraft:bookshelf": 2,
+        "minecraft:bricks": 235,
+        "minecraft:cherry_fence": 54,
+        "minecraft:cobblestone_wall": 7,
+        "minecraft:copper_ore": 5,
+        "minecraft:dark_prismarine": 7,
+        "minecraft:dirt": 276,
+        "minecraft:dirt_path": 8,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 50,
+        "minecraft:glass_pane": 25,
+        "minecraft:glowstone": 62,
+        "minecraft:grass_block": 354,
+        "minecraft:gray_wool": 3,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 28,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 30,
+        "minecraft:oak_leaves": 10,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_wool": 58,
+        "minecraft:potted_bamboo": 1,
+        "minecraft:short_grass": 3,
+        "minecraft:smooth_stone": 72,
+        "minecraft:smooth_stone_slab": 194,
+        "minecraft:snow": 491,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 13,
+        "minecraft:spruce_leaves": 37,
+        "minecraft:spruce_log": 5,
+        "minecraft:spruce_slab": 58,
+        "minecraft:stone": 427,
+        "minecraft:stone_slab": 50,
+        "minecraft:water": 9,
+        "minecraft:white_wool": 116
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 142,
+      "unknown_columns": 4149,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2481,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -559
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1522,
+      "external_walk_squared": 409,
+      "family": "west_row_2",
+      "fresh_chunk_union": 127,
+      "guard_chunks": 127,
+      "known_nature_columns": 2360,
+      "known_occupied_columns": 1977,
+      "known_occupied_types": {
+        "ClipboardLot": 1361,
+        "ConcreteLot": 223,
+        "LibraryBuildingLot": 61,
+        "OfficeBuildingLot": 55,
+        "ParkLot": 256,
+        "RoadLot": 21
+      },
+      "origin": [
+        2475,
+        77,
+        -555
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:birch_leaves": 20,
+        "minecraft:black_carpet": 1,
+        "minecraft:bookshelf": 2,
+        "minecraft:bricks": 198,
+        "minecraft:cherry_fence": 16,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:dark_prismarine": 7,
+        "minecraft:dirt": 68,
+        "minecraft:glass": 35,
+        "minecraft:glass_pane": 19,
+        "minecraft:glowstone": 62,
+        "minecraft:grass_block": 212,
+        "minecraft:gray_wool": 3,
+        "minecraft:oak_fence": 15,
+        "minecraft:oak_leaves": 18,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 58,
+        "minecraft:short_grass": 3,
+        "minecraft:smooth_stone": 58,
+        "minecraft:smooth_stone_slab": 192,
+        "minecraft:snow": 361,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 4,
+        "minecraft:spruce_leaves": 31,
+        "minecraft:spruce_log": 3,
+        "minecraft:stone": 363,
+        "minecraft:stone_slab": 14,
+        "minecraft:water": 1,
+        "minecraft:white_wool": 116
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 142,
+      "unknown_columns": 4149,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            77,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2393,
+      "external_walk_squared": 404,
+      "family": "west_row_2",
+      "fresh_chunk_union": 127,
+      "guard_chunks": 127,
+      "known_nature_columns": 2298,
+      "known_occupied_columns": 2054,
+      "known_occupied_types": {
+        "ClipboardLot": 1361,
+        "ConcreteLot": 223,
+        "LibraryBuildingLot": 92,
+        "OfficeBuildingLot": 86,
+        "ParkLot": 256,
+        "RoadLot": 36
+      },
+      "origin": [
+        2476,
+        76,
+        -555
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 1,
+        "minecraft:birch_door": 3,
+        "minecraft:birch_leaves": 34,
+        "minecraft:birch_stairs": 1,
+        "minecraft:bookshelf": 3,
+        "minecraft:bricks": 232,
+        "minecraft:cherry_fence": 55,
+        "minecraft:cobblestone_wall": 8,
+        "minecraft:copper_ore": 5,
+        "minecraft:crimson_planks": 28,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_prismarine": 78,
+        "minecraft:dirt": 286,
+        "minecraft:dirt_path": 8,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 83,
+        "minecraft:glass_pane": 25,
+        "minecraft:glowstone": 62,
+        "minecraft:grass_block": 370,
+        "minecraft:gravel": 3,
+        "minecraft:gray_wool": 44,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 28,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 30,
+        "minecraft:oak_leaves": 8,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_wool": 58,
+        "minecraft:potted_bamboo": 1,
+        "minecraft:short_grass": 2,
+        "minecraft:smooth_stone": 75,
+        "minecraft:smooth_stone_slab": 184,
+        "minecraft:snow": 506,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 20,
+        "minecraft:spruce_leaves": 37,
+        "minecraft:spruce_log": 5,
+        "minecraft:spruce_slab": 58,
+        "minecraft:stone": 402,
+        "minecraft:stone_slab": 38,
+        "minecraft:water": 9,
+        "minecraft:white_wool": 116
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 142,
+      "unknown_columns": 4134,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2481,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -559
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1685,
+      "external_walk_squared": 409,
+      "family": "west_row_2",
+      "fresh_chunk_union": 127,
+      "guard_chunks": 127,
+      "known_nature_columns": 2298,
+      "known_occupied_columns": 2054,
+      "known_occupied_types": {
+        "ClipboardLot": 1361,
+        "ConcreteLot": 223,
+        "LibraryBuildingLot": 92,
+        "OfficeBuildingLot": 86,
+        "ParkLot": 256,
+        "RoadLot": 36
+      },
+      "origin": [
+        2476,
+        77,
+        -555
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:birch_leaves": 34,
+        "minecraft:black_carpet": 2,
+        "minecraft:bookshelf": 3,
+        "minecraft:bricks": 199,
+        "minecraft:cherry_fence": 15,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:crimson_planks": 20,
+        "minecraft:dark_oak_door": 1,
+        "minecraft:dark_prismarine": 72,
+        "minecraft:dirt": 69,
+        "minecraft:glass": 89,
+        "minecraft:glass_pane": 17,
+        "minecraft:glowstone": 62,
+        "minecraft:grass_block": 224,
+        "minecraft:gray_wool": 31,
+        "minecraft:oak_fence": 15,
+        "minecraft:oak_leaves": 15,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 58,
+        "minecraft:short_grass": 2,
+        "minecraft:smooth_stone": 66,
+        "minecraft:smooth_stone_slab": 182,
+        "minecraft:snow": 375,
+        "minecraft:soul_lantern": 1,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 7,
+        "minecraft:spruce_leaves": 31,
+        "minecraft:spruce_log": 3,
+        "minecraft:stone": 339,
+        "minecraft:stone_slab": 10,
+        "minecraft:water": 1,
+        "minecraft:white_wool": 116
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 142,
+      "unknown_columns": 4134,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            77,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2799,
+      "external_walk_squared": 404,
+      "family": "west_row_2",
+      "fresh_chunk_union": 128,
+      "guard_chunks": 128,
+      "known_nature_columns": 2112,
+      "known_occupied_columns": 2285,
+      "known_occupied_types": {
+        "ClipboardLot": 1361,
+        "ConcreteLot": 234,
+        "LibraryBuildingLot": 185,
+        "OfficeBuildingLot": 179,
+        "ParkLot": 245,
+        "RoadLot": 81
+      },
+      "origin": [
+        2479,
+        76,
+        -555
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 1,
+        "minecraft:birch_door": 3,
+        "minecraft:birch_leaves": 65,
+        "minecraft:birch_log": 4,
+        "minecraft:birch_slab": 8,
+        "minecraft:birch_stairs": 28,
+        "minecraft:bookshelf": 6,
+        "minecraft:bricks": 262,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 50,
+        "minecraft:coal_ore": 2,
+        "minecraft:cobblestone_wall": 7,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 112,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 167,
+        "minecraft:dirt": 336,
+        "minecraft:dirt_path": 8,
+        "minecraft:exposed_copper_grate": 4,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 105,
+        "minecraft:glass_pane": 18,
+        "minecraft:glowstone": 76,
+        "minecraft:grass_block": 410,
+        "minecraft:gravel": 13,
+        "minecraft:gray_wool": 91,
+        "minecraft:iron_door": 1,
+        "minecraft:lantern": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 28,
+        "minecraft:oak_door": 2,
+        "minecraft:oak_fence": 33,
+        "minecraft:oak_leaves": 2,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_wool": 52,
+        "minecraft:potted_azalea_bush": 1,
+        "minecraft:potted_bamboo": 2,
+        "minecraft:potted_fern": 1,
+        "minecraft:short_grass": 4,
+        "minecraft:smooth_stone": 98,
+        "minecraft:smooth_stone_slab": 194,
+        "minecraft:snow": 549,
+        "minecraft:soul_lantern": 6,
+        "minecraft:soul_wall_torch": 1,
+        "minecraft:spruce_door": 6,
+        "minecraft:spruce_fence": 29,
+        "minecraft:spruce_leaves": 37,
+        "minecraft:spruce_log": 5,
+        "minecraft:spruce_slab": 56,
+        "minecraft:stone": 337,
+        "minecraft:stone_slab": 46,
+        "minecraft:water": 8,
+        "minecraft:white_wool": 106
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 142,
+      "unknown_columns": 4089,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2481,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -559
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2051,
+      "external_walk_squared": 409,
+      "family": "west_row_2",
+      "fresh_chunk_union": 128,
+      "guard_chunks": 128,
+      "known_nature_columns": 2112,
+      "known_occupied_columns": 2285,
+      "known_occupied_types": {
+        "ClipboardLot": 1361,
+        "ConcreteLot": 234,
+        "LibraryBuildingLot": 185,
+        "OfficeBuildingLot": 179,
+        "ParkLot": 245,
+        "RoadLot": 81
+      },
+      "origin": [
+        2479,
+        77,
+        -555
+      ],
+      "physical_known_points": 36163,
+      "physical_unknown_points": 0,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:birch_leaves": 65,
+        "minecraft:birch_log": 3,
+        "minecraft:birch_slab": 8,
+        "minecraft:birch_stairs": 18,
+        "minecraft:black_carpet": 2,
+        "minecraft:bookshelf": 5,
+        "minecraft:bricks": 229,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 11,
+        "minecraft:cobblestone_wall": 5,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 98,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 160,
+        "minecraft:dirt": 92,
+        "minecraft:exposed_copper_grate": 3,
+        "minecraft:glass": 107,
+        "minecraft:glass_pane": 17,
+        "minecraft:glowstone": 76,
+        "minecraft:grass_block": 269,
+        "minecraft:gray_wool": 93,
+        "minecraft:lantern": 3,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:oak_fence": 15,
+        "minecraft:oak_leaves": 3,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 52,
+        "minecraft:potted_azalea_bush": 1,
+        "minecraft:potted_bamboo": 1,
+        "minecraft:potted_fern": 1,
+        "minecraft:short_grass": 4,
+        "minecraft:smooth_stone": 92,
+        "minecraft:smooth_stone_slab": 192,
+        "minecraft:snow": 416,
+        "minecraft:soul_lantern": 10,
+        "minecraft:soul_wall_torch": 1,
+        "minecraft:spruce_door": 5,
+        "minecraft:spruce_fence": 12,
+        "minecraft:spruce_leaves": 31,
+        "minecraft:spruce_log": 3,
+        "minecraft:stone": 274,
+        "minecraft:stone_slab": 6,
+        "minecraft:wall_torch": 1,
+        "minecraft:water": 2,
+        "minecraft:white_candle": 1,
+        "minecraft:white_wool": 106
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 142,
+      "unknown_columns": 4089,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            77,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -29
+          ],
+          "position": [
+            2486,
+            77,
+            -460
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1155,
+      "external_walk_squared": 404,
+      "family": "west_row_3",
+      "fresh_chunk_union": 143,
+      "guard_chunks": 143,
+      "known_nature_columns": 3411,
+      "known_occupied_columns": 2128,
+      "known_occupied_types": {
+        "ClipboardLot": 1029,
+        "ConcreteLot": 228,
+        "LibraryBuildingLot": 10,
+        "OfficeBuildingLot": 3,
+        "ParkLot": 748,
+        "RoadLot": 2,
+        "StoreBuildingLot": 108
+      },
+      "origin": [
+        2472,
+        76,
+        -578
+      ],
+      "physical_known_points": 28337,
+      "physical_unknown_points": 7826,
+      "saved_non_air_types": {
+        "minecraft:birch_leaves": 6,
+        "minecraft:birch_log": 1,
+        "minecraft:bricks": 218,
+        "minecraft:cherry_fence": 46,
+        "minecraft:cobblestone_wall": 9,
+        "minecraft:glass": 30,
+        "minecraft:glass_pane": 25,
+        "minecraft:glowstone": 55,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 4,
+        "minecraft:nether_brick_fence": 12,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 27,
+        "minecraft:oak_leaves": 10,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 20,
+        "minecraft:orange_wool": 58,
+        "minecraft:smooth_stone": 48,
+        "minecraft:smooth_stone_slab": 102,
+        "minecraft:snow": 28,
+        "minecraft:spruce_fence": 3,
+        "minecraft:spruce_leaves": 3,
+        "minecraft:spruce_log": 1,
+        "minecraft:spruce_slab": 26,
+        "minecraft:stone": 281,
+        "minecraft:stone_slab": 73,
+        "minecraft:water": 10,
+        "minecraft:white_wool": 106
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 162,
+      "unknown_columns": 2947,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2481,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -559
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 909,
+      "external_walk_squared": 409,
+      "family": "west_row_3",
+      "fresh_chunk_union": 143,
+      "guard_chunks": 143,
+      "known_nature_columns": 3411,
+      "known_occupied_columns": 2128,
+      "known_occupied_types": {
+        "ClipboardLot": 1029,
+        "ConcreteLot": 228,
+        "LibraryBuildingLot": 10,
+        "OfficeBuildingLot": 3,
+        "ParkLot": 748,
+        "RoadLot": 2,
+        "StoreBuildingLot": 108
+      },
+      "origin": [
+        2472,
+        77,
+        -578
+      ],
+      "physical_known_points": 28337,
+      "physical_unknown_points": 7826,
+      "saved_non_air_types": {
+        "minecraft:birch_leaves": 6,
+        "minecraft:birch_log": 1,
+        "minecraft:bricks": 186,
+        "minecraft:cobblestone_wall": 7,
+        "minecraft:glass": 19,
+        "minecraft:glass_pane": 17,
+        "minecraft:glowstone": 55,
+        "minecraft:oak_fence": 14,
+        "minecraft:oak_leaves": 18,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 11,
+        "minecraft:orange_wool": 58,
+        "minecraft:smooth_stone": 41,
+        "minecraft:smooth_stone_slab": 102,
+        "minecraft:spruce_fence": 2,
+        "minecraft:spruce_leaves": 1,
+        "minecraft:stone": 261,
+        "minecraft:stone_slab": 12,
+        "minecraft:water": 2,
+        "minecraft:white_wool": 106
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 162,
+      "unknown_columns": 2947,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            77,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:birch_log",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2516,
+            77,
+            -540
+          ]
+        },
+        {
+          "block": "minecraft:stone_slab",
+          "declared_chunk": [
+            157,
+            -32
+          ],
+          "position": [
+            2518,
+            77,
+            -506
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1270,
+      "external_walk_squared": 404,
+      "family": "west_row_3",
+      "fresh_chunk_union": 135,
+      "guard_chunks": 135,
+      "known_nature_columns": 3159,
+      "known_occupied_columns": 2399,
+      "known_occupied_types": {
+        "ClipboardLot": 1116,
+        "ConcreteLot": 245,
+        "LibraryBuildingLot": 76,
+        "OfficeBuildingLot": 29,
+        "ParkLot": 800,
+        "RoadLot": 21,
+        "StoreBuildingLot": 112
+      },
+      "origin": [
+        2475,
+        76,
+        -578
+      ],
+      "physical_known_points": 28337,
+      "physical_unknown_points": 7826,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 1,
+        "minecraft:birch_leaves": 20,
+        "minecraft:birch_stairs": 1,
+        "minecraft:bookshelf": 2,
+        "minecraft:bricks": 228,
+        "minecraft:cherry_fence": 54,
+        "minecraft:cobblestone_wall": 5,
+        "minecraft:dark_prismarine": 7,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 33,
+        "minecraft:glass_pane": 25,
+        "minecraft:glowstone": 56,
+        "minecraft:gray_wool": 1,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 12,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 30,
+        "minecraft:oak_leaves": 10,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_wool": 58,
+        "minecraft:potted_bamboo": 1,
+        "minecraft:smooth_stone": 54,
+        "minecraft:smooth_stone_slab": 157,
+        "minecraft:snow": 25,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 13,
+        "minecraft:spruce_leaves": 3,
+        "minecraft:spruce_log": 1,
+        "minecraft:spruce_slab": 26,
+        "minecraft:stone": 281,
+        "minecraft:stone_slab": 52,
+        "minecraft:water": 9,
+        "minecraft:white_wool": 116
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 160,
+      "unknown_columns": 2928,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2481,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -559
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1009,
+      "external_walk_squared": 409,
+      "family": "west_row_3",
+      "fresh_chunk_union": 135,
+      "guard_chunks": 135,
+      "known_nature_columns": 3159,
+      "known_occupied_columns": 2399,
+      "known_occupied_types": {
+        "ClipboardLot": 1116,
+        "ConcreteLot": 245,
+        "LibraryBuildingLot": 76,
+        "OfficeBuildingLot": 29,
+        "ParkLot": 800,
+        "RoadLot": 21,
+        "StoreBuildingLot": 112
+      },
+      "origin": [
+        2475,
+        77,
+        -578
+      ],
+      "physical_known_points": 28337,
+      "physical_unknown_points": 7826,
+      "saved_non_air_types": {
+        "minecraft:birch_leaves": 20,
+        "minecraft:black_carpet": 1,
+        "minecraft:bookshelf": 2,
+        "minecraft:bricks": 192,
+        "minecraft:cobblestone_wall": 4,
+        "minecraft:dark_prismarine": 7,
+        "minecraft:glass": 23,
+        "minecraft:glass_pane": 17,
+        "minecraft:glowstone": 56,
+        "minecraft:gray_wool": 1,
+        "minecraft:oak_fence": 13,
+        "minecraft:oak_leaves": 18,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 58,
+        "minecraft:smooth_stone": 45,
+        "minecraft:smooth_stone_slab": 157,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 4,
+        "minecraft:spruce_leaves": 1,
+        "minecraft:stone": 261,
+        "minecraft:stone_slab": 12,
+        "minecraft:water": 1,
+        "minecraft:white_wool": 116
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 160,
+      "unknown_columns": 2928,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            77,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            77,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            78,
+            -526
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1402,
+      "external_walk_squared": 404,
+      "family": "west_row_3",
+      "fresh_chunk_union": 135,
+      "guard_chunks": 135,
+      "known_nature_columns": 3075,
+      "known_occupied_columns": 2498,
+      "known_occupied_types": {
+        "ClipboardLot": 1127,
+        "ConcreteLot": 252,
+        "LibraryBuildingLot": 122,
+        "OfficeBuildingLot": 49,
+        "ParkLot": 800,
+        "RoadLot": 36,
+        "StoreBuildingLot": 112
+      },
+      "origin": [
+        2476,
+        76,
+        -578
+      ],
+      "physical_known_points": 28337,
+      "physical_unknown_points": 7826,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 1,
+        "minecraft:birch_door": 2,
+        "minecraft:birch_leaves": 34,
+        "minecraft:birch_stairs": 1,
+        "minecraft:bookshelf": 3,
+        "minecraft:bricks": 228,
+        "minecraft:cherry_fence": 55,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:crimson_planks": 20,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_prismarine": 73,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 61,
+        "minecraft:glass_pane": 25,
+        "minecraft:glowstone": 56,
+        "minecraft:gray_wool": 30,
+        "minecraft:iron_door": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 12,
+        "minecraft:oak_door": 2,
+        "minecraft:oak_fence": 30,
+        "minecraft:oak_leaves": 8,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_wool": 58,
+        "minecraft:potted_bamboo": 1,
+        "minecraft:smooth_stone": 58,
+        "minecraft:smooth_stone_slab": 153,
+        "minecraft:snow": 25,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 20,
+        "minecraft:spruce_leaves": 3,
+        "minecraft:spruce_log": 1,
+        "minecraft:spruce_slab": 26,
+        "minecraft:stone": 262,
+        "minecraft:stone_slab": 38,
+        "minecraft:water": 9,
+        "minecraft:white_wool": 116
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 160,
+      "unknown_columns": 2913,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2481,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -559
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1145,
+      "external_walk_squared": 409,
+      "family": "west_row_3",
+      "fresh_chunk_union": 135,
+      "guard_chunks": 135,
+      "known_nature_columns": 3075,
+      "known_occupied_columns": 2498,
+      "known_occupied_types": {
+        "ClipboardLot": 1127,
+        "ConcreteLot": 252,
+        "LibraryBuildingLot": 122,
+        "OfficeBuildingLot": 49,
+        "ParkLot": 800,
+        "RoadLot": 36,
+        "StoreBuildingLot": 112
+      },
+      "origin": [
+        2476,
+        77,
+        -578
+      ],
+      "physical_known_points": 28337,
+      "physical_unknown_points": 7826,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:birch_leaves": 34,
+        "minecraft:black_carpet": 2,
+        "minecraft:bookshelf": 3,
+        "minecraft:bricks": 194,
+        "minecraft:cobblestone_wall": 4,
+        "minecraft:crimson_planks": 20,
+        "minecraft:dark_oak_door": 1,
+        "minecraft:dark_prismarine": 67,
+        "minecraft:glass": 62,
+        "minecraft:glass_pane": 17,
+        "minecraft:glowstone": 56,
+        "minecraft:gray_wool": 21,
+        "minecraft:oak_fence": 13,
+        "minecraft:oak_leaves": 15,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 58,
+        "minecraft:smooth_stone": 50,
+        "minecraft:smooth_stone_slab": 153,
+        "minecraft:soul_lantern": 1,
+        "minecraft:spruce_door": 1,
+        "minecraft:spruce_fence": 7,
+        "minecraft:spruce_leaves": 1,
+        "minecraft:stone": 244,
+        "minecraft:stone_slab": 8,
+        "minecraft:water": 1,
+        "minecraft:white_wool": 116
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 160,
+      "unknown_columns": 2913,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            77,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            77,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            78,
+            -526
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1689,
+      "external_walk_squared": 404,
+      "family": "west_row_3",
+      "fresh_chunk_union": 135,
+      "guard_chunks": 135,
+      "known_nature_columns": 2823,
+      "known_occupied_columns": 2795,
+      "known_occupied_types": {
+        "ClipboardLot": 1160,
+        "ConcreteLot": 284,
+        "LibraryBuildingLot": 260,
+        "OfficeBuildingLot": 109,
+        "ParkLot": 791,
+        "RoadLot": 81,
+        "StoreBuildingLot": 110
+      },
+      "origin": [
+        2479,
+        76,
+        -578
+      ],
+      "physical_known_points": 28337,
+      "physical_unknown_points": 7826,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 1,
+        "minecraft:birch_door": 2,
+        "minecraft:birch_leaves": 65,
+        "minecraft:birch_log": 4,
+        "minecraft:birch_slab": 8,
+        "minecraft:birch_stairs": 28,
+        "minecraft:bookshelf": 6,
+        "minecraft:bricks": 256,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 50,
+        "minecraft:cobblestone_wall": 7,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 80,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_prismarine": 141,
+        "minecraft:exposed_copper_grate": 4,
+        "minecraft:flower_pot": 4,
+        "minecraft:glass": 91,
+        "minecraft:glass_pane": 15,
+        "minecraft:glowstone": 72,
+        "minecraft:gray_wool": 61,
+        "minecraft:iron_door": 1,
+        "minecraft:lantern": 1,
+        "minecraft:light_gray_wool": 14,
+        "minecraft:nether_brick_fence": 11,
+        "minecraft:oak_door": 2,
+        "minecraft:oak_fence": 33,
+        "minecraft:oak_leaves": 2,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_wool": 52,
+        "minecraft:potted_azalea_bush": 1,
+        "minecraft:potted_bamboo": 2,
+        "minecraft:potted_fern": 1,
+        "minecraft:smooth_stone": 85,
+        "minecraft:smooth_stone_slab": 171,
+        "minecraft:snow": 24,
+        "minecraft:soul_lantern": 5,
+        "minecraft:soul_wall_torch": 1,
+        "minecraft:spruce_door": 6,
+        "minecraft:spruce_fence": 29,
+        "minecraft:spruce_leaves": 3,
+        "minecraft:spruce_log": 1,
+        "minecraft:spruce_slab": 21,
+        "minecraft:stone": 216,
+        "minecraft:stone_slab": 46,
+        "minecraft:water": 8,
+        "minecraft:white_wool": 106
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 160,
+      "unknown_columns": 2868,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2481,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_log",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            76,
+            -559
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1429,
+      "external_walk_squared": 409,
+      "family": "west_row_3",
+      "fresh_chunk_union": 135,
+      "guard_chunks": 135,
+      "known_nature_columns": 2823,
+      "known_occupied_columns": 2795,
+      "known_occupied_types": {
+        "ClipboardLot": 1160,
+        "ConcreteLot": 284,
+        "LibraryBuildingLot": 260,
+        "OfficeBuildingLot": 109,
+        "ParkLot": 791,
+        "RoadLot": 81,
+        "StoreBuildingLot": 110
+      },
+      "origin": [
+        2479,
+        77,
+        -578
+      ],
+      "physical_known_points": 28337,
+      "physical_unknown_points": 7826,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:birch_leaves": 65,
+        "minecraft:birch_log": 3,
+        "minecraft:birch_slab": 8,
+        "minecraft:birch_stairs": 18,
+        "minecraft:black_carpet": 2,
+        "minecraft:bookshelf": 5,
+        "minecraft:bricks": 222,
+        "minecraft:candle": 1,
+        "minecraft:cobblestone_wall": 5,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 80,
+        "minecraft:dark_oak_door": 1,
+        "minecraft:dark_prismarine": 135,
+        "minecraft:exposed_copper_grate": 3,
+        "minecraft:glass": 94,
+        "minecraft:glass_pane": 14,
+        "minecraft:glowstone": 72,
+        "minecraft:gray_wool": 62,
+        "minecraft:lantern": 2,
+        "minecraft:oak_fence": 13,
+        "minecraft:oak_leaves": 3,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_wall_sign": 16,
+        "minecraft:orange_wool": 52,
+        "minecraft:potted_azalea_bush": 1,
+        "minecraft:potted_fern": 1,
+        "minecraft:smooth_stone": 79,
+        "minecraft:smooth_stone_slab": 171,
+        "minecraft:soul_lantern": 9,
+        "minecraft:soul_wall_torch": 1,
+        "minecraft:spruce_door": 5,
+        "minecraft:spruce_fence": 12,
+        "minecraft:spruce_leaves": 1,
+        "minecraft:stone": 198,
+        "minecraft:stone_slab": 4,
+        "minecraft:wall_torch": 1,
+        "minecraft:water": 2,
+        "minecraft:white_candle": 1,
+        "minecraft:white_wool": 106
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 160,
+      "unknown_columns": 2868,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_leaves",
+          "declared_chunk": [
+            155,
+            -35
+          ],
+          "position": [
+            2482,
+            77,
+            -560
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            77,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            78,
+            -526
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1993,
+      "external_walk_squared": 404,
+      "family": "west_row_4",
+      "fresh_chunk_union": 138,
+      "guard_chunks": 138,
+      "known_nature_columns": 1578,
+      "known_occupied_columns": 4038,
+      "known_occupied_types": {
+        "ClipboardLot": 937,
+        "ConcreteLot": 546,
+        "LibraryBuildingLot": 954,
+        "OfficeBuildingLot": 3,
+        "ParkLot": 855,
+        "RoadLot": 523,
+        "StoreBuildingLot": 220
+      },
+      "origin": [
+        2495,
+        76,
+        -601
+      ],
+      "physical_known_points": 20717,
+      "physical_unknown_points": 15446,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 2,
+        "minecraft:birch_fence": 2,
+        "minecraft:birch_leaves": 6,
+        "minecraft:birch_log": 1,
+        "minecraft:birch_pressure_plate": 1,
+        "minecraft:birch_slab": 22,
+        "minecraft:birch_stairs": 101,
+        "minecraft:black_carpet": 1,
+        "minecraft:bookshelf": 53,
+        "minecraft:bricks": 218,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 46,
+        "minecraft:chest": 1,
+        "minecraft:chiseled_bookshelf": 54,
+        "minecraft:cobblestone_wall": 9,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 331,
+        "minecraft:dark_oak_door": 3,
+        "minecraft:dark_oak_fence": 2,
+        "minecraft:dark_oak_slab": 1,
+        "minecraft:dark_prismarine": 217,
+        "minecraft:dark_prismarine_stairs": 13,
+        "minecraft:decorated_pot": 1,
+        "minecraft:exposed_copper_grate": 4,
+        "minecraft:flower_pot": 1,
+        "minecraft:glass": 63,
+        "minecraft:glass_pane": 25,
+        "minecraft:glowstone": 56,
+        "minecraft:iron_door": 1,
+        "minecraft:jungle_fence": 1,
+        "minecraft:lantern": 4,
+        "minecraft:light_gray_candle": 2,
+        "minecraft:light_gray_carpet": 1,
+        "minecraft:mossy_cobblestone_wall": 2,
+        "minecraft:nether_brick_fence": 13,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 34,
+        "minecraft:oak_leaves": 10,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_planks": 6,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 20,
+        "minecraft:orange_candle": 1,
+        "minecraft:orange_carpet": 2,
+        "minecraft:orange_wool": 58,
+        "minecraft:pink_carpet": 1,
+        "minecraft:potted_azalea_bush": 2,
+        "minecraft:potted_bamboo": 3,
+        "minecraft:potted_fern": 5,
+        "minecraft:purple_carpet": 1,
+        "minecraft:red_candle": 1,
+        "minecraft:smooth_quartz": 2,
+        "minecraft:smooth_stone": 44,
+        "minecraft:smooth_stone_slab": 98,
+        "minecraft:soul_lantern": 4,
+        "minecraft:spruce_door": 7,
+        "minecraft:spruce_fence": 16,
+        "minecraft:spruce_slab": 26,
+        "minecraft:stone": 281,
+        "minecraft:stone_slab": 58,
+        "minecraft:water": 10,
+        "minecraft:white_candle": 2,
+        "minecraft:white_wool": 106,
+        "minecraft:yellow_carpet": 2
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 169,
+      "unknown_columns": 2870,
+      "witnesses": [
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2515,
+            76,
+            -529
+          ]
+        },
+        {
+          "block": "minecraft:birch_log",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2516,
+            76,
+            -540
+          ]
+        },
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2516,
+            76,
+            -529
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1697,
+      "external_walk_squared": 409,
+      "family": "west_row_4",
+      "fresh_chunk_union": 138,
+      "guard_chunks": 138,
+      "known_nature_columns": 1578,
+      "known_occupied_columns": 4038,
+      "known_occupied_types": {
+        "ClipboardLot": 937,
+        "ConcreteLot": 546,
+        "LibraryBuildingLot": 954,
+        "OfficeBuildingLot": 3,
+        "ParkLot": 855,
+        "RoadLot": 523,
+        "StoreBuildingLot": 220
+      },
+      "origin": [
+        2495,
+        77,
+        -601
+      ],
+      "physical_known_points": 20717,
+      "physical_unknown_points": 15446,
+      "saved_non_air_types": {
+        "minecraft:birch_leaves": 6,
+        "minecraft:birch_log": 1,
+        "minecraft:birch_pressure_plate": 1,
+        "minecraft:birch_slab": 22,
+        "minecraft:birch_stairs": 52,
+        "minecraft:black_carpet": 4,
+        "minecraft:bookshelf": 51,
+        "minecraft:bricks": 186,
+        "minecraft:candle": 2,
+        "minecraft:chiseled_bookshelf": 64,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 331,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_oak_slab": 1,
+        "minecraft:dark_prismarine": 213,
+        "minecraft:dark_prismarine_stairs": 12,
+        "minecraft:decorated_pot": 2,
+        "minecraft:exposed_copper_grate": 2,
+        "minecraft:flower_pot": 1,
+        "minecraft:glass": 59,
+        "minecraft:glass_pane": 17,
+        "minecraft:glow_lichen": 1,
+        "minecraft:glowstone": 56,
+        "minecraft:lantern": 5,
+        "minecraft:light_gray_candle": 2,
+        "minecraft:light_gray_carpet": 1,
+        "minecraft:oak_fence": 17,
+        "minecraft:oak_leaves": 18,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_planks": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 7,
+        "minecraft:orange_candle": 1,
+        "minecraft:orange_carpet": 2,
+        "minecraft:orange_wool": 58,
+        "minecraft:pink_carpet": 1,
+        "minecraft:potted_fern": 3,
+        "minecraft:purple_carpet": 2,
+        "minecraft:red_candle": 3,
+        "minecraft:smooth_quartz": 2,
+        "minecraft:smooth_stone": 37,
+        "minecraft:smooth_stone_slab": 94,
+        "minecraft:soul_lantern": 5,
+        "minecraft:spruce_door": 6,
+        "minecraft:spruce_fence": 5,
+        "minecraft:stone": 261,
+        "minecraft:stone_slab": 14,
+        "minecraft:water": 2,
+        "minecraft:white_candle": 2,
+        "minecraft:white_wool": 106,
+        "minecraft:yellow_carpet": 2
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2560,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 169,
+      "unknown_columns": 2870,
+      "witnesses": [
+        {
+          "block": "minecraft:birch_log",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2516,
+            77,
+            -540
+          ]
+        },
+        {
+          "block": "minecraft:stone_slab",
+          "declared_chunk": [
+            157,
+            -32
+          ],
+          "position": [
+            2518,
+            77,
+            -506
+          ]
+        },
+        {
+          "block": "minecraft:stone_slab",
+          "declared_chunk": [
+            157,
+            -32
+          ],
+          "position": [
+            2518,
+            77,
+            -505
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2105,
+      "external_walk_squared": 404,
+      "family": "west_row_4",
+      "fresh_chunk_union": 138,
+      "guard_chunks": 138,
+      "known_nature_columns": 1335,
+      "known_occupied_columns": 4324,
+      "known_occupied_types": {
+        "ClipboardLot": 991,
+        "ConcreteLot": 571,
+        "LibraryBuildingLot": 1020,
+        "OfficeBuildingLot": 29,
+        "ParkLot": 907,
+        "RoadLot": 566,
+        "StoreBuildingLot": 240
+      },
+      "origin": [
+        2498,
+        76,
+        -601
+      ],
+      "physical_known_points": 20717,
+      "physical_unknown_points": 15446,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 2,
+        "minecraft:birch_fence": 2,
+        "minecraft:birch_leaves": 20,
+        "minecraft:birch_slab": 16,
+        "minecraft:birch_stairs": 83,
+        "minecraft:black_carpet": 1,
+        "minecraft:bookshelf": 53,
+        "minecraft:bricks": 226,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 54,
+        "minecraft:chest": 1,
+        "minecraft:chiseled_bookshelf": 67,
+        "minecraft:cobblestone_wall": 5,
+        "minecraft:copper_grate": 3,
+        "minecraft:crimson_planks": 324,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_oak_fence": 2,
+        "minecraft:dark_oak_slab": 1,
+        "minecraft:dark_prismarine": 263,
+        "minecraft:dark_prismarine_stairs": 19,
+        "minecraft:decorated_pot": 1,
+        "minecraft:exposed_copper_grate": 4,
+        "minecraft:flower_pot": 5,
+        "minecraft:glass": 66,
+        "minecraft:glass_pane": 25,
+        "minecraft:glowstone": 57,
+        "minecraft:gray_wool": 1,
+        "minecraft:iron_bars": 1,
+        "minecraft:iron_door": 1,
+        "minecraft:jungle_fence": 1,
+        "minecraft:lantern": 2,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_carpet": 1,
+        "minecraft:light_gray_wool": 10,
+        "minecraft:mossy_cobblestone_wall": 2,
+        "minecraft:nether_brick_fence": 14,
+        "minecraft:oak_door": 6,
+        "minecraft:oak_fence": 36,
+        "minecraft:oak_leaves": 10,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_planks": 6,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_candle": 2,
+        "minecraft:orange_carpet": 2,
+        "minecraft:orange_wool": 58,
+        "minecraft:potted_azalea_bush": 2,
+        "minecraft:potted_bamboo": 2,
+        "minecraft:potted_fern": 5,
+        "minecraft:purple_carpet": 1,
+        "minecraft:red_candle": 1,
+        "minecraft:smooth_quartz": 2,
+        "minecraft:smooth_stone": 47,
+        "minecraft:smooth_stone_slab": 150,
+        "minecraft:soul_lantern": 5,
+        "minecraft:spruce_door": 3,
+        "minecraft:spruce_fence": 17,
+        "minecraft:spruce_slab": 26,
+        "minecraft:stone": 281,
+        "minecraft:stone_slab": 30,
+        "minecraft:water": 5,
+        "minecraft:white_candle": 2,
+        "minecraft:white_wool": 116,
+        "minecraft:yellow_carpet": 2
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 169,
+      "unknown_columns": 2827,
+      "witnesses": [
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2512,
+            76,
+            -529
+          ]
+        },
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2513,
+            76,
+            -529
+          ]
+        },
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2514,
+            76,
+            -529
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1807,
+      "external_walk_squared": 409,
+      "family": "west_row_4",
+      "fresh_chunk_union": 138,
+      "guard_chunks": 138,
+      "known_nature_columns": 1335,
+      "known_occupied_columns": 4324,
+      "known_occupied_types": {
+        "ClipboardLot": 991,
+        "ConcreteLot": 571,
+        "LibraryBuildingLot": 1020,
+        "OfficeBuildingLot": 29,
+        "ParkLot": 907,
+        "RoadLot": 566,
+        "StoreBuildingLot": 240
+      },
+      "origin": [
+        2498,
+        77,
+        -601
+      ],
+      "physical_known_points": 20717,
+      "physical_unknown_points": 15446,
+      "saved_non_air_types": {
+        "minecraft:birch_leaves": 20,
+        "minecraft:birch_pressure_plate": 1,
+        "minecraft:birch_slab": 16,
+        "minecraft:birch_stairs": 30,
+        "minecraft:black_carpet": 5,
+        "minecraft:bookshelf": 52,
+        "minecraft:bricks": 192,
+        "minecraft:candle": 2,
+        "minecraft:chiseled_bookshelf": 83,
+        "minecraft:cobblestone_wall": 3,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 324,
+        "minecraft:dark_oak_door": 1,
+        "minecraft:dark_oak_slab": 1,
+        "minecraft:dark_prismarine": 259,
+        "minecraft:dark_prismarine_stairs": 18,
+        "minecraft:decorated_pot": 2,
+        "minecraft:exposed_copper_grate": 1,
+        "minecraft:flower_pot": 1,
+        "minecraft:glass": 62,
+        "minecraft:glass_pane": 17,
+        "minecraft:glow_lichen": 1,
+        "minecraft:glowstone": 57,
+        "minecraft:gray_wool": 1,
+        "minecraft:lantern": 3,
+        "minecraft:light_blue_carpet": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_carpet": 1,
+        "minecraft:oak_fence": 15,
+        "minecraft:oak_leaves": 18,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_planks": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 12,
+        "minecraft:orange_candle": 2,
+        "minecraft:orange_carpet": 2,
+        "minecraft:orange_wool": 58,
+        "minecraft:pink_carpet": 1,
+        "minecraft:potted_fern": 4,
+        "minecraft:purple_carpet": 2,
+        "minecraft:red_candle": 3,
+        "minecraft:smooth_quartz": 2,
+        "minecraft:smooth_stone": 38,
+        "minecraft:smooth_stone_slab": 146,
+        "minecraft:soul_lantern": 6,
+        "minecraft:spruce_door": 3,
+        "minecraft:spruce_fence": 6,
+        "minecraft:stone": 261,
+        "minecraft:stone_slab": 6,
+        "minecraft:water": 1,
+        "minecraft:white_candle": 2,
+        "minecraft:white_wool": 116,
+        "minecraft:yellow_carpet": 2
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2563,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 169,
+      "unknown_columns": 2827,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            77,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            78,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:birch_leaves",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2514,
+            79,
+            -541
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2230,
+      "external_walk_squared": 404,
+      "family": "west_row_4",
+      "fresh_chunk_union": 138,
+      "guard_chunks": 138,
+      "known_nature_columns": 1254,
+      "known_occupied_columns": 4434,
+      "known_occupied_types": {
+        "ClipboardLot": 991,
+        "ConcreteLot": 586,
+        "LibraryBuildingLot": 1066,
+        "OfficeBuildingLot": 49,
+        "ParkLot": 906,
+        "RoadLot": 595,
+        "StoreBuildingLot": 241
+      },
+      "origin": [
+        2499,
+        76,
+        -601
+      ],
+      "physical_known_points": 20717,
+      "physical_unknown_points": 15446,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 2,
+        "minecraft:birch_door": 2,
+        "minecraft:birch_fence": 2,
+        "minecraft:birch_leaves": 34,
+        "minecraft:birch_slab": 16,
+        "minecraft:birch_stairs": 78,
+        "minecraft:black_carpet": 1,
+        "minecraft:bookshelf": 52,
+        "minecraft:bricks": 226,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 55,
+        "minecraft:chest": 1,
+        "minecraft:chiseled_bookshelf": 67,
+        "minecraft:cobblestone_wall": 5,
+        "minecraft:copper_grate": 3,
+        "minecraft:crimson_planks": 344,
+        "minecraft:dark_oak_door": 4,
+        "minecraft:dark_oak_fence": 2,
+        "minecraft:dark_oak_slab": 1,
+        "minecraft:dark_prismarine": 328,
+        "minecraft:dark_prismarine_stairs": 19,
+        "minecraft:decorated_pot": 2,
+        "minecraft:exposed_copper_grate": 4,
+        "minecraft:flower_pot": 5,
+        "minecraft:glass": 94,
+        "minecraft:glass_pane": 25,
+        "minecraft:glow_lichen": 1,
+        "minecraft:glowstone": 57,
+        "minecraft:gray_carpet": 1,
+        "minecraft:gray_wool": 30,
+        "minecraft:iron_bars": 1,
+        "minecraft:iron_door": 1,
+        "minecraft:jungle_fence": 1,
+        "minecraft:lantern": 2,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_carpet": 1,
+        "minecraft:light_gray_wool": 10,
+        "minecraft:mossy_cobblestone_wall": 2,
+        "minecraft:nether_brick_fence": 15,
+        "minecraft:oak_door": 2,
+        "minecraft:oak_fence": 36,
+        "minecraft:oak_leaves": 8,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_planks": 7,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_candle": 2,
+        "minecraft:orange_carpet": 2,
+        "minecraft:orange_wool": 58,
+        "minecraft:potted_azalea_bush": 2,
+        "minecraft:potted_bamboo": 2,
+        "minecraft:potted_fern": 5,
+        "minecraft:purple_carpet": 1,
+        "minecraft:red_candle": 1,
+        "minecraft:smooth_quartz": 2,
+        "minecraft:smooth_stone": 50,
+        "minecraft:smooth_stone_slab": 145,
+        "minecraft:soul_lantern": 5,
+        "minecraft:spruce_door": 3,
+        "minecraft:spruce_fence": 24,
+        "minecraft:spruce_slab": 26,
+        "minecraft:stone": 262,
+        "minecraft:stone_slab": 18,
+        "minecraft:water": 5,
+        "minecraft:white_candle": 2,
+        "minecraft:white_wool": 116,
+        "minecraft:yellow_carpet": 2
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 169,
+      "unknown_columns": 2798,
+      "witnesses": [
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2512,
+            76,
+            -529
+          ]
+        },
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2513,
+            76,
+            -529
+          ]
+        },
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2514,
+            76,
+            -529
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1936,
+      "external_walk_squared": 409,
+      "family": "west_row_4",
+      "fresh_chunk_union": 138,
+      "guard_chunks": 138,
+      "known_nature_columns": 1254,
+      "known_occupied_columns": 4434,
+      "known_occupied_types": {
+        "ClipboardLot": 991,
+        "ConcreteLot": 586,
+        "LibraryBuildingLot": 1066,
+        "OfficeBuildingLot": 49,
+        "ParkLot": 906,
+        "RoadLot": 595,
+        "StoreBuildingLot": 241
+      },
+      "origin": [
+        2499,
+        77,
+        -601
+      ],
+      "physical_known_points": 20717,
+      "physical_unknown_points": 15446,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:birch_leaves": 34,
+        "minecraft:birch_pressure_plate": 1,
+        "minecraft:birch_slab": 16,
+        "minecraft:birch_stairs": 30,
+        "minecraft:black_carpet": 5,
+        "minecraft:bookshelf": 51,
+        "minecraft:bricks": 192,
+        "minecraft:candle": 2,
+        "minecraft:chiseled_bookshelf": 83,
+        "minecraft:cobblestone_wall": 3,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 344,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_oak_slab": 1,
+        "minecraft:dark_prismarine": 318,
+        "minecraft:dark_prismarine_stairs": 18,
+        "minecraft:decorated_pot": 2,
+        "minecraft:exposed_copper_grate": 1,
+        "minecraft:flower_pot": 1,
+        "minecraft:glass": 101,
+        "minecraft:glass_pane": 17,
+        "minecraft:glow_lichen": 2,
+        "minecraft:glowstone": 57,
+        "minecraft:gray_carpet": 1,
+        "minecraft:gray_wool": 21,
+        "minecraft:lantern": 3,
+        "minecraft:light_blue_carpet": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_carpet": 1,
+        "minecraft:oak_fence": 15,
+        "minecraft:oak_leaves": 15,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_planks": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 12,
+        "minecraft:orange_candle": 2,
+        "minecraft:orange_carpet": 2,
+        "minecraft:orange_wool": 58,
+        "minecraft:pink_carpet": 1,
+        "minecraft:potted_fern": 4,
+        "minecraft:purple_carpet": 2,
+        "minecraft:red_candle": 3,
+        "minecraft:smooth_quartz": 2,
+        "minecraft:smooth_stone": 42,
+        "minecraft:smooth_stone_slab": 141,
+        "minecraft:soul_lantern": 7,
+        "minecraft:spruce_door": 3,
+        "minecraft:spruce_fence": 9,
+        "minecraft:stone": 244,
+        "minecraft:stone_slab": 2,
+        "minecraft:water": 1,
+        "minecraft:white_candle": 3,
+        "minecraft:white_wool": 116,
+        "minecraft:yellow_carpet": 2
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2564,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 169,
+      "unknown_columns": 2798,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            77,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            78,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:birch_leaves",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2514,
+            79,
+            -541
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2460,
+      "external_walk_squared": 404,
+      "family": "west_row_4",
+      "fresh_chunk_union": 139,
+      "guard_chunks": 139,
+      "known_nature_columns": 1011,
+      "known_occupied_columns": 4764,
+      "known_occupied_types": {
+        "ClipboardLot": 991,
+        "ConcreteLot": 642,
+        "LibraryBuildingLot": 1204,
+        "OfficeBuildingLot": 109,
+        "ParkLot": 903,
+        "RoadLot": 682,
+        "StoreBuildingLot": 233
+      },
+      "origin": [
+        2502,
+        76,
+        -601
+      ],
+      "physical_known_points": 20717,
+      "physical_unknown_points": 15446,
+      "saved_non_air_types": {
+        "minecraft:acacia_fence": 3,
+        "minecraft:birch_door": 2,
+        "minecraft:birch_fence": 2,
+        "minecraft:birch_leaves": 65,
+        "minecraft:birch_log": 4,
+        "minecraft:birch_slab": 24,
+        "minecraft:birch_stairs": 109,
+        "minecraft:black_carpet": 1,
+        "minecraft:bookshelf": 51,
+        "minecraft:bricks": 255,
+        "minecraft:brown_carpet": 1,
+        "minecraft:candle": 1,
+        "minecraft:cherry_fence": 50,
+        "minecraft:chest": 1,
+        "minecraft:chiseled_bookshelf": 45,
+        "minecraft:cobblestone_wall": 6,
+        "minecraft:copper_grate": 3,
+        "minecraft:crimson_planks": 412,
+        "minecraft:dark_oak_door": 4,
+        "minecraft:dark_oak_fence": 2,
+        "minecraft:dark_prismarine": 360,
+        "minecraft:dark_prismarine_stairs": 11,
+        "minecraft:decorated_pot": 2,
+        "minecraft:exposed_copper_grate": 5,
+        "minecraft:flower_pot": 5,
+        "minecraft:glass": 118,
+        "minecraft:glass_pane": 15,
+        "minecraft:glow_lichen": 1,
+        "minecraft:glowstone": 73,
+        "minecraft:gray_carpet": 1,
+        "minecraft:gray_wool": 61,
+        "minecraft:iron_bars": 1,
+        "minecraft:iron_door": 1,
+        "minecraft:jungle_fence": 1,
+        "minecraft:lantern": 3,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_carpet": 1,
+        "minecraft:light_gray_wool": 10,
+        "minecraft:nether_brick_fence": 14,
+        "minecraft:oak_door": 2,
+        "minecraft:oak_fence": 39,
+        "minecraft:oak_leaves": 2,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_planks": 6,
+        "minecraft:oak_pressure_plate": 4,
+        "minecraft:oak_wall_sign": 26,
+        "minecraft:orange_candle": 1,
+        "minecraft:orange_carpet": 2,
+        "minecraft:orange_wool": 52,
+        "minecraft:potted_azalea_bush": 3,
+        "minecraft:potted_bamboo": 4,
+        "minecraft:potted_fern": 6,
+        "minecraft:purple_carpet": 1,
+        "minecraft:smooth_quartz": 2,
+        "minecraft:smooth_stone": 75,
+        "minecraft:smooth_stone_slab": 161,
+        "minecraft:soul_lantern": 10,
+        "minecraft:soul_wall_torch": 1,
+        "minecraft:spruce_door": 12,
+        "minecraft:spruce_fence": 42,
+        "minecraft:spruce_slab": 21,
+        "minecraft:stone": 216,
+        "minecraft:stone_slab": 30,
+        "minecraft:wall_torch": 1,
+        "minecraft:water": 8,
+        "minecraft:white_candle": 2,
+        "minecraft:white_wool": 106,
+        "minecraft:yellow_carpet": 2
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        77,
+        -511
+      ],
+      "union_after_failed_regional10": 170,
+      "unknown_columns": 2711,
+      "witnesses": [
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2512,
+            76,
+            -529
+          ]
+        },
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2513,
+            76,
+            -529
+          ]
+        },
+        {
+          "block": "minecraft:cherry_fence",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2514,
+            76,
+            -529
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2163,
+      "external_walk_squared": 409,
+      "family": "west_row_4",
+      "fresh_chunk_union": 139,
+      "guard_chunks": 139,
+      "known_nature_columns": 1011,
+      "known_occupied_columns": 4764,
+      "known_occupied_types": {
+        "ClipboardLot": 991,
+        "ConcreteLot": 642,
+        "LibraryBuildingLot": 1204,
+        "OfficeBuildingLot": 109,
+        "ParkLot": 903,
+        "RoadLot": 682,
+        "StoreBuildingLot": 233
+      },
+      "origin": [
+        2502,
+        77,
+        -601
+      ],
+      "physical_known_points": 20717,
+      "physical_unknown_points": 15446,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 1,
+        "minecraft:birch_leaves": 65,
+        "minecraft:birch_log": 3,
+        "minecraft:birch_slab": 24,
+        "minecraft:birch_stairs": 50,
+        "minecraft:black_carpet": 4,
+        "minecraft:bookshelf": 54,
+        "minecraft:bricks": 221,
+        "minecraft:brown_carpet": 1,
+        "minecraft:candle": 1,
+        "minecraft:chiseled_bookshelf": 62,
+        "minecraft:cobblestone_wall": 3,
+        "minecraft:copper_grate": 1,
+        "minecraft:crimson_planks": 412,
+        "minecraft:dark_oak_door": 2,
+        "minecraft:dark_prismarine": 351,
+        "minecraft:dark_prismarine_stairs": 10,
+        "minecraft:decorated_pot": 2,
+        "minecraft:exposed_copper_grate": 3,
+        "minecraft:flower_pot": 1,
+        "minecraft:glass": 128,
+        "minecraft:glass_pane": 14,
+        "minecraft:glow_lichen": 2,
+        "minecraft:glowstone": 73,
+        "minecraft:gray_carpet": 1,
+        "minecraft:gray_wool": 62,
+        "minecraft:lantern": 6,
+        "minecraft:light_blue_carpet": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_carpet": 1,
+        "minecraft:oak_fence": 15,
+        "minecraft:oak_leaves": 3,
+        "minecraft:oak_log": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:oak_wall_sign": 12,
+        "minecraft:orange_candle": 1,
+        "minecraft:orange_carpet": 2,
+        "minecraft:orange_wool": 52,
+        "minecraft:pink_carpet": 1,
+        "minecraft:potted_azalea_bush": 1,
+        "minecraft:potted_fern": 4,
+        "minecraft:purple_carpet": 2,
+        "minecraft:red_candle": 2,
+        "minecraft:smooth_quartz": 2,
+        "minecraft:smooth_stone": 69,
+        "minecraft:smooth_stone_slab": 157,
+        "minecraft:soul_lantern": 15,
+        "minecraft:soul_wall_torch": 1,
+        "minecraft:spruce_door": 10,
+        "minecraft:spruce_fence": 15,
+        "minecraft:stone": 198,
+        "minecraft:stone_slab": 6,
+        "minecraft:wall_torch": 2,
+        "minecraft:water": 2,
+        "minecraft:white_candle": 3,
+        "minecraft:white_wool": 106,
+        "minecraft:yellow_carpet": 2
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2567,
+        78,
+        -511
+      ],
+      "union_after_failed_regional10": 170,
+      "unknown_columns": 2711,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            77,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:spruce_fence",
+          "declared_chunk": [
+            157,
+            -33
+          ],
+          "position": [
+            2514,
+            78,
+            -526
+          ]
+        },
+        {
+          "block": "minecraft:birch_leaves",
+          "declared_chunk": [
+            157,
+            -34
+          ],
+          "position": [
+            2514,
+            79,
+            -541
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 2169,
+      "external_walk_squared": 404,
+      "family": "south",
+      "fresh_chunk_union": 124,
+      "guard_chunks": 124,
+      "known_nature_columns": 2496,
+      "known_occupied_columns": 1180,
+      "known_occupied_types": {
+        "ClipboardLot": 252,
+        "OfficeBuildingLot": 197,
+        "ParkingLot": 731
+      },
+      "origin": [
+        2545,
+        76,
+        -489
+      ],
+      "physical_known_points": 16416,
+      "physical_unknown_points": 19747,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:birch_wall_sign": 1,
+        "minecraft:black_concrete": 5,
+        "minecraft:coal_ore": 7,
+        "minecraft:cobblestone_wall": 17,
+        "minecraft:cyan_terracotta": 9,
+        "minecraft:dark_oak_stairs": 6,
+        "minecraft:dark_prismarine": 62,
+        "minecraft:dirt": 692,
+        "minecraft:glass": 83,
+        "minecraft:glowstone": 8,
+        "minecraft:grass_block": 545,
+        "minecraft:gray_wool": 90,
+        "minecraft:light_gray_concrete": 10,
+        "minecraft:nether_brick_fence": 21,
+        "minecraft:oak_door": 1,
+        "minecraft:potted_fern": 2,
+        "minecraft:sea_lantern": 5,
+        "minecraft:short_grass": 7,
+        "minecraft:smooth_stone": 2,
+        "minecraft:smooth_stone_slab": 38,
+        "minecraft:snow": 634,
+        "minecraft:spruce_leaves": 54,
+        "minecraft:spruce_log": 4,
+        "minecraft:spruce_slab": 42,
+        "minecraft:stone": 505,
+        "minecraft:white_concrete": 8,
+        "minecraft:yellow_concrete": 9
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2580,
+        77,
+        -491
+      ],
+      "union_after_failed_regional10": 162,
+      "unknown_columns": 4810,
+      "witnesses": [
+        {
+          "block": "minecraft:cobblestone_wall",
+          "declared_chunk": [
+            158,
+            -31
+          ],
+          "position": [
+            2542,
+            76,
+            -487
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            158,
+            -29
+          ],
+          "position": [
+            2542,
+            76,
+            -461
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            158,
+            -29
+          ],
+          "position": [
+            2542,
+            76,
+            -460
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1474,
+      "external_walk_squared": 409,
+      "family": "south",
+      "fresh_chunk_union": 124,
+      "guard_chunks": 124,
+      "known_nature_columns": 2496,
+      "known_occupied_columns": 1180,
+      "known_occupied_types": {
+        "ClipboardLot": 252,
+        "OfficeBuildingLot": 197,
+        "ParkingLot": 731
+      },
+      "origin": [
+        2545,
+        77,
+        -489
+      ],
+      "physical_known_points": 16416,
+      "physical_unknown_points": 19747,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:birch_wall_sign": 1,
+        "minecraft:cobblestone_wall": 12,
+        "minecraft:dark_oak_stairs": 6,
+        "minecraft:dark_prismarine": 61,
+        "minecraft:dirt": 482,
+        "minecraft:glass": 42,
+        "minecraft:glow_lichen": 2,
+        "minecraft:glowstone": 8,
+        "minecraft:grass_block": 430,
+        "minecraft:gray_wool": 85,
+        "minecraft:lantern": 1,
+        "minecraft:potted_fern": 1,
+        "minecraft:sea_lantern": 5,
+        "minecraft:short_grass": 6,
+        "minecraft:smooth_stone": 2,
+        "minecraft:smooth_stone_slab": 38,
+        "minecraft:snow": 559,
+        "minecraft:spruce_leaves": 35,
+        "minecraft:spruce_log": 3,
+        "minecraft:stone": 270,
+        "minecraft:yellow_concrete": 1
+      },
+      "source": [
+        2580,
+        75,
+        -511
+      ],
+      "transfer": [
+        2580,
+        78,
+        -491
+      ],
+      "union_after_failed_regional10": 162,
+      "unknown_columns": 4810,
+      "witnesses": [
+        {
+          "block": "minecraft:cobblestone_wall",
+          "declared_chunk": [
+            158,
+            -31
+          ],
+          "position": [
+            2542,
+            77,
+            -487
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            158,
+            -29
+          ],
+          "position": [
+            2542,
+            77,
+            -459
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            158,
+            -29
+          ],
+          "position": [
+            2542,
+            77,
+            -458
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1918,
+      "external_walk_squared": 404,
+      "family": "south",
+      "fresh_chunk_union": 123,
+      "guard_chunks": 123,
+      "known_nature_columns": 2683,
+      "known_occupied_columns": 1180,
+      "known_occupied_types": {
+        "ClipboardLot": 210,
+        "OfficeBuildingLot": 197,
+        "ParkingLot": 773
+      },
+      "origin": [
+        2548,
+        76,
+        -489
+      ],
+      "physical_known_points": 16023,
+      "physical_unknown_points": 20140,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:birch_wall_sign": 1,
+        "minecraft:black_concrete": 8,
+        "minecraft:coal_ore": 2,
+        "minecraft:cobblestone_wall": 18,
+        "minecraft:cyan_terracotta": 10,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 64,
+        "minecraft:dirt": 624,
+        "minecraft:glass": 83,
+        "minecraft:glowstone": 5,
+        "minecraft:grass_block": 474,
+        "minecraft:gray_wool": 82,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_concrete": 14,
+        "minecraft:nether_brick_fence": 22,
+        "minecraft:oak_slab": 1,
+        "minecraft:sea_lantern": 6,
+        "minecraft:short_grass": 9,
+        "minecraft:smooth_stone_slab": 25,
+        "minecraft:snow": 566,
+        "minecraft:soul_lantern": 1,
+        "minecraft:spruce_leaves": 54,
+        "minecraft:spruce_log": 4,
+        "minecraft:spruce_slab": 42,
+        "minecraft:stone": 419,
+        "minecraft:white_concrete": 7,
+        "minecraft:yellow_concrete": 10
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2583,
+        77,
+        -491
+      ],
+      "union_after_failed_regional10": 161,
+      "unknown_columns": 4623,
+      "witnesses": [
+        {
+          "block": "minecraft:stone",
+          "declared_chunk": [
+            159,
+            -31
+          ],
+          "position": [
+            2545,
+            76,
+            -481
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2545,
+            76,
+            -462
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2545,
+            76,
+            -461
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1291,
+      "external_walk_squared": 409,
+      "family": "south",
+      "fresh_chunk_union": 123,
+      "guard_chunks": 123,
+      "known_nature_columns": 2683,
+      "known_occupied_columns": 1180,
+      "known_occupied_types": {
+        "ClipboardLot": 210,
+        "OfficeBuildingLot": 197,
+        "ParkingLot": 773
+      },
+      "origin": [
+        2548,
+        77,
+        -489
+      ],
+      "physical_known_points": 16023,
+      "physical_unknown_points": 20140,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:birch_wall_sign": 1,
+        "minecraft:black_concrete": 2,
+        "minecraft:cobblestone_wall": 12,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 64,
+        "minecraft:dirt": 424,
+        "minecraft:glass": 34,
+        "minecraft:glowstone": 5,
+        "minecraft:grass_block": 359,
+        "minecraft:gray_wool": 84,
+        "minecraft:lantern": 2,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:nether_brick_fence": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:sea_lantern": 6,
+        "minecraft:short_grass": 8,
+        "minecraft:smooth_stone_slab": 24,
+        "minecraft:snow": 486,
+        "minecraft:soul_lantern": 1,
+        "minecraft:spruce_leaves": 35,
+        "minecraft:spruce_log": 3,
+        "minecraft:stone": 244,
+        "minecraft:wall_torch": 1,
+        "minecraft:yellow_concrete": 2
+      },
+      "source": [
+        2583,
+        75,
+        -511
+      ],
+      "transfer": [
+        2583,
+        78,
+        -491
+      ],
+      "union_after_failed_regional10": 161,
+      "unknown_columns": 4623,
+      "witnesses": [
+        {
+          "block": "minecraft:stone",
+          "declared_chunk": [
+            159,
+            -31
+          ],
+          "position": [
+            2545,
+            77,
+            -481
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2545,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2545,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1854,
+      "external_walk_squared": 404,
+      "family": "south",
+      "fresh_chunk_union": 122,
+      "guard_chunks": 122,
+      "known_nature_columns": 2746,
+      "known_occupied_columns": 1180,
+      "known_occupied_types": {
+        "ClipboardLot": 196,
+        "OfficeBuildingLot": 197,
+        "ParkingLot": 787
+      },
+      "origin": [
+        2549,
+        76,
+        -489
+      ],
+      "physical_known_points": 15878,
+      "physical_unknown_points": 20285,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:birch_wall_sign": 1,
+        "minecraft:black_concrete": 12,
+        "minecraft:blue_concrete": 1,
+        "minecraft:coal_ore": 2,
+        "minecraft:cobblestone_wall": 21,
+        "minecraft:cyan_terracotta": 9,
+        "minecraft:dark_oak_stairs": 1,
+        "minecraft:dark_prismarine": 65,
+        "minecraft:dirt": 597,
+        "minecraft:glass": 85,
+        "minecraft:glowstone": 5,
+        "minecraft:grass_block": 458,
+        "minecraft:gray_wool": 84,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_concrete": 14,
+        "minecraft:nether_brick_fence": 21,
+        "minecraft:oak_fence": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:potted_fern": 1,
+        "minecraft:sea_lantern": 7,
+        "minecraft:short_grass": 11,
+        "minecraft:smooth_stone_slab": 22,
+        "minecraft:snow": 539,
+        "minecraft:soul_lantern": 2,
+        "minecraft:spruce_leaves": 54,
+        "minecraft:spruce_log": 4,
+        "minecraft:spruce_slab": 43,
+        "minecraft:stone": 392,
+        "minecraft:white_concrete": 8,
+        "minecraft:yellow_concrete": 10
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2584,
+        77,
+        -491
+      ],
+      "union_after_failed_regional10": 161,
+      "unknown_columns": 4560,
+      "witnesses": [
+        {
+          "block": "minecraft:stone",
+          "declared_chunk": [
+            159,
+            -31
+          ],
+          "position": [
+            2546,
+            76,
+            -481
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2546,
+            76,
+            -462
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2546,
+            76,
+            -461
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1239,
+      "external_walk_squared": 409,
+      "family": "south",
+      "fresh_chunk_union": 122,
+      "guard_chunks": 122,
+      "known_nature_columns": 2746,
+      "known_occupied_columns": 1180,
+      "known_occupied_types": {
+        "ClipboardLot": 196,
+        "OfficeBuildingLot": 197,
+        "ParkingLot": 787
+      },
+      "origin": [
+        2549,
+        77,
+        -489
+      ],
+      "physical_known_points": 15878,
+      "physical_unknown_points": 20285,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:birch_wall_sign": 1,
+        "minecraft:black_concrete": 3,
+        "minecraft:cobblestone_wall": 14,
+        "minecraft:dark_prismarine": 64,
+        "minecraft:dirt": 414,
+        "minecraft:glass": 34,
+        "minecraft:glowstone": 5,
+        "minecraft:grass_block": 333,
+        "minecraft:gray_wool": 85,
+        "minecraft:lantern": 2,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:oak_fence": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:sea_lantern": 7,
+        "minecraft:short_grass": 10,
+        "minecraft:smooth_stone_slab": 22,
+        "minecraft:snow": 468,
+        "minecraft:soul_lantern": 2,
+        "minecraft:spruce_leaves": 35,
+        "minecraft:spruce_log": 3,
+        "minecraft:spruce_slab": 1,
+        "minecraft:stone": 227,
+        "minecraft:wall_torch": 1,
+        "minecraft:yellow_concrete": 2
+      },
+      "source": [
+        2584,
+        75,
+        -511
+      ],
+      "transfer": [
+        2584,
+        78,
+        -491
+      ],
+      "union_after_failed_regional10": 161,
+      "unknown_columns": 4560,
+      "witnesses": [
+        {
+          "block": "minecraft:stone",
+          "declared_chunk": [
+            159,
+            -31
+          ],
+          "position": [
+            2546,
+            77,
+            -481
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2546,
+            77,
+            -460
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2546,
+            77,
+            -459
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1575,
+      "external_walk_squared": 404,
+      "family": "south",
+      "fresh_chunk_union": 124,
+      "guard_chunks": 124,
+      "known_nature_columns": 2821,
+      "known_occupied_columns": 1180,
+      "known_occupied_types": {
+        "ClipboardLot": 154,
+        "OfficeBuildingLot": 197,
+        "ParkingLot": 829
+      },
+      "origin": [
+        2552,
+        76,
+        -489
+      ],
+      "physical_known_points": 15395,
+      "physical_unknown_points": 20768,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 3,
+        "minecraft:birch_wall_sign": 1,
+        "minecraft:black_concrete": 14,
+        "minecraft:blue_concrete": 2,
+        "minecraft:coal_ore": 2,
+        "minecraft:cobblestone_wall": 20,
+        "minecraft:cyan_terracotta": 10,
+        "minecraft:dark_oak_stairs": 10,
+        "minecraft:dark_prismarine": 61,
+        "minecraft:dirt": 504,
+        "minecraft:glass": 85,
+        "minecraft:glowstone": 4,
+        "minecraft:grass_block": 398,
+        "minecraft:gray_wool": 74,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:light_gray_concrete": 14,
+        "minecraft:nether_brick_fence": 11,
+        "minecraft:oak_fence": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:potted_fern": 1,
+        "minecraft:sea_lantern": 6,
+        "minecraft:short_grass": 13,
+        "minecraft:smooth_stone_slab": 18,
+        "minecraft:snow": 469,
+        "minecraft:soul_lantern": 2,
+        "minecraft:spruce_leaves": 54,
+        "minecraft:spruce_log": 4,
+        "minecraft:spruce_slab": 32,
+        "minecraft:stone": 298,
+        "minecraft:white_concrete": 7,
+        "minecraft:yellow_concrete": 10
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2587,
+        77,
+        -491
+      ],
+      "union_after_failed_regional10": 163,
+      "unknown_columns": 4485,
+      "witnesses": [
+        {
+          "block": "minecraft:spruce_slab",
+          "declared_chunk": [
+            159,
+            -31
+          ],
+          "position": [
+            2549,
+            76,
+            -493
+          ]
+        },
+        {
+          "block": "minecraft:spruce_slab",
+          "declared_chunk": [
+            159,
+            -31
+          ],
+          "position": [
+            2549,
+            76,
+            -492
+          ]
+        },
+        {
+          "block": "minecraft:spruce_slab",
+          "declared_chunk": [
+            159,
+            -31
+          ],
+          "position": [
+            2549,
+            76,
+            -491
+          ]
+        }
+      ]
+    },
+    {
+      "definite_blocker_points": 1044,
+      "external_walk_squared": 409,
+      "family": "south",
+      "fresh_chunk_union": 124,
+      "guard_chunks": 124,
+      "known_nature_columns": 2821,
+      "known_occupied_columns": 1180,
+      "known_occupied_types": {
+        "ClipboardLot": 154,
+        "OfficeBuildingLot": 197,
+        "ParkingLot": 829
+      },
+      "origin": [
+        2552,
+        77,
+        -489
+      ],
+      "physical_known_points": 15395,
+      "physical_unknown_points": 20768,
+      "saved_non_air_types": {
+        "minecraft:birch_door": 2,
+        "minecraft:birch_wall_sign": 1,
+        "minecraft:black_concrete": 6,
+        "minecraft:cobblestone_wall": 14,
+        "minecraft:dark_oak_stairs": 10,
+        "minecraft:dark_prismarine": 58,
+        "minecraft:dirt": 348,
+        "minecraft:glass": 33,
+        "minecraft:glowstone": 4,
+        "minecraft:grass_block": 283,
+        "minecraft:gray_wool": 77,
+        "minecraft:lantern": 1,
+        "minecraft:light_gray_candle": 1,
+        "minecraft:oak_fence": 1,
+        "minecraft:oak_slab": 1,
+        "minecraft:sea_lantern": 6,
+        "minecraft:short_grass": 11,
+        "minecraft:smooth_stone_slab": 18,
+        "minecraft:snow": 407,
+        "minecraft:soul_lantern": 2,
+        "minecraft:spruce_leaves": 35,
+        "minecraft:spruce_log": 3,
+        "minecraft:stone": 159,
+        "minecraft:wall_torch": 2,
+        "minecraft:yellow_concrete": 2
+      },
+      "source": [
+        2587,
+        75,
+        -511
+      ],
+      "transfer": [
+        2587,
+        78,
+        -491
+      ],
+      "union_after_failed_regional10": 163,
+      "unknown_columns": 4485,
+      "witnesses": [
+        {
+          "block": "minecraft:stone",
+          "declared_chunk": [
+            159,
+            -31
+          ],
+          "position": [
+            2549,
+            77,
+            -481
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2549,
+            77,
+            -458
+          ]
+        },
+        {
+          "block": "minecraft:grass_block",
+          "declared_chunk": [
+            159,
+            -29
+          ],
+          "position": [
+            2549,
+            77,
+            -457
+          ]
+        }
+      ]
+    }
+  ],
+  "declared_chunks": 134,
+  "horizontal_columns": 8486,
+  "initial_probe_chunks": 48,
+  "native_geometry_crosschecks": [
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2472,
+        76,
+        -532
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2472,
+        77,
+        -532
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2475,
+        76,
+        -532
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2475,
+        77,
+        -532
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2476,
+        76,
+        -532
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2476,
+        77,
+        -532
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2479,
+        76,
+        -532
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2479,
+        77,
+        -532
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2545,
+        76,
+        -489
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2545,
+        77,
+        -489
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2548,
+        76,
+        -489
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2548,
+        77,
+        -489
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2549,
+        76,
+        -489
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2549,
+        77,
+        -489
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2552,
+        76,
+        -489
+      ]
+    },
+    {
+      "matched_declared_walks_and_chunk_counts": true,
+      "origin": [
+        2552,
+        77,
+        -489
+      ]
+    }
+  ],
+  "original_preflight_rejections": [
+    {
+      "obstruction": [
+        2518,
+        76,
+        -529
+      ],
+      "origin": [
+        2472,
+        76,
+        -532
+      ],
+      "reason": "Site overlaps an existing block or fluid",
+      "saved_block": "minecraft:smooth_stone"
+    },
+    {
+      "obstruction": [
+        2530,
+        77,
+        -532
+      ],
+      "origin": [
+        2472,
+        77,
+        -532
+      ],
+      "reason": "Site overlaps an existing block or fluid",
+      "saved_block": "minecraft:bricks"
+    },
+    {
+      "obstruction": [
+        2512,
+        76,
+        -529
+      ],
+      "origin": [
+        2475,
+        76,
+        -532
+      ],
+      "reason": "Site overlaps an existing block or fluid",
+      "saved_block": "minecraft:cherry_fence"
+    },
+    {
+      "obstruction": [
+        2514,
+        77,
+        -526
+      ],
+      "origin": [
+        2475,
+        77,
+        -532
+      ],
+      "reason": "Site overlaps an existing block or fluid",
+      "saved_block": "minecraft:spruce_fence"
+    },
+    {
+      "obstruction": [
+        2512,
+        76,
+        -529
+      ],
+      "origin": [
+        2476,
+        76,
+        -532
+      ],
+      "reason": "Site overlaps an existing block or fluid",
+      "saved_block": "minecraft:cherry_fence"
+    },
+    {
+      "obstruction": [
+        2514,
+        77,
+        -526
+      ],
+      "origin": [
+        2476,
+        77,
+        -532
+      ],
+      "reason": "Site overlaps an existing block or fluid",
+      "saved_block": "minecraft:spruce_fence"
+    },
+    {
+      "obstruction": [
+        2512,
+        76,
+        -529
+      ],
+      "origin": [
+        2479,
+        76,
+        -532
+      ],
+      "reason": "Site overlaps an existing block or fluid",
+      "saved_block": "minecraft:cherry_fence"
+    },
+    {
+      "obstruction": [
+        2514,
+        77,
+        -526
+      ],
+      "origin": [
+        2479,
+        77,
+        -532
+      ],
+      "reason": "Site overlaps an existing block or fluid",
+      "saved_block": "minecraft:spruce_fence"
+    }
+  ],
+  "preflight_coordinate_points": 36163,
+  "read_chunks": [
+    [
+      154,
+      -35
+    ],
+    [
+      154,
+      -34
+    ],
+    [
+      154,
+      -33
+    ],
+    [
+      154,
+      -32
+    ],
+    [
+      154,
+      -31
+    ],
+    [
+      154,
+      -30
+    ],
+    [
+      154,
+      -29
+    ],
+    [
+      154,
+      -28
+    ],
+    [
+      154,
+      -27
+    ],
+    [
+      155,
+      -35
+    ],
+    [
+      155,
+      -34
+    ],
+    [
+      155,
+      -33
+    ],
+    [
+      155,
+      -32
+    ],
+    [
+      155,
+      -31
+    ],
+    [
+      155,
+      -30
+    ],
+    [
+      155,
+      -29
+    ],
+    [
+      155,
+      -28
+    ],
+    [
+      155,
+      -27
+    ],
+    [
+      156,
+      -35
+    ],
+    [
+      156,
+      -34
+    ],
+    [
+      156,
+      -33
+    ],
+    [
+      156,
+      -32
+    ],
+    [
+      156,
+      -31
+    ],
+    [
+      156,
+      -30
+    ],
+    [
+      156,
+      -29
+    ],
+    [
+      156,
+      -28
+    ],
+    [
+      156,
+      -27
+    ],
+    [
+      157,
+      -35
+    ],
+    [
+      157,
+      -34
+    ],
+    [
+      157,
+      -33
+    ],
+    [
+      157,
+      -32
+    ],
+    [
+      157,
+      -31
+    ],
+    [
+      157,
+      -30
+    ],
+    [
+      157,
+      -29
+    ],
+    [
+      157,
+      -28
+    ],
+    [
+      157,
+      -27
+    ],
+    [
+      158,
+      -35
+    ],
+    [
+      158,
+      -34
+    ],
+    [
+      158,
+      -33
+    ],
+    [
+      158,
+      -32
+    ],
+    [
+      158,
+      -31
+    ],
+    [
+      158,
+      -30
+    ],
+    [
+      158,
+      -29
+    ],
+    [
+      158,
+      -28
+    ],
+    [
+      158,
+      -27
+    ],
+    [
+      159,
+      -35
+    ],
+    [
+      159,
+      -34
+    ],
+    [
+      159,
+      -33
+    ],
+    [
+      159,
+      -32
+    ],
+    [
+      159,
+      -31
+    ],
+    [
+      159,
+      -30
+    ],
+    [
+      159,
+      -29
+    ],
+    [
+      159,
+      -28
+    ],
+    [
+      160,
+      -35
+    ],
+    [
+      160,
+      -34
+    ],
+    [
+      160,
+      -33
+    ],
+    [
+      160,
+      -32
+    ],
+    [
+      160,
+      -31
+    ],
+    [
+      160,
+      -30
+    ],
+    [
+      160,
+      -29
+    ],
+    [
+      160,
+      -28
+    ],
+    [
+      161,
+      -35
+    ],
+    [
+      161,
+      -34
+    ],
+    [
+      161,
+      -33
+    ],
+    [
+      161,
+      -31
+    ],
+    [
+      161,
+      -30
+    ],
+    [
+      162,
+      -31
+    ],
+    [
+      162,
+      -30
+    ],
+    [
+      162,
+      -29
+    ],
+    [
+      163,
+      -31
+    ],
+    [
+      163,
+      -30
+    ],
+    [
+      163,
+      -29
+    ],
+    [
+      164,
+      -31
+    ],
+    [
+      164,
+      -30
+    ],
+    [
+      164,
+      -29
+    ],
+    [
+      165,
+      -31
+    ],
+    [
+      165,
+      -30
+    ]
+  ],
+  "region_sha256": {
+    "r.4.-1.mca": "e6579bebd15887a1d72f6d8330088ab345198cbc788ccdb9f515a3778779ee53",
+    "r.4.-2.mca": "6bcc38646c6e3c1140e984e8fc7023cb310d79aa51fab0c0c4afe97f24509026",
+    "r.5.-1.mca": "13cc9ac38a6eb50d7dc31f6e935497b37efefed1386cce1a516e667988fdcace",
+    "r.5.-2.mca": "a0fe4ac05d5a37ebade479666ce735fe016cee283ae191583999fcd3ecb3799e"
+  },
+  "report_sha256": "38e451fad168913cc67abca1939f76321273cc23e1691ff1dc5e495625ef6220",
+  "report_status": "failed",
+  "scope": "Saved-world rejection evidence only; no native acceptance, entity checks, or new physical queries",
+  "source": "d2771e8bb7e3565c53c030c968bd3891ae9be61a",
+  "survey": {
+    "alternative_orientation_metadata_only": [
+      {
+        "family": "legacy_east",
+        "known_nature_columns": 0,
+        "known_occupied_columns": 895,
+        "known_occupied_types": {
+          "ConcreteLot": 214,
+          "OfficeBuildingLot": 681
+        },
+        "origin": [
+          2692,
+          76,
+          -510
+        ],
+        "representative_source": [
+          2670,
+          -489
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          166,
+          -31
+        ],
+        "unknown_columns": 7591
+      },
+      {
+        "family": "south",
+        "known_nature_columns": 397,
+        "known_occupied_columns": 128,
+        "known_occupied_types": {
+          "CornerShopLot": 128
+        },
+        "origin": [
+          2635,
+          76,
+          -467
+        ],
+        "representative_source": [
+          2670,
+          -489
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          166,
+          -31
+        ],
+        "unknown_columns": 7961
+      },
+      {
+        "family": "west_row_0",
+        "known_nature_columns": 1014,
+        "known_occupied_columns": 1020,
+        "known_occupied_types": {
+          "ClipboardLot": 12,
+          "OfficeBuildingLot": 192,
+          "ParkingLot": 816
+        },
+        "origin": [
+          2562,
+          76,
+          -487
+        ],
+        "representative_source": [
+          2670,
+          -489
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          166,
+          -31
+        ],
+        "unknown_columns": 6452
+      },
+      {
+        "family": "west_row_1",
+        "known_nature_columns": 1014,
+        "known_occupied_columns": 2768,
+        "known_occupied_types": {
+          "ClipboardLot": 32,
+          "ConcreteLot": 348,
+          "OfficeBuildingLot": 498,
+          "ParkingLot": 1228,
+          "RoadLot": 192,
+          "StoreBuildingLot": 470
+        },
+        "origin": [
+          2562,
+          76,
+          -510
+        ],
+        "representative_source": [
+          2670,
+          -489
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          166,
+          -31
+        ],
+        "unknown_columns": 4704
+      },
+      {
+        "family": "west_row_2",
+        "known_nature_columns": 1014,
+        "known_occupied_columns": 4332,
+        "known_occupied_types": {
+          "ClipboardLot": 42,
+          "ConcreteLot": 348,
+          "LibraryBuildingLot": 305,
+          "OfficeBuildingLot": 498,
+          "ParkingLot": 1228,
+          "RoadLot": 1041,
+          "StoreBuildingLot": 870
+        },
+        "origin": [
+          2562,
+          76,
+          -533
+        ],
+        "representative_source": [
+          2670,
+          -489
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          166,
+          -31
+        ],
+        "unknown_columns": 3140
+      },
+      {
+        "family": "west_row_3",
+        "known_nature_columns": 866,
+        "known_occupied_columns": 6143,
+        "known_occupied_types": {
+          "ClipboardLot": 48,
+          "ConcreteLot": 348,
+          "LibraryBuildingLot": 963,
+          "OfficeBuildingLot": 498,
+          "ParkLot": 17,
+          "ParkingLot": 1207,
+          "RoadLot": 1345,
+          "StoreBuildingLot": 1717
+        },
+        "origin": [
+          2562,
+          76,
+          -556
+        ],
+        "representative_source": [
+          2670,
+          -489
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          166,
+          -31
+        ],
+        "unknown_columns": 1477
+      },
+      {
+        "family": "west_row_4",
+        "known_nature_columns": 510,
+        "known_occupied_columns": 7294,
+        "known_occupied_types": {
+          "ConcreteLot": 1071,
+          "LibraryBuildingLot": 466,
+          "ParkingLot": 1102,
+          "RoadLot": 1353,
+          "StoreBuildingLot": 3302
+        },
+        "origin": [
+          2585,
+          76,
+          -579
+        ],
+        "representative_source": [
+          2670,
+          -489
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          166,
+          -31
+        ],
+        "unknown_columns": 682
+      },
+      {
+        "family": "legacy_east",
+        "known_nature_columns": 753,
+        "known_occupied_columns": 3483,
+        "known_occupied_types": {
+          "ConcreteLot": 530,
+          "CornerShopLot": 208,
+          "OfficeBuildingLot": 117,
+          "ParkingLot": 970,
+          "RoadLot": 603,
+          "StoreBuildingLot": 1055
+        },
+        "origin": [
+          2605,
+          76,
+          -532
+        ],
+        "representative_source": [
+          2583,
+          -511
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          161,
+          -32
+        ],
+        "unknown_columns": 4250
+      },
+      {
+        "family": "south",
+        "known_nature_columns": 831,
+        "known_occupied_columns": 1180,
+        "known_occupied_types": {
+          "ClipboardLot": 210,
+          "OfficeBuildingLot": 197,
+          "ParkingLot": 773
+        },
+        "origin": [
+          2548,
+          76,
+          -489
+        ],
+        "representative_source": [
+          2583,
+          -511
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          161,
+          -32
+        ],
+        "unknown_columns": 6475
+      },
+      {
+        "family": "west_row_0",
+        "known_nature_columns": 1177,
+        "known_occupied_columns": 989,
+        "known_occupied_types": {
+          "ClipboardLot": 926,
+          "OfficeBuildingLot": 55,
+          "RoadLot": 8
+        },
+        "origin": [
+          2475,
+          76,
+          -509
+        ],
+        "representative_source": [
+          2583,
+          -511
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          161,
+          -32
+        ],
+        "unknown_columns": 6320
+      },
+      {
+        "family": "west_row_1",
+        "known_nature_columns": 1525,
+        "known_occupied_columns": 1302,
+        "known_occupied_types": {
+          "ClipboardLot": 1202,
+          "LibraryBuildingLot": 24,
+          "OfficeBuildingLot": 55,
+          "RoadLot": 21
+        },
+        "origin": [
+          2475,
+          76,
+          -532
+        ],
+        "representative_source": [
+          2583,
+          -511
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          161,
+          -32
+        ],
+        "unknown_columns": 5659
+      },
+      {
+        "family": "west_row_2",
+        "known_nature_columns": 2360,
+        "known_occupied_columns": 1977,
+        "known_occupied_types": {
+          "ClipboardLot": 1361,
+          "ConcreteLot": 223,
+          "LibraryBuildingLot": 61,
+          "OfficeBuildingLot": 55,
+          "ParkLot": 256,
+          "RoadLot": 21
+        },
+        "origin": [
+          2475,
+          76,
+          -555
+        ],
+        "representative_source": [
+          2583,
+          -511
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          161,
+          -32
+        ],
+        "unknown_columns": 4149
+      },
+      {
+        "family": "west_row_3",
+        "known_nature_columns": 3159,
+        "known_occupied_columns": 2399,
+        "known_occupied_types": {
+          "ClipboardLot": 1116,
+          "ConcreteLot": 245,
+          "LibraryBuildingLot": 76,
+          "OfficeBuildingLot": 29,
+          "ParkLot": 800,
+          "RoadLot": 21,
+          "StoreBuildingLot": 112
+        },
+        "origin": [
+          2475,
+          76,
+          -578
+        ],
+        "representative_source": [
+          2583,
+          -511
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          161,
+          -32
+        ],
+        "unknown_columns": 2928
+      },
+      {
+        "family": "west_row_4",
+        "known_nature_columns": 1335,
+        "known_occupied_columns": 4324,
+        "known_occupied_types": {
+          "ClipboardLot": 991,
+          "ConcreteLot": 571,
+          "LibraryBuildingLot": 1020,
+          "OfficeBuildingLot": 29,
+          "ParkLot": 907,
+          "RoadLot": 566,
+          "StoreBuildingLot": 240
+        },
+        "origin": [
+          2498,
+          76,
+          -601
+        ],
+        "representative_source": [
+          2583,
+          -511
+        ],
+        "site_rank": 0,
+        "source_parking": [
+          161,
+          -32
+        ],
+        "unknown_columns": 2827
+      },
+      {
+        "family": "legacy_east",
+        "known_nature_columns": 0,
+        "known_occupied_columns": 243,
+        "known_occupied_types": {
+          "ConcreteLot": 54,
+          "OfficeBuildingLot": 189
+        },
+        "origin": [
+          5757,
+          78,
+          3788
+        ],
+        "representative_source": [
+          5735,
+          3809
+        ],
+        "site_rank": 5,
+        "source_parking": [
+          358,
+          238
+        ],
+        "unknown_columns": 8243
+      },
+      {
+        "family": "south",
+        "known_nature_columns": 211,
+        "known_occupied_columns": 828,
+        "known_occupied_types": {
+          "OfficeBuildingLot": 631,
+          "ParkingLot": 197
+        },
+        "origin": [
+          5700,
+          78,
+          3831
+        ],
+        "representative_source": [
+          5735,
+          3809
+        ],
+        "site_rank": 5,
+        "source_parking": [
+          358,
+          238
+        ],
+        "unknown_columns": 7447
+      },
+      {
+        "family": "west_row_0",
+        "known_nature_columns": 123,
+        "known_occupied_columns": 2545,
+        "known_occupied_types": {
+          "ConcreteLot": 169,
+          "OfficeBuildingLot": 2312,
+          "RoadLot": 64
+        },
+        "origin": [
+          5627,
+          78,
+          3811
+        ],
+        "representative_source": [
+          5735,
+          3809
+        ],
+        "site_rank": 5,
+        "source_parking": [
+          358,
+          238
+        ],
+        "unknown_columns": 5818
+      },
+      {
+        "family": "west_row_1",
+        "known_nature_columns": 123,
+        "known_occupied_columns": 3788,
+        "known_occupied_types": {
+          "ConcreteLot": 492,
+          "OfficeBuildingLot": 2720,
+          "RoadLot": 576
+        },
+        "origin": [
+          5627,
+          78,
+          3788
+        ],
+        "representative_source": [
+          5735,
+          3809
+        ],
+        "site_rank": 5,
+        "source_parking": [
+          358,
+          238
+        ],
+        "unknown_columns": 4575
+      },
+      {
+        "family": "west_row_2",
+        "known_nature_columns": 123,
+        "known_occupied_columns": 5565,
+        "known_occupied_types": {
+          "ConcreteLot": 639,
+          "LibraryBuildingLot": 256,
+          "OfficeBuildingLot": 3664,
+          "RoadLot": 878,
+          "StoreBuildingLot": 128
+        },
+        "origin": [
+          5627,
+          78,
+          3765
+        ],
+        "representative_source": [
+          5735,
+          3809
+        ],
+        "site_rank": 5,
+        "source_parking": [
+          358,
+          238
+        ],
+        "unknown_columns": 2798
+      },
+      {
+        "family": "west_row_3",
+        "known_nature_columns": 105,
+        "known_occupied_columns": 7053,
+        "known_occupied_types": {
+          "ConcreteLot": 857,
+          "LibraryBuildingLot": 1352,
+          "OfficeBuildingLot": 3357,
+          "RoadLot": 1180,
+          "StoreBuildingLot": 307
+        },
+        "origin": [
+          5627,
+          78,
+          3742
+        ],
+        "representative_source": [
+          5735,
+          3809
+        ],
+        "site_rank": 5,
+        "source_parking": [
+          358,
+          238
+        ],
+        "unknown_columns": 1328
+      },
+      {
+        "family": "west_row_4",
+        "known_nature_columns": 0,
+        "known_occupied_columns": 5923,
+        "known_occupied_types": {
+          "ConcreteLot": 853,
+          "LibraryBuildingLot": 1987,
+          "OfficeBuildingLot": 2419,
+          "RoadLot": 664
+        },
+        "origin": [
+          5650,
+          78,
+          3719
+        ],
+        "representative_source": [
+          5735,
+          3809
+        ],
+        "site_rank": 5,
+        "source_parking": [
+          358,
+          238
+        ],
+        "unknown_columns": 2563
+      }
+    ],
+    "conclusion": "No different already observed city has two distinct road-fronting ParkingLot endpoints. Unknown cells do not supply them.",
+    "eligible_map_coverage": [
+      {
+        "map_origin": [
+          160,
+          -40
+        ],
+        "observed_cells": 81,
+        "site_rank": 0,
+        "unread_offsets": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "map_origin": [
+          80,
+          -50
+        ],
+        "observed_cells": 80,
+        "site_rank": 2,
+        "unread_offsets": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "map_origin": [
+          70,
+          70
+        ],
+        "observed_cells": 80,
+        "site_rank": 3,
+        "unread_offsets": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "map_origin": [
+          440,
+          -80
+        ],
+        "observed_cells": 80,
+        "site_rank": 4,
+        "unread_offsets": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "map_origin": [
+          350,
+          230
+        ],
+        "observed_cells": 83,
+        "site_rank": 5,
+        "unread_offsets": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "map_origin": [
+          70,
+          60
+        ],
+        "observed_cells": 79,
+        "site_rank": 3,
+        "unread_offsets": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "map_origin": [
+          440,
+          -70
+        ],
+        "observed_cells": 79,
+        "site_rank": 4,
+        "unread_offsets": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "map_origin": [
+          80,
+          70
+        ],
+        "observed_cells": 79,
+        "site_rank": 3,
+        "unread_offsets": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      },
+      {
+        "map_origin": [
+          150,
+          -40
+        ],
+        "observed_cells": 79,
+        "site_rank": 0,
+        "unread_offsets": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            7
+          ]
+        ]
+      }
+    ],
+    "inventory": [
+      {
+        "known_lots": 169,
+        "parking": [
+          [
+            165,
+            -31
+          ],
+          [
+            166,
+            -31
+          ],
+          [
+            164,
+            -31
+          ],
+          [
+            163,
+            -31
+          ],
+          [
+            161,
+            -32
+          ],
+          [
+            162,
+            -31
+          ],
+          [
+            161,
+            -31
+          ]
+        ],
+        "road_fronting_parking": [
+          [
+            166,
+            -31
+          ],
+          [
+            161,
+            -32
+          ]
+        ],
+        "site_rank": 0,
+        "stores": [
+          [
+            165,
+            -36
+          ],
+          [
+            166,
+            -36
+          ],
+          [
+            164,
+            -36
+          ],
+          [
+            165,
+            -35
+          ],
+          [
+            166,
+            -35
+          ],
+          [
+            164,
+            -35
+          ],
+          [
+            163,
+            -37
+          ],
+          [
+            163,
+            -36
+          ],
+          [
+            165,
+            -34
+          ],
+          [
+            166,
+            -34
+          ],
+          [
+            163,
+            -35
+          ],
+          [
+            164,
+            -34
+          ],
+          [
+            168,
+            -35
+          ],
+          [
+            163,
+            -34
+          ],
+          [
+            168,
+            -34
+          ],
+          [
+            169,
+            -35
+          ]
+        ]
+      },
+      {
+        "known_lots": 4,
+        "parking": [],
+        "road_fronting_parking": [],
+        "site_rank": 1,
+        "stores": []
+      },
+      {
+        "known_lots": 83,
+        "parking": [],
+        "road_fronting_parking": [],
+        "site_rank": 2,
+        "stores": [
+          [
+            80,
+            -47
+          ],
+          [
+            81,
+            -47
+          ],
+          [
+            80,
+            -46
+          ],
+          [
+            81,
+            -46
+          ],
+          [
+            80,
+            -45
+          ],
+          [
+            81,
+            -45
+          ],
+          [
+            80,
+            -44
+          ],
+          [
+            81,
+            -44
+          ],
+          [
+            80,
+            -42
+          ],
+          [
+            81,
+            -42
+          ],
+          [
+            80,
+            -41
+          ]
+        ]
+      },
+      {
+        "known_lots": 239,
+        "parking": [],
+        "road_fronting_parking": [],
+        "site_rank": 3,
+        "stores": [
+          [
+            78,
+            70
+          ],
+          [
+            78,
+            73
+          ],
+          [
+            78,
+            74
+          ],
+          [
+            79,
+            73
+          ],
+          [
+            79,
+            74
+          ],
+          [
+            80,
+            71
+          ],
+          [
+            78,
+            75
+          ],
+          [
+            80,
+            79
+          ],
+          [
+            85,
+            70
+          ]
+        ]
+      },
+      {
+        "known_lots": 161,
+        "parking": [],
+        "road_fronting_parking": [],
+        "site_rank": 4,
+        "stores": [
+          [
+            441,
+            -66
+          ],
+          [
+            440,
+            -66
+          ],
+          [
+            441,
+            -65
+          ],
+          [
+            448,
+            -66
+          ],
+          [
+            440,
+            -65
+          ],
+          [
+            441,
+            -64
+          ],
+          [
+            440,
+            -64
+          ]
+        ]
+      },
+      {
+        "known_lots": 87,
+        "parking": [
+          [
+            358,
+            238
+          ],
+          [
+            358,
+            239
+          ]
+        ],
+        "road_fronting_parking": [
+          [
+            358,
+            238
+          ]
+        ],
+        "site_rank": 5,
+        "stores": [
+          [
+            351,
+            231
+          ],
+          [
+            351,
+            230
+          ],
+          [
+            351,
+            233
+          ],
+          [
+            351,
+            234
+          ],
+          [
+            350,
+            231
+          ],
+          [
+            351,
+            235
+          ],
+          [
+            350,
+            230
+          ],
+          [
+            350,
+            233
+          ],
+          [
+            350,
+            234
+          ],
+          [
+            350,
+            235
+          ],
+          [
+            350,
+            236
+          ]
+        ]
+      }
+    ],
+    "native_hypotheses": [
+      {
+        "destination": [
+          161,
+          -32
+        ],
+        "known_occupied_columns": 895,
+        "site_rank": 0,
+        "source": [
+          166,
+          -31
+        ],
+        "store": [
+          163,
+          -34
+        ],
+        "unknown_columns": 7591,
+        "walk_lower_bound_squared": 512
+      }
+    ],
+    "query_cut": 768,
+    "rank5_parking_neighbors": [
+      {
+        "neighbors": [
+          {
+            "chunk": [
+              357,
+              238
+            ],
+            "native_type": "ConcreteLot",
+            "road": false
+          },
+          {
+            "chunk": [
+              359,
+              238
+            ],
+            "native_type": "OfficeBuildingLot",
+            "road": false
+          },
+          {
+            "chunk": [
+              358,
+              237
+            ],
+            "native_type": "RoadLot",
+            "road": true
+          },
+          {
+            "chunk": [
+              358,
+              239
+            ],
+            "native_type": "ParkingLot",
+            "road": false
+          }
+        ],
+        "parking": [
+          358,
+          238
+        ]
+      },
+      {
+        "neighbors": [
+          {
+            "chunk": [
+              357,
+              239
+            ],
+            "native_type": "OfficeBuildingLot",
+            "road": false
+          },
+          {
+            "chunk": [
+              359,
+              239
+            ],
+            "native_type": "OfficeBuildingLot",
+            "road": false
+          },
+          {
+            "chunk": [
+              358,
+              238
+            ],
+            "native_type": "ParkingLot",
+            "road": false
+          },
+          {
+            "chunk": [
+              358,
+              240
+            ],
+            "native_type": "VanillaNatureLot",
+            "road": false
+          }
+        ],
+        "parking": [
+          358,
+          239
+        ]
+      }
+    ]
+  }
+}

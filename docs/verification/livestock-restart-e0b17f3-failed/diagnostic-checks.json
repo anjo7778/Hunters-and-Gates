@@ -1,0 +1,42 @@
+{
+  "acceptance_qualified": false,
+  "before_economy_now": 4100,
+  "captured_original_inputs_verified": 26,
+  "changed_economic_fields_by_owner_count": {
+    "businesses": {
+      "nextWork": 3
+    },
+    "citizens": {
+      "activity": 22,
+      "hunger": 5,
+      "nextHunger": 5,
+      "nextRoutine": 120
+    },
+    "orders": {},
+    "shipments": {}
+  },
+  "cut_economy_now": 4200,
+  "cut_files_verified": 11,
+  "fault_exit": 73,
+  "fault_wall_seconds": 42.06,
+  "native_processes_observed": 1,
+  "non_food_cut_hashes_unchanged": true,
+  "old_entity_entry": {
+    "allocated_sectors": 1,
+    "complete_payload_end": 13370,
+    "complete_payload_inside_file": true,
+    "compression": "zlib",
+    "file_bytes": 17320,
+    "file_final_sector_bytes": 936,
+    "offset_sector": 3,
+    "saved_cow_witness_exact_match": true,
+    "stored_length": 1078,
+    "typed_original_cow_and_site_verified": true
+  },
+  "original_reader_failure_reproduced": "Invalid bounded native region size",
+  "original_secondary_scheduler_failure_reproduced": "A job, stock, account, population, receipt or other economic field changed during the held job",
+  "resume_observed": false,
+  "scope": "Read-only retained-byte diagnosis of the failed original attempt; no recovery execution or acceptance",
+  "source": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "status": "failed"
+}

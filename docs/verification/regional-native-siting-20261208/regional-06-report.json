@@ -1,0 +1,4185 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "phase": "fresh",
+  "source": "854adce44bc3e0972a466435549ed466aa014413",
+  "run_id": "9dc50c85-98a2-4b17-b577-8d3ad02608dc",
+  "session": "fc57e24d-00e9-4c6d-a83e-0c6315b4a4ab",
+  "process_id": 154,
+  "started_utc": "2026-12-09T03:10:23.511151644Z",
+  "checks": [
+    "cold_observation_requested_no_chunks_or_tickets"
+  ],
+  "stage": 2,
+  "chunks": [
+    [
+      160,
+      -34
+    ],
+    [
+      161,
+      -34
+    ],
+    [
+      162,
+      -34
+    ],
+    [
+      163,
+      -34
+    ],
+    [
+      164,
+      -34
+    ],
+    [
+      165,
+      -34
+    ],
+    [
+      166,
+      -34
+    ],
+    [
+      167,
+      -34
+    ],
+    [
+      168,
+      -34
+    ],
+    [
+      160,
+      -33
+    ],
+    [
+      161,
+      -33
+    ],
+    [
+      162,
+      -33
+    ],
+    [
+      163,
+      -33
+    ],
+    [
+      164,
+      -33
+    ],
+    [
+      165,
+      -33
+    ],
+    [
+      166,
+      -33
+    ],
+    [
+      167,
+      -33
+    ],
+    [
+      168,
+      -33
+    ],
+    [
+      160,
+      -32
+    ],
+    [
+      161,
+      -32
+    ],
+    [
+      162,
+      -32
+    ],
+    [
+      163,
+      -32
+    ],
+    [
+      164,
+      -32
+    ],
+    [
+      165,
+      -32
+    ],
+    [
+      166,
+      -32
+    ],
+    [
+      167,
+      -32
+    ],
+    [
+      168,
+      -32
+    ],
+    [
+      160,
+      -31
+    ],
+    [
+      161,
+      -31
+    ],
+    [
+      162,
+      -31
+    ],
+    [
+      163,
+      -31
+    ],
+    [
+      164,
+      -31
+    ],
+    [
+      165,
+      -31
+    ],
+    [
+      166,
+      -31
+    ],
+    [
+      167,
+      -31
+    ],
+    [
+      168,
+      -31
+    ],
+    [
+      160,
+      -30
+    ],
+    [
+      161,
+      -30
+    ],
+    [
+      162,
+      -30
+    ],
+    [
+      163,
+      -30
+    ],
+    [
+      164,
+      -30
+    ],
+    [
+      165,
+      -30
+    ],
+    [
+      166,
+      -30
+    ],
+    [
+      167,
+      -30
+    ],
+    [
+      168,
+      -30
+    ]
+  ],
+  "maximum_chunks": 144,
+  "maximum_parking_observations": 64,
+  "parking_observations": 8,
+  "infrastructure": null,
+  "origin": null,
+  "destination_parking": null,
+  "store": null,
+  "owner": null,
+  "observer": null,
+  "receiver": null,
+  "observations": {
+    "metadata_scene_selection": {
+      "scope": "original metadata ranking only; physical approval remains mandatory; no terrain edits",
+      "seed": 9,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "native_city_center": [
+        2656,
+        75,
+        -576
+      ],
+      "storefront_search_anchor": [
+        2616,
+        75,
+        -488
+      ],
+      "storefront_search_policy": "one original query centered on the deterministic medoid of the original parking lots",
+      "nearest_city_radius": 4096,
+      "lot_search_radius": 512,
+      "maximum_parking_lots": 16,
+      "maximum_storefront_lots": 16,
+      "maximum_additional_metadata_queries": 1024,
+      "additional_metadata_queries": 87,
+      "complete_normal_footprint_columns": 8486,
+      "parking_chunks": [
+        [
+          165,
+          -31
+        ],
+        [
+          166,
+          -31
+        ],
+        [
+          164,
+          -31
+        ],
+        [
+          163,
+          -31
+        ],
+        [
+          161,
+          -32
+        ],
+        [
+          162,
+          -31
+        ],
+        [
+          161,
+          -31
+        ]
+      ],
+      "storefront_chunks": [
+        [
+          163,
+          -32
+        ],
+        [
+          164,
+          -32
+        ],
+        [
+          163,
+          -34
+        ],
+        [
+          164,
+          -34
+        ],
+        [
+          165,
+          -34
+        ],
+        [
+          163,
+          -35
+        ],
+        [
+          164,
+          -35
+        ],
+        [
+          166,
+          -34
+        ],
+        [
+          165,
+          -35
+        ],
+        [
+          163,
+          -36
+        ],
+        [
+          166,
+          -35
+        ],
+        [
+          164,
+          -36
+        ],
+        [
+          165,
+          -36
+        ],
+        [
+          166,
+          -36
+        ],
+        [
+          168,
+          -34
+        ],
+        [
+          163,
+          -37
+        ]
+      ],
+      "last_mile_metadata_gate": {
+        "storefront_box_expansion": 1,
+        "parking_box_expansion": 0,
+        "maximum_walk": 24,
+        "scope": "horizontal lower bound from declared road-adjacent service candidates to the exterior doorway box; actual native service and doorway approval remains mandatory"
+      },
+      "source_side_observations": [
+        {
+          "source_parking_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_chunk": [
+            160,
+            -32
+          ],
+          "adjacent_native_type": "OfficeBuildingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_chunk": [
+            160,
+            -31
+          ],
+          "adjacent_native_type": "OfficeBuildingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_chunk": [
+            167,
+            -31
+          ],
+          "adjacent_native_type": "RoadLot",
+          "adjacent_native_road": true,
+          "district_origin": [
+            2692,
+            66,
+            -510
+          ],
+          "occupied_native_columns": 2551,
+          "unknown_columns": 0,
+          "original_native_types": {
+            "ConcreteLot": 214,
+            "CornerShopLot": 228,
+            "HouseLot": 1191,
+            "OfficeBuildingLot": 681,
+            "RoadLot": 237,
+            "VanillaNatureLot": 5935
+          },
+          "nearby_destination_parking": 1,
+          "destinations_without_native_road": 5,
+          "storefront_pairs_considered": 16,
+          "last_mile_lower_bound_rejections": 15,
+          "representative_protected_footprint_hints": 0,
+          "initial_probe_budget_rejections": 0,
+          "metadata_accepted_pairs": 1,
+          "nearest_storefront_lower_bound_squared": 400
+        },
+        {
+          "source_parking_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_chunk": [
+            162,
+            -32
+          ],
+          "adjacent_native_type": "ConcreteLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_chunk": [
+            165,
+            -32
+          ],
+          "adjacent_native_type": "ConcreteLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_chunk": [
+            166,
+            -32
+          ],
+          "adjacent_native_type": "ConcreteLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_chunk": [
+            164,
+            -32
+          ],
+          "adjacent_native_type": "StoreBuildingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_chunk": [
+            163,
+            -32
+          ],
+          "adjacent_native_type": "StoreBuildingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_chunk": [
+            161,
+            -33
+          ],
+          "adjacent_native_type": "RoadLot",
+          "adjacent_native_road": true,
+          "district_origin": [
+            2605,
+            66,
+            -532
+          ],
+          "occupied_native_columns": 5813,
+          "unknown_columns": 0,
+          "original_native_types": {
+            "ConcreteLot": 530,
+            "CornerShopLot": 265,
+            "HouseLot": 448,
+            "OfficeBuildingLot": 117,
+            "ParkingLot": 970,
+            "RoadLot": 2428,
+            "StoreBuildingLot": 1055,
+            "VanillaNatureLot": 2673
+          },
+          "nearby_destination_parking": 1,
+          "destinations_without_native_road": 5,
+          "storefront_pairs_considered": 16,
+          "last_mile_lower_bound_rejections": 16,
+          "representative_protected_footprint_hints": 0,
+          "initial_probe_budget_rejections": 0,
+          "metadata_accepted_pairs": 0,
+          "nearest_storefront_lower_bound_squared": 916
+        },
+        {
+          "source_parking_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_chunk": [
+            162,
+            -32
+          ],
+          "adjacent_native_type": "ConcreteLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_chunk": [
+            165,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_chunk": [
+            166,
+            -30
+          ],
+          "adjacent_native_type": "CornerShopLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_chunk": [
+            164,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_chunk": [
+            163,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_chunk": [
+            162,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_chunk": [
+            161,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        }
+      ],
+      "maximum_candidate_cases": 64,
+      "candidates": [
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "destination_parking_chunk": [
+            161,
+            -32
+          ],
+          "storefront_chunk": [
+            163,
+            -32
+          ],
+          "district_origin": [
+            2692,
+            66,
+            -510
+          ],
+          "occupied_native_columns": 2551,
+          "unknown_columns": 0,
+          "original_native_types": {
+            "RoadLot": 237,
+            "ConcreteLot": 214,
+            "OfficeBuildingLot": 681,
+            "VanillaNatureLot": 5935,
+            "CornerShopLot": 228,
+            "HouseLot": 1191
+          },
+          "initial_probe_chunks": 45
+        }
+      ]
+    },
+    "physical_query_chunks": [
+      [
+        160,
+        -34
+      ],
+      [
+        161,
+        -34
+      ],
+      [
+        162,
+        -34
+      ],
+      [
+        163,
+        -34
+      ],
+      [
+        164,
+        -34
+      ],
+      [
+        165,
+        -34
+      ],
+      [
+        166,
+        -34
+      ],
+      [
+        167,
+        -34
+      ],
+      [
+        168,
+        -34
+      ],
+      [
+        160,
+        -33
+      ],
+      [
+        161,
+        -33
+      ],
+      [
+        162,
+        -33
+      ],
+      [
+        163,
+        -33
+      ],
+      [
+        164,
+        -33
+      ],
+      [
+        165,
+        -33
+      ],
+      [
+        166,
+        -33
+      ],
+      [
+        167,
+        -33
+      ],
+      [
+        168,
+        -33
+      ],
+      [
+        160,
+        -32
+      ],
+      [
+        161,
+        -32
+      ],
+      [
+        162,
+        -32
+      ],
+      [
+        163,
+        -32
+      ],
+      [
+        164,
+        -32
+      ],
+      [
+        165,
+        -32
+      ],
+      [
+        166,
+        -32
+      ],
+      [
+        167,
+        -32
+      ],
+      [
+        168,
+        -32
+      ],
+      [
+        160,
+        -31
+      ],
+      [
+        161,
+        -31
+      ],
+      [
+        162,
+        -31
+      ],
+      [
+        163,
+        -31
+      ],
+      [
+        164,
+        -31
+      ],
+      [
+        165,
+        -31
+      ],
+      [
+        166,
+        -31
+      ],
+      [
+        167,
+        -31
+      ],
+      [
+        168,
+        -31
+      ],
+      [
+        160,
+        -30
+      ],
+      [
+        161,
+        -30
+      ],
+      [
+        162,
+        -30
+      ],
+      [
+        163,
+        -30
+      ],
+      [
+        164,
+        -30
+      ],
+      [
+        165,
+        -30
+      ],
+      [
+        166,
+        -30
+      ],
+      [
+        167,
+        -30
+      ],
+      [
+        168,
+        -30
+      ],
+      [
+        163,
+        -35
+      ],
+      [
+        165,
+        -35
+      ],
+      [
+        168,
+        -35
+      ]
+    ],
+    "physical_chunk_query_observations": 26436,
+    "original_native_lot_inventory": [
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-31",
+        "type": "ParkingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Car park",
+        "schematic": "",
+        "chunk": [
+          166,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+        "type": "ParkingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Car park",
+        "schematic": "",
+        "chunk": [
+          161,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/163/-32",
+        "type": "StoreBuildingLot",
+        "street_level": 74,
+        "retail": "HIGH_STREET:BOOKSHOP",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          163,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/160/-34",
+        "type": "LibraryBuildingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          160,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-34",
+        "type": "LibraryBuildingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          161,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/162/-34",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "East Pineship Grove",
+        "schematic": "",
+        "chunk": [
+          162,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/163/-34",
+        "type": "StoreBuildingLot",
+        "street_level": 74,
+        "retail": "HIGH_STREET:BUTCHER",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          163,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/164/-34",
+        "type": "StoreBuildingLot",
+        "street_level": 74,
+        "retail": "HIGH_STREET:DRAPER",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          164,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/165/-34",
+        "type": "StoreBuildingLot",
+        "street_level": 74,
+        "retail": "HIGH_STREET:WEAPONSMITH",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          165,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-34",
+        "type": "StoreBuildingLot",
+        "street_level": 74,
+        "retail": "HIGH_STREET:COBBLER",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          166,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/167/-34",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "East Hoveside Bend",
+        "schematic": "",
+        "chunk": [
+          167,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/168/-34",
+        "type": "StoreBuildingLot",
+        "street_level": 74,
+        "retail": "HIGH_STREET:BUILDERS_MERCHANT",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          168,
+          -34
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/160/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street",
+        "schematic": "",
+        "chunk": [
+          160,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street",
+        "schematic": "",
+        "chunk": [
+          161,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/162/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street \u0026 East Pineship Grove",
+        "schematic": "",
+        "chunk": [
+          162,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/163/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street",
+        "schematic": "",
+        "chunk": [
+          163,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/164/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street",
+        "schematic": "",
+        "chunk": [
+          164,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/165/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street",
+        "schematic": "",
+        "chunk": [
+          165,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street",
+        "schematic": "",
+        "chunk": [
+          166,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/167/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street \u0026 East Hoveside Bend",
+        "schematic": "",
+        "chunk": [
+          167,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/168/-33",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "North 7th Street",
+        "schematic": "",
+        "chunk": [
+          168,
+          -33
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/160/-32",
+        "type": "OfficeBuildingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Vacant",
+        "schematic": "",
+        "chunk": [
+          160,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/162/-32",
+        "type": "ConcreteLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          162,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/164/-32",
+        "type": "StoreBuildingLot",
+        "street_level": 74,
+        "retail": "HIGH_STREET:BUILDERS_MERCHANT",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          164,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/165/-32",
+        "type": "ConcreteLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          165,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-32",
+        "type": "ConcreteLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          166,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/167/-32",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "East Hoveside Bend",
+        "schematic": "",
+        "chunk": [
+          167,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/168/-32",
+        "type": "OfficeBuildingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Apartments",
+        "schematic": "",
+        "chunk": [
+          168,
+          -32
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/160/-31",
+        "type": "OfficeBuildingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Vacant",
+        "schematic": "",
+        "chunk": [
+          160,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-31",
+        "type": "ParkingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Car park",
+        "schematic": "",
+        "chunk": [
+          161,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/162/-31",
+        "type": "ParkingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Car park",
+        "schematic": "",
+        "chunk": [
+          162,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/163/-31",
+        "type": "ParkingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Car park",
+        "schematic": "",
+        "chunk": [
+          163,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/164/-31",
+        "type": "ParkingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Car park",
+        "schematic": "",
+        "chunk": [
+          164,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/165/-31",
+        "type": "ParkingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Car park",
+        "schematic": "",
+        "chunk": [
+          165,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/167/-31",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "East Hoveside Bend",
+        "schematic": "",
+        "chunk": [
+          167,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/168/-31",
+        "type": "OfficeBuildingLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "Apartments",
+        "schematic": "",
+        "chunk": [
+          168,
+          -31
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/160/-30",
+        "type": "VanillaNatureLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          160,
+          -30
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-30",
+        "type": "VanillaNatureLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          161,
+          -30
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/162/-30",
+        "type": "VanillaNatureLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          162,
+          -30
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/163/-30",
+        "type": "VanillaNatureLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          163,
+          -30
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/164/-30",
+        "type": "VanillaNatureLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          164,
+          -30
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/165/-30",
+        "type": "VanillaNatureLot",
+        "street_level": 74,
+        "retail": "",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          165,
+          -30
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-30",
+        "type": "CornerShopLot",
+        "street_level": 74,
+        "retail": "CORNER_SHOP:FISHMONGER",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          166,
+          -30
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/167/-30",
+        "type": "RoadLot",
+        "street_level": 74,
+        "retail": "",
+        "road": true,
+        "interior": "East Hoveside Bend",
+        "schematic": "",
+        "chunk": [
+          167,
+          -30
+        ]
+      },
+      {
+        "id": "huntersgates:cityworld/minecraft:overworld/9/lot/168/-30",
+        "type": "CornerShopLot",
+        "street_level": 74,
+        "retail": "CORNER_SHOP:APOTHECARY",
+        "road": false,
+        "interior": "",
+        "schematic": "",
+        "chunk": [
+          168,
+          -30
+        ]
+      }
+    ],
+    "original_observed_parking": [
+      {
+        "providerFingerprint": "8fdf36e56311bf8785f69f81108adfaacb2b36bbb25e949391adafbb9bc20595",
+        "lotId": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-31",
+        "district": "huntersgates:cityworld/minecraft:overworld/9/district/16/-4",
+        "chunkX": 166,
+        "chunkZ": -31,
+        "streetHint": 74,
+        "site": {
+          "countryId": 5,
+          "cityId": 1
+        },
+        "connector": [
+          {
+            "x": 2670,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f9442d62371d8094440e2fa396bc34315664f76bd8f714786091839c761daacb"
+          },
+          {
+            "x": 2671,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "28bf55945eb065c9526bf52e2af9b5d97d2a5f4f67333f3e6ef4d1d86d2620e2"
+          },
+          {
+            "x": 2672,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2673,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2674,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2675,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2676,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2677,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2678,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2679,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          }
+        ],
+        "berthFootprint": [
+          {
+            "x": 2676,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          }
+        ]
+      },
+      {
+        "providerFingerprint": "8fdf36e56311bf8785f69f81108adfaacb2b36bbb25e949391adafbb9bc20595",
+        "lotId": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-31",
+        "district": "huntersgates:cityworld/minecraft:overworld/9/district/16/-4",
+        "chunkX": 166,
+        "chunkZ": -31,
+        "streetHint": 74,
+        "site": {
+          "countryId": 5,
+          "cityId": 1
+        },
+        "connector": [
+          {
+            "x": 2670,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f9442d62371d8094440e2fa396bc34315664f76bd8f714786091839c761daacb"
+          },
+          {
+            "x": 2671,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "28bf55945eb065c9526bf52e2af9b5d97d2a5f4f67333f3e6ef4d1d86d2620e2"
+          },
+          {
+            "x": 2672,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2673,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2674,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2675,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2676,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2677,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2678,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2679,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "87d4df23d688a7d2a46a9db29a25f0fc085fb5823d39f058a4701a392ac4cc26"
+          }
+        ],
+        "berthFootprint": [
+          {
+            "x": 2676,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -488,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -487,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -486,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -485,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -485,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -485,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -485,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -485,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -485,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -485,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          }
+        ]
+      },
+      {
+        "providerFingerprint": "8fdf36e56311bf8785f69f81108adfaacb2b36bbb25e949391adafbb9bc20595",
+        "lotId": "huntersgates:cityworld/minecraft:overworld/9/lot/166/-31",
+        "district": "huntersgates:cityworld/minecraft:overworld/9/district/16/-4",
+        "chunkX": 166,
+        "chunkZ": -31,
+        "streetHint": 74,
+        "site": {
+          "countryId": 5,
+          "cityId": 1
+        },
+        "connector": [
+          {
+            "x": 2670,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f9442d62371d8094440e2fa396bc34315664f76bd8f714786091839c761daacb"
+          },
+          {
+            "x": 2671,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f9442d62371d8094440e2fa396bc34315664f76bd8f714786091839c761daacb"
+          },
+          {
+            "x": 2672,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2673,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2674,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "b0a90528a84f96491eba0cc70ad1f1a564af2d1bf2d3ed64545dcc16903138c5"
+          },
+          {
+            "x": 2675,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2676,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2677,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2678,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "b5b732ec4e3f2e3f8043bfa6c6357a8e6d6e99003a5500752a065dbb7718575a"
+          },
+          {
+            "x": 2679,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "87d4df23d688a7d2a46a9db29a25f0fc085fb5823d39f058a4701a392ac4cc26"
+          }
+        ],
+        "berthFootprint": [
+          {
+            "x": 2676,
+            "z": -495,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2677,
+            "z": -495,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2678,
+            "z": -495,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2679,
+            "z": -495,
+            "surface16": 1200,
+            "physicalFingerprint": "5f79aa7656b85f241c8f956c4c628b078998eaaf9be2c7b797d324aac779ce56"
+          },
+          {
+            "x": 2680,
+            "z": -495,
+            "surface16": 1200,
+            "physicalFingerprint": "5f79aa7656b85f241c8f956c4c628b078998eaaf9be2c7b797d324aac779ce56"
+          },
+          {
+            "x": 2681,
+            "z": -495,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2682,
+            "z": -495,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2676,
+            "z": -494,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2677,
+            "z": -494,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2678,
+            "z": -494,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2679,
+            "z": -494,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2680,
+            "z": -494,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2681,
+            "z": -494,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2682,
+            "z": -494,
+            "surface16": 1200,
+            "physicalFingerprint": "2908be4880902004c638687fe1ab59a411cf7a5fca6681cae88ef2ed8b3a7b1e"
+          },
+          {
+            "x": 2676,
+            "z": -493,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -493,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -493,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -493,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -493,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -493,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -493,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -492,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2680,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "6da2d19bb08d71923d1d950fb8f4241de73a5c96b9e104974083de351cbb9e92"
+          },
+          {
+            "x": 2681,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -491,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -490,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2676,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2677,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2678,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2679,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2680,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2681,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          },
+          {
+            "x": 2682,
+            "z": -489,
+            "surface16": 1200,
+            "physicalFingerprint": "f56c827f66cb7eae5332d01075dfc0b45cafef1811b00a5d81403240da69a490"
+          }
+        ]
+      },
+      {
+        "providerFingerprint": "8fdf36e56311bf8785f69f81108adfaacb2b36bbb25e949391adafbb9bc20595",
+        "lotId": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+        "district": "huntersgates:cityworld/minecraft:overworld/9/district/16/-4",
+        "chunkX": 161,
+        "chunkZ": -32,
+        "streetHint": 74,
+        "site": {
+          "countryId": 5,
+          "cityId": 1
+        },
+        "connector": [
+          {
+            "x": 2583,
+            "z": -511,
+            "surface16": 1200,
+            "physicalFingerprint": "962b2b9e15ec90232745cb5a42faf91634a6dcad7fb8831def14df20c43cebfa"
+          },
+          {
+            "x": 2583,
+            "z": -512,
+            "surface16": 1200,
+            "physicalFingerprint": "962b2b9e15ec90232745cb5a42faf91634a6dcad7fb8831def14df20c43cebfa"
+          },
+          {
+            "x": 2583,
+            "z": -513,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2583,
+            "z": -514,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2583,
+            "z": -515,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2583,
+            "z": -516,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2583,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2583,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2583,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2583,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          }
+        ],
+        "berthFootprint": [
+          {
+            "x": 2580,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2581,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2582,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2585,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2586,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2581,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2582,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2585,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2586,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          }
+        ]
+      },
+      {
+        "providerFingerprint": "8fdf36e56311bf8785f69f81108adfaacb2b36bbb25e949391adafbb9bc20595",
+        "lotId": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+        "district": "huntersgates:cityworld/minecraft:overworld/9/district/16/-4",
+        "chunkX": 161,
+        "chunkZ": -32,
+        "streetHint": 74,
+        "site": {
+          "countryId": 5,
+          "cityId": 1
+        },
+        "connector": [
+          {
+            "x": 2584,
+            "z": -511,
+            "surface16": 1200,
+            "physicalFingerprint": "4c1c8134cf21b08c96b86c551bfa67220a6e7808b10473575a73dccb62d1926f"
+          },
+          {
+            "x": 2584,
+            "z": -512,
+            "surface16": 1200,
+            "physicalFingerprint": "962b2b9e15ec90232745cb5a42faf91634a6dcad7fb8831def14df20c43cebfa"
+          },
+          {
+            "x": 2584,
+            "z": -513,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2584,
+            "z": -514,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2584,
+            "z": -515,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2584,
+            "z": -516,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2584,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2584,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2584,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2584,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "1e1a853714b758b9ad202fa366ba08cf42703788aad43e391619cb7e17f7bb12"
+          }
+        ],
+        "berthFootprint": [
+          {
+            "x": 2581,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2582,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2585,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2586,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2582,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2585,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2586,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2584,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          }
+        ]
+      },
+      {
+        "providerFingerprint": "8fdf36e56311bf8785f69f81108adfaacb2b36bbb25e949391adafbb9bc20595",
+        "lotId": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+        "district": "huntersgates:cityworld/minecraft:overworld/9/district/16/-4",
+        "chunkX": 161,
+        "chunkZ": -32,
+        "streetHint": 74,
+        "site": {
+          "countryId": 5,
+          "cityId": 1
+        },
+        "connector": [
+          {
+            "x": 2580,
+            "z": -511,
+            "surface16": 1200,
+            "physicalFingerprint": "4c1c8134cf21b08c96b86c551bfa67220a6e7808b10473575a73dccb62d1926f"
+          },
+          {
+            "x": 2580,
+            "z": -512,
+            "surface16": 1200,
+            "physicalFingerprint": "962b2b9e15ec90232745cb5a42faf91634a6dcad7fb8831def14df20c43cebfa"
+          },
+          {
+            "x": 2580,
+            "z": -513,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2580,
+            "z": -514,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2580,
+            "z": -515,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2580,
+            "z": -516,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2580,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2580,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2580,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2580,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "1e1a853714b758b9ad202fa366ba08cf42703788aad43e391619cb7e17f7bb12"
+          }
+        ],
+        "berthFootprint": [
+          {
+            "x": 2577,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2578,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2579,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2577,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2578,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2579,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2577,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "df2ca57ae64eb62e5b0688a04aaf1e466ffac9467de1c4765c5f9ec3a41dc4d4"
+          },
+          {
+            "x": 2578,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2579,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2581,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2582,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2577,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "df2ca57ae64eb62e5b0688a04aaf1e466ffac9467de1c4765c5f9ec3a41dc4d4"
+          },
+          {
+            "x": 2578,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2579,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2581,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2582,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2577,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2578,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2579,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2577,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2578,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2579,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2577,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2578,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2579,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2580,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2581,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2582,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2583,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          }
+        ]
+      },
+      {
+        "providerFingerprint": "8fdf36e56311bf8785f69f81108adfaacb2b36bbb25e949391adafbb9bc20595",
+        "lotId": "huntersgates:cityworld/minecraft:overworld/9/lot/161/-32",
+        "district": "huntersgates:cityworld/minecraft:overworld/9/district/16/-4",
+        "chunkX": 161,
+        "chunkZ": -32,
+        "streetHint": 74,
+        "site": {
+          "countryId": 5,
+          "cityId": 1
+        },
+        "connector": [
+          {
+            "x": 2587,
+            "z": -511,
+            "surface16": 1200,
+            "physicalFingerprint": "962b2b9e15ec90232745cb5a42faf91634a6dcad7fb8831def14df20c43cebfa"
+          },
+          {
+            "x": 2587,
+            "z": -512,
+            "surface16": 1200,
+            "physicalFingerprint": "962b2b9e15ec90232745cb5a42faf91634a6dcad7fb8831def14df20c43cebfa"
+          },
+          {
+            "x": 2587,
+            "z": -513,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2587,
+            "z": -514,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2587,
+            "z": -515,
+            "surface16": 1200,
+            "physicalFingerprint": "4608607011b09d37590695276c22922366218cddb2b240092ab0408f1f30b311"
+          },
+          {
+            "x": 2587,
+            "z": -516,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2587,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2587,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2587,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          },
+          {
+            "x": 2587,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "f6709f33a7a1298d2bc6451879908a7efa4d0f8547fd42f3957d3e6bc55b9352"
+          }
+        ],
+        "berthFootprint": [
+          {
+            "x": 2584,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2588,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2589,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2590,
+            "z": -523,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2584,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2588,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2589,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2590,
+            "z": -522,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2584,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2585,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2586,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2588,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2589,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "df2ca57ae64eb62e5b0688a04aaf1e466ffac9467de1c4765c5f9ec3a41dc4d4"
+          },
+          {
+            "x": 2590,
+            "z": -521,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2584,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2585,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2586,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2588,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "095eb31237184c1330918bc76cca26d6a4c1d1e75054b13ca299b2b8fac562ef"
+          },
+          {
+            "x": 2589,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "df2ca57ae64eb62e5b0688a04aaf1e466ffac9467de1c4765c5f9ec3a41dc4d4"
+          },
+          {
+            "x": 2590,
+            "z": -520,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2584,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2588,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2589,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2590,
+            "z": -519,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2584,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2588,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2589,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2590,
+            "z": -518,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2584,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2585,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2586,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2587,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2588,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "35e8182c29577629bf217c4223482f13b562749ebe4fd3eedeb7307d76522a25"
+          },
+          {
+            "x": 2589,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          },
+          {
+            "x": 2590,
+            "z": -517,
+            "surface16": 1200,
+            "physicalFingerprint": "04a6d42ec5297c494346c318cfc43149ce95988c326fbb9a6647326f37d3231a"
+          }
+        ]
+      }
+    ],
+    "original_observed_storefronts": [
+      {
+        "id": "native-storefront/74b583e37b1a39730cccf7971944bb9efec42235204bdbcce08b5932d953ea0a",
+        "entrance": [
+          2614,
+          76,
+          -512
+        ],
+        "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/163/-32"
+      },
+      {
+        "id": "native-storefront/7da47d59032a01f2942af150783f5ada7d0b3c36db5f6b167e466b335cc9688a",
+        "entrance": [
+          2649,
+          76,
+          -529
+        ],
+        "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/165/-34"
+      },
+      {
+        "id": "native-storefront/35fd1d012aa355033d1cd438ad0d29f83fdd96b762e1225aa950127ba53d2fe8",
+        "entrance": [
+          2688,
+          76,
+          -543
+        ],
+        "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/168/-34"
+      },
+      {
+        "id": "native-storefront/7c213c0f5accdcb8622c1108c752feaf4386af2508eb87357ef2833fa3273844",
+        "entrance": [
+          2639,
+          76,
+          -506
+        ],
+        "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/164/-32"
+      }
+    ],
+    "native_pair_checks": 24,
+    "measured_scene_cases": [],
+    "measured_scene_budget_rejections": [],
+    "measured_scene_rejections": {
+      "protected_native_footprint": 0,
+      "road": 4,
+      "last_mile": 80
+    }
+  },
+  "full_district_preflight_rejections": [],
+  "declared_pedestrian_steps": [],
+  "original_native_scenes": {},
+  "startup_owner_sha256": {},
+  "deliveries": [],
+  "closure": {},
+  "unfinished_journey": null,
+  "original_regional_custody": [],
+  "failure": "java.lang.IllegalStateException: No actual native endpoint/road/door combination and complete Food/navigation union fits the retained144-chunk scene budget"
+}

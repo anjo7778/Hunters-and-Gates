@@ -1,0 +1,182 @@
+[
+  {
+    "file": "logs/job-148050972878.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 114919,
+    "gzip_sha256": "0f2c78bc25f0d52703e1256a52e66778418b29f5bdfc030b5670bd11bacc6b38",
+    "job_id": 148050972878,
+    "raw_bytes": 716276,
+    "raw_sha256": "d45d3a26633c84520614d8fb4c90e3cbc7074ab5625290f185cec29ddd5a8baa"
+  },
+  {
+    "file": "logs/job-148050972943.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 23966,
+    "gzip_sha256": "abd3f8c4380759df0f4d9afa046c3943911150eec07156876d3875f7f1c7d15b",
+    "job_id": 148050972943,
+    "raw_bytes": 146736,
+    "raw_sha256": "d0e62930e87c52638d43291b23b074931d3bd2a27b2169f7722281b4b101b623"
+  },
+  {
+    "file": "logs/job-148050973065.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 23581,
+    "gzip_sha256": "a171672f62462e0d235dbed8386b8e451995a7ef4f0b4064ac62adfcb072a652",
+    "job_id": 148050973065,
+    "raw_bytes": 144542,
+    "raw_sha256": "fba6d97ee4c9de5be0152c4e0212064a9a1cb9420ceb151aa75f93a6c565f57d"
+  },
+  {
+    "file": "logs/job-148050973115.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 47502,
+    "gzip_sha256": "2cdea248d35ca0e8ef2fcca09f6de34ed67a3c04314429598d1e4a1a98808f77",
+    "job_id": 148050973115,
+    "raw_bytes": 305928,
+    "raw_sha256": "81493cd659d7a67d080bfbf6aa637d7554a57781e0d50cdc329d4c6dda3b091e"
+  },
+  {
+    "file": "logs/job-148050973287.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 787588,
+    "gzip_sha256": "02a1d20c117411bc3475a3a1bc7d0f921fc949dd2ee5c3dd9a2448cb349c7419",
+    "job_id": 148050973287,
+    "raw_bytes": 1514232,
+    "raw_sha256": "7d7bbbeef8cdd84ff10767b401ca557fdf526e3a2d8d5f25548e45cdbf6bf9cc"
+  },
+  {
+    "file": "logs/job-148050973327.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 25426,
+    "gzip_sha256": "44ee0ab251ecf3a0b17682dabf9ec5843cbcff54a8e78825b2ae458bca0aea98",
+    "job_id": 148050973327,
+    "raw_bytes": 156620,
+    "raw_sha256": "29e7d4cdb985f6efed3e802de65b69d3b1575dfdb1a3a1cbfc3ff16f8de99831"
+  },
+  {
+    "file": "logs/job-148050973348.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 296349,
+    "gzip_sha256": "ac84fb4dae1ceb7d7e010e4feddc9dd289a011ba203d9801ca3b3d530f6381b3",
+    "job_id": 148050973348,
+    "raw_bytes": 3603913,
+    "raw_sha256": "d30d449a7c59af944d97c57bfc4ec2575267cf74ae72f3812630a3c859efd8be"
+  },
+  {
+    "file": "logs/job-148050973352.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 167109,
+    "gzip_sha256": "feda26f3168814dce1d132cea0ca2d66921a83f47b61288e2e182d36fbc27b72",
+    "job_id": 148050973352,
+    "raw_bytes": 1589711,
+    "raw_sha256": "272023e323adea36ad590b8067b089f8cf2bcb3db063178382843a859a106ec8"
+  },
+  {
+    "file": "logs/job-148050973355.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 46119,
+    "gzip_sha256": "f5702772fe654e008de369eaa98dc8f3bed0f9916e8e951db644ade4461719be",
+    "job_id": 148050973355,
+    "raw_bytes": 294872,
+    "raw_sha256": "475598ec9d803374e057c59d3887b9e5a82431d460a786e67136ecfc0078cfc4"
+  },
+  {
+    "file": "logs/job-148050973379.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 18412,
+    "gzip_sha256": "dba897aad76feb5954cb2d97274775c562beeb715decf4374e8a31f665b107c3",
+    "job_id": 148050973379,
+    "raw_bytes": 118341,
+    "raw_sha256": "ca988225cee6d5273439b0f9a8dd077986a83d10fd509e3187c45892c4f0cab6"
+  },
+  {
+    "file": "logs/job-148050973414.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 23770,
+    "gzip_sha256": "3a2737b0763662d9d999677ed23230a9062e0ac6bfa359cb6f0c4e92d4f95ed5",
+    "job_id": 148050973414,
+    "raw_bytes": 144390,
+    "raw_sha256": "f884b8a73c3305be46b3ea9a2278d5be880ca4c6bb4b657abca166b2923911ef"
+  },
+  {
+    "file": "logs/job-148050973421.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 59615,
+    "gzip_sha256": "5d463b8fbf62e4ed640fd3aec7e5ffab3d79e9ae03ae0c2cd0186e460d5f1f73",
+    "job_id": 148050973421,
+    "raw_bytes": 492366,
+    "raw_sha256": "01a3c04f465c9fedb3270593c77272508105410eabb2f30f83f16dccb54d064d"
+  },
+  {
+    "file": "logs/job-148050973503.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 65372,
+    "gzip_sha256": "64eda61b561ec2cbaa866bef989cede4ae06f0667f8a86382cd5b00241f5a532",
+    "job_id": 148050973503,
+    "raw_bytes": 651104,
+    "raw_sha256": "5525696fa8e66d7a2652ddc007d14ad79834f2707223bc12a506492895cb7424"
+  },
+  {
+    "file": "logs/job-148050973504.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 45936,
+    "gzip_sha256": "2339c4b6a6a035e2f532da4ea0fdc0c7f1253bcbe25755ff70860182ee8d0d40",
+    "job_id": 148050973504,
+    "raw_bytes": 294490,
+    "raw_sha256": "9f7586f29dbf082e6a819b6fc68be19778a8d34eed7631054ded373201459bbd"
+  },
+  {
+    "file": "logs/job-148050973525.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 795516,
+    "gzip_sha256": "efb3a0b3e9efef8a4c76e017f06f8857791c3add8880d393856d9e06cd43bbaf",
+    "job_id": 148050973525,
+    "raw_bytes": 1649193,
+    "raw_sha256": "9d8b903819a973ecd1cd368fe6c90b8c8158973c58891f14724bcebb46bb9431"
+  },
+  {
+    "file": "logs/job-148050973542.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 18415,
+    "gzip_sha256": "a5b961f9572c94230698232678ef7aca92c2ed944e3bc48481e3630f148cb7a1",
+    "job_id": 148050973542,
+    "raw_bytes": 118350,
+    "raw_sha256": "3c5e32f287b3c783fdb3fa6798af0cb733dffb68f6c70f54c0fb0ab9b91db043"
+  },
+  {
+    "file": "logs/job-148050973581.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 49045,
+    "gzip_sha256": "79b8a9f85065bf2152b8e5f7b9bdacdd57bbdf4eb8e91f8bb1ae94c76674e42f",
+    "job_id": 148050973581,
+    "raw_bytes": 313506,
+    "raw_sha256": "c063112a077cd2fff20964cf5f4c4ded6a18851d7a89097c0e6fca5be2b1a367"
+  },
+  {
+    "file": "logs/job-148050973633.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 56025,
+    "gzip_sha256": "e4bf1fa359764bf6dd84623b0d66401458b5107165a2c1104af2c76146b736ad",
+    "job_id": 148050973633,
+    "raw_bytes": 472397,
+    "raw_sha256": "c51ae35f58d1d28a1dc49e2d525e10b204f446a1cda5feb107f37a2b65ed1996"
+  },
+  {
+    "file": "logs/job-148057900376.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 65922,
+    "gzip_sha256": "db047de6d552adb22f5647b5d05ff4fee8b70bdfcdc350da01273b333cc0b1d3",
+    "job_id": 148057900376,
+    "raw_bytes": 399396,
+    "raw_sha256": "e877202f769af13c8e00a85865a223a9003a0c3306a681cd137f15b15e88f983"
+  },
+  {
+    "file": "logs/job-148057900666.log.gz",
+    "format": "Complete UTF-8 decoded GitHub job log returned by the connector, losslessly compressed.",
+    "gzip_bytes": 51233,
+    "gzip_sha256": "02e2c28cec7f9cff221c839d1fc54c83c691a7e583a4a4e9001786926fc189c5",
+    "job_id": 148057900666,
+    "raw_bytes": 314553,
+    "raw_sha256": "117db8409f3af3f64b893355bd496140b9e463899d2b3c7e8beaa1799ac505f2"
+  }
+]

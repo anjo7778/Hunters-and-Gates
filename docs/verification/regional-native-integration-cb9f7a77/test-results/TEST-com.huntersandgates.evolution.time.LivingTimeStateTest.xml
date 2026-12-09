@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.evolution.time.LivingTimeStateTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:28:55.030Z" hostname="0b90cb3e02d9" time="0.01">
+  <properties/>
+  <testcase name="nativeProviderBaselineAndFractionSurviveActivationEditingAndDisabling()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.001"/>
+  <testcase name="completedTicksAdvanceTheFractionWithoutChangingElapsedNativeTime()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.0"/>
+  <testcase name="zeroProgressAndDisabledDaylightCycleFreezeOnlyTheSolarClock()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.0"/>
+  <testcase name="actualSlowNativeTicksAllowZeroSolarIncrementAndDoNotAccumulateFloatDrift()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.005"/>
+  <testcase name="enablingMigratesOnlyTheCurrentNativePositionIntoANewEpoch()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.001"/>
+  <testcase name="sleepAndTimeCommandsPauseWithoutCompletingTheMissingInterval()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.0"/>
+  <testcase name="runtimeStartsDisabledAndNoObservedGapAwardsCalendarTime()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.0"/>
+  <testcase name="externalTimelineMustBeExplicitlyDisabledAndReanchored()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.001"/>
+  <testcase name="missingTicksRuleRacesAndReplayedCallbacksNeverManufactureProgress()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.0"/>
+  <testcase name="invalidSavedAnchorsAndRevisionExhaustionAreRejected()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.0"/>
+  <testcase name="liveSettingsEditPreservesExactPositionAndRejectsStaleEdits()" classname="com.huntersandgates.evolution.time.LivingTimeStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

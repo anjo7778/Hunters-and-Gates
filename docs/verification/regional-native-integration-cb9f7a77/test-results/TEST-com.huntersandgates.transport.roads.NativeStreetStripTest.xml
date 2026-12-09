@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.roads.NativeStreetStripTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:29:07.903Z" hostname="0b90cb3e02d9" time="0.003">
+  <properties/>
+  <testcase name="fixedBoundsLimitTheWorkAndRejectInvalidGeometry()" classname="com.huntersandgates.transport.roads.NativeStreetStripTest" time="0.001"/>
+  <testcase name="negativeCoordinatesAndFineSlopesAreMeasuredInBothDirections()" classname="com.huntersandgates.transport.roads.NativeStreetStripTest" time="0.0"/>
+  <testcase name="excessiveGradeAndCrossSlopeFailClosed()" classname="com.huntersandgates.transport.roads.NativeStreetStripTest" time="0.001"/>
+  <testcase name="everyUnavailableColumnStopsTheStripWithExactLocation()" classname="com.huntersandgates.transport.roads.NativeStreetStripTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

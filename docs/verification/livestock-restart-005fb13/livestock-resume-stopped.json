@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "stage": "resume",
+  "status": "stopped",
+  "passed": true,
+  "run": "649bf17c-c4cc-44d9-b943-b9961ef949c8",
+  "source_sha": "005fb13544fb863a969135554950bb41fa6add3c",
+  "cut": "retired_food_before_entity_save",
+  "pid": 129,
+  "process_started": "2026-12-09T18:28:10.090Z",
+  "world": "/workspace/scratch/9d34ff152c3f/native-runtime/livestock-restart-005fb13/addon/build/workshop-restart/food-livestock-runs/a584639e-733c-48b9-823c-6235938253d2/retired_food_before_entity_save/native-world",
+  "native_seed": 606,
+  "original_owner_healthy": true,
+  "stopped_hashes": {
+    "data/chunks.dat": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf",
+    "data/huntersgates_food_economy.dat": "8461ab386996b4892e80d32ac8a36fe449fcea0ba776a3a0f37dbcd0ebcb7d1a",
+    "entities/r.7.7.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.7.8.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.8.7.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.8.8.mca": "1e502b30cce8f635358f891370b8a08fb9b6b798c35fd541e50f1e4f98623f26",
+    "level.dat": "8df436ea1a7d25b1aa3fd925e18da2d801c1e3640d5fcae259d3be38ba056034",
+    "region/r.7.7.mca": "0875d411b3d2b822fee007d722f9fabfcd9dd3d11371cf319357269ed5d1d8b4",
+    "region/r.7.8.mca": "2c5597ce449dabf848d935a268d3fbb27918fe386edfcb4001d2f8f1cec8b230",
+    "region/r.8.7.mca": "c3313fb58a3dfdc05bb074db23fa24ab473d12400c887eb72eac1dd2ff7b276d",
+    "region/r.8.8.mca": "91a4dccdb3490fd8763b90f79450df8c87ae875047903eab9877e2a923732eaf"
+  },
+  "resume_report_sha256": "6331c47b522472afc511affc16352b61050c1a92b45755b5241ea705f7725b92",
+  "fixture_sha256": "8c75a76a02be4d017c506a6369dbf17de9ea7d6f9842d85e32c790ed516163a5",
+  "normal_stop_tick": 265,
+  "stopped_world_tick": 265
+}

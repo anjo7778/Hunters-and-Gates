@@ -1,0 +1,31 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46785 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=46785
+Picked up _JAVA_OPTIONS: -Xmx1536m
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :createMinecraftArtifacts
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46785 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=46785
+Picked up _JAVA_OPTIONS: -Xmx1536m
+Loaded 131 artifacts from /workspace/scratch/9d34ff152c3f/native-runtime/source-6d4a2fa/addon/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+ ✓ Completed downloadJson in 0.02s
+*** Started working on downloadClientMappings
+*** Started working on downloadServer
+*** Started working on downloadClient
+ ✓ Completed downloadServer in 0.02s
+ ✓ Completed downloadClient in 0.02s
+ ✓ Completed downloadClientMappings in 0.02s
+*** Started working on stripClient
+*** Started working on mergeMappings
+ ♻ Used cache of mergeMappings in 0.00s
+ ♻ Used cache of stripClient in 0.00s
+*** Started working on extractServer
+ ♻ Used cache of extractServer in 0.00s
+*** Started working on stripServer
+ ♻ Used cache of stripServer in 0.00s
+*** Started working on merge
+ ♻ Used cache of merge in 0.00s
+*** Started working on rename
+ ♻ Used cache of rename in 0.00s
+*** Started working on decompile
+ ↳ Running external tool org.vineflower:vineflower:1.10.1

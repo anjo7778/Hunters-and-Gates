@@ -3,6 +3,8 @@ package com.huntersandgates.food;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.food.economy.CitySupplySchedule;
+import com.huntersandgates.food.economy.CitySupplyAdmission;
+import com.huntersandgates.food.economy.CitySupplyCoordinator;
 import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.food.world.FoodDistrictBuilder;
 import com.huntersandgates.food.world.FoodDistrictPlan;
@@ -88,9 +90,10 @@ final class NativeCitySupplyScheduler {
         if(route==null)return;
         var food=saved.economy();
         var manifest=food.pendingCitySupply(selected);
+        if(manifest!=null&&!CitySupplyCoordinator.localShipment(food,manifest))return;
         boolean operational=route.operational(level,saved,city);
         Set<java.util.UUID> drivers=Set.of();
-        if(manifest==null&&operational&&!city.foodSupplyDemand(selected).isEmpty()){
+        if(manifest==null&&CitySupplyAdmission.localReservationAllowed(food,selected)&&operational&&!city.foodSupplyDemand(selected).isEmpty()){
             var source=food.business(supplier);
             drivers=source.workers().stream().filter(w->w.role()==FoodEconomy.WorkerRole.DRIVER&&w.onDuty())
                     .map(FoodEconomy.WorkerView::id).filter(id->!FoodCollectionTeams.busy(saved,id)

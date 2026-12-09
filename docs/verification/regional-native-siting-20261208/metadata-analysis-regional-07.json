@@ -1,0 +1,181 @@
+{
+  "additional_metadata_queries": 25,
+  "cached_accepted_in_circle": [
+    {
+      "anchor_distance_squared": 2405376,
+      "rank": 0,
+      "site": {
+        "center": [
+          2656,
+          75,
+          -576
+        ],
+        "districts": 2,
+        "level": 74,
+        "near": 1.0,
+        "radius": 160,
+        "water": 0.02040816326530612
+      }
+    },
+    {
+      "anchor_distance_squared": 6961664,
+      "rank": 1,
+      "site": {
+        "center": [
+          4496,
+          71,
+          -2608
+        ],
+        "districts": 2,
+        "level": 70,
+        "near": 0.9591836734693877,
+        "radius": 160,
+        "water": 0.08163265306122448
+      }
+    },
+    {
+      "anchor_distance_squared": 8454656,
+      "rank": 2,
+      "site": {
+        "center": [
+          1296,
+          65,
+          -784
+        ],
+        "districts": 2,
+        "level": 64,
+        "near": 1.0,
+        "radius": 160,
+        "water": 0.20408163265306123
+      }
+    },
+    {
+      "anchor_distance_squared": 9529600,
+      "rank": 3,
+      "site": {
+        "center": [
+          1232,
+          72,
+          1152
+        ],
+        "districts": 2,
+        "level": 71,
+        "near": 0.9387755102040817,
+        "radius": 160,
+        "water": 0.061224489795918366
+      }
+    },
+    {
+      "anchor_distance_squared": 10338560,
+      "rank": 4,
+      "site": {
+        "center": [
+          7104,
+          69,
+          -1136
+        ],
+        "districts": 2,
+        "level": 68,
+        "near": 0.9795918367346939,
+        "radius": 160,
+        "water": 0.10204081632653061
+      }
+    },
+    {
+      "anchor_distance_squared": 16390400,
+      "rank": 5,
+      "site": {
+        "center": [
+          5712,
+          77,
+          3712
+        ],
+        "districts": 2,
+        "level": 76,
+        "near": 0.8775510204081632,
+        "radius": 160,
+        "water": 0.08163265306122448
+      }
+    }
+  ],
+  "cached_cell_bounds": [
+    0,
+    -2,
+    4,
+    2
+  ],
+  "cached_site_reads": 25,
+  "claim_limit": "The remaining cached accepted cities were retained as metadata only. No additional city was queried for lots or physically qualified, and this run does not establish whether another accepted city could supply a valid scene.",
+  "completed_deliveries": 0,
+  "discovery_anchor": [
+    4096,
+    0,
+    0
+  ],
+  "explicit_scene_chunks": 0,
+  "full_food_preflight_count": 0,
+  "interpretation": "The single selected accepted city returned no original ParkingLot within the unchanged query bounds. Metadata failed before a source/destination pair, physical query ledger or scene allocation could be created. This is not a 144-chunk budget, physical road, last-mile, or Food preflight rejection.",
+  "lot_search_radius": 512,
+  "maximum_additional_metadata_queries": 1024,
+  "maximum_results_per_lot_query": 16,
+  "normal_food_commissioned": false,
+  "original_lot_metadata_queries": 0,
+  "original_nearest_city_center": [
+    2656,
+    75,
+    -576
+  ],
+  "original_parking_query_count": 1,
+  "original_storefront_query_count": 1,
+  "physical_parking_observations": 0,
+  "report_sha256": "d5445cd9f4283e9181e8012773bcfa3a8f532231e133ffb96d21a5988a64d20e",
+  "resource_observations": {
+    "cgroup_memory_fields_unavailable": true,
+    "first_mem_available_kib": 5153656,
+    "gradle_launch_heap": "512MiB, explicitly overriding the repository 2GiB Gradle default",
+    "last_sample_java_processes": [],
+    "launch_elapsed_seconds": 163.7621494690029,
+    "launcher_exit_code": 0,
+    "minimum_mem_available_kib": 2189292,
+    "native_observed_hwm_kib": 2054100,
+    "native_profile_heap": "4GiB unchanged",
+    "native_signal_or_nonzero_exit_recorded": false,
+    "original_samples_sha256": "0141e99720f719aaea956f88b8d8e296bd4a7d7443311094c1c44b96b58f0c7b",
+    "samples": 165,
+    "scope": "Read-only one-second observations in the actual launch PID namespace; no hard resource limit or signal cause is inferred."
+  },
+  "returned_parking_chunks": [],
+  "returned_storefront_chunks": [
+    [
+      274,
+      -164
+    ],
+    [
+      274,
+      -163
+    ],
+    [
+      273,
+      -164
+    ],
+    [
+      273,
+      -163
+    ]
+  ],
+  "scope": "Original bounded cached-site and lot-query results. No physical scene observation, normal district commissioning or freight delivery occurred.",
+  "selected_cached_site": {
+    "center": [
+      4496,
+      71,
+      -2608
+    ],
+    "districts": 2,
+    "level": 70,
+    "near": 0.9591836734693877,
+    "radius": 160,
+    "water": 0.08163265306122448
+  },
+  "selected_cached_site_rank": 1,
+  "source": "cf2b5357e1be9dfb4fdf5b03dd0d458024346433"
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.IncidentRoadProjectionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:30.918Z" hostname="0b90cb3e02d9" time="0.017">
+  <properties/>
+  <testcase name="repeatedReconciliationDoesNotDuplicateStateAndOtherOwnersRemainIntact()" classname="com.huntersandgates.transport.service.IncidentRoadProjectionTest" time="0.0"/>
+  <testcase name="changingDesiredFootprintReplacesOnlyThatIncidentAndUsesLongCoordinates()" classname="com.huntersandgates.transport.service.IncidentRoadProjectionTest" time="0.0"/>
+  <testcase name="invalidProjectionCannotMutateTheLedger()" classname="com.huntersandgates.transport.service.IncidentRoadProjectionTest" time="0.002"/>
+  <testcase name="capacityFailureCannotPartiallyCloseRoads()" classname="com.huntersandgates.transport.service.IncidentRoadProjectionTest" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

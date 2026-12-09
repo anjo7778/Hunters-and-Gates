@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.RoadLaneGeometryTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:31.180Z" hostname="0b90cb3e02d9" time="0.007">
+  <properties/>
+  <testcase name="aMissingOuterApronInvalidatesEvenAnUnrequestedLane()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.001"/>
+  <testcase name="invalidOffsetsProgressAndMissingFootprintDoNotProduceTargets()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.0"/>
+  <testcase name="maximumCorridorKeepsContinuousLanesAcrossCollinearInspectionBreakpoints()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.002"/>
+  <testcase name="publicResultCannotEscapeWorldBounds()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.0"/>
+  <testcase name="clearMetadataCannotHideInvalidGradeCrossSlopeOrHeight()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.001"/>
+  <testcase name="publicResultCannotInflateTheInspectedWidth()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.001"/>
+  <testcase name="repeatedCenterlineAndMalformedMetadataCannotCreateAPath()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.0"/>
+  <testcase name="observedTargetsReuseSharedGeometryAndMeasureExactAsphaltHeight()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.001"/>
+  <testcase name="rawGeometryAvoidsIntegerSubtractionOverflowAndFreezesItsInput()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.0"/>
+  <testcase name="rawGeometryRejectsNonFiniteInputsAndInvalidSegments()" classname="com.huntersandgates.transport.service.RoadLaneGeometryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

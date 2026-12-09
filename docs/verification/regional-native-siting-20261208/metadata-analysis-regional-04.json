@@ -1,0 +1,52 @@
+{
+  "allocation_limit": "The old report did not retain per-source rejection counts. The theoretical diagonal pair also reaches a conservative13-chunk north/south union for a row-31 source plus the normal district. Exact observed doorway envelopes can be smaller than entire-lot padding, so this is not proof that every actual144-chunk allocation is impossible. The new diagnostic report separates endpoint, protected-footprint and allocation rejection.",
+  "deterministic_parking_medoid": [
+    163,
+    -31
+  ],
+  "lower_bound_definition": "Minimum squared horizontal distance from full parking chunk to storefront chunk expanded by one exterior doorway block; unknown vertical distance omitted. Actual3D<=24 and native observations stay mandatory.",
+  "new_conservative_lot_box_candidates": [
+    {
+      "best_declared_service_to_store_box_lower_bound_metres": 26.248809496813376,
+      "best_declared_service_to_store_box_lower_bound_squared": 689,
+      "best_declared_service_xz": [
+        2587,
+        -511
+      ],
+      "limit": "All four hypothetical road sides and the unchanged offsets7,8,4,11 are included for a lower bound. Actual road sides, supported service columns, doorway and elevation were not observed.",
+      "lot_box_lower_bound_metres": 22.627416997969522,
+      "lot_box_lower_bound_squared": 512,
+      "old_manhattan_chunks": 4,
+      "parking_chunk": [
+        161,
+        -32
+      ],
+      "qualifies_actual_endpoint": false,
+      "storefront_chunk": [
+        163,
+        -34
+      ]
+    }
+  ],
+  "next_query_limit": 16,
+  "next_single_store_query_anchor": [
+    2616,
+    75,
+    -488
+  ],
+  "old_manhattan_filter_accepted_pairs": 0,
+  "original_accepted_metadata_cases": 0,
+  "original_additional_metadata_queries": 89,
+  "original_city_query_anchor": [
+    2656,
+    75,
+    -576
+  ],
+  "original_parking_count": 7,
+  "original_report_sha256": "b76eb53c4edc82a98abd7aaa2a820c3b3cbbb8c40c72f6dfb2ada62d9432ecf1",
+  "original_store_count": 16,
+  "outcome": "The retained16 city-centered stores do not establish any physically possible receiving pair for the declared service offsets. The next same-budget storefront query is centered on the original parking medoid, with no arbitrary candidate truncation or new city search.",
+  "schema": 1,
+  "scope": "Independent read-only geometry analysis of the exact original regional-04 report. No new native metadata, loaded endpoint, construction preflight, path or delivery is claimed.",
+  "source": "ec54241f802ad9176b8985188749e217da23dc66"
+}

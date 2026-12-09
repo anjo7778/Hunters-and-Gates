@@ -1,0 +1,9 @@
+{
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 135.684,
+  "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+  "origin": "local executor",
+  "final_git_status": "",
+  "memory_after": "               total        used        free      shared  buff/cache   available\nMem:            9967        5467        4114         728        1433        4499\nSwap:              0           0           0\n"
+}

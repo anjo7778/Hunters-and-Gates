@@ -1,0 +1,17 @@
+{
+  "diagnostic_only": true,
+  "acceptance_qualified": false,
+  "original_verifier_source": "04b4ef6bdafc711b75fc1d99a669eee7041a55d7",
+  "ordinary_acceptance_rejections": [
+    {
+      "control": "normal_fresh_acceptance",
+      "rejected": true,
+      "reason": "Missing, linked or unbounded regional evidence: /workspace/scratch/9d34ff152c3f/native-runtime/mall-survey-04b4ef6/addon/build/city-regional-food-native-regional12-mall-metadata/regional-food-fresh.json"
+    },
+    {
+      "control": "prepared_source_manifest",
+      "rejected": true,
+      "reason": "Metadata-only diagnostics cannot qualify regional acceptance"
+    }
+  ]
+}

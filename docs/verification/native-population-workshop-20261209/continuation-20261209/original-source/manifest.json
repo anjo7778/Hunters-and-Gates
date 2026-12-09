@@ -1,0 +1,98 @@
+{
+  "files": [
+    {
+      "bytes": 9223,
+      "git_blob_sha1": "0c43e4a88973cac4cba98cdb9919d534bcb00727",
+      "path": "addon/src/cityStorefrontTest/java/com/huntersandgates/test/city/NativePopulationMetadata.java",
+      "retained": "NativePopulationMetadata.java.gz",
+      "retained_sha256": "6b10f766e88e3b5a372a9fa111a5b7d9de767ff859f186712fc2e59788a43d7e",
+      "revisions": [
+        "730680b2081f491c3bf41b07f6e06723f907e642",
+        "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5"
+      ],
+      "sha256": "e89e1dda73a70599edb31dc3564146280b162f4a5bed2eb36f317815ee7193c5"
+    },
+    {
+      "bytes": 64571,
+      "git_blob_sha1": "054a9fb283a28249ca385e2f8b2043b741779fa0",
+      "path": "addon/src/cityStorefrontTest/java/com/huntersandgates/test/city/NativePopulationProof.java",
+      "retained": "NativePopulationProof.java.gz",
+      "retained_sha256": "a75cc9fbcd9f3e6682f34c99fa4c5f76aca91027d4c7745bbbdb6baf4165adea",
+      "revisions": [
+        "730680b2081f491c3bf41b07f6e06723f907e642",
+        "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5"
+      ],
+      "sha256": "099452ba017d3a9f4380a32ab2c8f6f12d56013d195450044ac931a61893e62c"
+    },
+    {
+      "bytes": 9556,
+      "git_blob_sha1": "4c39f73961cd5a61e32e70b7ab4ba4eb4e6b9ec6",
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontEndpoint.java",
+      "retained": "NativeStorefrontEndpoint.java.gz",
+      "retained_sha256": "7a256540ac5339b974a6ba25c4f72f1c1c3adb3312f236be6d7ded530a471241",
+      "revisions": [
+        "730680b2081f491c3bf41b07f6e06723f907e642",
+        "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5"
+      ],
+      "sha256": "1e7a5e1b1eea17ea33018651494526d6da3767bd660b20e30af8c03119af23f7"
+    },
+    {
+      "bytes": 27055,
+      "git_blob_sha1": "d6e0fb9eff0c5bb4a8c55ef7f8443024cf7b2fcc",
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontObservation.java",
+      "retained": "NativeStorefrontObservation.java.gz",
+      "retained_sha256": "b7bdebc7f4d75dd7ea4d46a991f2abee09d3d33d0d84e8df8ff9e8c86525dcd6",
+      "revisions": [
+        "730680b2081f491c3bf41b07f6e06723f907e642",
+        "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5"
+      ],
+      "sha256": "22cb00f8404b03e2460986a3414145443705b973e328a1a1ced8298a38ff6599"
+    },
+    {
+      "bytes": 21614,
+      "git_blob_sha1": "03110ce6cad3663410b41f2c23ffad3edf720fe3",
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontRegistration.java",
+      "retained": "NativeStorefrontRegistration.java.gz",
+      "retained_sha256": "c0e672eabb0d3c538311daeaeb591011c86ad07731f882715ca732b1f1e74dc0",
+      "revisions": [
+        "730680b2081f491c3bf41b07f6e06723f907e642",
+        "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5"
+      ],
+      "sha256": "3f7085ffbb747b543f82ef5845a9d4eae85dc1614690aa74cf27229b7941448d"
+    }
+  ],
+  "read_only_ancestry_observations": [
+    {
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "730680b2081f491c3bf41b07f6e06723f907e642",
+        "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5"
+      ],
+      "exit_code": 1,
+      "is_ancestor": false
+    },
+    {
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "d2771e8bb7e3565c53c030c968bd3891ae9be61a",
+        "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5"
+      ],
+      "exit_code": 1,
+      "is_ancestor": false
+    }
+  ],
+  "schema": 1,
+  "scope": "Only exact source files consumed or cited by the bounded population continuation; no build or native qualification",
+  "source_manifest_reference": {
+    "path": "docs/verification/native-population-730680b/population-source.json.gz",
+    "sha256": "3d811c94c9beb094b93cf608286993b08174625914cf1b49f05e2c1b0b9651f5"
+  },
+  "source_revisions": [
+    "730680b2081f491c3bf41b07f6e06723f907e642",
+    "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5"
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.MonsterSchemaIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:29:00.426Z" hostname="0b90cb3e02d9" time="0.005">
+  <properties/>
+  <testcase name="acceptedSchemaTenObjectivesKeepTheirIdentityAndProgress()" classname="com.huntersandgates.monster.MonsterSchemaIntegrationTest" time="0.001"/>
+  <testcase name="schemaElevenKeepsBothLedgersAndItsOriginalMissionBytes()" classname="com.huntersandgates.monster.MonsterSchemaIntegrationTest" time="0.0"/>
+  <testcase name="isolatedSchemaTenIntelligenceKeepsKnowledgeAndReplayOwnership()" classname="com.huntersandgates.monster.MonsterSchemaIntegrationTest" time="0.0"/>
+  <testcase name="combinedCheckpointRetainsBothLedgersAndOriginalPhysicalLease()" classname="com.huntersandgates.monster.MonsterSchemaIntegrationTest" time="0.001"/>
+  <testcase name="emptyLegacyLedgerDoesNotInventEitherKindOfState()" classname="com.huntersandgates.monster.MonsterSchemaIntegrationTest" time="0.001"/>
+  <testcase name="malformedLegacyAndCombinedPayloadsRemainRejected()" classname="com.huntersandgates.monster.MonsterSchemaIntegrationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

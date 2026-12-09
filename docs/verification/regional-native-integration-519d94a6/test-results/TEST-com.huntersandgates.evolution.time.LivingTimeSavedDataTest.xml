@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.evolution.time.LivingTimeSavedDataTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:21.141Z" hostname="0b90cb3e02d9" time="0.009">
+  <properties/>
+  <testcase name="futureSchemaUnknownFieldsAndWrongTypesStayReadOnlyAndVerbatim()" classname="com.huntersandgates.evolution.time.LivingTimeSavedDataTest" time="0.003"/>
+  <testcase name="originalSchemaOneCheckpointIsAcceptedWithoutMigratingItsEpochFractionOrEcologyHistory()" classname="com.huntersandgates.evolution.time.LivingTimeSavedDataTest" time="0.001"/>
+  <testcase name="malformedAndNoncanonicalFractionsAreNotResetToFreshProgress()" classname="com.huntersandgates.evolution.time.LivingTimeSavedDataTest" time="0.001"/>
+  <testcase name="unreadableFileCannotBeOverwrittenAndStateReplacementRequiresTheOriginalSnapshot()" classname="com.huntersandgates.evolution.time.LivingTimeSavedDataTest" time="0.002"/>
+  <testcase name="invalidNativeProviderStateCannotReplaceTheOriginalCheckpoint()" classname="com.huntersandgates.evolution.time.LivingTimeSavedDataTest" time="0.0"/>
+  <testcase name="exactFractionEpochSettingsAndNativeAnchorsSurviveNbtRoundTrip()" classname="com.huntersandgates.evolution.time.LivingTimeSavedDataTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

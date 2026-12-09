@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "bounded_original_native_observations_v1",
+  "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+  "profile": "without-society",
+  "source": "addon/build/gametest-without-society/logs/latest.log",
+  "source_state": "missing",
+  "source_bytes": 0,
+  "limits": {
+    "scan_bytes": 134217728,
+    "line_bytes": 1024,
+    "retained_bytes": 2097152,
+    "retained_lines": 2048
+  },
+  "prefixes": [
+    "HG_NATIVE_FAILURE_OBSERVATION ",
+    "HG_RAIL_OBSERVER_OBSERVATION ",
+    "HG_NPC_CORE_OBSERVATION ",
+    "HG_NATIVE_WEAPON_FUNDS_FAILURE "
+  ],
+  "scanned_bytes": 0,
+  "matched_lines": 0,
+  "retained_lines": 0,
+  "retained_bytes": 0,
+  "oversized_matches_dropped": 0,
+  "capacity_matches_dropped": 0,
+  "incomplete_matches_dropped": 0,
+  "partial_line_dropped": false,
+  "scan_limit_reached": false,
+  "source_changed_during_scan": false,
+  "source_sha256": null,
+  "scanned_bytes_sha256": null,
+  "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "record_window_complete": false
+}

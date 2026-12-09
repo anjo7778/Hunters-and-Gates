@@ -1,0 +1,9 @@
+# Four native body controls at 519d94a6: incomplete process
+
+All four selected native GameTests passed their assertions on clean original source `519d94a66655aab29e683e1ab9d0841e3ba2b618`. The native XML contains four cases and no failures, errors or skips. **The invocation is incomplete and does not qualify as a successful native process run:** after the tests completed, the original server stalled at `Saving worlds`.
+
+The four cases exercise actual receiver republication, HIDDEN vehicle ownership and pending recovery preservation, native destruction with exact original inventory drops, and two new actual Automobile checkpoint controls. Those new controls cover same-object NBT replay before HIDDEN registration, preservation of exact installed chest inventory without drops, later native observation retention, conflicting checkpoint refusal, duplicate UUID refusal, and non-destroying unload of a cancelled live vehicle whose real body still holds an older matching trip tag. Explicit fixture owners and snapshots do not establish real independent primary-file write ordering, a road accident, funded tow or regional delivery.
+
+A read-only monitor attempted `jcmd Thread.print -l` after shutdown remained unfinished for sixty seconds. The JVM inventory identified the native game process, but attaching did not succeed. `native-threads-719.txt` contains that attach error, **not a thread dump**. The monitor then sent SIGTERM; the native process returned 143, Gradle returned 1, and the complete monitored invocation took 207.719 seconds. No native test deadline, selection, runtime pin or shutdown behavior was modified.
+
+The original disposable world remains preserved separately. This record retains the exact source/runtime manifest, command, assertion XML, full captured log, JVM inventory and unsuccessful diagnostic output. It does not establish the cause of the shutdown stall or justify changing the production generation/drain hooks.

@@ -1,0 +1,563 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "phase": "fresh",
+  "source": "01dbad8a2703f3dfea8673b41056dafb1cc4aedc",
+  "run_id": "a412e9a3-66dc-4cdc-8b58-f4f684316fa8",
+  "session": "731316e8-d7b4-4787-8c4d-d5aa015861e9",
+  "process_id": 156,
+  "started_utc": "2026-12-09T02:03:10.835795042Z",
+  "checks": [
+    "cold_observation_requested_no_chunks_or_tickets"
+  ],
+  "stage": 0,
+  "chunks": [],
+  "maximum_chunks": 144,
+  "maximum_parking_observations": 64,
+  "parking_observations": 0,
+  "infrastructure": null,
+  "origin": null,
+  "destination_parking": null,
+  "store": null,
+  "owner": null,
+  "observer": null,
+  "receiver": null,
+  "observations": {
+    "metadata_scene_selection": {
+      "scope": "original metadata ranking only; physical approval remains mandatory; no terrain edits",
+      "seed": 9,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "native_city_center": [
+        2656,
+        75,
+        -576
+      ],
+      "storefront_search_anchor": [
+        2616,
+        75,
+        -488
+      ],
+      "storefront_search_policy": "one original query centered on the deterministic medoid of the original parking lots",
+      "nearest_city_radius": 4096,
+      "lot_search_radius": 512,
+      "maximum_parking_lots": 16,
+      "maximum_storefront_lots": 16,
+      "maximum_additional_metadata_queries": 1024,
+      "additional_metadata_queries": 87,
+      "complete_normal_footprint_columns": 8486,
+      "parking_chunks": [
+        [
+          165,
+          -31
+        ],
+        [
+          166,
+          -31
+        ],
+        [
+          164,
+          -31
+        ],
+        [
+          163,
+          -31
+        ],
+        [
+          161,
+          -32
+        ],
+        [
+          162,
+          -31
+        ],
+        [
+          161,
+          -31
+        ]
+      ],
+      "storefront_chunks": [
+        [
+          163,
+          -32
+        ],
+        [
+          164,
+          -32
+        ],
+        [
+          163,
+          -34
+        ],
+        [
+          164,
+          -34
+        ],
+        [
+          165,
+          -34
+        ],
+        [
+          163,
+          -35
+        ],
+        [
+          164,
+          -35
+        ],
+        [
+          166,
+          -34
+        ],
+        [
+          165,
+          -35
+        ],
+        [
+          163,
+          -36
+        ],
+        [
+          166,
+          -35
+        ],
+        [
+          164,
+          -36
+        ],
+        [
+          165,
+          -36
+        ],
+        [
+          166,
+          -36
+        ],
+        [
+          168,
+          -34
+        ],
+        [
+          163,
+          -37
+        ]
+      ],
+      "last_mile_metadata_gate": {
+        "parking_box_expansion": 0,
+        "storefront_box_expansion": 1,
+        "scope": "conservative horizontal lot-box lower bound only; actual native service and doorway approval remains mandatory",
+        "maximum_walk": 24
+      },
+      "source_side_observations": [
+        {
+          "source_parking_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_chunk": [
+            160,
+            -32
+          ],
+          "adjacent_native_type": "OfficeBuildingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_chunk": [
+            160,
+            -31
+          ],
+          "adjacent_native_type": "OfficeBuildingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_chunk": [
+            167,
+            -31
+          ],
+          "adjacent_native_type": "RoadLot",
+          "adjacent_native_road": true,
+          "district_origin": [
+            2692,
+            66,
+            -510
+          ],
+          "occupied_native_columns": 2551,
+          "unknown_columns": 0,
+          "original_native_types": {
+            "ConcreteLot": 214,
+            "CornerShopLot": 228,
+            "HouseLot": 1191,
+            "OfficeBuildingLot": 681,
+            "RoadLot": 237,
+            "VanillaNatureLot": 5935
+          },
+          "nearby_destination_parking": 6,
+          "storefront_pairs_considered": 96,
+          "last_mile_lower_bound_rejections": 85,
+          "protected_footprint_rejections": 0,
+          "fixed_scene_union_rejections": 11,
+          "metadata_accepted_pairs": 0,
+          "nearest_storefront_lower_bound_squared": 0,
+          "smallest_rejected_scene": {
+            "width": 14,
+            "required_chunk_bounds": [
+              160,
+              -36,
+              173,
+              -26
+            ],
+            "fixed_depth": 12,
+            "fixed_width": 12,
+            "depth": 11
+          }
+        },
+        {
+          "source_parking_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_chunk": [
+            162,
+            -32
+          ],
+          "adjacent_native_type": "ConcreteLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_chunk": [
+            165,
+            -32
+          ],
+          "adjacent_native_type": "ConcreteLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_chunk": [
+            166,
+            -32
+          ],
+          "adjacent_native_type": "ConcreteLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_chunk": [
+            164,
+            -32
+          ],
+          "adjacent_native_type": "StoreBuildingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_chunk": [
+            163,
+            -32
+          ],
+          "adjacent_native_type": "StoreBuildingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_chunk": [
+            161,
+            -33
+          ],
+          "adjacent_native_type": "RoadLot",
+          "adjacent_native_road": true,
+          "district_origin": [
+            2605,
+            66,
+            -532
+          ],
+          "occupied_native_columns": 5813,
+          "unknown_columns": 0,
+          "original_native_types": {
+            "ConcreteLot": 530,
+            "CornerShopLot": 265,
+            "HouseLot": 448,
+            "OfficeBuildingLot": 117,
+            "ParkingLot": 970,
+            "RoadLot": 2428,
+            "StoreBuildingLot": 1055,
+            "VanillaNatureLot": 2673
+          },
+          "nearby_destination_parking": 6,
+          "storefront_pairs_considered": 96,
+          "last_mile_lower_bound_rejections": 86,
+          "protected_footprint_rejections": 10,
+          "fixed_scene_union_rejections": 0,
+          "metadata_accepted_pairs": 0,
+          "nearest_storefront_lower_bound_squared": 0
+        },
+        {
+          "source_parking_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_chunk": [
+            162,
+            -32
+          ],
+          "adjacent_native_type": "ConcreteLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            165,
+            -31
+          ],
+          "adjacent_chunk": [
+            165,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            166,
+            -31
+          ],
+          "adjacent_chunk": [
+            166,
+            -30
+          ],
+          "adjacent_native_type": "CornerShopLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            164,
+            -31
+          ],
+          "adjacent_chunk": [
+            164,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            163,
+            -31
+          ],
+          "adjacent_chunk": [
+            163,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -32
+          ],
+          "adjacent_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_native_type": "ParkingLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            162,
+            -31
+          ],
+          "adjacent_chunk": [
+            162,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        },
+        {
+          "source_parking_chunk": [
+            161,
+            -31
+          ],
+          "adjacent_chunk": [
+            161,
+            -30
+          ],
+          "adjacent_native_type": "VanillaNatureLot",
+          "adjacent_native_road": false
+        }
+      ],
+      "maximum_candidate_cases": 64,
+      "candidates": []
+    }
+  },
+  "full_district_preflight_rejections": [],
+  "declared_pedestrian_steps": [],
+  "original_native_scenes": {},
+  "startup_owner_sha256": {},
+  "deliveries": [],
+  "closure": {},
+  "unfinished_journey": null,
+  "original_regional_custody": [],
+  "failure": "java.lang.IllegalStateException: No bounded native metadata neighborhood contains the complete district and receiving endpoints"
+}

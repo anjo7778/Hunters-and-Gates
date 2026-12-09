@@ -1,0 +1,27 @@
+allprojects {
+    repositories {
+        maven {
+            name = 'OriginalDeclaredArtifactCache'
+            url = uri('/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts')
+            metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() }
+            content {
+                includeModule('net.neoforged', 'DevLaunch')
+                includeGroup('org.junit')
+                includeGroup('org.junit.jupiter')
+                includeGroup('org.junit.platform')
+                includeGroup('org.apiguardian')
+                includeGroup('org.opentest4j')
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'OriginalPinnedNeoForgeArtifactCache'
+                    url = uri('/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts')
+                    metadataSources { gradleMetadata(); mavenPom(); artifact() }
+                }
+            }
+            filter { includeVersion('net.neoforged', 'neoforge', '21.1.259') }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+  "logs": {
+    "checker-controls.log.gz": {
+      "original_name": "livestock-checker-005fb13.log",
+      "uncompressed_bytes": 5523,
+      "uncompressed_sha256": "98ad09189a04818f653c0064afb0790062e9527b7c04efeb364295d56acddfd9"
+    },
+    "fault-console.log.gz": {
+      "original_name": "fault-console.log",
+      "uncompressed_bytes": 65422,
+      "uncompressed_sha256": "b65646c6225818f4d77f3364d35c68e3d2cc89262bf22161b18b306fa5493352"
+    },
+    "preparation.log.gz": {
+      "original_name": "livestock-restart-005fb13-preparation.log",
+      "uncompressed_bytes": 5082,
+      "uncompressed_sha256": "a1f2d21a3ffd4a8b1206cd8d2639262dccb1164f06b618d34331bf282e3e08fb"
+    },
+    "resume-console.log.gz": {
+      "original_name": "resume-console.log",
+      "uncompressed_bytes": 67100,
+      "uncompressed_sha256": "e179b631d59a2084fd351fb797f10c528e27054fc374934d48900e7e7c3c5419"
+    }
+  },
+  "schema": 1,
+  "source": "005fb13544fb863a969135554950bb41fa6add3c"
+}

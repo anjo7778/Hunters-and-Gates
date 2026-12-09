@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" tests="15" skipped="0" failures="15" errors="0" timestamp="2026-12-09T02:07:55.225Z" hostname="0b90cb3e02d9" time="0.318">
+  <properties/>
+  <testcase name="incompleteForeignOrMalformedNativeSnapshotsCannotBorrowValidOwnerRecords()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.132">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.incompleteForeignOrMalformedNativeSnapshotsCannotBorrowValidOwnerRecords(NativeRegionalRecoveryCheckpointTest.java:169)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <testcase name="changedMissingClosedOrResolvedOriginalIncidentsNeverAuthorize()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.015">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.changedMissingClosedOrResolvedOriginalIncidentsNeverAuthorize(NativeRegionalRecoveryCheckpointTest.java:179)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <testcase name="absentOrDifferentOriginalPrimaryOwnersCannotAuthorize()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.012">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.absentOrDifferentOriginalPrimaryOwnersCannotAuthorize(NativeRegionalRecoveryCheckpointTest.java:132)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <testcase name="eachOriginalAccidentSaveBoundaryAuthorizesOnlyAnIsolatedCopy()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.008">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.eachOriginalAccidentSaveBoundaryAuthorizesOnlyAnIsolatedCopy(NativeRegionalRecoveryCheckpointTest.java:115)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 5 more
+</failure>
+  </testcase>
+  <testcase name="anOrphanNativeMarkerRequiresBothUnchangedPreIncidentOwners()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.013">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.mayClear(NativeRegionalRecoveryCheckpointTest.java:294)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.anOrphanNativeMarkerRequiresBothUnchangedPreIncidentOwners(NativeRegionalRecoveryCheckpointTest.java:229)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 5 more
+</failure>
+  </testcase>
+  <testcase name="liveOnlySourceHandoffOrDifferentReceiverCannotAuthorizeAColdSnapshot()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.009">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.liveOnlySourceHandoffOrDifferentReceiverCannotAuthorizeAColdSnapshot(NativeRegionalRecoveryCheckpointTest.java:125)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <testcase name="orphanCleanupCannotEraseSavedNativeAccidentsOrMalformedGenerationAuthority()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.014">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.mayClear(NativeRegionalRecoveryCheckpointTest.java:294)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.orphanCleanupCannotEraseSavedNativeAccidentsOrMalformedGenerationAuthority(NativeRegionalRecoveryCheckpointTest.java:248)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 5 more
+</failure>
+  </testcase>
+  <testcase name="aReplacementCarrierCanClearOnlyItsNewUnrecordedMarkerWhileRetainingTheCompletedPredecessor()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.019">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.mayClear(NativeRegionalRecoveryCheckpointTest.java:294)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.aReplacementCarrierCanClearOnlyItsNewUnrecordedMarkerWhileRetainingTheCompletedPredecessor(NativeRegionalRecoveryCheckpointTest.java:279)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 5 more
+</failure>
+  </testcase>
+  <testcase name="orphanCleanupCannotBypassCustodyTicketVehicleOrReceiptConflicts()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.016">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.mayClear(NativeRegionalRecoveryCheckpointTest.java:294)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.orphanCleanupCannotBypassCustodyTicketVehicleOrReceiptConflicts(NativeRegionalRecoveryCheckpointTest.java:253)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 5 more
+</failure>
+  </testcase>
+  <testcase name="originalReceiverReceiptsBlockReplayInEitherOwner()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.009">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.originalReceiverReceiptsBlockReplayInEitherOwner(NativeRegionalRecoveryCheckpointTest.java:192)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <testcase name="onlyTheOriginalPublicUnrentedVehicleAndNativeEntityCanReplay()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.01">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.onlyTheOriginalPublicUnrentedVehicleAndNativeEntityCanReplay(NativeRegionalRecoveryCheckpointTest.java:152)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <testcase name="wrongRequestedIdentityAndMissingOwnersDoNotModifyAnyLedger()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.007">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.wrongRequestedIdentityAndMissingOwnersDoNotModifyAnyLedger(NativeRegionalRecoveryCheckpointTest.java:218)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 4 more
+</failure>
+  </testcase>
+  <testcase name="materializedSnapshotsRequireTheirExactNativeTripAndCancelledSnapshotsRequireDetachment()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.014">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.materializedSnapshotsRequireTheirExactNativeTripAndCancelledSnapshotsRequireDetachment(NativeRegionalRecoveryCheckpointTest.java:143)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <testcase name="cancelledTicketCannotStandInForAnUnsavedSourceRecoveryAndPartialTicketChangesFailClosed()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.017">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.cancelledTicketCannotStandInForAnUnsavedSourceRecoveryAndPartialTicketChangesFailClosed(NativeRegionalRecoveryCheckpointTest.java:199)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <testcase name="completedTowOrWrongRecoveryIdentityCannotReplayThePreTowBody()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.019">
+    <failure message="java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.authorize(NativeRegionalRecoveryCheckpointTest.java:95)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest$Fixture.reject(NativeRegionalRecoveryCheckpointTest.java:101)
+	at com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest.completedTowOrWrongRecoveryIdentityCannotReplayThePreTowBody(NativeRegionalRecoveryCheckpointTest.java:207)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 6 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

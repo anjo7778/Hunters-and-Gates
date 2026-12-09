@@ -377,15 +377,18 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                     if json.dumps(config, sort_keys=True) != json.dumps(expected, sort_keys=True):
                         raise ReleaseError("Unexpected SLR compatibility mixin configuration: " + name)
             if "huntersgates.food.mixins.json" in seen:
-                config = json.loads(jar.read("huntersgates.food.mixins.json"))
-                if config != {"required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.mixin",
-                              "compatibilityLevel": "JAVA_21", "mixins": ["FoodExhaustionMixin"],
-                              "injectors": {"defaultRequire": 1}}:
-                    raise ReleaseError("Food mixin configuration does not match the bounded native hunger hook.")
-                if ("com/huntersandgates/food/mixin/foodexhaustionmixin.class" not in seen
+                config = mixin_configuration(jar, "huntersgates.food.mixins.json")
+                expected = {"required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.mixin",
+                            "compatibilityLevel": "JAVA_21", "mixins": ["FoodExhaustionMixin", "FoodChunkMapInvoker"],
+                            "injectors": {"defaultRequire": 1}}
+                if json.dumps(config, sort_keys=True) != json.dumps(expected, sort_keys=True):
+                    raise ReleaseError("Food mixin configuration does not match the native hunger and chunk save hooks.")
+                if (any(name not in archive_paths for name in (
+                            "com/huntersandgates/food/mixin/FoodExhaustionMixin.class",
+                            "com/huntersandgates/food/mixin/FoodChunkMapInvoker.class"))
                         or sum(item.get("config") == "huntersgates.food.mixins.json"
                                for item in metadata.get("mixins", [])) != 1):
-                    raise ReleaseError("Food mixin class and sole metadata declaration must accompany its configuration.")
+                    raise ReleaseError("Food mixin classes and sole metadata declaration must accompany its configuration.")
     except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])

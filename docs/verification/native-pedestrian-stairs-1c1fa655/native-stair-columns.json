@@ -1,0 +1,14 @@
+{
+  "original_lower_flat_choice_retained": true,
+  "original_flat_fingerprint": "17f8afa9dee49e6bdbedd9d938dbedcd826999b50268d1b4451f50f29bf99087",
+  "half_and_full_flat_up_steps_measured": true,
+  "unsupported_stair_cases": 10,
+  "waterlogged_flat_refused": true,
+  "native_orientations": 4,
+  "actual_citylife_standing_controls": 22,
+  "status": "passed",
+  "schema": 1,
+  "source": "1c1fa65543648cc7bbaeecd2ed4ce2dccf75c7bf",
+  "process_id": 158,
+  "scope": "Constructed original-block/native-navigation component; no native lot, population, employment, delivery or recovery qualification"
+}

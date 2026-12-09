@@ -6,6 +6,8 @@ modId="huntersgates_city_storefront_test"
 version="0.1.0"
 displayName="Hunters and Gates Native Storefront Qualification"
 description="Disposable generated storefront registration and original-owner process restoration; excluded from production jars."
+[[mixins]]
+config="huntersgates.population-test.observation.mixins.json"
 [[dependencies.huntersgates_city_storefront_test]]
 modId="huntersgates_city_provider"
 type="required"

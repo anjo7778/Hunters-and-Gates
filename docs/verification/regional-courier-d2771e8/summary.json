@@ -1,0 +1,19 @@
+{
+  "source_revision": "d2771e8bb7e3565c53c030c968bd3891ae9be61a",
+  "head_after": "d2771e8bb7e3565c53c030c968bd3891ae9be61a",
+  "clean_after": true,
+  "exit_code": 0,
+  "elapsed_seconds": 70.229,
+  "shutdown_diagnostic_interruption": false,
+  "case_count": 2,
+  "case_names": [
+    "easternterminalusesoriginallaneforexacttwentyfourblockroundtrip",
+    "oldersourcebodyresumesoriginallanesandphysicallyreturnsbeforehome"
+  ],
+  "selection_matches": true,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "qualified": true,
+  "log_sha256": "1a5c69e26ced5f151e523272dc50d912940be1d19d092dc3dfaf2e479c972cb3"
+}

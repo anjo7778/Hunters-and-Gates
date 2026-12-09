@@ -1,0 +1,34 @@
+2026-12-09T02:31:15.2101765Z ======================================================================
+2026-12-09T02:31:15.2103007Z ERROR: test_current_native_mixin_metadata_passes_strict_archive_gate (test_power_release.ReleaseTests.test_current_native_mixin_metadata_passes_strict_archive_gate)
+2026-12-09T02:31:15.2104210Z ----------------------------------------------------------------------
+2026-12-09T02:31:15.2104741Z Traceback (most recent call last):
+2026-12-09T02:31:15.2113180Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tests/test_power_release.py", line 299, in test_current_native_mixin_metadata_passes_strict_archive_gate
+2026-12-09T02:31:15.2114425Z     release.inspect_jar(make_jar(files, metadata), VERSION)
+2026-12-09T02:31:15.2115410Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/publish_power_release.py", line 384, in inspect_jar
+2026-12-09T02:31:15.2116631Z     raise ReleaseError("Food mixin configuration does not match the bounded native hunger hook.")
+2026-12-09T02:31:15.2117699Z publish_power_release.ReleaseError: Food mixin configuration does not match the bounded native hunger hook.
+2026-12-09T02:31:15.2118352Z
+2026-12-09T02:31:15.2118533Z ======================================================================
+2026-12-09T02:31:15.2119920Z ERROR: test_every_bundled_native_mixin_rejects_duplicate_keys_and_class_entries (test_power_release.ReleaseTests.test_every_bundled_native_mixin_rejects_duplicate_keys_and_class_entries)
+2026-12-09T02:31:15.2121163Z ----------------------------------------------------------------------
+2026-12-09T02:31:15.2121696Z Traceback (most recent call last):
+2026-12-09T02:31:15.2122915Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tests/test_power_release.py", line 315, in test_every_bundled_native_mixin_rejects_duplicate_keys_and_class_entries
+2026-12-09T02:31:15.2124132Z     release.inspect_jar(make_jar(files, metadata), VERSION)
+2026-12-09T02:31:15.2125091Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/publish_power_release.py", line 384, in inspect_jar
+2026-12-09T02:31:15.2126268Z     raise ReleaseError("Food mixin configuration does not match the bounded native hunger hook.")
+2026-12-09T02:31:15.2127335Z publish_power_release.ReleaseError: Food mixin configuration does not match the bounded native hunger hook.
+2026-12-09T02:31:15.2127975Z
+2026-12-09T02:31:15.2128161Z ======================================================================
+2026-12-09T02:31:15.2129187Z ERROR: test_food_mixin_requires_exact_owned_class_and_metadata (test_power_release.ReleaseTests.test_food_mixin_requires_exact_owned_class_and_metadata)
+2026-12-09T02:31:15.2130476Z ----------------------------------------------------------------------
+2026-12-09T02:31:15.2131009Z Traceback (most recent call last):
+2026-12-09T02:31:15.2132171Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tests/test_power_release.py", line 496, in test_food_mixin_requires_exact_owned_class_and_metadata
+2026-12-09T02:31:15.2133714Z     release.inspect_jar(make_jar(contents, metadata=metadata), VERSION)
+2026-12-09T02:31:15.2134765Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/publish_power_release.py", line 384, in inspect_jar
+2026-12-09T02:31:15.2135938Z     raise ReleaseError("Food mixin configuration does not match the bounded native hunger hook.")
+2026-12-09T02:31:15.2137172Z publish_power_release.ReleaseError: Food mixin configuration does not match the bounded native hunger hook.
+2026-12-09T02:31:15.2137795Z
+2026-12-09T02:31:15.2138019Z ----------------------------------------------------------------------
+2026-12-09T02:31:15.2138522Z Ran 1557 tests in 191.584s
+2026-12-09T02:31:15.2138756Z
+2026-12-09T02:31:15.2138882Z FAILED (errors=3)

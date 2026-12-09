@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.SansBranchMasteryTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:26.010Z" hostname="0b90cb3e02d9" time="0.005">
+  <properties/>
+  <testcase name="postMasterCertificatesPreserveNativeFamilyProgression()" classname="com.huntersandgates.families.sans.SansBranchMasteryTest" time="0.004"/>
+  <testcase name="everyCertificateReferencesRegisteredSansAbilitiesAndUniqueIds()" classname="com.huntersandgates.families.sans.SansBranchMasteryTest" time="0.0"/>
+  <system-out><![CDATA[Sans branch mastery: 127 checks passed
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

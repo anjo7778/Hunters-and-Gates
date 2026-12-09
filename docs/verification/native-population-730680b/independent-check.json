@@ -1,0 +1,4 @@
+{
+  "status": "rejected",
+  "reason": "Native population fresh did not pass: java.lang.IllegalStateException: Actual native StoreBuildingLot at [80, -47] lacks the required complete reachable ground-floor furniture and road access"
+}

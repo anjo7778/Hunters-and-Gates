@@ -1,0 +1,22 @@
+{
+  "source": "873b462c92112775f69389ed7e5d1cd66af5e5b1",
+  "report_and_stop_hash_match": true,
+  "separate_ineligible_receipts": true,
+  "physical_scene_chunks": 0,
+  "physical_observations": 0,
+  "original_checkpoint_copies_verified": true,
+  "ordinary_acceptance_rejections": [
+    {
+      "control": "normal_fresh_acceptance",
+      "rejected": true,
+      "reason": "Missing, linked or unbounded regional evidence: /workspace/scratch/9d34ff152c3f/native-runtime/livestock-cf3f23d/addon/build/city-regional-food-native-regional11-metadata/regional-food-fresh.json"
+    },
+    {
+      "control": "prepared_source_manifest",
+      "rejected": true,
+      "reason": "Metadata-only diagnostics cannot qualify regional acceptance"
+    }
+  ],
+  "checker_test_count": 23,
+  "checker_tests_passed": true
+}

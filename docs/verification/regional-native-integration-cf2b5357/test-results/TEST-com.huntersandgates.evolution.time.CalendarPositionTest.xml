@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.evolution.time.CalendarPositionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:25.617Z" hostname="0b90cb3e02d9" time="0.073">
+  <properties/>
+  <testcase name="nativeFractionMigrationIsExactEvenForSmallestFloat()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.002"/>
+  <testcase name="phaseSpecificHoursDifferFromTheDailyAverage()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.001"/>
+  <testcase name="nativeRateChangesAtTheSameBoundariesAsTheExactCalendar()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.001"/>
+  <testcase name="settingsHaveExplicitFiniteSupportedRanges()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.0"/>
+  <testcase name="fractionAndDateLimitsFailWithoutWrapping()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.0"/>
+  <testcase name="partitioningAcrossAllPhasesProducesTheSamePosition()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.005"/>
+  <testcase name="selectedDurationsAndEveryPhaseBoundaryAreExact()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.0"/>
+  <testcase name="fullCyclesFromAnArbitraryFractionDoNotDrift()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.001"/>
+  <testcase name="midnightOccursInsideNightAndSolarWrapIsSixAm()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.0"/>
+  <testcase name="fractionalProgressSurvivesTickBatchingAndDurationChanges()" classname="com.huntersandgates.evolution.time.CalendarPositionTest" time="0.061"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -10,6 +10,7 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.RoadVehicleRoute;
 import com.huntersandgates.transport.service.NpcVehicleTrips;
+import com.huntersandgates.transport.service.RegionalVehicleCheckpoint;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.service.TransportState.*;
@@ -185,6 +186,14 @@ public final class RoadTrafficServer {
                     preparePublicIncidentRecovery(level,registration.id(),auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT));
                 continue;
             }
+            // A business ticket references finite cargo held by another save
+            // owner. Missing or changed original custody freezes this same
+            // body; it never becomes elapsed travel or an empty delivery.
+            if(trip.actor().kind()==ActorKind.BUSINESS&&(!auto.getPassengers().isEmpty()
+                    ||!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip)
+                    ||!com.huntersandgates.food.NativeRegionalFoodFreight.acceptLoadingHandoff(level,trip,drive.vehicleId))){
+                AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;
+            }
             if (drive.path == null) {
                 // A saved authoritative body may join before its remote road
                 // chunks. Keep that same body halted in the existing view owner.
@@ -282,14 +291,22 @@ public final class RoadTrafficServer {
             }
             var destination = drive.path.sample(drive.path.distance(), 0);
             double remaining = drive.path.distance() - progress;
-            if (remaining <= AutomobilityAdapter.parkingApproach(auto) && auto.position().distanceToSqr(new Vec3(destination.x(), destination.y(), destination.z())) < Math.pow(AutomobilityAdapter.parkingApproach(auto)+2,2)) {
+            double terminalDistance=auto.position().distanceToSqr(new Vec3(destination.x(),destination.y(),destination.z()));
+            boolean approach=remaining<=AutomobilityAdapter.parkingApproach(auto)
+                    &&terminalDistance<Math.pow(AutomobilityAdapter.parkingApproach(auto)+2,2);
+            boolean cargoDock=drive.path.nativeObserved()&&trip.actor().kind()==ActorKind.BUSINESS;
+            // Passenger parking can stop at its ordinary braking envelope.
+            // Cargo custody additionally needs this same body within the
+            // physical berth proof (4m). Slow native inputs close the final
+            // gap before braking inside 3m; no pose or progress is credited.
+            if (approach&&(!cargoDock||terminalDistance<=3*3)) {
                 AutomobilityAdapter.halt(auto);
                 if (drive.path.nativeObserved() && (!pavementAhead(level, drive.path, progress,
                         Math.max(1.25, auto.getBbWidth()/2.0)) || !nativeSupportAtVehicle(level, drive.path, auto))) continue;
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
             }
-            var target = lookAhead(drive.path, progress, auto);
+            var target = cargoDock&&approach?destination:lookAhead(drive.path, progress, auto);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
             if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !clearPath(level, drive.path,
                     new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))) {
@@ -299,7 +316,8 @@ public final class RoadTrafficServer {
             }
             // Stoplights at junctions alternate north/south and east/west, with an all-red clearance phase.
             if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStopActiveVehicle(level, auto, new Vec3(target.x(),target.y(),target.z()), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
-            AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
+            if(cargoDock&&approach)AutomobilityAdapter.approach(auto,new Vec3(target.x(),target.y()+.5,target.z()));
+            else AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
             if (stuck >= 1000 && !player&&!TransportService.nativeRoadService(route)) retire(level, state, auto, trip, cycle);
         }
         if (level.getGameTime() % 20 == 0 && state.options().trafficDensity() > 0) {
@@ -366,6 +384,17 @@ public final class RoadTrafficServer {
         var city = CityLifeService.state(level.getServer());
         var incident = city == null ? null : city.incident(incidentId);
         if (incident == null || incident.nativeResolved() || incident.status() == com.huntersandgates.citylife.CityLifeState.IncidentStatus.CLOSED) {
+            if(auto.getPersistentData().contains(RegionalVehicleCheckpoint.KEY)){
+                // A native save can precede the first Society checkpoint. An
+                // orphan marker may be cleared only when both original owners
+                // prove that no recovery/checkpoint ever retained it.
+                RegionalVehicleCheckpoint.Marker marker;
+                try{marker=RegionalVehicleCheckpoint.marker(AutomobilityAdapter.capture(auto)).orElse(null);}
+                catch(RuntimeException unavailable){return false;}
+                if(marker==null||incident!=null
+                        ||!com.huntersandgates.food.NativeRegionalFoodFreight.mayClearUnrecordedRecoveryCheckpoint(level,registration.id(),marker))return false;
+                auto.getPersistentData().remove(RegionalVehicleCheckpoint.KEY);
+            }
             auto.getPersistentData().remove(com.huntersandgates.citylife.CityDisasterService.ACCIDENT);
             auto.getPersistentData().remove(com.huntersandgates.citylife.CityDisasterService.ACCIDENT_TICK); return false;
         }
@@ -373,7 +402,15 @@ public final class RoadTrafficServer {
                 ||!incident.source().equals("native-vehicle:"+vehicleId))return false;
         AutomobilityAdapter.halt(auto);
         if(Math.abs(auto.getHSpeed())>.02||auto.getDeltaMovement().horizontalDistanceSqr()>.0004)return false;
-        if(registration.status()==VehicleStatus.PARKED&&registration.trip()==null&&state.passengers(vehicleId).isEmpty())return auto.getPassengers().isEmpty();
+        if(registration.status()==VehicleStatus.PARKED&&registration.trip()==null&&state.passengers(vehicleId).isEmpty()){
+            if(!auto.getPassengers().isEmpty())return false;
+            if(auto.getPersistentData().contains(RegionalVehicleCheckpoint.KEY)){
+                var saved=com.huntersandgates.food.NativeRegionalFoodFreight.recoveryBodyCheckpoint(
+                        level,vehicleId,registration.entityId(),auto.getPersistentData().getLong(GENERATION)).orElse(null);
+                return saved!=null&&NativeRegionalVehicleCheckpoint.detachCancelled(level,auto,registration,saved);
+            }
+            return true;
+        }
         List<Trip> tickets = state.passengers(registration.id());
         List<Entity> occupants = List.copyOf(auto.getPassengers());
         Trip staffed=tickets.size()==1&&tickets.getFirst().clinician()!=null?tickets.getFirst():null;
@@ -523,9 +560,15 @@ public final class RoadTrafficServer {
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
         if (path == null || !state.available(route) || path.nativeObserved()
                 && (path.nativeHalfWidth() < 3 || path.distance() < 8)) return null;
-        if(TransportService.nativeRoadService(route)&&(trip.actor().kind()!=ActorKind.PLAYER
-                ||trip.purpose()!=Purpose.PERSONAL&&trip.purpose()!=Purpose.FREIGHT
-                ||trip.purpose()==Purpose.FREIGHT&&!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip)))return null;
+        boolean nativeService=TransportService.nativeRoadService(route);
+        if(trip.actor().kind()==ActorKind.BUSINESS&&!nativeService)return null;
+        if(nativeService){
+            boolean personal=trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.PERSONAL;
+            boolean freight=(trip.actor().kind()==ActorKind.PLAYER||trip.actor().kind()==ActorKind.BUSINESS)
+                    &&trip.purpose()==Purpose.FREIGHT
+                    &&com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip);
+            if(!personal&&!freight)return null;
+        }
         double startProgress = Math.min(path.distance() - 1,
                 trip.elapsed() * (double) path.distance() / Math.max(1, route.duration()));
         // A snapshot ends at the measured entrance cross-section. Keep the
@@ -578,6 +621,9 @@ public final class RoadTrafficServer {
         auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, vehicleId);
         auto.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG, trip.id());
         auto.getPersistentData().putDouble(PROGRESS, start.distance()); auto.getPersistentData().putLong(GENERATION, generation);
+        // A genuinely new original journey/generation cannot inherit a prior
+        // incident's marker. Never clear it within an existing generation.
+        auto.getPersistentData().remove(RegionalVehicleCheckpoint.KEY);
         auto.getPersistentData().putLong(BOARD_UNTIL,level.getGameTime()+(route.mode()==Mode.BUS?80:0));
         auto.setCustomName(Component.literal(trip.purpose()==Purpose.EMERGENCY&&route.mode()==Mode.TAXI?"Medical ambulance":route.mode() == Mode.BUS ? "City shuttle" : route.mode() == Mode.FREIGHT_ROAD ? "Delivery vehicle" : "City taxi"));
         long cycle = TransportService.clock(level.getServer());
@@ -589,7 +635,14 @@ public final class RoadTrafficServer {
         Drive admitted=new Drive(trip.id(),vehicleId,path,auto);
         admitted.nativeBody.observeRegistration(level);
         ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(),admitted);
-        SocietyServices.changed(level.getServer()); return auto;
+        SocietyServices.changed(level.getServer());
+        // A booked ticket may publish its empty original carrier, but cargo
+        // leaves the employee only after the native bridge proves this real
+        // berth/body and saves the handoff. A failed barrier keeps it halted.
+        if(trip.actor().kind()==ActorKind.BUSINESS
+                &&!com.huntersandgates.food.NativeRegionalFoodFreight.acceptLoadingHandoff(level,state.trip(trip.id()),vehicleId))
+            AutomobilityAdapter.halt(auto);
+        return auto;
     }
 
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
@@ -625,10 +678,16 @@ public final class RoadTrafficServer {
                 &&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p&&p.isAlive()&&!p.isRemoved()
                 &&!p.isSpectator()&&trip.actor().id().equals(p.getUUID())))return;
         boolean nativeService=TransportService.nativeRoadService(route);
+        if(trip.actor().kind()==ActorKind.BUSINESS&&(!nativeService||!auto.getPassengers().isEmpty()
+                ||!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip)))return;
         if(nativeService&&(!NativeParkingAccess.ready(level,facility)
                 ||trip.purpose()==Purpose.PERSONAL&&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p&&p.isAlive()&&!p.isRemoved()&&trip.actor().id().equals(p.getUUID()))))return;
         var actualPassenger=auto.getPassengers().stream().filter(e->e.getUUID().equals(trip.actor().id())).findFirst().orElse(null);
-        Vec3 exit=nativeService?NativeParkingAccess.localExit(level,facility,auto,actualPassenger,new java.util.ArrayList<>()):Vec3.atBottomCenterOf(facility.entrance());
+        // Cargo-only business service has no passenger to dismount. Its
+        // already present receiving employee may occupy the service connector;
+        // the exact physical handoff below replaces an unused free-seat exit.
+        Vec3 exit=nativeService?(trip.actor().kind()==ActorKind.BUSINESS?facility.servicePosition():
+                NativeParkingAccess.localExit(level,facility,auto,actualPassenger,new java.util.ArrayList<>())):Vec3.atBottomCenterOf(facility.entrance());
         if(exit==null||!level.hasChunkAt(BlockPos.containing(exit))||!nativeService&&!level.noCollision(new net.minecraft.world.phys.AABB(exit,exit.add(.6,1.8,.6)))||!state.canArriveTogether(vehicleId,cycle))return;
         Villager crew=null;Vec3 crewExit=null;
         if(trip.clinician()!=null){
@@ -641,6 +700,11 @@ public final class RoadTrafficServer {
         }
         List<Trip> tickets=state.passengers(vehicleId);Vehicle arriving=state.vehicle(vehicleId);
         boolean owned=NpcVehicleTrips.isReserved(state,trip,arriving);
+        // Preserve the actual loaded carrier at the reached berth until the
+        // original reserved receiver is physically present and Food has saved
+        // that exact handoff. Transport arrival/body retirement follows it.
+        if(trip.actor().kind()==ActorKind.BUSINESS
+                &&!com.huntersandgates.food.NativeRegionalFoodFreight.acceptArrivalHandoff(level,trip,vehicleId))return;
         if(owned)state.captureVehicle(vehicleId,AutomobilityAdapter.captureParked(auto).toString(),arriving.odometer(),arriving.condition(),arriving.status());
         for(Trip ticket:tickets)if(!state.arrivePhysical(ticket.id(),vehicleId,cycle))throw new IllegalStateException("Preflighted shared arrival changed on the server thread");
         if(crew!=null){
@@ -695,6 +759,7 @@ public final class RoadTrafficServer {
                     garage.facing().toYRot(), false) : AutomobilityAdapter.restore(player.serverLevel(), v.entityId(), TagParser.parseTag(v.nativeData()), position);
             long generation = v.nativeData().isEmpty() ? 1 : Math.addExact(TagParser.parseTag(v.nativeData()).getCompound("NeoForgeData").getLong(GENERATION),1);
             auto.getPersistentData().putLong(GENERATION,generation);
+            auto.getPersistentData().remove(RegionalVehicleCheckpoint.KEY);
             auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, id);
             auto.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
             state.captureVehicle(id, AutomobilityAdapter.capture(auto).toString(), v.odometer(), v.condition(), VehicleStatus.PARKED);
@@ -737,6 +802,9 @@ public final class RoadTrafficServer {
     }
 
     public static boolean joined(ServerLevel level, Entity entity) {
+        return joined(level,entity,false);
+    }
+    public static boolean joined(ServerLevel level, Entity entity,boolean loadedFromDisk) {
         if (!(entity instanceof AutomobileEntity auto) || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return true;
         var state = TransportService.state(level.getServer()); if (state == null) return false;
         UUID id = auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG);
@@ -757,6 +825,15 @@ public final class RoadTrafficServer {
         if (v == null || !v.entityId().equals(auto.getUUID()) || v.status() == VehicleStatus.STORED
                 || v.status() == VehicleStatus.WRECKED || v.status() == VehicleStatus.RECOVERING
                 ||!savedGeneration(v,auto.getPersistentData().getLong(GENERATION))) return false;
+        if(loadedFromDisk){
+            CompoundTag snapshot;
+            try{snapshot=TagParser.parseTag(v.nativeData());}catch(Exception invalid){return false;}
+            if(RegionalVehicleCheckpoint.marked(snapshot)){
+                var original=com.huntersandgates.food.NativeRegionalFoodFreight.recoveryBodyCheckpoint(
+                        level,v.id(),v.entityId(),auto.getPersistentData().getLong(GENERATION)).orElse(null);
+                if(original==null||!NativeRegionalVehicleCheckpoint.reconcile(level,auto,v,original))return false;
+            }
+        }
         List<Trip> passengers=state.passengers(v.id());
         if (!passengers.isEmpty()) {
             Trip trip = v.trip()==null?passengers.getFirst():state.trip(v.trip()); Route route = trip == null ? null : state.route(trip.currentRoute());
@@ -778,6 +855,24 @@ public final class RoadTrafficServer {
                 || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return;
         var state = TransportService.state(level.getServer()); Vehicle v = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
         var owners=ACTIVE.get(level);Drive drive=owners==null?null:owners.get(auto.getUUID());
+        // A pending regional pickup owns its complete snapshot and paid job.
+        // A cancelled regional snapshot can also be ahead of its body's old
+        // trip tag while the final primary save is retried. Visibility/unload
+        // must not overwrite either original record with that older body view.
+        // Require actual original registration, including HIDDEN sections;
+        // an unregistered same-UUID lookalike supplies no lifecycle evidence.
+        // Actual destruction still follows the original wreck path: native
+        // chest removal may already have dropped its contents into the world.
+        if(v!=null&&v.entityId().equals(auto.getUUID())
+                &&(auto.getRemovalReason()==null||!auto.getRemovalReason().shouldDestroy())
+                &&savedGeneration(v,auto.getPersistentData().getLong(GENERATION))
+                &&(level.getEntity(auto.getUUID())==auto||NativeEntityRegistration.contains(level,auto))
+                &&(com.huntersandgates.food.NativeRegionalFoodFreight.retainsRecoverySnapshot(level,v)
+                    ||NativeRegionalVehicleCheckpoint.retainsDetachedSnapshot(auto,v))){
+            AutomobilityAdapter.halt(auto);
+            if(drive!=null&&drive.nativeBody.body==auto)owners.remove(auto.getUUID(),drive);
+            return;
+        }
         if(drive!=null){
             if(drive.nativeBody.body!=auto)return;
             if(!drive.nativeBody.matches(level,drive.vehicleId,v)){owners.remove(auto.getUUID(),drive);return;}

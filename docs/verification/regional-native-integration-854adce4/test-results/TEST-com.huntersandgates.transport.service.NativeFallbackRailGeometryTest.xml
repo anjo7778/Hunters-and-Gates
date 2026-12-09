@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.NativeFallbackRailGeometryTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:30.936Z" hostname="0b90cb3e02d9" time="0.019">
+  <properties/>
+  <testcase name="repeatedImmutableGeometryCallsTheNativeConstructorOncePerPathData()" classname="com.huntersandgates.transport.service.NativeFallbackRailGeometryTest" time="0.006"/>
+  <testcase name="everyConstructorInputInvalidatesAndOnlyOneGeometryIsRetained()" classname="com.huntersandgates.transport.service.NativeFallbackRailGeometryTest" time="0.007"/>
+  <testcase name="ordinaryConstructorsRemainUncachedOutsideTheExactFallbackScope()" classname="com.huntersandgates.transport.service.NativeFallbackRailGeometryTest" time="0.0"/>
+  <testcase name="signedZeroStaysDistinctAndEveryNonfiniteInputKeepsNativeConstruction()" classname="com.huntersandgates.transport.service.NativeFallbackRailGeometryTest" time="0.005"/>
+  <testcase name="originalExceptionsAndAbsentResultsAreNotCachedAndScopeAlwaysCloses()" classname="com.huntersandgates.transport.service.NativeFallbackRailGeometryTest" time="0.001"/>
+  <testcase name="nestedFallbackConstructionRestoresTheOriginalOwnerEvenOnFailure()" classname="com.huntersandgates.transport.service.NativeFallbackRailGeometryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

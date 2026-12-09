@@ -1,0 +1,143 @@
+{
+  "scope": "read_only_saved_palette_diagnostic; not_native_admission_or_gameplay_evidence",
+  "source": "730680b2081f491c3bf41b07f6e06723f907e642",
+  "original_result": "failed",
+  "original_failure": "java.lang.IllegalStateException: Actual native StoreBuildingLot at [80, -47] lacks the required complete reachable ground-floor furniture and road access",
+  "report_sha256": "a537417cbba6835395e1916d15e67ca349d89445b61dc0929912916408a7cfc9",
+  "home_chunk": [
+    76,
+    -51
+  ],
+  "home_door": [
+    1230,
+    65,
+    -811
+  ],
+  "declared_rectangle": [
+    71,
+    -54,
+    83,
+    -44
+  ],
+  "declared_chunks": 143,
+  "door_distance_limit_squared": 9216,
+  "eligible_original_store_count": 5,
+  "candidates": [
+    {
+      "chunk": [
+        80,
+        -47
+      ],
+      "minimum_metadata_distance_squared": 4802,
+      "scanned_y": [
+        65,
+        72
+      ],
+      "scanned_cells": 2048,
+      "saved_door_states": []
+    },
+    {
+      "chunk": [
+        80,
+        -46
+      ],
+      "minimum_metadata_distance_squared": 6626,
+      "scanned_y": [
+        65,
+        72
+      ],
+      "scanned_cells": 2048,
+      "saved_door_states": [
+        {
+          "position": [
+            1281,
+            66,
+            -727
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          },
+          "home_distance_squared": 9658,
+          "within_96_blocks": false
+        }
+      ]
+    },
+    {
+      "chunk": [
+        81,
+        -47
+      ],
+      "minimum_metadata_distance_squared": 6626,
+      "scanned_y": [
+        65,
+        72
+      ],
+      "scanned_cells": 2048,
+      "saved_door_states": []
+    },
+    {
+      "chunk": [
+        81,
+        -46
+      ],
+      "minimum_metadata_distance_squared": 8450,
+      "scanned_y": [
+        65,
+        72
+      ],
+      "scanned_cells": 2048,
+      "saved_door_states": []
+    },
+    {
+      "chunk": [
+        80,
+        -45
+      ],
+      "minimum_metadata_distance_squared": 8962,
+      "scanned_y": [
+        65,
+        72
+      ],
+      "scanned_cells": 2048,
+      "saved_door_states": [
+        {
+          "position": [
+            1281,
+            66,
+            -711
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          },
+          "home_distance_squared": 12602,
+          "within_96_blocks": false
+        }
+      ]
+    }
+  ],
+  "candidate_with_door_within_radius": false,
+  "original_chunk_nbt_sha256": {
+    "80,-46": "ea5326a1e3e0cacb0c8e95be316842a82215ca617196cbc003cdbe77d016d9d0",
+    "80,-45": "e669ff9946e72bd7084e98f8c15d61d78c1e0bbccf49d255c3f46b9427a52aa6",
+    "80,-47": "a99c520b37b42849e46bd46e1c6f9f4d281aef9380c5a3bf415878a282ad37c3",
+    "81,-46": "7244b1a8537741bbb2c2c9e70a9722b35d58c1cc0da7dd8d4b8d5ffb1eccff63",
+    "81,-47": "ba1172aa71cc4a11de8567feadac8ecc6a3be1fc3d656260eadb5c7c06a1119a"
+  },
+  "original_region_sha256": {
+    "region/r.2.-2.mca": "5d0407ad4375342ab6abe77ef893fa4fdf8f54325094778cf02ae5cc124babaf"
+  }
+}

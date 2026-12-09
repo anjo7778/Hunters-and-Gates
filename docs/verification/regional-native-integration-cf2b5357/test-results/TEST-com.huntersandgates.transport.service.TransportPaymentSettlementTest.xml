@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.TransportPaymentSettlementTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:41.622Z" hostname="0b90cb3e02d9" time="0.02">
+  <properties/>
+  <testcase name="lastTwoRevisionsCanRetainThenClaimOneExactRefund()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="existingRefundIsPreservedWhenASecondKnownRefusalAddsFundedValue()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="exhaustedRevisionCannotBookOrCancelMoneyBeforePersistence()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.0"/>
+  <testcase name="debitExceptionNeverTriggersRecipientOrAutomaticCompensation()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="pendingRefundSurvivesOriginalNativeCodecAndDiskReopen(Path)" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.004"/>
+  <testcase name="rejectedDebitNeverCreatesUnfundedRefundOrCallsRecipient()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="recipientRefusalRetainsFundedRefundAndMarksItsOriginalOwnerBeforeRetry()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="lastTwoRevisionsCanRetainAndClaimWithoutCreditingTwice()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.0"/>
+  <testcase name="successfulWholePriceTransferConservesFundsForEveryActorKind()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="failedDebitCannotCreateUnfundedClaimOrContactRecipient()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="fullRefundAccountInventoryRejectsNewPayerBeforeDebit()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.002"/>
+  <testcase name="refundCapacityAndRevisionBudgetAreCheckedBeforeDebiting()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="recipientExceptionAfterMutationIsNeverTreatedAsAnUnchangedRefusal()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="ownerNotificationFailureLeavesFundedClaimAndPropagates()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="successfulTransferHasNoRefundAndDoesNotMintMoney()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="refundBoundsAndRevisionHeadroomAreRequiredBeforeDebit()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <testcase name="recipientRejectionRetainsEveryDebitedUnitUntilOneExactRefundClaim()" classname="com.huntersandgates.transport.service.TransportPaymentSettlementTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

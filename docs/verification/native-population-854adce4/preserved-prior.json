@@ -1,0 +1,20 @@
+{
+  "source": "854adce44bc3e0972a466435549ed466aa014413",
+  "clean": true,
+  "preserved_previous_reports": {
+    "native-population-02-retry": {
+      "population-fresh-stopped.json": "078059d2c57dd3015f0fa3229cb341e3eaaf7c5be609d0b1fe99c7ab5891ed8a",
+      "population-fresh.json": "29e79e1bb617e665ca7a8f49bef3c00de685220b43788db3fb6a549e036fc0ea",
+      "population-progress.json": "425c877524a8d591c544b2ceb0a9ebd5dad215bbe55cd08d353d7cda0095e628",
+      "population-source.json": "3857a579e90bccfcffa27cf8396447196b8d3ea464198b1a66ebb9a88101288d"
+    },
+    "native-population-03": {
+      "population-progress.json": "cec3bd5459f1a8730cd5b7ca9aeadd22c2a5e47b9681c6756f377c7772ff3097",
+      "population-source.json": "051fcaa1f53e7322d6fd4cbd8cc791575f05f8474314dc4257b3083605b9484c"
+    }
+  },
+  "preserved_worlds": [
+    "city-population-native-native-population-02-retry/world",
+    "city-population-native-native-population-03/world"
+  ]
+}

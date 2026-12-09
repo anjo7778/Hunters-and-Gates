@@ -1,0 +1,500 @@
+{
+  "world_region_sha256": "ae755703e3800bf85b5848cf08d7652f2d9ebd87ecdd91d5bbb76797b99268fd",
+  "lots": [
+    {
+      "parking_chunk": [
+        166,
+        -31
+      ],
+      "scope": "Saved known full-block marking/pavement candidates only; no native material/connector approval. Actual support shown, not silently qualified.",
+      "saved_matching_material_counts": {
+        "minecraft:white_concrete": 56,
+        "minecraft:cyan_terracotta": 156,
+        "minecraft:yellow_concrete": 12
+      },
+      "clear_candidate_count": 182,
+      "within_24_count": 15,
+      "within_24": [
+        {
+          "service": [
+            2656,
+            75,
+            -495
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 411
+        },
+        {
+          "service": [
+            2656,
+            75,
+            -494
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 434
+        },
+        {
+          "service": [
+            2657,
+            77,
+            -495
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:black_concrete",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 446
+        },
+        {
+          "service": [
+            2656,
+            75,
+            -493
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 459
+        },
+        {
+          "service": [
+            2658,
+            77,
+            -495
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:black_concrete",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 483
+        },
+        {
+          "service": [
+            2656,
+            75,
+            -492
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 486
+        },
+        {
+          "service": [
+            2656,
+            75,
+            -491
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 515
+        },
+        {
+          "service": [
+            2657,
+            77,
+            -492
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:black_concrete",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 521
+        },
+        {
+          "service": [
+            2659,
+            75,
+            -495
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 522
+        },
+        {
+          "service": [
+            2659,
+            75,
+            -494
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 545
+        },
+        {
+          "service": [
+            2656,
+            75,
+            -490
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 546
+        },
+        {
+          "service": [
+            2657,
+            75,
+            -491
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 550
+        },
+        {
+          "service": [
+            2658,
+            77,
+            -492
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:black_concrete",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 558
+        },
+        {
+          "service": [
+            2660,
+            75,
+            -495
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 563
+        },
+        {
+          "service": [
+            2659,
+            75,
+            -493
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 570
+        }
+      ],
+      "closest_clear": [
+        {
+          "service": [
+            2656,
+            75,
+            -495
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 411
+        },
+        {
+          "service": [
+            2656,
+            75,
+            -494
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 434
+        },
+        {
+          "service": [
+            2657,
+            77,
+            -495
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:black_concrete",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 446
+        },
+        {
+          "service": [
+            2656,
+            75,
+            -493
+          ],
+          "floor": "minecraft:white_concrete",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2639,
+            76,
+            -506
+          ],
+          "distance_squared": 459
+        }
+      ]
+    },
+    {
+      "parking_chunk": [
+        161,
+        -32
+      ],
+      "scope": "Saved known full-block marking/pavement candidates only; no native material/connector approval. Actual support shown, not silently qualified.",
+      "saved_matching_material_counts": {
+        "minecraft:cyan_terracotta": 178,
+        "minecraft:yellow_concrete": 16,
+        "minecraft:white_concrete": 30
+      },
+      "clear_candidate_count": 186,
+      "within_24_count": 0,
+      "within_24": [],
+      "closest_clear": [
+        {
+          "service": [
+            2590,
+            75,
+            -512
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2614,
+            76,
+            -512
+          ],
+          "distance_squared": 577
+        },
+        {
+          "service": [
+            2590,
+            75,
+            -507
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2614,
+            76,
+            -512
+          ],
+          "distance_squared": 602
+        },
+        {
+          "service": [
+            2590,
+            75,
+            -506
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2614,
+            76,
+            -512
+          ],
+          "distance_squared": 613
+        },
+        {
+          "service": [
+            2589,
+            75,
+            -512
+          ],
+          "floor": "minecraft:cyan_terracotta",
+          "support": "minecraft:dirt",
+          "headroom": [
+            "minecraft:air",
+            "minecraft:air"
+          ],
+          "clear": true,
+          "closest_observed_door": [
+            2614,
+            76,
+            -512
+          ],
+          "distance_squared": 626
+        }
+      ]
+    }
+  ]
+}

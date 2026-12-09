@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.economy.CitySupplyAdmissionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:26.639Z" hostname="0b90cb3e02d9" time="0.086">
+  <properties/>
+  <testcase name="readOnlyQuoteAndPartialBatchUseOnlyExistingGoodsAndDriver()" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.007"/>
+  <testcase name="neitherUnsavedEnrollmentNorUnsavedFinalAcknowledgementAdmitsNextShipment()" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.005"/>
+  <testcase name="invoiceCapCannotBypassFundingOrCheckpointBarriers()" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.006"/>
+  <testcase name="[1] BREAD" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.012"/>
+  <testcase name="[2] APPLE" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.011"/>
+  <testcase name="[3] BAKED_POTATO" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.01"/>
+  <testcase name="[4] COOKED_BEEF" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.008"/>
+  <testcase name="defaultAppleMetadataDoesNotNormalizeAnExistingSavedCatalog()" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.003"/>
+  <testcase name="invoiceCapLeavesQuotedFareAvailableAndSelectsAFundedPartialBatch()" classname="com.huntersandgates.food.economy.CitySupplyAdmissionTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

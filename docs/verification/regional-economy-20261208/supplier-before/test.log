@@ -1,0 +1,102 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+Failures (6):
+  JUnit Jupiter:FoodSupplierSelectionTest:equalDistanceUsesSupplierIdentityAcrossRegistrationOrderAndReload(boolean):[1] false
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodSupplierSelectionTest', methodName = 'equalDistanceUsesSupplierIdentityAcrossRegistrationOrderAndReload', methodParameterTypes = 'boolean']
+    => org.opentest4j.AssertionFailedError: expected: <a-supplier> but was: <z-supplier>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+       com.huntersandgates.food.economy.FoodSupplierSelectionTest.equalDistanceUsesSupplierIdentityAcrossRegistrationOrderAndReload(FoodSupplierSelectionTest.java:101)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+       java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+       [...]
+  JUnit Jupiter:FoodSupplierSelectionTest:physicallyUnavailableNearerDriverFallsBackToOriginalEligibleDriver()
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodSupplierSelectionTest', methodName = 'physicallyUnavailableNearerDriverFallsBackToOriginalEligibleDriver', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <farther> but was: <nearer>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+       com.huntersandgates.food.economy.FoodSupplierSelectionTest.physicallyUnavailableNearerDriverFallsBackToOriginalEligibleDriver(FoodSupplierSelectionTest.java:125)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:FoodSupplierSelectionTest:nearestSupplierWinsRegardlessOfRegistrationOrder(boolean):[1] false
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodSupplierSelectionTest', methodName = 'nearestSupplierWinsRegardlessOfRegistrationOrder', methodParameterTypes = 'boolean']
+    => org.opentest4j.AssertionFailedError: expected: <z-nearer> but was: <a-farther>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+       com.huntersandgates.food.economy.FoodSupplierSelectionTest.nearestSupplierWinsRegardlessOfRegistrationOrder(FoodSupplierSelectionTest.java:86)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+       java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+       [...]
+  JUnit Jupiter:FoodSupplierSelectionTest:blockedNearerPremisesFallsBackWithoutReservingItsStock()
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodSupplierSelectionTest', methodName = 'blockedNearerPremisesFallsBackWithoutReservingItsStock', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <farther> but was: <nearer>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+       com.huntersandgates.food.economy.FoodSupplierSelectionTest.blockedNearerPremisesFallsBackWithoutReservingItsStock(FoodSupplierSelectionTest.java:112)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:FoodSupplierSelectionTest:noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(boolean):[1] false
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodSupplierSelectionTest', methodName = 'noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged', methodParameterTypes = 'boolean']
+    => org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+       com.huntersandgates.food.economy.FoodSupplierSelectionTest.noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(FoodSupplierSelectionTest.java:142)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+       java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+       [...]
+  JUnit Jupiter:FoodSupplierSelectionTest:noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(boolean):[2] true
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodSupplierSelectionTest', methodName = 'noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged', methodParameterTypes = 'boolean']
+    => org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+       com.huntersandgates.food.economy.FoodSupplierSelectionTest.noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(FoodSupplierSelectionTest.java:142)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+       java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+       [...]
+
+Test run finished after 2616 ms
+[        13 containers found      ]
+[         0 containers skipped    ]
+[        13 containers started    ]
+[         0 containers aborted    ]
+[        13 containers successful ]
+[         0 containers failed     ]
+[        64 tests found           ]
+[         0 tests skipped         ]
+[        64 tests started         ]
+[         0 tests aborted         ]
+[        58 tests successful      ]
+[         6 tests failed          ]
+

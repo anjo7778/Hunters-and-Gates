@@ -32,6 +32,27 @@ final class CitySupplyAdmissionTest {
         return CitySupplyAdmission.reserveNext(f.food,savedFood,f.city,savedCity,STORE,SOURCE,DOOR,true,DRIVER::equals);
     }
 
+    @Test void invoiceCapLeavesQuotedFareAvailableAndSelectsAFundedPartialBatch(){
+        var f=fixture(BREAD,8);long cash=f.city.business(STORE).cash();
+        assertTrue(f.city.spendBusiness(CityLifeState.businessAccount(STORE),cash-15));
+        long fare=4,budget=f.city.business(STORE).cash()-fare;
+        String before=CityLifeCodec.encode(f.city);
+        var manifest=CitySupplyAdmission.reserveNext(f.food,copy(f.food),f.city,copy(f.city),STORE,SOURCE,DOOR,true,DRIVER::equals,budget);
+        assertNotNull(manifest);assertEquals(2,manifest.quantity());assertEquals(8,manifest.payment());
+        assertTrue(manifest.payment()+fare<=f.city.business(STORE).cash());
+        assertEquals(6,f.food.business(SOURCE).stock().get(BREAD));
+        assertEquals(before,CityLifeCodec.encode(f.city),"Admission does not spend or create a second invoice escrow");
+    }
+
+    @Test void invoiceCapCannotBypassFundingOrCheckpointBarriers(){
+        var f=fixture();var before=f.food.toJson();String cityBefore=CityLifeCodec.encode(f.city);
+        for(long budget:new long[]{-1,0,3,CityLifeState.MAX_MONEY+1})
+            assertNull(CitySupplyAdmission.reserveNext(f.food,copy(f.food),f.city,copy(f.city),STORE,SOURCE,DOOR,true,DRIVER::equals,budget));
+        assertNull(CitySupplyAdmission.reserveNext(f.food,null,f.city,copy(f.city),STORE,SOURCE,DOOR,true,DRIVER::equals,20));
+        assertNull(CitySupplyAdmission.reserveNext(f.food,copy(f.food),f.city,copy(f.city),STORE,SOURCE,DOOR,false,DRIVER::equals,20));
+        assertEquals(before,f.food.toJson());assertEquals(cityBefore,CityLifeCodec.encode(f.city));
+    }
+
     @ParameterizedTest
     @EnumSource(value=CityLifeState.Good.class,names={"BREAD","APPLE","BAKED_POTATO","COOKED_BEEF"})
     void everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(CityLifeState.Good good){

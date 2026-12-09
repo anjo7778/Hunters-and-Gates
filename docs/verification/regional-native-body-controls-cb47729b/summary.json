@@ -1,0 +1,13 @@
+{
+  "source_revision": "cb47729bdef77cef3e9dde60d8e9e24e88f5f0cb",
+  "head_after": "cb47729bdef77cef3e9dde60d8e9e24e88f5f0cb",
+  "exit_code": 0,
+  "elapsed_seconds": 62.039,
+  "shutdown_diagnostic_interruption": false,
+  "case_count": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "qualified": true,
+  "log_sha256": "f2277f59e4b626099b597b06bcd65609b3828c3d18048e66563e0267479462f5"
+}

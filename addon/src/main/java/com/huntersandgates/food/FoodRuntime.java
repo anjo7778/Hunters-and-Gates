@@ -6,6 +6,7 @@ import com.huntersandgates.food.compat.NativeFoodCatalog;
 import com.huntersandgates.food.compat.NativeCropCatalog;
 import com.huntersandgates.food.compat.NativeKitchenEquipment;
 import com.huntersandgates.food.compat.NativeRiceFarm;
+import com.huntersandgates.food.compat.NativeBambooProduction;
 import com.huntersandgates.food.compat.NativeKoreanPresser;
 import com.huntersandgates.food.compat.CoffeeCropProduction;
 import com.huntersandgates.food.economy.FoodCatalog;
@@ -41,10 +42,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -105,7 +109,11 @@ public final class FoodRuntime {
     @SubscribeEvent public static void stop(ServerStoppedEvent event){
         if(ACTIVE.containsKey(event.getServer()))FoodCollectionTeams.clear(ACTIVE.get(event.getServer()));
         ACTIVE.remove(event.getServer());ACTOR_CURSOR.remove(event.getServer());CROPS.remove(event.getServer());LEASES.clear();
-        if(ModList.get().isLoaded("hunter_society"))NativeCitySupplyScheduler.clear(event.getServer());
+        if(ModList.get().isLoaded("hunter_society")){
+            NativeCitySupplyScheduler.clear(event.getServer());
+            // The road adapter must not link its native vehicle types in a food-only runtime.
+            if(ModList.get().isLoaded("automobility"))NativeRegionalFoodFreight.clear(event.getServer());
+        }
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         var server=event.getServer();if(!enabled(server))return;
@@ -123,6 +131,8 @@ public final class FoodRuntime {
         saved.setDirty();
         if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled())
             NativeCitySupplyScheduler.advance(server,saved,now);
+        if(ModList.get().isLoaded("hunter_society")&&ModList.get().isLoaded("automobility"))
+            NativeRegionalFoodFreight.advance(server,saved,now);
         LEASES.entrySet().removeIf(entry->entry.getValue().expires()<now);
     }
     @SubscribeEvent public static void hunger(PlayerTickEvent.Pre event){
@@ -138,18 +148,23 @@ public final class FoodRuntime {
     private static void buildPending(MinecraftServer server,FoodSavedData saved){
         for(var district:saved.districts){
             if(district.commissioned)continue;var level=level(server,district.dimension);if(level==null)return;
+            if(district.nextBlock==district.plan().placements().size()&&level.getGameTime()%20!=0)return;
             var progress=FoodDistrictBuilder.placeStep(level,district.plan(),district.nextBlock,256);
             district.nextBlock=progress.nextBlock();saved.notice=progress.pausedReason();
             if(progress.changedBlocks()>0)saved.setDirty();
             if(progress.complete()){
+                var approval=FoodDistrictBuilder.commissioningReady(level,district.plan());
+                if(!approval.allowed()){saved.notice=approval.reason();saved.setDirty();return;}
                 saved.economy.bootstrap(district.id,position(level,district.origin.above()));
                 for(var site:district.plan().sites()){
                     saved.economy.relocateBusiness(site.id(),position(level,site.counter()));
                     var business=saved.economy.business(site.id());
                     for(var employee:business.workers())saved.economy.setCitizenPosition(employee.id(),position(level,site.entrance()));
-                    if(business.population()>0){
-                        FoodProductionSites.synchronizePopulation(level,site,business.population(),true);
-                        saved.livestockFounded.add(site.id());
+                    if(business.population()>0&&!saved.livestockFounded.contains(site.id())){
+                        if(!FoodLivestockCustody.found(level,saved,site)){
+                            saved.notice="Food district is waiting for original livestock custody and loaded entity sections.";
+                            saved.setDirty();return;
+                        }
                     }
                     plantFounders(server,saved,level,site);
                     NativeKitchenEquipment.commission(level,site);
@@ -164,6 +179,7 @@ public final class FoodRuntime {
         try{
             var candidate=FoodEconomy.fromJson(saved.economy.toJson());
             NativeFoodCatalog.apply(server.overworld(),candidate);
+            NativeBambooProduction.apply(candidate);
             NativeRiceFarm.apply(server.overworld(),candidate);
             var sources=new java.util.LinkedHashMap<String,NativeCropCatalog.CropSource>();
             NativeCropCatalog.apply(server.overworld(),candidate).forEach(source->sources.put(source.recipeId(),source));
@@ -193,14 +209,21 @@ public final class FoodRuntime {
             if(!saved.economy.importStock(site.id(),source.seedId(),8)){level.removeBlock(plot,false);continue;}
             assigned.put(plot.asLong(),source.recipeId());
         }
+        assigned.putAll(NativeBambooProduction.commission(level,site,saved.economy));
         saved.cropAssignments.put(site.id(),assigned);saved.setDirty();
     }
     private static void observeAnimals(MinecraftServer server,FoodSavedData saved){
         for(var business:saved.economy.businesses()){
             if(business.kind()!=FoodEconomy.BusinessKind.LIVESTOCK&&business.kind()!=FoodEconomy.BusinessKind.FISHERY)continue;
             var s=site(saved,business.id());var level=level(server,business.position().dimension());
-            if(s!=null&&level!=null&&FoodDistrictBuilder.ready(level,s)&&saved.livestockFounded.contains(s.id()))
-                saved.economy.observePopulation(s.id(),FoodProductionSites.population(level,s));
+            // An unmigrated legacy herd has no qualified identity census.
+            // Missing authority is not an observation that its animals died.
+            if(s!=null&&level!=null&&saved.healthy()&&saved.hasLivestockRoster(s.id())
+                    &&FoodDistrictBuilder.ready(level,s)&&saved.livestockFounded.contains(s.id())
+                    &&FoodLivestockCustody.canObserve(level,saved,s)){
+                int observed=FoodProductionSites.population(level,saved,s);
+                if(observed>=0)saved.economy.observePopulation(s.id(),observed);
+            }
         }
     }
     public static String commission(ServerPlayer player,String district){
@@ -369,6 +392,11 @@ public final class FoodRuntime {
                 return beds.size()>=2&&s!=null&&level!=null&&NativeRiceFarm.plants().isPresent()
                         &&(!anyLoaded(level,s)||NativeRiceFarm.harvest(level,beds,recipe));
             }
+            if(recipe.id().equals(NativeBambooProduction.ID)){
+                var plots=saved.cropAssignments.getOrDefault(business.id(),Map.of()).entrySet().stream()
+                        .filter(e->e.getValue().equals(recipe.id())).map(e->BlockPos.of(e.getKey())).toList();
+                return FoodDistrictBuilder.fullyLoaded(level,s)&&NativeBambooProduction.harvest(level,s,plots,recipe);
+            }
             if(recipe.id().startsWith(NativeCropCatalog.PREFIX)){
                 var source=CROPS.getOrDefault(server,Map.of()).get(recipe.id());
                 var plots=saved.cropAssignments.getOrDefault(business.id(),Map.of()).entrySet().stream()
@@ -379,8 +407,20 @@ public final class FoodRuntime {
                 if(s==null||level==null||!NativeFoodCatalog.isCurrentNativePlan(level,recipe))return false;
                 if(anyLoaded(level,s)&&!NativeKitchenEquipment.canProcess(level,s,recipe))return false;
             }
-            return s!=null&&level!=null&&(!anyLoaded(level,s)||FoodProductionSites.commitProduction(level,s,recipe));
+            return s!=null&&level!=null&&(!anyLoaded(level,s)||FoodProductionSites.commitProduction(level,saved,s,recipe));
         }
+    }
+    /** Healthy existing ownership also protects a disabled controller. */
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void rejectRetiredLivestock(EntityJoinLevelEvent event){
+        if(FoodLivestockCustody.rejectStaleJoin(event.getEntity()))event.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void recheckLivestockAdmission(EntityJoinLevelEvent event){
+        if(!event.isCanceled()&&FoodLivestockCustody.rejectStaleJoin(event.getEntity()))event.setCanceled(true);
+    }
+    @SubscribeEvent public static void livestockLeft(EntityLeaveLevelEvent event){
+        FoodLivestockCustody.retireKilled(event.getEntity());
     }
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract event){
         if(event.getEntity() instanceof ServerPlayer player&&enabled(player.getServer())&&FoodWorldActors.isFoodActor(event.getTarget())){
@@ -523,7 +563,9 @@ public final class FoodRuntime {
                                                                FoodEconomy.WorkerView worker,FoodDistrictPlan.Site site,BlockPos target){
         // The scheduler links optional native Society owners even when only
         // reading its pilot flag. Guard class resolution before every call.
-        boolean localCityDock=ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled()&&worker!=null&&worker.onDuty()
+        boolean localCityDock=ModList.get().isLoaded("hunter_society")
+                &&(NativeCitySupplyScheduler.enabled()||saved.economy.regionalRoutes().stream().anyMatch(r->r.supplier().equals(site.id())))
+                &&worker!=null&&worker.onDuty()
                 &&worker.role()==FoodEconomy.WorkerRole.DRIVER
                 &&(site.kind().equals("WAREHOUSE")||site.kind().equals("AGRICULTURAL_CENTER"))
                 &&target.equals(site.loadingDock())

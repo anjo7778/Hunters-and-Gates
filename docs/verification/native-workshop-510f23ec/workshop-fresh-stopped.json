@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "source": "510f23ece1e9b097ce5727df2c02ea2722e3b659",
+  "session": "8e0e992c-b305-444f-a73a-997e516451f0",
+  "process_id": 133,
+  "city_json": "{\"schema\":1,\"infrastructure\":\"9d610a8e6f22152e4c91db41f741028972783521336f53710a272c3f1cbdf6af\",\"initialCapital\":1000000,\"externalInflow\":0,\"externalOutflow\":0,\"facilityCursor\":1,\"personCursor\":0,\"incidentCursor\":0,\"density\":24,\"businessCursor\":1,\"parcelCursor\":0,\"hunterCursor\":0,\"properties\":[{\"id\":\"native-storefront/4787b3a6a79b931d099bd0f8ae4215e68c5063930ab288fc50cf3fedee5adee3\",\"kind\":\"SHOP\",\"address\":\"FLETCHER storefront at -34, 50, district 0\",\"country\":4,\"city\":0,\"price\":0,\"nightlyRent\":0,\"owner\":{\"kind\":\"PUBLIC\",\"id\":\"79cee5db-8f8b-3734-a32d-f82dc20968c9\"},\"listed\":false,\"locked\":false,\"rentalUntil\":-1,\"guests\":[],\"grade\":\"E\",\"equipment\":[],\"version\":0},{\"id\":\"native-storefront/ebf69b12c40dfe3f9beaca34801effc45cbd88b3a08c1ad6a387ad0858658bb1\",\"kind\":\"WORKSHOP\",\"address\":\"Native workshop at -37, 50, district 0\",\"country\":4,\"city\":0,\"price\":0,\"nightlyRent\":0,\"owner\":{\"kind\":\"PUBLIC\",\"id\":\"79cee5db-8f8b-3734-a32d-f82dc20968c9\"},\"listed\":false,\"locked\":false,\"rentalUntil\":-1,\"guests\":[],\"grade\":\"E\",\"equipment\":[],\"version\":0}],\"civilians\":[],\"households\":[],\"businesses\":[{\"facility\":\"native-storefront/4787b3a6a79b931d099bd0f8ae4215e68c5063930ab288fc50cf3fedee5adee3\",\"country\":4,\"job\":\"CLERK\",\"cash\":4848,\"employees\":[],\"stock\":{\"BREAD\":24,\"APPLE\":24,\"BAKED_POTATO\":24,\"COOKED_BEEF\":24,\"PRESS_PAPER\":8,\"PRESS_BOOK\":8,\"PRESS_INK\":8,\"PRESS_MAP\":8,\"PRESS_FRAME\":8},\"lastRestockCycle\":1,\"totalSales\":0,\"totalWages\":0},{\"facility\":\"native-storefront/ebf69b12c40dfe3f9beaca34801effc45cbd88b3a08c1ad6a387ad0858658bb1\",\"country\":4,\"job\":\"ENGINEER\",\"cash\":5000,\"employees\":[],\"stock\":{\"IRON_INGOT\":0,\"STICK\":0},\"lastRestockCycle\":-1,\"totalSales\":0,\"totalWages\":0}],\"incidents\":[],\"reports\":[],\"trainingSessions\":[],\"repairs\":[],\"parcels\":[],\"hunterJourneys\":[],\"publicFunds\":[{\"country\":4,\"amount\":990152}],\"recovery\":[]}",
+  "owners_sha256": {
+    "hunter_society": "2d1c309e04d93ada4ce2843447c09089a2fafc86aa4dd6a9439c9a4ea939dbde",
+    "huntersgates_city_provider": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308",
+    "huntersgates_infrastructure": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df",
+    "huntersgates_native_storefronts": "05a9e0e19b130fec6e33c464ee1304cc568e8a77ab99636d05274321bf9cff8f"
+  },
+  "report_sha256": "ca4c8a301c7e8b69f0cd200534ac8510ab3c3be694c9b114180b6e6de6289e85"
+}

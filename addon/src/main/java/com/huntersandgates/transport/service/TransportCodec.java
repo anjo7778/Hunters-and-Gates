@@ -120,7 +120,14 @@ public final class TransportCodec {
                 || state.vehicles.size() > TransportState.MAX_VEHICLES || state.refunds.size() > TransportState.MAX_TRIPS
                 || state.revenue.size() > 32 || state.closedRoadEdges.size() > 16_384) throw new IllegalArgumentException("Transport bound exceeded");
         var active = new HashSet<Actor>(); var entities = new HashSet<UUID>();var activeClinicians=new HashSet<UUID>();
+        var foodShipments = new HashSet<Long>();
         for (Trip trip : state.trips.values()) {
+            if (trip.actor().kind() == ActorKind.BUSINESS && (trip.routes().size() != 1
+                    || state.route(trip.currentRoute()) == null || state.route(trip.currentRoute()).mode() != Mode.FREIGHT_ROAD))
+                throw new IllegalArgumentException("Invalid saved business freight itinerary");
+            var businessFreight = BusinessFreightManifest.parse(trip.cargo());
+            if (businessFreight != null && !foodShipments.add(businessFreight.sequence()))
+                throw new IllegalArgumentException("Duplicated original Food freight identity");
             if(trip.medicalDispatch()&&!TransportState.medicalItinerary(trip.routes().stream().map(state::route).toList())
                     ||!trip.medicalDispatch()&&trip.routes().stream().anyMatch(MedicalPickup::privateRoute))
                 throw new IllegalArgumentException("Invalid saved medical dispatch itinerary");

@@ -50,19 +50,56 @@ public final class NativeStorefrontRegistration {
         return NativeStorefrontObservation.matches(level,p.owner.entry(id).endpoint());
     }
     public static Result inspect(CommandSourceStack source,int x,int z){
+        return inspect(source,x,z,FacilityKind.SHOP);
+    }
+    public static Result inspectWorkshop(CommandSourceStack source,int x,int z){
+        return inspect(source,x,z,FacilityKind.WORKSHOP);
+    }
+    public static Result inspectHome(CommandSourceStack source,int x,int z){return inspect(source,x,z,FacilityKind.HOUSE);}
+    public static Result inspectPolice(CommandSourceStack source,int x,int z){return inspect(source,x,z,FacilityKind.POLICE);}
+    private static Optional<NativeStorefrontEndpoint> observe(ServerLevel level,int x,int z,FacilityKind kind){
+        return switch(kind){
+            case SHOP->NativeStorefrontObservation.observe(level,x,z);
+            case WORKSHOP->NativeStorefrontObservation.observeWorkshop(level,x,z);
+            case HOUSE->NativeStorefrontObservation.observeHome(level,x,z);
+            case POLICE->NativeStorefrontObservation.observePolice(level,x,z);
+            default->Optional.empty();
+        };
+    }
+    private static String requirements(FacilityKind kind){
+        return switch(kind){
+            case HOUSE->"original HouseLot with two complete reachable ground-floor beds";
+            case POLICE->"original City hall or Courthouse GovernmentBuildingLot with reachable ground-floor lectern and bell";
+            case WORKSHOP->"original StoreBuildingLot with reachable ground-floor crafting table, furnace and anvil";
+            default->"original StoreBuildingLot";
+        };
+    }
+    private static Result inspect(CommandSourceStack source,int x,int z,FacilityKind kind){
         if(!authorized(source))return new Result(false,"Only the world owner or a dedicated permission-4 operator may inspect storefronts.","");
-        var e=NativeStorefrontObservation.observe(source.getLevel(),x,z).orElse(null);
-        return e==null?new Result(false,"No complete loaded native StoreBuildingLot, usable ground-floor doorway and pedestrian access to an adjacent native road. No chunks were requested.","")
-                :new Result(true,e.facilityId()+"; "+e.retail().trade()+" ("+e.retail().scale()+"); door "+e.door()+"; public service "+e.entrance()
-                        +"; observed receipt "+e.fingerprint()+". Registration uses the existing CityLife SHOP economy; native containers and shopkeepers are not adopted.",e.facilityId());
+        var e=observe(source.getLevel(),x,z,kind).orElse(null);
+        if(e==null)return new Result(false,"No complete loaded "+requirements(kind)+", usable doorway and pedestrian access to an adjacent native road. No chunks were requested.","");
+        String classification=e.use()==null?e.retail().trade()+" ("+e.retail().scale()+")":e.use().nativeType()+"; "+e.use().interior()+"; explicit "+kind.name()+" use";
+        return new Result(true,e.facilityId()+"; "+classification+"; door "+e.door()+"; public service "+e.entrance()
+                +(e.workshop()!=null?"; crafting "+e.workshop().crafting().position()+"; furnace "+e.workshop().furnace().position()+"; anvil "+e.workshop().anvil().position():"")
+                +(e.use()!=null?"; physical fixtures "+e.use().fixtures().stream().map(NativeBuildingUse.Fixture::position).toList():"")
+                +"; observed receipt "+e.fingerprint()+". Registration uses the existing CityLife "+e.facilityKind().name()+" owner; native inventories and residents are not adopted.",e.facilityId());
     }
     public static Result register(CommandSourceStack source,int x,int z){
+        return register(source,x,z,FacilityKind.SHOP);
+    }
+    public static Result registerWorkshop(CommandSourceStack source,int x,int z){
+        return register(source,x,z,FacilityKind.WORKSHOP);
+    }
+    public static Result registerHome(CommandSourceStack source,int x,int z){return register(source,x,z,FacilityKind.HOUSE);}
+    public static Result registerPolice(CommandSourceStack source,int x,int z){return register(source,x,z,FacilityKind.POLICE);}
+    private static Result register(CommandSourceStack source,int x,int z,FacilityKind kind){
         if(!authorized(source))return new Result(false,"Only the world owner or a dedicated permission-4 operator may register storefronts.","");
         CountryServer.requireThread(source.getServer());
         if(source.getLevel()!=source.getServer().overworld()||!ModList.get().isLoaded("hunter_society"))
             return new Result(false,"Native storefront registration requires the original Society owner in the Overworld.","");
         try{
-            var observed=NativeStorefrontObservation.observe(source.getLevel(),x,z).orElseThrow(()->new IllegalStateException("No complete loaded native storefront at that chunk. No chunks were requested."));
+            var observed=observe(source.getLevel(),x,z,kind).orElseThrow(()->new IllegalStateException("No complete loaded "+requirements(kind)
+                    +" with a usable doorway and adjacent native road connector. No chunks were requested."));
             var level=source.getLevel();var root=ensureRoot(source);var data=checkpoint(level);
             if(data!=null){requireSource(data,root);if(!compatibleCheckpoint(level,root.nativeBinding().orElseThrow()))throw new IllegalStateException("Native storefront primary/recovery evidence is unavailable or conflicts with its source");}
             var state=SocietyServices.state(source.getServer());if(state==null)throw new IllegalStateException("Preserved Society state is unavailable");
@@ -83,8 +120,8 @@ public final class NativeStorefrontRegistration {
             level.getDataStorage().set(NativeStorefrontSavedData.NAME,data);
             saveRegistry(level,data); // durable typed authorization precedes the original economic bootstrap
             resume(level,root,data);
-            return new Result(true,(old==null?"Registered":"Verified existing")+" "+observed.facilityId()
-                    +" through the original CityLife property/business owner. No blocks, native inventories, shopkeepers or food supplier bindings were changed.",observed.facilityId());
+            return new Result(true,(old==null?"Registered":"Verified existing")+" "+observed.facilityKind().name()+" "+observed.facilityId()
+                    +" through the original CityLife property/household/business owner. No blocks, native inventories, native residents or food supplier bindings were changed.",observed.facilityId());
         }catch(IllegalArgumentException|IllegalStateException unavailable){return new Result(false,unavailable.getMessage(),"");}
     }
     private static InfrastructurePlan ensureRoot(CommandSourceStack source){
@@ -145,15 +182,19 @@ public final class NativeStorefrontRegistration {
     static void registerCity(CityLifeState city,InfrastructurePlan.Facility facility){
         if(!facility.nativeStorefront())throw new IllegalArgumentException("Not a typed native storefront");
         var existing=city.property(facility.id());
-        if(existing==null&&!city.registerFacility(facility.id(),"SHOP",facility.countryId(),facility.cityId(),facility.address()))
-            throw new IllegalStateException("CityLife property capacity is exhausted");
+        if(existing==null&&!city.registerFacility(facility.id(),facility.kind().name(),facility.countryId(),facility.cityId(),facility.address()))
+            throw new IllegalStateException("CityLife lacks capacity or founding funds for this complete property");
         requireProperty(city,facility); // never recreate a missing business under an existing deed
     }
     static void requireProperty(CityLifeState city,InfrastructurePlan.Facility facility){
         var p=city.property(facility.id());var b=city.business(facility.id());
-        if(p==null||b==null||!p.kind().equals("SHOP")||p.country()!=facility.countryId()||p.city()!=facility.cityId()
-                ||!p.address().equals(facility.address())||b.country()!=facility.countryId())
-            throw new IllegalStateException("The native storefront receipt and original CityLife property/business disagree");
+        boolean home=facility.storefront().use() instanceof NativeBuildingUse.Home;
+        if(p==null||!p.kind().equals(facility.kind().name())||p.country()!=facility.countryId()||p.city()!=facility.cityId()
+                ||!p.address().equals(facility.address())
+                ||(home?b!=null||!city.nativeHomeFounded(facility.id()):b==null||b.country()!=facility.countryId()
+                    ||facility.kind()==FacilityKind.WORKSHOP&&b.job()!=CityLifeState.Job.ENGINEER
+                    ||facility.kind()==FacilityKind.POLICE&&b.job()!=CityLifeState.Job.POLICE))
+            throw new IllegalStateException("The native ground-floor receipt and original CityLife owners disagree");
     }
     private static void requireSource(NativeStorefrontSavedData data,InfrastructurePlan root){
         if(!data.healthy()||!root.nativePlan()||!data.infrastructure().equals(root.fingerprint())

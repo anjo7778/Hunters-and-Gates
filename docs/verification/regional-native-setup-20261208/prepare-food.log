@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/9d34ff152c3f/native-runtime/source-6d4a2fa/tools/prepare_food_test.py", line 384, in <module>
+    report = prepare(root, offline=arguments.offline)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9d34ff152c3f/native-runtime/source-6d4a2fa/tools/prepare_food_test.py", line 183, in prepare
+    raise FoodFixtureError("Missing isolated food artifact")
+FoodFixtureError: Missing isolated food artifact

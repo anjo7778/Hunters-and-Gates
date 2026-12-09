@@ -1,0 +1,8 @@
+{
+  "release": "jdk-21.0.13.1+2",
+  "release_metadata_url": "https://api.github.com/repos/adoptium/temurin21-binaries/releases/latest",
+  "artifact_url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+  "sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+  "size": 207869899,
+  "checksum_source": "GitHub release asset digest"
+}

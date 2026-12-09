@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.intelligence.model.DormantDevelopmentTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:30.329Z" hostname="0b90cb3e02d9" time="0.002">
+  <properties/>
+  <testcase name="dormancyForgetsEncounterDetailButPreservesDevelopmentAndReplay()" classname="com.huntersandgates.monster.intelligence.model.DormantDevelopmentTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

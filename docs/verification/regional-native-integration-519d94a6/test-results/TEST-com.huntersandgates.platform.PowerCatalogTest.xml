@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.platform.PowerCatalogTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:30.464Z" hostname="0b90cb3e02d9" time="0.263">
+  <properties/>
+  <testcase name="rejectsRarityStrengthCeilings()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.006"/>
+  <testcase name="immutableDefinitions()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.0"/>
+  <testcase name="staggeredSweepRejectsForeignAbilitiesAndNonoverlappingWindows()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.021"/>
+  <testcase name="npcGodCeilingsAreRejected()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.001"/>
+  <testcase name="rejectsDuplicatesAndUnsupportedOperators()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.01"/>
+  <testcase name="cataclysmRejectsMissingAllocationAndForeignPattern()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.123"/>
+  <testcase name="existingNativeLearnedAndEquippedNamesRemainStable()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.002"/>
+  <testcase name="hiddenNpcPotentialIsStableAndNeverExceedsX()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.01"/>
+  <testcase name="requestedFamiliesKeepLegacyIdsWithSelectiveAuthorityWithoutRarityCeilings()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.007"/>
+  <testcase name="supportsTwoHundredFamiliesWithoutJavaEnums()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.019"/>
+  <testcase name="sansAdditionsKeepTheirExactLevelMasteryAndPlayerScope()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.001"/>
+  <testcase name="rejectsExecutableAndOversizedParameters()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.036"/>
+  <testcase name="trueAuthorityRequiresExplicitEligibility()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.007"/>
+  <testcase name="familyExtensionSchemaParsesWithoutBootingMinecraftButRejectsForeignAndUnboundedData()" classname="com.huntersandgates.platform.PowerCatalogTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

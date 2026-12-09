@@ -1,0 +1,13 @@
+{
+  "source_revision": "4c48e1038fc2571261200c2e7e8d93045c7d76e5",
+  "head_after": "4c48e1038fc2571261200c2e7e8d93045c7d76e5",
+  "working_tree_after": "",
+  "exit_code": 0,
+  "elapsed_seconds": 48.821,
+  "test_classes": 335,
+  "tests": 1643,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "gradle_log_sha256": "9ce442e5a82a7cd2a23c04da3de7bcb4b2e673079120c875927f639b97e4bd7a"
+}

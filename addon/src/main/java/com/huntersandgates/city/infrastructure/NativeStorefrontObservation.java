@@ -12,16 +12,23 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 
 /** Loaded-only, read-only native retail admission. At most 2,048 door cells
- * and 16 bounded 256-column searches are inspected. No planning, chunk
+ * and 16 bounded 256-column searches are inspected. Workshop qualification
+ * adds one 256-column ground-floor search per candidate doorway. No planning, chunk
  * requests, block writes, container reads, entity changes or economic grants. */
 public final class NativeStorefrontObservation {
     private NativeStorefrontObservation(){}
@@ -29,9 +36,19 @@ public final class NativeStorefrontObservation {
                          CityGenerationProvider.Lot lot,Country country,SiteKey site){}
 
     public static Optional<NativeStorefrontEndpoint> observe(ServerLevel level,int chunkX,int chunkZ){
+        return observe(level,chunkX,chunkZ,FacilityKind.SHOP);
+    }
+    /** Explicit opt-in classification of an already equipped original store
+     * lot. The ordinary retail observer never silently converts a SHOP. */
+    public static Optional<NativeStorefrontEndpoint> observeWorkshop(ServerLevel level,int chunkX,int chunkZ){
+        return observe(level,chunkX,chunkZ,FacilityKind.WORKSHOP);
+    }
+    public static Optional<NativeStorefrontEndpoint> observeHome(ServerLevel level,int chunkX,int chunkZ){return observe(level,chunkX,chunkZ,FacilityKind.HOUSE);}
+    public static Optional<NativeStorefrontEndpoint> observePolice(ServerLevel level,int chunkX,int chunkZ){return observe(level,chunkX,chunkZ,FacilityKind.POLICE);}
+    private static Optional<NativeStorefrontEndpoint> observe(ServerLevel level,int chunkX,int chunkZ,FacilityKind kind){
         CountryServer.requireThread(level.getServer());
         try{
-            var b=bind(level,chunkX,chunkZ);if(b==null)return Optional.empty();
+            var b=bind(level,chunkX,chunkZ,kind);if(b==null)return Optional.empty();
             var chunk=loaded(level,chunkX,chunkZ);int attempts=0;
             int minY=Math.max(level.getMinBuildHeight()+1,b.lot.streetLevel()+1),maxY=Math.min(level.getMaxBuildHeight()-6,minY+7);
             for(int y=minY;y<=maxY;y++)for(int z=chunkZ*16;z<chunkZ*16+16;z++)for(int x=chunkX*16;x<chunkX*16+16;x++){
@@ -53,7 +70,16 @@ public final class NativeStorefrontObservation {
                             var columns=new ArrayList<NativeParkingEndpoint.Column>();
                             for(var cursor=point;cursor!=null;cursor=parents.get(cursor))columns.add(reader.read(cursor.x(),cursor.z()));
                             Collections.reverse(columns);
-                            return Optional.of(endpoint(level,b,at,outward,inside,columns));
+                            if(kind==FacilityKind.HOUSE||kind==FacilityKind.POLICE){
+                                var use=buildingUse(level,b,at,inside,kind,null);
+                                if(use!=null)return Optional.of(endpoint(level,b,at,outward,inside,columns,use));
+                                break;
+                            }
+                            var endpoint=endpoint(level,b,at,outward,inside,columns,null);
+                            if(kind==FacilityKind.SHOP)return Optional.of(endpoint);
+                            var qualifier=workshop(level,b,endpoint,null);
+                            if(qualifier!=null)return Optional.of(endpoint.withWorkshop(qualifier));
+                            break; // this doorway has no reachable complete set of stations
                         }
                         if(depths.get(point)+1>=NativeStorefrontEndpoint.MAX_CONNECTOR)continue;
                         for(var direction:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
@@ -74,7 +100,7 @@ public final class NativeStorefrontObservation {
     public static boolean matches(ServerLevel level,NativeStorefrontEndpoint saved){
         CountryServer.requireThread(level.getServer());if(saved==null)return false;
         try{
-            var b=bind(level,saved.chunkX(),saved.chunkZ());
+            var b=bind(level,saved.chunkX(),saved.chunkZ(),saved.facilityKind());
             if(b==null||!door(level,saved.door(),saved.outward())||!roofedInside(level,saved.door(),saved.outward()))return false;
             var reader=new Reader(level,b,NativeStorefrontEndpoint.MAX_CONNECTOR+1,saved.door().getY());
             var inside=reader.read(saved.inside().x(),saved.inside().z());if(!saved.inside().equals(inside))return false;
@@ -82,16 +108,28 @@ public final class NativeStorefrontObservation {
             for(var column:saved.connector()){
                 if(!column.equals(reader.read(column.x(),column.z())))return false;columns.add(column);
             }
-            return saved.equals(endpoint(level,b,saved.door(),saved.outward(),inside,columns));
+            NativeBuildingUse use=null;
+            if(saved.use()!=null){use=buildingUse(level,b,saved.door(),inside,saved.facilityKind(),saved.use());if(use==null)return false;}
+            var observed=endpoint(level,b,saved.door(),saved.outward(),inside,columns,use);
+            if(saved.workshop()!=null){
+                var qualifier=workshop(level,b,observed,saved.workshop());if(qualifier==null)return false;
+                observed=observed.withWorkshop(qualifier);
+            }
+            return saved.equals(observed);
         }catch(IllegalArgumentException|IllegalStateException unavailable){return false;}
     }
-    private static Bound bind(ServerLevel level,int x,int z){
+    private static Bound bind(ServerLevel level,int x,int z,FacilityKind kind){
         if(Math.abs((long)x)>124_999||Math.abs((long)z)>124_999||loaded(level,x,z)==null)return null;
         var binding=CityProviderServer.bindingFor(level).orElse(null);var provider=CityProviderServer.publishedProvider(level).orElse(null);
         if(binding==null||provider==null||!binding.provider().equals("huntersgates:cityworld")
                 ||NativeProviderStreetObservation.observeColumns(level,binding,List.of()).isEmpty())return null;
         var cp=new ChunkPos(x,z);var lot=provider.peekLot(level,cp).orElse(null);
-        if(lot==null||!cp.equals(lot.chunk())||!provider.nativeStorefrontLot(lot)||lot.retail().isEmpty())return null;
+        if(lot==null||!cp.equals(lot.chunk())||!(switch(kind){
+            case SHOP,WORKSHOP->provider.nativeStorefrontLot(lot)&&lot.retail().isPresent();
+            case HOUSE->provider.nativeHomeLot(lot)&&lot.retail().isEmpty();
+            case POLICE->provider.nativeGovernmentLot(lot)&&lot.retail().isEmpty();
+            default->false;
+        }))return null;
         var country=CountryServer.publishedCountries(level.getServer()).orElse(List.of()).stream()
                 .filter(c->c.bounds().contains(cp.getMinBlockX(),cp.getMinBlockZ())&&c.bounds().contains(cp.getMaxBlockX(),cp.getMaxBlockZ())).findFirst().orElse(null);
         if(country==null)return null;
@@ -99,11 +137,12 @@ public final class NativeStorefrontObservation {
         return new Bound(binding,provider,lot,country,new SiteKey(country.id(),city.id()));
     }
     private static NativeStorefrontEndpoint endpoint(ServerLevel level,Bound b,BlockPos door,Direction outward,
-            NativeParkingEndpoint.Column inside,List<NativeParkingEndpoint.Column> columns){
+            NativeParkingEndpoint.Column inside,List<NativeParkingEndpoint.Column> columns,NativeBuildingUse use){
         var lot=b.lot;var last=columns.getLast();var road=b.provider.peekLot(level,new ChunkPos(last.x()>>4,last.z()>>4)).orElse(null);
         if(road==null||!road.road())throw new IllegalArgumentException("Storefront access does not reach native road metadata");
+        if(use!=null&&(!use.nativeType().equals(lot.nativeType())||!use.interior().equals(lot.interior())))throw new IllegalArgumentException("Native building use changed its original metadata");
         return new NativeStorefrontEndpoint(NativeRoadNavigation.providerFingerprint(b.binding),lot.id(),lot.district(),
-                lot.chunk().x,lot.chunk().z,lot.streetLevel(),b.site,lot.retail().orElseThrow(),door,outward,facade(level,door,outward),inside,columns);
+                lot.chunk().x,lot.chunk().z,lot.streetLevel(),b.site,use==null?lot.retail().orElseThrow():null,door,outward,facade(level,door,outward),inside,columns,null,use);
     }
     private static boolean door(ServerLevel level,BlockPos pos,Direction outward){
         var chunk=loaded(level,pos.getX()>>4,pos.getZ()>>4);if(chunk==null)return false;
@@ -122,9 +161,115 @@ public final class NativeStorefrontObservation {
         return fullDry(level,pos.below())&&fullDry(level,pos.above(2));
     }
     private static boolean roofedInside(ServerLevel level,BlockPos door,Direction outward){
-        var inside=door.relative(outward.getOpposite());
-        for(int dy=2;dy<=8;dy++)if(fullDry(level,inside.above(dy)))return true;
+        return roofed(level,door.relative(outward.getOpposite()));
+    }
+    private static boolean roofed(ServerLevel level,BlockPos feet){
+        for(int dy=2;dy<=8;dy++)if(fullDry(level,feet.above(dy)))return true;
         return false;
+    }
+    /** Same-floor accessibility is observed through the original interior,
+     * without reading furnace contents or accepting remote/upper-floor blocks.
+     * A saved qualifier keeps its exact three stations even if more are added. */
+    private static NativeStorefrontEndpoint.Workshop workshop(ServerLevel level,Bound b,NativeStorefrontEndpoint endpoint,
+            NativeStorefrontEndpoint.Workshop expected){
+        var reader=new Reader(level,b,256,endpoint.door().getY());var floor=endpoint.footprint();
+        var start=new Point(endpoint.inside().x(),endpoint.inside().z());
+        var queue=new ArrayDeque<Point>();var seen=new HashSet<Point>();
+        var found=new NativeStorefrontEndpoint.Station[3];
+        queue.add(start);seen.add(start);
+        while(!queue.isEmpty()){
+            var point=queue.removeFirst();
+            for(var direction:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+                var next=new Point(point.x()+direction.getStepX(),point.z()+direction.getStepZ());
+                if(!floor.contains(next.x(),next.z()))continue;
+                var at=new BlockPos(next.x(),endpoint.door().getY(),next.z());
+                var station=station(level,at);
+                if(station!=null){
+                    int index=station.block().equals("minecraft:crafting_table")?0:station.block().equals("minecraft:furnace")?1:2;
+                    if(found[index]==null&&(expected==null||station.equals(expected.stations().get(index))))found[index]=station;
+                    continue;
+                }
+                if(seen.contains(next))continue;
+                var column=reader.read(next.x(),next.z());
+                if(column==null||column.surface16()!=endpoint.door().getY()*16||!roofed(level,at))continue;
+                seen.add(next);queue.addLast(next);
+            }
+            if(found[0]!=null&&found[1]!=null&&found[2]!=null)
+                return new NativeStorefrontEndpoint.Workshop(1,found[0],found[1],found[2]);
+        }
+        return null;
+    }
+    private static NativeStorefrontEndpoint.Station station(ServerLevel level,BlockPos at){
+        var chunk=loaded(level,at.getX()>>4,at.getZ()>>4);if(chunk==null)return null;
+        var state=chunk.getBlockState(at);
+        if(!(state.is(Blocks.CRAFTING_TABLE)||state.is(Blocks.FURNACE)||state.is(Blocks.ANVIL)
+                ||state.is(Blocks.CHIPPED_ANVIL)||state.is(Blocks.DAMAGED_ANVIL))
+                ||!state.getFluidState().isEmpty()||!fullDry(level,at.below())||!chunk.getBlockState(at.above()).isAir()||!roofed(level,at))return null;
+        var physical=new StringBuilder("native_workshop_station_v1\n").append(at.asLong()).append('\n');
+        append(physical,chunk.getBlockState(at.below()));
+        // Furnace activity does not change its physical identity. No block
+        // entity, inventory, recipe, fuel, elapsed timer or output is adopted.
+        append(physical,state.is(Blocks.FURNACE)?state.setValue(BlockStateProperties.LIT,false):state);
+        append(physical,chunk.getBlockState(at.above()));
+        return new NativeStorefrontEndpoint.Station(at,BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),InfrastructurePlan.hash(physical.toString()));
+    }
+    private static NativeBuildingUse buildingUse(ServerLevel level,Bound b,BlockPos door,NativeParkingEndpoint.Column inside,
+            FacilityKind kind,NativeBuildingUse expected){
+        var reader=new Reader(level,b,256,door.getY());var cp=b.lot.chunk();
+        var floor=new InfrastructurePlan.Footprint(cp.getMinBlockX(),cp.getMinBlockZ(),cp.getMaxBlockX(),cp.getMaxBlockZ());
+        var queue=new ArrayDeque<Point>();var seen=new HashSet<Point>();var start=new Point(inside.x(),inside.z());queue.add(start);seen.add(start);
+        var beds=new LinkedHashSet<NativeBuildingUse.Bed>();NativeBuildingUse.Fixture lectern=null,bell=null;
+        while(!queue.isEmpty()){
+            var point=queue.removeFirst();
+            for(var direction:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+                var next=new Point(point.x()+direction.getStepX(),point.z()+direction.getStepZ());if(!floor.contains(next.x(),next.z()))continue;
+                var at=new BlockPos(next.x(),door.getY(),next.z());
+                if(kind==FacilityKind.HOUSE){
+                    var bed=bed(level,at,floor);
+                    if(bed!=null){if(expected==null||expected instanceof NativeBuildingUse.Home home&&home.beds().contains(bed))beds.add(bed);continue;}
+                }else{
+                    var fixture=civicFixture(level,at);
+                    if(fixture!=null){
+                        var police=expected instanceof NativeBuildingUse.Police p?p:null;
+                        if(fixture.block().equals("minecraft:lectern")&&lectern==null&&(police==null||police.lectern().equals(fixture)))lectern=fixture;
+                        if(fixture.block().equals("minecraft:bell")&&bell==null&&(police==null||police.bell().equals(fixture)))bell=fixture;
+                        continue;
+                    }
+                }
+                if(seen.contains(next))continue;var column=reader.read(next.x(),next.z());
+                if(column==null||column.surface16()!=door.getY()*16||!roofed(level,at))continue;seen.add(next);queue.addLast(next);
+            }
+            if(kind==FacilityKind.HOUSE&&beds.size()>=2)return new NativeBuildingUse.Home(1,b.lot.interior(),beds.stream().limit(2).toList());
+            if(kind==FacilityKind.POLICE&&lectern!=null&&bell!=null)return new NativeBuildingUse.Police(1,b.lot.interior(),lectern,bell);
+        }
+        return null;
+    }
+    private static NativeBuildingUse.Bed bed(ServerLevel level,BlockPos at,InfrastructurePlan.Footprint floor){
+        var chunk=loaded(level,at.getX()>>4,at.getZ()>>4);if(chunk==null)return null;var state=chunk.getBlockState(at);
+        if(!(state.getBlock() instanceof BedBlock)||!NativeBuildingUse.bedBlock(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString()))return null;
+        var facing=state.getValue(BedBlock.FACING);var head=state.getValue(BedBlock.PART)==BedPart.HEAD?at:at.relative(facing);var foot=head.relative(facing.getOpposite());
+        if(!floor.contains(head.getX(),head.getZ())||!floor.contains(foot.getX(),foot.getZ()))return null;
+        var h=chunk.getBlockState(head);var f=chunk.getBlockState(foot);
+        if(!h.is(state.getBlock())||!f.is(state.getBlock())||h.getValue(BedBlock.PART)!=BedPart.HEAD||f.getValue(BedBlock.PART)!=BedPart.FOOT
+                ||h.getValue(BedBlock.FACING)!=facing||f.getValue(BedBlock.FACING)!=facing||!fixtureSupport(level,head)||!fixtureSupport(level,foot))return null;
+        return new NativeBuildingUse.Bed(fixture(level,head,h.setValue(BedBlock.OCCUPIED,false)),fixture(level,foot,f.setValue(BedBlock.OCCUPIED,false)),facing);
+    }
+    private static NativeBuildingUse.Fixture civicFixture(ServerLevel level,BlockPos at){
+        var chunk=loaded(level,at.getX()>>4,at.getZ()>>4);if(chunk==null)return null;var state=chunk.getBlockState(at);
+        if(!(state.is(Blocks.LECTERN)||state.is(Blocks.BELL))||!fixtureSupport(level,at))return null;
+        if(state.is(Blocks.LECTERN))state=state.setValue(LecternBlock.HAS_BOOK,false);
+        if(state.hasProperty(BlockStateProperties.POWERED))state=state.setValue(BlockStateProperties.POWERED,false);
+        return fixture(level,at,state);
+    }
+    private static boolean fixtureSupport(ServerLevel level,BlockPos at){
+        var chunk=loaded(level,at.getX()>>4,at.getZ()>>4);return chunk!=null&&chunk.getBlockState(at).getFluidState().isEmpty()
+                &&fullDry(level,at.below())&&chunk.getBlockState(at.above()).isAir()&&roofed(level,at);
+    }
+    private static NativeBuildingUse.Fixture fixture(ServerLevel level,BlockPos at,BlockState stable){
+        var chunk=loaded(level,at.getX()>>4,at.getZ()>>4);if(chunk==null)throw new IllegalStateException("Original native fixture unloaded");
+        var physical=new StringBuilder("native_building_fixture_v1\n").append(at.asLong()).append('\n');
+        append(physical,chunk.getBlockState(at.below()));append(physical,stable);append(physical,chunk.getBlockState(at.above()));
+        return new NativeBuildingUse.Fixture(at,BuiltInRegistries.BLOCK.getKey(stable.getBlock()).toString(),InfrastructurePlan.hash(physical.toString()));
     }
     private static boolean fullDry(ServerLevel level,BlockPos at){
         var chunk=loaded(level,at.getX()>>4,at.getZ()>>4);if(chunk==null)return false;
@@ -144,25 +289,52 @@ public final class NativeStorefrontObservation {
                     &&Math.abs(cp.x-b.lot.chunk().x)+Math.abs(cp.z-b.lot.chunk().z)<=1){
                 var lot=b.provider.peekLot(level,cp).orElse(null);
                 if(lot!=null&&cp.equals(lot.chunk())&&(cp.equals(b.lot.chunk())?lot.equals(b.lot):lot.road())){
-                    for(int y=Math.min(level.getMaxBuildHeight()-3,feetY-1);y>=Math.max(level.getMinBuildHeight()+1,feetY-4);y--){
-                        var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
-                        if(state.isAir())continue;
-                        if(state.hasBlockEntity()||!state.getFluidState().isEmpty())break;
-                        if(!cp.equals(b.lot.chunk())&&!streetMaterials.test(state))continue;
-                        var boxes=state.getCollisionShape(chunk,at).toAabbs();if(boxes.size()!=1)continue;var shape=boxes.getFirst();
-                        int top=(int)Math.round(shape.maxY*16);
-                        if(shape.minX!=0||shape.minY!=0||shape.minZ!=0||shape.maxX!=1||shape.maxZ!=1||top<1||top>16||Math.abs(shape.maxY-top/16.0)>1e-7)continue;
-                        // A complete native floor over a basement is valid
-                        // pedestrian support; do not demand two solid layers.
-                        if(!chunk.getBlockState(at.above()).isAir()||!chunk.getBlockState(at.above(2)).isAir())continue;
-                        var s=new StringBuilder("native_storefront_column_v1\n").append(lot.id()).append('\n');
-                        for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
-                        result=new NativeParkingEndpoint.Column(x,z,y*16+top,InfrastructurePlan.hash(s.toString()));break;
-                    }
+                    result=pedestrianColumn(chunk,x,z,feetY,lot.id(),state->cp.equals(b.lot.chunk())||streetMaterials.test(state));
                 }
             }
             cache.put(point,Optional.ofNullable(result));return result;
         }
+    }
+    /** Physical subroutine only. Reader retains every loaded native identity,
+     * country, material and column-count gate before admitting a column. */
+    static NativeParkingEndpoint.Column pedestrianColumn(BlockGetter chunk,int x,int z,int feetY,String lotId,
+            java.util.function.Predicate<BlockState> material){
+        NativeParkingEndpoint.Column result=null;
+        // Preserve both original flat scans, choices, break behavior and
+        // receipt bytes before considering any newly supported stair shape.
+        for(int pass=0;pass<2&&result==null;pass++){
+            int firstY=pass==0?feetY-1:feetY,lastY=pass==0?feetY-4:feetY;
+            for(int y=Math.min(chunk.getMaxBuildHeight()-3,firstY);y>=Math.max(chunk.getMinBuildHeight()+1,lastY);y--){
+                var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
+                if(state.isAir())continue;
+                if(state.hasBlockEntity()||!state.getFluidState().isEmpty())break;
+                if(!material.test(state))continue;
+                var boxes=state.getCollisionShape(chunk,at).toAabbs();if(boxes.size()!=1)continue;var shape=boxes.getFirst();
+                int top=(int)Math.round(shape.maxY*16);
+                if(shape.minX!=0||shape.minY!=0||shape.minZ!=0||shape.maxX!=1||shape.maxZ!=1||top<1||top>16||Math.abs(shape.maxY-top/16.0)>1e-7)continue;
+                // A complete native floor over a basement is valid
+                // pedestrian support; do not demand two solid layers.
+                if(!chunk.getBlockState(at.above()).isAir()||!chunk.getBlockState(at.above(2)).isAir())continue;
+                var s=new StringBuilder("native_storefront_column_v1\n").append(lotId).append('\n');
+                for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
+                result=new NativeParkingEndpoint.Column(x,z,y*16+top,InfrastructurePlan.hash(s.toString()));break;
+            }
+        }
+        if(result!=null)return result;
+        for(int pass=0;pass<2;pass++){
+            int firstY=pass==0?feetY-1:feetY,lastY=pass==0?feetY-4:feetY;
+            for(int y=Math.min(chunk.getMaxBuildHeight()-3,firstY);y>=Math.max(chunk.getMinBuildHeight()+1,lastY);y--){
+                var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
+                if(state.isAir())continue;
+                if(state.hasBlockEntity()||!state.getFluidState().isEmpty())break;
+                if(!material.test(state))continue;
+                var surface=NativePedestrianSupport.straightStairSurface16(chunk,at);if(surface.isEmpty())continue;
+                var s=new StringBuilder("native_storefront_stair_column_v1\n").append(lotId).append('\n');
+                for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
+                return new NativeParkingEndpoint.Column(x,z,surface.getAsInt(),InfrastructurePlan.hash(s.toString()));
+            }
+        }
+        return null;
     }
     private static String facade(ServerLevel level,BlockPos door,Direction outward){
         var s=new StringBuilder("native_storefront_facade_v1\n");

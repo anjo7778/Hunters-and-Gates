@@ -1,0 +1,21 @@
+{
+  "source_revision": "519d94a66655aab29e683e1ab9d0841e3ba2b618",
+  "head_after": "519d94a66655aab29e683e1ab9d0841e3ba2b618",
+  "clean_after": true,
+  "exit_code": 1,
+  "elapsed_seconds": 207.719,
+  "shutdown_diagnostic_interruption": true,
+  "case_count": 4,
+  "case_names": [
+    "hiddenoriginalvehiclecannoterasependingregionalrecoveryorqualifyasabsent",
+    "matchingnativemarkerpreserveslaterobservationandconflictsremainunpublished",
+    "reservedreceiverrepublishesonlyitssavedobservedcellandneverduplicateshiddenbodies",
+    "stalenativebodyrestoresexactcheckpointbeforehiddenregistrationwithoutinventorydrops"
+  ],
+  "selection_matches": true,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "qualified": false,
+  "log_sha256": "a6bf083dabf73b9bb31081cf2211e162e01dfb4c15ee89fb164893b0cc6b8281"
+}

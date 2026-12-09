@@ -1,0 +1,22 @@
+{
+  "source_revision": "854adce44bc3e0972a466435549ed466aa014413",
+  "head_after": "854adce44bc3e0972a466435549ed466aa014413",
+  "clean_after": true,
+  "exit_code": 0,
+  "elapsed_seconds": 93.289,
+  "shutdown_diagnostic_interruption": false,
+  "case_count": 5,
+  "case_names": [
+    "hiddenoriginalvehiclecannoterasependingregionalrecoveryorqualifyasabsent",
+    "matchingnativemarkerpreserveslaterobservationandconflictsremainunpublished",
+    "oldersourcebodyresumesoriginallanesandphysicallyreturnsbeforehome",
+    "reservedreceiverrepublishesonlyitssavedobservedcellandneverduplicateshiddenbodies",
+    "stalenativebodyrestoresexactcheckpointbeforehiddenregistrationwithoutinventorydrops"
+  ],
+  "selection_matches": true,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "qualified": true,
+  "log_sha256": "488a4fb76703394f457ceac8e93e53b1deffa585032371ffee8eb636ca0df65b"
+}

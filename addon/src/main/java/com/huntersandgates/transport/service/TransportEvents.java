@@ -41,7 +41,8 @@ public final class TransportEvents {
         }
     }
     @SubscribeEvent public static void join(EntityJoinLevelEvent event) {
-        if (enabled() && event.getLevel() instanceof ServerLevel level && !RoadTrafficServer.joined(level, event.getEntity())) event.setCanceled(true);
+        if (enabled() && event.getLevel() instanceof ServerLevel level
+                && !RoadTrafficServer.joined(level, event.getEntity(), event.loadedFromDisk())) event.setCanceled(true);
     }
     @SubscribeEvent public static void leave(EntityLeaveLevelEvent event) {
         if (enabled() && event.getLevel() instanceof ServerLevel level) RoadTrafficServer.left(level, event.getEntity());

@@ -1,0 +1,205 @@
+{
+  "source": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "status": "failed",
+  "acceptance_qualified": false,
+  "source_files_verified": 3463,
+  "compiled_files_verified": 5825,
+  "runtime_mods_verified": 15,
+  "original_acceptance_archive_members": [
+    "tools/run_food_livestock_restart.py",
+    "tools/verify_food_livestock_restart.py",
+    "tools/verify_city_food_restart.py",
+    "tools/verify_workshop_restart.py",
+    "tools/verify_native_parking_commission.py",
+    "tools/native_parking_profiles.py",
+    "tools/run_workshop_restart.py",
+    "tools/run_city_food_restart.py",
+    "tests/test_food_livestock_restart.py",
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodLivestockRestartServer.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyFoodLivestockRestartGameTests.java"
+  ],
+  "files": [
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/host-result.json",
+      "retained": "host-result.json",
+      "original_sha256": "a0e8b02b4ab7b42b1e5f8f36090fe9a5209215d80bbcd76569096a6315df2546",
+      "original_size": 5299,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/launch-vm-args.txt",
+      "retained": "launch-vm-args.txt",
+      "original_sha256": "e9d9ef03d60ca1dbe16601887dd3c783c5d9cc04d9c54918e229efc08e34cfe7",
+      "original_size": 2248,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/launch-program-args.txt",
+      "retained": "launch-program-args.txt",
+      "original_sha256": "8d6bcfe87a6cef224108d78cfa181aa649d224c2b1031804ab175a7d9ec8ac0d",
+      "original_size": 296,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/launch-classpath-args.txt",
+      "retained": "launch-classpath-args.txt",
+      "original_sha256": "6532bae9269a2846a0d0115ba5214fc530693c81e18177b920b7d6b47a0143f4",
+      "original_size": 20365,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/prepared-source.json",
+      "retained": "prepared-source.json.gz",
+      "original_sha256": "00b05d7de9000714e73ee763f65de542acb50dab4aa5cdca6e75f652365e534d",
+      "original_size": 1666510,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/livestock-fixture.nbt",
+      "retained": "retired_food_before_entity_save/livestock-fixture.nbt",
+      "original_sha256": "493fda12d387a7165af3f027ba43f7c75a4ffa1b7c16e4aa17eae3ae88877b49",
+      "original_size": 32568,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/livestock-before-food.dat",
+      "retained": "retired_food_before_entity_save/livestock-before-food.dat",
+      "original_sha256": "a62d394b06e0efa01c10cf5fda3801ebab2b0308fd85383f39dc627effce5080",
+      "original_size": 15365,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/livestock-cut-food.dat",
+      "retained": "retired_food_before_entity_save/livestock-cut-food.dat",
+      "original_sha256": "d79078af1dea410b196835257dad40b1576eeb0979bd0b4def6a698de185c971",
+      "original_size": 15364,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/livestock-before-level.dat",
+      "retained": "retired_food_before_entity_save/livestock-before-level.dat",
+      "original_sha256": "25798046df4ecfb75489a430923123824fe2ad27abc787045f53a13791f80d01",
+      "original_size": 6211,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/livestock-fault-result.json",
+      "retained": "retired_food_before_entity_save/livestock-fault-result.json",
+      "original_sha256": "c173e8b6405248af8cdb2c33a773667a40185f714cd4c57f1edfc3325419cbb1",
+      "original_size": 8771,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/food-livestock-restart-run.marker",
+      "retained": "retired_food_before_entity_save/food-livestock-restart-run.marker",
+      "original_sha256": "ad81daecd98eb6a35763f5b1b8e65835ae7ad26d255996cf28ca5b4c104d0132",
+      "original_size": 37,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/fault-console.log",
+      "retained": "retired_food_before_entity_save/fault-console.log.gz",
+      "original_sha256": "98cf4c24bd80ccbbfd79393700374b715c3a99ee8bea999f6bce3014d031db8f",
+      "original_size": 69133,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/data/chunks.dat",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/data/chunks.dat",
+      "original_sha256": "06907f871ea2578a5cddc7d04798bf62bbb81aa07ae6e696fd99ea16fc984ee4",
+      "original_size": 63,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/data/huntersgates_food_economy.dat",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/data/huntersgates_food_economy.dat",
+      "original_sha256": "d79078af1dea410b196835257dad40b1576eeb0979bd0b4def6a698de185c971",
+      "original_size": 15364,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/entities/r.7.7.mca",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/entities/r.7.7.mca.gz",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/entities/r.7.8.mca",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/entities/r.7.8.mca.gz",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/entities/r.8.7.mca",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/entities/r.8.7.mca.gz",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/entities/r.8.8.mca",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/entities/r.8.8.mca.gz",
+      "original_sha256": "735a44b0e75ce613b67d0ba8797c177508e9c2773854ef614e5ee9fd47d7eec7",
+      "original_size": 17320,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/level.dat",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/level.dat",
+      "original_sha256": "25798046df4ecfb75489a430923123824fe2ad27abc787045f53a13791f80d01",
+      "original_size": 6211,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/region/r.7.7.mca",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/region/r.7.7.mca.gz",
+      "original_sha256": "de73388902ef0684e4fcf06018eeaff527a0e7bc6398cfb4d497a871f11dbb58",
+      "original_size": 41551,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/region/r.7.8.mca",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/region/r.7.8.mca.gz",
+      "original_sha256": "5b7abfb55839b1f38dcc8f133588c6d160cb998220bf73a978784700e486753f",
+      "original_size": 115279,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/region/r.8.7.mca",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/region/r.8.7.mca.gz",
+      "original_sha256": "b948533ac88b5fd5caf9127a4a63f51d672206877f8224b2f255482c9a679ad8",
+      "original_size": 102991,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3/retired_food_before_entity_save/interrupted-native-files/region/r.8.8.mca",
+      "retained": "retired_food_before_entity_save/interrupted-native-files/region/r.8.8.mca.gz",
+      "original_sha256": "a70c913446fde5884533533a843bdb823fe756a14748227a596ef518095350d1",
+      "original_size": 299599,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3-preparation.json",
+      "retained": "preparation.json",
+      "original_sha256": "aec4d0efcdccbdab093b8cad141d760ea2d3cb36220b0b5d420863f08412eb6d",
+      "original_size": 730,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-restart-e0b17f3-preparation.log",
+      "retained": "preparation.log.gz",
+      "original_sha256": "25165f1a54d4dee8c81b1e4a4004423ec433e81351dee951c5447405726184c3",
+      "original_size": 3570,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/livestock-checker-e0b17f3.log",
+      "retained": "checker-tests.log.gz",
+      "original_sha256": "d6b05d400b465abd1731c9a42675f30c5312f9cad37ae15453a76a466aa3fd42",
+      "original_size": 4587,
+      "compression": "gzip"
+    }
+  ]
+}

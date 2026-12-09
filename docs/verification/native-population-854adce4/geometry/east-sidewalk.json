@@ -1,0 +1,389 @@
+{
+  "scope": "Original stopped east-adjacent boundary block states; actual observer still refused",
+  "columns": [
+    {
+      "position": [
+        1232,
+        65,
+        -816
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "snowy": "false"
+        },
+        "Name": "minecraft:grass_block"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -815
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "snowy": "false"
+        },
+        "Name": "minecraft:grass_block"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -814
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "snowy": "false"
+        },
+        "Name": "minecraft:grass_block"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -813
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -812
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -811
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -810
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -809
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -808
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -807
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -806
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -805
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -804
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "layers": "16"
+        },
+        "Name": "roads:asphalt"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -803
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "snowy": "false"
+        },
+        "Name": "minecraft:grass_block"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -802
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "snowy": "false"
+        },
+        "Name": "minecraft:grass_block"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "position": [
+        1232,
+        65,
+        -801
+      ],
+      "block": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "bottom"
+        },
+        "Name": "minecraft:stone_slab"
+      },
+      "under": {
+        "Properties": {
+          "snowy": "false"
+        },
+        "Name": "minecraft:grass_block"
+      },
+      "headroom": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    }
+  ]
+}

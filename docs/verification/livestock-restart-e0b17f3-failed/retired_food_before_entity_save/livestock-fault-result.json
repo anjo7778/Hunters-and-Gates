@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "scenario": "prospective_livestock_original_owner_restart",
+  "scope": "optional_food_absent_custody_component",
+  "cut": "retired_food_before_entity_save",
+  "stage": "fault",
+  "run": "91c528a4-1557-41b5-ace9-7250d1b6da7a",
+  "source_sha": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "pid": 49,
+  "process_started": "2026-12-09T18:14:53.490Z",
+  "started": "2026-12-09T18:15:32.168832996Z",
+  "world": "/workspace/scratch/9d34ff152c3f/native-runtime/livestock-restart-e0b17f3/addon/build/workshop-restart/food-livestock-runs/0192c0da-8e27-4e74-a2c5-8d784e429952/retired_food_before_entity_save/native-world",
+  "native_seed": 606,
+  "boot_time": 0,
+  "food_path": "data/huntersgates_food_economy.dat",
+  "native_tick_rate": 100,
+  "clock_scope": "bounded_original_domain_scheduler_visits_without_world_clock_assignment",
+  "entity_motion_scope": "explicit_same_site_cross_chunk_move_without_navigation_claim",
+  "explicit_chunk_count": 56,
+  "requested_chunks": [
+    [
+      255,
+      255
+    ],
+    [
+      255,
+      256
+    ],
+    [
+      255,
+      257
+    ],
+    [
+      255,
+      258
+    ],
+    [
+      255,
+      259
+    ],
+    [
+      255,
+      260
+    ],
+    [
+      255,
+      261
+    ],
+    [
+      255,
+      262
+    ],
+    [
+      256,
+      255
+    ],
+    [
+      256,
+      256
+    ],
+    [
+      256,
+      257
+    ],
+    [
+      256,
+      258
+    ],
+    [
+      256,
+      259
+    ],
+    [
+      256,
+      260
+    ],
+    [
+      256,
+      261
+    ],
+    [
+      256,
+      262
+    ],
+    [
+      257,
+      255
+    ],
+    [
+      257,
+      256
+    ],
+    [
+      257,
+      257
+    ],
+    [
+      257,
+      258
+    ],
+    [
+      257,
+      259
+    ],
+    [
+      257,
+      260
+    ],
+    [
+      257,
+      261
+    ],
+    [
+      257,
+      262
+    ],
+    [
+      258,
+      255
+    ],
+    [
+      258,
+      256
+    ],
+    [
+      258,
+      257
+    ],
+    [
+      258,
+      258
+    ],
+    [
+      258,
+      259
+    ],
+    [
+      258,
+      260
+    ],
+    [
+      258,
+      261
+    ],
+    [
+      258,
+      262
+    ],
+    [
+      259,
+      255
+    ],
+    [
+      259,
+      256
+    ],
+    [
+      259,
+      257
+    ],
+    [
+      259,
+      258
+    ],
+    [
+      259,
+      259
+    ],
+    [
+      259,
+      260
+    ],
+    [
+      259,
+      261
+    ],
+    [
+      259,
+      262
+    ],
+    [
+      260,
+      255
+    ],
+    [
+      260,
+      256
+    ],
+    [
+      260,
+      257
+    ],
+    [
+      260,
+      258
+    ],
+    [
+      260,
+      259
+    ],
+    [
+      260,
+      260
+    ],
+    [
+      260,
+      261
+    ],
+    [
+      260,
+      262
+    ],
+    [
+      261,
+      255
+    ],
+    [
+      261,
+      256
+    ],
+    [
+      261,
+      257
+    ],
+    [
+      261,
+      258
+    ],
+    [
+      261,
+      259
+    ],
+    [
+      261,
+      260
+    ],
+    [
+      261,
+      261
+    ],
+    [
+      261,
+      262
+    ]
+  ],
+  "origin": [
+    4096,
+    192,
+    4096
+  ],
+  "district": "restart_91c528a4",
+  "district_fingerprint": "cb908cb17a21030780c4bd6e693ff2692a3e2eab541322f3f1a107f2328cb5dc",
+  "livestock_site": "1b53cf86-53d3-310c-a4d5-a81c3b4a6b1a",
+  "fishery_site": "4023ef96-6010-3335-b436-1572bf4419c8",
+  "retired_uuid": "367140f4-a698-48e6-b514-2b66e36af095",
+  "old_chunk": [
+    259,
+    256
+  ],
+  "moved_chunk": [
+    258,
+    256
+  ],
+  "old_entity_region": "entities/r.8.8.mca",
+  "initial_land_members": [
+    "179a7f14-31b6-4726-8877-e9f28fb70ceb",
+    "367140f4-a698-48e6-b514-2b66e36af095",
+    "612985e7-b830-4885-8793-c72273a31d38",
+    "bae2632f-7747-4955-8d0a-df769181bbae",
+    "d4e5bab7-db12-4cd3-9bba-25f78dccc103",
+    "dc2517ff-6625-4033-9a35-50d77bb15f8e",
+    "ee446930-4397-40a2-b5d7-4d8769e6e73d",
+    "f2fabb1d-4163-4f89-8d6f-d752302857c0"
+  ],
+  "initial_fish_members": [
+    "24e6b27e-bfea-4bd7-b67d-8c12695b5376",
+    "2536a27a-939f-4a48-bf07-68113c144336",
+    "31fe3623-0e34-4a82-8689-e60fd4174ee1",
+    "3f24c35f-7981-4a42-96dd-261be0a9d346",
+    "42181449-0836-4192-8c60-fe36d9d6dcae",
+    "6c104560-d892-42ad-b00a-d9fc44089547",
+    "7924c211-53b6-4397-a484-5653ff90005c",
+    "7b3609d6-6c2d-4db4-ba80-8be09913e6e5",
+    "90ffd7ba-3abb-4109-aae2-adfb1c1459e1",
+    "971c31d9-0953-4bdb-bb87-3557d2e73dd8",
+    "b051175e-e287-41d5-8dd6-894968d4ea58",
+    "b0599f7c-d947-4bb8-b540-2cca0f3bf6dc",
+    "c6df82db-fec7-4f17-87f3-98728fdc5576",
+    "cd4d15ae-0f3e-4bb0-b226-2c0b84c6abd9",
+    "d44dea6e-e953-4de0-a930-f57908a2d8ea",
+    "fac04cac-d9d3-4da7-aec4-121c76e1e08b"
+  ],
+  "active_land_members": [
+    "179a7f14-31b6-4726-8877-e9f28fb70ceb",
+    "612985e7-b830-4885-8793-c72273a31d38",
+    "bae2632f-7747-4955-8d0a-df769181bbae",
+    "d4e5bab7-db12-4cd3-9bba-25f78dccc103",
+    "dc2517ff-6625-4033-9a35-50d77bb15f8e",
+    "ee446930-4397-40a2-b5d7-4d8769e6e73d",
+    "f2fabb1d-4163-4f89-8d6f-d752302857c0"
+  ],
+  "active_fish_members": [
+    "24e6b27e-bfea-4bd7-b67d-8c12695b5376",
+    "2536a27a-939f-4a48-bf07-68113c144336",
+    "31fe3623-0e34-4a82-8689-e60fd4174ee1",
+    "3f24c35f-7981-4a42-96dd-261be0a9d346",
+    "42181449-0836-4192-8c60-fe36d9d6dcae",
+    "6c104560-d892-42ad-b00a-d9fc44089547",
+    "7924c211-53b6-4397-a484-5653ff90005c",
+    "7b3609d6-6c2d-4db4-ba80-8be09913e6e5",
+    "90ffd7ba-3abb-4109-aae2-adfb1c1459e1",
+    "971c31d9-0953-4bdb-bb87-3557d2e73dd8",
+    "b051175e-e287-41d5-8dd6-894968d4ea58",
+    "b0599f7c-d947-4bb8-b540-2cca0f3bf6dc",
+    "c6df82db-fec7-4f17-87f3-98728fdc5576",
+    "cd4d15ae-0f3e-4bb0-b226-2c0b84c6abd9",
+    "d44dea6e-e953-4de0-a930-f57908a2d8ea",
+    "fac04cac-d9d3-4da7-aec4-121c76e1e08b"
+  ],
+  "baseline_forced_chunks": [],
+  "checkpoint_forced_chunks": [
+    0
+  ],
+  "recipe": "huntersgates:herd_harvest",
+  "ready_at": 4100,
+  "economy_now": 4200,
+  "before_economy_now": 4100,
+  "total_money": 67560,
+  "beef": 0,
+  "leather": 0,
+  "model_land_population": 6,
+  "business_balance": 2992,
+  "native_land_count": 7,
+  "native_fish_count": 16,
+  "native_cow_count": 2,
+  "fixture_sha256": "493fda12d387a7165af3f027ba43f7c75a4ffa1b7c16e4aa17eae3ae88877b49",
+  "before_food_sha256": "a62d394b06e0efa01c10cf5fda3801ebab2b0308fd85383f39dc627effce5080",
+  "cut_food_sha256": "d79078af1dea410b196835257dad40b1576eeb0979bd0b4def6a698de185c971",
+  "before_level_sha256": "25798046df4ecfb75489a430923123824fe2ad27abc787045f53a13791f80d01",
+  "status": "cut_ready",
+  "passed": false,
+  "intended_exit": 73,
+  "full_checkpoint_hashes": {
+    "data/chunks.dat": "06907f871ea2578a5cddc7d04798bf62bbb81aa07ae6e696fd99ea16fc984ee4",
+    "data/huntersgates_food_economy.dat": "a62d394b06e0efa01c10cf5fda3801ebab2b0308fd85383f39dc627effce5080",
+    "entities/r.7.7.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.7.8.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.8.7.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.8.8.mca": "735a44b0e75ce613b67d0ba8797c177508e9c2773854ef614e5ee9fd47d7eec7",
+    "level.dat": "25798046df4ecfb75489a430923123824fe2ad27abc787045f53a13791f80d01",
+    "region/r.7.7.mca": "de73388902ef0684e4fcf06018eeaff527a0e7bc6398cfb4d497a871f11dbb58",
+    "region/r.7.8.mca": "5b7abfb55839b1f38dcc8f133588c6d160cb998220bf73a978784700e486753f",
+    "region/r.8.7.mca": "b948533ac88b5fd5caf9127a4a63f51d672206877f8224b2f255482c9a679ad8",
+    "region/r.8.8.mca": "a70c913446fde5884533533a843bdb823fe756a14748227a596ef518095350d1"
+  },
+  "cut_hashes": {
+    "data/chunks.dat": "06907f871ea2578a5cddc7d04798bf62bbb81aa07ae6e696fd99ea16fc984ee4",
+    "data/huntersgates_food_economy.dat": "d79078af1dea410b196835257dad40b1576eeb0979bd0b4def6a698de185c971",
+    "entities/r.7.7.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.7.8.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.8.7.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.8.8.mca": "735a44b0e75ce613b67d0ba8797c177508e9c2773854ef614e5ee9fd47d7eec7",
+    "level.dat": "25798046df4ecfb75489a430923123824fe2ad27abc787045f53a13791f80d01",
+    "region/r.7.7.mca": "de73388902ef0684e4fcf06018eeaff527a0e7bc6398cfb4d497a871f11dbb58",
+    "region/r.7.8.mca": "5b7abfb55839b1f38dcc8f133588c6d160cb998220bf73a978784700e486753f",
+    "region/r.8.7.mca": "b948533ac88b5fd5caf9127a4a63f51d672206877f8224b2f255482c9a679ad8",
+    "region/r.8.8.mca": "a70c913446fde5884533533a843bdb823fe756a14748227a596ef518095350d1"
+  },
+  "full_checkpoint_tick": 186,
+  "cut_tick": 187,
+  "original_pending_job": true,
+  "retired_before_output": true,
+  "native_region_unchanged": true,
+  "harvest_attempts": 1,
+  "harvest_successes": 1,
+  "graceful_shutdown": false,
+  "reported_at": "2026-12-09T18:15:35.864044861Z"
+}

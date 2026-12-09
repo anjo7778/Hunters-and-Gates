@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:17.577Z" hostname="0b90cb3e02d9" time="0.1">
+  <properties/>
+  <testcase name="oneBedPartialBedsOverlapAndWrongFloorCannotAuthorizeTwoResidents()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.035"/>
+  <testcase name="mixedSchemaThreePreservesExistingShopAndWorkshopRowsExactly()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.018"/>
+  <testcase name="corruptedDowngradedOrInventedNativeUseReceiptsArePreservedVerbatim()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.007"/>
+  <testcase name="changedUseBedOrOriginalNativeMetadataCannotReplaceExistingOwner()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.027"/>
+  <testcase name="houseAndPoliceBootstrapUseOnlyOriginalHouseholdTreasuryAndBusinesses()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.007"/>
+  <testcase name="nonretailUsesKeepActualTypeSeparateFromRetailAndPreserveOriginalRoot()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.002"/>
+  <testcase name="schoolsAndMissingOrWrongCivicFixturesCannotAuthorizePoliceUse()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

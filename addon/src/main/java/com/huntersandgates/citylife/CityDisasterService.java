@@ -82,6 +82,84 @@ public final class CityDisasterService {
         }
     }
 
+    /** A regional cargo-only collision has no passenger evacuation to invent.
+     * Dispatch one existing on-duty native officer through the original
+     * incident record. All native pickup, actual attendance, workshop and
+     * conserved fee checks remain in the existing recovery service. Returning
+     * true keeps this response out of the general medical/evacuation loop,
+     * which would otherwise navigate the officer back to the station. */
+    public static boolean nativeRegionalRoadsideResponse(ServerLevel level,CityLifeState state,Incident incident,long cycle){
+        if(!nativeRegionalContext(level,state,incident)||incident.nativeResolved)return false;
+        Civilian worker=incident.workers.stream().map(state::civilian)
+                .filter(person->NativeRoadsidePolice.assigned(state,incident,person)).findFirst().orElse(null);
+        if(worker==null){
+            if(!CityTrafficAccidents.nativeRegionalCargoStopped(level,state,incident))return false;
+            worker=NativeRoadsidePolice.choose(state,incident,person->{
+                var actual=level.getEntity(person.id);
+                if(!(actual instanceof Villager body)||!nativeRoadsideReady(level,state,incident,person,body))return false;
+                var station=InfrastructureServer.facility(level,person.workplace).orElseThrow();
+                return body.distanceToSqr(Vec3.atBottomCenterOf(station.entrance()))<=1.4*1.4
+                        ||station.footprint().contains(body.getBlockX(),body.getBlockZ())
+                          &&body.getY()>=station.minimumY()&&body.getY()<=station.maximumY();
+            });
+            if(worker==null||!NativeRoadsidePolice.assign(state,incident,worker,cycle))return true;
+            SocietyServices.changed(level.getServer());
+        }
+        var actual=level.getEntity(worker.id);boolean attended=false;
+        if(actual instanceof Villager body&&body.isAlive()&&!body.isRemoved()){
+            worker.position=position(body.blockPosition());worker.health=Math.clamp((int)Math.ceil(body.getHealth()),1,20);
+            attended=nativeRoadsideReady(level,state,incident,worker,body);
+            physicalResponse(level,state,worker,body);state.changed();SocietyServices.changed(level.getServer());
+        }
+        // This invokes the original quote/pickup exactly as ordinary road
+        // accidents do. An absent or remote officer cannot pay for a pickup.
+        if(attended)CityTrafficAccidents.advance(level,state,incident);
+        else CityTrafficAccidents.observeCleared(level,state,incident);
+        return true;
+    }
+
+    /** Existing incident assignment is the reservation. This read creates no
+     * body, ticket or additional employee ledger and remains true while the
+     * original vehicle is in its original RECOVERING custody. */
+    public static boolean nativeRegionalRoadsideResponder(ServerLevel level,CityLifeState state,Civilian person){
+        if(level==null||state==null||person==null)return false;
+        return state.incidents.values().stream().anyMatch(incident->nativeRegionalContext(level,state,incident)
+                &&NativeRoadsidePolice.assigned(state,incident,person));
+    }
+    private static boolean nativeRegionalContext(ServerLevel level,CityLifeState state,Incident incident){
+        if(level==null||state==null||incident==null||!level.dimension().equals(Level.OVERWORLD)
+                ||state.incident(incident.id)!=incident||incident.kind!=IncidentKind.ROAD_ACCIDENT
+                ||incident.status==IncidentStatus.CLOSED||!net.neoforged.fml.ModList.get().isLoaded("automobility"))return false;
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan==null||!plan.nativePlan()||!plan.fingerprint().equals(state.infrastructureFingerprint()))return false;
+        var id=NativeRoadsidePolice.vehicle(incident);var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
+        var vehicle=id==null||transport==null?null:transport.vehicle(id);
+        return vehicle!=null&&vehicle.owner().kind()==com.huntersandgates.transport.service.TransportState.ActorKind.PUBLIC
+                &&vehicle.renter()==null;
+    }
+    private static boolean nativeRoadsideReady(ServerLevel level,CityLifeState state,Incident incident,Civilian worker,Villager body){
+        var station=InfrastructureServer.facility(level,worker.workplace).orElse(null);var property=state.property(worker.workplace);
+        var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
+        if(station==null||!station.nativeStorefront()||!(station.storefront().use() instanceof com.huntersandgates.city.infrastructure.NativeBuildingUse.Police)
+                ||station.countryId()!=incident.country||station.cityId()!=incident.city||!InfrastructureServer.isReady(level,station.id())
+                ||property==null||property.owner.kind()!=OwnerKind.PUBLIC||property.locked||property.renter!=null
+                ||!property.mayEnter(worker.id,CityLifeService.cycle(level.getServer()))
+                ||worker.trip!=null||transport==null||transport.activeMedicalCrew(worker.id)!=null
+                ||transport.trips().stream().anyMatch(t->!t.terminal()&&t.actor().kind()==com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN&&t.actor().id().equals(worker.id))
+                ||com.huntersandgates.food.NativeRegionalFoodFreight.receiverReserved(level.getServer(),worker.id)
+                ||CityMedicalResponse.reserved(level.getServer(),state,worker)
+                ||body==null||!worker.id.equals(body.getUUID())||!body.isAlive()||body.isRemoved()||body.isPassenger()||body.isNoAi()
+                ||body.getHealth()<16||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                ||body.getPersistentData().hasUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG)||body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)
+                ||!level.isPositionEntityTicking(body.blockPosition()))return false;
+        var scene=block(incident.position);
+        if(station.entrance().distSqr(scene)>96*96||body.distanceToSqr(Vec3.atBottomCenterOf(scene))>96*96)return false;
+        int minX=Math.min(body.getBlockX()-40,scene.getX()-8),maxX=Math.max(body.getBlockX()+40,scene.getX()+8);
+        int minZ=Math.min(body.getBlockZ()-40,scene.getZ()-8),maxZ=Math.max(body.getBlockZ()+40,scene.getZ()+8);
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
+            if(level.getChunkSource().getChunkNow(x,z)==null)return false;
+        return true;
+    }
     public static void advance(ServerLevel level, CityLifeState state, Incident incident) {
         if (incident.nativeResolved || incident.status == IncidentStatus.CLOSED) return;
         if (incident.kind == IncidentKind.FIRE) {
@@ -127,6 +205,13 @@ public final class CityDisasterService {
                 && (i.kind == IncidentKind.FIRE && worker.job == Job.FIREFIGHTER || i.kind == IncidentKind.ROAD_ACCIDENT && worker.job == Job.POLICE)
                 && i.status != IncidentStatus.CLOSED && i.workers.contains(worker.id) && worker.location.equals(i.responder)).findFirst().orElse(null);
         if (incident == null) return false;
+        if(NativeRoadsidePolice.assigned(state,incident,worker)&&nativeRegionalContext(level,state,incident)
+                &&!nativeRoadsideReady(level,state,incident,worker,body)){
+            if(!body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)){
+                body.getNavigation().stop();body.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+            }
+            return true;
+        }
         BlockPos fire = incident.kind == IncidentKind.FIRE ? firstFire(level, block(incident.position)) : block(incident.position);
         if (fire == null) { body.getNavigation().stop(); return true; }
         worker.position = position(body.blockPosition());

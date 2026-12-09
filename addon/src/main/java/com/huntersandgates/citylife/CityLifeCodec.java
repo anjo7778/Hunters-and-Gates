@@ -32,6 +32,13 @@ public final class CityLifeCodec {
         root.addProperty("hunterCursor",s.hunterCursor);
         root.add("properties", JSON.toJsonTree(s.properties.values())); root.add("civilians", JSON.toJsonTree(s.civilians.values()));
         root.add("households", JSON.toJsonTree(s.households.values())); root.add("businesses", JSON.toJsonTree(s.businesses.values()));
+        // Unused finite-goods support must preserve the legacy serialized
+        // shape. Older strict readers reject unknown business fields; only an
+        // actual receipt needs to make this one-way extension visible.
+        for(JsonElement raw:root.getAsJsonArray("businesses")){
+            JsonObject business=raw.getAsJsonObject();
+            if(business.getAsJsonObject("finiteGoodsIntakes").size()==0)business.remove("finiteGoodsIntakes");
+        }
         root.add("incidents", JSON.toJsonTree(s.incidents.values())); root.add("reports", JSON.toJsonTree(s.reports.values()));
         root.add("trainingSessions", JSON.toJsonTree(s.trainingSessions.values()));
         root.add("repairs",JSON.toJsonTree(s.repairs.values()));
@@ -109,7 +116,7 @@ public final class CityLifeCodec {
             put(s.civilians,c.id,c);
         }
         for (JsonElement raw : array(root,"businesses",CityLifeState.MAX_BUSINESSES)) {
-            JsonObject row = object(raw); optionalFields(row,Set.of("lastFoodIntake","finiteFoodSupplier"),"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
+            JsonObject row = object(raw); optionalFields(row,Set.of("lastFoodIntake","finiteFoodSupplier","finiteGoodsIntakes"),"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
             Business b = new Business(text(row,"facility",128,false),integer(row,"country",0,31),enumeration(row,"job",Job.class),number(row,"cash",0,CityLifeState.MAX_MONEY));
             for (JsonElement id : array(row,"employees",8)) if (!b.employees.add(uuid(id))) throw invalid();
             JsonObject stock=object(row.get("stock"));if(stock.size()>Good.values().length)throw invalid();
@@ -121,6 +128,24 @@ public final class CityLifeCodec {
                 b.lastFoodIntake=new FoodIntakeReceipt(number(receipt,"shipmentSequence",1,Long.MAX_VALUE),
                         text(receipt,"source",128,false),text(receipt,"destination",128,false),enumeration(receipt,"good",Good.class),
                         integer(receipt,"quantity",1,8),number(receipt,"payment",1,CityLifeState.MAX_MONEY));
+            }
+            if(row.has("finiteGoodsIntakes")){
+                JsonObject receipts=object(row.get("finiteGoodsIntakes"));
+                if(receipts.size()>Good.values().length)throw invalid();
+                for(String key:receipts.keySet()){
+                    Good good=Good.valueOf(key);
+                    JsonObject receipt=object(receipts.get(key));
+                    fields(receipt,"version","sequence","supplier","destination","good","commodity","quantity","payment");
+                    JsonObject supplier=object(receipt.get("supplier"));fields(supplier,"version","owner","source");
+                    var source=new FiniteGoodsSupplier(integer(supplier,"version",1,CityLifeState.FINITE_GOODS_VERSION),
+                            enumeration(supplier,"owner",FiniteGoodsOwner.class),text(supplier,"source",128,false));
+                    var intake=new FiniteGoodsIntakeReceipt(integer(receipt,"version",1,CityLifeState.FINITE_GOODS_VERSION),
+                            number(receipt,"sequence",1,Long.MAX_VALUE),source,text(receipt,"destination",128,false),
+                            enumeration(receipt,"good",Good.class),text(receipt,"commodity",160,false),
+                            integer(receipt,"quantity",1,8),number(receipt,"payment",1,CityLifeState.MAX_MONEY));
+                    if(good!=intake.good())throw invalid();
+                    b.finiteGoodsIntakes.put(good,intake);
+                }
             }
             b.totalSales = number(row,"totalSales",0,Long.MAX_VALUE); b.totalWages = number(row,"totalWages",0,Long.MAX_VALUE); put(s.businesses,b.facility,b);
         }
@@ -212,6 +237,7 @@ public final class CityLifeCodec {
         }
         long latestIntakePayments=0;
         Set<Long> latestFoodShipments=new HashSet<>();
+        Map<FiniteGoodsSupplier,Set<Long>> latestGoodsShipments=new java.util.HashMap<>();
         for (Business b : s.businesses.values()) {
             Property facility = s.properties.get(b.facility);
             if (facility == null || !CityLifeState.BUSINESS.contains(facility.kind) || b.country != facility.country) throw invalid();
@@ -223,6 +249,14 @@ public final class CityLifeCodec {
                 var receipt=b.lastFoodIntake;
                 if(!receipt.destination().equals(b.facility)||!receipt.good().admitted(facility.kind)
                         ||!latestFoodShipments.add(receipt.shipmentSequence())
+                        ||latestIntakePayments>s.externalOutflow-receipt.payment())throw invalid();
+                latestIntakePayments+=receipt.payment();
+            }
+            for(var entry:b.finiteGoodsIntakes.entrySet()){
+                var receipt=entry.getValue();
+                if(s.infrastructureFingerprint.isEmpty()||entry.getKey()!=receipt.good()
+                        ||!receipt.destination().equals(b.facility)||!receipt.good().admitted(facility.kind)
+                        ||!latestGoodsShipments.computeIfAbsent(receipt.supplier(),ignored->new HashSet<>()).add(receipt.sequence())
                         ||latestIntakePayments>s.externalOutflow-receipt.payment())throw invalid();
                 latestIntakePayments+=receipt.payment();
             }

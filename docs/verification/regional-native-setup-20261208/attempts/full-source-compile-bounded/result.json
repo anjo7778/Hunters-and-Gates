@@ -1,0 +1,11 @@
+{
+  "source_sha": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+  "origin": "local executor",
+  "exit_code": 130,
+  "timed_out": false,
+  "interrupted": true,
+  "interruption_reason": "Stopped after actual Vineflower Java heap space OutOfMemoryError; no addon Java compilation reached. Session reported exit 130.",
+  "last_sample_elapsed_seconds": 136.415,
+  "oom_occurrences": 21,
+  "final_git_status": ""
+}

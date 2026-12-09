@@ -1,0 +1,11 @@
+# Actual stair walk passed; the column fixture violated its coordinate contract
+
+The original native profile executed the **two exact selected methods** on clean source `cb9f7a7770573ab8251e186e74bfe14439b53019`. Runtime module isolation passed. The invocation completed normal save and shutdown in 57.208 seconds with one passing case and one failed case; its overall qualification is **failed**.
+
+`sameNativeVillagerClimbsAndDescendsStairsAroundAPillar` passed. The same actual native villager travelled 15.100853869403968 blocks over 95 observed walk ticks, visited both stair rows in both directions and passed around the pillar. The largest observed movement was 0.5486867575634691 blocks. AI, gravity and collision remained enabled. The actual CityLife native standing predicate accepted the course's upper stair target. Its UUID, positions, process/source identity and component-only scope are preserved in `native-stair-walk.json`.
+
+`nativeColumnsPreserveFlatReceiptsAndRefuseUnsupportedStairs` failed on its first original flat column, before the remaining assertions. The GameTest/Tellus origin was near X -10,647,533 and Z 10,947,346. `NativeParkingEndpoint.Column` retains an explicit X/Z bound of 2,000,000, so constructing the endpoint at that framework-selected scene correctly threw `Invalid native endpoint column`. This is a constructed fixture placement error; it is not evidence that the flat or stair physical predicate failed inside its original coordinate domain. The repair must place actual test blocks inside that unchanged domain.
+
+The command, launcher hashes and files, full compressed runtime log, original JUnit XML, exact result, actual walk receipt and complete stopped-world file hashes are retained. The full original game directory was renamed and preserved without deleting or modifying its files. Source/runtime hashes for this same revision are in `../regional-native-integration-cb9f7a77/source-manifest.json.gz`.
+
+The passing walk component does not qualify an original native lot, household, employee, regional delivery or recovery. A later corrected fixture run must pass both selected methods; it cannot retroactively turn this overall failed run into a pass.

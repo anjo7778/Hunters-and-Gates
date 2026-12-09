@@ -1,0 +1,62 @@
+{
+  "population-fresh.json": {
+    "bytes": 33856,
+    "sha256": "29e79e1bb617e665ca7a8f49bef3c00de685220b43788db3fb6a549e036fc0ea",
+    "original_sha256": "29e79e1bb617e665ca7a8f49bef3c00de685220b43788db3fb6a549e036fc0ea",
+    "original_bytes": 33856
+  },
+  "population-fresh-stopped.json": {
+    "bytes": 944,
+    "sha256": "078059d2c57dd3015f0fa3229cb341e3eaaf7c5be609d0b1fe99c7ab5891ed8a",
+    "original_sha256": "078059d2c57dd3015f0fa3229cb341e3eaaf7c5be609d0b1fe99c7ab5891ed8a",
+    "original_bytes": 944
+  },
+  "population-progress.json": {
+    "bytes": 225,
+    "sha256": "425c877524a8d591c544b2ceb0a9ebd5dad215bbe55cd08d353d7cda0095e628",
+    "original_sha256": "425c877524a8d591c544b2ceb0a9ebd5dad215bbe55cd08d353d7cda0095e628",
+    "original_bytes": 225
+  },
+  "population-source.json.gz": {
+    "bytes": 359683,
+    "sha256": "8f1841db6eeeed940cf4d3781df7750a254958f9bb1d76d0ee17ece13c02892b",
+    "original_sha256": "3857a579e90bccfcffa27cf8396447196b8d3ea464198b1a66ebb9a88101288d",
+    "original_bytes": 1224673
+  },
+  "fresh.log.gz": {
+    "bytes": 17401,
+    "sha256": "5eef49b6cee2c611117ee07f7d48ee2bea53d018c58542f9904f3825591433c5",
+    "original_sha256": "9ee432b5ab5924489a1becf83be57fd2caf10e3dc92641f7a34aaa86853bf3a6",
+    "original_bytes": 142099
+  },
+  "fresh-launch.json": {
+    "bytes": 1022,
+    "sha256": "6020f837f51d92a97d822996ede85dd135b3797daf055b288a465162e479cd8b",
+    "original_sha256": "6020f837f51d92a97d822996ede85dd135b3797daf055b288a465162e479cd8b",
+    "original_bytes": 1022
+  },
+  "preflight-enospc.log.gz": {
+    "bytes": 1552,
+    "sha256": "874d4666d64c34e142d363226a658953a56b5aaa4b6ff67228c693b53eee5149",
+    "original_sha256": "2600e02f2877c174e3efd2b0ae0aa42853caf37e8afdfa0091fc1c5f0624c046",
+    "original_bytes": 6007
+  },
+  "preflight-enospc-launch.json": {
+    "bytes": 917,
+    "sha256": "97833228298f9585f9d13c8ecf8898b450fe98e47f62562fa83ce6cd89387aa1",
+    "original_sha256": "97833228298f9585f9d13c8ecf8898b450fe98e47f62562fa83ce6cd89387aa1",
+    "original_bytes": 917
+  },
+  "exact-lot-bounds.json": {
+    "bytes": 38960,
+    "sha256": "9864215d6f3e585adbb552609a0c88b38080b21e42bf1be0935957c913008fda",
+    "original_sha256": "9864215d6f3e585adbb552609a0c88b38080b21e42bf1be0935957c913008fda",
+    "original_bytes": 38960
+  },
+  "huntersgates_city_provider.dat": {
+    "bytes": 219,
+    "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308",
+    "original_sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308",
+    "original_bytes": 219
+  }
+}

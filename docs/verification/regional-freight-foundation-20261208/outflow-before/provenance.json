@@ -1,0 +1,6 @@
+{
+  "production_source": "/workspace/scratch/9d34ff152c3f/validation-runtime/business-freight-native-codec-1/source/addon/src/main/java/com/huntersandgates/transport/service/FoodFreightBooking.java",
+  "production_sha256": "39faad33d4a7a0518ea527750c92451403cf4eb5ed1eece329b318b4e9c85274",
+  "changed_test_source": "/workspace/scratch/9d34ff152c3f/validation-runtime/business-freight-native-codec-2/source/addon/src/test/java/com/huntersandgates/transport/service/FoodFreightBookingTest.java",
+  "expected_test_exit": 1
+}

@@ -53,7 +53,8 @@ public final class NativeCitySupplySettlement {
         var food=foodOwner.economy();
         var manifest=food.pendingCitySupply(destination);
         if(manifest!=null){
-            if(!supplier.equals(manifest.source())||!position.equals(manifest.position()))return;
+            if(!supplier.equals(manifest.source())||!position.equals(manifest.position())
+                    ||!CitySupplyCoordinator.localShipment(food,manifest))return;
             var shipment=food.shipments().stream().filter(s->s.id().equals(manifest.shipmentId())).findFirst().orElse(null);
             if(shipment==null||shipment.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_PICKUP
                     &&shipment.status()!=FoodEconomy.ShipmentStatus.WAITING_FOR_CITY_RECEIPT)return;
@@ -64,7 +65,8 @@ public final class NativeCitySupplySettlement {
             return;
         }
         var previous=food.latestCitySupplyAcknowledgement(destination);
-        if(previous!=null&&(!supplier.equals(previous.source())||!position.equals(previous.position())))return;
+        if(previous!=null&&(!supplier.equals(previous.source())||!position.equals(previous.position())
+                ||!CitySupplyCoordinator.localShipment(food,previous)))return;
         if(previous==null&&!operational)return;
         // A mapped previous acknowledgement reaches its save retry even with
         // no new demand, a closed route or no driver. A closed route supplies
@@ -105,18 +107,19 @@ public final class NativeCitySupplySettlement {
             // Retry that exact acknowledgement; never admit a new shipment
             // in the same visit as the repaired final checkpoint.
             var previous=food.latestCitySupplyAcknowledgement(destination);
-            if(previous!=null&&(!supplier.equals(previous.source())||!position.equals(previous.position())))
+            if(previous!=null&&(!supplier.equals(previous.source())||!position.equals(previous.position())
+                    ||!CitySupplyCoordinator.localShipment(food,previous)||!CitySupplyCoordinator.localShipment(diskFood.economy(),previous)))
                 return new Admission(null,false);
             if(previous!=null&&food.pendingCitySupply(destination)==null
                     &&food.citySupplyEvidence(previous)==CitySupplyRecovery.Source.RETIRED
                     &&!com.huntersandgates.food.economy.CitySupplyAdmission.previousComplete(food,diskFood.economy(),city,diskCity,destination,supplier)){
-                var retry=CitySupplyCoordinator.step(food,city,previous,diskFood.economy().citySupplyEvidence(previous),
-                        java.util.Optional.of(diskCity),CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY,true);
+                var retry=CitySupplyCoordinator.localStep(food,diskFood.economy(),city,diskCity,previous,
+                        CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY,true);
                 if(retry.decision()==CitySupplyRecovery.Decision.WAIT_FOR_SOURCE_ACK_SAVE)
                     saveFood(level,foodOwner,foodPath,previous);
                 return new Admission(null,false);
             }
-            reserved=com.huntersandgates.food.economy.CitySupplyAdmission.reserveNext(food,diskFood.economy(),
+            reserved=com.huntersandgates.food.economy.CitySupplyAdmission.reserveNextLocal(food,diskFood.economy(),
                     city,diskCity,destination,supplier,position,commissionedLocalRoute,driverAllowed);
             if(reserved==null)return new Admission(null,false);
             foodOwner.setDirty();
@@ -139,7 +142,8 @@ public final class NativeCitySupplySettlement {
                 ||storage==null||foodOwner==null||!foodOwner.healthy()||!foodOwner.settings().enabled()
                 ||!(societyOwner instanceof SocietyServicesCarrier carrier)||carrier.hg$getQuarantinedServices()!=null
                 ||carrier.hg$getServices()==null||manifest==null
-                ||authority!=CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY||!commissioned)return blocked();
+                ||authority!=CityLifeState.FoodSupplyAuthority.FINITE_DELIVERY_ONLY||!commissioned
+                ||!CitySupplyCoordinator.localShipment(foodOwner.economy(),manifest))return blocked();
         CityLifeState city=carrier.hg$getServices().cityLife();
         try{
             var accessor=(WorkshopDataStorageAccessor)(Object)storage;
@@ -153,9 +157,11 @@ public final class NativeCitySupplySettlement {
             IOUtilities.waitUntilIOWorkerComplete();
             if(!regular(foodPath)||!regular(cityPath)||Files.isSameFile(foodPath,cityPath))return blocked();
             force(foodPath);force(cityPath);
-            var savedSource=FoodSavedData.primaryCitySupplyEvidence(foodPath.getParent(),level.registryAccess(),manifest);
+            var savedFood=FoodSavedData.readPrimary(foodPath.getParent(),level.registryAccess()).orElse(null);
+            if(savedFood==null)return blocked();
+            var savedSource=savedFood.economy().citySupplyEvidence(manifest);
             var savedCity=SocietyServicesStorage.readPrimaryCity(cityPath);
-            var result=CitySupplyCoordinator.step(foodOwner.economy(),city,manifest,savedSource,savedCity,authority,commissioned);
+            var result=CitySupplyCoordinator.localStep(foodOwner.economy(),savedFood.economy(),city,savedCity.orElse(null),manifest,authority,commissioned);
             boolean verified=false;
             if(result.cityChanged())societyOwner.setDirty();
             if(result.foodChanged())foodOwner.setDirty();
@@ -223,12 +229,12 @@ public final class NativeCitySupplySettlement {
         }finally{if(!ok)society.setDirty();}
     }
 
-    private static Path ownerPath(WorkshopDataStorageAccessor accessor,SavedData owner){
+    static Path ownerPath(WorkshopDataStorageAccessor accessor,SavedData owner){
         var names=accessor.huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==owner)
                 .map(Map.Entry::getKey).toList();
         return names.size()==1?accessor.huntersgates$dataFile(names.getFirst()).toPath().toAbsolutePath().normalize():null;
     }
-    private static boolean regular(Path path){
+    static boolean regular(Path path){
         return Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS);
     }
     private static void force(Path path)throws java.io.IOException{
@@ -236,7 +242,7 @@ public final class NativeCitySupplySettlement {
             channel.force(true);
         }
     }
-    private static boolean writeExisting(ServerLevel level,SavedData owner,Path path)throws Exception{
+    static boolean writeExisting(ServerLevel level,SavedData owner,Path path)throws Exception{
         if(!regular(path))return false;
         owner.setDirty();
         owner.save(path.toFile(),level.registryAccess());

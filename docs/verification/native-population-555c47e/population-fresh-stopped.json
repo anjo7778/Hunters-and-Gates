@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "source": "555c47e7e48bc512893bb1675911ff41e68972d6",
+  "session": "54f75e92-cb46-4618-99af-db39f30fc8de",
+  "process_id": 752,
+  "city_json": "{\"schema\":1,\"infrastructure\":\"\",\"initialCapital\":0,\"externalInflow\":0,\"externalOutflow\":0,\"facilityCursor\":0,\"personCursor\":0,\"incidentCursor\":0,\"density\":24,\"businessCursor\":0,\"parcelCursor\":0,\"hunterCursor\":0,\"properties\":[],\"civilians\":[],\"households\":[],\"businesses\":[],\"incidents\":[],\"reports\":[],\"trainingSessions\":[],\"repairs\":[],\"parcels\":[],\"hunterJourneys\":[],\"publicFunds\":[],\"recovery\":[]}",
+  "owners_sha256": {
+    "hunter_society": "4fa38c23c1af629bc24a8a744d51a76cdd3c040454a8c439c3bd5787ff854974",
+    "huntersgates_city_provider": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+  },
+  "report_sha256": "8fd5437fdfc1eca7d912001825a733a169557c5865e2c509d2a26da260031d40"
+}

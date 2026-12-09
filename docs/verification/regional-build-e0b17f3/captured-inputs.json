@@ -1,0 +1,67 @@
+{
+  "source": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "scope": "ordinary build and archive inspection only; no native restart acceptance",
+  "source_files_verified": 4271,
+  "runtime_mods_verified": 28,
+  "jar_hash_verified": "a8c53019413843cca5ece8fb3223cbf91339651799b7c14e8d3caa78c941a476",
+  "jar_entry_count": 5034,
+  "jar_class_entries": 3437,
+  "files": [
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-build-e0b17f3/summary.json",
+      "retained": "summary.json",
+      "original_sha256": "94129c38186488d323e4baac975c2ae824a72c429b87a8466d13a26aca425300",
+      "original_size": 2433,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-build-e0b17f3/command.json",
+      "retained": "command.json",
+      "original_sha256": "7f024962fa3b6606907433f558b282e18fa74b35c8262a30819c2673618e8d22",
+      "original_size": 1114,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-build-e0b17f3/source-manifest.json.gz",
+      "retained": "source-manifest.json.gz",
+      "original_sha256": "585f0d4e73a8e11cac610a59391d46fac92e35f53b789b62f9fc58d4e113daac",
+      "original_size": 213635,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-build-e0b17f3/junit-reports.tar.gz",
+      "retained": "junit-reports.tar.gz",
+      "original_sha256": "3177a18cc39c3a83986e612c629778a3dfbe3fdfc2642a51cd0ac455913893dd",
+      "original_size": 78115,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-build-e0b17f3/gradle.log",
+      "retained": "gradle.log.gz",
+      "original_sha256": "20a9d368ef3ee5d3b718540fe8cd873b254f85bc79c2971f89f6e087af80b83e",
+      "original_size": 8041,
+      "compression": "gzip"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/run_frozen_build.py",
+      "retained": "run_frozen_build.py",
+      "original_sha256": "bfa73201b1ecd3b5eb9139c131be3c793e1d7eda579b34d1548040bf4c7aa07b",
+      "original_size": 5580,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+      "retained": "run_regional_gradle.py",
+      "original_sha256": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a",
+      "original_size": 1675,
+      "compression": "none"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+      "retained": "declared-artifacts.init.gradle",
+      "original_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+      "original_size": 1078,
+      "compression": "none"
+    }
+  ]
+}

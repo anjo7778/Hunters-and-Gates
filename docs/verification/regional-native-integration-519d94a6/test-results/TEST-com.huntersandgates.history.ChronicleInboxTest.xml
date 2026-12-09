@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.history.ChronicleInboxTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:24.476Z" hostname="0b90cb3e02d9" time="0.134">
+  <properties/>
+  <testcase name="captureOverflowUsesArchiveSpaceBeforeReportingFailure()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.073"/>
+  <testcase name="invalidDependencyDoesNotStarveOtherPendingEvents()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.001"/>
+  <testcase name="schemaThreePreservesCaptureGapWithoutInventingCountryRevision()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.001"/>
+  <testcase name="inboxBackpressureIsExplicitAndNoRecordIsEvicted()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.001"/>
+  <testcase name="fullArchiveRetainsPendingRecordsAndRejectsConflictingDirectImport()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.054"/>
+  <testcase name="schemaOneUpgradesWithoutInventingPendingRecords()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.0"/>
+  <testcase name="schemaTwoRetainsPendingRecordsAndMigratesGapStatus()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.0"/>
+  <testcase name="queuedRecordsAndTheirOrderSurviveSave()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.001"/>
+  <testcase name="rejectsDuplicatePendingRecordsInSnapshot()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.0"/>
+  <testcase name="schemaFourRetainsExactMigrationRevision()" classname="com.huntersandgates.history.ChronicleInboxTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

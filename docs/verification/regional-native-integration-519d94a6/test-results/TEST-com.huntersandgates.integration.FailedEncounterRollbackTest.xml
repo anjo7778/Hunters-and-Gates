@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.integration.FailedEncounterRollbackTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:25.304Z" hostname="0b90cb3e02d9" time="0.011">
+  <properties/>
+  <testcase name="absentForeignOrAmbiguousRuntimeMetadataCannotAuthorizeRollback()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.002"/>
+  <testcase name="factsAreRecheckedWhenRemovalRunsRatherThanCachedAtEntry()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.0"/>
+  <testcase name="ineligibleNestedConsumerCannotBorrowTheOuterPermit()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.001"/>
+  <testcase name="witnessDoesNotCrossThreads()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.001"/>
+  <testcase name="nativeConsumerExceptionsPropagateOnceAndClearTheirWitness()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.001"/>
+  <testcase name="nestedExceptionRestoresThePreviousWitnessWithoutLeakingTheFailedOne()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.0"/>
+  <testcase name="committedTrackedCompletedOrUnavailableBodiesRemainExcluded()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.001"/>
+  <testcase name="nestedOriginalConsumersHaveSeparateExactObjectsAndRestoreTheOuterScope()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.001"/>
+  <testcase name="incompleteOriginsOrMissingObservationStillCallTheNativeConsumer()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.0"/>
+  <testcase name="onlyTheOriginalConsumerIntervalPermitsItsExactObject()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.001"/>
+  <testcase name="wrongObjectOrRemovalReasonCannotReadOrUseTheWitness()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.0"/>
+  <testcase name="observationFailureAlsoClearsTheConsumerScope()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.001"/>
+  <testcase name="missingCopiedOrChangedNativeIdentityPreservesTheOriginalConsumer()" classname="com.huntersandgates.integration.FailedEncounterRollbackTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

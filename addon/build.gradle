@@ -387,6 +387,11 @@ def providerPins = new JsonSlurper().parse(file('modern-city-dependencies.lock.j
 def providerFiles = providerPins.collect { pin -> cityTerrainCandidate != null && pin.modId == 'cityworld' ? cityTerrainCandidate : file(".runtime-libs/${pin.filename}") }
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
+def cityRegionalCommodity = providers.gradleProperty('cityRegionalCommodity').getOrElse('food')
+if (!(cityRegionalCommodity in ['food', 'paper', 'book'])) throw new GradleException('Regional fixture commodity must be food, paper or book.')
+def cityRegionalMetadataOnlyValue = providers.gradleProperty('cityRegionalMetadataOnly').getOrElse('false')
+if (!(cityRegionalMetadataOnlyValue in ['true', 'false'])) throw new GradleException('Regional metadata-only diagnostic must be true or false.')
+def cityRegionalMetadataOnly = cityRegionalMetadataOnlyValue == 'true'
 def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
 def cityParkingProfiles = [prepared: 'CityParkingPreparedCut', economics: 'CityParkingEconomicsCut',
                            recovered: 'CityParkingNative', reopen: 'CityParkingNativeReopen']
@@ -417,6 +422,7 @@ sourceSets {
         output.resourcesDir = layout.buildDirectory.dir('resources/gameTest-' + gameTestProfile).get().asFile
         if (focusedEconomyTests) {
             java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java', '**/NativeFixtureReadiness.java'
+            if (foodTestsOnly) java.include '**/DiagnosticGameTestFilterMixin.java'
             if (currencyTestsOnly) java.include '**/Credits*GameTests.java'
             // A separate output prevents a prior full-suite compile from
             // leaving discoverable non-food test classes on this runtime path.
@@ -463,6 +469,14 @@ sourceSets {
             // The destruction-road probe shares the genuine transport fixture.
             java.exclude '**/NativeSocietyDestructionRoadGameTests.java'
         }
+        // Regional vehicle checkpoint and recovery own actual Automobility bodies
+        // and original Society records. Receiver uses the original Society fixture.
+        // Keep the courier control independent of both optional runtimes.
+        if (!transportRuntime || withoutSociety) {
+            java.exclude '**/NativeRegionalRecoveryGameTests.java'
+            java.exclude '**/NativeRegionalVehicleCheckpointGameTests.java'
+        }
+        if (withoutSociety) java.exclude '**/NativeRegionalReceiverGameTests.java'
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'
@@ -492,6 +506,10 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    cityRegionalFoodTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
     // The original fixture remains the only loose mod in this optional runtime.
     // Production classes and the provider enter solely through their actual JARs.
     cityParkingPackagedRuntime {
@@ -518,12 +536,14 @@ tasks.named('processGameTestResources', ProcessResources).configure {
     inputs.property 'currencyTestsOnly', currencyTestsOnly
     if (focusedEconomyTests) {
         // The focused source set intentionally omits unrelated test-only
-        // instrumentation. Keep every declared test mixin config valid and empty;
-        // production mod mixins are untouched.
+        // instrumentation. Food retains only its explicit diagnostic selector;
+        // all other test instrumentation stays empty. Production mixins are untouched.
         doLast {
             fileTree(sourceSets.gameTest.output.resourcesDir).matching { include '*.mixins.json' }.files.each { config ->
                 def document = new JsonSlurper().parse(config)
                 ['mixins', 'client', 'server'].each { side -> if (document.containsKey(side)) document[side] = [] }
+                if (foodTestsOnly && config.name == 'huntersgates.game_test.diagnostic.mixins.json')
+                    document.mixins = ['DiagnosticGameTestFilterMixin']
                 config.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(document)) + '\n'
             }
         }
@@ -547,6 +567,9 @@ configurations {
     cityStorefrontTestImplementation.extendsFrom implementation
     cityStorefrontTestCompileOnly.extendsFrom compileOnly
     cityStorefrontTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+    cityRegionalFoodTestImplementation.extendsFrom implementation
+    cityRegionalFoodTestCompileOnly.extendsFrom compileOnly
+    cityRegionalFoodTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
     cityParkingPackagedRuntimeImplementation.extendsFrom implementation
     cityParkingPackagedRuntimeRuntimeOnly.extendsFrom runtimeOnly
     runtimeClasspath.extendsFrom localRuntime
@@ -597,6 +620,7 @@ neoForge {
     addModdingDependenciesTo sourceSets.cityRoadTest
     addModdingDependenciesTo sourceSets.cityParkingTest
     addModdingDependenciesTo sourceSets.cityStorefrontTest
+    addModdingDependenciesTo sourceSets.cityRegionalFoodTest
     addModdingDependenciesTo sourceSets.cityParkingPackagedRuntime
     addModdingDependenciesTo sourceSets.clientTest
     // Workshop persistence regressions use real Minecraft NBT and BlockPos.
@@ -624,6 +648,9 @@ neoForge {
         }
         huntersgates_city_storefront_test {
             sourceSet sourceSets.cityStorefrontTest
+        }
+        huntersgates_regional_food_test {
+            sourceSet sourceSets.cityRegionalFoodTest
         }
         huntersgates_client_test {
             sourceSet sourceSets.clientTest
@@ -706,6 +733,38 @@ neoForge {
                 systemProperty 'huntersgates.storefrontOnly', providers.gradleProperty('storefrontOnly').getOrElse('false')
             }
         }
+        // Independent opt-in workstation proof. The existing two-SHOP profile
+        // keeps its commands, scene and reports unchanged.
+        ['fresh','reopen'].each { phase ->
+            register(phase == 'fresh' ? 'cityWorkshopNative' : 'cityWorkshopNativeReopen') {
+                server()
+                sourceSet = sourceSets.cityStorefrontTest
+                loadedMods = [mods.huntersgates,mods.huntersgates_city_storefront_test]
+                programArgument '--nogui'
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx3G'
+                gameDirectory = layout.buildDirectory.dir('city-workshop-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+                systemProperty 'huntersgates.workshopProof', 'true'
+                systemProperty 'huntersgates.storefrontPhase', phase
+                systemProperty 'huntersgates.storefrontSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            }
+        }
+        // Independent real native population lifecycle proof. The existing
+        // SHOP and workshop observations keep their own profiles and gates.
+        ['fresh','reopen'].each { phase ->
+            register(phase == 'fresh' ? 'cityPopulationNative' : 'cityPopulationNativeReopen') {
+                server()
+                sourceSet = sourceSets.cityStorefrontTest
+                loadedMods = [mods.huntersgates,mods.huntersgates_city_storefront_test]
+                programArgument '--nogui'
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx3G'
+                gameDirectory = layout.buildDirectory.dir('city-population-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+                systemProperty 'huntersgates.populationProof', 'true'
+                systemProperty 'huntersgates.storefrontPhase', phase
+                systemProperty 'huntersgates.storefrontSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            }
+        }
         cityParkingPackagedProfiles.each { phase, suffix ->
             register(suffix.uncapitalize()) {
                 server()
@@ -719,6 +778,21 @@ neoForge {
                 systemProperty 'huntersgates.cityParkingCommissionPhase', phase == 'reopen' ? 'none' : phase
                 systemProperty 'huntersgates.cityParkingRuntimeProfile', cityParkingPackagedProfile
                 systemProperty 'huntersgates.cityParkingNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            }
+        }
+        ['fresh','reopen'].each { phase ->
+            register(phase == 'fresh' ? 'cityRegionalFoodNative' : 'cityRegionalFoodNativeReopen') {
+                server()
+                sourceSet = sourceSets.cityRegionalFoodTest
+                loadedMods = [mods.huntersgates,mods.huntersgates_regional_food_test]
+                programArgument '--nogui'
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx4096m'
+                gameDirectory = layout.buildDirectory.dir('city-regional-food-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+                systemProperty 'huntersgates.regionalFoodPhase', phase
+                systemProperty 'huntersgates.regionalFoodSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+                systemProperty 'huntersgates.regionalFoodCommodity', cityRegionalCommodity
+                if (cityRegionalMetadataOnly) systemProperty 'huntersgates.regionalFoodMetadataOnly', 'true'
             }
         }
         cityTerrainNative {
@@ -913,6 +987,7 @@ dependencies {
     cityRoadTestCompileOnly files(providerFiles)
     cityParkingTestCompileOnly files(providerFiles)
     cityStorefrontTestCompileOnly files(providerFiles)
+    cityRegionalFoodTestCompileOnly files(providerFiles)
     if (cityProviderPreviewEnabled) localRuntime files(providerFiles)
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
@@ -1309,6 +1384,8 @@ tasks.register('prepareWorkshopRestartEnvironment') {
                        file('../tools/run_workshop_restart.py'), file('../tools/verify_workshop_restart.py'),
                        file('../tools/run_city_food_restart.py'), file('../tools/verify_city_food_restart.py'),
                        file('../tests/test_city_food_restart.py'), file('../.github/workflows/food-economy.yml'),
+                       file('../tools/run_food_livestock_restart.py'), file('../tools/verify_food_livestock_restart.py'),
+                       file('../tests/test_food_livestock_restart.py'),
                        file('../tools/run_monster_save_migration.py'), file('../tools/verify_monster_save_migration.py'),
                        file('../tools/verify_native_parking_commission.py'), file('../tools/native_parking_profiles.py'),
                        file('../tools/world_backup.py'), file('../tests/test_monster_save_migration.py'),
@@ -2053,6 +2130,195 @@ def storefrontSourceInputs = {
         }
     }
     tasks.named(phase == 'fresh' ? 'runCityStorefrontNative' : 'runCityStorefrontNativeReopen').configure { dependsOn task }
+}
+
+['fresh','reopen'].each { phase ->
+    def prepare = tasks.register(phase == 'fresh' ? 'prepareCityWorkshopNative' : 'prepareCityWorkshopNativeReopen') {
+        dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityStorefrontTestClasses'), wukongRuntimeJar
+        doLast {
+            if (!fullPackRuntime || !transportRuntime || withoutSociety || !cityProviderPreviewEnabled || cityTerrainCandidate != null)
+                throw new GradleException('Native workshop proof requires the pinned full pack, transport, Society and stock CityWorld provider.')
+            providerPins.each { pin ->
+                def artifact = file('.runtime-libs/' + pin.filename)
+                if (!artifact.isFile() || artifact.length() != pin.size || MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != pin.sha256)
+                    throw new GradleException('Changed pinned native workshop provider dependency: ' + pin.filename)
+            }
+            def directory = layout.buildDirectory.dir('city-workshop-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+            def manifest = storefrontSourceInputs()
+            manifest.storefront_only = true
+            manifest.workshop_proof = true
+            def sourceFile = new File(directory,'workshop-source.json')
+            if (phase == 'fresh') {
+                if (new File(directory,'world').exists() || sourceFile.exists())
+                    throw new GradleException('Preserve the previous native workshop fixture; select a new cityPreviewRun.')
+                directory.mkdirs()
+                new File(directory,'workshop-fixture.marker').text = 'DECLARED THREE REAL WORKSTATIONS IN ORIGINAL NATIVE STORE LOTS; DISPOSABLE QUALIFICATION WORLD\n'
+                new File(directory,'eula.txt').text = 'eula=true\n'
+                new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\nlevel-name=world\nlevel-seed=9\nlevel-type=huntersgates_city_storefront_test:native_storefront\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
+                lockedPack.overrides.each { name, expected ->
+                    def input = file('../' + name)
+                    if (!name.startsWith('overrides/') || MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != expected)
+                        throw new GradleException('Changed original pack configuration: ' + name)
+                    def target = new File(directory,name.substring('overrides/'.length()))
+                    target.parentFile.mkdirs(); target.bytes = input.bytes
+                }
+                sourceFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+            } else {
+                if (!sourceFile.isFile() || new JsonSlurper().parse(sourceFile) != manifest)
+                    throw new GradleException('Workshop source, compiled classes or exact dependencies changed between processes.')
+                def original = new JsonSlurper().parse(new File(directory,'workshop-fresh.json'))
+                def stopped = new JsonSlurper().parse(new File(directory,'workshop-fresh-stopped.json'))
+                if (original.status != 'passed' || stopped.status != 'passed' || original.source != manifest.source || stopped.source != manifest.source)
+                    throw new GradleException('A passing native workshop registration and completed stop are required before reopen.')
+                stopped.owners_sha256.each { name, expected ->
+                    def input = new File(directory,'world/data/' + name + '.dat')
+                    if (!input.isFile() || MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != expected)
+                        throw new GradleException('An original stopped workshop owner changed before reopen: ' + name)
+                }
+            }
+        }
+    }
+    tasks.named(phase == 'fresh' ? 'runCityWorkshopNative' : 'runCityWorkshopNativeReopen').configure { dependsOn prepare }
+}
+
+// Regional qualification has a separate original-world fixture. Existing
+// parking, storefront and local-food profiles retain their original controls.
+def regionalFoodInputs = {
+    def repository = rootProject.projectDir.parentFile.toPath().toAbsolutePath().normalize()
+    def sets = [sourceSets.main, sourceSets.cityProvider, sourceSets.cityRegionalFoodTest]
+    def inputs = [file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'),
+                  file('modern-city-dependencies.lock.json'), file('../pack.lock.json'),
+                  file('../tools/verify_native_regional_food.py'), file('../tools/verify_native_parking_transport.py'),
+                  file('../tools/verify_native_parking_commission.py'), file('../tools/native_parking_profiles.py'),
+                  file('../tools/packaged_parking_runtime.py'), file('../tools/packlib.py')]
+    sets.each { inputs.addAll(it.allSource.files) }
+    def sources = new TreeMap<String,String>()
+    inputs.findAll { it.isFile() }.each { input ->
+        sources[repository.relativize(input.toPath().toAbsolutePath().normalize()).toString().replace(File.separatorChar,'/' as char)] =
+                MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+    }
+    def compiled = new TreeMap<String,String>()
+    sets.each { set ->
+        set.output.files.findAll { it.isDirectory() }.each { folder ->
+            fileTree(folder).files.findAll { it.isFile() }.each { input ->
+                compiled[set.name + '/' + folder.toPath().relativize(input.toPath()).toString().replace(File.separatorChar,'/' as char)] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+        }
+    }
+    def runtime = new TreeMap<String,String>()
+    (runtimeMods.collect { file('.runtime-libs/' + it.filename) } + providerFiles + [wukongRuntimeJar.get().archiveFile.get().asFile]).each { input ->
+        if (!input.isFile()) throw new GradleException('Missing exact regional runtime input: ' + input)
+        runtime[input.name] = MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+    }
+    [schema: 1, source: providers.environmentVariable('GITHUB_SHA').getOrElse('local'), sources: sources, compiled: compiled, runtime: runtime]
+}
+['fresh','reopen'].each { phase ->
+    def prepare = tasks.register(phase == 'fresh' ? 'prepareCityRegionalFoodNative' : 'prepareCityRegionalFoodNativeReopen') {
+        dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityRegionalFoodTestClasses'), wukongRuntimeJar
+        doLast {
+            if (cityRegionalMetadataOnly && phase != 'fresh')
+                throw new GradleException('Regional metadata-only discovery requires a new fresh fixture; it cannot reopen or qualify acceptance.')
+            if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || !cityProviderPreviewEnabled
+                    || cityTerrainCandidate != null || currencyCandidate || taczCandidate != null || foodRuntime || currencyRuntime || foodTestsOnly || currencyTestsOnly)
+                throw new GradleException('Native regional qualification requires the unchanged pinned full pack, cities, transport, Society and ordinary CityWorld profile.')
+            def packages = { set -> set.java.files.collect { source ->
+                def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/
+                if (!match.find()) throw new GradleException('Regional source has no declared package: ' + source)
+                match.group(1)
+            } as Set }
+            def shared = packages(sourceSets.cityRegionalFoodTest).intersect(packages(sourceSets.main) + packages(sourceSets.cityProvider))
+            if (!shared.isEmpty()) throw new GradleException('Regional fixture shares native module packages: ' + shared)
+            providerPins.each { pin ->
+                def input = file('.runtime-libs/' + pin.filename)
+                if (!input.isFile() || input.length() != pin.size || MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != pin.sha256)
+                    throw new GradleException('Changed original regional provider dependency: ' + pin.filename)
+            }
+            def directory = layout.buildDirectory.dir('city-regional-food-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+            def manifest = regionalFoodInputs()
+            manifest.commodity_mode = cityRegionalCommodity
+            if (cityRegionalMetadataOnly) manifest.metadata_only = true
+            def checkpoint = new File(directory, 'regional-food-source.json')
+            if (phase == 'fresh') {
+                if (new File(directory, 'world').exists() || checkpoint.exists())
+                    throw new GradleException('Preserve the previous regional fixture world; choose a new cityPreviewRun.')
+                directory.mkdirs()
+                new File(directory, 'regional-food-fixture.marker').text = UUID.randomUUID().toString() + '\n'
+                new File(directory, 'eula.txt').text = 'eula=true\n'
+                new File(directory, 'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\nlevel-name=world\nlevel-seed=9\nlevel-type=huntersgates_regional_food_test:native_regional_food\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
+                lockedPack.overrides.each { name, expected ->
+                    def input = file('../' + name)
+                    if (!name.startsWith('overrides/') || MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != expected)
+                        throw new GradleException('Changed original pack configuration: ' + name)
+                    def target = new File(directory, name.substring('overrides/'.length()))
+                    target.parentFile.mkdirs();target.bytes = input.bytes
+                }
+                checkpoint.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+            } else {
+                if (!checkpoint.isFile() || new JsonSlurper().parse(checkpoint) != manifest)
+                    throw new GradleException('Original regional source, compiled classes or pinned runtime changed between processes.')
+                def report = new JsonSlurper().parse(new File(directory, 'regional-food-fresh.json'))
+                def stopped = new JsonSlurper().parse(new File(directory, 'regional-food-fresh-stopped.json'))
+                if (report.status != 'passed' || stopped.status != 'passed' || report.source != manifest.source || stopped.source != manifest.source)
+                    throw new GradleException('Regional reopen requires passing actual first-process observations and a completed native stop.')
+                stopped.owners_sha256.each { name, expected ->
+                    def input = new File(directory, 'world/' + name)
+                    if (!input.isFile() || MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != expected)
+                        throw new GradleException('Original regional owner bytes changed before native reopen: ' + name)
+                }
+            }
+        }
+    }
+    tasks.named(phase == 'fresh' ? 'runCityRegionalFoodNative' : 'runCityRegionalFoodNativeReopen').configure { dependsOn prepare }
+}
+
+['fresh','reopen'].each { phase ->
+    def prepare = tasks.register(phase == 'fresh' ? 'prepareCityPopulationNative' : 'prepareCityPopulationNativeReopen') {
+        dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityStorefrontTestClasses'), wukongRuntimeJar
+        doLast {
+            if (!fullPackRuntime || !transportRuntime || withoutSociety || !cityProviderPreviewEnabled || cityTerrainCandidate != null)
+                throw new GradleException('Native population proof requires the pinned full pack, transport, Society and stock CityWorld provider.')
+            providerPins.each { pin ->
+                def artifact = file('.runtime-libs/' + pin.filename)
+                if (!artifact.isFile() || artifact.length() != pin.size || MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != pin.sha256)
+                    throw new GradleException('Changed pinned native population provider dependency: ' + pin.filename)
+            }
+            def directory = layout.buildDirectory.dir('city-population-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+            def manifest = storefrontSourceInputs()
+            manifest.storefront_only = true
+            manifest.population_proof = true
+            def sourceFile = new File(directory,'population-source.json')
+            if (phase == 'fresh') {
+                if (new File(directory,'world').exists() || sourceFile.exists())
+                    throw new GradleException('Preserve the previous native population fixture; select a new cityPreviewRun.')
+                directory.mkdirs()
+                new File(directory,'population-fixture.marker').text = 'DECLARED TWO REAL BEDS, CIVIC EQUIPMENT AND WORKSTATIONS IN ORIGINAL NATIVE LOTS; ORIGINAL HOUSEHOLD AND NORMAL EMPLOYMENT/WALK/PAY; DISPOSABLE QUALIFICATION WORLD\n'
+                new File(directory,'eula.txt').text = 'eula=true\n'
+                new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\nlevel-name=world\nlevel-seed=9\nlevel-type=huntersgates_city_storefront_test:native_storefront\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
+                lockedPack.overrides.each { name, expected ->
+                    def input = file('../' + name)
+                    if (!name.startsWith('overrides/') || MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != expected)
+                        throw new GradleException('Changed original pack configuration: ' + name)
+                    def target = new File(directory,name.substring('overrides/'.length()))
+                    target.parentFile.mkdirs(); target.bytes = input.bytes
+                }
+                sourceFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+            } else {
+                if (!sourceFile.isFile() || new JsonSlurper().parse(sourceFile) != manifest)
+                    throw new GradleException('Population source, compiled classes or exact dependencies changed between processes.')
+                def original = new JsonSlurper().parse(new File(directory,'population-fresh.json'))
+                def stopped = new JsonSlurper().parse(new File(directory,'population-fresh-stopped.json'))
+                if (original.status != 'passed' || stopped.status != 'passed' || original.source != manifest.source || stopped.source != manifest.source)
+                    throw new GradleException('A passing native population commute checkpoint and completed stop are required before reopen.')
+                stopped.owners_sha256.each { name, expected ->
+                    def input = new File(directory,'world/data/' + name + '.dat')
+                    if (!input.isFile() || MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != expected)
+                        throw new GradleException('An original stopped population owner changed before reopen: ' + name)
+                }
+            }
+        }
+    }
+    tasks.named(phase == 'fresh' ? 'runCityPopulationNative' : 'runCityPopulationNativeReopen').configure { dependsOn prepare }
 }
 
 // A rerun never removes a previously generated preview save or evidence.

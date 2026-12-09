@@ -39,6 +39,22 @@ public final class CitySupplyCoordinator {
         return CitySupplyRecovery.Receiver.NOT_APPLIED;
     }
 
+    /** Local delivery never owns an attached regional shipment, including
+     * its retained terminal receipt after the source has acknowledged it. */
+    public static boolean localShipment(FoodEconomy food,FoodEconomy.CitySupplyManifest manifest){
+        return food!=null&&manifest!=null&&food.regionalShipment(manifest.sequence()).isEmpty();
+    }
+
+    /** The local native adapter must check both original Food owners before
+     * settling. An older live copy cannot hide a saved regional attachment.
+     * A preexisting unattached local shipment may finish even if its shop was
+     * subsequently enrolled for future regional deliveries. */
+    public static Result localStep(FoodEconomy food,FoodEconomy savedFood,CityLifeState city,CityLifeState savedCity,
+                                   FoodEconomy.CitySupplyManifest manifest,FoodSupplyAuthority authority,boolean commissioned){
+        if(!localShipment(food,manifest)||!localShipment(savedFood,manifest))return blocked();
+        return step(food,city,manifest,savedFood.citySupplyEvidence(manifest),Optional.ofNullable(savedCity),authority,commissioned);
+    }
+
     /** The actual mapped store must be in finite-delivery mode and still
      * commissioned. Primary source evidence and detached city checkpoint
      * come from the native readers, after a completed save barrier.

@@ -1,0 +1,123 @@
+{
+  "closer_stores_now_returned": [
+    [
+      163,
+      -32
+    ],
+    [
+      164,
+      -32
+    ]
+  ],
+  "complete_district_preflights": 0,
+  "interpretation": [
+    "Parking-medoid query finds closer native storefront metadata than the city-center query.",
+    "Only two retained parking sides touch original native RoadLot metadata. Intermediate parking lots do not become road endpoints merely because they would fit a smaller envelope.",
+    "The current fixed12-by12 rectangle rejects an eastern candidate with metadata envelope14-by11 before measuring an actual service point or doorway.",
+    "A nonsquare union alone does not establish feasibility: the required original road-side endpoints and full district still need measured qualification.",
+    "The next fixture charges every physical probe to one144-chunk ledger, then uses actual service/door/road observations and original waypoint/body40/target8 coverage before freezing the full scene.",
+    "No assumption of a natural foundation, clearance by demolition, or expanded walking limit is introduced."
+  ],
+  "native_city_center": [
+    2656,
+    75,
+    -576
+  ],
+  "native_qualified_pair": false,
+  "physical_parking_observations": 0,
+  "physical_scene_chunks": 0,
+  "report_sha256": "ee4cea8e649228d35116a82beac60300542684de4bc533d5b246b7751f27854a",
+  "scope": "Read-only interpretation of original regional-05 metadata. No physical endpoints, doorway, native road or complete Food placement was qualified.",
+  "seed": 9,
+  "source": "01dbad8a2703f3dfea8673b41056dafb1cc4aedc",
+  "source_sides_observed": 28,
+  "source_sides_with_original_native_road": [
+    {
+      "adjacent_chunk": [
+        167,
+        -31
+      ],
+      "adjacent_native_road": true,
+      "adjacent_native_type": "RoadLot",
+      "district_origin": [
+        2692,
+        66,
+        -510
+      ],
+      "fixed_scene_union_rejections": 11,
+      "last_mile_lower_bound_rejections": 85,
+      "metadata_accepted_pairs": 0,
+      "nearby_destination_parking": 6,
+      "nearest_storefront_lower_bound_squared": 0,
+      "occupied_native_columns": 2551,
+      "original_native_types": {
+        "ConcreteLot": 214,
+        "CornerShopLot": 228,
+        "HouseLot": 1191,
+        "OfficeBuildingLot": 681,
+        "RoadLot": 237,
+        "VanillaNatureLot": 5935
+      },
+      "protected_footprint_rejections": 0,
+      "smallest_rejected_scene": {
+        "depth": 11,
+        "fixed_depth": 12,
+        "fixed_width": 12,
+        "required_chunk_bounds": [
+          160,
+          -36,
+          173,
+          -26
+        ],
+        "width": 14
+      },
+      "source_parking_chunk": [
+        166,
+        -31
+      ],
+      "storefront_pairs_considered": 96,
+      "unknown_columns": 0
+    },
+    {
+      "adjacent_chunk": [
+        161,
+        -33
+      ],
+      "adjacent_native_road": true,
+      "adjacent_native_type": "RoadLot",
+      "district_origin": [
+        2605,
+        66,
+        -532
+      ],
+      "fixed_scene_union_rejections": 0,
+      "last_mile_lower_bound_rejections": 86,
+      "metadata_accepted_pairs": 0,
+      "nearby_destination_parking": 6,
+      "nearest_storefront_lower_bound_squared": 0,
+      "occupied_native_columns": 5813,
+      "original_native_types": {
+        "ConcreteLot": 530,
+        "CornerShopLot": 265,
+        "HouseLot": 448,
+        "OfficeBuildingLot": 117,
+        "ParkingLot": 970,
+        "RoadLot": 2428,
+        "StoreBuildingLot": 1055,
+        "VanillaNatureLot": 2673
+      },
+      "protected_footprint_rejections": 10,
+      "source_parking_chunk": [
+        161,
+        -32
+      ],
+      "storefront_pairs_considered": 96,
+      "unknown_columns": 0
+    }
+  ],
+  "storefront_search_anchor": [
+    2616,
+    75,
+    -488
+  ]
+}

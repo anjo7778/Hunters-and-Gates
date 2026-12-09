@@ -16,6 +16,21 @@ import java.util.function.Predicate;
 public final class CitySupplyAdmission {
     private CitySupplyAdmission(){}
 
+    /** Regional enrollment owns future food reservations at this exact
+     * destination. Other commodities and other stores keep their existing
+     * local behavior; this read-only test never rebinds a supplier. */
+    public static boolean localReservationAllowed(FoodEconomy food,String destination){
+        return food!=null&&destination!=null&&food.regionalRoutes().stream()
+                .noneMatch(route->route.destination().equals(destination)&&route.commodity().equals("food"));
+    }
+
+    public static FoodEconomy.CitySupplyManifest reserveNextLocal(FoodEconomy liveFood,FoodEconomy savedFood,CityLifeState liveCity,
+            CityLifeState savedCity,String destination,String supplier,FoodEconomy.Position position,
+            boolean commissionedLocalRoute,Predicate<UUID> driverAllowed){
+        if(!localReservationAllowed(liveFood,destination)||!localReservationAllowed(savedFood,destination))return null;
+        return reserveNext(liveFood,savedFood,liveCity,savedCity,destination,supplier,position,commissionedLocalRoute,driverAllowed);
+    }
+
     public static boolean previousComplete(FoodEconomy liveFood,FoodEconomy savedFood,CityLifeState liveCity,
                                            CityLifeState savedCity,String destination,String supplier){
         if(liveFood==null||savedFood==null||liveCity==null||savedCity==null||destination==null||supplier==null
@@ -44,18 +59,30 @@ public final class CitySupplyAdmission {
     public static FoodEconomy.CitySupplyManifest reserveNext(FoodEconomy liveFood,FoodEconomy savedFood,CityLifeState liveCity,
             CityLifeState savedCity,String destination,String supplier,FoodEconomy.Position position,
             boolean commissionedLocalRoute,Predicate<UUID> driverAllowed){
-        if(!commissionedLocalRoute||position==null||driverAllowed==null
+        return reserveNext(liveFood,savedFood,liveCity,savedCity,destination,supplier,position,
+                commissionedLocalRoute,driverAllowed,CityLifeState.MAX_MONEY);
+    }
+
+    /** Reserve only the invoice budget left after the native caller has
+     * allowed for the actual freight quote. This cap is read-only: it creates
+     * no second money reservation and never relaxes original owner barriers. */
+    public static FoodEconomy.CitySupplyManifest reserveNext(FoodEconomy liveFood,FoodEconomy savedFood,CityLifeState liveCity,
+            CityLifeState savedCity,String destination,String supplier,FoodEconomy.Position position,
+            boolean commissionedLocalRoute,Predicate<UUID> driverAllowed,long maximumPayment){
+        if(maximumPayment<0||maximumPayment>CityLifeState.MAX_MONEY||!commissionedLocalRoute||position==null||driverAllowed==null
                 ||!previousComplete(liveFood,savedFood,liveCity,savedCity,destination,supplier))return null;
         var business=liveCity.business(destination);
+        long budget=Math.min(business.cash(),maximumPayment);
         var demand=liveCity.foodSupplyDemand(destination);
         var goods=demand.keySet().stream().sorted(Comparator.<Good>comparingInt(g->business.stock().getOrDefault(g,0))
                 .thenComparing(Good::item)).toList();
         for(var good:goods){
             for(int quantity=demand.get(good);quantity>0;quantity--){
-                var offer=liveFood.quoteCitySupply(supplier,destination,position,good.item(),quantity,business.cash(),driverAllowed);
+                var offer=liveFood.quoteCitySupply(supplier,destination,position,good.item(),quantity,budget,driverAllowed);
                 // A rolled-back live sequence must not reuse an ID allocated
                 // by the saved source, even for a different destination.
-                if(offer==null||savedFood.citySupplyEvidence(offer.manifest())!=CitySupplyRecovery.Source.NOT_RESERVED)continue;
+                if(offer==null||offer.manifest().payment()>budget
+                        ||savedFood.citySupplyEvidence(offer.manifest())!=CitySupplyRecovery.Source.NOT_RESERVED)continue;
                 var receipt=CitySupplyCoordinator.receipt(offer.manifest());
                 if(liveCity.quoteFoodIntake(receipt,FoodSupplyAuthority.FINITE_DELIVERY_ONLY)!=FoodIntakeResult.ACCEPTED)continue;
                 return liveFood.reserveCitySupply(offer,driverAllowed);

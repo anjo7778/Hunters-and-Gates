@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.MarketInspectionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:28:52.777Z" hostname="0b90cb3e02d9" time="0.04">
+  <properties/>
+  <testcase name="readingControlsRemainClearAtWideAndCompactScales()" classname="com.huntersandgates.client.settings.MarketInspectionTest" time="0.035"/>
+  <testcase name="actualTermsAndConditionRemainDistinctFromFixedPrices()" classname="com.huntersandgates.client.settings.MarketInspectionTest" time="0.004"/>
+  <testcase name="unknownOrDuplicateRecordsNeverInventPricesOrComparisons()" classname="com.huntersandgates.client.settings.MarketInspectionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

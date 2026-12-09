@@ -1,0 +1,19 @@
+{
+  "source_revision": "cb9f7a7770573ab8251e186e74bfe14439b53019",
+  "head_after": "cb9f7a7770573ab8251e186e74bfe14439b53019",
+  "clean_after": true,
+  "exit_code": 1,
+  "elapsed_seconds": 57.208,
+  "shutdown_diagnostic_interruption": false,
+  "case_count": 2,
+  "case_names": [
+    "nativecolumnspreserveflatreceiptsandrefuseunsupportedstairs",
+    "samenativevillagerclimbsanddescendsstairsaroundapillar"
+  ],
+  "selection_matches": true,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "qualified": false,
+  "log_sha256": "dbd6f5b547139f1b807716eaf69b249d248032bf753c7ecc8a734736ae9ead7c"
+}

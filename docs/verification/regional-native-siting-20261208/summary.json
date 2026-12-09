@@ -1,0 +1,335 @@
+{
+  "claim_boundary": "Actual native generation and read-only observations ran. No Food commissioning, freight handoff, delivery, settlement or cold-reopen pass is claimed.",
+  "qualification": "failed_before_food_commissioning",
+  "runs": [
+    {
+      "checks": [
+        "cold_observation_requested_no_chunks_or_tickets"
+      ],
+      "completed_deliveries": 0,
+      "discovery_anchor": [
+        0,
+        0,
+        0
+      ],
+      "explicit_chunks": 144,
+      "gradle_reported_build_success": true,
+      "maximum_chunks": 144,
+      "maximum_parking_observations": 64,
+      "native_stop_receipt_present": false,
+      "original_report_sha256": "afb527a76047f1c1b1b2b49e16d39b1fd2db04ee680e2d71ff18e926ba7f6575",
+      "original_runtime_log_sha256": "87d59b12f91b81c1e5486a8c9a9d1b910542b538c30d225267c4cc58e3141f87",
+      "original_source_manifest_sha256": "786a69e6f3e8ba50cfa2e8efeef8757495dc829fd9e3feb98eadc2a1ce217344",
+      "original_world_path": "addon/build/city-regional-food-native-regional-02/world",
+      "parking_observations": 12,
+      "process_id": 223,
+      "qualification": "failed_original_full_district_preflight",
+      "recorded_preflight_rejections": 32,
+      "regional_custody_count": 0,
+      "run": "regional-02",
+      "run_id": "9984651c-3827-4f11-a570-148e216e6c10",
+      "session": "079fc97d-7e0c-47f1-939f-455efb233784",
+      "source": "3890e6f7f6050767c4383b5b5fba4367d8ec1bee",
+      "stage": 2,
+      "started_utc": "2026-12-09T00:20:49.406432934Z",
+      "status": "failed",
+      "stop_receipt_limitation": "Original stopped writer rejected the not-yet-created infrastructure owner. No stop receipt is reconstructed.",
+      "unique_tested_district_origins": 8
+    },
+    {
+      "absent_owners": [
+        "data/huntersgates_infrastructure.dat"
+      ],
+      "checks": [
+        "cold_observation_requested_no_chunks_or_tickets"
+      ],
+      "completed_deliveries": 0,
+      "discovery_anchor": [
+        0,
+        0,
+        0
+      ],
+      "explicit_chunks": 144,
+      "gradle_reported_build_success": true,
+      "maximum_chunks": 144,
+      "maximum_parking_observations": 64,
+      "native_stop_receipt_present": true,
+      "original_owner_hash_count": 9,
+      "original_report_sha256": "a8f3741d9e0c267507b01c2353286b08640fe08d253c0742b41cb8ff6f29abbe",
+      "original_runtime_log_sha256": "8d77c9492e4c65df8f9b6ec6e6d87d095368a59db3944f0b3157137f97abe41c",
+      "original_source_manifest_sha256": "2444e4b4f413f94b6b27cb4f8e410b3200b8c76f760af0588d1899a7cdf3b003",
+      "original_world_path": "addon/build/city-regional-food-native-regional-03/world",
+      "parking_observations": 12,
+      "process_id": 152,
+      "qualification": "failed_original_full_district_preflight",
+      "recorded_preflight_rejections": 8,
+      "regional_custody_count": 0,
+      "retained_original_owner_copies": [
+        "data/hunter_society.dat",
+        "data/huntersgates_food_economy.dat"
+      ],
+      "run": "regional-03",
+      "run_id": "974abd15-4e87-4c26-922f-4a624b9ba188",
+      "session": "38fe16d0-1b07-430a-9651-80b96a0ddbe2",
+      "source": "d39e8a49eea4a9d5265d1245f40e7f0d1acf7137",
+      "stage": 2,
+      "started_utc": "2026-12-09T00:55:39.083933522Z",
+      "status": "failed",
+      "stopped_status": "failed",
+      "unique_tested_district_origins": 8
+    },
+    {
+      "absent_owners": [
+        "data/huntersgates_infrastructure.dat"
+      ],
+      "additional_metadata_queries": 89,
+      "checks": [
+        "cold_observation_requested_no_chunks_or_tickets"
+      ],
+      "completed_deliveries": 0,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "explicit_chunks": 0,
+      "gradle_reported_build_success": true,
+      "maximum_chunks": 144,
+      "maximum_parking_observations": 64,
+      "metadata_parking_lots": 7,
+      "metadata_storefront_lots": 16,
+      "native_city_center": [
+        2656,
+        75,
+        -576
+      ],
+      "native_stop_receipt_present": true,
+      "original_owner_hash_count": 7,
+      "original_report_sha256": "b76eb53c4edc82a98abd7aaa2a820c3b3cbbb8c40c72f6dfb2ada62d9432ecf1",
+      "original_runtime_log_sha256": "ed4a0b4e1ceabb8c5bd15b31b14838e13ea128a05a8f9116b8810f67259469e5",
+      "original_source_manifest_sha256": "de3967f8653e7e9027ab9ae1afd52194e3381e43d0c57558c4ada7d39fc143ef",
+      "original_world_path": "addon/build/city-regional-food-native-regional-04/world",
+      "parking_observations": 0,
+      "process_id": 154,
+      "qualification": "failed_metadata_selection_before_scene_load",
+      "recorded_preflight_rejections": 0,
+      "regional_custody_count": 0,
+      "retained_original_owner_copies": [
+        "data/hunter_society.dat",
+        "data/huntersgates_food_economy.dat"
+      ],
+      "run": "regional-04",
+      "run_id": "62a8ef94-2a01-4c9f-baec-e5604b022796",
+      "session": "992dfe26-a904-479b-ade6-d55710916186",
+      "source": "ec54241f802ad9176b8985188749e217da23dc66",
+      "stage": 0,
+      "started_utc": "2026-12-09T01:32:26.560497617Z",
+      "status": "failed",
+      "stopped_status": "failed",
+      "unique_tested_district_origins": 0
+    },
+    {
+      "absent_owners": [
+        "data/huntersgates_infrastructure.dat"
+      ],
+      "additional_metadata_queries": 87,
+      "checks": [
+        "cold_observation_requested_no_chunks_or_tickets"
+      ],
+      "completed_deliveries": 0,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "explicit_chunks": 0,
+      "gradle_reported_build_success": true,
+      "maximum_chunks": 144,
+      "maximum_parking_observations": 64,
+      "metadata_parking_lots": 7,
+      "metadata_storefront_lots": 16,
+      "native_city_center": [
+        2656,
+        75,
+        -576
+      ],
+      "native_stop_receipt_present": true,
+      "original_metadata_road_sides": 2,
+      "original_owner_hash_count": 7,
+      "original_report_sha256": "ee4cea8e649228d35116a82beac60300542684de4bc533d5b246b7751f27854a",
+      "original_runtime_log_sha256": "a6a3e78af3f7d4b2855d17e9b93c36bebec57b33c15ca79a3f6f81a5608f946c",
+      "original_source_manifest_sha256": "dcd4c3a76745c654569035afdc9f1c091586bce6f34caf3663bab0ba7213b48e",
+      "original_world_path": "addon/build/city-regional-food-native-regional-05/world",
+      "parking_observations": 0,
+      "process_id": 156,
+      "qualification": "failed_metadata_selection_before_scene_load",
+      "recorded_preflight_rejections": 0,
+      "regional_custody_count": 0,
+      "retained_original_owner_copies": [
+        "data/hunter_society.dat",
+        "data/huntersgates_food_economy.dat"
+      ],
+      "run": "regional-05",
+      "run_id": "a412e9a3-66dc-4cdc-8b58-f4f684316fa8",
+      "session": "731316e8-d7b4-4787-8c4d-d5aa015861e9",
+      "source": "01dbad8a2703f3dfea8673b41056dafb1cc4aedc",
+      "stage": 0,
+      "started_utc": "2026-12-09T02:03:10.835795042Z",
+      "status": "failed",
+      "stopped_status": "failed",
+      "storefront_search_anchor": [
+        2616,
+        75,
+        -488
+      ],
+      "unique_tested_district_origins": 0
+    },
+    {
+      "absent_owners": [
+        "data/huntersgates_infrastructure.dat"
+      ],
+      "additional_metadata_queries": 87,
+      "charged_query_chunks": 48,
+      "checks": [
+        "cold_observation_requested_no_chunks_or_tickets"
+      ],
+      "completed_deliveries": 0,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "explicit_chunks": 45,
+      "gradle_reported_build_success": true,
+      "launch_elapsed_seconds": 186.05994993700006,
+      "maximum_chunks": 144,
+      "maximum_parking_observations": 64,
+      "measured_scene_budget_rejections": 0,
+      "measured_scene_rejections": {
+        "last_mile": 80,
+        "protected_native_footprint": 0,
+        "road": 4
+      },
+      "native_city_center": [
+        2656,
+        75,
+        -576
+      ],
+      "native_pair_checks": 24,
+      "native_stop_receipt_present": true,
+      "observed_parking_endpoints": 7,
+      "observed_storefronts": 4,
+      "original_memory_samples_sha256": "e92cb831463b2711af32b90ffbd3ec5cebe1032fc07054335b0d7575f530a0e3",
+      "original_owner_hash_count": 11,
+      "original_report_sha256": "2ad17a89695e5a2d8b1ef24bca5904eb83bacf06b577ec56df6fee5dfcc74c55",
+      "original_runtime_log_sha256": "740b29cce737e4a484ef58c15dd2248e5eeb36dcf7b12940f753d19cd41bc568",
+      "original_source_manifest_sha256": "cd2f73dfbfdfbce19eb7165d5ffa9e22f6fa20a6790835ef2b0d145208574a06",
+      "original_world_path": "addon/build/city-regional-food-native-regional-06/world",
+      "parking_observations": 8,
+      "process_id": 154,
+      "qualification": "failed_actual_endpoint_last_mile_selection",
+      "recorded_preflight_rejections": 0,
+      "regional_custody_count": 0,
+      "resource_observations": {
+        "cgroup_memory_fields_unavailable": true,
+        "first_mem_available_kib": 5611468,
+        "gradle_launch_heap": "512MiB, explicitly overriding the repository 2GiB Gradle default",
+        "last_sample_java_processes": [],
+        "launch_elapsed_seconds": 186.05994993700006,
+        "launcher_exit_code": 0,
+        "minimum_mem_available_kib": 2960936,
+        "native_observed_hwm_kib": 1770292,
+        "native_profile_heap": "4GiB unchanged",
+        "native_signal_or_nonzero_exit_recorded": false,
+        "original_samples_sha256": "e92cb831463b2711af32b90ffbd3ec5cebe1032fc07054335b0d7575f530a0e3",
+        "samples": 187,
+        "scope": "Read-only one-second observations in the actual launch PID namespace; no hard resource limit or signal cause is inferred."
+      },
+      "retained_original_owner_copies": [
+        "data/hunter_society.dat",
+        "data/huntersgates_food_economy.dat"
+      ],
+      "run": "regional-06",
+      "run_id": "9dc50c85-98a2-4b17-b577-8d3ad02608dc",
+      "session": "fc57e24d-00e9-4c6d-a83e-0c6315b4a4ab",
+      "source": "854adce44bc3e0972a466435549ed466aa014413",
+      "stage": 2,
+      "started_utc": "2026-12-09T03:10:23.511151644Z",
+      "status": "failed",
+      "stopped_status": "failed",
+      "unique_tested_district_origins": 0
+    },
+    {
+      "absent_owners": [
+        "data/huntersgates_infrastructure.dat"
+      ],
+      "additional_metadata_queries": 25,
+      "cached_site_reads": 25,
+      "checks": [
+        "cold_observation_requested_no_chunks_or_tickets"
+      ],
+      "completed_deliveries": 0,
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "explicit_chunks": 0,
+      "gradle_reported_build_success": true,
+      "launch_elapsed_seconds": 163.7621494690029,
+      "maximum_chunks": 144,
+      "maximum_parking_observations": 64,
+      "native_city_center": [
+        4496,
+        71,
+        -2608
+      ],
+      "native_stop_receipt_present": true,
+      "original_lot_metadata_queries": 0,
+      "original_memory_samples_sha256": "0141e99720f719aaea956f88b8d8e296bd4a7d7443311094c1c44b96b58f0c7b",
+      "original_owner_hash_count": 7,
+      "original_parking_chunks": 0,
+      "original_report_sha256": "d5445cd9f4283e9181e8012773bcfa3a8f532231e133ffb96d21a5988a64d20e",
+      "original_runtime_log_sha256": "f43b5553e95848e96a9959c4d6bbf721fbeaac7dde2440e9db50e735a20ac1be",
+      "original_source_manifest_sha256": "329a7f744608e446905ee2fd908738a1854e4ce0cfd6fa1600b747983c866b88",
+      "original_storefront_chunks": 4,
+      "original_world_path": "addon/build/city-regional-food-native-regional-07/world",
+      "parking_observations": 0,
+      "process_id": 152,
+      "qualification": "failed_selected_cached_city_has_no_parking",
+      "recorded_preflight_rejections": 0,
+      "regional_custody_count": 0,
+      "resource_observations": {
+        "cgroup_memory_fields_unavailable": true,
+        "first_mem_available_kib": 5153656,
+        "gradle_launch_heap": "512MiB, explicitly overriding the repository 2GiB Gradle default",
+        "last_sample_java_processes": [],
+        "launch_elapsed_seconds": 163.7621494690029,
+        "launcher_exit_code": 0,
+        "minimum_mem_available_kib": 2189292,
+        "native_observed_hwm_kib": 2054100,
+        "native_profile_heap": "4GiB unchanged",
+        "native_signal_or_nonzero_exit_recorded": false,
+        "original_samples_sha256": "0141e99720f719aaea956f88b8d8e296bd4a7d7443311094c1c44b96b58f0c7b",
+        "samples": 165,
+        "scope": "Read-only one-second observations in the actual launch PID namespace; no hard resource limit or signal cause is inferred."
+      },
+      "retained_original_owner_copies": [
+        "data/hunter_society.dat",
+        "data/huntersgates_food_economy.dat"
+      ],
+      "run": "regional-07",
+      "run_id": "109abb61-5da8-4190-b5aa-8cb4e25111b4",
+      "selected_cached_site_rank": 1,
+      "session": "f2c8cf2d-ba44-4473-9658-80ee19e7a081",
+      "source": "cf2b5357e1be9dfb4fdf5b03dd0d458024346433",
+      "stage": 0,
+      "started_utc": "2026-12-09T03:40:05.591336677Z",
+      "status": "failed",
+      "stopped_status": "failed",
+      "unique_tested_district_origins": 0
+    }
+  ],
+  "schema": 1,
+  "seed": 9
+}

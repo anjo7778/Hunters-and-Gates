@@ -1,0 +1,792 @@
+{
+  "actual_observed_parking_endpoints": 11,
+  "alternative_limit": "Unobserved columns remain unknown. Hypothetical original lane exits are not production mappings or qualified paths. Solid block samples come from the stopped original region at a planned floor position.",
+  "alternative_service_lane_exits": [
+    {
+      "district_origin": [
+        -563,
+        71,
+        771
+      ],
+      "exit_side": "left",
+      "external_distance_squared": 404,
+      "front_lane_row": 0,
+      "known_nature_columns": 2086,
+      "known_other_columns": 6400,
+      "lane_exit_offset": [
+        -2,
+        1,
+        -2
+      ],
+      "native_lot_types": {
+        "ConcreteLot": 141,
+        "OfficeBuildingLot": 326,
+        "ParkingLot": 313,
+        "RoadLot": 2577,
+        "ShorelineLot": 882,
+        "StoreBuildingLot": 1295,
+        "UnfinishedBuildingLot": 866,
+        "VanillaNatureLot": 2086
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:polished_basalt",
+        "position": [
+          -566,
+          71,
+          769
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -565,
+        72,
+        769
+      ],
+      "unobserved_columns": 0
+    },
+    {
+      "district_origin": [
+        -563,
+        71,
+        748
+      ],
+      "exit_side": "left",
+      "external_distance_squared": 404,
+      "front_lane_row": 1,
+      "known_nature_columns": 2640,
+      "known_other_columns": 5846,
+      "lane_exit_offset": [
+        -2,
+        1,
+        21
+      ],
+      "native_lot_types": {
+        "ClipboardLot": 330,
+        "ConcreteLot": 93,
+        "OfficeBuildingLot": 326,
+        "ParkingLot": 313,
+        "RoadLot": 2730,
+        "ShorelineLot": 780,
+        "StoreBuildingLot": 1040,
+        "UnfinishedBuildingLot": 234,
+        "VanillaNatureLot": 2640
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:polished_basalt",
+        "position": [
+          -566,
+          71,
+          769
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -565,
+        72,
+        769
+      ],
+      "unobserved_columns": 0
+    },
+    {
+      "district_origin": [
+        -563,
+        71,
+        725
+      ],
+      "exit_side": "left",
+      "external_distance_squared": 404,
+      "front_lane_row": 2,
+      "known_nature_columns": 2954,
+      "known_other_columns": 5532,
+      "lane_exit_offset": [
+        -2,
+        1,
+        44
+      ],
+      "native_lot_types": {
+        "ClipboardLot": 1121,
+        "ConcreteLot": 93,
+        "OfficeBuildingLot": 326,
+        "ParkingLot": 313,
+        "RoadLot": 2085,
+        "ShorelineLot": 671,
+        "StoreBuildingLot": 923,
+        "VanillaNatureLot": 2954
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:polished_basalt",
+        "position": [
+          -566,
+          71,
+          769
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -565,
+        72,
+        769
+      ],
+      "unobserved_columns": 0
+    },
+    {
+      "district_origin": [
+        -563,
+        71,
+        702
+      ],
+      "exit_side": "left",
+      "external_distance_squared": 404,
+      "front_lane_row": 3,
+      "known_nature_columns": 2919,
+      "known_other_columns": 4947,
+      "lane_exit_offset": [
+        -2,
+        1,
+        67
+      ],
+      "native_lot_types": {
+        "ClipboardLot": 1652,
+        "ConcreteLot": 33,
+        "OfficeBuildingLot": 326,
+        "ParkingLot": 295,
+        "RoadLot": 1897,
+        "ShorelineLot": 458,
+        "StoreBuildingLot": 286,
+        "UNOBSERVED": 620,
+        "VanillaNatureLot": 2919
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:polished_basalt",
+        "position": [
+          -566,
+          71,
+          769
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -565,
+        72,
+        769
+      ],
+      "unobserved_columns": 620
+    },
+    {
+      "district_origin": [
+        -563,
+        71,
+        679
+      ],
+      "exit_side": "left",
+      "external_distance_squared": 404,
+      "front_lane_row": 4,
+      "known_nature_columns": 2182,
+      "known_other_columns": 3852,
+      "lane_exit_offset": [
+        -2,
+        1,
+        90
+      ],
+      "native_lot_types": {
+        "ClipboardLot": 1652,
+        "OfficeBuildingLot": 287,
+        "ParkingLot": 68,
+        "RoadLot": 1593,
+        "ShorelineLot": 252,
+        "UNOBSERVED": 2452,
+        "VanillaNatureLot": 2182
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:polished_basalt",
+        "position": [
+          -566,
+          71,
+          769
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -565,
+        72,
+        769
+      ],
+      "unobserved_columns": 2452
+    },
+    {
+      "district_origin": [
+        -692,
+        71,
+        771
+      ],
+      "exit_side": "right",
+      "external_distance_squared": 404,
+      "front_lane_row": 0,
+      "known_nature_columns": 0,
+      "known_other_columns": 1630,
+      "lane_exit_offset": [
+        87,
+        1,
+        -2
+      ],
+      "native_lot_types": {
+        "ConcreteLot": 482,
+        "OfficeBuildingLot": 512,
+        "RoadLot": 483,
+        "StoreBuildingLot": 153,
+        "UNOBSERVED": 6856
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:stone_bricks",
+        "position": [
+          -624,
+          71,
+          771
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -605,
+        72,
+        769
+      ],
+      "unobserved_columns": 6856
+    },
+    {
+      "district_origin": [
+        -692,
+        71,
+        748
+      ],
+      "exit_side": "right",
+      "external_distance_squared": 404,
+      "front_lane_row": 1,
+      "known_nature_columns": 0,
+      "known_other_columns": 1630,
+      "lane_exit_offset": [
+        87,
+        1,
+        21
+      ],
+      "native_lot_types": {
+        "ConcreteLot": 482,
+        "EmptyBuildingLot": 144,
+        "OfficeBuildingLot": 497,
+        "RoadLot": 507,
+        "UNOBSERVED": 6856
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:purpur_pillar",
+        "position": [
+          -624,
+          71,
+          750
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -605,
+        72,
+        769
+      ],
+      "unobserved_columns": 6856
+    },
+    {
+      "district_origin": [
+        -692,
+        71,
+        725
+      ],
+      "exit_side": "right",
+      "external_distance_squared": 404,
+      "front_lane_row": 2,
+      "known_nature_columns": 0,
+      "known_other_columns": 1630,
+      "lane_exit_offset": [
+        87,
+        1,
+        44
+      ],
+      "native_lot_types": {
+        "ConcreteLot": 400,
+        "EmptyBuildingLot": 497,
+        "OfficeBuildingLot": 256,
+        "RoadLot": 477,
+        "UNOBSERVED": 6856
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:purpur_pillar",
+        "position": [
+          -624,
+          71,
+          724
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -605,
+        72,
+        769
+      ],
+      "unobserved_columns": 6856
+    },
+    {
+      "district_origin": [
+        -692,
+        71,
+        702
+      ],
+      "exit_side": "right",
+      "external_distance_squared": 404,
+      "front_lane_row": 3,
+      "known_nature_columns": 0,
+      "known_other_columns": 1489,
+      "lane_exit_offset": [
+        87,
+        1,
+        67
+      ],
+      "native_lot_types": {
+        "ConcreteLot": 60,
+        "EmptyBuildingLot": 738,
+        "OfficeBuildingLot": 243,
+        "RoadLot": 448,
+        "UNOBSERVED": 6997
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:purpur_pillar",
+        "position": [
+          -624,
+          71,
+          708
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -605,
+        72,
+        769
+      ],
+      "unobserved_columns": 6997
+    },
+    {
+      "district_origin": [
+        -669,
+        71,
+        679
+      ],
+      "exit_side": "right",
+      "external_distance_squared": 404,
+      "front_lane_row": 4,
+      "known_nature_columns": 0,
+      "known_other_columns": 2654,
+      "lane_exit_offset": [
+        64,
+        1,
+        90
+      ],
+      "native_lot_types": {
+        "ConcreteLot": 369,
+        "EmptyBuildingLot": 738,
+        "OfficeBuildingLot": 378,
+        "RoadLot": 1169,
+        "UNOBSERVED": 5832
+      },
+      "observed_solid_at_planned_floor": {
+        "native_block": "minecraft:purpur_pillar",
+        "position": [
+          -624,
+          71,
+          708
+        ]
+      },
+      "parking_service": [
+        -585,
+        70,
+        769
+      ],
+      "transfer": [
+        -605,
+        72,
+        769
+      ],
+      "unobserved_columns": 5832
+    }
+  ],
+  "input_report_sha256": "a8f3741d9e0c267507b01c2353286b08640fe08d253c0742b41cb8ff6f29abbe",
+  "metadata_search": {
+    "additional_metadata_queries": 55,
+    "candidates": [
+      {
+        "destination_parking_chunk": [
+          -37,
+          49
+        ],
+        "district_origin": [
+          -563,
+          66,
+          748
+        ],
+        "occupied_native_columns": 5846,
+        "original_native_types": {
+          "ClipboardLot": 330,
+          "ConcreteLot": 93,
+          "OfficeBuildingLot": 326,
+          "ParkingLot": 313,
+          "RoadLot": 2730,
+          "ShorelineLot": 780,
+          "StoreBuildingLot": 1040,
+          "UnfinishedBuildingLot": 234,
+          "VanillaNatureLot": 2640
+        },
+        "source_parking_chunk": [
+          -37,
+          48
+        ],
+        "storefront_chunk": [
+          -37,
+          50
+        ],
+        "unknown_columns": 0
+      },
+      {
+        "destination_parking_chunk": [
+          -37,
+          49
+        ],
+        "district_origin": [
+          -569,
+          66,
+          754
+        ],
+        "occupied_native_columns": 6490,
+        "original_native_types": {
+          "ClipboardLot": 132,
+          "ConcreteLot": 192,
+          "OfficeBuildingLot": 396,
+          "ParkingLot": 396,
+          "RoadLot": 3054,
+          "ShorelineLot": 736,
+          "StoreBuildingLot": 1209,
+          "UnfinishedBuildingLot": 375,
+          "VanillaNatureLot": 1996
+        },
+        "source_parking_chunk": [
+          -37,
+          48
+        ],
+        "storefront_chunk": [
+          -37,
+          50
+        ],
+        "unknown_columns": 0
+      },
+      {
+        "destination_parking_chunk": [
+          -37,
+          48
+        ],
+        "district_origin": [
+          -569,
+          66,
+          770
+        ],
+        "occupied_native_columns": 6804,
+        "original_native_types": {
+          "ConcreteLot": 318,
+          "OfficeBuildingLot": 406,
+          "ParkingLot": 396,
+          "RoadLot": 2705,
+          "ShorelineLot": 817,
+          "StoreBuildingLot": 1350,
+          "UnfinishedBuildingLot": 812,
+          "VanillaNatureLot": 1682
+        },
+        "source_parking_chunk": [
+          -37,
+          49
+        ],
+        "storefront_chunk": [
+          -37,
+          50
+        ],
+        "unknown_columns": 0
+      }
+    ],
+    "complete_normal_footprint_columns": 8486,
+    "maximum_additional_metadata_queries": 1024,
+    "maximum_candidate_cases": 64,
+    "maximum_parking_lots": 16,
+    "maximum_storefront_lots": 16,
+    "parking_chunks": [
+      [
+        -37,
+        48
+      ],
+      [
+        -37,
+        49
+      ],
+      [
+        -36,
+        49
+      ],
+      [
+        -35,
+        49
+      ]
+    ],
+    "scope": "original metadata ranking only; physical approval remains mandatory; no terrain edits",
+    "storefront_chunks": [
+      [
+        -37,
+        50
+      ],
+      [
+        -37,
+        51
+      ],
+      [
+        -36,
+        51
+      ],
+      [
+        -35,
+        50
+      ],
+      [
+        -35,
+        51
+      ],
+      [
+        -34,
+        50
+      ],
+      [
+        -34,
+        51
+      ],
+      [
+        -38,
+        53
+      ],
+      [
+        -37,
+        53
+      ],
+      [
+        -39,
+        53
+      ],
+      [
+        -36,
+        53
+      ],
+      [
+        -40,
+        53
+      ],
+      [
+        -37,
+        54
+      ],
+      [
+        -40,
+        54
+      ],
+      [
+        -37,
+        55
+      ],
+      [
+        -39,
+        55
+      ]
+    ]
+  },
+  "native_lot_counts": {
+    "ClipboardLot": 9,
+    "ConcreteLot": 8,
+    "EmptyBuildingLot": 3,
+    "OfficeBuildingLot": 7,
+    "ParkLot": 1,
+    "ParkingLot": 4,
+    "RoadLot": 34,
+    "ShorelineLot": 5,
+    "StoreBuildingLot": 18,
+    "UnfinishedBuildingLot": 4,
+    "VanillaNatureLot": 51
+  },
+  "schema": 1,
+  "scope": "Read-only geometry, metadata and retained original block analysis; no edits, extra chunk requests, route admission or native gameplay qualification.",
+  "walk_search_geometry": {
+    "body_search_radius": 40,
+    "feasible_144_chunk_rectangle": [
+      -41,
+      44,
+      -30,
+      55
+    ],
+    "maximum_local_walk": 24,
+    "minimum_rectangle_chunks": 132,
+    "points": {
+      "destination_service": [
+        -591,
+        70,
+        791
+      ],
+      "source_service": [
+        -585,
+        70,
+        769
+      ],
+      "source_transfer": [
+        -565,
+        72,
+        769
+      ],
+      "storefront_entrance": [
+        -586,
+        71,
+        800
+      ]
+    },
+    "regional_03_missing_required_chunks": [
+      [
+        -41,
+        44
+      ],
+      [
+        -41,
+        45
+      ],
+      [
+        -41,
+        46
+      ],
+      [
+        -41,
+        47
+      ],
+      [
+        -41,
+        48
+      ],
+      [
+        -41,
+        49
+      ],
+      [
+        -41,
+        50
+      ],
+      [
+        -41,
+        51
+      ],
+      [
+        -41,
+        52
+      ],
+      [
+        -41,
+        53
+      ],
+      [
+        -41,
+        54
+      ],
+      [
+        -40,
+        44
+      ],
+      [
+        -40,
+        45
+      ],
+      [
+        -40,
+        46
+      ],
+      [
+        -40,
+        47
+      ],
+      [
+        -40,
+        48
+      ],
+      [
+        -40,
+        49
+      ],
+      [
+        -40,
+        50
+      ],
+      [
+        -40,
+        51
+      ],
+      [
+        -40,
+        52
+      ],
+      [
+        -40,
+        53
+      ],
+      [
+        -40,
+        54
+      ]
+    ],
+    "required_chunk_bounds": [
+      -41,
+      44,
+      -30,
+      54
+    ],
+    "required_chunk_count": 124,
+    "scope": "Representative observed endpoints, full original19-site geometry and all permitted short-walk body locations; proposed grid is not claimed to have been loaded.",
+    "short_walk_search_envelope": 64,
+    "source_district_driver_waypoint_padding": 40,
+    "target_search_radius": 8
+  }
+}

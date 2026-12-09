@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:28:51.250Z" hostname="0b90cb3e02d9" time="0.075">
+  <properties/>
+  <testcase name="signedChunkPackingAndImmutableResultsPreserveTheirContracts()" classname="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" time="0.007"/>
+  <testcase name="dependenciesCoverEveryOverlappingLowerPhaseMutableRegionInCanonicalOrder()" classname="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" time="0.006"/>
+  <testcase name="eachTargetHasExactly108OriginsAndDoesNotDependOnWorldOrRoadNetworkSize()" classname="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" time="0.042"/>
+  <testcase name="allNineOriginResiduesHaveFiniteClosedTopologicalOrdersWithTheProvedSizes()" classname="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" time="0.004"/>
+  <testcase name="requiredOutOfRangeDependenciesFailWithoutWrappingOrClippingTheGraph()" classname="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" time="0.003"/>
+  <testcase name="translatedTargetsHaveTheSameRelativeGraphIncludingAcrossZero()" classname="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" time="0.002"/>
+  <testcase name="negativeCoordinatesUseTheSameNinePhasesAndSamePhaseFootprintsDoNotInteract()" classname="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" time="0.001"/>
+  <testcase name="differentExplorationAndReadyDependencyOrdersProduceIdenticalMutableFeatureContents()" classname="com.huntersandgates.city.infrastructure.ModernFeatureOrderTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

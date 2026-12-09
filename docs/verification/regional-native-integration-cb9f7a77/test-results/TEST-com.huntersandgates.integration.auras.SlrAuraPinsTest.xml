@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.integration.auras.SlrAuraPinsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:28:59.556Z" hostname="0b90cb3e02d9" time="0.004">
+  <properties/>
+  <testcase name="optionalPresenceAndAdvertisedVersionCannotSubstituteForReviewedArchiveBytes()" classname="com.huntersandgates.integration.auras.SlrAuraPinsTest" time="0.003"/>
+  <testcase name="readinessRequiresReviewedArchivesAndTheExactInstalledTransformation()" classname="com.huntersandgates.integration.auras.SlrAuraPinsTest" time="0.0"/>
+  <testcase name="actualBytesFilenameAndLengthAreAllRequired()" classname="com.huntersandgates.integration.auras.SlrAuraPinsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

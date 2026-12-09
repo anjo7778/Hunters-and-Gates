@@ -1,0 +1,8 @@
+{
+  "status": "verified",
+  "source_tree": "c1c7a1d680fe85ffaa037a9a79fd6a908141a4bb",
+  "manifest_sha256": "bf1a70369bdd46fcddfc1c22cdf93e44baf4044c38d2344e9645deeed1b87ecc",
+  "sources": 3039,
+  "compiled": 5048,
+  "runtime": 18
+}

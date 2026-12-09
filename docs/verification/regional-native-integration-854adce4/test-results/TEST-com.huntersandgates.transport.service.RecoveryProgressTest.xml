@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.RecoveryProgressTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:31.142Z" hostname="0b90cb3e02d9" time="0.002">
+  <properties/>
+  <testcase name="repeatedOrRegressedClockCannotCreateTravel()" classname="com.huntersandgates.transport.service.RecoveryProgressTest" time="0.001"/>
+  <testcase name="completionIsBoundedEvenAtMaximumClock()" classname="com.huntersandgates.transport.service.RecoveryProgressTest" time="0.001"/>
+  <testcase name="blockedSamplesConsumeTimeWithoutBackdatingTravelOnReopen()" classname="com.huntersandgates.transport.service.RecoveryProgressTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

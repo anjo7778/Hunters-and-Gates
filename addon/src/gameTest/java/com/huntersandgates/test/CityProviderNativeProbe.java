@@ -60,10 +60,39 @@ public final class CityProviderNativeProbe {
             require(server.overworld().getSeed()==FIXTURE_SEED&&city.getSeed()==FIXTURE_SEED,
                 "The reproducible native component must retain its declared seed without changing its generator settings");
             provider=CityGenerationProviders.forWorld(city).orElseThrow();
+            verifyCivicCapabilities(provider);
+            CHECKS.add(Map.of("name","native_civic_capability_metadata_controls",
+                    "scope","actual provider predicates only; no physical home, police facility or population admission"));
             require(!city.hasChunk(COLD.x,COLD.z),"Metadata-only target starts unloaded");provider.peekLot(city,COLD);
             require(!city.hasChunk(COLD.x,COLD.z),"Nonblocking metadata must not request chunks");
             pending=provider.planLot(city,COLD);phase=1;report("running",null);
         }catch(Throwable failure){finish(failure);}
+    }
+    private static void verifyCivicCapabilities(CityGenerationProvider actual){
+        require(actual.id().toString().equals("huntersgates:cityworld"),"Civic capability controls require the actual selected CityWorld provider");
+        require(actual.nativeHomeLot(civicLot("HouseLot","",false,false,false)),"Pinned Rural.HouseLot exposes its explicit residence capability");
+        for(String interior:List.of("City hall","Courthouse"))
+            require(actual.nativeGovernmentLot(civicLot("GovernmentBuildingLot",interior,false,false,false)),
+                    "The original governmental interior remains eligible for a separate explicit civic-use check: "+interior);
+        for(String type:List.of("FloatingHouseLot","FloodedHouseLot","SandDunesHouseLot","SnowDunesHouseLot","StoreBuildingLot","GovernmentBuildingLot","ApartmentLot"))
+            require(!actual.nativeHomeLot(civicLot(type,"House",false,false,false)),"Unqualified native residence type rejected: "+type);
+        for(String interior:List.of("School","","Police","city hall","Courthouse annex"))
+            require(!actual.nativeGovernmentLot(civicLot("GovernmentBuildingLot",interior,false,false,false)),
+                    "Unknown or non-governmental interior cannot become police-use premises: "+interior);
+        for(String type:List.of("HouseLot","StoreBuildingLot","PoliceLot","GenericBuildingLot"))
+            require(!actual.nativeGovernmentLot(civicLot(type,"City hall",false,false,false)),"Interior text cannot promote a different native lot class: "+type);
+        for(int excluded=0;excluded<3;excluded++){
+            boolean road=excluded==0,schematic=excluded==1,retail=excluded==2;
+            require(!actual.nativeHomeLot(civicLot("HouseLot","",road,schematic,retail))
+                            &&!actual.nativeGovernmentLot(civicLot("GovernmentBuildingLot","City hall",road,schematic,retail)),
+                    "Road, schematic or retail metadata cannot silently acquire native civic capability");
+        }
+        require(!actual.nativeHomeLot(null)&&!actual.nativeGovernmentLot(null),"Absent metadata grants no civic capability");
+    }
+    private static CityGenerationProvider.Lot civicLot(String type,String interior,boolean road,boolean schematic,boolean retail){
+        return new CityGenerationProvider.Lot("fixture/civic/lot","fixture/civic/district",new ChunkPos(-2,3),type,interior,64,
+                road,false,schematic?java.util.Optional.of("fixture.schematic"):java.util.Optional.empty(),
+                retail?java.util.Optional.of(new CityGenerationProvider.Retail("SMALL","BOOKS")):java.util.Optional.empty());
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         if(server==null||event.getServer()!=server||finished)return;

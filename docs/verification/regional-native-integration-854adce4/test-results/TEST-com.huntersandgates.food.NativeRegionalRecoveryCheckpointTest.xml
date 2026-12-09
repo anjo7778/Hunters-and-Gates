@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:14.281Z" hostname="0b90cb3e02d9" time="0.655">
+  <properties/>
+  <testcase name="incompleteForeignOrMalformedNativeSnapshotsCannotBorrowValidOwnerRecords()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.176"/>
+  <testcase name="changedMissingClosedOrResolvedOriginalIncidentsNeverAuthorize()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.073"/>
+  <testcase name="absentOrDifferentOriginalPrimaryOwnersCannotAuthorize()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.035"/>
+  <testcase name="eachOriginalAccidentSaveBoundaryAuthorizesOnlyAnIsolatedCopy()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.075"/>
+  <testcase name="anOrphanNativeMarkerRequiresBothUnchangedPreIncidentOwners()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.023"/>
+  <testcase name="liveOnlySourceHandoffOrDifferentReceiverCannotAuthorizeAColdSnapshot()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.01"/>
+  <testcase name="orphanCleanupCannotEraseSavedNativeAccidentsOrMalformedGenerationAuthority()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.038"/>
+  <testcase name="aReplacementCarrierCanClearOnlyItsNewUnrecordedMarkerWhileRetainingTheCompletedPredecessor()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.012"/>
+  <testcase name="orphanCleanupCannotBypassCustodyTicketVehicleOrReceiptConflicts()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.026"/>
+  <testcase name="originalReceiverReceiptsBlockReplayInEitherOwner()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.024"/>
+  <testcase name="onlyTheOriginalPublicUnrentedVehicleAndNativeEntityCanReplay()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.075"/>
+  <testcase name="wrongRequestedIdentityAndMissingOwnersDoNotModifyAnyLedger()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.005"/>
+  <testcase name="materializedSnapshotsRequireTheirExactNativeTripAndCancelledSnapshotsRequireDetachment()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.034"/>
+  <testcase name="cancelledTicketCannotStandInForAnUnsavedSourceRecoveryAndPartialTicketChangesFailClosed()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.016"/>
+  <testcase name="completedTowOrWrongRecoveryIdentityCannotReplayThePreTowBody()" classname="com.huntersandgates.food.NativeRegionalRecoveryCheckpointTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

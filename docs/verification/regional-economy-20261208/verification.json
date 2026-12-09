@@ -1,0 +1,97 @@
+{
+  "baseline_commit": "6e054fa9dfae102183d324e1cd6654c2df6be973",
+  "candidate_commit": "37485d96e6e6441639d53f8016d3a32d80199ada",
+  "scope": "Original selected Java domain sources compiled with real Gson and JUnit; no Gradle, native Minecraft, physical journey or process-restart qualification.",
+  "runs": [
+    {
+      "name": "baseline",
+      "production_commit": "6e054fa9dfae102183d324e1cd6654c2df6be973",
+      "new_tests_added_to_baseline": false,
+      "xml_totals": {
+        "tests": 55,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failed_cases": [],
+      "provenance": "baseline/provenance.json"
+    },
+    {
+      "name": "supplier-before",
+      "production_commit": "6e054fa9dfae102183d324e1cd6654c2df6be973",
+      "new_tests_added_to_baseline": true,
+      "xml_totals": {
+        "tests": 64,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failed_cases": [
+        {
+          "class": "com.huntersandgates.food.economy.FoodSupplierSelectionTest",
+          "case": "equalDistanceUsesSupplierIdentityAcrossRegistrationOrderAndReload(boolean)[1]"
+        },
+        {
+          "class": "com.huntersandgates.food.economy.FoodSupplierSelectionTest",
+          "case": "noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(boolean)[1]"
+        },
+        {
+          "class": "com.huntersandgates.food.economy.FoodSupplierSelectionTest",
+          "case": "blockedNearerPremisesFallsBackWithoutReservingItsStock()"
+        },
+        {
+          "class": "com.huntersandgates.food.economy.FoodSupplierSelectionTest",
+          "case": "noOperationalSupplierLeavesStockBuyerCashAndSequenceUnchanged(boolean)[2]"
+        },
+        {
+          "class": "com.huntersandgates.food.economy.FoodSupplierSelectionTest",
+          "case": "physicallyUnavailableNearerDriverFallsBackToOriginalEligibleDriver()"
+        },
+        {
+          "class": "com.huntersandgates.food.economy.FoodSupplierSelectionTest",
+          "case": "nearestSupplierWinsRegardlessOfRegistrationOrder(boolean)[1]"
+        }
+      ],
+      "provenance": "supplier-before/provenance.json"
+    },
+    {
+      "name": "replenishment-before",
+      "production_commit": "6e054fa9dfae102183d324e1cd6654c2df6be973",
+      "new_tests_added_to_baseline": true,
+      "xml_totals": {
+        "tests": 6,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failed_cases": [
+        {
+          "class": "com.huntersandgates.food.economy.FoodReplenishmentTest",
+          "case": "upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock()"
+        },
+        {
+          "class": "com.huntersandgates.food.economy.FoodReplenishmentTest",
+          "case": "equallyDepletedWarehousesDoNotExchangeTheSameGoodsAfterReload()"
+        },
+        {
+          "class": "com.huntersandgates.food.economy.FoodReplenishmentTest",
+          "case": "inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock()"
+        }
+      ],
+      "provenance": "replenishment-before/provenance.json"
+    },
+    {
+      "name": "candidate",
+      "production_commit": "37485d96e6e6441639d53f8016d3a32d80199ada",
+      "new_tests_added_to_baseline": false,
+      "xml_totals": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failed_cases": [],
+      "provenance": "candidate/provenance.json"
+    }
+  ]
+}

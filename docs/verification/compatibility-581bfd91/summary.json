@@ -1,0 +1,13 @@
+{
+  "branch_head": "581bfd91a04b14c234a7a69bb1cfa1767e1a2931",
+  "base": "1c78c08e8ee2821278e6e0290360d181b3be8420",
+  "actual_checkout": "0f3c7f69f6a2b8b5320726cc46cfe4d2ff6e16d2",
+  "workflow_run": 48222394963,
+  "job": 148025582246,
+  "conclusion": "success",
+  "python_tests": 1561,
+  "python_seconds": 124.453,
+  "same_world_reopen": "pass",
+  "complete_job_log_sha256": "34aea3dc9b317a771681db61b958043967f77c34fda71443365007b46f107927",
+  "scope": "Original hosted compatibility on the recorded merge source; no later native scenario qualification"
+}

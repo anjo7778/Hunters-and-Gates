@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "phase": "fresh",
+  "source": "510f23ece1e9b097ce5727df2c02ea2722e3b659",
+  "session": "8e0e992c-b305-444f-a73a-997e516451f0",
+  "process_id": 133,
+  "observed_utc": "2026-12-09T00:43:07.047508330Z",
+  "fixture": "three_declared_real_workstations_in_original_native_store_lot",
+  "infrastructure": "9d610a8e6f22152e4c91db41f741028972783521336f53710a272c3f1cbdf6af",
+  "infrastructure_primary_sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df",
+  "registry_fingerprint": "c11c4775ea092968bab50b32c64cf01cc2dbc5c2c02248f987dda81af72caf1e",
+  "workshop_id": "native-storefront/ebf69b12c40dfe3f9beaca34801effc45cbd88b3a08c1ad6a387ad0858658bb1",
+  "shop_id": "native-storefront/4787b3a6a79b931d099bd0f8ae4215e68c5063930ab288fc50cf3fedee5adee3",
+  "chunks": [
+    [
+      -40,
+      47
+    ],
+    [
+      -39,
+      47
+    ],
+    [
+      -38,
+      47
+    ],
+    [
+      -37,
+      47
+    ],
+    [
+      -36,
+      47
+    ],
+    [
+      -35,
+      47
+    ],
+    [
+      -34,
+      47
+    ],
+    [
+      -40,
+      48
+    ],
+    [
+      -39,
+      48
+    ],
+    [
+      -38,
+      48
+    ],
+    [
+      -37,
+      48
+    ],
+    [
+      -36,
+      48
+    ],
+    [
+      -35,
+      48
+    ],
+    [
+      -34,
+      48
+    ],
+    [
+      -40,
+      49
+    ],
+    [
+      -39,
+      49
+    ],
+    [
+      -38,
+      49
+    ],
+    [
+      -37,
+      49
+    ],
+    [
+      -36,
+      49
+    ],
+    [
+      -35,
+      49
+    ],
+    [
+      -34,
+      49
+    ],
+    [
+      -40,
+      50
+    ],
+    [
+      -39,
+      50
+    ],
+    [
+      -38,
+      50
+    ],
+    [
+      -37,
+      50
+    ],
+    [
+      -36,
+      50
+    ],
+    [
+      -35,
+      50
+    ],
+    [
+      -34,
+      50
+    ],
+    [
+      -40,
+      51
+    ],
+    [
+      -39,
+      51
+    ],
+    [
+      -38,
+      51
+    ],
+    [
+      -37,
+      51
+    ],
+    [
+      -36,
+      51
+    ],
+    [
+      -35,
+      51
+    ],
+    [
+      -34,
+      51
+    ],
+    [
+      -40,
+      52
+    ],
+    [
+      -39,
+      52
+    ],
+    [
+      -38,
+      52
+    ],
+    [
+      -37,
+      52
+    ],
+    [
+      -36,
+      52
+    ],
+    [
+      -35,
+      52
+    ],
+    [
+      -34,
+      52
+    ],
+    [
+      -40,
+      53
+    ],
+    [
+      -39,
+      53
+    ],
+    [
+      -38,
+      53
+    ],
+    [
+      -37,
+      53
+    ],
+    [
+      -36,
+      53
+    ],
+    [
+      -35,
+      53
+    ],
+    [
+      -34,
+      53
+    ]
+  ],
+  "checks": [
+    "cold_observation_requested_no_chunks_or_tickets",
+    "three_declared_real_stations_in_original_generated_ground_floor",
+    "actual_permission_four_workshop_commands",
+    "denied_permission_two",
+    "read_only_workshop_inspection",
+    "schema_one_shop_row_preserved_in_schema_two_registry",
+    "original_workshop_engineer_business_without_new_worker",
+    "original_country_money_conserved",
+    "registration_replay_preserved_stock_and_cash",
+    "equipped_existing_shop_cannot_be_reclassified",
+    "original_infrastructure_primary_unchanged",
+    "furnace_activity_preserved_physical_identity",
+    "missing_station_held_readiness_without_replacing_owners",
+    "blocked_station_access_held_readiness",
+    "exact_physical_restoration_reenabled_same_workshop"
+  ],
+  "observations": {
+    "declared_fixture_station_placements": [
+      {
+        "position": [
+          -585,
+          71,
+          803
+        ],
+        "before": "Block{minecraft:air}",
+        "after": "Block{minecraft:crafting_table}"
+      },
+      {
+        "position": [
+          -586,
+          71,
+          805
+        ],
+        "before": "Block{minecraft:air}",
+        "after": "Block{minecraft:furnace}[facing\u003dnorth,lit\u003dfalse]"
+      },
+      {
+        "position": [
+          -586,
+          71,
+          808
+        ],
+        "before": "Block{minecraft:air}",
+        "after": "Block{minecraft:anvil}[facing\u003dnorth]"
+      }
+    ],
+    "frozen_observed_stations": [
+      {
+        "block": "minecraft:crafting_table",
+        "physical": "9b74debf8aba2a19311975ef77714ad98690460ed1cf8b05082ec2f75eedb6a7",
+        "position": [
+          -585,
+          71,
+          803
+        ],
+        "declared_fixture_placement": true
+      },
+      {
+        "block": "minecraft:furnace",
+        "physical": "e0cf36b73ae89e488950f4c1d7470ccbcc0081bc9f03f9a0145b80de1d5dddb2",
+        "position": [
+          -586,
+          71,
+          805
+        ],
+        "declared_fixture_placement": true
+      },
+      {
+        "block": "minecraft:anvil",
+        "physical": "96cb538e9f2f89f7fdfe42f7b57c942aa5ee5900212ec10e94ebc022d9e171ee",
+        "position": [
+          -586,
+          71,
+          808
+        ],
+        "declared_fixture_placement": true
+      }
+    ],
+    "initial_capital": 1000000,
+    "total_gold": 1000000,
+    "workshop_cash": 5000,
+    "workshop_stock": {
+      "IRON_INGOT": 0,
+      "STICK": 0
+    }
+  },
+  "candidates": [
+    {
+      "chunk": [
+        -37,
+        50
+      ],
+      "equipped": true,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/-37/50",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "chunk": [
+        -34,
+        50
+      ],
+      "equipped": true,
+      "lot": "huntersgates:cityworld/minecraft:overworld/9/lot/-34/50",
+      "type": "StoreBuildingLot"
+    }
+  ]
+}

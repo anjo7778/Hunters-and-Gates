@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "scope": "local genuine original native Food GameTest profile; not a regional vehicle or workshop delivery proof",
+  "source_commit": "017c3d150a90adb8067170104897b90b53d44853",
+  "source_tree": "a238da0a2eedc4c4cd5fef0a9e3d60175995c562",
+  "integrated_base": {
+    "commit": "3890e6f7f6050767c4383b5b5fba4367d8ec1bee",
+    "equivalent_child_commit": "50d0c3fda11e60832bdf9285aaeb05253b90caad",
+    "tree": "6172624b6e75aff38b007c03c0b5ed5fe5619acb"
+  },
+  "fixes": [
+    "2418f697b2e5b9c1056df6414558fddc2d04e6f2",
+    "017c3d150a90adb8067170104897b90b53d44853"
+  ],
+  "environment": {
+    "jdk": "21.0.13.1+2",
+    "gradle": "9.2.1",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "moddev_mode": "CI=true original binaryWithNeoForge pipeline",
+    "active_processors": 2,
+    "native_heap": "4GiB",
+    "profile": {
+      "fullPackRuntime": true,
+      "cityRuntime": true,
+      "transportRuntime": true,
+      "cityProviderPreview": true,
+      "foodTestsOnly": true,
+      "foodRuntime": false,
+      "currencyRuntime": false,
+      "currencyBackend": "builtin"
+    },
+    "optional_food_mods": "ABSENT as independently reported by each retained food-runtime.json"
+  },
+  "unchanged": {
+    "dependency_pins": true,
+    "test_timeouts": true,
+    "test_source_filters": true,
+    "acceptance_gates": true
+  },
+  "runs": [
+    {
+      "directory": "food-native-3890e6f7",
+      "role": "original_failures",
+      "tests": 54,
+      "passed": 51,
+      "failures": [
+        {
+          "name": "nativegrowthandregrowtharerequiredforeachoriginalledgerharvest",
+          "message": "(-11504755, -60, 4098623) The native grown stalk is saved by its original chunk owner before the crash-cut reproduction"
+        },
+        {
+          "name": "regionalsticksusethenativebamboorecipeandpreservesavedcommodityidentity",
+          "message": "(-11504718, -60, 4098623) No value present"
+        },
+        {
+          "name": "originalcanecontractalsosavesconsumedtopsbeforeauthorizingpaperinputs",
+          "message": "(-11504668, -60, 4098623) Both grown tops satisfy the exact original cane job"
+        }
+      ],
+      "original_log_sha256": "996da160cdf27304e41644fe289c70de93e2863d23302e5d2d58e2e53f37800f",
+      "xml_sha256": "d2a7fc78d95cab6ffb1ebe3c5a98410535109d7195094fa0a0b47dbb0890a181"
+    },
+    {
+      "directory": "food-native-checkpoint-diagnostic",
+      "role": "diagnosis_with_declared_temporary_logging",
+      "tests": 54,
+      "passed": 52,
+      "failures": [
+        {
+          "name": "nativegrowthandregrowtharerequiredforeachoriginalledgerharvest",
+          "message": "(-8787416, -60, 8214615) The native grown stalk is saved by its original chunk owner before the crash-cut reproduction"
+        },
+        {
+          "name": "originalcanecontractalsosavesconsumedtopsbeforeauthorizingpaperinputs",
+          "message": "(-8787366, -60, 8214615) Both grown tops satisfy the exact original cane job"
+        }
+      ],
+      "original_log_sha256": "3d077c68e85161b96d9126d922dfb4c1a6371283994e90a76b28952bba0f224e",
+      "xml_sha256": "1fe50c7f831c882c2b650c1e71275558a9e2e2723a79238ad6b400ad4080585f"
+    },
+    {
+      "directory": "food-native-017c3d15",
+      "role": "clean_source_success",
+      "tests": 54,
+      "passed": 54,
+      "failures": [],
+      "original_log_sha256": "89255d2def7ffd21a99682a514ee6b6b98f93d6469e9036cd41f0e49255b7caf",
+      "xml_sha256": "b0aabc5385aae3c5f4ee68aa02d235e4e850695a0ccbe68d18d0b8ea646ba31b"
+    }
+  ],
+  "source_inputs": {
+    "addon/build.gradle": "1ebe17841f594f9b2bca5adf6ac656d578ee79f7a13fc1b702f1b4c18e1218c8",
+    "addon/gradle.properties": "ac03e597be4c8ecd22e464be39414b8c54124b70552eafb15628ca562df63e1e",
+    "addon/dependencies.lock.json": "f6fd71c4627bcaf679f0d6b03765e47e72b2dc3335085a3c7fb35073fb543fe7",
+    "addon/modern-city-dependencies.lock.json": "20cce3ac4dcc5815e9f674c5ef8af667b301a1171ed53841cfca728a3bba3722",
+    "addon/food-test.lock.json": "c15f4f62d659d22a061e7ddb4fdc8a8fc3ec4a5b043bd4bcd4a9e1b830a3c8c7",
+    "addon/src/main/java/com/huntersandgates/food/compat/NativeBambooProduction.java": "dcb59845bc4bf937195f8991f93c97bb64012075b46c820bb7a175295667322a",
+    "addon/src/main/java/com/huntersandgates/food/compat/NativeFoodCatalog.java": "2b23c24e3a51e869a24489c77507db5d6b480e5b7708d18126a4fa475bea5e70",
+    "addon/src/main/java/com/huntersandgates/food/world/FoodBlockCheckpoint.java": "eb4d9b415f0dd17c33ea29ecc7f052e16e2238d4939479f31e7c243b5b08d9b4",
+    "addon/src/gameTest/java/com/huntersandgates/test/FoodBambooGameTests.java": "9b0bd2860eebdc3c3323209acd596e55ce3ebe9747a66a27d94016a3bd417375"
+  },
+  "retained_artifacts": {
+    "README.md": "7c6fcef64f1c7d8ca2fedef6e82bba61be6cf410b7d930d6c353df6dfe4ee99a",
+    "declared-artifacts.init.gradle": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+    "food-native-017c3d15/food-runtime.json": "a7479dcf6c4b6e12fcde9c050866b88d2e642ce41e13b6ea447f2606eeaa2c4e",
+    "food-native-017c3d15/gametest-results.xml": "b0aabc5385aae3c5f4ee68aa02d235e4e850695a0ccbe68d18d0b8ea646ba31b",
+    "food-native-017c3d15/gradle.log.gz": "cd155b311424fe6a89219117b632f4018e2674a92c153a075a57fc03fe5952ec",
+    "food-native-017c3d15/manifest.json": "6a53581acd187a101ee0a99be1b5c49be02c290ec6e63825717e1354efb4c37f",
+    "food-native-3890e6f7/food-runtime.json": "8d5ae30116dd7988edaeaac44748b7bd847d103a637a965936aacaddd1b720e5",
+    "food-native-3890e6f7/gametest-results.xml": "d2a7fc78d95cab6ffb1ebe3c5a98410535109d7195094fa0a0b47dbb0890a181",
+    "food-native-3890e6f7/gradle.log.gz": "2f56a4a4200f5b21c15257a6a470416bc0ebd5b31152d6bbc91867383ba05d11",
+    "food-native-3890e6f7/manifest.json": "db28dee1768546091371973bea057672446dd6de07b1d75e295eda9a9624ecf1",
+    "food-native-checkpoint-diagnostic/diagnostic-only.patch": "a4508a2e3fc10a26aa14ef834f0fc26b056953759ea56d0d4fc7e25b225560b6",
+    "food-native-checkpoint-diagnostic/food-runtime.json": "06fa5661c0b00e7c36cc0523390a90c4dc932018c05bdfbca4e1915ba0d81e63",
+    "food-native-checkpoint-diagnostic/gametest-results.xml": "1fe50c7f831c882c2b650c1e71275558a9e2e2723a79238ad6b400ad4080585f",
+    "food-native-checkpoint-diagnostic/gradle.log.gz": "72be0b1437360d1f29ba06767716fc47b01acb858d14518867c6be0af55e0366",
+    "food-native-checkpoint-diagnostic/manifest.json": "accba8712cfb8da49fdd4116c2f55a677a3598d7110ba4481e5fee71365495b4",
+    "native-input-audit.json": "e28fe0cfd81d0efaf0259f3f02b366b47f7ee6697b5d7a243213a68f80c23917",
+    "run_regional_gradle.py": "6e4e40195c88437323fce9410c38d7338510cd046b492b4281c6205f83dbc838"
+  },
+  "not_bundled": [
+    "runtime jars",
+    "native generated worlds",
+    "external cache directories"
+  ],
+  "limits": [
+    "The native GameTests use an original built greenhouse within disposable GameTest structures, not the full nineteen-site commissioned regional origin.",
+    "Bamboo regrowth is exercised through actual finite native bonemeal consumption; the test does not accelerate the production gate or install mature bamboo.",
+    "Cane growth is exercised through original block randomTick behavior; native production itself never forces growth.",
+    "The original typed recurring workshop intake has a separate domain regression; these native tests do not prove a complete physical greenhouse-to-factory-to-warehouse-to-workshop vehicle route.",
+    "No perpetual solvency or complete construction material supply range is claimed."
+  ]
+}

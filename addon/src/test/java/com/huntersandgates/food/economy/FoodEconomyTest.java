@@ -213,6 +213,65 @@ class FoodEconomyTest {
         assertEquals(money,e.totalMoney());e.exportStock("target",mc("carrot"),10);e.tick(301,128,UNLOADED);
         assertTrue(e.shipments().isEmpty());assertEquals(10,e.business("target").stock().get(mc("bread")));
     }
+    @Test void incomingRegionalGoodsShareOneDestinationCapacityAcrossReload(){
+        FoodEconomy e=new FoodEconomy();
+        e.addBusiness("bread-source",BusinessKind.BAKERY,"Bakery",POS,1000,128,0);
+        e.addBusiness("carrot-source",BusinessKind.FARM,"Farm",POS,1000,128,0);
+        e.addBusiness("target",BusinessKind.SUPERMARKET,"Small shop",new Position(POS.dimension(),10,64,0),1000,10,0);
+        staff(e,"bread-source",WorkerRole.DRIVER,1);
+        staff(e,"carrot-source",WorkerRole.DRIVER,2);
+        assertTrue(e.importStock("bread-source",mc("bread"),10));
+        assertTrue(e.importStock("carrot-source",mc("carrot"),10));
+        long money=e.totalMoney();
+        WorkGate blocked=gate(true,true,false,true);
+        e.tick(0,128,blocked);
+        assertEquals(1,e.shipments().size());
+        assertEquals(mc("bread"),e.shipments().getFirst().commodity());
+        assertEquals(6,e.shipments().getFirst().quantity());
+        e.tick(100,128,blocked);
+        assertEquals(2,e.shipments().size());
+        assertEquals(4,e.shipments().stream().filter(s->s.commodity().equals(mc("carrot")))
+                .findFirst().orElseThrow().quantity());
+        assertEquals(10,e.shipments().stream().mapToInt(ShipmentView::quantity).sum());
+        assertTrue(e.business("target").stock().isEmpty());
+        assertEquals(4,e.business("bread-source").stock().get(mc("bread")));
+        assertEquals(6,e.business("carrot-source").stock().get(mc("carrot")));
+        assertEquals(money,e.totalMoney());
+        e=FoodEconomy.fromJson(e.toJson());
+        e.tick(200,128,blocked);
+        assertEquals(2,e.shipments().size());
+        assertEquals(0,e.completedDeliveries());
+        assertEquals(10,e.totalCommodity(mc("bread")));
+        assertEquals(10,e.totalCommodity(mc("carrot")));
+        assertEquals(money,e.totalMoney());
+
+        // Stop new bakery orders, without cancelling its already owned cargo.
+        e.setBusinessOpen("bread-source",false);
+        WorkGate arrived=gate(true,true,true,true);
+        e.tick(300,128,arrived);
+        assertTrue(e.shipments().isEmpty());
+        assertEquals(2,e.completedDeliveries());
+        assertEquals(6,e.business("target").stock().get(mc("bread")));
+        assertEquals(4,e.business("target").stock().get(mc("carrot")));
+        assertEquals(money,e.totalMoney());
+
+        // Legitimate outgoing stock opens only its exact capacity for another order.
+        assertTrue(e.exportStock("target",mc("bread"),2));
+        e.tick(400,128,arrived);
+        assertEquals(1,e.shipments().size());
+        assertEquals(mc("carrot"),e.shipments().getFirst().commodity());
+        assertEquals(2,e.shipments().getFirst().quantity());
+        e.tick(500,128,arrived);
+        e.tick(600,128,arrived);
+        assertTrue(e.shipments().isEmpty());
+        assertEquals(3,e.completedDeliveries());
+        assertEquals(4,e.business("target").stock().get(mc("bread")));
+        assertEquals(6,e.business("target").stock().get(mc("carrot")));
+        assertEquals(8,e.totalCommodity(mc("bread")));
+        assertEquals(10,e.totalCommodity(mc("carrot")));
+        assertEquals(money,e.totalMoney());
+        e.validate();
+    }
     @Test void unloadedDeliveryStillTakesTravelTime(){
         FoodEconomy e=shipping();e.tick(0,128,UNLOADED);e.tick(0,128,UNLOADED);long due=e.shipments().getFirst().dueAt();
         e.tick(due-1,128,UNLOADED);assertEquals(0,e.completedDeliveries());e.tick(due,128,UNLOADED);assertEquals(1,e.completedDeliveries());
@@ -236,6 +295,51 @@ class FoodEconomyTest {
     private FoodEconomy farm(){
         FoodEconomy e=new FoodEconomy();e.addBusiness("farm",BusinessKind.FARM,"Farm",POS,1000,128,0);
         staff(e,"farm",WorkerRole.FARMER,1);e.importStock("farm",mc("wheat_seeds"),1);return e;
+    }
+    private static WorkGate holdProduction(){
+        return new WorkGate(){
+            public boolean workAllowed(BusinessView business){return true;}
+            public boolean requiresPhysicalDelivery(ShipmentView shipment){return false;}
+            public boolean deliveryArrived(ShipmentView shipment){return true;}
+            public boolean customerPresent(UUID customer,String business){return true;}
+            public boolean commitProduction(BusinessView business,FoodCatalog.Recipe recipe){return false;}
+        };
+    }
+    private static FoodCatalog.Recipe wheatRecipe(FoodEconomy economy){
+        return economy.recipes().stream().filter(recipe->recipe.businesses().contains(BusinessKind.FARM)
+                &&recipe.outputs().containsKey(mc("wheat"))).findFirst().orElseThrow();
+    }
+    @Test void reservedJobIdentitySurvivesReopenWithoutAuthorizingEarlyUnpaidOrClosedWork(){
+        FoodEconomy e=farm();var recipe=wheatRecipe(e);e.tick(0,128,holdProduction());
+        long ready=e.productionReservationReadyAt("farm",recipe);assertTrue(ready>e.now());
+        assertFalse(e.hasProductionReservation("farm",recipe));
+        e=FoodEconomy.fromJson(e.toJson());assertEquals(ready,e.productionReservationReadyAt("farm",recipe));
+        e.tick(ready,128,holdProduction());assertTrue(e.hasProductionReservation("farm",recipe));
+        e.setCitizenAvailability(id(1),false);
+        assertFalse(e.hasProductionReservation("farm",recipe));
+        assertEquals(ready,e.productionReservationReadyAt("farm",recipe),"Lost attendance cannot make a still-pending birth look completed");
+        e.setCitizenAvailability(id(1),true);e.setBusinessOpen("farm",false);
+        assertFalse(e.hasProductionReservation("farm",recipe));assertEquals(ready,e.productionReservationReadyAt("farm",recipe));
+        e.setBusinessOpen("farm",true);
+        var foreignRole=new FoodCatalog.Recipe(recipe.id(),recipe.businesses(),recipe.inputs(),recipe.outputs(),
+                recipe.durationTicks(),WorkerRole.CHEF,recipe.populationDelta(),recipe.minimumPopulation());
+        assertEquals(ready,e.productionReservationReadyAt("farm",foreignRole),"A reservation stamp is identity, not permission");
+        assertFalse(e.hasProductionReservation("farm",foreignRole));
+        var changedOutput=new FoodCatalog.Recipe(recipe.id(),recipe.businesses(),recipe.inputs(),Map.of(mc("wheat"),99),
+                recipe.durationTicks(),recipe.role(),recipe.populationDelta(),recipe.minimumPopulation());
+        assertEquals(-1,e.productionReservationReadyAt("farm",changedOutput));assertFalse(e.hasProductionReservation("farm",changedOutput));
+        var before=e.toJson();assertEquals(-1,e.productionReservationReadyAt("missing",recipe));
+        assertFalse(e.hasProductionReservation("missing",recipe));assertFalse(e.hasProductionReservation("farm",null));
+        assertEquals(before,e.toJson(),"Custody observations must not mutate the reserved job or pay a worker");
+    }
+    @Test void sameRecipeQueuedAfterCompletionHasADifferentReservationStamp(){
+        FoodEconomy e=farm();var recipe=wheatRecipe(e);e.tick(0,128,UNLOADED);
+        long original=e.productionReservationReadyAt("farm",recipe);assertTrue(original>0);
+        e.tick(original,128,UNLOADED);assertEquals(1,e.productions());
+        long recurring=e.productionReservationReadyAt("farm",recipe);
+        assertTrue(recurring>original,"A newly queued recurrence must not keep completed newborns tentative");
+        assertFalse(e.hasProductionReservation("farm",recipe),"The second reservation has its own future readiness");
+        assertEquals(recurring,FoodEconomy.fromJson(e.toJson()).productionReservationReadyAt("farm",recipe));
     }
     @Test void agricultureConsumesFiniteSeedThenProducesOnlyAfterGrowthAndPhysicalHarvest(){
         FoodEconomy e=farm();AtomicBoolean allow=new AtomicBoolean(false);AtomicInteger commits=new AtomicInteger();

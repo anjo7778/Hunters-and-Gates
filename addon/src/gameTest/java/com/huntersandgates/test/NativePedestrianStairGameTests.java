@@ -1,0 +1,271 @@
+package com.huntersandgates.test;
+
+import java.nio.file.Files;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.schedule.Activity;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.block.state.properties.StairsShape;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Actual block/collision and native pedestrian components. These constructed
+ * controls do not qualify a provider lot, household, employer or city journey. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativePedestrianStairGameTests {
+    private static final String LOT="native-pedestrian-control";
+    private static final String ORIGINAL_FLAT_HASH="17f8afa9dee49e6bdbedd9d938dbedcd826999b50268d1b4451f50f29bf99087";
+    // Tellus may place the GameTest structure outside the original endpoint
+    // coordinate bounds. These separate constructed scenes use actual bounded
+    // world cells, with the same owned chunk/readiness and restoration rules.
+    private static final BlockPos COLUMN_ORIGIN=new BlockPos(1_496_068,200,1_496_068);
+    private static final BlockPos WALK_ORIGIN=COLUMN_ORIGIN.east(32);
+
+    @GameTest(template="empty",batch="huntersgates_native_pedestrian_columns",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+8)
+    public static void nativeColumnsPreserveFlatReceiptsAndRefuseUnsupportedStairs(GameTestHelper h) {
+        var scene=new Scene(h,COLUMN_ORIGIN);boolean[] finished={false};
+        NativeFixtureReadiness.run(h,"native_pedestrian_columns",scene::ready,8,()->{
+            if(finished[0])return;
+            var at=scene.origin.offset(4,0,0);scene.clearColumn(at);
+            scene.set(at,Blocks.STONE.defaultBlockState());
+            var old=NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->true);
+            h.assertTrue(old!=null&&old.surface16()==(at.getY()+1)*16&&old.physicalFingerprint().equals(ORIGINAL_FLAT_HASH),
+                    "Original flat physical bytes match their independently fixed pre-stair receipt");
+            // Both choices are individually valid: the old lower room has two
+            // air cells, and a new stair stands three blocks above its floor.
+            scene.set(at.above(3),straight(Direction.WEST));
+            h.assertTrue(NativePedestrianColumnTestAccess.stair(scene.level,at.above(3)).isPresent(),"Upper native stair is itself valid");
+            h.assertTrue(old.equals(NativePedestrianColumnTestAccess.column(scene.level,at.above(4),LOT,s->true)),
+                    "An original valid lower flat column wins before every new stair candidate");
+            var hashes=new HashSet<String>();
+            for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+                scene.clearColumn(at);scene.set(at,straight(facing));
+                var column=NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->true);
+                h.assertTrue(column!=null&&column.surface16()==(at.getY()+1)*16
+                        &&WalkNodeEvaluator.getFloorLevel(scene.level,at.above())==column.y(),
+                        "Canonical native stair agrees with the original pedestrian floor evaluator: "+facing);
+                h.assertTrue(hashes.add(column.physicalFingerprint()),"A physical stair receipt binds its actual facing");
+                h.assertTrue(column.equals(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->true)),
+                        "An unchanged native stair keeps its exact physical receipt");
+                h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->false)==null,
+                        "The original material gate still rejects a canonical native stair");
+            }
+            int refusals=0;
+            for(var state:List.of(straight(Direction.WEST).setValue(StairBlock.WATERLOGGED,true),
+                    straight(Direction.WEST).setValue(StairBlock.HALF,Half.TOP),
+                    straight(Direction.WEST).setValue(StairBlock.SHAPE,StairsShape.INNER_LEFT),
+                    straight(Direction.WEST).setValue(StairBlock.SHAPE,StairsShape.INNER_RIGHT),
+                    straight(Direction.WEST).setValue(StairBlock.SHAPE,StairsShape.OUTER_LEFT),
+                    straight(Direction.WEST).setValue(StairBlock.SHAPE,StairsShape.OUTER_RIGHT),
+                    Blocks.CHEST.defaultBlockState(),Blocks.OAK_FENCE.defaultBlockState())){
+                scene.clearColumn(at);scene.set(at,state);
+                h.assertTrue(NativePedestrianColumnTestAccess.stair(scene.level,at).isEmpty()
+                        &&NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->true)==null,
+                        "Wet, inverted, corner, container and arbitrary partial shapes remain refused: "+state);
+                refusals++;
+            }
+            scene.clearColumn(at);scene.set(at,Blocks.OAK_TRAPDOOR.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.stair(scene.level,at).isEmpty(),
+                    "A native trapdoor never obtains the new stair classification; its original flat policy is unchanged");
+            for(int obstruction:new int[]{1,2}){
+                scene.clearColumn(at);scene.set(at,straight(Direction.WEST));scene.set(at.above(obstruction),Blocks.STONE.defaultBlockState());
+                h.assertTrue(NativePedestrianColumnTestAccess.stair(scene.level,at).isEmpty(),"Both original air headroom cells are mandatory");
+                refusals++;
+            }
+            scene.clearColumn(at);scene.set(at,Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.BOTTOM));
+            var half=NativePedestrianColumnTestAccess.column(scene.level,at,LOT,s->true);
+            h.assertTrue(half!=null&&half.surface16()==at.getY()*16+8,"The existing dry half-step fallback remains measured");
+            scene.set(at,Blocks.STONE.defaultBlockState());var full=NativePedestrianColumnTestAccess.column(scene.level,at,LOT,s->true);
+            h.assertTrue(full!=null&&full.surface16()==(at.getY()+1)*16,"The existing full-step fallback remains measured");
+            scene.set(at,Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(SlabBlock.WATERLOGGED,true));
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at,LOT,s->true)==null,"Waterlogged flat support still refuses");
+            int standingControls=standingControls(h,scene,at);
+            report(scene.level,"columns",Map.of("native_orientations",4,"unsupported_stair_cases",refusals,
+                    "original_flat_fingerprint",ORIGINAL_FLAT_HASH,"original_lower_flat_choice_retained",true,
+                    "half_and_full_flat_up_steps_measured",true,"waterlogged_flat_refused",true,
+                    "actual_citylife_standing_controls",standingControls));
+            finished[0]=true;h.succeed();
+        },scene::close,scene::diagnostic);
+    }
+
+    @GameTest(template="empty",batch="huntersgates_native_pedestrian_walk",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+600)
+    public static void sameNativeVillagerClimbsAndDescendsStairsAroundAPillar(GameTestHelper h) {
+        var scene=new Scene(h,WALK_ORIGIN);scene.course();int[] leg={0},ticks={0};Vec3[] last={null};double[] distance={0},maximumStep={0};
+        var ascending=new HashSet<Integer>();var descending=new HashSet<Integer>();boolean[] around={false,false},finished={false};
+        var positions=new ArrayList<Map<String,Object>>();
+        NativeFixtureReadiness.run(h,"native_pedestrian_stair_walk",scene::ready,600,()->{
+            if(finished[0])return;
+            if(scene.body==null){
+                scene.publish();last[0]=scene.body.position();
+                var upper=scene.origin.offset(2,3,0);
+                h.assertTrue(!NativePedestrianColumnTestAccess.originalCell(scene.level,upper,scene.body)
+                        &&NativePedestrianColumnTestAccess.nativeCell(scene.level,upper,scene.body),
+                        "The actual CityLife target predicate accepts the canonical upper stair in this native walking course");
+                return;
+            }
+            var body=scene.body;var p=body.position();int x=body.getBlockX()-scene.origin.getX(),z=body.getBlockZ()-scene.origin.getZ();
+            h.assertTrue(body.isAlive()&&scene.level.getEntity(body.getUUID())==body&&!body.isNoAi()&&!body.isNoGravity()
+                    &&!body.noPhysics&&!body.isPassenger(),"One original native villager retains ordinary identity, gravity, collision and AI");
+            h.assertTrue(x>=0&&x<=7&&z>=-1&&z<=1,"The actual body cannot bypass the bounded stair corridor");
+            double moved=p.distanceTo(last[0]);h.assertTrue(moved<1.5,"Native walking cannot be replaced by a relocation");
+            distance[0]+=moved;maximumStep[0]=Math.max(maximumStep[0],moved);last[0]=p;
+            if(x==2&&body.getY()>=scene.origin.getY()+2.5)(leg[0]==0?ascending:descending).add(2);
+            if(x==3&&z!=0&&body.getY()>=scene.origin.getY()+1.5){(leg[0]==0?ascending:descending).add(3);around[leg[0]]=true;}
+            if(ticks[0]++%10==0){
+                var target=leg[0]==0?scene.high():scene.low();
+                body.getBrain().setActiveActivityIfPossible(Activity.IDLE);
+                body.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(target,.65f,0));
+                body.getNavigation().moveTo(target.x,target.y,target.z,.65);
+                positions.add(Map.of("tick",scene.level.getGameTime(),"leg",leg[0],"position",List.of(p.x,p.y,p.z),"navigation_done",body.getNavigation().isDone()));
+            }
+            if(leg[0]==0&&p.distanceTo(scene.high())<.65&&body.onGround()){
+                h.assertTrue(ascending.equals(Set.of(2,3))&&around[0],"The same body physically climbed both stairs around the pillar");
+                leg[0]=1;body.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);body.getNavigation().stop();
+            }else if(leg[0]==1&&p.distanceTo(scene.low())<.65&&body.onGround()){
+                h.assertTrue(descending.equals(Set.of(2,3))&&around[1]&&distance[0]>10,
+                        "The same body physically descended both stairs around the pillar without a side bypass");
+                report(scene.level,"walk",Map.ofEntries(Map.entry("body",body.getUUID().toString()),Map.entry("ticks",ticks[0]),
+                        Map.entry("actual_distance",distance[0]),Map.entry("maximum_step",maximumStep[0]),
+                        Map.entry("ascending_stair_rows",ascending),Map.entry("descending_stair_rows",descending),
+                        Map.entry("pillar_bypassed_in_both_directions",around[0]&&around[1]),Map.entry("positions",positions),
+                        Map.entry("no_ai",body.isNoAi()),Map.entry("no_gravity",body.isNoGravity()),Map.entry("no_physics",body.noPhysics)));
+                finished[0]=true;h.succeed();
+            }
+        },scene::close,()->scene.diagnostic()+" leg="+leg[0]+" ticks="+ticks[0]+" body="+(scene.body==null?"absent":scene.body.position()));
+    }
+
+    private static int standingControls(GameTestHelper h,Scene scene,BlockPos at){
+        int checks=0;var feet=at.above();
+        scene.clearColumn(at);scene.set(at,Blocks.STONE.defaultBlockState());
+        h.assertTrue(NativePedestrianColumnTestAccess.originalCell(scene.level,feet,null)
+                &&NativePedestrianColumnTestAccess.nativeCell(scene.level,feet,null)
+                &&NativePedestrianColumnTestAccess.savedCell(scene.level,feet),
+                "Original full support keeps both target and exact-saved-cell behavior");checks++;
+        for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+            scene.clearColumn(at);scene.set(at.below(),Blocks.STONE.defaultBlockState());scene.set(at,straight(facing));
+            h.assertTrue(!NativePedestrianColumnTestAccess.originalCell(scene.level,feet,null)
+                    &&NativePedestrianColumnTestAccess.nativeCell(scene.level,feet,null)
+                    &&NativePedestrianColumnTestAccess.savedCell(scene.level,feet),
+                    "Actual CityLife predicates accept only the exact upper stair cell: "+facing);checks++;
+            h.assertTrue(!NativePedestrianColumnTestAccess.originalCell(scene.level,at,null)
+                    &&!NativePedestrianColumnTestAccess.nativeCell(scene.level,at,null)
+                    &&!NativePedestrianColumnTestAccess.savedCell(scene.level,at),
+                    "A lower-half saved cell collides and is never lifted to the upper tread: "+facing);checks++;
+        }
+        // Some unsupported stair shapes already have a full UP face. Their
+        // old positive standing result must survive, without a new fallback.
+        for(var state:List.of(straight(Direction.WEST).setValue(StairBlock.HALF,Half.TOP),
+                straight(Direction.WEST).setValue(StairBlock.SHAPE,StairsShape.INNER_LEFT),
+                straight(Direction.WEST).setValue(StairBlock.SHAPE,StairsShape.INNER_RIGHT),
+                straight(Direction.WEST).setValue(StairBlock.SHAPE,StairsShape.OUTER_LEFT),
+                straight(Direction.WEST).setValue(StairBlock.SHAPE,StairsShape.OUTER_RIGHT))){
+            scene.clearColumn(at);scene.set(at,state);
+            boolean old=NativePedestrianColumnTestAccess.originalCell(scene.level,feet,null);
+            h.assertTrue(NativePedestrianColumnTestAccess.stair(scene.level,at).isEmpty()
+                    &&NativePedestrianColumnTestAccess.nativeCell(scene.level,feet,null)==old
+                    &&NativePedestrianColumnTestAccess.savedCell(scene.level,feet)==old,
+                    "Unsupported canonical fallback never changes the old standing result: "+state);checks++;
+        }
+        scene.clearColumn(at);scene.set(at,straight(Direction.WEST).setValue(StairBlock.WATERLOGGED,true));
+        h.assertTrue(!NativePedestrianColumnTestAccess.nativeCell(scene.level,feet,null)
+                &&!NativePedestrianColumnTestAccess.savedCell(scene.level,feet),"Wet stairs cannot obtain native standing support");checks++;
+        for(int obstruction:new int[]{1,2}){
+            scene.clearColumn(at);scene.set(at,straight(Direction.WEST));scene.set(at.above(obstruction),Blocks.STONE.defaultBlockState());
+            h.assertTrue(!NativePedestrianColumnTestAccess.nativeCell(scene.level,feet,null)
+                    &&!NativePedestrianColumnTestAccess.savedCell(scene.level,feet),"Both original headroom cells remain required");checks++;
+        }
+        scene.clearColumn(at);scene.set(at,Blocks.STONE.defaultBlockState());scene.set(feet,Blocks.WATER.defaultBlockState());
+        h.assertTrue(!NativePedestrianColumnTestAccess.originalCell(scene.level,feet,null)
+                &&!NativePedestrianColumnTestAccess.nativeCell(scene.level,feet,null)
+                &&!NativePedestrianColumnTestAccess.savedCell(scene.level,feet),"Original body liquid refusal remains effective");checks++;
+        scene.clearColumn(at);scene.set(at,straight(Direction.WEST));
+        var blocker=EntityType.VILLAGER.create(scene.level);if(blocker==null)throw new IllegalStateException("Original native blocker unavailable");
+        blocker.setPos(Vec3.atBottomCenterOf(feet));
+        if(!scene.level.addFreshEntity(blocker))throw new IllegalStateException("Original native blocker could not join");
+        try{
+            h.assertTrue(!NativePedestrianColumnTestAccess.nativeCell(scene.level,feet,null)
+                    &&!NativePedestrianColumnTestAccess.savedCell(scene.level,feet)
+                    &&NativePedestrianColumnTestAccess.nativeCell(scene.level,feet,blocker),
+                    "A different living body prevents standing or republication; the actual walker alone may be ignored");checks++;
+        }finally{blocker.discard();}
+        var unloaded=at.offset(1_000_000,1,1_000_000);
+        h.assertTrue(!scene.level.hasChunkAt(unloaded)
+                &&!NativePedestrianColumnTestAccess.nativeCell(scene.level,unloaded,null)
+                &&!NativePedestrianColumnTestAccess.savedCell(scene.level,unloaded)
+                &&!scene.level.hasChunkAt(unloaded),"Unavailable native terrain is neither loaded nor admitted by standing checks");checks++;
+        for(int y:new int[]{scene.level.getMinBuildHeight(),scene.level.getMaxBuildHeight()-2}){
+            var support=new BlockPos(at.getX(),y,at.getZ());scene.set(support,straight(Direction.WEST));
+            h.assertTrue(NativePedestrianColumnTestAccess.stair(scene.level,support).isEmpty()
+                    &&!NativePedestrianColumnTestAccess.nativeCell(scene.level,support.above(),null),
+                    "Direct callers retain the reader's original build-height bounds");checks++;
+        }
+        return checks;
+    }
+
+    private static BlockState straight(Direction facing){return Blocks.DARK_OAK_STAIRS.defaultBlockState()
+            .setValue(StairBlock.FACING,facing).setValue(StairBlock.HALF,Half.BOTTOM).setValue(StairBlock.SHAPE,StairsShape.STRAIGHT).setValue(StairBlock.WATERLOGGED,false);}
+    private static void report(ServerLevel level,String name,Map<String,?> facts){
+        try{
+            var file=level.getServer().getServerDirectory().resolve("pedestrian-evidence/native-stair-"+name+".json");Files.createDirectories(file.getParent());
+            var result=new LinkedHashMap<String,Object>(facts);result.put("status","passed");result.put("schema",1);
+            result.put("source",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("process_id",ProcessHandle.current().pid());
+            result.put("scope","Constructed original-block/native-navigation component; no native lot, population, employment, delivery or recovery qualification");
+            Files.writeString(file,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(result));
+        }catch(java.io.IOException failure){throw new IllegalStateException(failure);}
+    }
+
+    private static final class Scene {
+        final ServerLevel level;final BlockPos origin;final Set<Long> chunks=new LinkedHashSet<>(),forced=new LinkedHashSet<>();
+        final Map<BlockPos,BlockState> before=new LinkedHashMap<>();Villager body;boolean closed;
+        Scene(GameTestHelper h,BlockPos physicalOrigin){
+            level=h.getLevel();origin=physicalOrigin;
+            for(int x=(origin.getX()-1)>>4;x<=(origin.getX()+8)>>4;x++)for(int z=(origin.getZ()-2)>>4;z<=(origin.getZ()+2)>>4;z++){
+                long key=ChunkPos.asLong(x,z);chunks.add(key);if(!level.getForcedChunks().contains(key)){level.setChunkForced(x,z,true);forced.add(key);}level.getChunk(x,z);
+            }
+        }
+        void set(BlockPos at,BlockState state){var p=at.immutable();before.putIfAbsent(p,level.getBlockState(p));level.setBlock(p,state,2);}
+        void clearColumn(BlockPos at){for(int y=-4;y<=6;y++)set(at.above(y),Blocks.AIR.defaultBlockState());}
+        boolean ready(){return NativeFixtureReadiness.ready(level,chunks,origin.getY());}
+        String diagnostic(){return "chunks="+chunks.size()+" ready="+ready()+" origin="+origin;}
+        void course(){
+            for(int x=-1;x<=8;x++)for(int z=-2;z<=2;z++)for(int y=-1;y<=5;y++)
+                set(origin.offset(x,y,z),x==-1||x==8||Math.abs(z)==2||y==-1?Blocks.STONE.defaultBlockState():Blocks.AIR.defaultBlockState());
+            for(int x=0;x<=7;x++)for(int z=-1;z<=1;z++){
+                int full=x<=1?2:x==2?1:x==3?0:x==4?0:-1;
+                for(int y=0;y<=full;y++)set(origin.offset(x,y,z),Blocks.WHITE_WOOL.defaultBlockState());
+                if(x==2||x==3)set(origin.offset(x,x==2?2:1,z),straight(Direction.WEST));
+                if(x>=5)set(origin.offset(x,0,z),Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.BOTTOM));
+            }
+            for(int y=1;y<=5;y++)set(origin.offset(3,y,0),Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState());
+        }
+        Vec3 low(){return new Vec3(origin.getX()+6.5,origin.getY()+.5,origin.getZ()+.5);}
+        Vec3 high(){return new Vec3(origin.getX()+.5,origin.getY()+3,origin.getZ()+.5);}
+        void publish(){
+            var actor=EntityType.VILLAGER.create(level);if(actor==null)throw new IllegalStateException("Original native villager unavailable");
+            actor.setPos(low());actor.finalizeSpawn(level,level.getCurrentDifficultyAt(actor.blockPosition()),MobSpawnType.COMMAND,null);actor.setPersistenceRequired();
+            if(!level.addFreshEntity(actor))throw new IllegalStateException("Original native walker could not join the prepared component course");body=actor;
+        }
+        void close(){
+            if(closed)return;closed=true;if(body!=null)body.discard();before.forEach((at,state)->level.setBlock(at,state,2));
+            for(long key:forced)level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);
+        }
+    }
+}

@@ -1,0 +1,2178 @@
+{
+  "scope": "read_only_saved_palette_and_distance_diagnostic; no_native_admission_or_endpoint_selection",
+  "source": "730680b2081f491c3bf41b07f6e06723f907e642",
+  "report_sha256": "a537417cbba6835395e1916d15e67ca349d89445b61dc0929912916408a7cfc9",
+  "rectangle": [
+    71,
+    -54,
+    83,
+    -44
+  ],
+  "observed_lots": [
+    {
+      "chunk": [
+        75,
+        -46
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "City hall",
+      "doors": []
+    },
+    {
+      "chunk": [
+        74,
+        -47
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "Courthouse",
+      "doors": []
+    },
+    {
+      "chunk": [
+        74,
+        -44
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "Courthouse",
+      "doors": [
+        {
+          "position": [
+            1196,
+            68,
+            -698
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1187,
+            68,
+            -695
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        73,
+        -47
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "City hall",
+      "doors": [
+        {
+          "position": [
+            1174,
+            68,
+            -749
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:bamboo_door"
+          }
+        },
+        {
+          "position": [
+            1177,
+            68,
+            -744
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1180,
+            68,
+            -743
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        },
+        {
+          "position": [
+            1177,
+            68,
+            -740
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:bamboo_door"
+          }
+        },
+        {
+          "position": [
+            1177,
+            72,
+            -746
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        },
+        {
+          "position": [
+            1180,
+            72,
+            -743
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        78,
+        -45
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "City hall",
+      "doors": [
+        {
+          "position": [
+            1253,
+            68,
+            -714
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1251,
+            68,
+            -711
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        78,
+        -47
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "City hall",
+      "doors": []
+    },
+    {
+      "chunk": [
+        74,
+        -50
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "Courthouse",
+      "doors": [
+        {
+          "position": [
+            1196,
+            68,
+            -794
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        79,
+        -45
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "Courthouse",
+      "doors": [
+        {
+          "position": [
+            1270,
+            68,
+            -717
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1273,
+            68,
+            -708
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        73,
+        -50
+      ],
+      "type": "GovernmentBuildingLot",
+      "interior": "City hall",
+      "doors": [
+        {
+          "position": [
+            1174,
+            68,
+            -797
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1177,
+            68,
+            -788
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1173,
+            72,
+            -794
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:acacia_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        80,
+        -46
+      ],
+      "type": "StoreBuildingLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1281,
+            66,
+            -727
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        80,
+        -45
+      ],
+      "type": "StoreBuildingLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1281,
+            66,
+            -711
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        73,
+        -51
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1173,
+            65,
+            -814
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        },
+        {
+          "position": [
+            1176,
+            65,
+            -810
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        },
+        {
+          "position": [
+            1174,
+            65,
+            -808
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        },
+        {
+          "position": [
+            1178,
+            65,
+            -808
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        },
+        {
+          "position": [
+            1176,
+            65,
+            -806
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        },
+        {
+          "position": [
+            1170,
+            65,
+            -805
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:spruce_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        76,
+        -51
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1230,
+            65,
+            -811
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:jungle_door"
+          }
+        },
+        {
+          "position": [
+            1224,
+            65,
+            -810
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1222,
+            65,
+            -808
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1226,
+            65,
+            -808
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1224,
+            65,
+            -806
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1230,
+            65,
+            -805
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:jungle_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        80,
+        -47
+      ],
+      "type": "StoreBuildingLot",
+      "interior": "",
+      "doors": []
+    },
+    {
+      "chunk": [
+        80,
+        -44
+      ],
+      "type": "StoreBuildingLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1281,
+            66,
+            -703
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        75,
+        -52
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1204,
+            65,
+            -828
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        },
+        {
+          "position": [
+            1206,
+            65,
+            -825
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:mangrove_door"
+          }
+        },
+        {
+          "position": [
+            1202,
+            65,
+            -822
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        },
+        {
+          "position": [
+            1210,
+            67,
+            -825
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:mangrove_door"
+          }
+        },
+        {
+          "position": [
+            1206,
+            69,
+            -825
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:mangrove_door"
+          }
+        },
+        {
+          "position": [
+            1210,
+            71,
+            -825
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:mangrove_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        81,
+        -46
+      ],
+      "type": "StoreBuildingLot",
+      "interior": "",
+      "doors": []
+    },
+    {
+      "chunk": [
+        81,
+        -45
+      ],
+      "type": "StoreBuildingLot",
+      "interior": "",
+      "doors": []
+    },
+    {
+      "chunk": [
+        73,
+        -52
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1170,
+            65,
+            -828
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1175,
+            65,
+            -827
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:crimson_door"
+          }
+        },
+        {
+          "position": [
+            1173,
+            65,
+            -825
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:crimson_door"
+          }
+        },
+        {
+          "position": [
+            1177,
+            65,
+            -825
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:crimson_door"
+          }
+        },
+        {
+          "position": [
+            1175,
+            65,
+            -823
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:crimson_door"
+          }
+        },
+        {
+          "position": [
+            1169,
+            65,
+            -822
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        81,
+        -47
+      ],
+      "type": "StoreBuildingLot",
+      "interior": "",
+      "doors": []
+    },
+    {
+      "chunk": [
+        81,
+        -44
+      ],
+      "type": "StoreBuildingLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1297,
+            66,
+            -690
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        75,
+        -53
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1211,
+            65,
+            -845
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:mangrove_door"
+          }
+        },
+        {
+          "position": [
+            1208,
+            65,
+            -842
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        },
+        {
+          "position": [
+            1206,
+            65,
+            -840
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        },
+        {
+          "position": [
+            1210,
+            65,
+            -840
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        },
+        {
+          "position": [
+            1208,
+            65,
+            -838
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        },
+        {
+          "position": [
+            1211,
+            65,
+            -834
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:mangrove_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        73,
+        -53
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1182,
+            65,
+            -844
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1178,
+            65,
+            -841
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1179,
+            65,
+            -835
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1174,
+            67,
+            -841
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1174,
+            71,
+            -841
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        79,
+        -52
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1266,
+            65,
+            -828
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1272,
+            65,
+            -827
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1270,
+            65,
+            -825
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1274,
+            65,
+            -825
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1272,
+            65,
+            -823
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1269,
+            65,
+            -819
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        75,
+        -54
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1212,
+            65,
+            -859
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:jungle_door"
+          }
+        },
+        {
+          "position": [
+            1207,
+            65,
+            -858
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1205,
+            65,
+            -856
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1209,
+            65,
+            -856
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1207,
+            65,
+            -854
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1210,
+            65,
+            -850
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:jungle_door"
+          }
+        },
+        {
+          "position": [
+            1207,
+            69,
+            -858
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1205,
+            69,
+            -856
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        },
+        {
+          "position": [
+            1207,
+            69,
+            -854
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:birch_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        72,
+        -54
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1157,
+            65,
+            -860
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        },
+        {
+          "position": [
+            1160,
+            65,
+            -858
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1158,
+            65,
+            -856
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1162,
+            65,
+            -856
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1160,
+            65,
+            -854
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1154,
+            65,
+            -853
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:dark_oak_door"
+          }
+        },
+        {
+          "position": [
+            1160,
+            69,
+            -858
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1158,
+            69,
+            -856
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        },
+        {
+          "position": [
+            1162,
+            69,
+            -856
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:oak_door"
+          }
+        }
+      ]
+    },
+    {
+      "chunk": [
+        79,
+        -54
+      ],
+      "type": "HouseLot",
+      "interior": "",
+      "doors": [
+        {
+          "position": [
+            1275,
+            65,
+            -863
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1272,
+            65,
+            -859
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1270,
+            65,
+            -857
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "south",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1274,
+            65,
+            -857
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1272,
+            65,
+            -855
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1275,
+            65,
+            -853
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:warped_door"
+          }
+        },
+        {
+          "position": [
+            1270,
+            69,
+            -857
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1274,
+            69,
+            -857
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "north",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        },
+        {
+          "position": [
+            1272,
+            69,
+            -855
+          ],
+          "state": {
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "east",
+              "open": "false"
+            },
+            "Name": "minecraft:cherry_door"
+          }
+        }
+      ]
+    }
+  ],
+  "distance_feasible_trios": [
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -47
+      ],
+      "civic_door": [
+        1174,
+        68,
+        -749
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 6281
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -47
+      ],
+      "civic_door": [
+        1177,
+        68,
+        -744
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 6539
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -47
+      ],
+      "civic_door": [
+        1180,
+        68,
+        -743
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 6353
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -47
+      ],
+      "civic_door": [
+        1177,
+        68,
+        -740
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 7043
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -47
+      ],
+      "civic_door": [
+        1177,
+        72,
+        -746
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 6339
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -47
+      ],
+      "civic_door": [
+        1180,
+        72,
+        -743
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 6393
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        78,
+        -45
+      ],
+      "civic_door": [
+        1253,
+        68,
+        -714
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 8819
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        74,
+        -50
+      ],
+      "civic_door": [
+        1196,
+        68,
+        -794
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 1286
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -50
+      ],
+      "civic_door": [
+        1174,
+        68,
+        -797
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 3209
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -50
+      ],
+      "civic_door": [
+        1177,
+        68,
+        -788
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 3107
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "home_door": [
+        1230,
+        65,
+        -805
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        73,
+        -50
+      ],
+      "civic_door": [
+        1173,
+        72,
+        -794
+      ],
+      "home_store_d2": 8686,
+      "home_civic_d2": 3419
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "home_door": [
+        1269,
+        65,
+        -819
+      ],
+      "store": [
+        80,
+        -46
+      ],
+      "store_door": [
+        1281,
+        66,
+        -727
+      ],
+      "civic": [
+        74,
+        -50
+      ],
+      "civic_door": [
+        1196,
+        68,
+        -794
+      ],
+      "home_store_d2": 8609,
+      "home_civic_d2": 5963
+    }
+  ],
+  "original_chunk_nbt_sha256": {
+    "80,-46": "ea5326a1e3e0cacb0c8e95be316842a82215ca617196cbc003cdbe77d016d9d0",
+    "80,-45": "e669ff9946e72bd7084e98f8c15d61d78c1e0bbccf49d255c3f46b9427a52aa6",
+    "80,-47": "a99c520b37b42849e46bd46e1c6f9f4d281aef9380c5a3bf415878a282ad37c3",
+    "81,-46": "7244b1a8537741bbb2c2c9e70a9722b35d58c1cc0da7dd8d4b8d5ffb1eccff63",
+    "81,-47": "ba1172aa71cc4a11de8567feadac8ecc6a3be1fc3d656260eadb5c7c06a1119a",
+    "75,-46": "7d22c684b52e37193c5d0a9a6c133655db1a408e03ac140348a2281ecbdad07d",
+    "74,-47": "57e0d45f4786c838e5dbdacf46a8005fa27e46b054637e556de81e2dca3c0dea",
+    "74,-44": "7790fa2edc99c222f3aa06190a94025e8d6c7e03344a7fa2752fa043701142a3",
+    "73,-47": "5605841e723dc3ea026957b322429060b653e2a6eaf8981511a021104fb3f8ed",
+    "78,-45": "64226f33bb48ee6d9e3372111f5a4edc797e6941e73933e958148ea4c614ca0e",
+    "78,-47": "0be33d003ed6b21be99936b9746eabbd726842df08beac25aab374d14c3dbb5b",
+    "74,-50": "eb48d51518d16170405a7889b50f1495d8319116b18d417ac19b296ed96cb51b",
+    "79,-45": "bc15734caad06a4a261a8dfb078762929edc87967ec218a3277bf2d2dd42c5ae",
+    "73,-50": "397e0cf4ff4b4d23fc570c9f05e1c1eda56da7a7e29c0ada8cf1794d670655a2",
+    "73,-51": "d8045bfb337cabc40354897f38b1867ced79f68fab46912109413f674ec8933c",
+    "76,-51": "98100c2d9c3c3eeff38558c25f063add373bad7a88271d4767260a8c40a56c26",
+    "80,-44": "d0e1fb681a8c875ea9a6a852d61b661a26183f514e69c5e9265e238d83793c24",
+    "75,-52": "bce4b10ca36cd112cf24f7eb0ffc3ce9224c6a1f47901ae9931537ff532a5c77",
+    "81,-45": "129f788c9c1121c9aa6d0aa4f73cfda302689c56ee0a370a938a2538552a1887",
+    "73,-52": "3ec4f8c9cf37dee953f93cbb692223df18c6088417a7024efc26d1cbb8ff4e69",
+    "81,-44": "d1d0f7fde28954d871de1a8278f475fa05473d9e8643b4cdd0af9dace1013ce7",
+    "75,-53": "7f1bbb3ba3edfb234ed89fd5b7398937c32f1e5e7039653a8676a5cab443325b",
+    "73,-53": "c49e556bddbd2b071804b08f2c00823d14b4b855ebfdcb3450a28e3eee7e7ef9",
+    "79,-52": "ccea006455a06fbf52a1744a6a30ce84dcf570abbf312dc8b1250afd40ce8734",
+    "75,-54": "7008af8362781a46d3ae01e285227c284a3f07d987263e98e0d2e93c3a131633",
+    "72,-54": "340f2cf718164a5df0e374183c86489f22d46c70224353e2d7b942c9ae7ed6df",
+    "79,-54": "ee2819987ee26cbdfd2adc65d95f797f72d0d8e8fd547cb8f50bd913208e3f9b"
+  },
+  "original_region_sha256": {
+    "region/r.2.-2.mca": "5d0407ad4375342ab6abe77ef893fa4fdf8f54325094778cf02ae5cc124babaf"
+  }
+}

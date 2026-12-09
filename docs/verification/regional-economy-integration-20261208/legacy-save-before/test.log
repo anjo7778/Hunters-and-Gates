@@ -1,0 +1,33 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+Failures (1):
+  JUnit Jupiter:FiniteGoodsSupplyTest:unusedFiniteGoodsSupportPreservesTheLegacyBusinessFieldSet()
+    MethodSource [className = 'com.huntersandgates.citylife.FiniteGoodsSupplyTest', methodName = 'unusedFiniteGoodsSupportPreservesTheLegacyBusinessFieldSet', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <[cash, stock, employees, lastRestockCycle, totalWages, totalSales, country, job, facility]> but was: <[facility, country, job, cash, employees, stock, lastRestockCycle, finiteGoodsIntakes, totalSales, totalWages]>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+       com.huntersandgates.citylife.FiniteGoodsSupplyTest.unusedFiniteGoodsSupportPreservesTheLegacyBusinessFieldSet(FiniteGoodsSupplyTest.java:266)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+Test run finished after 207 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         1 tests failed          ]
+

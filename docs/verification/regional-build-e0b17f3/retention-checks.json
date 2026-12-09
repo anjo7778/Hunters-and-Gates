@@ -1,0 +1,18 @@
+{
+  "addon_class_entries": 3437,
+  "addon_entries": 5034,
+  "addon_sha256": "a8c53019413843cca5ece8fb3223cbf91339651799b7c14e8d3caa78c941a476",
+  "captured_original_inputs_verified": 8,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 341,
+    "tests": 1712
+  },
+  "native_restart_acceptance": false,
+  "ordinary_build_passed": true,
+  "runtime_manifest_artifacts": 28,
+  "source": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "source_manifest_files": 4271
+}

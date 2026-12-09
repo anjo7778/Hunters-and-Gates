@@ -62,6 +62,8 @@ public final class NativeStorefrontProof {
     private String infrastructureFingerprint,rootFileHash;private int stage,cursor,parkingCursor;
     private long started;private boolean finished,passed;
     public NativeStorefrontProof(){
+        if(Boolean.getBoolean("huntersgates.populationProof")){new NativePopulationProof();return;}
+        if(Boolean.getBoolean("huntersgates.workshopProof")){new NativeWorkshopProof();return;}
         require(Set.of("fresh","reopen").contains(phase),"Storefront native phase must be fresh/reopen");
         require(source.equals("local")||source.matches("[a-f0-9]{40}"),"Storefront proof source is unavailable");
         NeoForge.EVENT_BUS.addListener(this::started);NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::stopped);

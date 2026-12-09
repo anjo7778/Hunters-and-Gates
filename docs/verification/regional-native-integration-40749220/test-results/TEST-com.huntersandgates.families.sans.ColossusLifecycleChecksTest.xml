@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.ColossusLifecycleChecksTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:16:06.587Z" hostname="0b90cb3e02d9" time="0.086">
+  <properties/>
+  <testcase name="durableRecovery()" classname="com.huntersandgates.families.sans.ColossusLifecycleChecksTest" time="0.059"/>
+  <testcase name="boundedRidingInput()" classname="com.huntersandgates.families.sans.ColossusLifecycleChecksTest" time="0.026"/>
+  <system-out><![CDATA[Colossus mana reconstruction: 2845 checks passed
+Colossus riding: 35678 checks passed
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

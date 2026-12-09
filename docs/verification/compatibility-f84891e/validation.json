@@ -1,0 +1,53 @@
+{
+  "base_commit": "473cb5e2b5957367f36fdddd68d7fc6b8d369ec8",
+  "source_sha256": {
+    "tools/publish_power_release.py": "e539ac948e3ab645a033bf44d76235a346d82917766bbe9caedba731c91ff4e5",
+    "tests/test_power_release.py": "4af76cd0a2757e88baec80b963bc8b5ab6b0067bf2dd0e081595b5c1497d33c5",
+    "addon/src/main/resources/huntersgates.food.mixins.json": "c53d2d7869a910e2e4c3216a8681b668978f914ad999e51052cedab4a888902c",
+    "addon/src/main/java/com/huntersandgates/food/mixin/FoodChunkMapInvoker.java": "fc104bc1f299b2452d2d4dba65c82d4b3ca2310e110dc7b1fb9972d4e11e1e3b"
+  },
+  "original_job_log_utf8_sha256": "bcb94cbc230e842cf19ebe44527f6c306959c5be1278f08ff19d884d22e8508f",
+  "targeted": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_power_release.py",
+      "-v"
+    ],
+    "result": "passed",
+    "tests": 40,
+    "errors": 0,
+    "failures": 0,
+    "reported_seconds": 0.244,
+    "skips": 0
+  },
+  "full_python": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 142.35671520233154,
+    "finished_utc": "2026-12-09T02:58:07.030031+00:00",
+    "java_home": "/workspace/scratch/9d34ff152c3f/native-runtime/jdk-21.0.13.1+2",
+    "log": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/compatibility-contract-full-python.log",
+    "result": "passed",
+    "tests": 1561,
+    "reported_seconds": 140.856,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "retained_log": "local-python-discovery.log.gz",
+    "uncompressed_log_sha256": "6a922e987133f134f63eab4cd3d2d79c12e99edcb824bd7b3dfb9cddfd3720ca"
+  }
+}

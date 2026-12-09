@@ -83,15 +83,12 @@ jobs:
           -PwithoutSociety=true -PfoodTestsOnly=true :runGameTestServer
       - name: Require actual optional-Society cases after successful mod loading
         if: matrix.storefront_only == 'false'
-        run: |
-          python - <<'PY'
-          import xml.etree.ElementTree as ET
-          xml = ET.parse('addon/build/gametest-food-world/gametest-results.xml').getroot()
-          cases = list(xml.iter('testcase'))
-          assert len(cases) == 47
-          assert not any(list(xml.iter(tag)) for tag in ('failure', 'error', 'skipped'))
-          print('47 native cases passed with Society absent and the pilot requested')
-          PY
+        run: >-
+          python tools/verify_food_results.py native --root .
+          --xml addon/build/gametest-food-world/gametest-results.xml
+          --source-sha "$GITHUB_SHA"
+          --output addon/build/gametest-food-world/optional-society-evidence.json
+          --without-food
       - name: Retain success or failure and original generated evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -109,5 +106,6 @@ jobs:
             addon/build/test-results/test/
             addon/build/gametest-food-world/gametest-results.xml
             addon/build/gametest-food-world/food-runtime.json
+            addon/build/gametest-food-world/optional-society-evidence.json
           if-no-files-found: error
           retention-days: 14

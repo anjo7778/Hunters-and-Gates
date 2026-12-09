@@ -1,0 +1,125 @@
+{
+  "body": "5cb9d226-a639-42d4-878b-068b9ff4c003",
+  "no_ai": false,
+  "no_gravity": false,
+  "maximum_step": 0.5486867575634691,
+  "positions": [
+    {
+      "tick": 57,
+      "leg": 0,
+      "navigation_done": true,
+      "position": [
+        -1.06475395E7,
+        -54.5,
+        1.09473465E7
+      ]
+    },
+    {
+      "tick": 67,
+      "leg": 0,
+      "navigation_done": false,
+      "position": [
+        -1.06475395E7,
+        -54.5,
+        1.09473465E7
+      ]
+    },
+    {
+      "tick": 77,
+      "leg": 0,
+      "navigation_done": false,
+      "position": [
+        -1.0647541261304334E7,
+        -54.0,
+        1.0947347178319117E7
+      ]
+    },
+    {
+      "tick": 87,
+      "leg": 0,
+      "navigation_done": false,
+      "position": [
+        -1.0647543259334011E7,
+        -52.0,
+        1.094734752802914E7
+      ]
+    },
+    {
+      "tick": 97,
+      "leg": 0,
+      "navigation_done": false,
+      "position": [
+        -1.0647544328157064E7,
+        -52.0,
+        1.0947346739115555E7
+      ]
+    },
+    {
+      "tick": 107,
+      "leg": 1,
+      "navigation_done": false,
+      "position": [
+        -1.0647545134656379E7,
+        -52.0,
+        1.0947346464655405E7
+      ]
+    },
+    {
+      "tick": 117,
+      "leg": 1,
+      "navigation_done": false,
+      "position": [
+        -1.0647543401610332E7,
+        -52.0,
+        1.0947347375632813E7
+      ]
+    },
+    {
+      "tick": 127,
+      "leg": 1,
+      "navigation_done": false,
+      "position": [
+        -1.0647541932873545E7,
+        -53.5,
+        1.09473475702799E7
+      ]
+    },
+    {
+      "tick": 137,
+      "leg": 1,
+      "navigation_done": true,
+      "position": [
+        -1.0647540655289423E7,
+        -54.07840000152588,
+        1.094734676030286E7
+      ]
+    },
+    {
+      "tick": 147,
+      "leg": 1,
+      "navigation_done": false,
+      "position": [
+        -1.0647540557598157E7,
+        -54.5,
+        1.0947346651995976E7
+      ]
+    }
+  ],
+  "pillar_bypassed_in_both_directions": true,
+  "ticks": 95,
+  "no_physics": false,
+  "actual_distance": 15.100853869403968,
+  "ascending_stair_rows": [
+    2,
+    3
+  ],
+  "descending_stair_rows": [
+    2,
+    3
+  ],
+  "status": "passed",
+  "schema": 1,
+  "source": "cb9f7a7770573ab8251e186e74bfe14439b53019",
+  "process_id": 155,
+  "scope": "Constructed original-block/native-navigation component; no native lot, population, employment, delivery or recovery qualification"
+}

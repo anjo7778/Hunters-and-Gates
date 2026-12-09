@@ -1,0 +1,69 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  └─ FoodReplenishmentTest ✔
+│     ├─ equallyDepletedWarehousesDoNotExchangeTheSameGoodsAfterReload() ✘ Scarcity must not create reciprocal speculative orders ==> expected: <true> but was: <false>
+│     ├─ anActualRecipeReturnContainerCanSupplyItsNextProducer() ✔
+│     ├─ realHarvestAndBakingReplenishAConsumerAcrossReloadWithoutNewFoundingStock() ✔
+│     ├─ inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock() ✘ expected: <0> but was: <1>
+│     ├─ warehouseNormalStockStillFlowsForwardToAnEmptyRetailer() ✔
+│     └─ upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock() ✘ expected: <true> but was: <false>
+└─ JUnit Vintage ✔
+
+Failures (3):
+  JUnit Jupiter:FoodReplenishmentTest:equallyDepletedWarehousesDoNotExchangeTheSameGoodsAfterReload()
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodReplenishmentTest', methodName = 'equallyDepletedWarehousesDoNotExchangeTheSameGoodsAfterReload', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Scarcity must not create reciprocal speculative orders ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+       com.huntersandgates.food.economy.FoodReplenishmentTest.equallyDepletedWarehousesDoNotExchangeTheSameGoodsAfterReload(FoodReplenishmentTest.java:93)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:FoodReplenishmentTest:inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock()
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodReplenishmentTest', methodName = 'inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       com.huntersandgates.food.economy.FoodReplenishmentTest.inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock(FoodReplenishmentTest.java:59)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:FoodReplenishmentTest:upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock()
+    MethodSource [className = 'com.huntersandgates.food.economy.FoodReplenishmentTest', methodName = 'upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+       com.huntersandgates.food.economy.FoodReplenishmentTest.upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock(FoodReplenishmentTest.java:143)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+Test run finished after 537 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         6 tests found           ]
+[         0 tests skipped         ]
+[         6 tests started         ]
+[         0 tests aborted         ]
+[         3 tests successful      ]
+[         3 tests failed          ]
+

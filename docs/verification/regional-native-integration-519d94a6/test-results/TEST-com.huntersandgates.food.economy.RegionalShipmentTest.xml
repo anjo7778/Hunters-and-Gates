@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.economy.RegionalShipmentTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:12:24.351Z" hostname="0b90cb3e02d9" time="0.11">
+  <properties/>
+  <testcase name="aSaveRetryMayPersistOnlyTheRetainedNextPhysicalStep()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.001"/>
+  <testcase name="paidTerminalRetainsEmployeeAndBlocksNewCargoUntilExactRetirement()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.01"/>
+  <testcase name="cancellationRestoresOnlyOriginalCargoAtTheSourceDock()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.005"/>
+  <testcase name="legacySourceRoundtripStaysSchemaOneUntilRegionalStateActuallyExists()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.019"/>
+  <testcase name="currentSourceSaveRejectsMissingRoutesSwappedIdentityAndUnloadedCarrierClaims()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.022"/>
+  <testcase name="receiverArrivalAndSourceDriverHomeAreBothRequiredBeforeInvoice()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.008"/>
+  <testcase name="fullSourceRetainsReturningCargoUntilThereIsActualSpace()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.004"/>
+  <testcase name="bookingAndLoadedCargoAreDifferentDurablePhases()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.006"/>
+  <testcase name="repeatedRecoveryBindsFreshTripsToTheSameOriginalManifestAndActualPriorCustody()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.025"/>
+  <testcase name="forgedPayerDigestPhaseOrReceiverCannotBecomeOriginalCargo()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.002"/>
+  <testcase name="completedTowAtDestinationRetainsTheExactCancelledCarrierForReceiverHandoff()" classname="com.huntersandgates.food.economy.RegionalShipmentTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

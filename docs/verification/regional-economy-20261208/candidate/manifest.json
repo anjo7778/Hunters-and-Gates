@@ -1,0 +1,84 @@
+{
+  "parent_commit": "37485d96e6e6441639d53f8016d3a32d80199ada",
+  "source_revision": "37485d96e6e6441639d53f8016d3a32d80199ada",
+  "scope": "Selected real Java domain sources and original JUnit test files; no native/Gradle/package qualification",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+  "dependencies": [
+    {
+      "name": "gson-2.10.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+      "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+      "published_sha1": "b3add478d4382b78ea20b1671390a858002feb6c",
+      "size": 283367
+    },
+    {
+      "name": "junit-platform-console-standalone-1.11.4.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar",
+      "sha256": "b016ef6b1c3454d6d7c2c88ce081dabf289699686af6622d6e4e2e1b54b4a2fc",
+      "published_sha1": "44650aaff63a4dbb63cb0bf0f3725a4eb9406da1",
+      "size": 2809597
+    }
+  ],
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyAdmission.java",
+      "sha256": "da6c9f864644ab93c7a2a4bbec51a62fcb8924be7e4bae313c0394853c4228ae"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyCoordinator.java",
+      "sha256": "13c8a48f06adb01d87fbb8a3e327a1cca48c2e4bb2cbc957d9c54f77aa5cebbf"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplyRecovery.java",
+      "sha256": "310ee90ee91a9cb81a056c0ad506f3c8a6d508fc43981d98a76aa699fe0ead89"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/CitySupplySchedule.java",
+      "sha256": "61befbfd638d6310e17415c9a4a1a42271677093bbe64ea3d8992e7a6cf30585"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/FoodCatalog.java",
+      "sha256": "02694861bc20c0051c8c5c52163f54fc37e2ddf61d453775d6dcac5335f25239"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/food/economy/FoodEconomy.java",
+      "sha256": "87c81b8b9429eaf8292322794f8b615de4b1daf948302ee9bc899b6e523a0cda"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyAdmissionTest.java",
+      "sha256": "ff02c5eead0e9fb83c865dc411bb774c9d467e6c06fd2ee32b57f709bb21f955"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyCoordinatorTest.java",
+      "sha256": "88f60b46f944702dba0715667a3469a7edab178c9fd33540ee6d2e013d5e3f7a"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyRecoveryTest.java",
+      "sha256": "d84f947d80c3646b5824393a0f6852604bd66617340063fa3ce4b5599cbad996"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/CitySupplyScheduleTest.java",
+      "sha256": "27ecb450bacaa6f7530c38c4bd81b6e41d64a66c41bffaefd741e6df65b9e899"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodEconomyTest.java",
+      "sha256": "cfde13ff2cd9aeff5df45753e79b609811bc53add76f1e249550e211e1107276"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodReplenishmentTest.java",
+      "sha256": "f47e212afb692741f7444538de9b021f6800b22beecc2738bf54b58dee26e25c"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/food/economy/FoodSupplierSelectionTest.java",
+      "sha256": "b845172216a0a402ee459a641dfcdcb51742bfd029db9d6e55f0a57b7d87417a"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/CityLifeState.java",
+      "sha256": "172ec9d7d194e19b0d436c65ed791c2c40e4c638d651812af26af324dd493a83"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/citylife/CityLifeCodec.java",
+      "sha256": "af253c24362360941932f5904668fed1be206826ba44214c90e84df4bde4eea3"
+    }
+  ]
+}

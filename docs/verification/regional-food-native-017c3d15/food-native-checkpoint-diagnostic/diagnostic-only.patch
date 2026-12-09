@@ -1,0 +1,54 @@
+diff --git a/addon/src/main/java/com/huntersandgates/food/world/FoodBlockCheckpoint.java b/addon/src/main/java/com/huntersandgates/food/world/FoodBlockCheckpoint.java
+index b99e2972..c33893ef 100644
+--- a/addon/src/main/java/com/huntersandgates/food/world/FoodBlockCheckpoint.java
++++ b/addon/src/main/java/com/huntersandgates/food/world/FoodBlockCheckpoint.java
+@@ -28,12 +28,15 @@ public final class FoodBlockCheckpoint {
+     private FoodBlockCheckpoint(){}
+ 
+     public static boolean available(ServerLevel level,Collection<BlockPos> positions){
++        if(level!=null)com.mojang.logging.LogUtils.getLogger().info("HG_FOOD_CHECKPOINT_DIAGNOSTIC available noSave={} thread={} invoker={} positions={}",level.noSave(),level.getServer().isSameThread(),(Object)level.getChunkSource().chunkMap instanceof FoodChunkMapInvoker,positions);
+         if(level==null||level.noSave()||!level.getServer().isSameThread()||positions==null||positions.isEmpty()
+                 ||positions.size()>MAX_BLOCKS||!((Object)level.getChunkSource().chunkMap instanceof FoodChunkMapInvoker))return false;
+         var chunks=new java.util.HashSet<ChunkPos>();
+         for(var pos:positions){
+             if(pos==null||level.isOutsideBuildHeight(pos)||!level.getWorldBorder().isWithinBounds(pos)
+                     ||level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)==null)return false;
++            var diagnosticChunk=level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
++            com.mojang.logging.LogUtils.getLogger().info("HG_FOOD_CHECKPOINT_DIAGNOSTIC chunk={} status={} unsaved={}",new ChunkPos(pos),diagnosticChunk.getPersistedStatus(),diagnosticChunk.isUnsaved());
+             chunks.add(new ChunkPos(pos));
+         }
+         return chunks.size()<=MAX_CHUNKS;
+@@ -53,13 +56,16 @@ public final class FoodBlockCheckpoint {
+             var cache=level.getChunkSource();var writer=(FoodChunkMapInvoker)(Object)cache.chunkMap;
+             for(var chunk:chunks.values()){
+                 chunk.setUnsaved(true);
+-                if(!writer.huntersgates$saveFoodChunk(chunk))return false;
++                boolean diagnosticSaved=writer.huntersgates$saveFoodChunk(chunk);
++                com.mojang.logging.LogUtils.getLogger().info("HG_FOOD_CHECKPOINT_DIAGNOSTIC save chunk={} returned={} status={}",chunk.getPos(),diagnosticSaved,chunk.getPersistedStatus());
++                if(!diagnosticSaved)return false;
+             }
+             cache.chunkMap.flushWorker();
+             for(var pos:chunks.keySet()){
+                 var stored=cache.chunkMap.read(pos).get(10,TimeUnit.SECONDS);
+                 var local=new LinkedHashMap<BlockPos,BlockState>();
+                 expected.forEach((block,state)->{if(new ChunkPos(block).equals(pos))local.put(block,state);});
++                com.mojang.logging.LogUtils.getLogger().info("HG_FOOD_CHECKPOINT_DIAGNOSTIC read chunk={} present={} header={} sections={} expected={}",pos,stored.isPresent(),stored.map(t->t.getInt("xPos")+","+t.getInt("zPos")).orElse("absent"),stored.map(t->t.getList("sections",Tag.TAG_COMPOUND).stream().map(v->((CompoundTag)v).get("Y")).toList()).orElse(java.util.List.of()),local);
+                 if(stored.isEmpty()||!matches(stored.get(),pos,local))return false;
+             }
+             if(expected.entrySet().stream().anyMatch(row->!level.getBlockState(row.getKey()).equals(row.getValue())))return false;
+@@ -88,11 +94,14 @@ public final class FoodBlockCheckpoint {
+             int y=section.getByte("Y");
+             if(expected.keySet().stream().noneMatch(block->Math.floorDiv(block.getY(),16)==y))continue;
+             if(!section.contains("block_states",Tag.TAG_COMPOUND)||palettes.containsKey(y))return false;
+-            var states=STATES.parse(NbtOps.INSTANCE,section.getCompound("block_states")).result().orElse(null);
++            var diagnosticResult=STATES.parse(NbtOps.INSTANCE,section.getCompound("block_states"));
++            com.mojang.logging.LogUtils.getLogger().info("HG_FOOD_CHECKPOINT_DIAGNOSTIC palette Y={} error={}",y,diagnosticResult.error());
++            var states=diagnosticResult.result().orElse(null);
+             if(states==null)return false;palettes.put(y,states);
+         }
+         for(var row:expected.entrySet()){
+             var pos=row.getKey();var states=palettes.get(Math.floorDiv(pos.getY(),16));
++            com.mojang.logging.LogUtils.getLogger().info("HG_FOOD_CHECKPOINT_DIAGNOSTIC block={} expected={} actual={}",pos,row.getValue(),states==null?null:states.get(pos.getX()&15,pos.getY()&15,pos.getZ()&15));
+             if(states==null||row.getValue()==null||!row.getValue().equals(states.get(pos.getX()&15,pos.getY()&15,pos.getZ()&15)))return false;
+         }
+         return true;

@@ -16,7 +16,7 @@ import java.util.UUID;
 public final class TransportState {
     public static final int MAX_ROUTES = 8192, MAX_TRIPS = 8192, MAX_VEHICLES = 4096, MAX_LEGS = 16;
     public static final long MAX_MONEY = 1_000_000_000_000_000L;
-    public enum ActorKind { PLAYER, HUNTER, CIVILIAN, GUILD, PUBLIC }
+    public enum ActorKind { PLAYER, HUNTER, CIVILIAN, GUILD, PUBLIC, BUSINESS }
     public enum Mode { WALK, CAR, TAXI, BUS, METRO, REGIONAL_RAIL, INTERCITY_RAIL, INTERNATIONAL_RAIL, FERRY, FLIGHT, HELICOPTER, FREIGHT_ROAD, FREIGHT_RAIL, FREIGHT_WATER, FREIGHT_AIR }
     public enum Purpose { COMMUTE, SHOP, GATE, EMERGENCY, FREIGHT, PERSONAL }
     public enum Status { WAITING, BOARDING, TRAVELLING, TRANSFER, ARRIVED, CANCELLED, DISRUPTED }
@@ -81,6 +81,11 @@ public final class TransportState {
                 throw new IllegalArgumentException("Invalid transport trip");
             routes.forEach(TransportState::identifier);
             if (cargo == null || cargo.length() > 512) throw new IllegalArgumentException("Invalid cargo manifest");
+            var businessFreight = BusinessFreightManifest.parse(cargo);
+            if ((actor.kind() == ActorKind.BUSINESS || cargo.startsWith(BusinessFreightManifest.PREFIX))
+                    && (businessFreight == null || !businessFreight.actor().equals(actor) || !businessFreight.tripId().equals(id)
+                    || purpose != Purpose.FREIGHT || routes.size() != 1 || origin.equals(destination)))
+                throw new IllegalArgumentException("Invalid original business freight identity");
             if(cargo.startsWith(STAFFED_DISPATCH)&&medicalCrew(cargo)==null
                     ||medicalDispatchManifest(cargo)&&(actor.kind()!=ActorKind.PLAYER||purpose!=Purpose.EMERGENCY
                     ||routes.size()!=2||!origin.equals(destination)||actor.id().equals(medicalCrew(cargo))))
@@ -269,7 +274,10 @@ public final class TransportState {
     }
 
     public boolean canBook(Actor actor, List<Route> itinerary, long cycle) {
-        if (actor == null || changes == Long.MAX_VALUE || cycle < 0 || cycle > Long.MAX_VALUE - 1_000_000 || trips.size() >= MAX_TRIPS
+        return canBook(actor,itinerary,cycle,false);
+    }
+    private boolean canBook(Actor actor,List<Route> itinerary,long cycle,boolean replacing){
+        if (actor == null || changes == Long.MAX_VALUE || cycle < 0 || cycle > Long.MAX_VALUE - 1_000_000 || trips.size() >= MAX_TRIPS+(replacing?1:0)
                 || itinerary.isEmpty() || itinerary.size() > MAX_LEGS
                 || trips.values().stream().anyMatch(t -> t.actor.equals(actor) && !t.terminal())) return false;
         long fare = 0;
@@ -312,9 +320,20 @@ public final class TransportState {
         trips.put(id, trip); changed(); return trip;
     }
     private Trip prepareBooking(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
+        return prepareBooking(id,actor,purpose,itinerary,cycle,cargo,null);
+    }
+    private Trip prepareBooking(UUID id,Actor actor,Purpose purpose,List<Route> itinerary,long cycle,String cargo,Trip replaced){
         if (id == null || purpose == null || itinerary == null || cargo == null || cargo.length() > 512)
             throw new IllegalArgumentException("Invalid booking identity or manifest");
-        if (trips.containsKey(id) || !canBook(actor, itinerary, cycle)) throw new IllegalStateException("Trip cannot be committed");
+        if (trips.containsKey(id) || !canBook(actor, itinerary, cycle,replaced!=null)) throw new IllegalStateException("Trip cannot be committed");
+        if (actor.kind() == ActorKind.BUSINESS && (itinerary.size() != 1
+                || itinerary.getFirst().mode() != Mode.FREIGHT_ROAD || itinerary.getFirst().status() != ServiceStatus.READY))
+            throw new IllegalArgumentException("Business freight requires one ready original road service");
+        var businessFreight = BusinessFreightManifest.parse(cargo);
+        if (businessFreight != null && trips.values().stream().anyMatch(t -> {
+            var existing = BusinessFreightManifest.parse(t.cargo);
+            return t!=replaced&&existing != null && existing.sequence() == businessFreight.sequence();
+        })) throw new IllegalArgumentException("Original Food shipment already has a transport identity");
         boolean dispatch=medicalDispatchManifest(cargo);UUID clinician=medicalCrew(cargo);
         if(cargo!=null&&cargo.startsWith(STAFFED_DISPATCH)&&clinician==null
                 ||dispatch&&(!medicalItinerary(itinerary)||purpose!=Purpose.EMERGENCY||actor.kind()!=ActorKind.PLAYER
@@ -330,6 +349,26 @@ public final class TransportState {
         return new Trip(id, actor, purpose, itinerary.getFirst().origin, itinerary.getLast().destination,
                 itinerary.stream().map(Route::id).toList(), 0, Status.WAITING, cycle,
                 departure(cycle, itinerary.getFirst().interval), cycle, 0, fare, fare, null, cargo, false, -1);
+    }
+
+    /** Package-private: only the original Food recovery transaction may
+     * replace its exact cancelled replay guard, after both primaries agree. */
+    Trip prepareBusinessFreightRecovery(Trip previous,BusinessFreightManifest replacement,List<Route> itinerary,long cycle){
+        if(previous==null||replacement==null||trips.get(previous.id)!=previous||previous.status!=Status.CANCELLED
+                ||previous.materialized||previous.vehicle!=null||previous.refundable!=0
+                ||previous.actor.kind()!=ActorKind.BUSINESS||!previous.actor.equals(replacement.actor())
+                ||previous.id.equals(replacement.tripId())||cycle<previous.lastCycle)return null;
+        var manifest=BusinessFreightManifest.parse(previous.cargo);
+        if(manifest==null||manifest.sequence()!=replacement.sequence())return null;
+        try{return prepareBooking(replacement.tripId(),replacement.actor(),Purpose.FREIGHT,itinerary,cycle,replacement.cargo(),previous);}
+        catch(IllegalArgumentException|IllegalStateException invalid){return null;}
+    }
+    void replaceBusinessFreightRecovery(Trip previous,Trip replacement){
+        // No callbacks or owner mutation intervene between domain preflight,
+        // original business debit and this same-thread single revision.
+        if(trips.get(previous.id)!=previous||trips.containsKey(replacement.id)||!hasRevisionRoom(1))
+            throw new IllegalStateException("Preflighted original freight recovery changed");
+        trips.remove(previous.id);trips.put(replacement.id,replacement);cursor=0;changed();
     }
 
     public boolean cancel(Actor actor, UUID id, long cycle) {
@@ -386,8 +425,13 @@ public final class TransportState {
         if(vehicle==null||vehicle.owner.kind!=ActorKind.PUBLIC)return false;
         List<Trip> occupants=passengers(vehicleId);if(occupants.size()!=1)return false;
         Trip shipment=occupants.getFirst();Route route=routes.get(shipment.currentRoute());
-        if(shipment.purpose!=Purpose.FREIGHT||(shipment.actor.kind!=ActorKind.PLAYER&&shipment.actor.kind!=ActorKind.GUILD)||shipment.cargo.isBlank()
+        if(shipment.purpose!=Purpose.FREIGHT||(shipment.actor.kind!=ActorKind.PLAYER&&shipment.actor.kind!=ActorKind.GUILD
+                &&shipment.actor.kind!=ActorKind.BUSINESS)||shipment.cargo.isBlank()
                 ||route==null||route.mode!=Mode.FREIGHT_ROAD||!shipment.id.equals(vehicle.trip))return false;
+        if(shipment.actor.kind==ActorKind.BUSINESS){
+            var manifest=BusinessFreightManifest.parse(shipment.cargo);
+            if(manifest==null||!manifest.matches(shipment))return false;
+        }
         return interruptPhysicalTrips(vehicle,occupants,cycle,vehicle.garage,VehicleStatus.PARKED,nativeData);
     }
 
@@ -489,7 +533,9 @@ public final class TransportState {
     /** Distant NPC records advance without entities/chunks. Physical riders are observed by their native adapter. */
     public void advanceOffscreen(UUID id, long cycle) {
         Trip trip = trips.get(id);
-        if (changes == Long.MAX_VALUE || trip == null || trip.terminal() || trip.materialized || trip.actor.kind == ActorKind.PLAYER && trip.purpose != Purpose.FREIGHT || cycle <= trip.lastCycle) return;
+        if (changes == Long.MAX_VALUE || trip == null || trip.terminal() || trip.materialized
+                || trip.actor.kind == ActorKind.BUSINESS
+                || trip.actor.kind == ActorKind.PLAYER && trip.purpose != Purpose.FREIGHT || cycle <= trip.lastCycle) return;
         Route route = routes.get(trip.currentRoute());
         if(route!=null&&route.mode==Mode.CAR&&route.id.startsWith("owned/")&&reservedOwnedVehicle(trip)==null)return;
         if (!available(route)) {

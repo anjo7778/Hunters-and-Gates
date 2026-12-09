@@ -1,0 +1,15 @@
+{
+  "source_revision": "d0b938bc5cebc76a70f1d99455b8f1dd2abb341c",
+  "cwd": "/workspace/scratch/9d34ff152c3f/hunters-and-gates/addon",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PgameTestFilter=NativeRegional(Receiver|Recovery)GameTests",
+    "runGameTestServer"
+  ],
+  "selection": "Exactly NativeRegionalReceiverGameTests and NativeRegionalRecoveryGameTests; supplemental component controls, not the full native gate.",
+  "started_utc": "2026-12-09T01:36:53.319088+00:00"
+}

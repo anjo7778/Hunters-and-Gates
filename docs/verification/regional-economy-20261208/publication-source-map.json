@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/complete-regional-economy-20261208",
+  "local_tested_commit": "37485d96e6e6441639d53f8016d3a32d80199ada",
+  "published_code_commit": "bb0f7727875ffe44c09c3b45ba4eee79eaaa0dbb",
+  "identical_tree": "c2d61795156e99de54ee707e30675e0f6955cdb8",
+  "parent": "6e054fa9dfae102183d324e1cd6654c2df6be973",
+  "original_evidence_commit": "6d4a2fa41678ac85feaf7cdd06dc1b40c75ba867",
+  "original_evidence_tree": "f7f5de1e06033abcad59fd8eadafcfe1aa8c8fa7",
+  "reason": "Git transport lacks credentials; authenticated GitHub publishing reissues commit metadata while preserving file content and ordered ancestry.",
+  "qualification": "Original local Java domain execution; no hosted, native, rendered or release qualification is asserted."
+}

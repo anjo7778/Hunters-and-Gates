@@ -102,6 +102,21 @@ public final class CityWorldProvider implements CityGenerationProvider {
         return lot!=null&&!lot.road()&&lot.nativeType().equals("StoreBuildingLot")
                 &&lot.schematic().isEmpty()&&lot.retail().isPresent();
     }
+    @Override public boolean nativeHomeLot(Lot lot){
+        // Pinned Rural.HouseLot is one isolated generated house. Floating,
+        // flooded, dune and generic apartment lots need their own admission.
+        return lot!=null&&!lot.road()&&lot.nativeType().equals("HouseLot")
+                &&lot.schematic().isEmpty()&&lot.retail().isEmpty();
+    }
+    @Override public boolean nativeGovernmentLot(Lot lot){
+        // GovernmentBuildingLot chooses exactly City hall, Courthouse or
+        // School. A school is not eligible police-use premises; no PoliceLot
+        // is invented from this provider's metadata. Physical civic equipment
+        // and explicit use registration remain original-owner requirements.
+        return lot!=null&&!lot.road()&&lot.nativeType().equals("GovernmentBuildingLot")
+                &&lot.schematic().isEmpty()&&lot.retail().isEmpty()
+                &&Set.of("City hall","Courthouse").contains(lot.interior());
+    }
     @Override public Predicate<BlockState> nativeParkingAccessMaterials(ServerLevel level,boolean parkingLot){
         if(!supports(level))return state->false;
         var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();

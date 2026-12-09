@@ -1,0 +1,26 @@
+{
+  "source_revision": "e0b17f329afabd901020aa83c3b2ecfedc954ad2",
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-runtime/livestock-restart-e0b17f3/addon",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    ":compileJava",
+    ":compileGameTestJava",
+    ":compileCityProviderJava",
+    ":compileCityStorefrontTestJava",
+    ":compileCityRegionalFoodTestJava",
+    ":test",
+    "--rerun",
+    ":jar"
+  ],
+  "started_utc": "2026-12-09T18:11:47.519924+00:00",
+  "scope": "Actual ordinary test execution and archive inspection; native fixture compilation only",
+  "launcher_inputs_sha256": {
+    "run_frozen_build.py": "bfa73201b1ecd3b5eb9139c131be3c793e1d7eda579b34d1548040bf4c7aa07b",
+    "run_regional_gradle.py": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a",
+    "declared-artifacts.init.gradle": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.integration.WorldClockDomainsTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:33:30.041Z" hostname="0b90cb3e02d9" time="0.003">
+  <properties/>
+  <testcase name="solarProjectionUsesFloorModuloAndMidnightNotSunrise()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.0"/>
+  <testcase name="legacyElapsedConversionsRetainEverySavedBoundary()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.0"/>
+  <testcase name="originalCalendarOwnerIsProjectedWithoutRescalingAnyElapsedConsumer()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.001"/>
+  <testcase name="slowerOrFrozenSunDoesNotFreezeElapsedTransport()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.0"/>
+  <testcase name="solarChangeDoesNotChangeElapsedDeadlinesOrPollSlot()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.0"/>
+  <testcase name="migratedEcologyKeepsItsNumericHistoryAcrossMidnightAndAnExternalSolarReanchor()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.0"/>
+  <testcase name="unreadableClockDoesNotFallBackToLegacyGrowthButElapsedTimeRemainsReadable()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.0"/>
+  <testcase name="societyChronologyIsNotDerivedFromEitherWorldClock()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.0"/>
+  <testcase name="pausedOrDiscontinuousCalendarCannotSupplyScheduleProgress()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.0"/>
+  <testcase name="confirmedAbsentCalendarPreservesTheExactLegacyEcologyDay()" classname="com.huntersandgates.integration.WorldClockDomainsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+{
+  "source_revision": "4074922032a740da311e86e43c37243a8c5354f3",
+  "head_after": "4074922032a740da311e86e43c37243a8c5354f3",
+  "clean_after": true,
+  "exit_code": 1,
+  "elapsed_seconds": 13.116,
+  "shutdown_diagnostic_interruption": false,
+  "case_count": 0,
+  "case_names": [],
+  "selection_matches": false,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "qualified": false,
+  "log_sha256": "6784740d86dcd0569be8913a05e89e098f7695be0d5760e8cdc5840e3e6445d3"
+}

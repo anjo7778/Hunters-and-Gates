@@ -6,20 +6,57 @@ import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
-/** A frozen observed ground-floor storefront, not a claim on upper floors,
- * native containers, shopkeepers, or the rest of a connected building. */
+/** A frozen observed ground floor, not a claim on upper floors, native
+ * containers, shopkeepers or the rest of a connected building. Retail and
+ * explicitly qualified nonretail building uses retain distinct typed evidence. */
 public record NativeStorefrontEndpoint(String providerFingerprint,String lotId,String district,
         int chunkX,int chunkZ,int streetHint,SiteKey site,Retail retail,BlockPos door,Direction outward,
-        String facadeFingerprint,NativeParkingEndpoint.Column inside,List<NativeParkingEndpoint.Column> connector) {
+        String facadeFingerprint,NativeParkingEndpoint.Column inside,List<NativeParkingEndpoint.Column> connector,Workshop workshop,NativeBuildingUse use) {
     public static final String POLICY="native_storefront_v1",BASE_POLICY="native_storefront_base_v1";
+    public static final String WORKSHOP_POLICY="native_storefront_workshop_v1";
     public static final int MAX_STOREFRONTS=64,MAX_CONNECTOR=33;
+    /** One observed physical block, never its inventory or production state. */
+    public record Station(BlockPos position,String block,String physicalFingerprint){
+        public Station{
+            if(position==null||Math.abs((long)position.getX())>2_000_000||Math.abs((long)position.getZ())>2_000_000
+                    ||position.getY()< -63||position.getY()>313||block==null||!Set.of("minecraft:crafting_table","minecraft:furnace",
+                    "minecraft:anvil","minecraft:chipped_anvil","minecraft:damaged_anvil").contains(block)
+                    ||!InfrastructurePlan.digest(physicalFingerprint))throw new IllegalArgumentException("Invalid native workshop station");
+            position=position.immutable();
+        }
+        String canonical(){return position.asLong()+"|"+block+"|"+physicalFingerprint+"\n";}
+    }
+    /** An optional, explicitly commissioned classification. It cannot change
+     * a lot's stable identity or turn a previously registered shop into a workshop. */
+    public record Workshop(int version,Station crafting,Station furnace,Station anvil){
+        public Workshop{
+            if(version!=1||crafting==null||furnace==null||anvil==null
+                    ||!crafting.block().equals("minecraft:crafting_table")||!furnace.block().equals("minecraft:furnace")
+                    ||!Set.of("minecraft:anvil","minecraft:chipped_anvil","minecraft:damaged_anvil").contains(anvil.block())
+                    ||new HashSet<>(List.of(crafting.position(),furnace.position(),anvil.position())).size()!=3)
+                throw new IllegalArgumentException("A native workshop needs three distinct original stations");
+        }
+        public List<Station> stations(){return List.of(crafting,furnace,anvil);}
+        String canonical(){return "native_workshop_stations_v1\n"+crafting.canonical()+furnace.canonical()+anvil.canonical();}
+    }
+    /** Legacy SHOP callers retain their exact identity and serialized form. */
+    public NativeStorefrontEndpoint(String providerFingerprint,String lotId,String district,
+            int chunkX,int chunkZ,int streetHint,SiteKey site,Retail retail,BlockPos door,Direction outward,
+            String facadeFingerprint,NativeParkingEndpoint.Column inside,List<NativeParkingEndpoint.Column> connector){
+        this(providerFingerprint,lotId,district,chunkX,chunkZ,streetHint,site,retail,door,outward,facadeFingerprint,inside,connector,null);
+    }
+    public NativeStorefrontEndpoint(String providerFingerprint,String lotId,String district,
+            int chunkX,int chunkZ,int streetHint,SiteKey site,Retail retail,BlockPos door,Direction outward,
+            String facadeFingerprint,NativeParkingEndpoint.Column inside,List<NativeParkingEndpoint.Column> connector,Workshop workshop){
+        this(providerFingerprint,lotId,district,chunkX,chunkZ,streetHint,site,retail,door,outward,facadeFingerprint,inside,connector,workshop,null);
+    }
     public NativeStorefrontEndpoint {
-        Objects.requireNonNull(site);Objects.requireNonNull(retail);Objects.requireNonNull(door);Objects.requireNonNull(outward);
+        Objects.requireNonNull(site);Objects.requireNonNull(door);Objects.requireNonNull(outward);
         if(!InfrastructurePlan.digest(providerFingerprint)||!text(lotId,256)||!text(district,128)
                 ||Math.abs((long)chunkX)>124_999||Math.abs((long)chunkZ)>124_999||streetHint< -64||streetHint>319
                 ||!outward.getAxis().isHorizontal()||door.getY()< -63||door.getY()>313||door.getY()<streetHint+1||door.getY()>streetHint+8
                 ||!InfrastructurePlan.digest(facadeFingerprint)||inside==null||connector==null
-                ||connector.isEmpty()||connector.size()>MAX_CONNECTOR)
+                ||connector.isEmpty()||connector.size()>MAX_CONNECTOR||(retail==null)!=(use!=null)||workshop!=null&&use!=null)
             throw new IllegalArgumentException("Invalid bounded native storefront");
         door=door.immutable();connector=List.copyOf(connector);
         var box=new InfrastructurePlan.Footprint(chunkX*16,chunkZ*16,chunkX*16+15,chunkZ*16+15);
@@ -41,18 +78,39 @@ public record NativeStorefrontEndpoint(String providerFingerprint,String lotId,S
         var end=connector.getLast();
         if(Math.abs(Math.floorDiv(end.x(),16)-chunkX)+Math.abs(Math.floorDiv(end.z(),16)-chunkZ)!=1)
             throw new IllegalArgumentException("Storefront connector must reach an adjacent original road lot");
+        if(workshop!=null)for(var station:workshop.stations()){
+            var at=station.position();
+            if(!box.contains(at.getX(),at.getZ())||at.getY()!=door.getY()||at.equals(door)||at.equals(interior)
+                    ||connector.stream().anyMatch(c->c.x()==at.getX()&&c.z()==at.getZ()))
+                throw new IllegalArgumentException("Workshop stations must occupy the same original ground floor outside its walking columns");
+        }
+        if(use!=null)for(var fixture:use.fixtures()){
+            var at=fixture.position();
+            if(!box.contains(at.getX(),at.getZ())||at.getY()!=door.getY()||at.equals(door)||at.equals(interior)
+                    ||connector.stream().anyMatch(c->c.x()==at.getX()&&c.z()==at.getZ()))
+                throw new IllegalArgumentException("Native building fixtures must occupy the same original ground floor outside its walking columns");
+        }
     }
     private static boolean text(String s,int max){return s!=null&&!s.isBlank()&&s.length()<=max&&s.chars().noneMatch(Character::isISOControl);}
     public InfrastructurePlan.Footprint footprint(){return new InfrastructurePlan.Footprint(chunkX*16,chunkZ*16,chunkX*16+15,chunkZ*16+15);}
     public BlockPos entrance(){return door.relative(outward);}
+    public FacilityKind facilityKind(){return use!=null?use.facilityKind():workshop==null?FacilityKind.SHOP:FacilityKind.WORKSHOP;}
+    public String policy(){return use!=null?use.policy():workshop==null?POLICY:WORKSHOP_POLICY;}
+    public NativeStorefrontEndpoint withWorkshop(Workshop qualifier){
+        return new NativeStorefrontEndpoint(providerFingerprint,lotId,district,chunkX,chunkZ,streetHint,site,retail,door,outward,
+                facadeFingerprint,inside,connector,Objects.requireNonNull(qualifier));
+    }
     /** Stable lot identity. Damage or a different entrance cannot mint a new business. */
-    public String facilityId(){return "native-storefront/"+InfrastructurePlan.hash(providerFingerprint+"\n"+lotId.length()+":"+lotId);}
+    public String facilityId(){return (use==null?"native-storefront/":"native-building/")+InfrastructurePlan.hash(providerFingerprint+"\n"+lotId.length()+":"+lotId);}
     public String fingerprint(){return InfrastructurePlan.hash(canonical());}
     public String canonical(){
-        var s=new StringBuilder(POLICY).append('\n').append(providerFingerprint).append('\n');
+        var s=new StringBuilder(policy()).append('\n').append(providerFingerprint).append('\n');
         s.append(lotId.length()).append(':').append(lotId).append('\n').append(district.length()).append(':').append(district).append('\n');
-        s.append(chunkX).append('|').append(chunkZ).append('|').append(streetHint).append('|').append(site.countryId()).append('|').append(site.cityId())
-                .append('|').append(retail.scale()).append('|').append(retail.trade()).append('|').append(door.asLong()).append('|').append(outward).append('|').append(facadeFingerprint).append('\n');
-        s.append(inside).append('\n');connector.forEach(c->s.append(c).append('\n'));return s.toString();
+        s.append(chunkX).append('|').append(chunkZ).append('|').append(streetHint).append('|').append(site.countryId()).append('|').append(site.cityId());
+        if(use==null)s.append('|').append(retail.scale()).append('|').append(retail.trade());
+        else s.append('|').append(use.nativeType());
+        s.append('|').append(door.asLong()).append('|').append(outward).append('|').append(facadeFingerprint).append('\n');
+        s.append(inside).append('\n');connector.forEach(c->s.append(c).append('\n'));
+        if(workshop!=null)s.append(workshop.canonical());if(use!=null)s.append(use.canonical());return s.toString();
     }
 }

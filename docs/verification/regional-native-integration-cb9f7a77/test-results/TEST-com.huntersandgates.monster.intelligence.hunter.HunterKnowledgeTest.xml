@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.intelligence.hunter.HunterKnowledgeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:29:03.527Z" hostname="0b90cb3e02d9" time="0.007">
+  <properties/>
+  <testcase name="survivorRequiresExactOutcomeAndReturn()" classname="com.huntersandgates.monster.intelligence.hunter.HunterKnowledgeTest" time="0.002"/>
+  <testcase name="academyKeepsWitnessAndCannotLaunderReports()" classname="com.huntersandgates.monster.intelligence.hunter.HunterKnowledgeTest" time="0.0"/>
+  <testcase name="boundedPersistenceAndOperationContinuity()" classname="com.huntersandgates.monster.intelligence.hunter.HunterKnowledgeTest" time="0.003"/>
+  <testcase name="fieldEvidenceChangesOnlyCompatiblePreferences()" classname="com.huntersandgates.monster.intelligence.hunter.HunterKnowledgeTest" time="0.002"/>
+  <system-out><![CDATA[Saturated Hunter knowledge profile: 7353 bytes
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

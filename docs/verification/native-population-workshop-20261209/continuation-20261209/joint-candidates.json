@@ -1,0 +1,2945 @@
+{
+  "bounds": {
+    "actual_door_distance": 96,
+    "original_discovery_radius": 4096,
+    "original_local_budget_ms": 90000,
+    "original_local_radius": 1536,
+    "original_metadata_result_limit": 512,
+    "original_scene_chunks": 143,
+    "original_scene_rectangle": [
+      71,
+      -54,
+      83,
+      -44
+    ],
+    "source_scene_cap_for_enumeration_only": 196
+  },
+  "conclusion": "No justified population source change or blind retry for this scene. Keep original 96-block, scene, metadata, physical-owner, doorway, furniture and road guards.",
+  "home_clear_column_reachability": {
+    "doors": [
+      {
+        "adjacent_saved_bed_cells": [
+          [
+            1227,
+            65,
+            -810
+          ],
+          [
+            1228,
+            65,
+            -809
+          ],
+          [
+            1229,
+            65,
+            -809
+          ]
+        ],
+        "approach_columns": [
+          {
+            "states": [
+              {
+                "state": {
+                  "Name": "minecraft:polished_diorite"
+                },
+                "y": 64
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 65
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 66
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 67
+              },
+              {
+                "state": {
+                  "Name": "minecraft:gray_concrete"
+                },
+                "y": 68
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 69
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 70
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 71
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 72
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 73
+              }
+            ],
+            "x": 1229,
+            "z": -811
+          },
+          {
+            "states": [
+              {
+                "state": {
+                  "Name": "minecraft:grass_block",
+                  "Properties": {
+                    "snowy": "false"
+                  }
+                },
+                "y": 64
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 65
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 66
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 67
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 68
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 69
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 70
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 71
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 72
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 73
+              }
+            ],
+            "x": 1231,
+            "z": -811
+          },
+          {
+            "states": [
+              {
+                "state": {
+                  "Name": "roads:asphalt",
+                  "Properties": {
+                    "layers": "16"
+                  }
+                },
+                "y": 64
+              },
+              {
+                "state": {
+                  "Name": "minecraft:stone_slab",
+                  "Properties": {
+                    "type": "bottom",
+                    "waterlogged": "false"
+                  }
+                },
+                "y": 65
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 66
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 67
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 68
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 69
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 70
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 71
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 72
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 73
+              }
+            ],
+            "x": 1232,
+            "z": -811
+          }
+        ],
+        "door": [
+          1230,
+          65,
+          -811
+        ],
+        "frame_samples": [
+          {
+            "position": [
+              1230,
+              64,
+              -811
+            ],
+            "state": {
+              "Name": "minecraft:polished_diorite"
+            }
+          },
+          {
+            "position": [
+              1230,
+              65,
+              -811
+            ],
+            "state": {
+              "Name": "minecraft:jungle_door",
+              "Properties": {
+                "facing": "west",
+                "half": "lower",
+                "hinge": "left",
+                "open": "false",
+                "powered": "false"
+              }
+            }
+          },
+          {
+            "position": [
+              1230,
+              66,
+              -811
+            ],
+            "state": {
+              "Name": "minecraft:jungle_door",
+              "Properties": {
+                "facing": "west",
+                "half": "upper",
+                "hinge": "left",
+                "open": "false",
+                "powered": "false"
+              }
+            }
+          },
+          {
+            "position": [
+              1230,
+              67,
+              -811
+            ],
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          },
+          {
+            "position": [
+              1230,
+              65,
+              -812
+            ],
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          },
+          {
+            "position": [
+              1230,
+              66,
+              -812
+            ],
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          },
+          {
+            "position": [
+              1230,
+              67,
+              -812
+            ],
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          },
+          {
+            "position": [
+              1230,
+              65,
+              -810
+            ],
+            "state": {
+              "Name": "minecraft:glass"
+            }
+          },
+          {
+            "position": [
+              1230,
+              66,
+              -810
+            ],
+            "state": {
+              "Name": "minecraft:glass"
+            }
+          },
+          {
+            "position": [
+              1230,
+              67,
+              -810
+            ],
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          }
+        ],
+        "inside": [
+          1229,
+          65,
+          -811
+        ],
+        "outward": "EAST",
+        "reached_clear_columns": [
+          [
+            1228,
+            65,
+            -811
+          ],
+          [
+            1228,
+            65,
+            -810
+          ],
+          [
+            1229,
+            65,
+            -811
+          ],
+          [
+            1229,
+            65,
+            -810
+          ]
+        ],
+        "reached_count": 4
+      },
+      {
+        "adjacent_saved_bed_cells": [],
+        "approach_columns": [
+          {
+            "states": [
+              {
+                "state": {
+                  "Name": "minecraft:polished_diorite"
+                },
+                "y": 64
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 65
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 66
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 67
+              },
+              {
+                "state": {
+                  "Name": "minecraft:gray_concrete"
+                },
+                "y": 68
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 69
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 70
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 71
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 72
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 73
+              }
+            ],
+            "x": 1229,
+            "z": -805
+          },
+          {
+            "states": [
+              {
+                "state": {
+                  "Name": "minecraft:grass_block",
+                  "Properties": {
+                    "snowy": "false"
+                  }
+                },
+                "y": 64
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 65
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 66
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 67
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 68
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 69
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 70
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 71
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 72
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 73
+              }
+            ],
+            "x": 1231,
+            "z": -805
+          },
+          {
+            "states": [
+              {
+                "state": {
+                  "Name": "roads:asphalt",
+                  "Properties": {
+                    "layers": "16"
+                  }
+                },
+                "y": 64
+              },
+              {
+                "state": {
+                  "Name": "minecraft:stone_slab",
+                  "Properties": {
+                    "type": "bottom",
+                    "waterlogged": "false"
+                  }
+                },
+                "y": 65
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 66
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 67
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 68
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 69
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 70
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 71
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 72
+              },
+              {
+                "state": {
+                  "Name": "minecraft:air"
+                },
+                "y": 73
+              }
+            ],
+            "x": 1232,
+            "z": -805
+          }
+        ],
+        "door": [
+          1230,
+          65,
+          -805
+        ],
+        "frame_samples": [
+          {
+            "position": [
+              1230,
+              64,
+              -805
+            ],
+            "state": {
+              "Name": "minecraft:polished_diorite"
+            }
+          },
+          {
+            "position": [
+              1230,
+              65,
+              -805
+            ],
+            "state": {
+              "Name": "minecraft:jungle_door",
+              "Properties": {
+                "facing": "west",
+                "half": "lower",
+                "hinge": "left",
+                "open": "false",
+                "powered": "false"
+              }
+            }
+          },
+          {
+            "position": [
+              1230,
+              66,
+              -805
+            ],
+            "state": {
+              "Name": "minecraft:jungle_door",
+              "Properties": {
+                "facing": "west",
+                "half": "upper",
+                "hinge": "left",
+                "open": "false",
+                "powered": "false"
+              }
+            }
+          },
+          {
+            "position": [
+              1230,
+              67,
+              -805
+            ],
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          },
+          {
+            "position": [
+              1230,
+              65,
+              -806
+            ],
+            "state": {
+              "Name": "minecraft:glass"
+            }
+          },
+          {
+            "position": [
+              1230,
+              66,
+              -806
+            ],
+            "state": {
+              "Name": "minecraft:glass"
+            }
+          },
+          {
+            "position": [
+              1230,
+              67,
+              -806
+            ],
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          },
+          {
+            "position": [
+              1230,
+              65,
+              -804
+            ],
+            "state": {
+              "Name": "minecraft:glass"
+            }
+          },
+          {
+            "position": [
+              1230,
+              66,
+              -804
+            ],
+            "state": {
+              "Name": "minecraft:glass"
+            }
+          },
+          {
+            "position": [
+              1230,
+              67,
+              -804
+            ],
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          }
+        ],
+        "inside": [
+          1229,
+          65,
+          -805
+        ],
+        "outward": "EAST",
+        "reached_clear_columns": [
+          [
+            1225,
+            65,
+            -806
+          ],
+          [
+            1225,
+            65,
+            -805
+          ],
+          [
+            1225,
+            65,
+            -804
+          ],
+          [
+            1226,
+            65,
+            -807
+          ],
+          [
+            1226,
+            65,
+            -806
+          ],
+          [
+            1226,
+            65,
+            -805
+          ],
+          [
+            1226,
+            65,
+            -804
+          ],
+          [
+            1227,
+            65,
+            -807
+          ],
+          [
+            1227,
+            65,
+            -806
+          ],
+          [
+            1227,
+            65,
+            -805
+          ],
+          [
+            1228,
+            65,
+            -807
+          ],
+          [
+            1228,
+            65,
+            -806
+          ],
+          [
+            1228,
+            65,
+            -805
+          ],
+          [
+            1228,
+            65,
+            -803
+          ],
+          [
+            1229,
+            65,
+            -807
+          ],
+          [
+            1229,
+            65,
+            -806
+          ],
+          [
+            1229,
+            65,
+            -805
+          ],
+          [
+            1229,
+            65,
+            -804
+          ],
+          [
+            1229,
+            65,
+            -803
+          ]
+        ],
+        "reached_count": 19
+      }
+    ],
+    "ignored_native_constraints": [
+      "floor support",
+      "roof",
+      "road metadata",
+      "connector rules",
+      "permissions",
+      "scan order",
+      "column budget"
+    ],
+    "interior_doors_are_not_air": true,
+    "not_native_admission_or_native_pathfinding": true,
+    "saved_bed_cells": [
+      {
+        "position": [
+          1222,
+          65,
+          -804
+        ],
+        "state": {
+          "Name": "minecraft:yellow_bed",
+          "Properties": {
+            "facing": "south",
+            "occupied": "false",
+            "part": "foot"
+          }
+        }
+      },
+      {
+        "position": [
+          1222,
+          65,
+          -803
+        ],
+        "state": {
+          "Name": "minecraft:yellow_bed",
+          "Properties": {
+            "facing": "south",
+            "occupied": "false",
+            "part": "head"
+          }
+        }
+      },
+      {
+        "position": [
+          1226,
+          65,
+          -810
+        ],
+        "state": {
+          "Name": "minecraft:red_bed",
+          "Properties": {
+            "facing": "east",
+            "occupied": "false",
+            "part": "foot"
+          }
+        }
+      },
+      {
+        "position": [
+          1227,
+          65,
+          -810
+        ],
+        "state": {
+          "Name": "minecraft:red_bed",
+          "Properties": {
+            "facing": "east",
+            "occupied": "false",
+            "part": "head"
+          }
+        }
+      },
+      {
+        "position": [
+          1228,
+          65,
+          -809
+        ],
+        "state": {
+          "Name": "minecraft:red_bed",
+          "Properties": {
+            "facing": "east",
+            "occupied": "false",
+            "part": "foot"
+          }
+        }
+      },
+      {
+        "position": [
+          1229,
+          65,
+          -809
+        ],
+        "state": {
+          "Name": "minecraft:red_bed",
+          "Properties": {
+            "facing": "east",
+            "occupied": "false",
+            "part": "head"
+          }
+        }
+      }
+    ],
+    "scope": "Four-neighbor same-floor two-high-air superset; necessary negative test only"
+  },
+  "inputs": {
+    "original_source_manifest": "docs/verification/native-population-730680b/population-source.json.gz",
+    "original_source_manifest_sha256": "3d811c94c9beb094b93cf608286993b08174625914cf1b49f05e2c1b0b9651f5",
+    "prior_evidence": "docs/verification/native-population-workshop-20261209",
+    "prior_evidence_sha256": {
+      "README.md": "47949f6781ce4eedbb59bcd328f8a77075f4e2b2bdb66d61668249706390eab3",
+      "read_saved_workshop_doors.py": "484e59da2fa0149547bccbbf8c5cec92e54d2377998ab4efc56ac7c25e8130fb",
+      "saved-trio-doors.json": "aef6c45931c33c4875b450aa874926fa90b757c0d8f97b3c41ef2eaa473b1092",
+      "saved-workshop-doors.json": "539ee60d28a7b29c609d0d07e96366e8c723aee00db54a4cc8ea44a949ace595"
+    },
+    "report": "docs/verification/native-population-730680b/population-fresh.json",
+    "report_sha256": "a537417cbba6835395e1916d15e67ca349d89445b61dc0929912916408a7cfc9",
+    "retained_upstream_sources": {
+      "Plugins/ShapeProvider_Vanilla.java": {
+        "retained": "docs/verification/regional-native-metadata-survey-20261209/Plugins_ShapeProvider_Vanilla.java.gz",
+        "sha256": "d98c17b41864c6ed99ea8fdf72d800e6cd1809c9e8712346407389ef56d53433"
+      },
+      "api/CityWorldAPI.java": {
+        "retained": "docs/verification/regional-native-metadata-survey-20261209/api_CityWorldAPI.java.gz",
+        "sha256": "e99d79b5a0b5a0c431b47b7cb7c4682c7ddfbaa28d07a8d74dceba068c6ff6c0"
+      },
+      "api/LotInfo.java": {
+        "retained": "docs/verification/regional-native-metadata-survey-20261209/api_LotInfo.java.gz",
+        "sha256": "c1a4cb40eedfe4caa61fb63f27be99f1d58db41570016e20971be9733b65e96e"
+      }
+    },
+    "source_copy_manifest": "docs/verification/native-population-workshop-20261209/continuation-20261209/original-source/manifest.json",
+    "source_copy_manifest_sha256": "4fbd7dc4d55f810940cb07e9ec87ec3c821d8170c6d08f138a2c0aae5a79035b",
+    "source_sha256_by_revision": {
+      "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5": {
+        "addon/src/cityStorefrontTest/java/com/huntersandgates/test/city/NativePopulationMetadata.java": "e89e1dda73a70599edb31dc3564146280b162f4a5bed2eb36f317815ee7193c5",
+        "addon/src/cityStorefrontTest/java/com/huntersandgates/test/city/NativePopulationProof.java": "099452ba017d3a9f4380a32ab2c8f6f12d56013d195450044ac931a61893e62c",
+        "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontEndpoint.java": "1e7a5e1b1eea17ea33018651494526d6da3767bd660b20e30af8c03119af23f7",
+        "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontObservation.java": "22cb00f8404b03e2460986a3414145443705b973e328a1a1ced8298a38ff6599",
+        "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontRegistration.java": "3f7085ffbb747b543f82ef5845a9d4eae85dc1614690aa74cf27229b7941448d"
+      },
+      "730680b2081f491c3bf41b07f6e06723f907e642": {
+        "addon/src/cityStorefrontTest/java/com/huntersandgates/test/city/NativePopulationMetadata.java": "e89e1dda73a70599edb31dc3564146280b162f4a5bed2eb36f317815ee7193c5",
+        "addon/src/cityStorefrontTest/java/com/huntersandgates/test/city/NativePopulationProof.java": "099452ba017d3a9f4380a32ab2c8f6f12d56013d195450044ac931a61893e62c",
+        "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontEndpoint.java": "1e7a5e1b1eea17ea33018651494526d6da3767bd660b20e30af8c03119af23f7",
+        "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontObservation.java": "22cb00f8404b03e2460986a3414145443705b973e328a1a1ced8298a38ff6599",
+        "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeStorefrontRegistration.java": "3f7085ffbb747b543f82ef5845a9d4eae85dc1614690aa74cf27229b7941448d"
+      }
+    },
+    "upstream_revision": "96353dc12247ed15cefcc4385f59e9b03e29149c"
+  },
+  "inspected_source": "2167d0fbed5a3687189a2fd63a94b5bfc09d42c5",
+  "joint_metadata": {
+    "all_participants_strictly_inside_original_rectangle": true,
+    "eligible_counts": {
+      "civic": 9,
+      "home": 26,
+      "store": 31
+    },
+    "method": "Original complete home/civic/store Cartesian product; inclusive-footprint 96 bound, three-chunk margin, area <=196, stable minimum score",
+    "participating_lots": {
+      "civic": [
+        [
+          73,
+          -50
+        ],
+        [
+          73,
+          -47
+        ],
+        [
+          74,
+          -50
+        ],
+        [
+          74,
+          -47
+        ],
+        [
+          75,
+          -46
+        ],
+        [
+          78,
+          -47
+        ],
+        [
+          78,
+          -45
+        ],
+        [
+          79,
+          -45
+        ]
+      ],
+      "home": [
+        [
+          75,
+          -52
+        ],
+        [
+          76,
+          -51
+        ],
+        [
+          79,
+          -52
+        ]
+      ],
+      "store": [
+        [
+          80,
+          -47
+        ],
+        [
+          80,
+          -46
+        ],
+        [
+          80,
+          -45
+        ],
+        [
+          81,
+          -47
+        ],
+        [
+          81,
+          -46
+        ]
+      ]
+    },
+    "participating_lots_with_rectangle_contained_in_original_scene": {
+      "civic": [
+        [
+          74,
+          -50
+        ],
+        [
+          74,
+          -47
+        ],
+        [
+          78,
+          -47
+        ]
+      ],
+      "home": [
+        [
+          76,
+          -51
+        ]
+      ],
+      "store": [
+        [
+          80,
+          -47
+        ]
+      ]
+    },
+    "participating_lots_with_scene_size_at_most_143": {
+      "civic": [
+        [
+          74,
+          -50
+        ],
+        [
+          74,
+          -47
+        ],
+        [
+          78,
+          -47
+        ],
+        [
+          78,
+          -45
+        ],
+        [
+          79,
+          -45
+        ]
+      ],
+      "home": [
+        [
+          76,
+          -51
+        ],
+        [
+          79,
+          -52
+        ]
+      ],
+      "store": [
+        [
+          80,
+          -47
+        ],
+        [
+          80,
+          -46
+        ],
+        [
+          80,
+          -45
+        ],
+        [
+          81,
+          -47
+        ],
+        [
+          81,
+          -46
+        ]
+      ]
+    },
+    "shop_filter_basis": "Original metadata query already required isShop for StoreBuildingLot; retained report omits that redundant boolean",
+    "triple_count": 66,
+    "triple_count_with_rectangle_contained_in_original_scene": 3,
+    "triple_count_with_scene_size_at_most_143": 16,
+    "triples_in_original_score_order": [
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": true,
+        "scene_chunks": 143,
+        "score": 37,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 154,
+        "score": 42,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 46,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 154,
+        "score": 46,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 51,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 165,
+        "score": 51,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": true,
+        "scene_chunks": 143,
+        "score": 52,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": true,
+        "scene_chunks": 121,
+        "score": 52,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          75,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 108,
+        "score": 52,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 55,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          75,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 55,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          75,
+          -55,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 120,
+        "score": 55,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 55,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 154,
+        "score": 57,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 169,
+        "score": 57,
+        "store": [
+          80,
+          -45
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          72,
+          -54,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 144,
+        "score": 58,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          75,
+          -52
+        ],
+        "rectangle": [
+          70,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 58,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 58,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 180,
+        "score": 60,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 61,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 154,
+        "score": 61,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 132,
+        "score": 61,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 132,
+        "score": 61,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 182,
+        "score": 62,
+        "store": [
+          80,
+          -45
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          75,
+          -55,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 117,
+        "score": 63,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          73,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 66,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 165,
+        "score": 66,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          75,
+          -55,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 130,
+        "score": 66,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 169,
+        "score": 66,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          70,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 66,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          72,
+          -54,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 144,
+        "score": 67,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          72,
+          -54,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 67,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 182,
+        "score": 69,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          70,
+          -55,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 180,
+        "score": 69,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 70,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 144,
+        "score": 70,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          71,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 169,
+        "score": 72,
+        "store": [
+          80,
+          -45
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 143,
+        "score": 72,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 143,
+        "score": 72,
+        "store": [
+          80,
+          -45
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          73,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 180,
+        "score": 75,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          72,
+          -54,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 76,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          75,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 76,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 76,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -47
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          70,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 182,
+        "score": 77,
+        "store": [
+          80,
+          -45
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          79,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 143,
+        "score": 77,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          70,
+          -55,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 182,
+        "score": 77,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          72,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 78,
+        "store": [
+          80,
+          -45
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          72,
+          -55,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 78,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -47
+        ],
+        "home": [
+          75,
+          -52
+        ],
+        "rectangle": [
+          70,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 79,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          84,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 168,
+        "score": 79,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          73,
+          -50
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          70,
+          -55,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 195,
+        "score": 80,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 143,
+        "score": 81,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          78,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          84,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 81,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          72,
+          -55,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 169,
+        "score": 81,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -47
+        ],
+        "home": [
+          75,
+          -52
+        ],
+        "rectangle": [
+          72,
+          -55,
+          83,
+          -44
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 144,
+        "score": 84,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          79,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 143,
+        "score": 86,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          79,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          84,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 86,
+        "store": [
+          81,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          75,
+          -52
+        ],
+        "rectangle": [
+          72,
+          -55,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 86,
+        "store": [
+          80,
+          -47
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 169,
+        "score": 87,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          72,
+          -55,
+          83,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 89,
+        "store": [
+          80,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          84,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 90,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          74,
+          -47
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          71,
+          -55,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 182,
+        "score": 90,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          78,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 143,
+        "score": 92,
+        "store": [
+          80,
+          -45
+        ],
+        "within_143_chunk_count": true
+      },
+      {
+        "civic": [
+          75,
+          -46
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "rectangle": [
+          72,
+          -55,
+          84,
+          -43
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 169,
+        "score": 92,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          79,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          84,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 156,
+        "score": 95,
+        "store": [
+          81,
+          -46
+        ],
+        "within_143_chunk_count": false
+      },
+      {
+        "civic": [
+          79,
+          -45
+        ],
+        "home": [
+          76,
+          -51
+        ],
+        "rectangle": [
+          73,
+          -54,
+          83,
+          -42
+        ],
+        "rectangle_contained_in_original_scene": false,
+        "scene_chunks": 143,
+        "score": 97,
+        "store": [
+          80,
+          -45
+        ],
+        "within_143_chunk_count": true
+      }
+    ]
+  },
+  "metadata_exhaustion": {
+    "accepted_site_forecasts": [
+      {
+        "municipal_maps": 0,
+        "site": [
+          -2544,
+          -1312
+        ],
+        "stage": "site_forecast_count"
+      },
+      {
+        "municipal_maps": 0,
+        "site": [
+          -1536,
+          -496
+        ],
+        "stage": "site_forecast_count"
+      },
+      {
+        "municipal_maps": 0,
+        "site": [
+          -592,
+          784
+        ],
+        "stage": "site_forecast_count"
+      },
+      {
+        "municipal_maps": 0,
+        "site": [
+          1232,
+          -3728
+        ],
+        "stage": "site_forecast_count"
+      },
+      {
+        "municipal_maps": 1,
+        "site": [
+          1296,
+          -784
+        ],
+        "stage": "site_forecast_count"
+      },
+      {
+        "municipal_maps": 0,
+        "site": [
+          1232,
+          1152
+        ],
+        "stage": "site_forecast_count"
+      },
+      {
+        "municipal_maps": 0,
+        "site": [
+          624,
+          3056
+        ],
+        "stage": "site_forecast_count"
+      },
+      {
+        "municipal_maps": 0,
+        "site": [
+          2656,
+          -576
+        ],
+        "stage": "site_forecast_count"
+      }
+    ],
+    "actual_planned_context": [
+      {
+        "context": "MunicipalContext",
+        "map_origin": [
+          70,
+          -50
+        ],
+        "original_macro_draw": 0.4844069440606228,
+        "site": [
+          1296,
+          -784
+        ],
+        "stage": "original_planned_context"
+      }
+    ],
+    "inference": "Original searchLots has radius-loop exhaustion, quota-plus-one-ring, or deadline exits. Its 70 results are below 512 and the entire local phase is shorter than this query's remaining budget, supporting radius exhaustion. Removing the outer success break would not visit another forecast candidate in this trace.",
+    "limits": "Scoped to this original cached-site inventory and query radius; not a claim about every city, new world search, or physical admission",
+    "original_query": {
+      "anchor": [
+        1200,
+        64,
+        -720
+      ],
+      "radius": 1536,
+      "remaining_budget_ms": 89032,
+      "retained_unique_lots": 70,
+      "returned": 70,
+      "stage": "original_local_lot_query"
+    },
+    "original_search_completion": {
+      "accepted_cached_sites": 8,
+      "forecast_candidates": 1,
+      "local_budget_ms": 90000,
+      "local_elapsed_ms": 4726,
+      "retained_lots": 70,
+      "stage": "bounded_search_complete"
+    },
+    "outer_success_break_exists": true,
+    "positive_forecasts": [
+      {
+        "distance_over_radius": 0.7211102550927978,
+        "forecast_only": true,
+        "map_origin": [
+          70,
+          -50
+        ],
+        "municipal": true,
+        "original_macro_draw": 0.4844069440606228,
+        "site": [
+          1296,
+          -784
+        ],
+        "stage": "municipal_forecast"
+      }
+    ],
+    "remaining_positive_forecast_candidates": 0
+  },
+  "native_acceptance_qualified": false,
+  "original_chunk_nbt_sha256": {
+    "76,-51": "98100c2d9c3c3eeff38558c25f063add373bad7a88271d4767260a8c40a56c26",
+    "77,-51": "6debbc31ebd3ae1bfe159a8e3d9e75818e87f541b0f50d389e13a5a6b97cff30"
+  },
+  "original_failed_source": "730680b2081f491c3bf41b07f6e06723f907e642",
+  "original_failure": "java.lang.IllegalStateException: Actual native StoreBuildingLot at [80, -47] lacks the required complete reachable ground-floor furniture and road access",
+  "original_region_sha256": {
+    "region/r.2.-2.mca": "5d0407ad4375342ab6abe77ef893fa4fdf8f54325094778cf02ae5cc124babaf"
+  },
+  "original_result": "failed",
+  "saved_door_hypotheses": {
+    "alternative_store": {
+      "chunk": [
+        80,
+        -46
+      ],
+      "full_native_admission": "unqualified",
+      "later_home_distance_squared": 8686,
+      "original_home_distance_squared": 9658,
+      "saved_door": [
+        1281,
+        66,
+        -727
+      ],
+      "west_neighbor_chunk": [
+        79,
+        -46
+      ],
+      "west_neighbor_native_road_role": "not present in retained original LotInfo evidence; saved appearance cannot establish road authority"
+    },
+    "native_roadless_civic_lots": [
+      [
+        74,
+        -50
+      ]
+    ],
+    "prior_distance_only_trios": 12,
+    "remaining_trios_preserving_original_home_door": [
+      {
+        "civic": [
+          74,
+          -50
+        ],
+        "civic_door": [
+          1196,
+          68,
+          -794
+        ],
+        "home": [
+          79,
+          -52
+        ],
+        "home_civic_d2": 5963,
+        "home_door": [
+          1269,
+          65,
+          -819
+        ],
+        "home_store_d2": 8609,
+        "store": [
+          80,
+          -46
+        ],
+        "store_door": [
+          1281,
+          66,
+          -727
+        ]
+      }
+    ],
+    "survivors_after_original_door_and_known_civic_road_rejections": [],
+    "use_later_current_home_door": 11
+  },
+  "schema": 1,
+  "scope": "Read-only original metadata and saved-block diagnostic; no new native process, endpoint choice or qualification"
+}

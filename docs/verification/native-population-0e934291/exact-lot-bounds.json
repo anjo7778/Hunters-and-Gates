@@ -1,0 +1,1990 @@
+{
+  "source": "0e934291e9de7c0a4a9c7f86079fb8ddf8c3641d",
+  "input_sha256": "29e79e1bb617e665ca7a8f49bef3c00de685220b43788db3fb6a549e036fc0ea",
+  "only_original_returned_metadata": true,
+  "actual_doors_unobserved": true,
+  "formula": "Per axis max(0,16*abs(chunk difference)-15); squared x+z. Original inclusive16x16 lot footprints, no padding. Physical96m gate unchanged.",
+  "candidate_count": 66,
+  "candidates": [
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 290,
+      "home_store_minimum_distance_squared": 4802,
+      "home_police_center_distance_squared": 1280,
+      "home_store_center_distance_squared": 8192,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 37
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 1090,
+      "home_store_minimum_distance_squared": 4802,
+      "home_police_center_distance_squared": 2560,
+      "home_store_center_distance_squared": 8192,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 154
+      },
+      "original_selection_metric": 42
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 290,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 1280,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 46
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 290,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 1280,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 154
+      },
+      "original_selection_metric": 46
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 1090,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 2560,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 51
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 1090,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 2560,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 165
+      },
+      "original_selection_metric": 51
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 4802,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 8192,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 52
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 4802,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 8192,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 121
+      },
+      "original_selection_metric": 52
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 4226,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 6656,
+      "rectangle": {
+        "min_chunk": [
+          75,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 108
+      },
+      "original_selection_metric": 52
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 290,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 1280,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 55
+    },
+    {
+      "home": [
+        75,
+        -52
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 290,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 1280,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 55
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 4514,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 7424,
+      "rectangle": {
+        "min_chunk": [
+          75,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 120
+      },
+      "original_selection_metric": 55
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 4514,
+      "home_store_minimum_distance_squared": 4226,
+      "home_police_center_distance_squared": 7424,
+      "home_store_center_distance_squared": 6656,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 55
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -47
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 3490,
+      "home_store_minimum_distance_squared": 4802,
+      "home_police_center_distance_squared": 6400,
+      "home_store_center_distance_squared": 8192,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 154
+      },
+      "original_selection_metric": 57
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        80,
+        -45
+      ],
+      "home_police_minimum_distance_squared": 290,
+      "home_store_minimum_distance_squared": 8962,
+      "home_police_center_distance_squared": 1280,
+      "home_store_center_distance_squared": 13312,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 169
+      },
+      "original_selection_metric": 57
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 4802,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 8192,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 144
+      },
+      "original_selection_metric": 58
+    },
+    {
+      "home": [
+        75,
+        -52
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 578,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 2048,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 58
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 4514,
+      "home_store_minimum_distance_squared": 4514,
+      "home_police_center_distance_squared": 7424,
+      "home_store_center_distance_squared": 7424,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 58
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 1090,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 2560,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 180
+      },
+      "original_selection_metric": 60
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 61
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 154
+      },
+      "original_selection_metric": 61
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 132
+      },
+      "original_selection_metric": 61
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 132
+      },
+      "original_selection_metric": 61
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        80,
+        -45
+      ],
+      "home_police_minimum_distance_squared": 1090,
+      "home_store_minimum_distance_squared": 8962,
+      "home_police_center_distance_squared": 2560,
+      "home_store_center_distance_squared": 13312,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 182
+      },
+      "original_selection_metric": 62
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 6562,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 9472,
+      "rectangle": {
+        "min_chunk": [
+          75,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 117
+      },
+      "original_selection_metric": 63
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -47
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 3490,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 6400,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 66
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -47
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 3490,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 6400,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 165
+      },
+      "original_selection_metric": 66
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 6850,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 10240,
+      "rectangle": {
+        "min_chunk": [
+          75,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 130
+      },
+      "original_selection_metric": 66
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 4514,
+      "home_store_minimum_distance_squared": 6562,
+      "home_police_center_distance_squared": 7424,
+      "home_store_center_distance_squared": 9472,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 169
+      },
+      "original_selection_metric": 66
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 4226,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 6656,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 66
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 144
+      },
+      "original_selection_metric": 67
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 67
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        74,
+        -50
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 4514,
+      "home_store_minimum_distance_squared": 6850,
+      "home_police_center_distance_squared": 7424,
+      "home_store_center_distance_squared": 10240,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 182
+      },
+      "original_selection_metric": 69
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 4514,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 7424,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 180
+      },
+      "original_selection_metric": 69
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 70
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 144
+      },
+      "original_selection_metric": 70
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        80,
+        -45
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 8962,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 13312,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 169
+      },
+      "original_selection_metric": 72
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -45
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 4802,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 8192,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 72
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        80,
+        -45
+      ],
+      "home_police_minimum_distance_squared": 2690,
+      "home_store_minimum_distance_squared": 8962,
+      "home_police_center_distance_squared": 5120,
+      "home_store_center_distance_squared": 13312,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 72
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -47
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 3490,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 6400,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 180
+      },
+      "original_selection_metric": 75
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 76
+    },
+    {
+      "home": [
+        75,
+        -52
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 76
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 8450,
+      "home_store_minimum_distance_squared": 4226,
+      "home_police_center_distance_squared": 12800,
+      "home_store_center_distance_squared": 6656,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 76
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        73,
+        -47
+      ],
+      "workshop": [
+        80,
+        -45
+      ],
+      "home_police_minimum_distance_squared": 3490,
+      "home_store_minimum_distance_squared": 8962,
+      "home_police_center_distance_squared": 6400,
+      "home_store_center_distance_squared": 13312,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 182
+      },
+      "original_selection_metric": 77
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        79,
+        -45
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 7650,
+      "home_store_minimum_distance_squared": 4802,
+      "home_police_center_distance_squared": 11520,
+      "home_store_center_distance_squared": 8192,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 77
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 6562,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 9472,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 182
+      },
+      "original_selection_metric": 77
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        80,
+        -45
+      ],
+      "home_police_minimum_distance_squared": 4226,
+      "home_store_minimum_distance_squared": 8962,
+      "home_police_center_distance_squared": 6656,
+      "home_store_center_distance_squared": 13312,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 78
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 8962,
+      "home_store_minimum_distance_squared": 4226,
+      "home_police_center_distance_squared": 13312,
+      "home_store_center_distance_squared": 6656,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 78
+    },
+    {
+      "home": [
+        75,
+        -52
+      ],
+      "police": [
+        73,
+        -47
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 4514,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 7424,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 79
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 8450,
+      "home_store_minimum_distance_squared": 4514,
+      "home_police_center_distance_squared": 12800,
+      "home_store_center_distance_squared": 7424,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -44
+        ],
+        "count": 168
+      },
+      "original_selection_metric": 79
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        73,
+        -50
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 6850,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 10240,
+      "rectangle": {
+        "min_chunk": [
+          70,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 195
+      },
+      "original_selection_metric": 80
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -45
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 81
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -45
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -42
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 81
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 8962,
+      "home_store_minimum_distance_squared": 4514,
+      "home_police_center_distance_squared": 13312,
+      "home_store_center_distance_squared": 7424,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 169
+      },
+      "original_selection_metric": 81
+    },
+    {
+      "home": [
+        75,
+        -52
+      ],
+      "police": [
+        78,
+        -47
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 5314,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 8704,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -44
+        ],
+        "count": 144
+      },
+      "original_selection_metric": 84
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        79,
+        -45
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 7650,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 11520,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 86
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        79,
+        -45
+      ],
+      "workshop": [
+        81,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 7650,
+      "home_store_minimum_distance_squared": 6626,
+      "home_police_center_distance_squared": 11520,
+      "home_store_center_distance_squared": 10496,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -42
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 86
+    },
+    {
+      "home": [
+        75,
+        -52
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        80,
+        -47
+      ],
+      "home_police_minimum_distance_squared": 6561,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 9216,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 86
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 8450,
+      "home_store_minimum_distance_squared": 6562,
+      "home_police_center_distance_squared": 12800,
+      "home_store_center_distance_squared": 9472,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 169
+      },
+      "original_selection_metric": 87
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        80,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 8962,
+      "home_store_minimum_distance_squared": 6562,
+      "home_police_center_distance_squared": 13312,
+      "home_store_center_distance_squared": 9472,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -55
+        ],
+        "max_chunk": [
+          83,
+          -43
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 89
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -45
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -42
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 90
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        74,
+        -47
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 8450,
+      "home_store_minimum_distance_squared": 6850,
+      "home_police_center_distance_squared": 12800,
+      "home_store_center_distance_squared": 10240,
+      "rectangle": {
+        "min_chunk": [
+          71,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 182
+      },
+      "original_selection_metric": 90
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        78,
+        -45
+      ],
+      "workshop": [
+        80,
+        -45
+      ],
+      "home_police_minimum_distance_squared": 6850,
+      "home_store_minimum_distance_squared": 8962,
+      "home_police_center_distance_squared": 10240,
+      "home_store_center_distance_squared": 13312,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 92
+    },
+    {
+      "home": [
+        79,
+        -52
+      ],
+      "police": [
+        75,
+        -46
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 8962,
+      "home_store_minimum_distance_squared": 6850,
+      "home_police_center_distance_squared": 13312,
+      "home_store_center_distance_squared": 10240,
+      "rectangle": {
+        "min_chunk": [
+          72,
+          -55
+        ],
+        "max_chunk": [
+          84,
+          -43
+        ],
+        "count": 169
+      },
+      "original_selection_metric": 92
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        79,
+        -45
+      ],
+      "workshop": [
+        81,
+        -46
+      ],
+      "home_police_minimum_distance_squared": 7650,
+      "home_store_minimum_distance_squared": 8450,
+      "home_police_center_distance_squared": 11520,
+      "home_store_center_distance_squared": 12800,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          84,
+          -42
+        ],
+        "count": 156
+      },
+      "original_selection_metric": 95
+    },
+    {
+      "home": [
+        76,
+        -51
+      ],
+      "police": [
+        79,
+        -45
+      ],
+      "workshop": [
+        80,
+        -45
+      ],
+      "home_police_minimum_distance_squared": 7650,
+      "home_store_minimum_distance_squared": 8962,
+      "home_police_center_distance_squared": 11520,
+      "home_store_center_distance_squared": 13312,
+      "rectangle": {
+        "min_chunk": [
+          73,
+          -54
+        ],
+        "max_chunk": [
+          83,
+          -42
+        ],
+        "count": 143
+      },
+      "original_selection_metric": 97
+    }
+  ]
+}

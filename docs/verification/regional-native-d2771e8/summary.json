@@ -1,0 +1,101 @@
+{
+  "source": "d2771e8bb7e3565c53c030c968bd3891ae9be61a",
+  "run": "regional-10",
+  "native_status": "failed",
+  "failure": "java.lang.IllegalStateException: No remaining measured full district fits the retained144-chunk ledger and original preflight: [{origin=[2472, 76, -532], reason=Site overlaps an existing block or fluid, obstruction=[2518, 76, -529]}, {origin=[2472, 77, -532], reason=Site overlaps an existing block or fluid, obstruction=[2530, 77, -532]}, {origin=[2475, 76, -532], reason=Site overlaps an existing block or fluid, obstruction=[2512, 76, -529]}, {origin=[2475, 77, -532], reason=Site overlaps an existing block or fluid, obstruction=[2514, 77, -526]}, {origin=[2476, 76, -532], reason=Site overlaps an existing block or fluid, obstruction=[2512, 76, -529]}, {origin=[2476, 77, -532], reason=Site overlaps an existing block or fluid, obstruction=[2514, 77, -526]}, {origin=[2479, 76, -532], reason=Site overlaps an existing block or fluid, obstruction=[2512, 76, -529]}, {origin=[2479, 77, -532], reason=Site overlaps an existing block or fluid, obstruction=[2514, 77, -526]}]",
+  "launcher_exit_code": 0,
+  "elapsed_seconds": 207.51710762499988,
+  "source_inputs": {
+    "status": "verified",
+    "tree": "7948d150c828701ad1fb785167278a79978e99ab"
+  },
+  "independent_check": {
+    "status": "rejected",
+    "reason": "Missing successful exact native regional process"
+  },
+  "declared_chunks": 134,
+  "charged_query_chunks": 134,
+  "parking_observations": 40,
+  "physical_parking_endpoints": 12,
+  "physical_storefronts": 5,
+  "measured_scene_rejections": {
+    "road": 6,
+    "protected_native_footprint": 28,
+    "last_mile": 171
+  },
+  "deliveries": 0,
+  "retained_payloads": [
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/freight-d2771e8/addon/build/city-regional-food-native-regional-10/regional-food-fresh-stopped.json",
+      "retained": "regional-food-fresh-stopped.json",
+      "original_sha256": "67ece0cb8dae3768571fc411ac3cbe52586bdb4ca0cb986b8ecbda394c0d4752",
+      "retained_sha256": "67ece0cb8dae3768571fc411ac3cbe52586bdb4ca0cb986b8ecbda394c0d4752"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/freight-d2771e8/addon/build/city-regional-food-native-regional-10/regional-food-fresh.json",
+      "retained": "regional-food-fresh.json",
+      "original_sha256": "38e451fad168913cc67abca1939f76321273cc23e1691ff1dc5e495625ef6220",
+      "retained_sha256": "38e451fad168913cc67abca1939f76321273cc23e1691ff1dc5e495625ef6220"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/freight-d2771e8/addon/build/city-regional-food-native-regional-10/regional-food-source.json",
+      "retained": "regional-food-source.json.gz",
+      "original_sha256": "ea7166276af6c779c062caf214be7e8a5338d00669db9b0bfe6c5fba33a30dc0",
+      "retained_sha256": "34f308fe8ee8a8d97b906f16257fe4001b2bde77f503cff8cd7423d7fc3e6b69"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-native-fresh-d2771e8-regional-10.log",
+      "retained": "native-runtime.log.gz",
+      "original_sha256": "db312e78915a8a8f079b4ea8eb56a83c16dd47564835a037cebb75076973bae3",
+      "retained_sha256": "879e041f5ad1d48d0b966b15a55786948dfbf0d1bfb089db40a7e84249f3d89e"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-native-fresh-d2771e8-regional-10-memory.jsonl",
+      "retained": "native-memory.jsonl.gz",
+      "original_sha256": "8d44d7361cf9cbe8f5e67a6df9f107c6860c15b63e88408d6332946ef7daa349",
+      "retained_sha256": "423fe9aca37c12924cb6eb30d6b3b7ad7adbf949181994a02a074b03f3d0c406"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-native-fresh-d2771e8-regional-10-launch.json",
+      "retained": "launch.json",
+      "original_sha256": "20a5eb6a1c89d633be10ec2d03f0e9ffd504dcd16253421ed895ac54b25db7e2",
+      "retained_sha256": "20a5eb6a1c89d633be10ec2d03f0e9ffd504dcd16253421ed895ac54b25db7e2"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/freight-d2771e8/addon/build/city-regional-food-native-regional-10/checkpoints/fresh/data/hunter_society.dat",
+      "retained": "original-owners/fresh/data/hunter_society.dat",
+      "original_sha256": "d6817d285e2eea0620b1d242666f069ff544d6f2c72900a7dc3e4e8281fa03ea",
+      "retained_sha256": "d6817d285e2eea0620b1d242666f069ff544d6f2c72900a7dc3e4e8281fa03ea"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/freight-d2771e8/addon/build/city-regional-food-native-regional-10/checkpoints/fresh/data/huntersgates_food_economy.dat",
+      "retained": "original-owners/fresh/data/huntersgates_food_economy.dat",
+      "original_sha256": "71350a5b0f1c03fe061cc207ecf252b6412334ea9c7ec5324fa85fce5b08cab2",
+      "retained_sha256": "71350a5b0f1c03fe061cc207ecf252b6412334ea9c7ec5324fa85fce5b08cab2"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/monitor_native_run.py",
+      "retained": "launcher-inputs/monitor_native_run.py",
+      "original_sha256": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8",
+      "retained_sha256": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+      "retained": "launcher-inputs/run_regional_gradle.py",
+      "original_sha256": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a",
+      "retained_sha256": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+      "retained": "launcher-inputs/declared-artifacts.init.gradle",
+      "original_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+      "retained_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+    },
+    {
+      "original": "/workspace/scratch/94b3c3cd9e25/retain_regional_run.py",
+      "retained": "launcher-inputs/retain_regional_run.py",
+      "original_sha256": "b027d5d76810b48215cd5c50eb37a8a460af9c02b949e3dc3a4633bdd795060b",
+      "retained_sha256": "b027d5d76810b48215cd5c50eb37a8a460af9c02b949e3dc3a4633bdd795060b"
+    }
+  ]
+}

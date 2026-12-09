@@ -1,0 +1,851 @@
+{
+  "same_original_house_metadata": true,
+  "same_original_door_frame_inside_outside_and_half_slab_blocks": true,
+  "scope": "Read-only original stopped block comparison for the actual successful house observation. Population05 did not register the home or create a household. It does not prove full-block +1, waterlogged, blocked-headroom or cold replay controls.",
+  "runs": [
+    {
+      "run": "native-population-04",
+      "source": "854adce44bc3e0972a466435549ed466aa014413",
+      "status": "failed",
+      "failure": "java.lang.IllegalStateException: Actual native HouseLot at [76, -51] lacks the required complete reachable ground-floor furniture and road access",
+      "native_house": {
+        "street_level": 64,
+        "chunk": [
+          76,
+          -51
+        ],
+        "family": "NEIGHBORHOOD",
+        "context": "NeighborhoodContext",
+        "schematic": "",
+        "road": false,
+        "nature": 0.6200000047683716,
+        "type": "HouseLot",
+        "interior": ""
+      },
+      "observed_native_doors": [],
+      "declared_furniture": [],
+      "blocks": [
+        {
+          "position": [
+            1229,
+            63,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:dirt",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            64,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            65,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            66,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            67,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            68,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:gray_concrete",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            63,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:dirt",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            64,
+            -812
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            64,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            64,
+            -810
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            65,
+            -812
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            65,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:jungle_door",
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            }
+          }
+        },
+        {
+          "position": [
+            1230,
+            65,
+            -810
+          ],
+          "state": {
+            "Name": "minecraft:glass",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            66,
+            -812
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            66,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:jungle_door",
+            "Properties": {
+              "hinge": "left",
+              "half": "upper",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            }
+          }
+        },
+        {
+          "position": [
+            1230,
+            66,
+            -810
+          ],
+          "state": {
+            "Name": "minecraft:glass",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            67,
+            -812
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            67,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            67,
+            -810
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            68,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:gray_concrete",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            63,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:dirt",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            64,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:grass_block",
+            "Properties": {
+              "snowy": "false"
+            }
+          }
+        },
+        {
+          "position": [
+            1231,
+            65,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            66,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            67,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            68,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1232,
+            63,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:dirt",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1232,
+            64,
+            -811
+          ],
+          "state": {
+            "Name": "roads:asphalt",
+            "Properties": {
+              "layers": "16"
+            }
+          }
+        },
+        {
+          "position": [
+            1232,
+            65,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:stone_slab",
+            "Properties": {
+              "waterlogged": "false",
+              "type": "bottom"
+            }
+          }
+        },
+        {
+          "position": [
+            1232,
+            66,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1232,
+            67,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1232,
+            68,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        }
+      ],
+      "canonical_blocks_sha256": "880030e5a1ae6b2f562a3fce312902915201ed5bffa55e8f36ab41284a32303b"
+    },
+    {
+      "run": "native-population-05",
+      "source": "cf2b5357e1be9dfb4fdf5b03dd0d458024346433",
+      "status": "failed",
+      "failure": "java.lang.IllegalStateException: Actual native GovernmentBuildingLot at [74, -50] lacks the required complete reachable ground-floor furniture and road access",
+      "native_house": {
+        "context": "NeighborhoodContext",
+        "schematic": "",
+        "road": false,
+        "nature": 0.6200000047683716,
+        "type": "HouseLot",
+        "interior": "",
+        "street_level": 64,
+        "chunk": [
+          76,
+          -51
+        ],
+        "family": "NEIGHBORHOOD"
+      },
+      "observed_native_doors": [
+        {
+          "kind": "HOUSE",
+          "actual_home_distance_squared": 0.0,
+          "site": "SiteKey[countryId=4, cityId=3]",
+          "position": [
+            1230,
+            65,
+            -811
+          ]
+        }
+      ],
+      "declared_furniture": [
+        {
+          "after": "Block{minecraft:red_bed}[facing=east,occupied=false,part=foot]",
+          "use": "HOUSE",
+          "before": "Block{minecraft:air}",
+          "position": [
+            1228,
+            65,
+            -809
+          ]
+        },
+        {
+          "after": "Block{minecraft:red_bed}[facing=east,occupied=false,part=head]",
+          "use": "HOUSE",
+          "before": "Block{minecraft:air}",
+          "position": [
+            1229,
+            65,
+            -809
+          ]
+        },
+        {
+          "after": "Block{minecraft:red_bed}[facing=east,occupied=false,part=foot]",
+          "use": "HOUSE",
+          "before": "Block{minecraft:air}",
+          "position": [
+            1226,
+            65,
+            -810
+          ]
+        },
+        {
+          "after": "Block{minecraft:red_bed}[facing=east,occupied=false,part=head]",
+          "use": "HOUSE",
+          "before": "Block{minecraft:air}",
+          "position": [
+            1227,
+            65,
+            -810
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "position": [
+            1229,
+            63,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:dirt",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            64,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            65,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            66,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            67,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1229,
+            68,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:gray_concrete",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            63,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:dirt",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            64,
+            -812
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            64,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            64,
+            -810
+          ],
+          "state": {
+            "Name": "minecraft:polished_diorite",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            65,
+            -812
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            65,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:jungle_door",
+            "Properties": {
+              "hinge": "left",
+              "half": "lower",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            }
+          }
+        },
+        {
+          "position": [
+            1230,
+            65,
+            -810
+          ],
+          "state": {
+            "Name": "minecraft:glass",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            66,
+            -812
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            66,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:jungle_door",
+            "Properties": {
+              "hinge": "left",
+              "half": "upper",
+              "powered": "false",
+              "facing": "west",
+              "open": "false"
+            }
+          }
+        },
+        {
+          "position": [
+            1230,
+            66,
+            -810
+          ],
+          "state": {
+            "Name": "minecraft:glass",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            67,
+            -812
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            67,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            67,
+            -810
+          ],
+          "state": {
+            "Name": "minecraft:white_terracotta",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1230,
+            68,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:gray_concrete",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            63,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:dirt",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            64,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:grass_block",
+            "Properties": {
+              "snowy": "false"
+            }
+          }
+        },
+        {
+          "position": [
+            1231,
+            65,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            66,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            67,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1231,
+            68,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1232,
+            63,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:dirt",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1232,
+            64,
+            -811
+          ],
+          "state": {
+            "Name": "roads:asphalt",
+            "Properties": {
+              "layers": "16"
+            }
+          }
+        },
+        {
+          "position": [
+            1232,
+            65,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:stone_slab",
+            "Properties": {
+              "waterlogged": "false",
+              "type": "bottom"
+            }
+          }
+        },
+        {
+          "position": [
+            1232,
+            66,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1232,
+            67,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "position": [
+            1232,
+            68,
+            -811
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        }
+      ],
+      "canonical_blocks_sha256": "880030e5a1ae6b2f562a3fce312902915201ed5bffa55e8f36ab41284a32303b"
+    }
+  ]
+}

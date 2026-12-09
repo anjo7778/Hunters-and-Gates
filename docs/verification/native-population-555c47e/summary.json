@@ -1,0 +1,152 @@
+{
+  "source": "555c47e7e48bc512893bb1675911ff41e68972d6",
+  "run": "native-population-07",
+  "phase": "fresh",
+  "qualification": "failed",
+  "failure": "java.lang.IllegalStateException: Actual native GovernmentBuildingLot at [74, -50] lacks the required complete reachable ground-floor furniture and road access",
+  "launcher_exit_code": 0,
+  "elapsed_seconds": 272.89390135200006,
+  "termination": {
+    "launcher_returncode": 0,
+    "launcher_signal_number": null,
+    "native_exit_values_reported_by_gradle": [],
+    "scope": "Native exit values are attributed to the original Gradle log, not obtained by waiting on its grandchildren; 137 alone is not an OOM finding."
+  },
+  "declared_scene_chunks": 143,
+  "observed_native_doors": [
+    {
+      "position": [
+        1230,
+        65,
+        -811
+      ],
+      "site": "SiteKey[countryId=4, cityId=3]",
+      "actual_home_distance_squared": 0.0,
+      "kind": "HOUSE"
+    }
+  ],
+  "observed_walks": 0,
+  "resource_samples": 273,
+  "memory_by_role": {
+    "other-java": {
+      "pids": [
+        23,
+        148,
+        150,
+        700
+      ],
+      "peak_rss_kib": 312996,
+      "max_observed_hwm_kib": 312996
+    },
+    "gradle-daemon": {
+      "pids": [
+        60
+      ],
+      "peak_rss_kib": 855648,
+      "max_observed_hwm_kib": 855648
+    },
+    "native-devlaunch": {
+      "pids": [
+        752
+      ],
+      "peak_rss_kib": 1842284,
+      "max_observed_hwm_kib": 1842284
+    }
+  },
+  "minimum_mem_available_kib": 4797816,
+  "measurement_limits": "PIDs and /proc memory are those visible in the launch tool namespace. RSS can include shared pages. One-second observations and VmHWM can miss the final interval before a kill. MemAvailable is not a process limit; no signal cause is inferred.",
+  "source_inputs": {
+    "status": "verified",
+    "source_tree": "be03005d71b4f61c6b23b90983f7051efe3b442d",
+    "manifest_sha256": "c4a03f132a97e759759dc343f3a6c47a5eb8e630bc0b29bcbe66634b388144f1",
+    "sources": 3039,
+    "compiled": 5048,
+    "runtime": 18
+  },
+  "independent_check": {
+    "status": "rejected",
+    "reason": "Native population fresh did not pass: java.lang.IllegalStateException: Actual native GovernmentBuildingLot at [74, -50] lacks the required complete reachable ground-floor furniture and road access"
+  },
+  "retained_payloads": [
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/population-555c47e/addon/build/city-population-native-native-population-07/population-fresh.json",
+      "retained": "population-fresh.json",
+      "original_sha256": "8fd5437fdfc1eca7d912001825a733a169557c5865e2c509d2a26da260031d40",
+      "retained_sha256": "8fd5437fdfc1eca7d912001825a733a169557c5865e2c509d2a26da260031d40"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/population-555c47e/addon/build/city-population-native-native-population-07/population-fresh-stopped.json",
+      "retained": "population-fresh-stopped.json",
+      "original_sha256": "dc7bf7068166bf7fa04917b542cbb283fc51884dd23e52daba7922157dcb216d",
+      "retained_sha256": "dc7bf7068166bf7fa04917b542cbb283fc51884dd23e52daba7922157dcb216d"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/population-555c47e/addon/build/city-population-native-native-population-07/population-progress.json",
+      "retained": "population-progress.json",
+      "original_sha256": "d3149f45174c2f65c396c93ee8010412a79f6458216c43486bb5931c2acb5d80",
+      "retained_sha256": "d3149f45174c2f65c396c93ee8010412a79f6458216c43486bb5931c2acb5d80"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/population-555c47e/addon/build/city-population-native-native-population-07/population-source.json",
+      "retained": "population-source.json.gz",
+      "original_sha256": "c4a03f132a97e759759dc343f3a6c47a5eb8e630bc0b29bcbe66634b388144f1",
+      "retained_sha256": "bb9c70451fd1822fe92c3a0579cb5c9ccd1cc257a23fefe80e6844081cce67bd"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/native-population-07-fresh-555c47e.log",
+      "retained": "native-runtime.log.gz",
+      "original_sha256": "e708bb207e4ba6b3a0f06f1c2b1e71299715143747d3021f5fba6cf76179f317",
+      "retained_sha256": "4ee5ccc8132f3c2eee6b3eb82ae07ef6ecf2242a42ee3e7f12e667f9022d2e06"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/native-population-07-fresh-555c47e-memory.jsonl",
+      "retained": "native-memory.jsonl.gz",
+      "original_sha256": "c49a1d37ca328a780524731a30e8db2d7186224aaac67afb6e9495109ada1231",
+      "retained_sha256": "133f1ee83db888e2e22253ca35f597642d9ef300a0329187fd4062bc126ec399"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/native-population-07-fresh-555c47e-launch.json",
+      "retained": "launch.json",
+      "original_sha256": "f7ccbb97931ec4f3bf6945b0694ef045f175a92ca8867931b08631530416fed3",
+      "retained_sha256": "f7ccbb97931ec4f3bf6945b0694ef045f175a92ca8867931b08631530416fed3"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/population-555c47e/addon/build/city-population-native-native-population-07/population-original-owners/fresh/hunter_society.dat",
+      "retained": "original-owners/fresh/hunter_society.dat",
+      "original_sha256": "4fa38c23c1af629bc24a8a744d51a76cdd3c040454a8c439c3bd5787ff854974",
+      "retained_sha256": "4fa38c23c1af629bc24a8a744d51a76cdd3c040454a8c439c3bd5787ff854974"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/population-555c47e/addon/build/city-population-native-native-population-07/population-original-owners/fresh/huntersgates_city_provider.dat",
+      "retained": "original-owners/fresh/huntersgates_city_provider.dat",
+      "original_sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308",
+      "retained_sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/monitor_native_run.py",
+      "retained": "launcher-inputs/monitor_native_run.py",
+      "original_sha256": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8",
+      "retained_sha256": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+      "retained": "launcher-inputs/run_regional_gradle.py",
+      "original_sha256": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a",
+      "retained_sha256": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+      "retained": "launcher-inputs/declared-artifacts.init.gradle",
+      "original_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+      "retained_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/retain_population_run.py",
+      "retained": "launcher-inputs/retain_population_run.py",
+      "original_sha256": "44c5d2a18108b6a7d9f11f556021528d9f2cce726698a8ad5912fd7c64947ab7",
+      "retained_sha256": "44c5d2a18108b6a7d9f11f556021528d9f2cce726698a8ad5912fd7c64947ab7"
+    }
+  ],
+  "world_file_count": 95,
+  "world_file_bytes": 13919901
+}

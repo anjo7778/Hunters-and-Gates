@@ -1,0 +1,4 @@
+22 /workspace/scratch/9d34ff152c3f/native-runtime/gradle-9.2.1/lib/gradle-gradle-cli-main-9.2.1.jar --no-daemon --console=plain --max-workers=2 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PcityProviderPreview=true -I /workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle -Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2 -PgameTestFilter=reservedReceiverRepublishesOnlyItsSavedObservedCellAndNeverDuplicatesHiddenBodies|hiddenOriginalVehicleCannotErasePendingRegionalRecoveryOrQualifyAsAbsent|staleNativeBodyRestoresExactCheckpointBeforeHiddenRegistrationWithoutInventoryDrops|matchingNativeMarkerPreservesLaterObservationAndConflictsRemainUnpublished :runGameTestServer
+58 org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.2.1
+779 jdk.jcmd/sun.tools.jcmd.JCmd -l
+719 net.neoforged.devlaunch.Main @/workspace/scratch/9d34ff152c3f/native-regional-final-body-controls/addon/build/moddev/gameTestServerRunProgramArgs.txt

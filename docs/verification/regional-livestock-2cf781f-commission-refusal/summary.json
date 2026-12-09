@@ -1,0 +1,19 @@
+{
+  "source_revision": "2cf781f7955c1c1503dfa8dd1fc068c887aa9709",
+  "head_after": "2cf781f7955c1c1503dfa8dd1fc068c887aa9709",
+  "clean_after": true,
+  "exit_code": 1,
+  "elapsed_seconds": 104.12,
+  "shutdown_diagnostic_interruption": false,
+  "case_count": 2,
+  "case_names": [
+    "foodlegacylivestockcannotacquirecustodyorrespawnfromprojectedcounts",
+    "originallivestockretirementrejectssavedsectionreplayandinterruptedgrants"
+  ],
+  "selection_matches": true,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "qualified": false,
+  "log_sha256": "1be0ecad4e905cc638d9a43962d9bf22e54a5ffd7c49635f266416481a29de6e"
+}

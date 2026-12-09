@@ -1,0 +1,45 @@
+{
+  "source": "37485d96e6e6441639d53f8016d3a32d80199ada",
+  "runs": {
+    "compile": {
+      "exit_code": 0,
+      "elapsed_seconds": 2.509
+    },
+    "test": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.678
+    }
+  },
+  "xml": [
+    {
+      "path": "reports/TEST-junit-jupiter.xml",
+      "name": "JUnit Jupiter",
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/TEST-junit-platform-suite.xml",
+      "name": "JUnit Platform Suite",
+      "tests": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "reports/TEST-junit-vintage.xml",
+      "name": "JUnit Vintage",
+      "tests": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "totals": {
+    "tests": 71,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

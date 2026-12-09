@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.test.NativeOriginalCoreTraceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:07:26.895Z" hostname="0b90cb3e02d9" time="0.006">
+  <properties/>
+  <testcase name="nativeCadenceReadsAreFiniteAndCannotConsumePickupOrRemovalEvidence()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.0"/>
+  <testcase name="unicodeValuesFitTheOriginalByteLimitEvenWhenTheirCharacterCountFits()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.0"/>
+  <testcase name="numberOfFieldsAndEachEventKindRemainBounded()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.0"/>
+  <testcase name="escapedAndLongValuesSurviveTheOriginalRawLogLineLimitWithAnExplicitTruncationMarker()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.001"/>
+  <testcase name="aCopiedEqualIdentityIsNeverTheWitnessedObject()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.0"/>
+  <testcase name="unknownEventKindsCannotCreateUnboundedObservations()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.001"/>
+  <testcase name="cleanupClosesTheWitnessBeforeNativeCleanupCanProduceFalseRemovalRecords()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.0"/>
+  <testcase name="observationsAreExplicitlyDiagnosticAndPreserveNativeScalarTypes()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.001"/>
+  <testcase name="fieldNamesCannotDefeatTheIndependentPayloadBound()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.0"/>
+  <testcase name="repeatedPickupCollisionsCannotConsumeTheFinalRemovalBudget()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.001"/>
+  <testcase name="aDiagnosticSinkFailureNeverChangesNativeEventDelivery()" classname="com.huntersandgates.test.NativeOriginalCoreTraceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

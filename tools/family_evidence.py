@@ -19,6 +19,10 @@ PLAYER_ONLY_ADDITIONS = frozenset({
     "sans_infinite_corridor", "sans_gaster_armageddon",
 })
 
+# Compatibility IDs remain enumerated; retirement requires actual refusal evidence.
+RETIRED_ABILITIES = frozenset({"sans_gaster_colossus"})
+RETIRED_REASON = "retired player Colossus compatibility identity"
+
 # These four authored roots require unavailable pinned native qualifications.
 # Negative admission evidence is separate from successfully executed gameplay.
 NATIVE_QUALIFICATION_DENIALS = {
@@ -59,16 +63,19 @@ def verify_gameplay(catalog, evidence, source, expected_catalog=None, *, with_np
     if not isinstance(denied,dict) or any(key not in catalog_ids or key not in NATIVE_ADMISSION_DENIALS
             or reason!=NATIVE_ADMISSION_DENIALS[key] for key,reason in denied.items()):
         raise ValueError("Native qualification denials must identify exact supported unavailable gates.")
+    retired={a["id"] for a in catalog["abilities"] if a["family"]=="sans" and a["id"] in RETIRED_ABILITIES}
+    if evidence.get("player_retired_denied",{}) != {key:RETIRED_REASON for key in retired}:
+        raise ValueError("Every retired compatibility identity requires exact native refusal evidence.")
     for family in families:
         abilities = {a["id"] for a in catalog["abilities"] if a["family"] == family}
         starters = {a["id"] for a in catalog["abilities"] if a["family"] == family and a.get("tier", "awakening") != "authority" and a["id"] not in PLAYER_ONLY_ADDITIONS}
         player_ids=evidence["players"][family]
         npc_ids=evidence["npcs"].get(family,[])
-        family_denied=abilities & denied.keys()
+        family_denied=(abilities & denied.keys()) | (abilities & retired)
         if (set(player_ids) != abilities-family_denied or len(player_ids)!=len(abilities)-len(family_denied)
                 or with_npcs and (set(npc_ids) != starters or len(npc_ids)!=len(starters))):
             raise ValueError("Incomplete native gameplay coverage for " + family)
     if not with_npcs:
-        return {"status":"pass","families":len(families),"player_abilities":sum(len(v) for v in evidence["players"].values()),"player_native_qualification_denied":len(denied),"mode":"without_optional_society"}
+        return {"status":"pass","families":len(families),"player_abilities":sum(len(v) for v in evidence["players"].values()),"player_retired_denied":len(retired),"player_native_qualification_denied":len(denied),"mode":"without_optional_society"}
     return {"status": "pass", "families": len(families), "player_abilities": sum(len(v) for v in evidence["players"].values()),
-            "player_native_qualification_denied":len(denied),"npc_abilities": sum(len(v) for v in evidence["npcs"].values()), "npc_authority_denied": len(authority_families)}
+            "player_retired_denied":len(retired),"player_native_qualification_denied":len(denied),"npc_abilities": sum(len(v) for v in evidence["npcs"].values()), "npc_authority_denied": len(authority_families)}

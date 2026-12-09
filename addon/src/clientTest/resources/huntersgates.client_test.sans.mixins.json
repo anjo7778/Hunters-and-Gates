@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.families.sans.clienttest.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["JudgmentStoreClientTestAccess"],
+  "mixins": ["JudgmentStoreClientTestAccess", "JudgmentHallClientTestAccess"],
   "client": ["ColossusMenuReceiptMixin", "ColossusMenuRequestObservationMixin", "SansEyeDrawObservationMixin", "SansEpicEyeObservationMixin",
     "SansEyeBillboardObservationMixin", "SansEyeWireObservationMixin", "OsteoforgeHeldRenderObservationMixin", "OsteoforgeShaftObservationMixin"],
   "injectors": {"defaultRequire": 1}

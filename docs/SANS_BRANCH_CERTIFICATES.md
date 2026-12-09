@@ -8,11 +8,17 @@ modifies any existing native level, mana, cooldown, skill or job.
 | Branch | Provisional objectives |
 |---|---|
 | Bone | 12 eligible bone hits, 5 distinct targets, 4 encounters |
-| Blaster / Colossus | 10 coordinated formation hits (5 targets, 4 encounters) AND 6 Colossus outcomes (3 targets, 3 encounters) |
+| Blaster / Personal combat | 10 coordinated formation hits (5 targets, 4 encounters) AND 6 paid personal outcomes (3 targets, 3 encounters) |
 | Soul | 10 useful soul-control outcomes, 5 targets, 4 encounters |
 | Spatial | 6 useful safe teleports (3 targets, 4 encounters) AND 4 real dodge outcomes (3 targets, 3 encounters) |
 | Osteoforge | Locked until the original native weapon system provides verified mastery outcomes |
 | Vitality | 5 actual Soul Restoration wound-healing outcomes across 5 encounters |
+
+The player-owned Colossus is retired. A completed legitimate
+`sans_cert_blaster_colossus` remains recognized for its branch; partial summon
+evidence is not converted into the new `sans_cert_blaster_personal` journal.
+The new personal certificate excludes actual training simulations. See the
+[retirement reconciliation](modern-city-overhaul/MUNICIPAL_SANS_RETIREMENT_RECONCILIATION.md).
 
 Each qualifying outcome requires existing under-pressure evidence. Individual
 goals reuse the existing bounded target/encounter anti-replay ledger and

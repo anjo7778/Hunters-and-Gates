@@ -10,11 +10,11 @@ import struct
 from uuid import UUID
 
 from compatibility import scrub
-from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_menu
+from sans_menu_evidence import CAPTURES as RETIRED_ABILITY_CAPTURES, verify_retired_ability_denials
 from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
 from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
 from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
-from family_evidence import NATIVE_ADMISSION_DENIALS
+from family_evidence import NATIVE_ADMISSION_DENIALS, RETIRED_ABILITIES
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
 
@@ -24,7 +24,7 @@ EVIDENCE = CLIENT / "client-evidence"
 LEGACY = {"bone_barrage", "shortcut", "gaster_blaster", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release"}
 CATALOG=json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_text(encoding="utf-8"))
 CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_bytes()).hexdigest()
-GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
+GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY | RETIRED_ABILITIES}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
 FIELDS={key for key,a in GALLERY.items()if any(s['type']=='field'for s in a['operators'])}
 ARMAMENTS={key for key,a in GALLERY.items()if any(s['type']=='formation'and s.get('behavior')=='armament'for s in a['operators'])}
@@ -44,7 +44,7 @@ REQUIRED |= SETTINGS_PAGES.keys() | {"npc_gaster_blaster"}
 REQUIRED.add("npc_kinetic_release")
 REQUIRED |= {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 REQUIRED.add("fx_color_reference")
-REQUIRED |= COLOSSUS_MENU_PAGES.keys()
+REQUIRED |= set(RETIRED_ABILITY_CAPTURES)
 REQUIRED |= set(SANS_EYE_CAPTURES)
 if "sans_osteoforge" in GALLERY:
     REQUIRED |= set(OSTEOFORGE_CAPTURES)
@@ -891,6 +891,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         verify_sans_remote_cues(result)
     verify_family_probes(CATALOG,result)
     denied=verify_native_qualification_denials(CATALOG,result)
+    verify_retired_ability_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)
     verify_performance(result)
     verify_ranked_gallery_trials(result)
@@ -1429,7 +1430,6 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
-    verify_colossus_menu(result)
     verify_sans_eye(result)
     if "sans_osteoforge" in GALLERY:
         verify_osteoforge(result)

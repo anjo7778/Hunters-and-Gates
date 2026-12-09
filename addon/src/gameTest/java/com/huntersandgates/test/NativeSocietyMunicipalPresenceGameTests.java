@@ -79,7 +79,9 @@ public final class NativeSocietyMunicipalPresenceGameTests {
         long started=-1,phaseTick;
         long total,treasury,workerGold,companyCash,wages,sales;
         Villager body,retired;
-        Vec3 previous;
+        Vec3 previous,firstBodyPosition;
+        long firstBodyTick=-1,firstCarryTick=-1,lastCarryTick=-1;
+        int bodyReplacements;
         double walked,largestStep;
         MunicipalPlantCustody.Job filterDelivery,retainedCargo;
         String savedCargo;
@@ -116,10 +118,13 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                                 &&current.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
                                 &&f.level.isPositionEntityTicking(current.blockPosition()),
                         "The existing presence owner publishes the original living native engineer in a genuinely ticking plant");
-                if(body==null) { body=current;previous=current.position(); }
+                if(body==null) {
+                    body=current;previous=current.position();
+                    if(firstBodyPosition==null) { firstBodyPosition=current.position();firstBodyTick=f.level.getGameTime(); }
+                }
                 else if(body!=current) {
                     h.assertTrue(body.isRemoved(),"A later original worker view cannot overlap the native owner of an earlier completed duty");
-                    body=current;previous=current.position();
+                    body=current;previous=current.position();bodyReplacements++;
                 }
                 double step=current.position().distanceTo(previous);walked+=step;largestStep=Math.max(largestStep,step);previous=current.position();
             }
@@ -128,13 +133,19 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                 if(job!=null&&job.work()==MunicipalPlantCustody.Work.FILTER&&job.phase()==MunicipalPlantCustody.Phase.CARRY) {
                     h.assertTrue(job.count()==1&&f.stock().getItem(0).isEmpty()&&f.filter().isEmpty(),
                             "Actual native pickup removes the single declared charcoal before any filter delivery");
+                    if(firstCarryTick<0)firstCarryTick=f.level.getGameTime();
+                    lastCarryTick=f.level.getGameTime();
                     filterDelivery=job;
                 }
                 if(f.filter().getItem(0).isEmpty())return;
-                h.assertTrue(filterDelivery!=null&&filterDelivery.phase()==MunicipalPlantCustody.Phase.HOLD&&filterDelivery.count()==0
+                boolean delivered=filterDelivery!=null&&filterDelivery.phase()==MunicipalPlantCustody.Phase.HOLD&&filterDelivery.count()==0
                                 &&f.filter().getItem(0).is(Items.CHARCOAL)&&f.filter().getItem(0).getCount()==1
-                                &&walked>2&&largestStep<2.5,
-                        "Native AI walks from the original stock owner and delivers exactly its one real charcoal to the separate filter owner");
+                                &&walked>2&&largestStep<2.5;
+                String detail=delivered?"":filterDeliveryDiagnostic(job);
+                if(!delivered)com.mojang.logging.LogUtils.getLogger().error("HG_DISTANT_MUNICIPAL_FILTER_DELIVERY_MISMATCH {}",detail);
+                h.assertTrue(delivered,
+                        "Native AI walks from the original stock owner and delivers exactly its one real charcoal to the separate filter owner"
+                                +(detail.isEmpty()?"":"; "+detail));
                 assertMoney(1);phase=1;
             } else if(phase==1) {
                 var job=f.job();
@@ -192,6 +203,27 @@ public final class NativeSocietyMunicipalPresenceGameTests {
             var jobs=NativeSocietyMunicipalPlantOperationsGameTests.PlantFixture.jobs(state);
             h.assertTrue(jobs.size()==1,"The original codec retains one exclusive plant custody record");
             var job=jobs.getFirst();return job.facility()+"/"+job.supplier()+"/"+job.worker()+"/"+job.work()+"/"+job.bank()+"/"+job.item()+"/"+job.phase()+"/"+job.count();
+        }
+        String filterDeliveryDiagnostic(MunicipalPlantCustody.Job currentJob) {
+            var slot=f.filter().getItem(0);
+            var declared=Vec3.atBottomCenterOf(MunicipalRepairSupply.locker(f.source).east(3));
+            var filter=Vec3.atCenterOf(MunicipalWaterFixtures.filterStorage(f.source));
+            var actual=f.level.getEntity(f.worker.id());
+            return "receipt_observed="+(filterDelivery!=null)
+                    +"/receipt_hold="+(filterDelivery!=null&&filterDelivery.phase()==MunicipalPlantCustody.Phase.HOLD)
+                    +"/receipt_empty="+(filterDelivery!=null&&filterDelivery.count()==0)
+                    +"/filter_charcoal="+slot.is(Items.CHARCOAL)+"/filter_count_one="+(slot.getCount()==1)+"/filter_slot="+slot
+                    +"/walked_over_two="+(walked>2)+"/walked="+walked+"/step_under_limit="+(largestStep<2.5)+"/largest_step="+largestStep
+                    +"/tick="+f.level.getGameTime()+"/elapsed="+(f.level.getGameTime()-started)+"/worker_uuid="+f.worker.id()
+                    +"/declared_start="+declared+"/filter_center="+filter+"/first_body="+firstBodyPosition+"/first_body_tick="+firstBodyTick
+                    +"/first_body_from_declared="+(firstBodyPosition==null?"none":firstBodyPosition.distanceTo(declared))
+                    +"/current_body="+(actual==null?"none":actual.position())+"/same_body="+(actual==body)+"/body_replacements="+bodyReplacements
+                    +"/body_ticks="+(body==null?-1:body.tickCount)+"/body_ticking="+(body!=null&&f.level.isPositionEntityTicking(body.blockPosition()))
+                    +"/first_carry_tick="+firstCarryTick+"/last_carry_tick="+lastCarryTick
+                    +"/receipt="+jobDiagnostic(filterDelivery)+"/current_job="+jobDiagnostic(currentJob)+"/same_job="+(currentJob==filterDelivery);
+        }
+        String jobDiagnostic(MunicipalPlantCustody.Job job) {
+            return job==null?"none":job.facility()+":"+job.supplier()+":"+job.worker()+":"+job.work()+":"+job.bank()+":"+job.item()+":"+job.phase()+":"+job.count();
         }
         String diagnostic() {
             return "phase="+phase+"/elapsed="+(started<0?-1:f.level.getGameTime()-started)+"/walked="+walked

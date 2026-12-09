@@ -8,6 +8,125 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Published continuation and summon retirement
+
+The two prepared municipal commits were published after direct user approval.
+Published head `75c0ea20fc5335d55985a22bbc90f8e91b31b416` has the identical complete
+tree as local `1d39fc5e26d2f90bf18a62891146742581f8ea0b`. The connected GitHub
+publication changed commit metadata, not source content. The
+[identity mapping and retirement contract](MUNICIPAL_SANS_RETIREMENT_RECONCILIATION.md)
+records both pairs.
+
+The original complete local present-profile result at `1d39fc5e` is
+1,284 passed of 1,285, with the legacy Colossus extra-slot test failing. The
+player-owned summon was already retired in the separate, unmerged Sans V2 PR
+205. This continuation reconciles that retirement and its personal-combat
+progression into the municipal candidate. Original failures remain failed;
+replacement refusal/progression coverage and complete final-source validation
+are required. Hosted runs of `75c0ea20` qualify that earlier tree only.
+
+The first published-source results separate the next failures from the earlier
+missing-ground problem:
+
+| Published-source check | Observed result |
+| --- | --- |
+| [Complete Society-absent native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48372998733/job/148550050023) | Passed all 698 cases with the exact source-derived name multiset; original ZIP digest `486cb7f39310a68ce7e957a27911c389f59de86a31e11708b3b1f7951dc77f39`. This does not qualify the later retirement candidate. |
+| [Municipal normal process restart](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48372998928/job/148550040137) | Passed three actual JVMs: saved tick 318, exhausted tick 1,722, reopened tick 1,942, 24 stone, four finite settlements, two charcoal, and 45 wages. Original ZIP digest `36b5fd5269593c018611312d758602d7db508b6ae74566a924c096a1b17630b0`. |
+| [Complete Society-present native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48372998733/job/148550049467) | Complete 1,285-case XML: 1,283 passed, two failed. Arsenal reached its scheduled deadline before its original guardian received any native tick. The legacy Colossus case reached 60/60 paid seconds and 8/10 hits. Original ZIP digest `640628c54b8095b48ec9b367b1c5ed98f17608e82e8361b379673109073eb3b3`. |
+| [Generated municipal journey](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48372983260/job/148549990746) | Failed the unchanged 240,000 ms first-extraction step. At tick 4,963 all six original employees were still commuting, with no depletion, work, wages or supplier sales. The source furnaces and supplier locker were entity-ticking. The observer retained its first employee's home/road estimate while that employee had no observed walking body. Original ZIP digest `ff21a2af4fba76a87cd1ffb053659e01888855ea8b264359bbcc8be89f420a86`. |
+| [Rendered client](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48372999592/job/148550043975) | Failed at `probe_sans_twin_blasters_eye_combat_only_on`. The first frame entered the continuity window before actual Eye geometry appeared. Its minimum opacity remained zero even when later frames rendered correctly. The original receipt does not establish the cause of every later absent sample. Original ZIP digest `998a9d92f4c340071820909c43e20531662101be08aa5052d271edcdef445867`. |
+
+The Eye observer now synchronizes the initial actual production-layer draw
+inside the existing capture deadline before starting each independent mode
+window. Once started, every frame and the original minimum-opacity requirements
+remain mandatory. The continuous always-on window is never restarted across
+native cast start or expiry. This is an observation-precondition correction;
+the production Eye renderer is unchanged, and rendered acceptance still requires
+a complete fresh run.
+
+The municipal follower now prefers the selected employee's already loaded native
+road vehicle when its materialized civilian ticket, registration, entity UUID,
+and native vehicle/trip tags all match. The same employee remains selected; the
+observer never creates, moves or completes that employee or vehicle. If no such
+original vehicle is available, the previous body/location/road estimate remains.
+Bounded current ticket, vehicle, body, navigation and loading observations are
+retained even while the observer stays within its original follow radius. The
+failed artifact did not contain these facts, so a fresh replay must establish
+the actual commute state and subsequent physical work.
+Full current trip records appear once, with their observation tick and original
+worker UUIDs. Historical worker rows retain their original trip UUIDs, body and
+movement evidence. This avoids repeating passive transport diagnostics through
+every witness and refill snapshot; the original report byte limit is unchanged.
+
+An attempted local retirement diagnostic was interrupted by host disk exhaustion:
+native chunk saves reported `ENOSPC`, final XML was empty, and the outer receipt
+could not finish writing. That attempt remains infrastructure-failed and
+unqualified. Its original files were retained separately. Inactive task-owned
+evidence was then losslessly archived with per-file hash verification before a
+fresh run. No native clocks, gameplay limits or passing criteria were changed.
+
+## Native fixture startup corrections
+
+The original hosted Arsenal failure exhausted 990 uncapped GameTest ticks in
+0.35 seconds, with its original guardian still at `tickCount=0` and neither
+owner nor guardian entity-ticking. The fire fixture likewise failed its setup
+before any dispatch assertion. Other original profiles passed those scenarios;
+these are source-specific startup failures, not a universal gameplay diagnosis.
+
+The corrected Arsenal fixture uses a separate initial readiness phase with the
+existing project policy of 30 wall-clock seconds and a 1,000,000-tick setup
+backstop. It retains the same admitted session and guardian objects, requires
+actual entity loading/ticking and an original guardian tick, then starts the
+unchanged 990-tick explicit combat deadline inside its 1,000-tick combat envelope.
+Its annotation explicitly accounts for setup. The other twelve Judgment room
+scenarios retain their existing timing paths.
+
+The fire fixture uses the same existing readiness helper and its original
+readiness predicate. Its former 300 uncapped setup ticks are replaced by the
+bounded asynchronous startup phase; the original dispatch, attendance, payment,
+private-property and save assertions still execute in one synchronous callback.
+Neither correction adds tickets, actors, clock writes or a larger gameplay budget.
+Both require new native results; original failures remain failed.
+
+The distant-hospital control retains every original custody, stock and movement
+assertion, including more than two blocks walked and less than 2.5 blocks in any
+sampled step. Its additional bounded failure diagnostics distinguish those terms,
+first body observation and actual CARRY receipt timing. No production change is
+inferred from the earlier compound assertion alone.
+
+The new paid-training certificate exclusion control now uses one genuine native
+login and its original registered game connection, acknowledges the actual arena
+and exit teleport packets, and retains only the authored arena's original chunk
+footprint. A separate bounded readiness phase precedes the unchanged 160-tick
+scenario. The original room would otherwise unload two ticks after entry and
+correctly terminate the session. Declared setup initializes both native mana-cap
+and current-mana fields after Intelligence, matching the existing native passive
+controls; the pinned native regeneration owner otherwise clamps current mana to
+the stale 1,000 cap even with regeneration suppressed.
+
+Fresh native diagnostics passed the corrected fire, Arsenal and distant-hospital
+cases. The final paid-training diagnostic also passed: one actual paid bone hit,
+13.5 measured target damage, the original 20-gold fee, normal same-reservation
+completion, exact retained mana debit and no personal-combat certificate evidence.
+These focused results remain separate from the required complete final-source run.
+
+## Local candidate checks before publication
+
+The final production, client-test and GameTest build exited zero with 3,640
+unchanged build/source inputs. Fresh JUnit execution passed all 1,069 tests across
+257 suites, with no failures, errors or skips. The existing five separate-JVM
+watchdog checks, support-column controls and 293-holder runtime linkage passed.
+All 307 selected evidence-reader controls passed on frozen inputs, including
+retirement refusal, municipal commissioning/restart, exact native inventories,
+and rejection of a later missing Eye frame after initial render synchronization.
+
+No complete native, rendered-client or generated-city acceptance is inferred from
+those local checks. The final candidate still needs its own published-source full
+Society-present and Society-absent runs, ordinary three-process municipal restart,
+rendered retirement/boss evidence, and the complete original municipal journey.
+The two earlier published-source journeys both failed before first extraction;
+their stock, wages, furnace, refill and paid-service observations remain failed.
+
 ## Recovered source and original results
 
 The starting head for this continuation is `5535dace2dd7193c4ea75bdb6c7bf1658141350b`,

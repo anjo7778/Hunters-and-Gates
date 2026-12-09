@@ -4,7 +4,7 @@ This is the current runtime guide for the implemented progression and route adap
 
 ## Native jobs and earned progression
 
-Ordinary Sans techniques retain their native learned-skill identities and existing earned mastery. The new Transcendent qualification requires the effective level-100 threshold, existing earned Transcendent mastery, all six post-Master branch certificates, and the independent Transcendence trial. It can be earned while keeping an existing native job. Existing Colossus capacity challenges still use existing earned Transcendent mastery alone.
+Ordinary Sans techniques retain their native learned-skill identities and existing earned mastery. The new Transcendent qualification requires the effective level-100 threshold, existing earned Transcendent mastery, all six post-Master branch certificates, and the independent Transcendence trial. It can be earned while keeping an existing native job. The player-owned Colossus and its capacity challenges are retired. New dependent progression uses paid personal combat; completed legitimate old branch certificates remain recognized, while partial summon evidence is not converted. See the [retirement reconciliation](modern-city-overhaul/MUNICIPAL_SANS_RETIREMENT_RECONCILIATION.md).
 
 The first Trial of Judgment is available at the effective level-40 threshold when the existing native Job Change quest has reached its real selection state and advancement-point requirement. Complete its six chambers, return safely, and use `/hunterjudgment claim` to reopen the actual native selection screen. Selecting Soul Warden consumes the native claim and completes the native quest. It never replaces another native job, grants Shadow Monarch abilities, or permits a direct assign command to bypass the trial.
 

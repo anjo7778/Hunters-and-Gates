@@ -37,9 +37,14 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class JudgmentRoomReachabilityGameTests {
     private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
+    // Arsenal alone separates asynchronous native admission from its unchanged
+    // 1,000-tick combat envelope (explicit failure at 990). Match the canonical
+    // NativeFixtureReadiness 30-second wall bound and setup tick backstop.
+    private static final int ARSENAL_SETUP_TICK_BACKSTOP=1_000_000,ARSENAL_COMBAT_TICKS=1000;
+    private static final long ARSENAL_SETUP_NANOS=java.util.concurrent.TimeUnit.SECONDS.toNanos(30);
     @GameTest(template="formation_arena",batch="judgment_reach_bones",setupTicks=4,timeoutTicks=1800)
     public static void firstTrialBonesCompletesOnlyAfterThreePaidRootsAndEightRealDefeats(GameTestHelper h){new Room(h,0).start();}
-    @GameTest(template="formation_arena",batch="judgment_reach_arsenal",setupTicks=4,timeoutTicks=1000)
+    @GameTest(template="formation_arena",batch="judgment_reach_arsenal",setupTicks=4,timeoutTicks=ARSENAL_SETUP_TICK_BACKSTOP+ARSENAL_COMBAT_TICKS)
     public static void firstTrialArsenalAcceptsTwelveNativeMeleeHitsAndThreeActualGuards(GameTestHelper h){new Room(h,1).start();}
     @GameTest(template="formation_arena",batch="judgment_reach_endurance",setupTicks=4,timeoutTicks=3000)
     public static void firstTrialEnduranceRequiresNinetyActualCombatSecondsAndThreeRealWaves(GameTestHelper h){new Room(h,2).start();}
@@ -53,7 +58,7 @@ public final class JudgmentRoomReachabilityGameTests {
     @GameTest(template="formation_arena",batch="judgment_transcendent_bones",setupTicks=4,timeoutTicks=1800)
     public static void transcendentTrialBonesNeedsSixPaidOutcomesAndThreeActualWaveEscapes(GameTestHelper h){new Room(h,0,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_blasters",setupTicks=4,timeoutTicks=1600)
-    public static void transcendentTrialBlastersUsesActualFormationsAndSinglePaidColossusUpkeep(GameTestHelper h){new Room(h,1,true).start();}
+    public static void transcendentTrialBlastersUsesActualPaidFormationsAndPersonalCombat(GameTestHelper h){new Room(h,1,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_soul",setupTicks=4,timeoutTicks=1400)
     public static void transcendentTrialSoulInterruptsTheActualAuthoredChannel(GameTestHelper h){new Room(h,2,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_space",setupTicks=4,timeoutTicks=1200)
@@ -132,6 +137,7 @@ public final class JudgmentRoomReachabilityGameTests {
             f.acknowledgeNativeTeleports();
             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
+            if(!advanced&&checkpoint==1){startArsenalReadiness();return;}
             started=p.level().getGameTime();
             if(room()==8)LOGGER.info("JUDGMENT_VITALITY_NATIVE admission: health={}, maxHealth={}, position={}, fallDistance={}, velocity={}, readiness={}",
                     p.getHealth(),p.getMaxHealth(),p.position(),p.fallDistance,p.getDeltaMovement(),readiness());
@@ -141,6 +147,51 @@ public final class JudgmentRoomReachabilityGameTests {
                     +"; last action wait="+lastActionWait+"; health="+p.getHealth()+"; last damage="+damageForReport()+"; "+readiness();
                 close();h.fail("Native room did not complete within its bounded fixture: "+report);}});
         });}
+        void startArsenalReadiness(){
+            var original=session();var guardians=Map.copyOf(original.enemies());
+            long preparationStarted=System.nanoTime();long[] gameplayStarted={-1};int[] preparationTicks={0};
+            h.testInfo.addListener(new GameTestListener(){
+                @Override public void testStructureLoaded(GameTestInfo test){}
+                @Override public void testPassed(GameTestInfo test,GameTestRunner runner){close();}
+                @Override public void testFailed(GameTestInfo test,GameTestRunner runner){close();}
+                @Override public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner){close();}
+            });
+            // One bounded native sequence, not a million scheduled callbacks.
+            // Observe the existing Hall ticket and exact original actors only:
+            // no chunk requests, ticket changes, actor replacement or clock writes.
+            h.startSequence().thenExecuteFor(ARSENAL_SETUP_TICK_BACKSTOP+ARSENAL_COMBAT_TICKS,()->{
+                if(closed||h.testInfo.isDone())return;
+                guard(()->{
+                    if(gameplayStarted[0]<0){
+                        f.acknowledgeNativeTeleports();
+                        h.assertTrue(session()==original&&f.player.level().dimension().equals(JudgmentHall.DIMENSION)
+                                        &&original.enemies().size()==guardians.size()&&!guardians.isEmpty()
+                                        &&guardians.entrySet().stream().allMatch(e->original.enemies().get(e.getKey())==e.getValue()),
+                                "Arsenal preparation retains the original admitted session and guardians");
+                        boolean ready=arsenalActorReady(f.player)&&guardians.values().stream().allMatch(m->m.tickCount>0&&arsenalActorReady(m));
+                        long wallNanos=System.nanoTime()-preparationStarted;
+                        if(preparationTicks[0]>=ARSENAL_SETUP_TICK_BACKSTOP||wallNanos>=ARSENAL_SETUP_NANOS)
+                            h.fail("Arsenal native preparation exceeded its separate 30-second bound or setup tick backstop: setup_ticks="
+                                    +preparationTicks[0]+"/wall_ms="+wallNanos/1_000_000+"/"+readiness());
+                        if(!ready){preparationTicks[0]++;return;}
+                        gameplayStarted[0]=h.getTick();started=f.player.level().getGameTime();
+                        LOGGER.info("HG_NATIVE_FIXTURE_READY name=judgment_arsenal setup_ticks={} wall_ms={} game_tick={} combat_ticks={} explicit_failure_ticks={} {}",
+                                preparationTicks[0],wallNanos/1_000_000,started,ARSENAL_COMBAT_TICKS,ARSENAL_COMBAT_TICKS-10,readiness());
+                    }
+                    if(h.getTick()-gameplayStarted[0]>=ARSENAL_COMBAT_TICKS-10){
+                        String report=JudgmentHallTestAccess.status(f.player)+"; last action wait="+lastActionWait
+                                +"; health="+f.player.getHealth()+"; last damage="+damageForReport()+"; "+readiness();
+                        close();h.fail("Native room did not complete within its bounded fixture: "+report);
+                    }
+                    tick();
+                });
+            }).thenFail(()->new GameTestAssertException("Arsenal native preparation/combat sequence backstop exceeded"));
+        }
+        boolean arsenalActorReady(net.minecraft.world.entity.Entity actor){
+            var level=f.player.serverLevel();
+            return actor.level()==level&&actor.isAlive()&&!actor.isRemoved()
+                    &&level.areEntitiesLoaded(actor.chunkPosition().toLong())&&level.isPositionEntityTicking(actor.blockPosition());
+        }
         JudgmentSessionTestAccess session(){return (JudgmentSessionTestAccess)JudgmentHallTestAccess.sessions().get(f.player.getServer());}
         void tick(){
             var p=f.player;f.acknowledgeNativeTeleports();var saved=JudgmentTrialStore.read(p).orElseThrow();
@@ -319,6 +370,15 @@ public final class JudgmentRoomReachabilityGameTests {
                     +", fallDistance="+p.fallDistance+", observed="+observed+", readiness="+readiness();
             if(room()==8)LOGGER.info("JUDGMENT_VITALITY_NATIVE actual incoming damage: {}",lastDamage);
         }
+        Object personalProof(){try{
+            var field=Class.forName("com.huntersandgates.families.sans.JudgmentHall$Session").getDeclaredField("proof");field.setAccessible(true);return field.get(session());
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
+        @SuppressWarnings("unchecked") Set<UUID> personalTargets(){try{
+            var proof=personalProof();var field=proof.getClass().getDeclaredField("personalTargets");field.setAccessible(true);return Set.copyOf((Set<UUID>)field.get(proof));
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
+        boolean personalObjectivesReady(){try{
+            var proof=personalProof();var method=proof.getClass().getDeclaredMethod("objectivesBeforeDefeat");method.setAccessible(true);return (Boolean)method.invoke(proof);
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
         int count(String prefix,int denominator){
             var matcher=java.util.regex.Pattern.compile(java.util.regex.Pattern.quote(prefix)+"(\\d+)/"+denominator).matcher(JudgmentHallTestAccess.status(f.player));
             return matcher.find()?Integer.parseInt(matcher.group(1)):0;
@@ -334,19 +394,16 @@ public final class JudgmentRoomReachabilityGameTests {
                     }else attack(mobs,now);
                 }
                 case 6 -> {
-                    var anchors=p.serverLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,p.getBoundingBox().inflate(32),a->a.ownedBy(p));
-                    if(anchors.isEmpty()){if(now-castAt>=20)cast("sans_gaster_colossus",mobs.getFirst(),false);return;}
-                    var bodies=p.serverLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(32),b->b.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString()));
-                    if(bodies.isEmpty()||bodies.getFirst().visualFrame().getString("phase").equals("assemble"))return;
-                    if(!colossusCommanded){command("huntercolossus repair false");command("huntercolossus beam disabled");command("huntercolossus guard");colossusCommanded=true;}
-                    if(!bodies.isEmpty()){
-                        var body=bodies.getFirst();var frame=body.visualFrame();var facing=new Vec3(frame.getDouble("look_x"),0,frame.getDouble("look_z")).normalize();
-                        if(facing.lengthSqr()<.1)facing=new Vec3(0,0,1);
-                        for(int i=0;i<mobs.size();i++)mobs.get(i).setPos(body.position().add(facing.scale(3.7)).add((i%2)*1.2,0,(i/2)*1.2));
+                    var target=mobs.stream().filter(m->!personalTargets().contains(m.getUUID())).findFirst().orElse(mobs.get(boneCast%mobs.size()));
+                    if(s.formationOutcomes()<3&&now-castAt>=35&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","sans_blaster_formation")&&nativeCastReady()){
+                        line(target,5);cast("sans_blaster_formation",target,false);boneCast++;return;
                     }
-                    if(s.formationOutcomes()<3&&now-castAt>=35&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","sans_blaster_formation"))
-                        cast("sans_blaster_formation",mobs.getFirst(),false);
-                    if(s.formationOutcomes()>=3&&count("single Colossus ",20)>=20&&count("combat seconds and ",3)>=3)attack(mobs,now);
+                    if(!personalObjectivesReady()){
+                        String id=List.of("bone_barrage","sans_bone_lance","sans_bone_spikes").get(boneCast%3);
+                        if(now-castAt>=25&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",id)&&nativeCastReady()){
+                            line(target,5);cast(id,target,id.equals("sans_bone_spikes"));boneCast++;
+                        }
+                    }else attack(mobs,now);
                 }
                 case 4 -> {
                     var channel=s.channelTarget()==null?null:s.enemies().get(s.channelTarget());

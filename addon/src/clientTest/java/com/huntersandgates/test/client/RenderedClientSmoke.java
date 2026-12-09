@@ -1206,6 +1206,7 @@ public final class RenderedClientSmoke {
             Phase2AppearanceProbe.beforeDisconnect();
         });
         phoneBeforeSave();
+        serverAction("preserve retired compatibility owners through actual saved world",com.huntersandgates.families.sans.clienttest.ColossusMenuClientProbe::beforeSave);
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -1213,6 +1214,7 @@ public final class RenderedClientSmoke {
         waitFor("world fully disconnected", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
+        serverAction("verify retired compatibility owners after actual saved world rejoin",com.huntersandgates.families.sans.clienttest.ColossusMenuClientProbe::afterReconnect);
         serverAction("native emergency quest rule survives actual rejoin", p -> observeNativeEmergencyQuestFixture(p,"rejoined"));
         waitFor("saved selected appearance reloaded", () -> Phase2AppearanceProbe.rejoined(mc));
         serverAction("equip rejoined unarmored contour fixture",p->Phase2AppearanceProbe.equipContour(p,false));
@@ -1732,6 +1734,7 @@ public final class RenderedClientSmoke {
         for(var skill:PowerCatalog.get().abilities().values()){
             if(LEGACY_GALLERY.contains(skill.id())||!focusedGallery.isEmpty()&&!focusedGallery.contains(skill.id()))continue;
             String id=skill.id();
+            if(com.huntersandgates.families.sans.SansSummonRetirement.retired(id)){planRetiredAbility(skill);continue;}
             boolean projectile=skill.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.PROJECTILE);
             boolean projectionFormation=id.equals("weapon_projection_authority");
             if(com.huntersandgates.families.sans.SansRoadmapRules.requiresTrueAuthority(id)
@@ -1929,6 +1932,22 @@ public final class RenderedClientSmoke {
             vars(p).Player=false;vars(p).Level=1;vars(p).prevLevel=1;vars(p).syncPlayerVariables(p);
         });
         action("clear final family frame observers",()->familyFrameObservers.clear());
+    }
+
+    private void planRetiredAbility(PowerCatalog.Ability skill){
+        var host=familyProbeHost(skill);String id=skill.id();
+        host.action("clear prior family observers before retirement proof",()->familyFrameObservers.clear());
+        host.serverAction("prepare disposable funded native owner for removed summon proof",p->{
+            PowerCombat.clear(p);clearConstructs(p);clearTargets(p);
+            p.serverLevel().getEntitiesOfClass(PowerDecoyEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerDecoyEntity::discard);
+            p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerEffectEntity::discard);
+            if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
+            resetPosition(p);p.removeAllEffects();p.clearFire();p.setTicksFrozen(0);p.setHealth(p.getMaxHealth());
+            vars(p).Player=false;vars(p).Level=100;vars(p).prevLevel=100;vars(p).PskillPage=1;vars(p).combatmode=true;
+            PowerProfiles.assignForTest(p,PowerFamily.SANS);grantFixtureMastery(p,"sans");PowerProfiles.ensureAwakening(p);
+            AbilityCooldowns.clear(p,"huntersgates",id);refill(p);
+        });
+        new com.huntersandgates.families.sans.clienttest.ColossusMenuClientProbe().plan(host);
     }
 
     private void planNativeQualificationDenied(PowerCatalog.Ability skill){
@@ -5606,6 +5625,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_native_casts",galleryCasts.stream().sorted().toList());
             evidence.put("family_gameplay",galleryGameplay);
             evidence.put("family_native_qualification_denied",galleryNativeDenied);
+            evidence.put("family_retired_ability_denied",com.huntersandgates.families.sans.clienttest.ColossusMenuClientProbe.evidence());
             evidence.put("family_qualification_fixtures",galleryQualificationFixtures);
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("formation_performance",FormationPerformanceProbe.evidence());

@@ -1,5 +1,12 @@
 # Sans — complete combat and progression design
 
+**Player-summon retirement:** the later Sans V2 decision supersedes this historical
+baseline's player-owned Colossus, its capacity challenges and its progression
+dependencies. The current scoped [retirement contract](modern-city-overhaul/MUNICIPAL_SANS_RETIREMENT_RECONCILIATION.md)
+preserves saved identities and the separate hostile Judgment boss, and replaces
+new summon-dependent progress with personal combat. The original baseline below
+is retained as historical design provenance.
+
 **Design baseline 1.0 · 2 December 2026 (America/Toronto).** This is the implementation contract for the complete approved Sans design. The mechanics, ownership rules, progression, controls and initial tuning are specified here. New tuning is a first-playable balance baseline, not a claim that it has been measured in Minecraft. Existing working abilities retain their current native values until an explicitly reviewed balance migration.
 
 This document supersedes the unresolved proposals in the earlier 64-node handoff and incorporates the approved autonomous-combat expansion. It does not activate skills, alter production code, grant progression, merge gameplay branches or publish a build. The companion [ability and entitlement mapping](SANS_ABILITY_MAPPING.md) distinguishes existing registrations, new cast roots, reactions, passives, variants and commands.

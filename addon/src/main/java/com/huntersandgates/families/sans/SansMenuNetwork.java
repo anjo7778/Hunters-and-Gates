@@ -75,7 +75,7 @@ public final class SansMenuNetwork {
     public static State snapshot(ServerPlayer p,boolean open){
         if(p==null||!p.server.isSameThread()||!PowerCombat.eligible(p,PowerFamily.SANS))throw new IllegalArgumentException("Owned native Sans required");
         var abilities=new ArrayList<Ability>();
-        for(var a:PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans")).sorted(Comparator.comparing(PowerCatalog.Ability::name)).toList()){
+        for(var a:PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans")&&!SansSummonRetirement.retired(a.id())).sorted(Comparator.comparing(PowerCatalog.Ability::name)).toList()){
             boolean learned=NativeHunterAccess.hasLearned(p,a.name());int slots=0;
             for(int i=1;i<=16;i++)if(a.name().equals(NativeHunterAccess.equipped(p,i)))slots|=1<<(i-1);
             abilities.add(new Ability(a.id(),a.name(),learned,NativeCastCommits.previewPlayerMana(p,a),

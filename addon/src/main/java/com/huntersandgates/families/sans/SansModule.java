@@ -42,7 +42,6 @@ public final class SansModule implements FamilyModule {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(OsteoforgeRecoveryCommands.class);
         bus.addListener(ColossusMenuNetwork::register);
         com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SansReconstruction.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(JudgmentProgressCommands.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(JudgmentHall.class);

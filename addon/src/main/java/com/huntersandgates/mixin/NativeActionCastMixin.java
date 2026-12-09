@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** SLR 1.3.3 starts cooldown even after executor noEffect(). Reject incompatible
- * native action overlap before the registered cast transaction. Only already
- * learned, eligible contributed abilities are intercepted. Return handled=true
+ * native action overlap before the registered cast transaction. Retired identities
+ * are always refused; other overlap checks require a learned, eligible ability. Return handled=true
  * so native dispatch does not reinterpret the refused ability as unregistered.
  * Tournament rejection retains priority and unrelated SLR skills remain native. */
 @Mixin(value=HunterAbilityRegistry.class,remap=false,priority=900)
@@ -32,6 +32,10 @@ public abstract class NativeActionCastMixin {
         var ability=HunterAbilityRegistry.byName(name).orElse(null);
         if(ability==null||!ability.id().getNamespace().equals(HuntersGates.ID))return;
         var definition=PowerAbilities.byId(ability.id().getPath());
+        if(definition!=null&&com.huntersandgates.families.sans.SansSummonRetirement.retired(definition.id())){
+            NativeActionCastGate.refused(player,"The player Colossus summon is retired. Use personal Sans combat techniques.");
+            callback.setReturnValue(true);return;
+        }
         if(definition==null||!NativeHunterAccess.hasLearned(player,definition.name())||!PowerCombat.eligible(player,definition.family()))return;
         String reason=NativeActionCastGate.reason(player);
         if(reason!=null){

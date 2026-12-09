@@ -14,6 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ColossusMenuRequestObservationMixin {
     @Inject(method="handle",at=@At("HEAD"))
     private static void huntersgates$observeRequest(ColossusMenuNetwork.Request request,IPayloadContext context,CallbackInfo ci){
-        if(context.player() instanceof ServerPlayer player)ColossusMenuClientProbe.observeServerRequest(player);
+        if(context.player() instanceof ServerPlayer player)ColossusMenuClientProbe.observeServerRequest(player,request);
     }
 }

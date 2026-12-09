@@ -147,6 +147,12 @@ public final class PowerMasteryEvents {
                 &&PowerCombat.eligible(player,com.huntersandgates.power.PowerFamily.SANS)){
             var progress=PowerProgression.get(player).map(portfolio->portfolio.families().get("sans")).orElse(null);
             challenges=com.huntersandgates.families.sans.SansBranchMastery.withCertificates(progress,challenges);
+            // The replacement certificate requires personal combat outside native
+            // training. Keep the pre-existing ordinary mastery policy unchanged.
+            if(com.huntersandgates.citylife.TrainingService.active(actor)||com.huntersandgates.citylife.TrainingService.active(target)
+                    ||actor.getPersistentData().getBoolean(com.huntersandgates.citylife.TrainingService.SIMULATION)
+                    ||target.getPersistentData().getBoolean(com.huntersandgates.citylife.TrainingService.SIMULATION))
+                challenges=challenges.stream().filter(c->!c.id().equals("sans_cert_blaster_personal")).toList();
         }
         PowerProgression.observe(actor,ability.family(),challenges,evidence);
         encounter.lastUseful=now;

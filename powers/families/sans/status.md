@@ -6,7 +6,16 @@ Full-family acceptance: **pending**. Preserved registration, starter or componen
 evidence does not establish complete moveset, mastery, Transcendence, Authority,
 fusion, balance or performance acceptance. Keep unverified content explicit.
 
-## Current development integration — 2026-12-02
+## Player-summon retirement reconciliation
+
+The municipal continuation ports the player-owned Gaster Colossus retirement
+from Sans V2 PR 205, preserving stable IDs and the separate hostile Judgment
+boss. New dependent progression uses paid personal combat. The
+[source and qualification contract](../../../docs/modern-city-overhaul/MUNICIPAL_SANS_RETIREMENT_RECONCILIATION.md)
+records the limited scope and the required refusal, progression and rendered
+evidence. This is not acceptance of the complete Sans V2 overhaul.
+
+## Historical development integration — 2026-12-02
 
 Source `6b37c95728996733e5cfc771d4da6bed1aec2ff7` contains **43 registered Sans
 abilities** (42 ordinary techniques plus Sans Authority), including the six

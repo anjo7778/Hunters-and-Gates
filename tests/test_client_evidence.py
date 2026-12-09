@@ -462,8 +462,8 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["phone"].update({"native_wallet": 10000, "map_sites": 7})
         for name in client.REQUIRED:
             frame = png_fixture_variant() if name in {"fx_animation_late","fx_color_reference","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
-            if name in client.COLOSSUS_MENU_PAGES:
-                frame = png_fixture(list(client.COLOSSUS_MENU_PAGES).index(name) + 1)
+            if name in client.RETIRED_ABILITY_CAPTURES:
+                frame = png_fixture(list(client.RETIRED_ABILITY_CAPTURES).index(name) + 1)
             if name in client.SANS_EYE_CAPTURES:
                 frame = png_fixture(client.SANS_EYE_CAPTURES.index(name) + 17)
             (self.evidence / (name + ".png")).write_bytes(frame)
@@ -662,9 +662,15 @@ class ClientEvidenceTests(unittest.TestCase):
                 "gui_width":480,"gui_height":270,"construct_kind":-2})
         menu = json.loads((Path(__file__).parent / "fixtures/sans_colossus_menu.json").read_text(encoding="utf-8"))
         for name, metadata in menu["screenshots"].items():
-            self.result["screenshots"][name].update(metadata)
-        self.result["checks"].extend(menu["checks"])
+            self.result["screenshots"][name].update({key: value for key, value in metadata.items() if key != "sha256"})
+        self.result["family_retired_ability_denied"] = menu["family_retired_ability_denied"]
+        self.result["family_render_audit"].update(menu["family_render_audit"])
+        self.result["family_probe_checks"].update(menu["family_probe_checks"])
+        self.result["checks"] = menu["checks"][:-6] + self.result["checks"]
+        self.result["checks"].insert(self.result["checks"].index("save and disconnect actual singleplayer session"), menu["checks"][-6])
+        self.result["checks"].insert(self.result["checks"].index("saved singleplayer rejoins") + 1, menu["checks"][-1])
         self.result["rendered_frames"] = menu["rendered_frames"]
+        self.result["world_frames"] = max(self.result["world_frames"], menu["world_frames"])
         eye = json.loads((Path(__file__).parent / "fixtures/sans_eye_acceptance.json").read_text(encoding="utf-8"))
         for name, metadata in eye["screenshots"].items():
             self.result["screenshots"][name].update(metadata)
@@ -1139,11 +1145,22 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
 
 
-    def test_actual_colossus_menu_acceptance_is_required(self):
-        reopened = self.result["screenshots"]["probe_sans_gaster_colossus_menu_reopened"]
-        reopened["family_screen"]["acceptance"]["selected_dismiss_packet"] = False
+    def test_actual_colossus_retirement_acceptance_is_required(self):
+        self.result["family_retired_ability_denied"]["sans_gaster_colossus"]["save_rejoin_verified"] = False
         self.save()
-        with self.assertRaisesRegex(ValueError, "Colossus menu"):
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            client.verify(self.evidence, "abc123")
+
+    def test_retired_root_cannot_disappear_without_its_exact_negative_proof(self):
+        self.result.pop("family_retired_ability_denied")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            client.verify(self.evidence, "abc123")
+
+    def test_retired_root_cannot_reenter_positive_cast_coverage(self):
+        self.result["family_native_casts"].append("sans_gaster_colossus")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
             client.verify(self.evidence, "abc123")
 
     def test_rendered_eye_continuity_contract_is_required(self):
@@ -1167,13 +1184,13 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "hash|SHA|bytes|PNG|changed"):
             client.verify(self.evidence, "abc123")
 
-    def test_colossus_menu_cannot_reuse_one_frame_for_different_tabs(self):
-        source = "probe_sans_gaster_colossus_menu_roster"
-        target = "probe_sans_gaster_colossus_menu_orders"
+    def test_retired_controls_cannot_reuse_one_frame_for_different_pages(self):
+        source = "probe_sans_gaster_colossus_retired_loadout"
+        target = "probe_sans_gaster_colossus_retired_refinements"
         (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
         self.result["screenshots"][target]["sha256"] = self.result["screenshots"][source]["sha256"]
         self.save()
-        with self.assertRaisesRegex(ValueError, "Colossus menu"):
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
             client.verify(self.evidence, "abc123")
     def test_native_tablet_palette_is_scoped_and_main_tabs_are_distinct(self):
         good = deepcopy(self.result)

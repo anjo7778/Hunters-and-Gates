@@ -36,6 +36,7 @@ public final class FamilyKitGameTests {
     public interface ManagedFixture extends AutoCloseable {
         HunterEntity hunter();LivingEntity target();void reset();void beforeCast(PowerCatalog.Ability ability);void verifyPayment(PowerCatalog.Ability ability);void close();
     }
+    private static final Map<String,String> PLAYER_RETIRED_DENIED=new LinkedHashMap<>();
     private static final Map<String,Set<String>> PLAYERS=new LinkedHashMap<>(),NPCS=new LinkedHashMap<>();
     private static final Map<LivingEntity,Float> DAMAGE=new WeakHashMap<>();
     private static final Set<String> NPC_AUTHORITY_DENIED=new LinkedHashSet<>();
@@ -137,6 +138,17 @@ public final class FamilyKitGameTests {
             try{
                 if(preparedField!=index)reset();else{actor.setHealth(Math.max(1,actor.getMaxHealth()*.5f));target.setHealth(target.getMaxHealth());}
                 var ability=kit.get(index);
+                if(com.huntersandgates.families.sans.SansSummonRetirement.retired(ability.id())){
+                    h.assertTrue(!npc,"The retired player summon is not an NPC starter technique");
+                    NativeHunterAccess.learn(fixture.player,ability.name());
+                    double mana=HunterMana.current(actor);var before=fixture.player.getData(PowerProfiles.PROGRESSION).copy();var at=actor.position();float health=actor.getHealth(),targetHealth=target.getHealth();
+                    var commits=new ArrayList<NativeCastCommits.Receipt>();
+                    try(var watch=NativeCastCommits.observe(fixture.player,20,commits::add).orElseThrow()){HunterAbilityRegistry.cast(fixture.player,ability.name());}
+                    h.assertTrue(!PowerEvolution.canUse(actor,ability)&&commits.isEmpty()&&!AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id()),"The readable retired summon must refuse its transformed native cast without a payment receipt or cooldown");
+                    h.assertTrue(HunterMana.current(actor)==mana&&actor.getHealth()==health&&target.getHealth()==targetHealth&&actor.position().equals(at)&&PowerCombat.activeConstructs(actor)==0
+                            &&before.equals(fixture.player.getData(PowerProfiles.PROGRESSION)),"The retired summon creates no gameplay, progression or resource effect");
+                    PLAYER_RETIRED_DENIED.put(ability.id(),"retired player Colossus compatibility identity");run(index+1);return;
+                }
                 if(cleanupIndex!=index){cleanupAbility();cleanupIndex=index;abilityCleanup=com.huntersandgates.test.extensions.FamilyGameTestProbes.cleanupScope(context(ability));}
                 boolean warmTransfer=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer"));
                 boolean arsenalRecall=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall"));
@@ -378,7 +390,7 @@ public final class FamilyKitGameTests {
         }
     }
     private static void writeEvidence(){
-        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);result.put("player_native_qualification_denied",PLAYER_NATIVE_QUALIFICATION_DENIED);Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
+        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);result.put("player_native_qualification_denied",PLAYER_NATIVE_QUALIFICATION_DENIED);result.put("player_retired_denied",PLAYER_RETIRED_DENIED);Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
         catch(java.io.IOException e){throw new IllegalStateException("Cannot write family gameplay evidence",e);}
     }
 }

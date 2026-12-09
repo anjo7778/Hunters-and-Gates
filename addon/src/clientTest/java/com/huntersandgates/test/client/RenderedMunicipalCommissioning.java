@@ -6,6 +6,8 @@ import com.huntersandgates.city.ui.CityTerminalAccess;
 import com.huntersandgates.citylife.*;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.TransportService;
+import com.huntersandgates.transport.service.TransportState;
+import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.lang.reflect.Field;
 import java.util.*;
@@ -16,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -43,7 +46,7 @@ final class RenderedMunicipalCommissioning {
     private final Map<String,Object> witnesses=new LinkedHashMap<>(),services=new LinkedHashMap<>();
     private final List<Map<String,Object>> observations=new ArrayList<>(),ready=new ArrayList<>();
     private Map<String,Object> entry=Map.of(),latest=Map.of();
-    private Map<String,Object> followDiagnostic=Map.of(),supplyDiagnostic=Map.of();
+    private Map<String,Object> followDiagnostic=Map.of(),supplyDiagnostic=Map.of(),currentOperatorTrips=Map.of();
     private volatile Map<String,Object> published=Map.of();
     private UUID followed;
     private long lastTick=Long.MIN_VALUE,lastSupplyTick=Long.MIN_VALUE,totalObservations,observerMoves,observerAnchorRequests,observerMeterRequests;
@@ -263,15 +266,22 @@ final class RenderedMunicipalCommissioning {
         }
         require(jobs.size()<=1&&repairs.size()<=32,"Municipal observation exceeded original bounded job owners");
         var workers=new ArrayList<Map<String,Object>>();
+        var trips=new LinkedHashMap<String,Object>();
+        var transport=TransportService.state(player.server);
         for(var id:operators){var worker=state.civilian(id);if(worker==null)continue;var body=CityLifeService.transitBody(level,id);
             var row=new LinkedHashMap<String,Object>();row.put("id",id.toString());row.put("home",worker.home());row.put("employer",worker.workplace());
             row.put("routine",worker.routine().name());row.put("location",worker.location());row.put("destination",worker.destination());
             row.put("trip",worker.trip()==null?"":worker.trip().toString());row.put("health",worker.health());row.put("gold",worker.gold());
             row.put("last_routine_slot",clock(worker,"lastRoutineSlot"));row.put("last_paid_cycle",clock(worker,"lastPaidCycle"));
+            trips.put(id.toString(),tripObservation(transport,worker.trip()==null||transport==null?null:transport.trip(worker.trip())));
             row.put("body",body==null?Map.of():Map.of("uuid",body.getUUID().toString(),"entity_id",body.getId(),"position",vector(body.position()),"alive",body.isAlive()));
             workers.add(Map.copyOf(row));
             if(!entry.isEmpty()&&body!=null&&body.isAlive()&&body.getUUID().equals(id))walks.computeIfAbsent(id,ignored->new Walk()).observe(tick,body.getId(),body.position());
         }
+        // Full ticket/route diagnostics describe the current original owners once.
+        // Historical custody witnesses retain their existing trip UUID and body
+        // evidence without repeating these passive details in every snapshot.
+        currentOperatorTrips=Map.of("game_tick",tick,"trips",Map.copyOf(trips));
         var banks=new ArrayList<Map<String,Object>>();for(int bank=0;bank<MunicipalPowerFixtures.FEEDS;bank++){
             var row=new LinkedHashMap<>(inventory(level,MunicipalPlantFixtures.furnace(source,bank)));row.put("bank",bank);banks.add(Map.copyOf(row));}
         var clean=new ArrayList<Integer>();var waste=new ArrayList<Integer>();int amount=0;
@@ -361,14 +371,49 @@ final class RenderedMunicipalCommissioning {
         for(var raw:MunicipalPlantCustody.write(state)){JsonObject job=raw.getAsJsonObject();if(job.get("facility").getAsString().equals(source.id()))wanted.add(UUID.fromString(job.get("worker").getAsString()));}
         for(var job:state.repairs())if(job.facility().equals(source.id())&&job.repairWorker()!=null)wanted.add(job.repairWorker());
         wanted.retainAll(operators);if(followed==null||!wanted.contains(followed))followed=wanted.stream().findFirst().orElseGet(()->operators.stream().findFirst().orElse(null));
-        var worker=followed==null?null:state.civilian(followed);Vec3 anchor=Vec3.atBottomCenterOf(supplier.entrance());
-        if(worker!=null){var body=CityLifeService.transitBody(player.serverLevel(),worker.id());
-            if(body!=null)anchor=body.position();
-            else if(worker.trip()!=null)anchor=TransportService.currentRoadPosition(player.server,worker.trip()).orElse(anchor);
-            else anchor=plan.facility(worker.location()).map(f->Vec3.atBottomCenterOf(f.entrance())).orElse(anchor);}
-        if(!player.isSpectator()&&player.distanceToSqr(anchor)<20*20)return;
-        var level=player.serverLevel();var center=BlockPos.containing(anchor);
-        boolean anchorLoaded=level.hasChunkAt(center);var point=standing(level,anchor);
+        var level=player.serverLevel();var transport=TransportService.state(player.server);
+        var worker=followed==null?null:state.civilian(followed);
+        var ticket=worker==null||worker.trip()==null||transport==null?null:transport.trip(worker.trip());
+        var body=worker==null?null:CityLifeService.transitBody(level,worker.id());
+        var vehicle=liveRoadVehicle(level,transport,worker,ticket);
+        Vec3 estimated=worker==null||worker.trip()==null?null:TransportService.currentRoadPosition(player.server,worker.trip()).orElse(null);
+        Vec3 anchor=Vec3.atBottomCenterOf(supplier.entrance());String anchorKind="supplier_fallback";
+        if(body!=null){anchor=body.position();anchorKind="original_body";}
+        else if(vehicle!=null){
+            // A materialized road ticket retains its last offscreen elapsed
+            // estimate while its original native car owns the actual pose.
+            // Follow that already loaded owner; never move or create the car.
+            anchor=vehicle.position();anchorKind="original_live_vehicle";
+        }else if(worker!=null&&worker.trip()!=null){if(estimated!=null){anchor=estimated;anchorKind="ticket_road_estimate";}}
+        else if(worker!=null){var location=plan.facility(worker.location()).orElse(null);
+            if(location!=null){anchor=Vec3.atBottomCenterOf(location.entrance());anchorKind="original_location";}}
+        var center=BlockPos.containing(anchor);boolean anchorLoaded=level.hasChunkAt(center);
+        var diagnostic=new LinkedHashMap<String,Object>();
+        diagnostic.put("game_tick",level.getGameTime());diagnostic.put("worker",followed==null?"":followed.toString());
+        diagnostic.put("trip",worker==null||worker.trip()==null?"":worker.trip().toString());
+        diagnostic.put("anchor",vector(anchor));diagnostic.put("anchor_kind",anchorKind);
+        diagnostic.put("anchor_loaded_before",anchorLoaded);diagnostic.put("anchor_loading",loading(level,center));
+        diagnostic.put("ticket_road_estimate",estimated==null?List.of():vector(estimated));
+        diagnostic.put("observer_before",vector(player.position()));diagnostic.put("city_density",state.density());
+        diagnostic.put("managed_view_count",managedViewCount(player));
+        diagnostic.put("traffic_density",transport==null?-1:transport.options().trafficDensity());
+        diagnostic.put("transport_clock",TransportService.clock(player.server));
+        diagnostic.put("ticket",tripObservation(transport,ticket));diagnostic.put("vehicle",vehicleObservation(level,transport,ticket,vehicle));
+        diagnostic.put("body",entityObservation(level,body));
+        var visible=worker==null?null:level.getEntity(worker.id());
+        diagnostic.put("other_visible_uuid_entity",visible==body?Map.of():entityObservation(level,visible));
+        diagnostic.put("body_uuid_known",worker!=null&&((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level)
+                .hg$entitySections().isLoaded(worker.id()));
+        var saved=worker==null?null:worker.position();
+        diagnostic.put("saved_body_loading",saved==null?Map.of():loading(level,new BlockPos(saved.x(),saved.y(),saved.z())));
+        var home=worker==null?null:plan.facility(worker.home()).orElse(null);
+        diagnostic.put("home_loading",home==null?Map.of():loading(level,home.entrance()));
+        diagnostic.put("supplier_loading",loading(level,supplier.entrance()));
+        diagnostic.put("requested_chunks",List.of());diagnostic.put("standing",List.of());
+        diagnostic.put("standing_search_performed",false);diagnostic.put("loaded_standing_found",false);
+        boolean near=!player.isSpectator()&&player.distanceToSqr(anchor)<20*20;diagnostic.put("within_follow_radius",near);
+        if(near){followDiagnostic=Map.copyOf(diagnostic);publish();return;}
+        var point=standing(level,anchor);diagnostic.put("standing_search_performed",true);
         var requested=new ArrayList<List<Integer>>();
         if(point==null){
             // Earlier exploration did not retain these chunks. In particular,
@@ -387,11 +432,90 @@ final class RenderedMunicipalCommissioning {
                 point=standing(level,anchor);if(point!=null)break;
             }
         }
-        followDiagnostic=Map.of("worker",followed==null?"":followed.toString(),"trip",worker==null||worker.trip()==null?"":worker.trip().toString(),"anchor",vector(anchor),
-                "anchor_loaded_before",anchorLoaded,"requested_chunks",List.copyOf(requested),"loaded_standing_found",point!=null,"standing",point==null?List.of():vector(point));
+        diagnostic.put("requested_chunks",List.copyOf(requested));diagnostic.put("loaded_standing_found",point!=null);
+        diagnostic.put("standing",point==null?List.of():vector(point));followDiagnostic=Map.copyOf(diagnostic);
         if(point==null){publish();throw new IllegalStateException("No loaded existing ground near the original municipal worker/trip; retained exact observer-anchor diagnostic");}
         require(active.getAsBoolean(),"Municipal observer relocation outlived its original deadline");
         player.setGameMode(GameType.SURVIVAL);player.teleportTo(player.serverLevel(),point.x,point.y,point.z,player.getYRot(),0);observerMoves++;
+        publish();
+    }
+
+    /** Bounded diagnostics only; no native admission, path request or ticket mutation. */
+    private static Map<String,Object> tripObservation(TransportState transport,TransportState.Trip ticket){
+        if(transport==null||ticket==null)return Map.of();
+        var row=new LinkedHashMap<String,Object>();row.put("id",ticket.id().toString());
+        row.put("actor",ticket.actor().id().toString());row.put("actor_kind",ticket.actor().kind().name());
+        row.put("status",ticket.status().name());row.put("purpose",ticket.purpose().name());
+        row.put("origin",ticket.origin());row.put("destination",ticket.destination());row.put("leg",ticket.leg());
+        row.put("current_route",ticket.currentRoute());row.put("elapsed",ticket.elapsed());
+        row.put("departure_cycle",ticket.departureCycle());row.put("last_cycle",ticket.lastCycle());
+        row.put("paid",ticket.paid());row.put("refundable",ticket.refundable());row.put("materialized",ticket.materialized());
+        row.put("vehicle",ticket.vehicle()==null?"":ticket.vehicle().toString());
+        var route=transport.route(ticket.currentRoute());
+        row.put("route",route==null?Map.of():Map.of("mode",route.mode().name(),"status",route.status().name(),
+                "origin",route.origin(),"destination",route.destination(),"distance",route.distance(),"duration",route.duration()));
+        return Map.copyOf(row);
+    }
+    private static Entity liveRoadVehicle(ServerLevel level,TransportState transport,CityLifeState.Civilian worker,TransportState.Trip ticket){
+        if(transport==null||worker==null||ticket==null||ticket.terminal()||!ticket.materialized()
+                ||!ticket.id().equals(worker.trip())||ticket.actor().kind()!=TransportState.ActorKind.CIVILIAN
+                ||!ticket.actor().id().equals(worker.id()))return null;
+        var registration=transport.vehicle(ticket.vehicle());
+        if(registration==null||registration.status()!=TransportState.VehicleStatus.TRAVELLING)return null;
+        var raw=level.getEntity(registration.entityId());
+        if(!(raw instanceof io.github.foundationgames.automobility.entity.AutomobileEntity)||!raw.isAlive()||raw.isRemoved()
+                ||raw.level()!=level||!raw.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                ||!registration.id().equals(raw.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                ||!raw.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG))return null;
+        var primary=transport.trip(raw.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG));
+        if(primary==null||primary.terminal()||!primary.materialized()||!registration.id().equals(primary.vehicle())
+                ||registration.trip()!=null&&!registration.trip().equals(primary.id())
+                ||!TransportState.sharedRoad(registration)&&!ticket.id().equals(primary.id()))return null;
+        return raw;
+    }
+    private static Map<String,Object> vehicleObservation(ServerLevel level,TransportState transport,TransportState.Trip ticket,Entity authorized){
+        var registration=transport==null||ticket==null||ticket.vehicle()==null?null:transport.vehicle(ticket.vehicle());
+        if(registration==null)return Map.of();
+        var row=new LinkedHashMap<String,Object>();row.put("id",registration.id().toString());
+        row.put("entity_uuid",registration.entityId().toString());row.put("status",registration.status().name());
+        row.put("model",registration.model());row.put("trip",registration.trip()==null?"":registration.trip().toString());
+        row.put("authorized_anchor",authorized!=null);
+        row.put("entity_uuid_known",((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level)
+                .hg$entitySections().isLoaded(registration.entityId()));
+        var entity=level.getEntity(registration.entityId());row.put("native",entityObservation(level,entity));
+        if(entity!=null){var tags=entity.getPersistentData();
+            row.put("tag_vehicle",tags.hasUUID(AutomobilityAdapter.VEHICLE_TAG)?tags.getUUID(AutomobilityAdapter.VEHICLE_TAG).toString():"");
+            row.put("tag_trip",tags.hasUUID(AutomobilityAdapter.TRIP_TAG)?tags.getUUID(AutomobilityAdapter.TRIP_TAG).toString():"");
+            row.put("native_progress",tags.getDouble("huntersgates_progress"));row.put("native_stuck",tags.getInt("huntersgates_stuck"));
+            row.put("board_until",tags.getLong("huntersgates_board_until"));}
+        return Map.copyOf(row);
+    }
+    private static Map<String,Object> entityObservation(ServerLevel level,Entity entity){
+        if(entity==null)return Map.of();
+        var row=new LinkedHashMap<String,Object>();row.put("uuid",entity.getUUID().toString());row.put("entity_id",entity.getId());
+        row.put("type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());row.put("alive",entity.isAlive());
+        row.put("removed",entity.isRemoved());row.put("position",vector(entity.position()));row.put("loading",loading(level,entity.blockPosition()));
+        row.put("passenger",entity.isPassenger());row.put("vehicle",entity.getVehicle()==null?"":entity.getVehicle().getUUID().toString());
+        row.put("passenger_count",entity.getPassengers().size());
+        row.put("passengers",entity.getPassengers().stream().limit(16).map(e->e.getUUID().toString()).toList());
+        if(entity instanceof net.minecraft.world.entity.Mob mob){var path=mob.getNavigation().getPath();
+            row.put("navigation_done",mob.getNavigation().isDone());
+            row.put("path",path==null?Map.of():Map.of("target",block(path.getTarget()),"can_reach",path.canReach(),
+                    "done",path.isDone(),"nodes",path.getNodeCount(),"next_node",path.getNextNodeIndex(),
+                    "end",path.getEndNode()==null?List.of():block(path.getEndNode().asBlockPos())));}
+        return Map.copyOf(row);
+    }
+    private static Map<String,Object> loading(ServerLevel level,BlockPos position){
+        boolean loaded=level.hasChunkAt(position);
+        return Map.of("position",block(position),"chunk_loaded",loaded,
+                "entities_loaded",level.areEntitiesLoaded(new ChunkPos(position).toLong()),"entity_ticking",loaded&&level.isPositionEntityTicking(position));
+    }
+    private static List<Integer> block(BlockPos position){return List.of(position.getX(),position.getY(),position.getZ());}
+    private static int managedViewCount(ServerPlayer player){
+        try{Field field=CityLifeService.class.getDeclaredField("MATERIALIZED");field.setAccessible(true);
+            var servers=(Map<?,?>)field.get(null);var views=servers.get(player.server);
+            return views instanceof Set<?> set?set.size():0;
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Cannot observe original civilian view budget",failure);}
     }
     private static Vec3 standing(ServerLevel level,Vec3 anchor){
         var center=BlockPos.containing(anchor);
@@ -417,6 +541,7 @@ final class RenderedMunicipalCommissioning {
         result.put("maximum_clean_observed",maximumClean);result.put("observer_relocations",observerMoves);
         result.put("observer_anchor_requests",observerAnchorRequests);
         result.put("observer_follow",followDiagnostic);
+        result.put("current_operator_trips",currentOperatorTrips);
         result.put("observer_meter_requests",observerMeterRequests);result.put("observer_supply",supplyDiagnostic);
         var schedule=new LinkedHashMap<String,Object>();schedule.put("policy","native_society_refill_eligibility_v2");schedule.put("native_cycle_ticks",SOCIETY_CYCLE_TICKS);
         schedule.put("stall_timeout_millis",240_000);schedule.put("entry_tick",refillEntry);schedule.put("deadline_tick",refillDeadline);

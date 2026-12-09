@@ -88,3 +88,12 @@ class FamilyClientProbeTests(unittest.TestCase):
             changed=deepcopy(valid);mutate(changed)
             with self.subTest(changed=changed),self.assertRaises(ValueError):verify_qualification_fixtures(catalog,changed)
         verify_qualification_fixtures({'abilities':[{'id':'bone_barrage'}]}, {})
+
+
+    def test_retirement_keeps_every_other_registered_sans_root_in_positive_or_native_denial_coverage(self):
+        from verify_client_smoke import CATALOG, GALLERY, LEGACY, RETIRED_ABILITIES
+        sans = {ability['id'] for ability in CATALOG['abilities'] if ability['family'] == 'sans'}
+        active = {key for key, ability in GALLERY.items() if ability['family'] == 'sans'}
+        self.assertEqual(RETIRED_ABILITIES, {'sans_gaster_colossus'})
+        self.assertEqual(active | (LEGACY & sans) | RETIRED_ABILITIES, sans)
+        self.assertEqual(len(sans - RETIRED_ABILITIES), len(sans) - 1)

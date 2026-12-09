@@ -72,6 +72,7 @@ public final class SansEyeClientProbe {
     private Draw building,lastDraw;
     private Layer pass;
     private Window window;
+    private ModeWindow waitingMode;
     private ServerPlayer savedPlayer;
     private ClientLevel savedWorld;
     private ClientPacketListener savedConnection;
@@ -81,9 +82,11 @@ public final class SansEyeClientProbe {
     private volatile String savedSettings="",rejoinedSettings="";
     private final Set<String> captured=new HashSet<>();
     private final Map<String,Map<String,Object>> readiness=new LinkedHashMap<>();
+    private final Map<String,Map<String,Object>> modeSynchronization=new LinkedHashMap<>();
 
     private record Wire(SansEyeStateNetwork.State state,long sequence,int epoch,long tick){}
     private record Layer(long frame,String renderer,AbstractClientPlayer player){}
+    private record ModeWindow(String reason,boolean visible,boolean hasCast){}
     private static final class Draw {
         long frame,tick;String renderer="",player="",side="none",kind="NONE";
         int layerCalls,quads,sourceId,coreArgb;boolean steady;double opacity;
@@ -200,6 +203,13 @@ public final class SansEyeClientProbe {
                 draw.coreArgb=0;draw.center=List.of();draw.head=new float[0];}
             self.lastDraw=draw;
         }
+        if(self.waitingMode!=null){
+            // A decoded mode packet is not yet a submitted player-layer frame.
+            // Start once, within the existing capture deadline, on the first
+            // actual matching draw. Every subsequent frame remains mandatory.
+            if(!self.modeSynchronized(self.waitingMode))return;
+            self.window=new Window(self.waitingMode.reason());self.waitingMode=null;
+        }
         if(self.window!=null&&(!self.pulseWindow||self.window.samples>0
                 ||draw!=null&&draw.frame==frame&&draw.quads>0&&!draw.cast.isEmpty())){
             self.window.observe(frame,draw);
@@ -257,7 +267,7 @@ public final class SansEyeClientProbe {
         host.await("Epic Fight Eye layer is selected",()->!EpicFightCapabilities.getEntityPatch(mc.player,
                 yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.class).isVanillaMode());
         select(host,SansEyeSettings.Mode.ALWAYS_ON,SansEyeSettings.Side.LEFT,true);
-        beginWindow(host,"continuous steady native Eye overlap");
+        beginModeWindow(host,"continuous steady native Eye overlap",true,false);
         arm(host,"always_on_before",true,false,()->true);host.awaitCapture(PREFIX+"always_on_before");
         prepareCast(host);
         arm(host,"always_on_start",true,true,()->age()<=3);
@@ -272,7 +282,7 @@ public final class SansEyeClientProbe {
         select(host,SansEyeSettings.Mode.ALWAYS_ON,SansEyeSettings.Side.RIGHT,true);
         capture(host,"always_on_right",true,false,()->true);
         select(host,SansEyeSettings.Mode.OFF,SansEyeSettings.Side.RIGHT,true);
-        prepareCast(host);beginWindow(host,"disabled Eye during a real native cast");
+        prepareCast(host);beginModeWindow(host,"disabled Eye during a real native cast",false,true);
         arm(host,"off_active",false,true,()->true);input(host);host.awaitCapture(PREFIX+"off_active");
         host.await("disabled Eye native source expires",()->cast().isEmpty());finishCast(host);
         restoreSettings(host);
@@ -308,10 +318,15 @@ public final class SansEyeClientProbe {
                 &&state.steady()==expected.mode().steady(nativeCombat,mastery.equals("TRANSCENDENT"));
     }
     private void beginWindow(Host host,String reason){host.action("begin rendered Eye window "+reason,()->{
-        window=new Window(reason);pulseWindow=reason.equals("cast-only native pulse");
+        waitingMode=null;window=new Window(reason);pulseWindow=reason.equals("cast-only native pulse");
     });}
+    private void beginModeWindow(Host host,String reason,boolean visible,boolean hasCast){
+        host.action("begin rendered Eye window "+reason,()->{
+            window=null;pulseWindow=false;waitingMode=new ModeWindow(reason,visible,hasCast);
+        });
+    }
     private void capture(Host host,String name,boolean visible,boolean hasCast,BooleanSupplier condition){
-        beginWindow(host,name);arm(host,name,visible,hasCast,condition);host.awaitCapture(PREFIX+name);
+        beginModeWindow(host,name,visible,hasCast);arm(host,name,visible,hasCast,condition);host.awaitCapture(PREFIX+name);
     }
     private void arm(Host host,String name,boolean visible,boolean hasCast,BooleanSupplier condition){
         host.armFrameCapture(PREFIX+name,SOURCE,()->ready(name,visible,hasCast)&&condition.getAsBoolean(),()->{
@@ -320,18 +335,42 @@ public final class SansEyeClientProbe {
     }
     private boolean ready(String name,boolean visible,boolean hasCast){
         observeReadiness(name,visible,hasCast);
+        if(!renderReady(visible,hasCast)||window==null||window.last!=lastDraw.frame||window.samples<2
+                ||window.layerFrames!=window.samples)return false;
+        return !visible||!wire.state().steady()||window.minimum>=.749999;
+    }
+    /** The same current-frame predicates guard both mode synchronization and
+     * capture. Synchronization cannot reset an already-started continuity window. */
+    private boolean renderReady(boolean visible,boolean hasCast){
         var draw=lastDraw;
-        if(!view||wire==null||window==null||draw==null||draw.frame!=SansCastClient.frame()||window.last!=draw.frame||window.samples<2
-                ||window.layerFrames!=window.samples||draw.layerCalls<1||draw.cast.isEmpty()==hasCast||(draw.quads>0)!=visible)return false;
+        if(!view||wire==null||draw==null||draw.frame!=SansCastClient.frame()
+                ||draw.layerCalls<1||draw.cast.isEmpty()==hasCast||(draw.quads>0)!=visible)return false;
         if(hasCast&&payment.isEmpty())return false;
         if(visible){
             var state=wire.state();
             if(draw.coreArgb>>>24==0||draw.center.size()!=3||draw.head.length!=16||draw.opacity<=0
                     ||!draw.side.equals(state.side().name().toLowerCase(Locale.ROOT))||draw.steady!=state.steady())return false;
-            if(state.steady()&&(draw.opacity<.749999||window.minimum<.749999))return false;
+            if(state.steady()&&draw.opacity<.749999)return false;
             if(hasCast&&(draw.sourceId!=(Integer)draw.cast.get("id")||!draw.kind.equals("BLASTER")))return false;
         }
         return true;
+    }
+    private boolean modeSynchronized(ModeWindow mode){
+        boolean ready=renderReady(mode.visible(),mode.hasCast());
+        var sample=Map.<String,Object>of("frame",SansCastClient.frame(),"ready",ready,
+                "expected_visible",mode.visible(),"expected_cast",mode.hasCast(),"wire",wireData(wire),
+                "draw",lastDraw==null?Map.of():lastDraw.data(),"live_cue",cueData());
+        var previous=modeSynchronization.get(mode.reason());
+        Object first=previous==null?Map.of():previous.get("first_rejected");
+        if(!ready&&first instanceof Map<?,?> gap&&gap.isEmpty())first=sample;
+        if(modeSynchronization.size()<16||previous!=null)
+            modeSynchronization.put(mode.reason(),Map.of("latest",sample,"first_rejected",first));
+        return ready;
+    }
+    private Map<String,Object> cueData(){
+        var cue=com.huntersandgates.client.appearance.ClientEyeCues.current(mc.player);
+        return cue==null?Map.of():Map.of("kind",cue.kind().name(),"age",cue.age(),"lifetime",cue.lifetime(),
+                "source_id",cue.sourceId(),"side",cue.side().name().toLowerCase(Locale.ROOT),"steady",cue.steady(),"argb",cue.argb());
     }
     /** Bounded observations only: none of these diagnostics participates in admission or rendering. */
     private void observeReadiness(String name,boolean visible,boolean hasCast){
@@ -372,13 +411,12 @@ public final class SansEyeClientProbe {
         out.put("view",self.view);out.put("world_epoch",self.epoch);out.put("client_tick",self.mc.level==null?-1:self.mc.level.getGameTime());
         out.put("screen",self.mc.screen==null?"none":self.mc.screen.getClass().getName());out.put("settings",self.appliedSettings);
         out.put("wire",wireData(self.wire));out.put("last_draw",self.lastDraw==null?Map.of():self.lastDraw.data());
+        out.put("mode_synchronization",Map.copyOf(self.modeSynchronization));
         out.put("readiness",Map.copyOf(self.readiness));out.put("window_reason",self.window==null?"none":self.window.reason);
         out.put("window",self.window==null?Map.of():self.window.data());
         out.put("first_window_gaps",self.window==null?Map.of():Map.of("layer",self.window.firstLayerGap,
                 "geometry",self.window.firstGeometryGap,"steady_opacity",self.window.firstOpacityGap));
-        var cue=com.huntersandgates.client.appearance.ClientEyeCues.current(self.mc.player);
-        out.put("live_cue",cue==null?Map.of():Map.of("kind",cue.kind().name(),"age",cue.age(),"lifetime",cue.lifetime(),
-                "source_id",cue.sourceId(),"side",cue.side().name().toLowerCase(Locale.ROOT),"steady",cue.steady(),"argb",cue.argb()));
+        out.put("live_cue",self.cueData());
         return Map.copyOf(out);
     }
     private int age(){return lastDraw==null||lastDraw.cast.isEmpty()?-1:(Integer)lastDraw.cast.get("age");}
@@ -433,8 +471,8 @@ public final class SansEyeClientProbe {
         host.await("restored Eye settings decoded",()->matches(originalSettings,combat));
     }
     private void startView(){originalCamera=mc.options.getCameraType();originalGui=mc.options.hideGui;view=true;
-        mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);mc.options.hideGui=true;mc.gui.getChat().clearMessages(false);building=null;lastDraw=null;window=null;}
-    private void stopView(){view=false;window=null;pass=null;mc.options.setCameraType(originalCamera);mc.options.hideGui=originalGui;}
+        mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);mc.options.hideGui=true;mc.gui.getChat().clearMessages(false);building=null;lastDraw=null;window=null;waitingMode=null;}
+    private void stopView(){view=false;window=null;waitingMode=null;pass=null;mc.options.setCameraType(originalCamera);mc.options.hideGui=originalGui;}
 
     /** Reuses the smoke's actual disconnect/reopen, with no test-only load or packet. */
     public static void beforeSave(Host host){

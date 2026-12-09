@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from family_evidence import catalog_at,verify_gameplay,PLAYER_ONLY_ADDITIONS,NATIVE_QUALIFICATION_DENIALS
+from family_evidence import catalog_at,verify_gameplay,PLAYER_ONLY_ADDITIONS,NATIVE_QUALIFICATION_DENIALS,RETIRED_ABILITIES,RETIRED_REASON
 
 
 class FamilyEvidenceTests(unittest.TestCase):
@@ -12,10 +12,10 @@ class FamilyEvidenceTests(unittest.TestCase):
         self.catalog=catalog_at(Path(__file__).resolve().parents[1])
         families=[f["id"] for f in self.catalog["families"] if f["enabled"]]
         eligible=[f['id'] for f in self.catalog['families'] if f['enabled'] and f.get('authority_eligible',False)]
-        self.evidence={"schema":1,"source_commit":"test","players":{},"npcs":{},"npc_authority_denied":eligible}
+        self.evidence={"schema":1,"source_commit":"test","players":{},"npcs":{},"npc_authority_denied":eligible,"player_retired_denied":{key:RETIRED_REASON for key in RETIRED_ABILITIES}}
         for family in families:
             kit=[a for a in self.catalog["abilities"] if a["family"]==family]
-            self.evidence["players"][family]=[a["id"] for a in kit]
+            self.evidence["players"][family]=[a["id"] for a in kit if a["id"] not in RETIRED_ABILITIES]
             self.evidence["npcs"][family]=[a["id"] for a in kit if a.get("tier","awakening")!="authority" and a["id"] not in PLAYER_ONLY_ADDITIONS]
 
     def test_complete_exact_kit_matrix_is_required(self):
@@ -24,6 +24,22 @@ class FamilyEvidenceTests(unittest.TestCase):
             e=deepcopy(self.evidence);mutation(e)
             with self.assertRaises(ValueError):verify_gameplay(self.catalog,e,"test")
 
+    def test_retired_summon_requires_native_refusal_instead_of_positive_gameplay_or_silent_omission(self):
+        self.assertEqual(RETIRED_ABILITIES, {"sans_gaster_colossus"})
+        for mutate in (
+            lambda e:e.pop("player_retired_denied"),
+            lambda e:e["player_retired_denied"].pop("sans_gaster_colossus"),
+            lambda e:e["player_retired_denied"].update(sans_gaster_colossus="skip"),
+            lambda e:e["player_retired_denied"].update(sans_soul_drain=RETIRED_REASON),
+            lambda e:e["players"]["sans"].append("sans_gaster_colossus"),
+            lambda e:e["players"]["sans"].remove("sans_soul_drain"),
+            lambda e:e["players"]["sans"].remove("sans_causality_lock"),
+            lambda e:e["npcs"]["sans"].append("sans_gaster_colossus"),
+        ):
+            changed=deepcopy(self.evidence);mutate(changed)
+            with self.assertRaises(ValueError):verify_gameplay(self.catalog,changed,"test")
+        self.assertEqual(verify_gameplay(self.catalog,self.evidence,"test")["player_retired_denied"],1)
+
     def test_old_commit_evidence_is_rejected(self):
         with self.assertRaisesRegex(ValueError,"current source"):verify_gameplay(self.catalog,self.evidence,"other")
         with self.assertRaisesRegex(ValueError,"different kit definitions"):verify_gameplay(self.catalog,self.evidence,"test","changed-catalog")
@@ -31,7 +47,7 @@ class FamilyEvidenceTests(unittest.TestCase):
     def test_absent_society_requires_every_current_player_skill_from_its_own_fixture(self):
         evidence=deepcopy(self.evidence)
         evidence.update(npcs={},npc_authority_denied=[])
-        self.assertEqual(verify_gameplay(self.catalog,evidence,"test",with_npcs=False)["player_abilities"],len(self.catalog['abilities']))
+        self.assertEqual(verify_gameplay(self.catalog,evidence,"test",with_npcs=False)["player_abilities"],len(self.catalog['abilities'])-len(RETIRED_ABILITIES))
         for mutation in (lambda e:e['players']['fire'].pop(),lambda e:e['players']['fire'].append(e['players']['fire'][0]),
                          lambda e:e['players'].pop('sans'),lambda e:e.update(npcs={'sans':[]})):
             changed=deepcopy(evidence);mutation(changed)
@@ -82,7 +98,7 @@ class FamilyEvidenceTests(unittest.TestCase):
         evidence['player_native_qualification_denied']=dict(NATIVE_QUALIFICATION_DENIALS)
         result=verify_gameplay(catalog,evidence,'test')
         self.assertEqual(result['player_native_qualification_denied'],4)
-        self.assertEqual(result['player_abilities'],len(catalog['abilities'])-4)
+        self.assertEqual(result['player_abilities'],len(catalog['abilities'])-4-len(RETIRED_ABILITIES))
         for mutate in (
             lambda e:e['player_native_qualification_denied'].update(bone_barrage='native true Authority qualification unavailable'),
             lambda e:e['player_native_qualification_denied'].pop('sans_final_judgment'),

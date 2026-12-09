@@ -1,6 +1,6 @@
 # Functional generated buildings — 2026-12-09 evidence
 
-**All five selected checks are complete: residence restart, bed/resident cleanup, scoped component cases, passenger journeys and natural fresh/reopen.** Corrected-source run 48376251838 passed the full native sequence and all seven independent reader executions. The original cold-start and first warm-workflow failures remain preserved, as do the separate failed broad CI cohorts. This is scoped functional-building acceptance, not whole-city integration acceptance.
+**This index preserves the earlier passing evidence for the five selected checks. Current combined acceptance remains incomplete.** The later post-push PR passenger run and cold-input natural run failed; see the [post-push qualification](../../modern-city-overhaul/FUNCTIONAL_BUILDINGS_POST_PUSH_20261209.md). Corrected-source run 48376251838 passed the warm-input native sequence and all seven independent reader executions. Those original results and all failed archives retain their actual sources and statuses.
 
 ## Source and scope
 
@@ -66,7 +66,7 @@ All **seven focused reader test cases passed**. A separately labeled diagnostic 
 
 The new 3,918-file software aggregate is `1782317a7768e9b3490ebd7b3e9ca0203f8390079f2a8204b85c4b46bfd272f3`. Only the reader and test differ; **3,916 other software inputs are unchanged**, including all game code and native observers. The workflow differs only in the expected software digest and now has SHA-256 `cbb8ad5ddf04cf9a4e06d041e10374948620b32e43be4fdb9955cd9a59b43b1a`. Its embedded helpers, original cache pins, runtime commands, resources and clocks remain unchanged.
 
-The publication snapshot recorded replacement [run 48376251838](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48376251838), attempt 1 on exact `e5edef15`, as **queued at 18:42:49 UTC on 2026-12-09**. That historical snapshot is superseded by the completed outcome below. PR326 remains draft at `87f78ac`; the correction is published on the isolated proof branch.
+The publication snapshot recorded replacement [run 48376251838](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48376251838), attempt 1 on exact `e5edef15`, as **queued at 18:42:49 UTC on 2026-12-09**. That historical snapshot is superseded by the completed outcome below. At that publication snapshot, PR326 was draft at `87f78ac`; the correction was published on the isolated proof branch. See the later post-push qualification for current readiness.
 
 ## Completed native acceptance — 2026-12-09
 

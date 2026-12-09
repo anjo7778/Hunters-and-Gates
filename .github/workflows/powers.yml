@@ -61,8 +61,8 @@ permissions:
 
 concurrency:
   group: hunter-powers-${{ github.ref }}
-  # Retain the original complete travel run while PR52's corrected successor waits.
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') && github.head_ref != 'feature/phase4-final-acceptance' }}
+  # Preserve original Phase 4 and functional-building travel evidence while a successor waits.
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') && github.head_ref != 'feature/phase4-final-acceptance' && github.ref != 'refs/heads/feature/functional-generated-buildings-passenger-desks-20261208' && github.head_ref != 'feature/functional-generated-buildings-passenger-desks-20261208' }}
 
 jobs:
   native-staff:

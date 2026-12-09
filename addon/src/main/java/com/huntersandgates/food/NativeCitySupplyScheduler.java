@@ -83,6 +83,52 @@ final class NativeCitySupplyScheduler {
         }catch(RuntimeException unavailable){com.mojang.logging.LogUtils.getLogger().info("HG_CITY_DISPATCH_OBSERVATION read_failure={}",unavailable.getClass().getSimpleName());}
         return hold;
     }
+    /** One immutable visit snapshot. Native enrollment, current deficits,
+     * ordinary balances and commissioned local endpoints authorize priority;
+     * no order, cargo, clock, reserve or account is changed here. */
+    static com.huntersandgates.food.economy.FoodDemandPriority fundedDemand(MinecraftServer server,FoodSavedData saved){
+        var food=saved.economy();var wanted=new java.util.LinkedHashMap<String,com.huntersandgates.food.economy.FoodDemandPriority.Need>();
+        if(!enabled(saved)||!saved.healthy()||!saved.settings().enabled())return new com.huntersandgates.food.economy.FoodDemandPriority(food,java.util.List.of());
+        var city=SocietyServices.publishedCityState(server).orElse(null);
+        if(city==null)return new com.huntersandgates.food.economy.FoodDemandPriority(food,java.util.List.of());
+        var level=server.overworld();var producers=new java.util.HashMap<String,Set<String>>();
+        for(var store:city.businesses()){
+            String supplier=store.finiteFoodSupplier();if(supplier==null)continue;
+            var route=localRoute(level,saved,city,store.facility(),supplier);
+            if(route==null||!route.operational(level,saved,city))continue;
+            var source=food.business(supplier);
+            if(source==null||source.kind()!=FoodEconomy.BusinessKind.WAREHOUSE&&source.kind()!=FoodEconomy.BusinessKind.AGRICULTURAL_CENTER)continue;
+            var members=producers.computeIfAbsent(supplier,ignored->{
+                for(var district:saved.districts)if(district.commissioned&&district.dimension.equals(source.position().dimension())
+                        &&district.plan().sites().stream().anyMatch(site->site.id().equals(supplier)))
+                    return district.plan().sites().stream().filter(site->food.business(site.id())!=null)
+                            .map(FoodDistrictPlan.Site::id).collect(java.util.stream.Collectors.toUnmodifiableSet());
+                return Set.of();
+            });
+            if(members.isEmpty())continue;
+            var pending=food.pendingCitySupply(store.facility());
+            for(var entry:city.foodSupplyDemand(store.facility()).entrySet()){
+                String commodity=entry.getKey().item();var item=food.food(commodity);
+                if(item==null||!food.itemAvailable(commodity)||pending!=null&&pending.commodity().equals(commodity))continue;
+                int quantity=(int)Math.min(entry.getValue(),store.cash()/item.wholesalePrice());
+                if(quantity<1||food.fundedIncomingNeed(supplier,commodity,quantity)<1)continue;
+                String key=supplier+"/"+commodity;
+                var prior=wanted.get(key);
+                if(prior==null||quantity>prior.quantity())wanted.put(key,new com.huntersandgates.food.economy.FoodDemandPriority.Need(supplier,members,commodity,quantity));
+                if(wanted.size()>=4096)break;
+            }
+            if(wanted.size()>=4096)break;
+        }
+        return new com.huntersandgates.food.economy.FoodDemandPriority(food,java.util.List.copyOf(wanted.values()));
+    }
+    static boolean yieldProcurement(MinecraftServer server,com.huntersandgates.food.economy.FoodDemandPriority demand,
+                                    FoodEconomy.WorkerView worker,String destination,String commodity){
+        return DISPATCH.computeIfAbsent(server,ignored->new FoodDispatchSchedule()).yieldInternal(worker.id(),true)
+                &&demand.yieldUnrelated(worker,destination,commodity);
+    }
+    static void procurementDispatched(MinecraftServer server,java.util.UUID driver){
+        DISPATCH.computeIfAbsent(server,ignored->new FoodDispatchSchedule()).cityDispatched(driver);
+    }
     static void internalDispatched(MinecraftServer server,java.util.UUID driver){
         DISPATCH.computeIfAbsent(server,ignored->new FoodDispatchSchedule()).internalDispatched(driver);
     }

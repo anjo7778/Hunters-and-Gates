@@ -298,6 +298,20 @@ public final class FoodRuntime {
         private final MinecraftServer server;private final FoodSavedData saved;
         private final Map<String,Boolean> work=new HashMap<>();
         private final Map<UUID,Boolean> dispatch=new HashMap<>();
+        private com.huntersandgates.food.economy.FoodDemandPriority fundedDemand;
+        private com.huntersandgates.food.economy.FoodDemandPriority fundedDemand(){
+            if(fundedDemand==null)fundedDemand=ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled(saved)
+                    ?NativeCitySupplyScheduler.fundedDemand(server,saved)
+                    :new com.huntersandgates.food.economy.FoodDemandPriority(saved.economy,java.util.List.of());
+            return fundedDemand;
+        }
+        @Override public int productionPriority(FoodEconomy.BusinessView business,FoodCatalog.Recipe recipe){return fundedDemand().production(business,recipe);}
+        @Override public int deliveryPriority(FoodEconomy.BusinessView business,String commodity){return fundedDemand().incoming(business.id(),commodity);}
+        @Override public boolean deliveryDispatchAllowed(FoodEconomy.WorkerView worker,String destination,String commodity){
+            if(!deliveryDispatchAllowed(worker))return false;
+            return !ModList.get().isLoaded("hunter_society")||!NativeCitySupplyScheduler.enabled(saved)
+                    ||!NativeCitySupplyScheduler.yieldProcurement(server,fundedDemand(),worker,destination,commodity);
+        }
         public NativeGate(MinecraftServer server,FoodSavedData saved){this.server=server;this.saved=saved;}
         public boolean workAllowed(FoodEconomy.BusinessView business){return work.computeIfAbsent(business.id(),ignored->work(business));}
         private boolean work(FoodEconomy.BusinessView business){
@@ -326,8 +340,11 @@ public final class FoodRuntime {
             return dispatch.computeIfAbsent(worker.id(),ignored->!NativeCitySupplyScheduler.yieldInternal(server,saved,worker));
         }
         @Override public void deliveryDispatched(FoodEconomy.ShipmentView shipment){
-            if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled(saved))
-                NativeCitySupplyScheduler.internalDispatched(server,shipment.courier());
+            if(ModList.get().isLoaded("hunter_society")&&NativeCitySupplyScheduler.enabled(saved)){
+                if(fundedDemand().selected(shipment.fromBusiness(),shipment.toBusiness(),shipment.commodity()))
+                    NativeCitySupplyScheduler.procurementDispatched(server,shipment.courier());
+                else NativeCitySupplyScheduler.internalDispatched(server,shipment.courier());
+            }
         }
         public boolean deliveryArrived(FoodEconomy.ShipmentView shipment){
             var level=level(server,shipment.source().dimension());var destination=site(saved,shipment.toBusiness());

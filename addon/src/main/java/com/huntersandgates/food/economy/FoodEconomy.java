@@ -92,6 +92,12 @@ public final class FoodEconomy {
         /** A second native dispatcher may need the same returning worker.
          * Denial precedes every reservation, debit and sequence allocation. */
         default boolean deliveryDispatchAllowed(WorkerView worker) { return true; }
+        /** Read-only priorities supplied by an authenticated consumer. They
+         * do not grant stock, funding, workers, recipe inputs or arrival. */
+        default int productionPriority(BusinessView business,FoodCatalog.Recipe recipe){return 0;}
+        default int deliveryPriority(BusinessView destination,String commodity){return 0;}
+        default boolean deliveryDispatchAllowed(WorkerView worker,String destination,String commodity){return deliveryDispatchAllowed(worker);}
+
         default void deliveryDispatched(ShipmentView shipment) {}
         // An ordinary or unloaded gate can never grant an external city arrival.
         // The combined native owner must authenticate both exact endpoints.
@@ -589,8 +595,19 @@ public final class FoodEconomy {
     private void startWork(Business b,WorkGate gate){
         if(b.jobs.size()>=2)return;
         List<FoodCatalog.Recipe> choices=recipes.values().stream().filter(r->r.businesses().contains(b.kind)).toList();
+        var businessView=view(b);List<FoodCatalog.Recipe> preferred=null;Map<String,Integer> originalIndices=null;
+        if(choices.stream().anyMatch(r->gate.productionPriority(businessView,r)>0)){
+            preferred=new ArrayList<>();originalIndices=new LinkedHashMap<>();
+            for(int i=0;i<choices.size();i++){
+                preferred.add(choices.get(Math.floorMod((long)b.recipeCursor+i,choices.size())));
+                originalIndices.put(choices.get(i).id(),i);
+            }
+            preferred.sort(Comparator.comparingInt((FoodCatalog.Recipe r)->gate.productionPriority(businessView,r)).reversed());
+        }
         for(int attempt=0;attempt<choices.size();attempt++){
-            FoodCatalog.Recipe r=choices.get(Math.floorMod(b.recipeCursor++,choices.size()));
+            FoodCatalog.Recipe r;
+            if(preferred==null)r=choices.get(Math.floorMod(b.recipeCursor++,choices.size()));
+            else{r=preferred.get(attempt);b.recipeCursor=originalIndices.get(r.id())+1;}
             if(b.jobs.containsKey(r.id())||!recipeAvailable(r)||!hasPaidWorker(b,r.role(),gate)||b.population<r.minimumPopulation())continue;
             int pendingAnimals=b.jobs.values().stream().mapToInt(j->Math.max(0,j.populationDelta)).sum();
             if(b.population+r.populationDelta()+pendingAnimals>32||b.population+r.populationDelta()<0)continue;
@@ -606,11 +623,33 @@ public final class FoodEconomy {
             b.jobs.put(job.recipe,job);break;
         }
     }
+    /** Exact current purchasing shortfall; this read never creates an order. */
+    public int fundedIncomingNeed(String destination,String commodity,int wanted){
+        Business b=businesses.get(destination);var item=foods.get(commodity);
+        if(b==null||!b.open||wanted<1||wanted>8||item==null||!itemAvailable(commodity))return 0;
+        int incoming=shipments.values().stream().filter(sh->sh.to.equals(destination)&&sh.item.equals(commodity)).mapToInt(sh->sh.quantity).sum();
+        int missing=Math.max(0,wanted-count(b.stock,commodity)-incoming);
+        return (int)Math.min(Math.min(missing,freeSpace(b)),b.balance/item.wholesalePrice());
+    }
+    /** Uses the same retained local reserve as ordinary internal dispatch. */
+    public int exportableStock(String source,String commodity){
+        Business b=businesses.get(source);
+        return b==null||!b.open||!itemAvailable(commodity)?0:Math.max(0,count(b.stock,commodity)-reserve(b,commodity));
+    }
+    public boolean canOfferInternal(String source,String destination,String commodity,UUID courier){
+        Business a=businesses.get(source),b=businesses.get(destination);
+        return a!=null&&b!=null&&a!=b&&a.open&&b.open&&a.position.dimension.equals(b.position.dimension)
+                &&exportableStock(source,commodity)>0&&fundedIncomingNeed(destination,commodity,8)>0
+                &&a.workers.stream().anyMatch(w->w.id.equals(courier)&&w.role==WorkerRole.DRIVER&&paid(w))
+                &&shipments.values().stream().noneMatch(sh->sh.courier.equals(courier));
+    }
     private void requestDelivery(Business destination,WorkGate gate){
         if(shipments.size()>=MAX_SHIPMENTS||shipmentSequence==Long.MAX_VALUE||freeSpace(destination)<1)return;
         Map<String,Integer> targets=targets(destination);
+        var destinationView=view(destination);
         List<Map.Entry<String,Integer>> needs=targets.entrySet().stream()
-                .sorted(Comparator.<Map.Entry<String,Integer>>comparingInt(e->count(destination.stock,e.getKey())).thenComparing(Map.Entry::getKey)).toList();
+                .sorted(Comparator.<Map.Entry<String,Integer>>comparingInt(e->gate.deliveryPriority(destinationView,e.getKey())).reversed()
+                        .thenComparingInt(e->count(destination.stock,e.getKey())).thenComparing(Map.Entry::getKey)).toList();
         for(var need:needs){
             String item=need.getKey();int have=count(destination.stock,item);
             if(!itemAvailable(item))continue;
@@ -622,7 +661,7 @@ public final class FoodEconomy {
                 if(available<=0)continue;
                 Employment driver=source.workers.stream().filter(e->e.role==WorkerRole.DRIVER&&paid(e)
                         &&shipments.values().stream().noneMatch(s->e.id.equals(s.courier))
-                        &&gate.deliveryDispatchAllowed(new WorkerView(e.id,source.id,e.role,e.start,e.end,true))).findFirst().orElse(null);
+                        &&gate.deliveryDispatchAllowed(new WorkerView(e.id,source.id,e.role,e.start,e.end,true),destination.id,item)).findFirst().orElse(null);
                 if(driver==null)continue;
                 int unit=foods.get(item).wholesalePrice();
                 int qty=Math.min(Math.min(16,available),Math.min(need.getValue()-have-incoming,freeSpace(destination)));

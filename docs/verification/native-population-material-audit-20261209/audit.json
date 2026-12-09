@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "scope": "Pinned bytecode and exact upstream source inspection only; no native scene execution or admission",
+  "cityworld_jar": {
+    "filename": "cityworld-7.3.1-mc1.21.1.jar",
+    "size": 2853534,
+    "sha256": "7997840cd9cd786730a665059cc59397d0f5a5d82aa486881d05fd5320cf2ada"
+  },
+  "upstream_revision": "96353dc12247ed15cefcc4385f59e9b03e29149c",
+  "source": [
+    {
+      "path": "Plats/RoadLot.java",
+      "source_url": "https://raw.githubusercontent.com/Sablednah/CityWorld-ReForged/96353dc12247ed15cefcc4385f59e9b03e29149c/src/main/java/me/daddychurchill/CityWorld/Plats/RoadLot.java",
+      "sha256": "993cb137e83630727eb7785c3b93e590b5e5e466cb0e5e6d7033f374a1df5f33",
+      "retained": "source/Plats/RoadLot.java.gz"
+    },
+    {
+      "path": "Plats/PlatLot.java",
+      "source_url": "https://raw.githubusercontent.com/Sablednah/CityWorld-ReForged/96353dc12247ed15cefcc4385f59e9b03e29149c/src/main/java/me/daddychurchill/CityWorld/Plats/PlatLot.java",
+      "sha256": "be1a68b3f55c55c8a8bcfeb490e6355405f89f7b492e7b6da665dab8a765bf0f",
+      "retained": "source/Plats/PlatLot.java.gz"
+    },
+    {
+      "path": "compat/Material.java",
+      "source_url": "https://raw.githubusercontent.com/Sablednah/CityWorld-ReForged/96353dc12247ed15cefcc4385f59e9b03e29149c/src/main/java/me/daddychurchill/CityWorld/compat/Material.java",
+      "sha256": "ed0f2e1e8746801eb223e2962aefffcaff2cfe5f79eea60132e76df2154e659c",
+      "retained": "source/compat/Material.java.gz"
+    },
+    {
+      "path": "Plugins/MaterialProvider.java",
+      "source_url": "https://raw.githubusercontent.com/Sablednah/CityWorld-ReForged/96353dc12247ed15cefcc4385f59e9b03e29149c/src/main/java/me/daddychurchill/CityWorld/Plugins/MaterialProvider.java",
+      "sha256": "369ac7b983156986006ad86a0d0756ab4ec1a9ef1607c561a6b01088fc2a9549",
+      "retained": "source/Plugins/MaterialProvider.java.gz"
+    },
+    {
+      "path": "api/LotInfo.java",
+      "source_url": "https://raw.githubusercontent.com/Sablednah/CityWorld-ReForged/96353dc12247ed15cefcc4385f59e9b03e29149c/src/main/java/me/daddychurchill/CityWorld/api/LotInfo.java",
+      "sha256": "c1a4cb40eedfe4caa61fb63f27be99f1d58db41570016e20971be9733b65e96e",
+      "retained": "source/api/LotInfo.java.gz"
+    },
+    {
+      "path": "Plats/Urban/GovernmentBuildingLot.java",
+      "source_url": "https://raw.githubusercontent.com/Sablednah/CityWorld-ReForged/96353dc12247ed15cefcc4385f59e9b03e29149c/src/main/java/me/daddychurchill/CityWorld/Plats/Urban/GovernmentBuildingLot.java",
+      "sha256": "c879c4b8497718e7f7e26d588ff0f8d826e426165ac1aaa3f536cac58f3a5748",
+      "retained": "source/Plats/Urban/GovernmentBuildingLot.java.gz"
+    }
+  ],
+  "class_sha256": {
+    "me/daddychurchill/CityWorld/Plats/RoadLot.class": "9fc1bc143a20dfde2708db58662952c126cefbbca26604ca8cff15094a1e887d",
+    "me/daddychurchill/CityWorld/Plats/PlatLot.class": "b1144bc64393c2ca46069561401b9fed9697f371b06cb3db9ce9c3509712f707",
+    "me/daddychurchill/CityWorld/compat/Material.class": "d0ec42feaf35d292bd52006e2c8ccd67d3d7f5c67b2a8c08d034e76d64c675af",
+    "me/daddychurchill/CityWorld/Plugins/MaterialProvider.class": "5861c80a9be7894e8764c67b149aede42d4c31da63a5fbd07dbdd1b7b3f124d0",
+    "me/daddychurchill/CityWorld/api/LotInfo.class": "89d57d499b208e3d48757f9b117e4d53d8f638f9abb968174ced06a3afc55a64",
+    "me/daddychurchill/CityWorld/Plats/Urban/GovernmentBuildingLot.class": "49e9901d68bc0f3e31b3253459f166a6b59d1dd824076f99281c7baa4e6e5795"
+  },
+  "pinned_bytecode_sha256": "ec7146aaed9e38b041eb463eeaa3c5bfd7380adbe04c8a07f2e3a4551a212e00",
+  "command": [
+    "/workspace/scratch/9d34ff152c3f/native-runtime/jdk-21.0.13.1+2/bin/javap",
+    "-J-Xmx64m",
+    "-J-XX:ActiveProcessorCount=1",
+    "-classpath",
+    "addon/.runtime-libs/cityworld-7.3.1-mc1.21.1.jar",
+    "-c",
+    "-p",
+    "me.daddychurchill.CityWorld.compat.Material",
+    "me.daddychurchill.CityWorld.Plugins.MaterialProvider",
+    "me.daddychurchill.CityWorld.Plats.PlatLot",
+    "me.daddychurchill.CityWorld.Plats.RoadLot",
+    "me.daddychurchill.CityWorld.Plats.Urban.GovernmentBuildingLot"
+  ],
+  "command_exit_code": 0,
+  "wall_time_seconds": 0.450273436,
+  "cityworld_jar_sidewalk_tag_resources": [],
+  "findings": {
+    "road_material_index_2": "Material.STONE_SLAB",
+    "material_stone_slab_block": "minecraft:stone_slab",
+    "material_smooth_stone_slab_block": "minecraft:smooth_stone_slab",
+    "default_sidewalk_fallback_in_adapter": "correct; no production replacement justified",
+    "road_lot_raised_forecourt_ramp": "SMOOTH_STONE_SLAB, bottom, depth last=2 or3, non-corner only",
+    "observed_population05_boundary_local_x_z": [
+      0,
+      5
+    ],
+    "boundary_is_raised_forecourt_ramp_position": false,
+    "adjacent_original_lot_metadata": "not preserved in population05; must inspect actual cached metadata before concluding why the connector refuses"
+  }
+}

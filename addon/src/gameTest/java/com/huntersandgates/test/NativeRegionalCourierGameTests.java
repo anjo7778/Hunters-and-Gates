@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.huntersandgates.food.world.FoodDistrictBuilder;
 import com.huntersandgates.food.world.FoodDistrictPlan;
 import com.huntersandgates.food.world.FoodRegionalCourierRoute;
+import com.huntersandgates.food.world.FoodRegionalTransfer;
 import com.huntersandgates.food.world.FoodWorldActors;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -35,8 +36,16 @@ public final class NativeRegionalCourierGameTests {
     @GameTest(template="food_street", batch="huntersgates_regional_courier_resume",
             timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+900)
     public static void olderSourceBodyResumesOriginalLanesAndPhysicallyReturnsBeforeHome(GameTestHelper helper) {
-        var fixture = new Fixture(helper);
+        var fixture = new Fixture(helper, false);
         NativeFixtureReadiness.run(helper, "regional_courier_resume", fixture::ready, 900,
+                fixture::step, fixture::close, fixture::diagnostic);
+    }
+
+    @GameTest(template="food_street", batch="huntersgates_regional_courier_east",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+900)
+    public static void easternTerminalUsesOriginalLaneForExactTwentyFourBlockRoundTrip(GameTestHelper helper) {
+        var fixture = new Fixture(helper, true);
+        NativeFixtureReadiness.run(helper, "regional_courier_east", fixture::ready, 900,
                 fixture::step, fixture::close, fixture::diagnostic);
     }
 
@@ -45,6 +54,7 @@ public final class NativeRegionalCourierGameTests {
         private final FoodDistrictPlan plan;
         private final FoodDistrictPlan.Site site;
         private final BlockPos transfer, terminal, outlying;
+        private final boolean eastern;
         private final UUID ticket = UUID.randomUUID(), driver = UUID.randomUUID();
         private final List<ChunkPos> searchChunks = new ArrayList<>();
         private final List<Long> walkingChunks = new ArrayList<>();
@@ -55,21 +65,25 @@ public final class NativeRegionalCourierGameTests {
         private boolean resumedAtDock, returning, closed;
         private double walked, roundTripStart;
 
-        Fixture(GameTestHelper helper) {
+        Fixture(GameTestHelper helper, boolean eastern) {
             this.helper = helper;
-            var origin = helper.absolutePos(new BlockPos(40, 8, 6));
+            this.eastern = eastern;
+            var origin = helper.absolutePos(new BlockPos(eastern ? 120 : 40, 8, 6));
             plan = FoodDistrictPlan.plan(origin, List.of(new FoodDistrictPlan.BusinessSpec(
-                    "regional-courier-warehouse", "WAREHOUSE", "Original courier warehouse")));
+                    eastern ? "regional-courier-east-warehouse" : "regional-courier-warehouse", "WAREHOUSE", "Original courier warehouse")));
             site = plan.sites().getFirst();
-            transfer = new BlockPos(origin.getX() - 2, site.loadingDock().getY(), site.loadingDock().getZ());
-            terminal = transfer.west(24);
-            outlying = site.loadingDock().east(12);
-            for (int x = Math.floorDiv(terminal.getX() - 48, 16); x <= Math.floorDiv(outlying.getX() + 1 + 48, 16); x++)
+            var legacy = new BlockPos(origin.getX() - 2, site.loadingDock().getY(), site.loadingDock().getZ());
+            terminal = eastern ? origin.offset(FoodDistrictPlan.SITE_SPACING - 4 + 24, 1, -2) : legacy.west(24);
+            transfer = FoodRegionalTransfer.select(plan, site.loadingDock(), terminal).orElseThrow();
+            outlying = eastern ? site.loadingDock().west(18) : site.loadingDock().east(12);
+            for (int x = Math.floorDiv(Math.min(terminal.getX(), outlying.getX()) - 48, 16);
+                    x <= Math.floorDiv(Math.max(terminal.getX(), outlying.getX()) + 1 + 48, 16); x++)
                 for (int z = Math.floorDiv(origin.getZ() - 5 - 48, 16); z <= Math.floorDiv(origin.getZ() + 16 + 48, 16); z++) {
                     var chunk = new ChunkPos(x, z); searchChunks.add(chunk);
                     helper.getLevel().getChunkSource().addRegionTicket(TICKET, chunk, 2, ticket, true);
                 }
-            for (int x = Math.floorDiv(terminal.getX() - 1, 16); x <= Math.floorDiv(outlying.getX() + 1, 16); x++)
+            for (int x = Math.floorDiv(Math.min(terminal.getX(), outlying.getX()) - 1, 16);
+                    x <= Math.floorDiv(Math.max(terminal.getX(), outlying.getX()) + 1, 16); x++)
                 for (int z = Math.floorDiv(origin.getZ() - 5, 16); z <= Math.floorDiv(origin.getZ() + 16, 16); z++)
                     walkingChunks.add(ChunkPos.asLong(x, z));
         }
@@ -94,8 +108,17 @@ public final class NativeRegionalCourierGameTests {
             // Explicit local-walk fixture ground only. All space must
             // already be clear; no external or original structure is cleared.
             // The original plan's existing lane blocks remain unchanged.
-            corridor(terminal.getX() - 1, transfer.getX());
-            corridor(site.loadingDock().getX(), outlying.getX() + 1);
+            if (eastern) {
+                corridor(transfer.getX(), terminal.getX() + 1);
+                corridor(outlying.getX() - 1, site.loadingDock().getX());
+            } else {
+                corridor(terminal.getX() - 1, transfer.getX());
+                corridor(site.loadingDock().getX(), outlying.getX() + 1);
+            }
+            helper.assertTrue(transfer.distSqr(terminal) == 24 * 24,
+                    "The original external walk is exactly24 blocks in both fixture directions");
+            helper.assertTrue(transfer.equals(site.floorOrigin().offset(eastern ? FoodDistrictPlan.SITE_SPACING - 4 : -2, 1, -2)),
+                    "Enrollment and native movement use the same existing outer lane, never a new or relocated dock");
             helper.assertTrue(FoodDistrictBuilder.ready(level, site), "Original warehouse stations and its dock remain ready");
             var created = FoodWorldActors.ensureOnce(level, driver, "Original regional courier", site.id(), "DRIVER", outlying, true);
             helper.assertTrue(created.created() && created.actor() != null, "The fixture initially publishes exactly one original native driver");
@@ -188,7 +211,7 @@ public final class NativeRegionalCourierGameTests {
         String diagnostic() {
             return NativeFixtureReadiness.describe(helper.getLevel(), walkingChunks, site.loadingDock().getY(), started)
                     + "/source=" + (actor == null ? "absent" : actor.position()) + "/resumed_at_dock=" + resumedAtDock
-                    + "/returning=" + returning + "/walked=" + walked;
+                    + "/returning=" + returning + "/walked=" + walked + "/eastern=" + eastern;
         }
 
         void close() {

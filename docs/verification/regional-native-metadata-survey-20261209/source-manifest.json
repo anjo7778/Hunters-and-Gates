@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "original source and bounded observer design; no new native qualification",
+  "upstream": "https://github.com/Sablednah/CityWorld-ReForged",
+  "revision": "96353dc12247ed15cefcc4385f59e9b03e29149c",
+  "license": "GPL-3.0-only; original license retained at docs/modern-city-overhaul/vendor/cityworld/LICENSE",
+  "original_sources": {
+    "api/CityWorldAPI.java": {
+      "sha256": "e99d79b5a0b5a0c431b47b7cb7c4682c7ddfbaa28d07a8d74dceba068c6ff6c0",
+      "git_blob_sha1": "c4148e2edd68f35103f804cc2325f8b8261d7517",
+      "bytes": 44068,
+      "retained": "api_CityWorldAPI.java.gz"
+    },
+    "api/LotInfo.java": {
+      "sha256": "c1a4cb40eedfe4caa61fb63f27be99f1d58db41570016e20971be9733b65e96e",
+      "git_blob_sha1": "06f064c4fb0b5a50f16fb422889aa7d6e816b16c",
+      "bytes": 3668,
+      "retained": "api_LotInfo.java.gz"
+    },
+    "Context/UrbanContext.java": {
+      "sha256": "22935c7269e9633d17dc74f57cbdc87647e4d626792679afb96ef3d4fad8a632",
+      "git_blob_sha1": "aae93a331ede595b1e9d0a9935890cb09d844053",
+      "bytes": 9493,
+      "retained": "Context_UrbanContext.java.gz"
+    },
+    "Support/PlatMap.java": {
+      "sha256": "3e8a241d6cb8f6d52860426a3d583685f5964965c56e15cd9bc9c74edf55e838",
+      "git_blob_sha1": "3db643241a13c7ecd74542091a9e367f22610500",
+      "bytes": 39013,
+      "retained": "Support_PlatMap.java.gz"
+    },
+    "worldgen/CitySites.java": {
+      "sha256": "7c2b4708925d2d88f402bd8d5d90e0d1ba4890d9bfe4269d6e917bb82e3503f1",
+      "git_blob_sha1": "c0c700f8687de4454c72dc81e6ef4e926e4b52f4",
+      "bytes": 32584,
+      "retained": "worldgen_CitySites.java.gz"
+    },
+    "Plugins/ShapeProvider_Vanilla.java": {
+      "sha256": "d98c17b41864c6ed99ea8fdf72d800e6cd1809c9e8712346407389ef56d53433",
+      "git_blob_sha1": "b9cd6f0432cff90bc821f354da614808408572b9",
+      "bytes": 11840,
+      "retained": "Plugins_ShapeProvider_Vanilla.java.gz"
+    }
+  },
+  "pinned_runtime": {
+    "file": "cityworld-7.3.1-mc1.21.1.jar",
+    "sha256": "7997840cd9cd786730a665059cc59397d0f5a5d82aa486881d05fd5320cf2ada"
+  },
+  "prior_negative_evidence": {
+    "docs/verification/regional-native-siting-20261208/regional-06-report.json": "2ad17a89695e5a2d8b1ef24bca5904eb83bacf06b577ec56df6fee5dfcc74c55",
+    "docs/verification/regional-native-siting-20261208/regional-07-report.json": "d5445cd9f4283e9181e8012773bcfa3a8f532231e133ffb96d21a5988a64d20e",
+    "docs/verification/regional-native-selection-20261209/regional06-interior-parking-diagnostic.json": "8ab6403f37f9bf9f03e3f3fac8fee33a5d6907ea7893cd678aee362663209cd4"
+  }
+}

@@ -19,6 +19,7 @@ import com.huntersandgates.food.world.FoodDistrictBuilder;
 import com.huntersandgates.food.world.FoodDistrictPlan;
 import com.huntersandgates.food.world.FoodProductionSites;
 import com.huntersandgates.food.world.FoodRegionalCourierRoute;
+import com.huntersandgates.food.world.FoodRegionalTransfer;
 import com.huntersandgates.food.world.FoodWorldActors;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.BusinessFreightManifest;
@@ -99,8 +100,8 @@ public final class NativeRegionalFoodFreight {
             if(site!=null)return null;site=s;district=d;
         }
         if(site==null||!source.kind().name().equals(site.kind())||!source.position().equals(FoodRuntime.position(c.level,site.counter())))return null;
-        var transfer=new BlockPos(district.origin.getX()-2,site.floorOrigin().getY()+1,site.floorOrigin().getZ()-2);
-        if(transfer.distSqr(service(origin))>24*24||shop.entrance().distSqr(service(terminal))>24*24)return null;
+        var transfer=FoodRegionalTransfer.select(district.plan(),site.loadingDock(),service(origin)).orElse(null);
+        if(transfer==null||shop.entrance().distSqr(service(terminal))>24*24)return null;
         try{return new RegionalSupplyRoute(c.plan.fingerprint(),district.id,district.fingerprint,supplier,destination,commodity,
                 originParking,destinationParking,FoodRuntime.position(c.level,site.loadingDock()),FoodRuntime.position(c.level,transfer),
                 FoodRuntime.position(c.level,service(origin)),FoodRuntime.position(c.level,service(terminal)),

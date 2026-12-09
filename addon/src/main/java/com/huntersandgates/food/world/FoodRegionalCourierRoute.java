@@ -32,8 +32,8 @@ public final class FoodRegionalCourierRoute {
         if (origin == null || floors == null || dock == null || terminal == null || actual == null || goal == null
                 || !Double.isFinite(actual.x) || !Double.isFinite(actual.y) || !Double.isFinite(actual.z)
                 || floors.stream().noneMatch(f -> f.offset(12, 1, -2).equals(dock))) return BLOCKED;
-        var transfer = new BlockPos(origin.getX() - 2, dock.getY(), dock.getZ());
-        if (transfer.distSqr(terminal) > LOCAL_LIMIT * LOCAL_LIMIT) return BLOCKED;
+        var transfer = FoodRegionalTransfer.select(origin, floors, dock, terminal).orElse(null);
+        if (transfer == null) return BLOCKED;
         boolean district = contains(origin, floors, actual);
         if (goal == Goal.TERMINAL && withinLocal(actual, terminal)) return new Step(Path.LOCAL, terminal, true);
         if (goal == Goal.TERMINAL && near(actual, transfer)) return legJoin(actual, transfer, terminal);

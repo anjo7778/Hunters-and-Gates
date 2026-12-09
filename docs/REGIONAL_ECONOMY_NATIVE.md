@@ -5,6 +5,23 @@ It implements regional food delivery and finite paper, book and construction-sti
 explicitly enrolled native parking routes. The prior contract and domain-test
 records remain historical evidence; a domain pass is not a native gameplay pass.
 
+## Current qualification — 9 December 2026
+
+This workstream remains **incomplete**. The latest production candidate,
+`d2771e8`, passed the full ordinary build and both selected native courier
+controls. Its generated-world freight attempt still failed before normal
+district commissioning because all eight physically tried layouts overlapped
+existing blocks. The separate population attempt now admits the original
+house and an actual City hall, but its workshop fails physical admission.
+
+The remaining acceptance work includes a genuinely viable original producer
+and terminal scene, complete vehicle delivery and physical closure, a distinct
+process reopen, recurring non-food intake, and the native funded roadside
+recovery scenario. Livestock consumption also retains the abrupt-crash
+duplication gap described below. The checked-in component passes do not
+complete any of those scenarios. The source-scoped evidence table at the end
+of this document records both successful and rejected runs.
+
 ## Original custody and physical movement
 
 The original `FoodEconomy.Shipment` owns each reserved batch throughout its
@@ -30,8 +47,16 @@ the original visibility, health and safe-position checks pass. Missing or
 blocked positions hold custody; they never cause a destination spawn.
 
 The first mile follows the Food district's existing service lanes to a saved
-transfer point, then the existing bounded local walk to origin parking. The
-road fare reserves an original business ticket. Booking alone does not load
+transfer point, then the existing bounded local walk to origin parking.
+A previously valid western transfer keeps precedence, preserving the exact
+saved route. New routes can instead use the northern front lane or the
+actual eastern front-lane end of a row, including the shorter final row.
+Selection uses only the unchanged plan, original source dock and terminal;
+obstruction or the courier's current position never relocates an enrolled
+transfer. Enrollment and resumed navigation use the same rule and the
+original three-dimensional 24-block bound. No rear lane or road is invented.
+
+The road fare reserves an original business ticket. Booking alone does not load
 cargo: the native road owner must publish its actual empty carrier at the
 original berth, and the source driver must still stand at the measured service
 point. Only a saved successful handoff permits departure and the driver's
@@ -279,6 +304,12 @@ The retained source-scoped results are:
 
 | Verification | Observed result | Scope |
 | --- | --- | --- |
+| [Outer-lane transfer build at `d2771e8`](verification/regional-build-d2771e8/README.md) | 1,696 tests in 340 classes passed; actual addon archive inspection passed | Production and the native source sets compiled; preserves old saved western routes and adds canonical northern/eastern service-lane transfers |
+| [Two actual courier controls at `d2771e8`](verification/regional-courier-d2771e8/README.md) | Both selected native methods passed with normal save/shutdown | Actual same-body western recovery and eastern exact-24-block round trip; these constructed component scenes do not qualify generated-world freight |
+| [Regional10 at `d2771e8`](verification/regional-native-d2771e8/README.md) | Eight full-plan preflights refused existing blocks; normal save/shutdown | Twelve observed parking endpoint variants, five storefronts and 134 retained charged chunks; zero commissioning or deliveries; independent checker rejects |
+| [Population08 at `730680b`](verification/native-population-730680b/README.md) | Original house and same-city City hall qualified; workshop refused; normal save/shutdown | Original 143-chunk scene and 96-block commute bound retained; no household, employment, wage or reopen qualification |
+| [Stopped-world workshop diagnostic](verification/native-population-workshop-20261209/README.md) | No alternate returned store qualifies the original selected home's unchanged 96-block bound | Read-only saved-block analysis, not a new native pass; the nearest actual alternative doorway has squared distance 9,658, above 9,216 |
+| [Regional09 at `a1434cb`](verification/regional-native-a1434cb/README.md) | Physical endpoint selection refused the protected district footprint and last mile | Forty parking observations; no Food commissioning or deliveries; retained as a failure preceding the canonical transfer fix |
 | [Integrated CityLife stair and typed-supply build at `cb9f7a77`](verification/regional-native-integration-cb9f7a77/README.md) | 1,686 tests in 339 classes passed; actual addon archive inspection passed | Production and all listed native fixture profiles compiled, including explicit paper/book modes; no industrial native run is implied |
 | [Two actual native stair controls at `1c1fa655`](verification/native-pedestrian-stairs-1c1fa655/README.md) | Both selected methods passed with normal save/shutdown | Actual block receipts, 22 CityLife standing/restoration checks, and one native villager's 15.19-block stair round trip; generated population qualification remains separate |
 | [Integrated pedestrian/selection build at `40749220`](verification/regional-native-integration-40749220/README.md) | 1,686 tests in 339 classes passed; actual addon archive inspection passed | Original production and listed native fixture sources compiled; the separate stair launch was refused by the unchanged split-package isolation gate before starting a server |

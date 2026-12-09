@@ -35,6 +35,34 @@ original provider identities, same-city premises, complete furniture and the
 actual three-dimensional doorway distance must still pass independently.
 Reports retain both the metadata lower bounds and any actual observed doors.
 
+The nearest civic lot is a scene anchor, not a guarantee of road access.
+The preserved `native-population-07` trial qualified its house but rejected
+the courthouse at `(74, -50)`: none of the courthouse's four adjacent lots
+had original road metadata. That failure remains a failed trial.
+
+After the original rectangle is completely loaded, the fixture can inspect
+at most 16 eligible civic lots already returned by that same metadata query.
+Candidates must lie strictly inside the unchanged rectangle and pass the
+same conservative 96-block home-distance bound. They are ordered by squared
+distance from the original home, then chunk X and Z. Only `peekLot` reads of
+the candidate and its four already loaded cardinal neighbors are used; no
+new lot query, chunk load or scene expansion is permitted. A candidate with
+no original adjacent road is rejected before furniture is attempted.
+
+The unchanged native observer still has to qualify actual doors, complete
+reachable furniture and its physical road connector. Rejected arrangements
+are restored. A qualified candidate must also share the original home's city
+and have an actual doorway within 96 blocks; otherwise its declared furniture
+is restored before proceeding. Only a selected candidate's furniture is
+retained. The original house, workshop and scene rectangle stay fixed.
+The fresh report records each candidate, original neighboring road chunks,
+rejection or selection, actual measured door when available, and unchanged
+loaded/forced chunk ownership. The checker independently reconstructs the
+initial metadata ranking and original rectangle, the bounded ordered civic
+candidate prefix, and the selected physical endpoint. It cannot accept a
+different civic endpoint without that trace. Earlier reports that used their
+original civic anchor retain their original verification path.
+
 Declared fixture furniture consists of two complete beds, a lectern, a bell,
 and the three workshop stations, placed only in existing empty supported
 ground-floor cells. The production observers must independently qualify the

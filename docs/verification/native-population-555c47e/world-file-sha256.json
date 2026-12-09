@@ -1,0 +1,387 @@
+{
+  "world": "/workspace/scratch/9d34ff152c3f/native-runtime/population-555c47e/addon/build/city-population-native-native-population-07/world",
+  "files": {
+    "DIM-1/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "DIM-1/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "DIM1/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "DIM1/data/raids_end.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "data/chunks.dat": {
+      "bytes": 381,
+      "sha256": "fdd04022d749ae64472a3420055518c7632429c8bbe064cda63866c4a09b0fb2"
+    },
+    "data/hunter_society.dat": {
+      "bytes": 833305,
+      "sha256": "4fa38c23c1af629bc24a8a744d51a76cdd3c040454a8c439c3bd5787ff854974"
+    },
+    "data/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "data/huntersgates_countries.dat": {
+      "bytes": 106275,
+      "sha256": "2db32bf062145cd50eb548c09ae6d0bffeb0f4b09348a93c38a8f5118434a46f"
+    },
+    "data/huntersgates_destruction.dat": {
+      "bytes": 156,
+      "sha256": "6b74e75d2bbd25bea327bd29adb88161ac2f919386e84ce731b142ba09b4dd7e"
+    },
+    "data/huntersgates_food_economy.dat": {
+      "bytes": 4708,
+      "sha256": "69fdee07df29f473061b971dd1f4ff99c92d52b2f0655f912687f7ae76061ee6"
+    },
+    "data/huntersgates_tournaments.dat": {
+      "bytes": 190,
+      "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+    },
+    "data/huntersgates_world_credits.dat": {
+      "bytes": 153,
+      "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+    },
+    "data/huntersgates_world_powers.dat": {
+      "bytes": 955,
+      "sha256": "b2b67bc2b65b49c019ed91b840e93a3050437f7e020359db6b38739ad9115e6d"
+    },
+    "data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "data/random_sequences.dat": {
+      "bytes": 320,
+      "sha256": "2664b5fa9e8a873c12d0ae3d22161c982d86bda5619bf0e2950af42bdf7ffe22"
+    },
+    "data/scoreboard.dat": {
+      "bytes": 246,
+      "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+    },
+    "data/slrdungeons_monarch_defaults.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "data/slrdungeons_raid.dat": {
+      "bytes": 218,
+      "sha256": "02958281e0b20310ca2e7900bc45997dc41303da637a11f626980aafd01aa16a"
+    },
+    "data/solocraft_guilds.dat": {
+      "bytes": 197406,
+      "sha256": "c7fa4a3a3104375f269697bdc1f8517a8650183ffbaef4ba53899a44e3bd356d"
+    },
+    "data/sololeveling_mapvars.dat": {
+      "bytes": 166,
+      "sha256": "d448139fb6917b199d52eb6a5db326c0efaebaca9550dc7628869fcbd33ca1e3"
+    },
+    "dimensions/cityworld/city/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/cityworld/city/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/huntersgates/judgment_hall/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/huntersgates/judgment_hall/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/huntersgates/system_sanctuary/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/huntersgates/system_sanctuary/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/cartenon_temple/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/cartenon_temple/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dimensional_rift/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dimensional_rift/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_a/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_a/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_b/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_b/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_c/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_c/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_d/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_d/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_dkc/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_dkc/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_igris/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_igris/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_kasaka/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_kasaka/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_s/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_s/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/dungeon_dimension_snow/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/dungeon_dimension_snow/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/survival_dimension/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/survival_dimension/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "dimensions/sololeveling/system_void_dimension/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "dimensions/sololeveling/system_void_dimension/data/raids.dat": {
+      "bytes": 89,
+      "sha256": "7cf6ec3b96b924890968796e3663719facbde3fd6249a0fb530fcb57fdc87934"
+    },
+    "entities/r.-1.-1.mca": {
+      "bytes": 12288,
+      "sha256": "4ac4c3d4b6b9e215d09563017744c77976456be78b98c0d4061716ceca9edcd8"
+    },
+    "entities/r.-1.0.mca": {
+      "bytes": 16384,
+      "sha256": "a193a1ee7a5eef88bce04a7b224fdbdeec9e6e7fb315ae9986a7a601f038afee"
+    },
+    "entities/r.0.-1.mca": {
+      "bytes": 12288,
+      "sha256": "b1a13247dd1e9c3eae40157bd87ab7f4a026d33f9644c530eb4c47ab81a1d74b"
+    },
+    "entities/r.0.0.mca": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "entities/r.2.-2.mca": {
+      "bytes": 262144,
+      "sha256": "8e719fb0ed95127624f34895a93cffa9b6fc3ad7cf0160c1751c90ae47241917"
+    },
+    "level.dat": {
+      "bytes": 6270,
+      "sha256": "e07595e36a00818f6411d6650b86bd202221f1f97819b2ab41cbc4d807e72072"
+    },
+    "level.dat_old": {
+      "bytes": 6181,
+      "sha256": "2c50c8671769e76f70e214d5c96c5ca84e024c950a13622d7244341f82671ca8"
+    },
+    "mtr/cityworld/city/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "1b318007c86b31955226cec5ca93f9cff0b081ce80a0387476e434b151a4801e"
+    },
+    "mtr/huntersgates/judgment_hall/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "a1ad4a108a037c487ec5151323de3267eec5a070dee3ccb5eab48edc6eba8ee4"
+    },
+    "mtr/huntersgates/system_sanctuary/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "9d6024673750292eb4322bd34b0a0155c91b93a74f00098af0f9b4bff15d58ed"
+    },
+    "mtr/minecraft/overworld/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "27705c3bfa4388fe8d5843e15cfcc60b9928bfa69b6eafea31481968a359030a"
+    },
+    "mtr/minecraft/the_end/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "291e03dd67bd5a4e4607a84f694f63b8c739340e596d737a6461abe0e73715b5"
+    },
+    "mtr/minecraft/the_nether/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "3abd454087be2908e9645f5a9144aeef6cb2e9248e8f1d2481a030c6a040c4bd"
+    },
+    "mtr/sololeveling/cartenon_temple/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "f7408e2bc15d9432cdffe697960f11fe169f220a3c565d06b81d1e4cc2a10dd8"
+    },
+    "mtr/sololeveling/dimensional_rift/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "99c2dbc693a70f824c753029911b06eb5ce6993200ab69a9dcea1064e3ce0970"
+    },
+    "mtr/sololeveling/dungeon_dimension_a/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "bab659ac7dc5c419ab5d96ca86d11cea76eeb84df97725722dc1719c64f06129"
+    },
+    "mtr/sololeveling/dungeon_dimension_b/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "330faae4da149cb5cd4094e7ddac746843f9963c2876b8fe5f3cea5d02914b91"
+    },
+    "mtr/sololeveling/dungeon_dimension_c/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "1e9ad40d18ee89ee3eca191fcd791ec3187df7619e49ff9c00ce16d5d0efdc33"
+    },
+    "mtr/sololeveling/dungeon_dimension_d/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "bc0d8562fec4bb08ae8533b7ecf4e43e32b1f8c43a4628112862138c3f81a236"
+    },
+    "mtr/sololeveling/dungeon_dimension_dkc/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "55d6edef12dabcf39f339766a95a9f6e2844fd23798df446b47912a92e69aa93"
+    },
+    "mtr/sololeveling/dungeon_dimension_igris/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "6c78c7d414396fdd9bdff960458e39e2805dd917832ba928f2e438bd084875af"
+    },
+    "mtr/sololeveling/dungeon_dimension_kasaka/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "a3877422974ce2ea46fb434a2b713419e909486430db177feda196a4e285da8d"
+    },
+    "mtr/sololeveling/dungeon_dimension_s/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "99bce4642ba8d76fec8eef90de3387b86359aeb16715d61954113311636d6ed1"
+    },
+    "mtr/sololeveling/dungeon_dimension_snow/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "99bce4642ba8d76fec8eef90de3387b86359aeb16715d61954113311636d6ed1"
+    },
+    "mtr/sololeveling/survival_dimension/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "5204393d109faad0650da809d35058a9ba6ed9aa7421f8660694695e00ce9ab4"
+    },
+    "mtr/sololeveling/system_void_dimension/settings/00/0000000000000000": {
+      "bytes": 31,
+      "sha256": "0a81a1fc03a7eb62365175c9f1590bc72db1c8bd3011413f1acf457310c9e4dc"
+    },
+    "poi/r.2.-2.mca": {
+      "bytes": 282624,
+      "sha256": "03565da80f6888536aae2f0765bdfd647ec7d73c1dede0da92324f37caf30278"
+    },
+    "region/r.-1.-1.mca": {
+      "bytes": 876544,
+      "sha256": "62f627fcdd02e8e7cbfd7526b8ff89de990c1b8240a224443ed999b560407385"
+    },
+    "region/r.-1.0.mca": {
+      "bytes": 946176,
+      "sha256": "03e54fd246f4e2989569572e8c1e8c7de9ae48015d8a3254246ebc89d6ee5a94"
+    },
+    "region/r.0.-1.mca": {
+      "bytes": 946176,
+      "sha256": "7e0d6a94539bccf9fe42de5a75bdf96ac8e08997181caf0f542e40627f83214c"
+    },
+    "region/r.0.0.mca": {
+      "bytes": 1044480,
+      "sha256": "6f0313c68c89bd0fdc574f8e2120cf96f87ce68b99509b07b46192d5965a98a9"
+    },
+    "region/r.1.-1.mca": {
+      "bytes": 57344,
+      "sha256": "e99e9b80d3fd48234f9252fcfdd8b751797741e244ca9be419e066f27ab04501"
+    },
+    "region/r.1.-2.mca": {
+      "bytes": 794624,
+      "sha256": "4405664331980f8453bfb38c2729680ab675266161f1bc24cff80e40a9ca6f2c"
+    },
+    "region/r.1.-3.mca": {
+      "bytes": 81920,
+      "sha256": "de6f44d0fe4ce6616a81226c3cdacf9271e3b9a6d1a013270991d7612b5cd9ce"
+    },
+    "region/r.2.-1.mca": {
+      "bytes": 270336,
+      "sha256": "c31a22890d0668767b81bd0a4bd0c41e9db7ed256d27191014692770c8d8e365"
+    },
+    "region/r.2.-2.mca": {
+      "bytes": 6578176,
+      "sha256": "9e65b9967bb47981ca94c29be19e11c5f4e41519c50356ba082abc6bccbc3a66"
+    },
+    "region/r.2.-3.mca": {
+      "bytes": 401408,
+      "sha256": "72266f75d7ab29d7beb690054235c83d81c6fbe228cc2ea681708a360d6c6355"
+    },
+    "region/r.3.-1.mca": {
+      "bytes": 16384,
+      "sha256": "e87b9f6b44d80cdb4cbb8be6824ae7fe028a8f3d73d21b38db97c9ea4d07a639"
+    },
+    "region/r.3.-2.mca": {
+      "bytes": 139264,
+      "sha256": "47b696c6e6b333a6c6e13f317a9f70fd14a89f29da0296b4d48f630156fb5545"
+    },
+    "region/r.3.-3.mca": {
+      "bytes": 20480,
+      "sha256": "84fa37e0d06f1fa8dd01d6c1722cf181156fa80ac363ae1ebd1495442304205f"
+    },
+    "serverconfig/readme.txt": {
+      "bytes": 469,
+      "sha256": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186"
+    },
+    "session.lock": {
+      "bytes": 3,
+      "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+    }
+  },
+  "total_files": 95,
+  "total_bytes": 13919901
+}

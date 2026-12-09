@@ -35,14 +35,15 @@ that one original discovery call returns, the fixture reads only its already
 cached `CitySites.knownVerdictAt` results. Unknown and refused cells remain
 unknown and refused; this step never judges another site or loads a chunk.
 Actual accepted centers inside the same discovery circle are ordered by
-squared distance from the anchor, then X and Z. The next scene uses zero-based
-rank 3. The retained pure forecast of the original selector gives ranks 3
-and 4 three generic urban maps each, and original distance breaks that tie.
-This fixed diagnostic rationale is not an online forecast or a guarantee of
-parking, shops or construction space. Rank 1's failed trial is preserved.
-If rank 3 is absent, the fixture records that failure without another
-discovery call. Its Y coordinate is the original
-site level plus one, matching the original nearest-city API.
+squared distance from the anchor, then X and Z. A partial survey of the
+original lot metadata chooses among those already accepted cities;
+a context forecast or fixed cached rank is insufficient. The survey spends
+at most 768 of the same 1,024 observations, reserving 256 for selected-city
+footprint checks. Its actual parking/road/shop hypotheses and unknown cells
+are retained. The [survey record](verification/regional-native-metadata-survey-20261209/README.md)
+documents the original API and finite ordering. Earlier failed cached-rank
+and nearest-city attempts remain preserved. Selection does not grant
+physical parking, construction or travel approval.
 
 The report preserves every cache read, including misses and original refusal
 reasons, the ordered accepted sites, selected rank and center, and the
@@ -77,16 +78,30 @@ The same 144 chunks must also contain the original navigation search regions.
 Both short-walk adapters require 40 blocks around the actual body and eight
 around its actual target; the external walk remains limited to 24 blocks.
 After observing the real service points, storefront doorway and native road,
-allocation includes the complete normal district and the original driver's
-waypoint corridors, plus the measured first and last mile. Their exact chunk
-union may be nonsquare. An unknown 24-block detour is not added to every side
-before any endpoint has been measured.
+the fixture considers east, west and south translations of the same full
+normal district, with at most 64 distinct origins and the original two
+height hypotheses. It neither rotates the layout nor substitutes a smaller
+district. The runtime's canonical outer-lane transfer is used for source
+distance, navigation coverage and the declared approach; native service
+heights use the same ceiling conversion as production enrollment.
+
+Already observed native metadata ranks independent hypotheses. Only an
+actually selected hypothesis reserves its required chunks, including the
+full district, original waypoint corridors and measured local legs. It must
+then pass the complete original construction preflight and supported
+three-block approach check. An unsuccessful physical attempt retains every
+loaded and queried chunk. Another candidate can be tried only if that
+retained union still fits 144. Unvisited speculative footprints do not
+consume another candidate's allowance. The receipt records each admitted
+chunk set and preflight outcome. Unknown metadata remains unknown; the
+physical preflight determines whether construction is possible.
 
 Every initial probe remains in this union. A scoped read-only observation of
 original chunk queries also charges failed searches and already loaded neighbor
-chunks, including queries that return unavailable. Required chunks and deterministic
-spare chunks are added to the ledger until it contains exactly 144 distinct
-chunks, then the ledger is frozen before commissioning or delivery. A candidate
+chunks, including queries that return unavailable. After a full-plan
+preflight succeeds, deterministic spare chunks are added until the ledger
+contains exactly 144 distinct chunks, then it is frozen before commissioning
+or delivery. A candidate
 whose retained union exceeds 144 is rejected. The observer checks the actual
 body, current native target and remaining native path against the frozen scene
 on each delivery tick; an uncovered path fails instead of requesting another

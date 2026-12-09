@@ -1,0 +1,32 @@
+{
+  "base": "1c78c08e8ee2821278e6e0290360d181b3be8420",
+  "checked_out_merge": "c8643975697815bfe9cd0538d3a75d0f4195b17d",
+  "commits": [
+    {
+      "created_at": "2026-12-09T04:37:39Z",
+      "message": "Connect exact native pedestrian support and typed regional intake verification\n\nPreserve original standing, parking, saved-cell and economic authority while supporting canonical native stair targets. Add food/paper/book source-bound fixture modes and independently typed live/primary receipts.\n\nRetain all failed population/selection/component observations and their original limits. The integrated cb9f7a77 build passes 1686 ordinary tests in 339 classes plus actual addon inspection. Both selected native stair controls pass with normal shutdown at 1c1fa655, including 22 CityLife standing checks and a same-body stair round trip. Generated population, complete regional delivery and industrial scenario qualification remain in progress.\n\nExact local committed checkpoint: 5e828affd40a7fe776c4e8f5a26b1f9eab011377\nExact tree: 65f87eaf0e37c54d567ab37b3c4d602e6946f357",
+      "sha": "80bc62976a471d6522e8863e3d6518c50c7689c7",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/commit/80bc62976a471d6522e8863e3d6518c50c7689c7"
+    },
+    {
+      "created_at": "2026-12-09T04:37:44Z",
+      "message": "Merge 80bc62976a471d6522e8863e3d6518c50c7689c7 into 1c78c08e8ee2821278e6e0290360d181b3be8420",
+      "sha": "c8643975697815bfe9cd0538d3a75d0f4195b17d",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c8643975697815bfe9cd0538d3a75d0f4195b17d"
+    },
+    {
+      "created_at": "2026-12-09T14:39:41Z",
+      "message": "Fix regional runtime isolation and source-derived food CI\n\nKeep the native recovery holder in its required Society and Automobility profile, guard regional freight updates and cleanup before optional transport types link, and populate the bamboo fixture with the real optional crop catalog. Replace the stale storefront case count with the existing strict source-derived native Food verifier.\n\nExact reviewed local tree: dac282dc5600b32488204dc425b95525798e897b. Python verifier controls and the historical 54-case storefront artifact pass the replacement verifier; fresh native validation remains in progress.",
+      "sha": "191a8c1119aa0c78705c43c8e8ffe4938f9ad387",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/commit/191a8c1119aa0c78705c43c8e8ffe4938f9ad387"
+    }
+  ],
+  "local_equivalent_fix": "dac282dc5600b32488204dc425b95525798e897b",
+  "published_fix": "191a8c1119aa0c78705c43c8e8ffe4938f9ad387",
+  "published_fix_tree": "45e29f9832c04216b1c33ab6b6b7033d65f981e3",
+  "pull_request": 322,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "scope": "Historical hosted execution of the PR merge; no qualification of the subsequent fixes or later commits.",
+  "tested_head": "80bc62976a471d6522e8863e3d6518c50c7689c7",
+  "tested_head_tree": "65f87eaf0e37c54d567ab37b3c4d602e6946f357"
+}

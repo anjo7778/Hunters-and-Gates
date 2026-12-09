@@ -166,6 +166,36 @@ final class FoodRegionalCourierRouteTest {
         assertLaneJoin(lowerDock, next(lowerDock, Goal.TERMINAL));
     }
 
+    @Test void anEastTerminalKeepsTheSameNewTransferForOutboundAndSavedHomeResumption() {
+        var transfer = ORIGIN.offset(88, 1, 21); var terminal = transfer.east(20);
+        var outbound = FoodRegionalCourierRoute.next(ORIGIN, FLOORS, DOCK, terminal, at(DOCK), Goal.TERMINAL);
+        assertEquals(DISTRICT, outbound.path()); assertEquals(transfer, outbound.target()); assertFalse(outbound.finalDestination());
+        var load = FoodRegionalCourierRoute.next(ORIGIN, FLOORS, DOCK, terminal, at(transfer), Goal.TERMINAL);
+        assertEquals(LOCAL, load.path()); assertEquals(terminal, load.target()); assertTrue(load.finalDestination());
+        var returning = FoodRegionalCourierRoute.next(ORIGIN, FLOORS, DOCK, terminal, at(terminal), Goal.DOCK);
+        assertEquals(LOCAL, returning.path()); assertEquals(transfer, returning.target()); assertFalse(returning.finalDestination());
+        var home = FoodRegionalCourierRoute.next(ORIGIN, FLOORS, DOCK, terminal, at(transfer), Goal.DOCK);
+        assertEquals(DISTRICT, home.path()); assertEquals(DOCK, home.target()); assertTrue(home.finalDestination());
+    }
+
+    @Test void aNorthTerminalReturnsThroughItsOriginalFrontLaneAndARealLowerApproachJoin() {
+        var transfer = ORIGIN.offset(35, 1, -2); var terminal = transfer.north(20);
+        var outbound = FoodRegionalCourierRoute.next(ORIGIN, FLOORS, DOCK, terminal, at(DOCK), Goal.TRANSFER);
+        assertEquals(DISTRICT, outbound.path()); assertEquals(transfer, outbound.target()); assertTrue(outbound.finalDestination());
+        var actual = at(transfer).add(0, -1, 0);
+        var join = FoodRegionalCourierRoute.next(ORIGIN, FLOORS, DOCK, terminal, actual, Goal.DOCK);
+        assertLaneJoin(actual, join);
+    }
+
+    @Test void exactTwentyFourBlockEastApproachesStillRequireAnIntermediatePhysicalJoin() {
+        var transfer = ORIGIN.offset(88, 1, 21); var terminal = transfer.east(24);
+        var actual = at(terminal).add(1.3, 0, 0);
+        var join = FoodRegionalCourierRoute.next(ORIGIN, FLOORS, DOCK, terminal, actual, Goal.DOCK);
+        assertEquals(LOCAL, join.path()); assertFalse(join.finalDestination());
+        assertTrue(actual.distanceToSqr(at(join.target())) > 1.4 * 1.4 && actual.distanceToSqr(at(join.target())) <= 24 * 24);
+        assertTrue(Math.sqrt(join.target().distSqr(transfer)) + 1.4 <= 24);
+    }
+
     private static void assertLaneJoin(Vec3 actual, FoodRegionalCourierRoute.Step join) {
         assertEquals(LOCAL, join.path()); assertFalse(join.finalDestination());
         assertTrue(actual.distanceToSqr(at(join.target())) > 1.4 * 1.4 && actual.distanceToSqr(at(join.target())) <= 24 * 24,

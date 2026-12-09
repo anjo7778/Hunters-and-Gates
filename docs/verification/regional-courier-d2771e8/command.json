@@ -1,0 +1,25 @@
+{
+  "source_revision": "d2771e8bb7e3565c53c030c968bd3891ae9be61a",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PgameTestFilter=olderSourceBodyResumesOriginalLanesAndPhysicallyReturnsBeforeHome|easternTerminalUsesOriginalLaneForExactTwentyFourBlockRoundTrip",
+    ":runGameTestServer"
+  ],
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-runtime/freight-d2771e8/addon",
+  "started_utc": "2026-12-09T15:33:57.446377+00:00",
+  "methods": [
+    "olderSourceBodyResumesOriginalLanesAndPhysicallyReturnsBeforeHome",
+    "easternTerminalUsesOriginalLaneForExactTwentyFourBlockRoundTrip"
+  ],
+  "method_selection": "explicit methods only",
+  "launcher_inputs_sha256": {
+    "run_native_component_controls.py": "3b4687b6ebcd5966ffe6df41f9c33feffb56d5ddea9588d9f02987edee2fb4d8",
+    "run_regional_gradle.py": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a",
+    "declared-artifacts.init.gradle": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+  },
+  "monitor": "Read-only SIGQUIT and JDK thread dumps if shutdown remains unfinished for 60 seconds after actual tests complete. An interrupted invocation never qualifies as a completed process pass."
+}

@@ -259,6 +259,74 @@ def verify_journey(row: dict, report: dict, complete: bool) -> str:
     return cargo
 
 
+def verify_scene_admissions(observation: dict, final_chunks: list, allocation: dict) -> None:
+    """Validate retained physical admission history, not unvisited hypotheses.
+
+    Older reports used a single west-side layout and have no admission policy.
+    A new trace cannot omit its policy or turn a rejected, already visited area
+    back into available chunks. Repeated endpoint pairs may share an origin;
+    the original64 cap applies to distinct origins, not pair attempts.
+    """
+    names = {"district_origin_policy", "distinct_district_origins_considered", "scene_admission_attempts"}
+    if not names.intersection(observation):
+        return
+    require(names <= observation.keys(), "Regional scene admission omitted its original policy or retained history")
+    policy = observation["district_origin_policy"]
+    require(type(policy) is dict and same_json(policy, {
+        "translations": ["east_legacy", "west", "south"],
+        "maximum_distinct_origins": 64, "normal_plan_rotated": False,
+        "transfer_authority": "original FoodRegionalTransfer selection; legacy point retained when legal",
+        "protected_native_volumes_unchanged": True,
+    }), "Regional district selection changed its original layout, transfer authority or protected volumes")
+    considered = observation["distinct_district_origins_considered"]
+    require(type(considered) is int and 1 <= considered <= 64, "Regional scene exceeded its original distinct-origin bound")
+
+    def chunks(value: object) -> set[tuple[int, int]]:
+        require(type(value) is list and 1 <= len(value) <= 144
+                and all(type(p) is list and len(p) == 2 and all(type(n) is int for n in p) for p in value),
+                "Malformed bounded regional admission chunk list")
+        result = {tuple(p) for p in value}
+        require(len(result) == len(value), "Regional scene admission repeated a charged chunk")
+        return result
+
+    final = chunks(final_chunks)
+    probes = chunks(allocation.get("probe_chunks"))
+    require(probes <= final and type(allocation.get("required_chunks_before_padding")) is int
+            and allocation["required_chunks_before_padding"] == len(probes),
+            "Regional scene padding obscured the exact retained loaded/query union")
+    attempts = observation["scene_admission_attempts"]
+    measured = allocation.get("measured_cases")
+    require(type(attempts) is list and type(measured) is int and 1 <= len(attempts) <= measured,
+            "Missing or invented original physical scene admissions")
+    seen_origins = set()
+    previous = None
+    for index, attempt in enumerate(attempts):
+        require(type(attempt) is dict and set(attempt) == {
+            "origin", "retained_chunks_before", "declared_chunks", "required_total", "status"},
+            "Incomplete original physical scene admission")
+        origin = attempt["origin"]
+        require(type(origin) is list and len(origin) == 3 and all(type(n) is int for n in origin),
+                "Regional scene admission lost its exact original district origin")
+        vector(origin)
+        seen_origins.add(tuple(origin))
+        require(len(seen_origins) <= considered, "Visited regional origins exceed the declared original candidate count")
+        declared = chunks(attempt["declared_chunks"])
+        retained = attempt["retained_chunks_before"]
+        require(type(retained) is int and 1 <= retained <= len(declared)
+                and type(attempt["required_total"]) is int and attempt["required_total"] == len(declared)
+                and declared <= probes and declared <= final,
+                "Regional physical admission escaped or miscounted its retained scene")
+        if previous is not None:
+            require(previous <= declared and retained == len(previous),
+                    "A failed regional scene was recycled or its already loaded chunks were forgotten")
+        expected_status = "original_physical_admission_accepted" if index == len(attempts)-1 else "original_physical_admission_rejected"
+        require(attempt["status"] == expected_status,
+                "A passing regional report used an unfinished admission or continued after acceptance")
+        previous = declared
+    require(same_json(attempts[-1]["origin"], observation.get("full_food_plan", {}).get("origin")),
+            "The commissioned full Food layout differs from the physically accepted scene")
+
+
 def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> None:
     mode = commodity_mode(fresh)
     for phase, row in (("fresh", fresh), ("reopen", reopen)):
@@ -309,6 +377,7 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
             and allocation.get("body_search_radius") == 40 and allocation.get("target_search_radius") == 8
             and type(allocation.get("query_observations")) is int and allocation["query_observations"] > 0,
             "The measured complete-district scene was not frozen within the original navigation and chunk bounds")
+    verify_scene_admissions(observation, fresh["chunks"], allocation)
     require(observation.get("full_food_plan", {}).get("sites") == 19 and observation["full_food_plan"]["placements"] > 1000,
             "Warehouse-only construction cannot qualify the normal Food district")
     native = observation.get("original_pre_bootstrap_approval", {})

@@ -441,7 +441,15 @@ def geometry(report, endpoints, fresh):
     required = {"basis", "home_chunk", "police_chunk", "workshop_chunk", "declared_rectangle", "declared_chunks", "actual_door_distance_limit"}
     required |= {f"home_{kind}_{metric}_distance_squared" for kind in ("police", "workshop") for metric in ("minimum", "center")}
     fields(bounds, required)
-    points = [row["chunk"] for row in endpoints.values()]
+    points = [bounds[key+"_chunk"] for key in ("home", "police", "workshop")]
+    require(all(type(p) is list and len(p) == 2 and tuple(p) in metadata for p in points),
+            "Original declared population anchors lack native metadata")
+    require(metadata[tuple(points[1])]["type"] == "GovernmentBuildingLot"
+            and metadata[tuple(points[1])]["interior"] in {"City hall", "Courthouse"}
+            and metadata[tuple(points[1])]["schematic"] == "" and metadata[tuple(points[1])]["road"] is False,
+            "Original civic search anchor is not an eligible native government lot")
+    require(tuple(tuple(p) for p in points) == original_cluster(metadata),
+            "The preloaded population rectangle was not chosen by the original bounded metadata ranking")
     rectangle = [min(p[0] for p in points)-3, min(p[1] for p in points)-3,
                  max(p[0] for p in points)+3, max(p[1] for p in points)+3]
     x1, z1, x2, z2 = rectangle
@@ -452,12 +460,18 @@ def geometry(report, endpoints, fresh):
             "The original bounded population scene was widened, replaced or adaptively loaded")
     require(bounds["home_chunk"] == list(home["chunk"]), "Original source home chunk changed")
     for key, kind in (("police", "POLICE"), ("workshop", "WORKSHOP")):
-        target = endpoints[kind]["chunk"]
+        target = bounds[key+"_chunk"]
         delta = [abs(a-b) for a, b in zip(home["chunk"], target)]
-        require(bounds[key+"_chunk"] == list(target)
+        require((key == "police" or target == list(endpoints[kind]["chunk"]))
                 and bounds[f"home_{key}_minimum_distance_squared"] == sum(max(0, 16*d-15)**2 for d in delta)
                 and bounds[f"home_{key}_center_distance_squared"] == 256*sum(d*d for d in delta),
                 "Original metadata distances were substituted for physical doorway qualification")
+    selection = report.get("civic_selection")
+    if selection is None:
+        require(bounds["police_chunk"] == list(endpoints["POLICE"]["chunk"]),
+                "A different civic endpoint lacks bounded original selection evidence")
+    else:
+        civic_selection(selection, bounds, metadata, endpoints, report["chunks"])
     require(integer(report.get("metadata_elapsed_ms"), 0, 90_000), "Population metadata exceeded its original 90s query budget")
     furniture = report.get("declared_furniture")
     require(type(furniture) is list and len(furniture) <= 9, "Unbounded or missing declared native furniture")
@@ -472,6 +486,88 @@ def geometry(report, endpoints, fresh):
         require(at in known and type(row["after"]) is str and row["after"].startswith("Block{" + known[at] + "}"),
                 "Declared furnishing does not match its committed original physical qualifier")
         seen.add(key)
+
+
+def original_cluster(metadata):
+    """Independently retain the first minimum in original metadata order."""
+    homes = [p for p, r in metadata.items() if r["type"] == "HouseLot" and r["schematic"] == ""]
+    governments = [p for p, r in metadata.items() if r["type"] == "GovernmentBuildingLot"
+                   and r["interior"] in {"City hall", "Courthouse"} and r["schematic"] == ""]
+    stores = [p for p, r in metadata.items() if r["type"] == "StoreBuildingLot" and r["schematic"] == ""]
+    near = lambda a, b: a != b and sum(max(0, 16*abs(x-y)-15)**2 for x, y in zip(a, b)) <= 96**2
+    score = lambda a, b: sum((x-y)**2 for x, y in zip(a, b))
+    best, best_score = None, None
+    for home in homes:
+        for government in governments:
+            if not near(home, government):
+                continue
+            for store in stores:
+                if not near(home, store):
+                    continue
+                points = (home, government, store)
+                size = ((max(p[0] for p in points)-min(p[0] for p in points)+7)
+                        * (max(p[1] for p in points)-min(p[1] for p in points)+7))
+                candidate_score = score(home, government)+score(home, store)
+                if size <= 196 and (best_score is None or candidate_score < best_score):
+                    best, best_score = points, candidate_score
+    return best
+
+
+def civic_selection(selection, bounds, metadata, endpoints, chunks):
+    fields(selection, {"initial_police_chunk", "selected_police_chunk", "declared_rectangle", "candidate_limit",
+                       "loaded_chunks_before", "loaded_chunks_after", "forced_chunks_unchanged", "candidates"})
+    require(selection["initial_police_chunk"] == bounds["police_chunk"]
+            and selection["selected_police_chunk"] == list(endpoints["POLICE"]["chunk"])
+            and selection["declared_rectangle"] == bounds["declared_rectangle"]
+            and integer(selection["candidate_limit"], 16, 16)
+            and integer(selection["loaded_chunks_before"], len(chunks))
+            and selection["loaded_chunks_after"] == selection["loaded_chunks_before"]
+            and selection["forced_chunks_unchanged"] is True,
+            "Civic search changed the original scene, identity or loaded chunk ownership")
+    home = endpoints["HOUSE"]
+    x1, z1, x2, z2 = bounds["declared_rectangle"]
+    center_distance = lambda p: sum((a-b)**2 for a, b in zip(home["chunk"], p))
+    eligible = [p for p, row in metadata.items()
+                if row["type"] == "GovernmentBuildingLot" and row["interior"] in {"City hall", "Courthouse"}
+                and row["schematic"] == "" and row["road"] is False
+                and x1 < p[0] < x2 and z1 < p[1] < z2 and p != home["chunk"]
+                and sum(max(0, 16*abs(a-b)-15)**2 for a, b in zip(home["chunk"], p)) <= 96**2]
+    eligible.sort(key=lambda p: (center_distance(p), p[0], p[1]))
+    eligible = eligible[:16]
+    candidates = selection["candidates"]
+    require(type(candidates) is list and 1 <= len(candidates) <= len(eligible)
+            and [row.get("chunk") for row in candidates] == [list(p) for p in eligible[:len(candidates)]],
+            "Civic selection skipped or invented candidates outside the original bounded metadata")
+    for index, row in enumerate(candidates):
+        outcome = row.get("outcome")
+        require(outcome in {"native_road_missing", "physical_admission_failed", "local_geography_rejected", "selected"},
+                "Unknown original civic candidate result")
+        expected = {"chunk", "type", "interior", "adjacent_native_roads", "outcome"}
+        if outcome in {"local_geography_rejected", "selected"}:
+            expected |= {"door", "actual_home_distance_squared", "same_city"}
+        fields(row, expected)
+        candidate = tuple(row["chunk"])
+        require(row["type"] == metadata[candidate]["type"] and row["interior"] == metadata[candidate]["interior"],
+                "Civic candidate replaced original government metadata")
+        roads = row["adjacent_native_roads"]
+        require(type(roads) is list and len(roads) <= 4
+                and all(type(p) is list and len(p) == 2 and p in chunks
+                        and sum(abs(a-b) for a, b in zip(candidate, p)) == 1 for p in roads)
+                and len({tuple(p) for p in roads}) == len(roads)
+                and (not roads if outcome == "native_road_missing" else bool(roads)),
+                "Civic candidate lacks its loaded cardinal original road role")
+        if outcome in {"local_geography_rejected", "selected"}:
+            door = point(row["door"], True)
+            distance = sum((a-b)**2 for a, b in zip(home["door"], door))
+            require(row["actual_home_distance_squared"] == distance and type(row["same_city"]) is bool,
+                    "Civic physical doorway distance was changed")
+            if outcome == "selected":
+                require(index == len(candidates)-1 and candidate == endpoints["POLICE"]["chunk"]
+                        and door == endpoints["POLICE"]["door"] and row["same_city"] and distance <= 96**2,
+                        "Unqualified civic geography was selected")
+            else:
+                require(not row["same_city"] or distance > 96**2, "A qualified civic candidate was falsely rejected")
+    require(candidates[-1]["outcome"] == "selected", "No original physical civic candidate was selected")
 
 
 def city_state(raw, report, endpoints):

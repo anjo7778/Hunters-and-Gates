@@ -91,6 +91,31 @@ def reports(mode="food"):
     return fresh, reopen, source
 
 
+def scene_admission_controls(report):
+    """Synthetic failed/accepted scene shapes; not native preflight evidence."""
+    observation = report["observations"]
+    observation["district_origin_policy"] = {
+        "translations": ["east_legacy", "west", "south"],
+        "maximum_distinct_origins": 64, "normal_plan_rotated": False,
+        "transfer_authority": "original FoodRegionalTransfer selection; legacy point retained when legal",
+        "protected_native_volumes_unchanged": True,
+    }
+    observation["distinct_district_origins_considered"] = 6
+    observation["scene_admission_attempts"] = [
+        {"origin": [20, 65, 20], "retained_chunks_before": 2,
+         "declared_chunks": deepcopy(report["chunks"][:100]), "required_total": 100,
+         "status": "original_physical_admission_rejected"},
+        {"origin": [21, 65, 20], "retained_chunks_before": 100,
+         "declared_chunks": deepcopy(report["chunks"][:105]), "required_total": 105,
+         "status": "original_physical_admission_accepted"},
+    ]
+    observation["full_food_plan"]["origin"] = [21, 65, 20]
+    # Three further original query coordinates were retained at preflight.
+    # Deterministic padding follows that actual union, not every hypothesis.
+    observation["scene_allocation"]["probe_chunks"] = deepcopy(report["chunks"][:108])
+    observation["scene_allocation"]["required_chunks_before_padding"] = 108
+
+
 def original_owner_shapes(report):
     """Synthetic original-owner JSON shapes; never a saved native checkpoint."""
     row = report["deliveries"][-1]
@@ -239,6 +264,75 @@ class RegionalFoodVerifierTest(unittest.TestCase):
                 elif defect == "body_radius": allocation["body_search_radius"] = 39
                 elif defect == "target_radius": allocation["target_search_radius"] = 7
                 else: allocation["query_observations"] = 0
+                with self.assertRaises(ValueError): proof.verify_reports(fresh, reopen, source)
+
+    def test_sequential_scene_shape_retains_failed_areas_without_charging_unvisited_plans(self):
+        fresh, reopen, source = reports(); scene_admission_controls(fresh)
+        proof.verify_reports(fresh, reopen, source)
+        # A repeated endpoint pair may revisit the same layout without using
+        # another distinct origin or losing any already charged coordinates.
+        observation = fresh["observations"]
+        first, last = observation["scene_admission_attempts"]
+        first["origin"] = last["origin"][:]
+        observation["distinct_district_origins_considered"] = 1
+        proof.verify_reports(fresh, reopen, source)
+        # Do not mistake the64-distinct-origin cap for a64-pair-attempt cap.
+        repeated = [deepcopy(first) for _ in range(65)]
+        for attempt in repeated[1:]: attempt["retained_chunks_before"] = 100
+        observation["scene_admission_attempts"] = repeated + [last]
+        observation["scene_allocation"]["measured_cases"] = 66
+        proof.verify_reports(fresh, reopen, source)
+
+    def test_scene_policy_and_distinct_origin_limits_cannot_be_substituted(self):
+        for defect in ("missing_policy", "missing_history", "missing_count", "translations", "rotation", "protected",
+                       "cap", "boolean_cap", "authority", "count_zero", "count_large", "count_boolean", "count_small"):
+            with self.subTest(defect=defect):
+                fresh, reopen, source = reports(); scene_admission_controls(fresh)
+                observation = fresh["observations"]; policy = observation["district_origin_policy"]
+                if defect == "missing_policy": del observation["district_origin_policy"]
+                elif defect == "missing_history": del observation["scene_admission_attempts"]
+                elif defect == "missing_count": del observation["distinct_district_origins_considered"]
+                elif defect == "translations": policy["translations"].append("north")
+                elif defect == "rotation": policy["normal_plan_rotated"] = True
+                elif defect == "protected": policy["protected_native_volumes_unchanged"] = False
+                elif defect == "cap": policy["maximum_distinct_origins"] = 65
+                elif defect == "boolean_cap": policy["maximum_distinct_origins"] = True
+                elif defect == "authority": policy["transfer_authority"] = "synthetic arrival"
+                else:
+                    observation["distinct_district_origins_considered"] = {
+                        "count_zero": 0, "count_large": 65, "count_boolean": True, "count_small": 1}[defect]
+                with self.assertRaises(ValueError): proof.verify_reports(fresh, reopen, source)
+
+    def test_scene_admission_rejects_recycled_chunks_unfinished_preflight_and_changed_layout(self):
+        for defect in ("empty", "invented_attempt", "lost_chunk", "duplicate_chunk", "outside_final", "outside_probes",
+                       "boolean_chunk", "malformed_chunk", "wrong_total", "boolean_total", "wrong_retained", "zero_retained",
+                       "boolean_retained", "awaiting", "early_acceptance", "last_rejection", "changed_origin", "fractional_origin",
+                       "missing_origin", "missing_field", "padding_hides_retained_union"):
+            with self.subTest(defect=defect):
+                fresh, reopen, source = reports(); scene_admission_controls(fresh)
+                observation = fresh["observations"]; attempts = observation["scene_admission_attempts"]
+                first, last = attempts; allocation = observation["scene_allocation"]
+                if defect == "empty": attempts.clear()
+                elif defect == "invented_attempt": allocation["measured_cases"] = 1
+                elif defect == "lost_chunk": last["declared_chunks"][0] = fresh["chunks"][106][:]
+                elif defect == "duplicate_chunk": last["declared_chunks"][1] = last["declared_chunks"][0][:]
+                elif defect == "outside_final": last["declared_chunks"][0] = [99, 99]
+                elif defect == "outside_probes": last["declared_chunks"][0] = fresh["chunks"][120][:]
+                elif defect == "boolean_chunk": last["declared_chunks"][0][0] = False
+                elif defect == "malformed_chunk": last["declared_chunks"][0] = [0, 0, 0]
+                elif defect == "wrong_total": last["required_total"] -= 1
+                elif defect == "boolean_total": last["required_total"] = True
+                elif defect == "wrong_retained": last["retained_chunks_before"] -= 1
+                elif defect == "zero_retained": first["retained_chunks_before"] = 0
+                elif defect == "boolean_retained": first["retained_chunks_before"] = True
+                elif defect == "awaiting": first["status"] = "awaiting_original_preflight"
+                elif defect == "early_acceptance": first["status"] = "original_physical_admission_accepted"
+                elif defect == "last_rejection": last["status"] = "original_physical_admission_rejected"
+                elif defect == "changed_origin": last["origin"][0] += 1
+                elif defect == "fractional_origin": last["origin"][1] += .5
+                elif defect == "missing_origin": del observation["full_food_plan"]["origin"]
+                elif defect == "missing_field": del first["required_total"]
+                else: allocation["required_chunks_before_padding"] += 1
                 with self.assertRaises(ValueError): proof.verify_reports(fresh, reopen, source)
 
     def test_actual_walk_guards_keep_original_radii_and_no_adaptive_loading(self):

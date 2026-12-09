@@ -1,0 +1,55 @@
+[
+  {
+    "cases": 54,
+    "cases_with_issues": 0,
+    "file": "storefront/gametest-results.xml",
+    "issues": []
+  },
+  {
+    "cases": 1306,
+    "cases_with_issues": 1,
+    "file": "native-modern/full-native.xml",
+    "issues": [
+      {
+        "classname": "huntersgates:formation_arena",
+        "issues": [
+          {
+            "message": "(12885049, -60, 14187002) Every real winter pulse still lands: interruption cannot pass merely by making an expected hit miss: time=88741 damage=[1.5, 1.5, 1.5, 1.5, 1.5, 9.5] ticks=[88620, 88640, 88660, 88680, 88700, 88740] caster=(1.2885055202108448E7, -58.0, 1.418701276487259E7) target=(1.2885053446483646E7, -58.0, 1.4187014987421785E7) distance2=8.021943369986769 caster_speed=0.254 caster_motion=(0.0226915174538316, 0.0, -0.004846111104519173) transitions=[initial inside@88605 caster=(1.28850515E7, -58.0, 1.41870035E7) target=(1.28850515E7, -58.0, 1.41870095E7), leave live winter@88665 caster=(1.2885053446483646E7, -58.0, 1.4187007663371772E7) target=(1.2885053446483646E7, -58.0, 1.4187023663371772E7), return live winter@88668 caster=(1.2885053446483646E7, -58.0, 1.4187008987421785E7) target=(1.2885053446483646E7, -58.0, 1.4187014987421785E7)]",
+            "tag": "failure",
+            "text": ""
+          }
+        ],
+        "name": "briefheatandexitbetweenwinterpulsesresetshatterbuildup"
+      }
+    ]
+  },
+  {
+    "cases": 1308,
+    "cases_with_issues": 2,
+    "file": "legacy-wallet/gametest-results.xml",
+    "issues": [
+      {
+        "classname": "huntersgates:empty",
+        "issues": [
+          {
+            "message": "(8754086, -60, 9309041) One genuinely paid native sovereign breath releases its three finite volleys and causes real damage",
+            "tag": "failure",
+            "text": ""
+          }
+        ],
+        "name": "huntersgates:family_npc_destruction"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "issues": [
+          {
+            "message": "(8754012, -60, 9309371) net.minecraft.gametest.framework.GameTestAssertException: Owned-vehicle fixture finishes native entity IO and enters ticking status",
+            "tag": "failure",
+            "text": ""
+          }
+        ],
+        "name": "usedcartransfersoriginalpartsandfinitegoldtonativeguildwithoutcargoduplication"
+      }
+    ]
+  }
+]

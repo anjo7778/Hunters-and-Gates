@@ -69,9 +69,11 @@ public final class NativePopulationProof {
     private final Path directory=FMLPaths.GAMEDIR.get();
     private final List<ChunkPos> chunks=new ArrayList<>();
     private final List<String> checks=new ArrayList<>();
-    private final List<Map<String,Object>> inventory=new ArrayList<>(),fixtures=new ArrayList<>();
+    private final List<Map<String,Object>> inventory=new ArrayList<>(),fixtures=new ArrayList<>(),premiseDiagnostics=new ArrayList<>();
     private List<Map<String,Object>> metadataSearch=List.of();private long metadataMillis;
     private Map<String,Object> metadataBounds=Map.of();
+    private List<LotInfo> civicCandidates=List.of();
+    private Map<String,Object> civicSelection=Map.of();
     private final Map<UUID,Walk> walks=new LinkedHashMap<>();
     private final List<Observer> observers=new ArrayList<>();
     private MinecraftServer server;private ServerLevel level;private CityGenerationProvider provider;
@@ -224,6 +226,12 @@ public final class NativePopulationProof {
                 Map.entry("home_workshop_center_distance_squared",256*distance(neighborhood.home,neighborhood.workshop)),
                 Map.entry("declared_rectangle",List.of(minX,minZ,maxX,maxZ)),Map.entry("declared_chunks",chunks.size()),
                 Map.entry("actual_door_distance_limit",LOCAL_COMMUTE_RADIUS));
+        // This immutable rectangle is the entire physical search. Replacing
+        // an unsuitable civic candidate never requests another native chunk.
+        civicCandidates=governments.stream().filter(g->near(neighborhood.home,g)
+                &&g.chunk().x>minX&&g.chunk().x<maxX&&g.chunk().z>minZ&&g.chunk().z<maxZ)
+                .sorted(Comparator.comparingLong((LotInfo g)->distance(neighborhood.home,g))
+                        .thenComparingInt(g->g.chunk().x).thenComparingInt(g->g.chunk().z)).limit(16).toList();
         checks.add("bounded_original_metadata_selected_real_house_store_and_eligible_government");
         progress();
     }
@@ -255,14 +263,61 @@ public final class NativePopulationProof {
     private void furnish(){
         var h=provider.peekLot(level,neighborhood.home.chunk()).orElseThrow();var p=provider.peekLot(level,neighborhood.police.chunk()).orElseThrow();var w=provider.peekLot(level,neighborhood.workshop.chunk()).orElseThrow();
         require(provider.nativeHomeLot(h)&&provider.nativeGovernmentLot(p)&&provider.nativeStorefrontLot(w),"Loaded original provider metadata did not authorize the declared uses");
-        home=furnishBuilding(h,FacilityKind.HOUSE);police=furnishBuilding(p,FacilityKind.POLICE);workshop=furnishBuilding(w,FacilityKind.WORKSHOP);
+        home=furnishBuilding(h,FacilityKind.HOUSE);police=selectLoadedCivic();workshop=furnishBuilding(w,FacilityKind.WORKSHOP);
         require(home.site().equals(police.site())&&home.site().equals(workshop.site())
                 &&home.door().distSqr(police.door())<=LOCAL_COMMUTE_RADIUS*LOCAL_COMMUTE_RADIUS
                 &&home.door().distSqr(workshop.door())<=LOCAL_COMMUTE_RADIUS*LOCAL_COMMUTE_RADIUS,"Actual observed premises do not share the original bounded local employment geography");
         checks.add("original_native_structures_retained_with_declared_empty_cell_furniture");
     }
+    private NativeStorefrontEndpoint selectLoadedCivic(){
+        int loadedBefore=level.getChunkSource().getLoadedChunksCount();var forcedBefore=forced();
+        var attempted=new ArrayList<Map<String,Object>>();var selection=new LinkedHashMap<String,Object>();
+        selection.put("initial_police_chunk",metadataBounds.get("police_chunk"));selection.put("selected_police_chunk",List.of());
+        selection.put("declared_rectangle",metadataBounds.get("declared_rectangle"));selection.put("candidate_limit",16);
+        selection.put("loaded_chunks_before",loadedBefore);selection.put("candidates",attempted);civicSelection=selection;
+        try{
+            for(var candidate:civicCandidates){
+                var lot=provider.peekLot(level,candidate.chunk()).orElseThrow();
+                require(provider.nativeGovernmentLot(lot)&&lot.nativeType().equals(candidate.lotClass())
+                        &&lot.interior().equals(candidate.interior()),"Loaded original civic metadata changed");
+                var row=new LinkedHashMap<String,Object>();row.put("chunk",List.of(lot.chunk().x,lot.chunk().z));
+                row.put("type",lot.nativeType());row.put("interior",lot.interior());attempted.add(row);
+                var roads=new ArrayList<List<Integer>>();
+                for(var direction:HORIZONTAL){
+                    var cp=new ChunkPos(lot.chunk().x+direction.getStepX(),lot.chunk().z+direction.getStepZ());
+                    require(chunks.contains(cp)&&level.getChunkSource().getChunkNow(cp.x,cp.z)!=null,"Civic selection escaped the original loaded scene");
+                    var adjacent=provider.peekLot(level,cp).orElse(null);
+                    if(adjacent!=null&&adjacent.road())roads.add(List.of(cp.x,cp.z));
+                }
+                row.put("adjacent_native_roads",roads);
+                if(roads.isEmpty()){row.put("outcome","native_road_missing");continue;}
+                var furnishing=tryFurnishBuilding(lot,FacilityKind.POLICE,false);
+                if(furnishing==null){row.put("outcome","physical_admission_failed");continue;}
+                var endpoint=furnishing.endpoint;double distance=home.door().distSqr(endpoint.door());
+                row.put("door",point(endpoint.door()));row.put("actual_home_distance_squared",distance);row.put("same_city",home.site().equals(endpoint.site()));
+                if(!home.site().equals(endpoint.site())||distance>LOCAL_COMMUTE_RADIUS*LOCAL_COMMUTE_RADIUS){
+                    furnishing.before.forEach((at,state)->level.setBlock(at,state,2));row.put("outcome","local_geography_rejected");continue;
+                }
+                retainFurniture(furnishing,FacilityKind.POLICE);row.put("outcome","selected");
+                selection.put("selected_police_chunk",List.of(lot.chunk().x,lot.chunk().z));
+                checks.add("eligible_civic_selected_only_within_original_loaded_scene");return endpoint;
+            }
+            throw new IllegalStateException("The original loaded population rectangle contains no physically qualified eligible civic premises within 96 blocks: "+attempted);
+        }finally{
+            selection.put("loaded_chunks_after",level.getChunkSource().getLoadedChunksCount());selection.put("forced_chunks_unchanged",forcedBefore.equals(forced()));
+            require(loadedBefore==level.getChunkSource().getLoadedChunksCount()&&forcedBefore.equals(forced()),"Civic selection changed native chunk ownership");
+        }
+    }
     private NativeStorefrontEndpoint furnishBuilding(CityGenerationProvider.Lot lot,FacilityKind kind){
-        NativeStorefrontEndpoint observed=observe(lot.chunk(),kind);if(observed!=null)return observed;
+        var furnishing=tryFurnishBuilding(lot,kind,true);
+        require(furnishing!=null,"Actual native "+lot.nativeType()+" at "+lot.chunk()+" lacks the required complete reachable ground-floor furniture and road access");
+        retainFurniture(furnishing,kind);return furnishing.endpoint;
+    }
+    private void retainFurniture(Furnished furnishing,FacilityKind kind){
+        for(var entry:furnishing.placed.entrySet())fixtures.add(Map.of("use",kind.name(),"position",point(entry.getKey()),"before",furnishing.before.get(entry.getKey()).toString(),"after",entry.getValue().toString()));
+    }
+    private Furnished tryFurnishBuilding(CityGenerationProvider.Lot lot,FacilityKind kind,boolean diagnose){
+        NativeStorefrontEndpoint observed=observe(lot.chunk(),kind);if(observed!=null)return new Furnished(observed,Map.of(),Map.of());
         int base=lot.streetLevel()+1;
         for(int y=base;y<=base+7;y++)for(int z=lot.chunk().getMinBlockZ();z<=lot.chunk().getMaxBlockZ();z++)for(int x=lot.chunk().getMinBlockX();x<=lot.chunk().getMaxBlockX();x++){
             var door=new BlockPos(x,y,z);var state=level.getBlockState(door);
@@ -271,11 +326,92 @@ public final class NativePopulationProof {
                 if(direction.getAxis()!=state.getValue(DoorBlock.FACING).getAxis())continue;
                 var cells=interior(lot.chunk(),door.relative(direction),door);if(cells.size()<6)continue;
                 var furnishing=place(lot.chunk(),kind,door,cells);if(furnishing==null)continue;
-                for(var entry:furnishing.placed.entrySet())fixtures.add(Map.of("use",kind.name(),"position",point(entry.getKey()),"before",furnishing.before.get(entry.getKey()).toString(),"after",entry.getValue().toString()));
-                return furnishing.endpoint;
+                return furnishing;
             }
         }
-        throw new IllegalStateException("Actual native "+lot.nativeType()+" at "+lot.chunk()+" lacks the required complete reachable ground-floor furniture and road access");
+        // Preserve the actual rejected scene after every unsuccessful furniture
+        // arrangement was restored. This never plans metadata, loads terrain,
+        // changes the original observer, or turns a diagnostic into admission.
+        if(diagnose)try{premiseDiagnostics.add(premiseFailureSnapshot(lot,kind));}
+        catch(Exception diagnostic){premiseDiagnostics.add(Map.of("kind",kind.name(),"chunk",List.of(lot.chunk().x,lot.chunk().z),"diagnostic_error",diagnostic.toString()));}
+        return null;
+    }
+    /** Failure-only, bounded observation of already loaded native blocks. The
+     * original 256-column observer and all acceptance limits remain unchanged.
+     * Straight strips are diagnostic samples, not proposed connector paths. */
+    private Map<String,Object> premiseFailureSnapshot(CityGenerationProvider.Lot lot,FacilityKind kind){
+        int loadedBefore=level.getChunkSource().getLoadedChunksCount();var forcedBefore=forced();
+        var row=new LinkedHashMap<String,Object>();row.put("kind",kind.name());row.put("chunk",List.of(lot.chunk().x,lot.chunk().z));
+        row.put("scope","failure-only loaded block samples; no endpoint or path qualification");
+        var nearby=new LinkedHashMap<ChunkPos,CityGenerationProvider.Lot>();var lots=new ArrayList<Map<String,Object>>();
+        var positions=new ArrayList<ChunkPos>();positions.add(lot.chunk());
+        for(var direction:HORIZONTAL)positions.add(new ChunkPos(lot.chunk().x+direction.getStepX(),lot.chunk().z+direction.getStepZ()));
+        for(var cp:positions){
+            var found=provider.peekLot(level,cp).orElse(null);if(found!=null)nearby.put(cp,found);
+            var meta=new LinkedHashMap<String,Object>();meta.put("chunk",List.of(cp.x,cp.z));meta.put("loaded",level.getChunkSource().getChunkNow(cp.x,cp.z)!=null);
+            meta.put("id",found==null?"":found.id());meta.put("type",found==null?"":found.nativeType());meta.put("interior",found==null?"":found.interior());
+            meta.put("road",found!=null&&found.road());meta.put("street_level",found==null?null:found.streetLevel());
+            meta.put("schematic",found==null?"":found.schematic().orElse(""));lots.add(meta);
+        }
+        row.put("cached_lots",lots);row.put("metadata_operation","five read-only provider.peekLot calls; no native lotAt or planning calls");
+        var palettes=new LinkedHashMap<String,List<String>>();
+        for(String name:List.of("palette/modern/street/surface","palette/modern/street/lines","palette/modern/street/sidewalk","palette/street/sidewalk")){
+            var key=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cityworld",name));
+            var blocks=new TreeSet<String>();
+            for(var holder:net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTagOrEmpty(key))
+                blocks.add(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(holder.value()).toString());
+            palettes.put(name,List.copyOf(blocks));
+        }
+        row.put("loaded_street_palettes",palettes);
+        var chunk=level.getChunkSource().getChunkNow(lot.chunk().x,lot.chunk().z);
+        var doors=new ArrayList<Map<String,Object>>();var columns=new LinkedHashMap<BlockPos,Map<String,Object>>();
+        var materials=provider.nativeParkingAccessMaterials(level,false);int lowerDoors=0;
+        if(chunk!=null)for(int y=lot.streetLevel()+1;y<=lot.streetLevel()+8;y++)
+            for(int z=lot.chunk().getMinBlockZ();z<=lot.chunk().getMaxBlockZ();z++)for(int x=lot.chunk().getMinBlockX();x<=lot.chunk().getMaxBlockX();x++){
+                var door=new BlockPos(x,y,z);var state=chunk.getBlockState(door);
+                if(!(state.getBlock() instanceof DoorBlock)||state.getValue(DoorBlock.HALF)!=DoubleBlockHalf.LOWER)continue;
+                lowerDoors++;if(doors.size()>=16)continue;
+                doors.add(Map.of("position",point(door),"lower",state.toString(),"upper",chunk.getBlockState(door.above()).toString()));
+                for(var direction:HORIZONTAL){
+                    if(direction.getAxis()!=state.getValue(DoorBlock.FACING).getAxis())continue;
+                    // Include both immediate sides and the first neighboring
+                    // column; three lateral samples expose a pillar without
+                    // fabricating a detour around it.
+                    for(int distance=-1;distance<=16;distance++){
+                        var at=door.relative(direction,distance);var cp=new ChunkPos(at);
+                        if(Math.abs(cp.x-lot.chunk().x)+Math.abs(cp.z-lot.chunk().z)>1)break;
+                        for(int lateral=-1;lateral<=1;lateral++){
+                            var sample=at.relative(direction.getClockWise(),lateral);var sampleChunk=new ChunkPos(sample);
+                            if(columns.size()>=256||columns.containsKey(sample)||Math.abs(sampleChunk.x-lot.chunk().x)+Math.abs(sampleChunk.z-lot.chunk().z)>1)continue;
+                            var loaded=level.getChunkSource().getChunkNow(sampleChunk.x,sampleChunk.z);if(loaded==null)continue;
+                            var nativeLot=nearby.get(sampleChunk);var column=new LinkedHashMap<String,Object>();
+                            column.put("feet_cell",point(sample));column.put("lot_id",nativeLot==null?"":nativeLot.id());
+                            column.put("metadata_allowed",nativeLot!=null&&(sampleChunk.equals(lot.chunk())?nativeLot.equals(lot):nativeLot.road()));
+                            var cells=new ArrayList<Map<String,Object>>();
+                            for(int supportY=Math.max(loaded.getMinBuildHeight()+1,y-4);supportY<=Math.min(loaded.getMaxBuildHeight()-3,y);supportY++){
+                                var support=new BlockPos(sample.getX(),supportY,sample.getZ());var block=loaded.getBlockState(support);
+                                var cell=new LinkedHashMap<String,Object>();cell.put("position",point(support));cell.put("state",block.toString());
+                                cell.put("air",block.isAir());cell.put("fluid_empty",block.getFluidState().isEmpty());cell.put("block_entity",block.hasBlockEntity());
+                                cell.put("native_road_material",materials.test(block));
+                                cell.put("headroom",List.of(loaded.getBlockState(support.above()).toString(),loaded.getBlockState(support.above(2)).toString()));
+                                cell.put("collision_boxes",block.getCollisionShape(loaded,support).toAabbs().stream()
+                                        .map(box->List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ)).toList());
+                                var stair=NativePedestrianSupport.straightStairSurface16(loaded,support);
+                                cell.put("canonical_stair_surface16",stair.isPresent()?stair.getAsInt():null);cells.add(cell);
+                            }
+                            column.put("support_cells",cells);columns.put(sample,column);
+                        }
+                        if(distance>=0&&!cp.equals(lot.chunk()))break;
+                    }
+                }
+            }
+        row.put("lower_doors_seen",lowerDoors);row.put("doors",doors);row.put("columns",new ArrayList<>(columns.values()));
+        row.put("maximum_recorded_doors",16);row.put("maximum_recorded_columns",256);
+        row.put("loaded_chunks_before",loadedBefore);row.put("loaded_chunks_after",level.getChunkSource().getLoadedChunksCount());
+        row.put("forced_chunks_unchanged",forcedBefore.equals(forced()));
+        require(loadedBefore==level.getChunkSource().getLoadedChunksCount()&&forcedBefore.equals(forced()),"Premise failure diagnostic changed native chunk ownership");
+        return row;
     }
     private List<BlockPos> interior(ChunkPos cp,BlockPos first,BlockPos door){
         var queue=new ArrayDeque<BlockPos>();var seen=new HashSet<BlockPos>();var cells=new ArrayList<BlockPos>();
@@ -507,6 +643,8 @@ public final class NativePopulationProof {
             report.put("chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());report.put("native_metadata",inventory);report.put("declared_furniture",fixtures);report.put("checks",checks);report.put("walks",walkRows());
             report.put("metadata_search",metadataSearch);report.put("metadata_elapsed_ms",metadataMillis);
             report.put("metadata_bounds",metadataBounds);
+            if(!civicSelection.isEmpty())report.put("civic_selection",civicSelection);
+            if(!premiseDiagnostics.isEmpty())report.put("premise_failure_diagnostics",premiseDiagnostics);
             var doors=new ArrayList<Map<String,Object>>();
             for(var endpoint:new NativeStorefrontEndpoint[]{home,police,workshop})if(endpoint!=null)
                 doors.add(Map.of("kind",endpoint.facilityKind().name(),"position",point(endpoint.door()),"site",endpoint.site().toString(),

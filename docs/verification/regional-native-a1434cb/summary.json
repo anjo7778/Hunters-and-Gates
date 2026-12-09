@@ -1,0 +1,101 @@
+{
+  "source": "a1434cb240ff6cf069014ae8bd2b1c9af5da3479",
+  "run": "regional-09",
+  "native_status": "failed",
+  "failure": "java.lang.IllegalStateException: Native endpoint selection failed at protected_native_footprint before Food commissioning: road_rejections=6, last_mile_rejections=171, protected_native_footprint_rejections=28, scene_budget_rejections=0, explicitly_loaded_chunks=45, charged_query_chunks=48",
+  "launcher_exit_code": 0,
+  "elapsed_seconds": 240.01290381500007,
+  "source_inputs": {
+    "status": "verified",
+    "tree": "7728533e4ce4b194cb94424ec05c43c13d789f61"
+  },
+  "independent_check": {
+    "status": "rejected",
+    "reason": "Missing successful exact native regional process"
+  },
+  "declared_chunks": 45,
+  "charged_query_chunks": 48,
+  "parking_observations": 40,
+  "physical_parking_endpoints": 12,
+  "physical_storefronts": 5,
+  "measured_scene_rejections": {
+    "protected_native_footprint": 28,
+    "road": 6,
+    "last_mile": 171
+  },
+  "deliveries": 0,
+  "retained_payloads": [
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/regional-a1434cb/addon/build/city-regional-food-native-regional-09/regional-food-fresh-stopped.json",
+      "retained": "regional-food-fresh-stopped.json",
+      "original_sha256": "3bdd5856f162198ee3ebaa106da4be4cb1e4d47aaa9b62872be8943dc4ea8765",
+      "retained_sha256": "3bdd5856f162198ee3ebaa106da4be4cb1e4d47aaa9b62872be8943dc4ea8765"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/regional-a1434cb/addon/build/city-regional-food-native-regional-09/regional-food-fresh.json",
+      "retained": "regional-food-fresh.json",
+      "original_sha256": "c9e1255c3f6a410c3068d087c35d16f399f06cd650c744cbbc1a7a68e45678af",
+      "retained_sha256": "c9e1255c3f6a410c3068d087c35d16f399f06cd650c744cbbc1a7a68e45678af"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/regional-a1434cb/addon/build/city-regional-food-native-regional-09/regional-food-source.json",
+      "retained": "regional-food-source.json.gz",
+      "original_sha256": "8318ee71fc6d765773f03df2d5fa54ea0c90b04aac360d5650244ee595a4fc7b",
+      "retained_sha256": "63b0435373c03a8c0369c6a83c159eadd1654eaca74023f7fb583ec3653f3fd5"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-native-fresh-a1434cb-regional-09.log",
+      "retained": "native-runtime.log.gz",
+      "original_sha256": "5bd13a483d9612b348d6056690f19b2f8c60a36ae04c76036a3e36d8ed6df1e8",
+      "retained_sha256": "2ed15f45e21bce961365270ed6de646dce6634543a48b8abd49a27a2c2941617"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-native-fresh-a1434cb-regional-09-memory.jsonl",
+      "retained": "native-memory.jsonl.gz",
+      "original_sha256": "862da93d7a7ceb8850c6e02ce5b17d8f7da42a7621f0ec1a81b1f81c16900674",
+      "retained_sha256": "03c9d413a56e78483581294a8897797da58a334f5529ff35d18fb6dd114fa514"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-native-fresh-a1434cb-regional-09-launch.json",
+      "retained": "launch.json",
+      "original_sha256": "892f4db033455ed3114497ea125d7097f4fec3cff77642be4e60894b47a52c11",
+      "retained_sha256": "892f4db033455ed3114497ea125d7097f4fec3cff77642be4e60894b47a52c11"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/regional-a1434cb/addon/build/city-regional-food-native-regional-09/checkpoints/fresh/data/hunter_society.dat",
+      "retained": "original-owners/fresh/data/hunter_society.dat",
+      "original_sha256": "00cf10649f0aeb1153071fceb0d2aa40bc65814485ed582cbd4e229833a1a7ec",
+      "retained_sha256": "00cf10649f0aeb1153071fceb0d2aa40bc65814485ed582cbd4e229833a1a7ec"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/regional-a1434cb/addon/build/city-regional-food-native-regional-09/checkpoints/fresh/data/huntersgates_food_economy.dat",
+      "retained": "original-owners/fresh/data/huntersgates_food_economy.dat",
+      "original_sha256": "5e80f01c66c76a12cf58d25f360a611d80366ef107e403fea1109d254f4ef4ab",
+      "retained_sha256": "5e80f01c66c76a12cf58d25f360a611d80366ef107e403fea1109d254f4ef4ab"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/monitor_native_run.py",
+      "retained": "launcher-inputs/monitor_native_run.py",
+      "original_sha256": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8",
+      "retained_sha256": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+      "retained": "launcher-inputs/run_regional_gradle.py",
+      "original_sha256": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a",
+      "retained_sha256": "2627d9a5f02a906b702af00d2567cc3c03301c82570e82477f170121ac2e744a"
+    },
+    {
+      "original": "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+      "retained": "launcher-inputs/declared-artifacts.init.gradle",
+      "original_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+      "retained_sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+    },
+    {
+      "original": "/workspace/scratch/94b3c3cd9e25/retain_regional_run.py",
+      "retained": "launcher-inputs/retain_regional_run.py",
+      "original_sha256": "b027d5d76810b48215cd5c50eb37a8a460af9c02b949e3dc3a4633bdd795060b",
+      "retained_sha256": "b027d5d76810b48215cd5c50eb37a8a460af9c02b949e3dc3a4633bdd795060b"
+    }
+  ]
+}

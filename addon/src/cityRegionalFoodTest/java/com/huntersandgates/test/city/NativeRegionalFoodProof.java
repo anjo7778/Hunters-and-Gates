@@ -67,6 +67,11 @@ public final class NativeRegionalFoodProof {
     private record MeasuredScene(NativeParkingEndpoint source,NativeParkingEndpoint destination,
             NativeStorefrontEndpoint shop,FoodSavedData.District district,RoadVehicleRoute.Path road) {}
     private final List<MeasuredScene> measuredScenes=new ArrayList<>();
+    private MeasuredScene activeScene;
+    private int sceneCaseCursor;
+    private boolean measuredAllocation,sceneSelected;
+    private final Map<BlockPos,FoodDistrictBuilder.Approval> districtPreflights=new HashMap<>();
+    private final List<Map<String,Object>> sceneAdmissions=new ArrayList<>();
     private List<ChunkPos> probeChunks=List.of();
     private Set<ChunkPos> frozenScene=Set.of();
     private final Set<ChunkPos> physicalProbes=new LinkedHashSet<>();
@@ -254,8 +259,11 @@ public final class NativeRegionalFoodProof {
                 if(cursor==chunks.size()){
                     if(chunks.stream().anyMatch(c->!level.areEntitiesLoaded(c.toLong())||!level.isPositionEntityTicking(c.getMiddleBlockPosition(80))))return;
                     if(phase.equals("reopen")){cursor=0;prepareReopened();stage=10;}
-                    else if(frozenScene.isEmpty()){cursor=0;candidates();stage=2;}
-                    else{selectScene();commission();stage=3;}return;
+                    else if(!measuredAllocation){cursor=0;candidates();stage=2;}
+                    else if(!sceneSelected){
+                        if(selectScene()){sceneSelected=true;freezeSelectedScene();}
+                        else reserveNextMeasuredScene();
+                    }else{commission();stage=3;}return;
                 }
                 var cp=chunks.get(cursor);
                 if(pending==null){pending=provider.planLot(level,cp);return;}
@@ -393,10 +401,15 @@ public final class NativeRegionalFoodProof {
         int checked=0,roadRejected=0,lastMileRejected=0,protectedRejected=0;
         var ordered=balancedParking();var required=new LinkedHashSet<>(physicalProbes);
         var proposals=new HashMap<BlockPos,FoodSavedData.District>();
+        var originChoices=new HashMap<NativeParkingEndpoint,List<BlockPos>>();
         var accepted=new ArrayList<Map<String,Object>>();var budgetRejected=new ArrayList<Map<String,Object>>();
         observations.put("original_observed_parking",parking);
         observations.put("original_observed_storefronts",storefronts.stream().map(s->Map.of("id",s.facilityId(),
                 "lot",s.lotId(),"entrance",coordinates(s.entrance()))).toList());
+        observations.put("district_origin_policy",Map.of("translations",List.of("east_legacy","west","south"),
+                "maximum_distinct_origins",MAX_ATTEMPTS,"normal_plan_rotated",false,
+                "transfer_authority","original FoodRegionalTransfer selection; legacy point retained when legal",
+                "protected_native_volumes_unchanged",true));
         pairs:for(int offset=1;offset<ordered.size();offset++)for(int index=0;index<ordered.size();index++){
             var a=ordered.get(index);var b=ordered.get((index+offset)%ordered.size());
             if(!sourceParking.contains(a)||a.lotId().equals(b.lotId()))continue;
@@ -410,17 +423,19 @@ public final class NativeRegionalFoodProof {
             if(path==null||path.distance()<24||path.distance()>128){roadRejected++;continue;}
             require(physicalProbes.containsAll(NativeRegionalFoodScenePlanner.roadCoverage(path)),"Observed road columns escaped native query accounting");
             for(var shop:storefronts){
-                double last=shop.entrance().distSqr(new BlockPos(b.service().x(),(int)Math.floor(b.service().y()),b.service().z()));
+                double last=shop.entrance().distSqr(serviceCell(b));
                 if(last<=9||last>24*24){lastMileRejected++;continue;}
-                for(int raise:new int[]{1,2}){
-                    var proposedOrigin=new BlockPos(a.service().x()+22,(int)Math.floor(a.service().y())+raise,a.service().z()-21);
+                for(var proposedOrigin:originChoices.computeIfAbsent(a,NativeRegionalFoodProof::districtOrigins)){
+                    if(!proposals.containsKey(proposedOrigin)&&proposals.size()>=MAX_ATTEMPTS)continue;
                     var proposed=proposals.computeIfAbsent(proposedOrigin,p->new FoodSavedData.District(DISTRICT,level.dimension().location().toString(),p));
+                    var sourceSite=proposed.plan().sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
+                    var sourceService=serviceCell(a);
+                    if(FoodRegionalTransfer.select(proposed.plan(),sourceSite.loadingDock(),sourceService).isEmpty())continue;
                     boolean protectedVolume=proposed.plan().placements().stream().anyMatch(p->a.footprint().contains(p.position().getX(),p.position().getZ())
                             ||b.footprint().contains(p.position().getX(),p.position().getZ())||shop.footprint().contains(p.position().getX(),p.position().getZ()));
                     if(protectedVolume){protectedRejected++;continue;}
                     var coverage=NativeRegionalFoodScenePlanner.guardCoverage(chunks,proposed.plan(),
-                            new BlockPos(a.service().x(),(int)Math.floor(a.service().y()),a.service().z()),
-                            new BlockPos(b.service().x(),(int)Math.floor(b.service().y()),b.service().z()),shop.entrance());
+                            serviceCell(a),serviceCell(b),shop.entrance());
                     var expanded=new LinkedHashSet<>(required);expanded.addAll(coverage.required());
                     expanded.addAll(NativeRegionalFoodScenePlanner.roadSearchCoverage(path));
                     if(expanded.size()>MAX_CHUNKS){
@@ -428,14 +443,15 @@ public final class NativeRegionalFoodProof {
                                 "source_service",a.service(),"destination_service",b.service(),"doorway",coordinates(shop.entrance()),
                                 "retained_probe_and_case_union",expanded.size(),"coverage",coverage.receipt()));continue;
                     }
-                    required.addAll(expanded);measuredScenes.add(new MeasuredScene(a,b,shop,proposed,path));
+                    measuredScenes.add(new MeasuredScene(a,b,shop,proposed,path));
                     if(accepted.size()<MAX_ATTEMPTS)accepted.add(Map.of("origin",coordinates(proposed.origin),"source_service",a.service(),
                             "destination_service",b.service(),"doorway",coordinates(shop.entrance()),"road",path.references(),
-                            "last_mile_squared",last,"retained_probe_and_case_union",required.size(),"coverage",coverage.receipt()));
+                            "last_mile_squared",last,"retained_probe_and_case_union",expanded.size(),"coverage",coverage.receipt()));
                 }
             }
         }
         observations.put("measured_scene_cases",accepted);observations.put("measured_scene_budget_rejections",budgetRejected);
+        observations.put("distinct_district_origins_considered",proposals.size());
         observations.put("measured_scene_rejections",Map.of("road",roadRejected,"last_mile",lastMileRejected,"protected_native_footprint",protectedRejected));
         require(physicalChunkQueries>0,"Original native physical chunk observation hook was not executed");
         if(measuredScenes.isEmpty()){
@@ -446,8 +462,60 @@ public final class NativeRegionalFoodProof {
                     +", scene_budget_rejections="+budgetRejected.size()+", explicitly_loaded_chunks="+chunks.size()+", charged_query_chunks="+physicalProbes.size());
         }
         checks.add("native_endpoints_observed_before_scene_allocation");
-        probeChunks=List.copyOf(physicalProbes);
-        int necessary=required.size(),alreadyLoaded=chunks.size();
+        // Rank each independent hypothesis using only already retained native
+        // metadata. An unvisited alternate plan does not consume scene chunks.
+        var scores=new HashMap<BlockPos,int[]>();
+        for(var measured:measuredScenes)scores.computeIfAbsent(measured.district().origin,
+                ignored->knownOccupancy(measured.district().plan()));
+        measuredScenes.sort(Comparator.comparingInt((MeasuredScene m)->scores.get(m.district().origin)[0])
+                .thenComparingInt(m->scores.get(m.district().origin)[1])
+                .thenComparingInt(m->m.district().origin.getY())
+                .thenComparingInt(m->m.district().origin.getX()).thenComparingInt(m->m.district().origin.getZ()));
+        observations.put("scene_hypothesis_order",measuredScenes.stream().limit(MAX_ATTEMPTS).map(m->Map.of(
+                "origin",coordinates(m.district().origin),"known_occupied_columns",scores.get(m.district().origin)[0],
+                "unknown_columns",scores.get(m.district().origin)[1])).toList());
+        observations.put("scene_admission_attempts",sceneAdmissions);
+        measuredAllocation=true;reserveNextMeasuredScene();
+    }
+    private int[] knownOccupancy(FoodDistrictPlan plan){
+        var known=new HashMap<ChunkPos,String>();
+        if(observations.get("metadata_scene_selection") instanceof Map<?,?> metadata
+                &&metadata.get("original_lot_metadata_observations") instanceof List<?> rows)
+            for(var entry:rows)if(entry instanceof Map<?,?> row&&Boolean.TRUE.equals(row.get("known"))
+                    &&row.get("chunk") instanceof List<?> pair&&pair.size()==2
+                    &&pair.get(0) instanceof Number x&&pair.get(1) instanceof Number z&&row.get("native_type") instanceof String type)
+                known.put(new ChunkPos(x.intValue(),z.intValue()),type);
+        var columns=new HashSet<Long>();int occupied=0,unknown=0;
+        for(var placement:plan.placements()){
+            var pos=placement.position();if(!columns.add(BlockPos.asLong(pos.getX(),0,pos.getZ())))continue;
+            String type=known.get(new ChunkPos(pos));
+            if(type==null)unknown++;else if(!Set.of("NatureLot","VanillaNatureLot").contains(type))occupied++;
+        }
+        return new int[]{occupied,unknown};
+    }
+    /** Append only a selected candidate's requested chunks. Failed physical
+     * preflights retain all their loaded/query coordinates in later attempts. */
+    private void reserveNextMeasuredScene(){
+        while(sceneCaseCursor<measuredScenes.size()){
+            var next=measuredScenes.get(sceneCaseCursor++);var rejected=districtPreflights.get(next.district().origin);
+            if(rejected!=null&&!rejected.allowed())continue;
+            var coverage=NativeRegionalFoodScenePlanner.guardCoverage(chunks,next.district().plan(),
+                    serviceCell(next.source()),serviceCell(next.destination()),next.shop().entrance());
+            var required=new LinkedHashSet<>(physicalProbes);required.addAll(chunks);required.addAll(coverage.required());
+            required.addAll(NativeRegionalFoodScenePlanner.roadSearchCoverage(next.road()));
+            if(required.size()>MAX_CHUNKS)continue;
+            var receipt=new LinkedHashMap<String,Object>();receipt.put("origin",coordinates(next.district().origin));
+            receipt.put("retained_chunks_before",chunks.size());receipt.put("declared_chunks",required.stream().map(c->List.of(c.x,c.z)).toList());
+            receipt.put("required_total",required.size());receipt.put("status","awaiting_original_preflight");sceneAdmissions.add(receipt);
+            int alreadyLoaded=chunks.size();var additions=new ArrayList<>(required);additions.removeAll(chunks);
+            additions.sort(Comparator.comparingInt((ChunkPos c)->c.z).thenComparingInt(c->c.x));chunks.addAll(additions);
+            physicalProbes.addAll(required);cursor=alreadyLoaded;activeScene=next;return;
+        }
+        throw new IllegalStateException("No remaining measured full district fits the retained144-chunk ledger and original preflight: "+placementFailures);
+    }
+    private void freezeSelectedScene(){
+        var required=new LinkedHashSet<>(physicalProbes);required.addAll(chunks);
+        probeChunks=List.copyOf(required);int necessary=required.size(),alreadyLoaded=chunks.size();
         // Retain the existing exactly144 fixture gate. Spare declared chunks
         // are selected now, not in response to a moving actor or a failed path.
         for(int radius=0;required.size()<MAX_CHUNKS&&radius<=MAX_CHUNKS;radius++)
@@ -465,30 +533,60 @@ public final class NativeRegionalFoodProof {
                 "body_search_radius",40,"target_search_radius",8,"query_observations",physicalChunkQueries));
         checks.add("all_probe_chunks_retained_in_frozen_scene");
     }
-    private void selectScene(){
-        var preflights=new HashMap<BlockPos,FoodDistrictBuilder.Approval>();
-        for(var measured:measuredScenes){
+    /** Translate the same complete original layout; no rotation, substituted
+     * site, cleared terrain or new road is used. All translations share the
+     * existing64 distinct-origin cap and the same physical scene ledger. */
+    private static BlockPos serviceCell(NativeParkingEndpoint endpoint){
+        return new BlockPos(endpoint.service().x(),(int)Math.ceil(endpoint.service().y()),endpoint.service().z());
+    }
+    private static List<BlockPos> districtOrigins(NativeParkingEndpoint endpoint){
+        var template=FoodSavedData.createPlan(DISTRICT,BlockPos.ZERO);
+        var source=template.sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
+        int maxX=template.placements().stream().mapToInt(p->p.position().getX()).max().orElseThrow();
+        int x=endpoint.service().x(),z=endpoint.service().z(),y=(int)Math.ceil(endpoint.service().y());
+        var result=new ArrayList<BlockPos>();
+        for(int raise:new int[]{1,2}){
+            result.add(new BlockPos(x+22,y+raise,z-source.loadingDock().getZ()));
+            result.add(new BlockPos(x-maxX-20,y+raise,z-source.loadingDock().getZ()));
+            result.add(new BlockPos(x-source.loadingDock().getX(),y+raise,z+22));
+        }
+        return List.copyOf(result);
+    }
+    private boolean selectScene(){
+        for(var measured:List.of(activeScene)){
+            var receipt=sceneAdmissions.getLast();receipt.put("status","original_physical_admission_rejected");
             var a=measured.source();var b=measured.destination();var shop=measured.shop();var proposed=measured.district();
             if(!physical(()->NativeParkingObservation.matches(level,a)&&NativeParkingObservation.matches(level,b)
                     &&NativeStorefrontObservation.matches(level,shop)&&NativeRoadNavigation.restore(level,measured.road().references()).isPresent()))continue;
             var coverage=NativeRegionalFoodScenePlanner.guardCoverage(chunks,proposed.plan(),
-                    new BlockPos(a.service().x(),(int)Math.floor(a.service().y()),a.service().z()),
-                    new BlockPos(b.service().x(),(int)Math.floor(b.service().y()),b.service().z()),shop.entrance());
-            require(coverage.covered()&&frozenScene.containsAll(NativeRegionalFoodScenePlanner.roadSearchCoverage(measured.road())),
-                    "The frozen regional scene omitted an admitted native search or normal Food placement");
-            var validation=preflights.get(proposed.origin);boolean first=validation==null;
-            if(first){validation=FoodDistrictBuilder.preflight(level,proposed.plan());preflights.put(proposed.origin,validation);}
+                    serviceCell(a),serviceCell(b),shop.entrance());
+            require(coverage.covered()&&new HashSet<>(chunks).containsAll(NativeRegionalFoodScenePlanner.roadSearchCoverage(measured.road())),
+                    "The selected regional scene omitted an admitted native search or normal Food placement");
+            var validation=districtPreflights.get(proposed.origin);boolean first=validation==null;
+            if(first){validation=physical(()->FoodDistrictBuilder.preflight(level,proposed.plan()));districtPreflights.put(proposed.origin,validation);}
             if(!validation.allowed()){
                 if(first&&placementFailures.size()<MAX_ATTEMPTS)placementFailures.add(Map.of("origin",coordinates(proposed.origin),"reason",validation.reason(),
                         "obstruction",validation.obstruction()==null?List.of():coordinates(validation.obstruction())));continue;
+            }
+            var sourceSite=proposed.plan().sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
+            var sourceService=serviceCell(a);
+            var steps=declaredSteps(proposed.plan(),sourceSite,sourceService);
+            var blockedStep=steps.stream().filter(p->a.footprint().contains(p.getX(),p.getZ())
+                    ||b.footprint().contains(p.getX(),p.getZ())||shop.footprint().contains(p.getX(),p.getZ())
+                    ||!physical(()->clearSupportedStep(p))).findFirst();
+            if(blockedStep.isPresent()){
+                if(placementFailures.size()<MAX_ATTEMPTS)placementFailures.add(Map.of("origin",coordinates(proposed.origin),
+                        "reason","Declared three-block approach is not clear and supported outside the native volumes",
+                        "obstruction",coordinates(blockedStep.orElseThrow())));
+                continue;
             }
             district=proposed;warehouse=district.plan().sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
             observations.put("native_walk_search_coverage",coverage.receipt());
             plan=NativeParkingCommissioning.draft(level,List.of(a,b));origin=plan.facility(a.facilityId()).orElseThrow();destination=plan.facility(b.facilityId()).orElseThrow();
             // Registration publishes this exact generated retail endpoint later.
-            storefronts.clear();storefronts.add(shop);return;
+            storefronts.clear();storefronts.add(shop);receipt.put("status","original_physical_admission_accepted");return true;
         }
-        throw new IllegalStateException("No complete normal Food district passed original preflight beside two actual native parking endpoints and a <=24-block storefront; "+placementFailures);
+        return false;
     }
 
     private void commission()throws Exception{
@@ -520,14 +618,36 @@ public final class NativeRegionalFoodProof {
         observations.put("full_food_plan",Map.of("fingerprint",district.fingerprint,"origin",coordinates(district.origin),
                 "sites",district.plan().sites().size(),"placements",district.plan().placements().size()));
     }
+    private static List<BlockPos> declaredSteps(FoodDistrictPlan plan,FoodDistrictPlan.Site source,BlockPos terminal){
+        var transfer=FoodRegionalTransfer.select(plan,source.loadingDock(),terminal).orElseThrow();
+        int dx=terminal.getX()-transfer.getX(),dz=terminal.getZ()-transfer.getZ();
+        int stepX=Math.abs(dx)>=Math.abs(dz)?Integer.signum(dx):0;
+        int stepZ=stepX==0?Integer.signum(dz):0;
+        require(stepX!=0||stepZ!=0,"The native parking service cannot occupy the original district transfer");
+        var columns=new HashSet<Long>();
+        for(var placement:plan.placements())columns.add(BlockPos.asLong(placement.position().getX(),0,placement.position().getZ()));
+        var edge=transfer;
+        for(int distance=0;columns.contains(BlockPos.asLong(edge.getX(),0,edge.getZ()))&&distance<24;distance++)edge=edge.offset(stepX,0,stepZ);
+        require(!columns.contains(BlockPos.asLong(edge.getX(),0,edge.getZ())),"The approach must leave the original footprint within24 blocks");
+        var result=new ArrayList<BlockPos>();
+        for(int side=-1;side<=1;side++){
+            var point=edge.below(2).offset(-stepZ*side,0,stepX*side);
+            require(!columns.contains(BlockPos.asLong(point.getX(),0,point.getZ())),"Declared approach must remain outside the complete original Food plan");
+            result.add(point);
+        }
+        return List.copyOf(result);
+    }
+    private boolean clearSupportedStep(BlockPos pos){
+        return level.hasChunkAt(pos)&&level.getBlockState(pos).isAir()
+                &&level.getBlockState(pos.below()).isCollisionShapeFullBlock(level,pos.below())
+                &&level.getBlockState(pos.above()).isAir()&&level.getBlockState(pos.above(2)).isAir();
+    }
     private void constructPedestrianStep(){
-        var transfer=new BlockPos(district.origin.getX()-2,warehouse.floorOrigin().getY()+1,warehouse.floorOrigin().getZ()-2);
-        for(int dz=-1;dz<=1;dz++){
-            var pos=transfer.west(2).below(2).offset(0,0,dz);
+        var position=origin.servicePosition();
+        var terminal=new BlockPos((int)Math.floor(position.x),(int)Math.ceil(position.y),(int)Math.floor(position.z));
+        for(var pos:declaredSteps(district.plan(),warehouse,terminal)){
             require(!origin.footprint().contains(pos.getX(),pos.getZ())&&!destination.footprint().contains(pos.getX(),pos.getZ())
-                            &&!store.footprint().contains(pos.getX(),pos.getZ())&&level.getBlockState(pos).isAir()
-                            &&level.getBlockState(pos.below()).isCollisionShapeFullBlock(level,pos.below())
-                            &&level.getBlockState(pos.above()).isAir()&&level.getBlockState(pos.above(2)).isAir(),
+                            &&!store.footprint().contains(pos.getX(),pos.getZ())&&clearSupportedStep(pos),
                     "Declared pedestrian step lacks clear supported space outside the protected native volumes");
             require(level.setBlock(pos,Blocks.SMOOTH_STONE.defaultBlockState(),2),"Declared pedestrian step was not placed");
             pedestrianSteps.add(Map.of("position",coordinates(pos),"before","minecraft:air","after","minecraft:smooth_stone"));

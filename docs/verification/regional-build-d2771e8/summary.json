@@ -1,0 +1,54 @@
+{
+  "source_revision": "d2771e8bb7e3565c53c030c968bd3891ae9be61a",
+  "head_after": "d2771e8bb7e3565c53c030c968bd3891ae9be61a",
+  "clean_after": true,
+  "exit_code": 0,
+  "elapsed_seconds": 137.706,
+  "suite_count": 340,
+  "case_count": 1696,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "log_sha256": "2989b1f7782ebc34531c0f945d02b1528065a0ffa761511bd66c89fdd22cb68a",
+  "qualified": true,
+  "addon_archive": {
+    "path": "/workspace/scratch/9d34ff152c3f/native-runtime/freight-d2771e8/addon/build/libs/huntersgates-0.6.0-alpha.5.jar",
+    "version": "0.6.0-alpha.5",
+    "qualified": true,
+    "sha256": "17fa104b561b453dd968df5ab7d3c517e50efa288c8399115d58790d0cdc7f7e",
+    "size": 21719085,
+    "provider": {
+      "runtime": {
+        "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+        "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+        "mod_id": "wukong",
+        "group": "com.p1nero.wukong",
+        "artifact": "wukong-native-staff",
+        "version": "1.0.0-neoforge-staff-port.1",
+        "source_repository": "https://github.com/genkiproject/WukongCompact",
+        "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+        "sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+        "size": 5685075,
+        "classes": 77,
+        "assets": 284,
+        "repaired_assets": 1,
+        "license": "LGPL-2.1-only",
+        "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+        "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+      },
+      "sources": {
+        "path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+        "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+        "version": "1.0.0-neoforge-staff-port.1",
+        "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+        "sha256": "46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a",
+        "size": 5651042,
+        "java_sources": 61,
+        "rebuild_files": 11,
+        "provider_sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+        "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+        "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+      }
+    }
+  }
+}

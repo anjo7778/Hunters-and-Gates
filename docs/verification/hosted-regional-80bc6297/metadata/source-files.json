@@ -1,0 +1,50 @@
+[
+  {
+    "blob_sha": "fa3a8461f2bc5b91443d38238e5940a1eb368e62",
+    "bytes": 162021,
+    "head_blob_matches_fetched_merge_blob": true,
+    "path": "addon/build.gradle",
+    "ref": "c8643975697815bfe9cd0538d3a75d0f4195b17d",
+    "sha256": "884d6cec1d97cda80e54f2366ef2fb81b2d1cfe2492a2efc08129999299ed982"
+  },
+  {
+    "blob_sha": "f55a37a59577b67be0c9a8f4ea571cf5d2ca4ed1",
+    "bytes": 19036,
+    "head_blob_matches_fetched_merge_blob": true,
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRegionalRecoveryGameTests.java",
+    "ref": "c8643975697815bfe9cd0538d3a75d0f4195b17d",
+    "sha256": "814bc9945fd57643878dd1522ccf45ccce3d8d1c89ecf67514329360ea364a8a"
+  },
+  {
+    "blob_sha": "a0005a43db59d2939ec0ba58d3308e07a2e28851",
+    "bytes": 22163,
+    "head_blob_matches_fetched_merge_blob": true,
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/FoodBambooGameTests.java",
+    "ref": "c8643975697815bfe9cd0538d3a75d0f4195b17d",
+    "sha256": "9b0bd2860eebdc3c3323209acd596e55ce3ebe9747a66a27d94016a3bd417375"
+  },
+  {
+    "blob_sha": "b6c87d7c4168ae49809e8b643d0959268de83ee3",
+    "bytes": 44605,
+    "head_blob_matches_fetched_merge_blob": true,
+    "path": "addon/src/main/java/com/huntersandgates/food/FoodRuntime.java",
+    "ref": "c8643975697815bfe9cd0538d3a75d0f4195b17d",
+    "sha256": "d777f44e4299804042276da489dce976f2deb628869bb75885addd4793d90204"
+  },
+  {
+    "blob_sha": "ea9ad62bae631c39d05709b9bcd7ab410ec8b47b",
+    "bytes": 5766,
+    "head_blob_matches_fetched_merge_blob": true,
+    "path": ".github/workflows/native-city-storefront.yml",
+    "ref": "c8643975697815bfe9cd0538d3a75d0f4195b17d",
+    "sha256": "cf3e4e00bbf800530083549b53aadd9a48efbefb649fa0582f83583f16f44396"
+  },
+  {
+    "blob_sha": "1a5fa2328c030dfa87344c0fddb483f0e0bdb7f3",
+    "bytes": 33158,
+    "head_blob_matches_fetched_merge_blob": true,
+    "path": "tools/verify_food_results.py",
+    "ref": "c8643975697815bfe9cd0538d3a75d0f4195b17d",
+    "sha256": "2ebdd8d1490030855499a88b0266760399b9a35d93027833fb9d62928c0dfcf9"
+  }
+]

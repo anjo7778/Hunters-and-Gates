@@ -125,12 +125,12 @@ def walk(person_id, home, employer, start, end, first_tick, last_tick, phase, pa
     return result
 
 
-def synthetic_fixture(previously_paid=False):
+def synthetic_fixture(previously_paid=False, civic_alternative=False):
     """Construct checker inputs; names and hashes never claim native provenance."""
     binding = {"schema": 1, "provider": "huntersgates:cityworld", "version": "synthetic_control", "seed": NbtTag(4, 9),
                "dimension": "minecraft:overworld", "configuration": "b"*64}
     provider = proof.binding_fingerprint({k: v.value if isinstance(v, NbtTag) else v for k, v in binding.items()})
-    raw_endpoints = [endpoint(kind, chunk, provider) for kind, chunk in (("HOUSE", (0, 0)), ("POLICE", (2, 0)), ("WORKSHOP", (0, 3)))]
+    raw_endpoints = [endpoint(kind, chunk, provider) for kind, chunk in (("HOUSE", (0, 0)), ("POLICE", (2, 1) if civic_alternative else (2, 0)), ("WORKSHOP", (0, 3)))]
     endpoints = {row["kind"]: row for row in (proof.endpoint(r, provider) for r in raw_endpoints)}
     home = endpoints["HOUSE"]
     # A deterministic fixture must use two adults eligible in the original
@@ -154,6 +154,10 @@ def synthetic_fixture(previously_paid=False):
     for name, delta in (("police", 2), ("workshop", 3)):
         bounds[f"home_{name}_minimum_distance_squared"] = (16*delta-15)**2
         bounds[f"home_{name}_center_distance_squared"] = 256*delta**2
+    if civic_alternative:
+        initial = deepcopy(next(row for row in metadata if row["type"] == "GovernmentBuildingLot"))
+        initial["chunk"] = [2, 0]
+        metadata.append(initial)
     fresh_walks = []
     for i, kind in enumerate(("POLICE", "WORKSHOP")):
         start = (2.5+i*4, 70, 8.5)
@@ -202,6 +206,18 @@ def synthetic_fixture(previously_paid=False):
             "metadata_bounds": bounds if phase == "fresh" else {}, "initial_capital": 1000000, "total_gold": 1000000,
             "observed_native_doors": [{"kind": kind, "position": list(r["door"]), "site": "SiteKey[countryId=0, cityId=0]",
                 "actual_home_distance_squared": sum((a-b)**2 for a, b in zip(home["door"], r["door"]))} for kind, r in endpoints.items()]}
+    if civic_alternative:
+        selected = endpoints["POLICE"]
+        reports["fresh"]["civic_selection"] = {
+            "initial_police_chunk": [2, 0], "selected_police_chunk": [2, 1],
+            "declared_rectangle": bounds["declared_rectangle"], "candidate_limit": 16,
+            "loaded_chunks_before": len(chunks), "loaded_chunks_after": len(chunks), "forced_chunks_unchanged": True,
+            "candidates": [{"chunk": [2, 0], "type": "GovernmentBuildingLot", "interior": "Courthouse",
+                            "adjacent_native_roads": [], "outcome": "native_road_missing"},
+                           {"chunk": [2, 1], "type": "GovernmentBuildingLot", "interior": "Courthouse",
+                            "adjacent_native_roads": [[1, 1]], "outcome": "selected", "same_city": True,
+                            "door": list(selected["door"]),
+                            "actual_home_distance_squared": sum((a-b)**2 for a, b in zip(home["door"], selected["door"]))}]}
     return {"reports": reports, "cities": cities, "root": root, "binding": tag(binding).value, "registry": registry, "endpoints": endpoints}
 
 
@@ -361,6 +377,26 @@ class PopulationEvidenceControls(unittest.TestCase):
             if change == "scene": row["chunks"].append([20, 20])
             elif change == "radius": row["metadata_bounds"]["actual_door_distance_limit"] = 128
             else: row["observed_native_doors"][1]["actual_home_distance_squared"] += 1
+            with self.subTest(change=change), self.assertRaises(ValueError): self.check(data)
+
+    def test_alternate_civic_keeps_original_scene_and_requires_qualified_endpoint(self):
+        self.check(synthetic_fixture(civic_alternative=True))
+        for change in ("missing", "scene", "limit", "loads", "forced", "skip", "roads", "outside_road", "duplicate_road", "door", "city", "school", "selected"):
+            data = synthetic_fixture(civic_alternative=True); row = data["reports"]["fresh"]
+            selection = row["civic_selection"]
+            if change == "missing": del row["civic_selection"]
+            elif change == "scene": selection["declared_rectangle"] = [-4, -3, 5, 6]
+            elif change == "limit": selection["candidate_limit"] = 17
+            elif change == "loads": selection["loaded_chunks_after"] += 1
+            elif change == "forced": selection["forced_chunks_unchanged"] = False
+            elif change == "skip": selection["candidates"].pop(0)
+            elif change == "roads": selection["candidates"][-1]["adjacent_native_roads"] = []
+            elif change == "outside_road": selection["candidates"][-1]["adjacent_native_roads"] = [[20, 20]]
+            elif change == "duplicate_road": selection["candidates"][-1]["adjacent_native_roads"] *= 2
+            elif change == "door": selection["candidates"][-1]["door"][0] += 1
+            elif change == "city": selection["candidates"][-1]["same_city"] = False
+            elif change == "school": selection["candidates"][-1]["interior"] = "School"
+            else: selection["selected_police_chunk"] = [2, 0]
             with self.subTest(change=change), self.assertRaises(ValueError): self.check(data)
 
     def test_civic_school_incomplete_bed_fake_retail_and_wrong_packed_codec_are_rejected(self):

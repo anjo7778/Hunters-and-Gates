@@ -272,6 +272,17 @@ public final class SystemSanctuaryGameTests {
             helper.assertTrue(SanctuaryCombatPractice.start(player,SanctuaryCombatPractice.Mode.SPAR),
                 "The owner can explicitly request a real native melee sparring opponent");
             var spar=practiceTarget(level,area);
+            helper.assertTrue(SanctuaryCombatPractice.ownsPracticeBody(spar)
+                    &&com.huntersandgates.monster.intelligence.MonsterIntelligenceAdapters.profile(spar).isEmpty()
+                    &&com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.lastDecision(spar).isEmpty(),
+                "The exact native practice lease excludes a competing persistent monster movement owner");
+            var unowned=net.minecraft.world.entity.EntityType.HUSK.create(level);
+            helper.assertTrue(unowned!=null,"An independent native control body can be constructed");
+            unowned.getPersistentData().putBoolean(SanctuaryCombatPractice.TARGET_TAG,true);
+            helper.assertTrue(!SanctuaryCombatPractice.ownsPracticeBody(unowned)
+                    &&com.huntersandgates.monster.intelligence.MonsterIntelligenceAdapters.profile(unowned).isPresent(),
+                "A forged practice tag cannot claim an actual lease or disable ordinary monster intelligence");
+            unowned.discard();
             spar.setTarget(stranger.player);
             helper.assertTrue(!spar.isNoAi()&&spar.getTarget()==player,
                 "Sparring retains native melee AI and target changes remain bound to its exact original owner");

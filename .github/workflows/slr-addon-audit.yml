@@ -1,0 +1,37 @@
+name: SLR addon candidate metadata audit
+
+on:
+  push:
+    branches: ['feature/slr-addon-integration']
+    paths:
+      - 'tools/audit_slr_addons.py'
+      - 'tests/test_slr_addon_audit.py'
+      - '.github/workflows/slr-addon-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slr-addon-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/feature/slr-addon-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline audit regression controls
+        run: python3 -m unittest discover -s tests -p test_slr_addon_audit.py -v
+      - name: Fetch and inspect exact official archives without execution
+        run: python3 tools/audit_slr_addons.py --output "$RUNNER_TEMP/slr-addon-metadata.json"
+      - name: Retain metadata only (not upstream binaries)
+        uses: actions/upload-artifact@v4
+        with:
+          name: slr-addon-metadata-${{ github.sha }}
+          path: ${{ runner.temp }}/slr-addon-metadata.json
+          if-no-files-found: error

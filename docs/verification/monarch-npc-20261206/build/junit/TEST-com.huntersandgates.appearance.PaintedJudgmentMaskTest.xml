@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.PaintedJudgmentMaskTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:43.651Z" hostname="652b197e67a4" time="0.006">
+  <properties/>
+  <testcase name="channelsPreserveAnatomicalSideAndTransparency()" classname="com.huntersandgates.appearance.PaintedJudgmentMaskTest" time="0.001"/>
+  <testcase name="exactPoseCountAndWorldLocalPersistence()" classname="com.huntersandgates.appearance.PaintedJudgmentMaskTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -6,6 +6,7 @@ import com.huntersandgates.policy.PowerPolicy;
 import com.huntersandgates.policy.PowerPolicy.*;
 import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.policy.PowerSelection;
+import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.policy.network.PowerPolicyNetwork;
 import com.huntersandgates.policy.network.PowerPolicyNetwork.FamilyInfo;
 import java.util.ArrayList;
@@ -121,6 +122,10 @@ public final class PowerSettingsScreen extends Screen {
         countries = navigation(CountryClient.ENTRY_LABEL, 3, () -> {
             if (isCreationDraft() && parent instanceof CreateWorldScreen world) CountryClient.openCreation(this, world);
             else CountryClient.openWorld(this);
+        });
+        navigation(DestructionClient.ENTRY_LABEL, isCreationDraft() ? 4 : 6, () -> {
+            if (isCreationDraft() && parent instanceof CreateWorldScreen world) DestructionClient.openCreation(this, world);
+            else DestructionClient.openWorld(this);
         });
         if (!isCreationDraft()) {
             navigation("Hunter society", 4, () -> SocietyClient.open(this));
@@ -574,7 +579,7 @@ public final class PowerSettingsScreen extends Screen {
     }
 
     private void setMastery(FamilyInfo info, MasteryRule value) {
-        if (info == null) draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), value, draft.playerStart());
+        if (info == null) draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), value, draft.playerStart(), draft.monarchs());
         else {
             FamilyRule old = draft.family(info.id());
             family(info.id(), new FamilyRule(old.availability(), old.rarity(), old.playerWeight(), old.npcWeight(),
@@ -637,6 +642,11 @@ public final class PowerSettingsScreen extends Screen {
             for (Rarity rarity : Rarity.values()) list.row(new PoolRow(rarity));
         } else {
             if (page == Page.MASTERY) {
+                list.row(new MonarchRulesRow());
+                if (draft.monarchs().active()) {
+                    list.row(new InfoRow("Ordinary Hunter growth", "Training develops mastery and teamwork. Awakened power stays within its earned band; existing strength is preserved."));
+                    list.row(new InfoRow("Monarch development", "Monarch identity must be earned. A listed power or candidate title does not unlock unfinished abilities or Authority."));
+                }
                 list.row(new MasteryRow(null));
                 if (!ModList.get().isLoaded("hunter_society")) list.row(new InfoRow("Hunter Society is not installed",
                         "These rules are saved for its NPC integration. The optional mod is needed for managed hunters."));
@@ -660,7 +670,7 @@ public final class PowerSettingsScreen extends Screen {
     private void family(String id, FamilyRule rule) {
         var rules = new LinkedHashMap<>(draft.families());
         rules.put(id, rule);
-        draft = new PowerPolicy(rules, draft.playerPools(), draft.npcPools(), draft.npcMastery(), draft.playerStart());
+        draft = new PowerPolicy(rules, draft.playerPools(), draft.npcPools(), draft.npcMastery(), draft.playerStart(), draft.monarchs());
         updateButtons();
     }
 
@@ -668,12 +678,12 @@ public final class PowerSettingsScreen extends Screen {
         var pools = new EnumMap<Rarity, Integer>(Rarity.class);
         pools.putAll(npc ? draft.npcPools() : draft.playerPools());
         pools.put(rarity, value);
-        draft = new PowerPolicy(draft.families(), npc ? draft.playerPools() : pools, npc ? pools : draft.npcPools(), draft.npcMastery(), draft.playerStart());
+        draft = new PowerPolicy(draft.families(), npc ? draft.playerPools() : pools, npc ? pools : draft.npcPools(), draft.npcMastery(), draft.playerStart(), draft.monarchs());
         updateButtons();
     }
 
     private void start(PlayerStart choice) {
-        draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), draft.npcMastery(), choice);
+        draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), draft.npcMastery(), choice, draft.monarchs());
         repopulate(); updateButtons();
     }
 
@@ -1030,7 +1040,7 @@ public final class PowerSettingsScreen extends Screen {
                     options.add(new Choice(startLabel(mode), "", choice.mode() == mode, () -> {
                         if (mode == choice.mode()) return;
                         draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), draft.npcMastery(),
-                                new PlayerStart(mode, choice.rarity(), family));
+                                new PlayerStart(mode, choice.rarity(), family), draft.monarchs());
                     }));
                 }
                 openChoices("First awakening", anchor, options, false);
@@ -1055,13 +1065,43 @@ public final class PowerSettingsScreen extends Screen {
             return switch (mode) { case RANDOM -> "Random family"; case RARITY -> "Choose rarity"; case FAMILY -> "Choose family"; };
         }
         private void setStartChoice(PlayerStart value) {
-            draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), draft.npcMastery(), value);
+            draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), draft.npcMastery(), value, draft.monarchs());
         }
-        private List<FamilyInfo> startFamilies() { return catalog.stream().filter(info -> info.implemented() && info.playerUse()).toList(); }
+        private List<FamilyInfo> startFamilies() { return catalog.stream().filter(info -> info.implemented() && info.playerUse()
+                && draft.monarchs().permitsNewFamily(info.id())).toList(); }
         @Override String detail() {
             var odds = PowerSelection.probabilities(draft, PowerCatalog.get(), false, draft.playerStart(), id -> availableForDraw(id, false));
             return odds.isEmpty() ? "No eligible family for this choice; the owner will remain unassigned."
                     : "First assignment only. Existing families, ranks and XP stay saved.";
+        }
+    }
+
+    private final class MonarchRulesRow extends RuleRow {
+        MonarchRulesRow() {
+            super("Monarchs and ordinary Hunters");
+            dropdown(draft.monarchs().mode().label(), "World progression and Monarch population rules", anchor -> {
+                var choices = new ArrayList<Choice>();
+                for (var mode : MonarchRules.Mode.values()) choices.add(new Choice(mode.label(), "",
+                        draft.monarchs().mode() == mode, () -> {
+                            draft = com.huntersandgates.monarch.MonarchPolicyPresets.adopt(draft,
+                                    draft.monarchs().withMode(mode), com.huntersandgates.platform.PowerCatalog.get());
+                        }));
+                openChoices("Monarch population", anchor, choices, false);
+            }, editable());
+            button(draft.monarchs().exceptionalAwakenings() ? "Rare reawakening: on" : "Rare reawakening: off",
+                    "Permit exceptional ordinary Hunter breakthroughs from qualifying successful raids", () -> {
+                        draft = draft.withMonarchs(draft.monarchs().withExceptionalAwakenings(!draft.monarchs().exceptionalAwakenings()));
+                        repopulate();
+                    }, editable() && draft.monarchs().active());
+        }
+        @Override String detail() {
+            return switch (draft.monarchs().mode()) {
+                case LEGACY -> "Preserves this world's existing progression and family acquisition rules.";
+                case PLAYER_EXCLUSIVE -> "Player Monarchs; ordinary NPC mastery. Earned powers and raw strength remain saved.";
+                case UNIQUE -> "One holder per Monarch; NPC candidacy requires an explicit authored introduction.";
+                case LIVING_WORLD -> "Rare NPC candidates earn progress independently; one holder per Monarch. Custom power odds still apply.";
+                case UNRESTRICTED -> "Independent NPC candidates; native acquisition and resource requirements still apply.";
+            };
         }
     }
 

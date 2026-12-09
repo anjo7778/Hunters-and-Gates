@@ -1,5 +1,8 @@
 package com.huntersandgates.transport.vehicle;
 
+import com.huntersandgates.transport.roads.NativeStreetStrip;
+import com.huntersandgates.transport.service.NativeRoadNavigation;
+import com.huntersandgates.transport.service.RoadVehicleRoute;
 import io.github.foundationgames.automobility.automobile.AutomobileEngine;
 import io.github.foundationgames.automobility.automobile.AutomobileFrame;
 import io.github.foundationgames.automobility.automobile.AutomobileWheel;
@@ -8,6 +11,7 @@ import io.github.foundationgames.automobility.automobile.attachment.front.Autopi
 import io.github.foundationgames.automobility.block.AutopilotSignBlock;
 import io.github.foundationgames.automobility.entity.AutomobileEntity;
 import java.util.UUID;
+import java.util.ArrayList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -112,6 +116,35 @@ public final class AutomobilityAdapter {
         var envelope = new AABB(point.x - half, low + .1, point.z - half,
                 point.x + half, high + height, point.z + half);
         return level.getEntityCollisions(null, envelope).isEmpty();
+    }
+
+    /** Native streets use their exact provider-bound, measured surface rather
+     * than a fabricated historical construction attachment. Each current
+     * footprint column is rechecked before applying the same entity-collision
+     * envelope and support-height limits as the legacy route. */
+    public static boolean clearObservedRoad(ServerLevel level,RoadVehicleRoute.Path path,
+                                             Vec3 point,double width,double height) {
+        com.huntersandgates.country.CountryServer.requireThread(level.getServer());
+        if(path==null||!path.nativeObserved()||point==null
+                ||!Double.isFinite(point.x)||!Double.isFinite(point.y)||!Double.isFinite(point.z)
+                ||!Double.isFinite(width)||!Double.isFinite(height)
+                ||width<=0||width>12||height<=0||height>7)return false;
+        double half=width/2;
+        if(Math.abs(point.x)+half>29_999_984||Math.abs(point.z)+half>29_999_984)return false;
+        int minX=(int)Math.floor(point.x-half),maxX=(int)Math.floor(point.x+half-1e-7);
+        int minZ=(int)Math.floor(point.z-half),maxZ=(int)Math.floor(point.z+half-1e-7);
+        var footprint=new ArrayList<NativeStreetStrip.Point>();
+        double low=Double.POSITIVE_INFINITY,high=Double.NEGATIVE_INFINITY;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++) {
+            var expected=path.surface16(x,z);if(expected.isEmpty())return false;
+            footprint.add(new NativeStreetStrip.Point(x,z));
+            double y=expected.getAsInt()/16.0;low=Math.min(low,y);high=Math.max(high,y);
+        }
+        if(high-low>1||Math.abs(point.y-low)>1||Math.abs(point.y-high)>1
+                ||!NativeRoadNavigation.traversableLoaded(level,path,footprint))return false;
+        var envelope=new AABB(point.x-half,low+.1,point.z-half,
+                point.x+half,high+height,point.z+half);
+        return level.getEntityCollisions(null,envelope).isEmpty();
     }
 
     /** Capture complete native components, upgrades and inventory before unloading a managed vehicle. */

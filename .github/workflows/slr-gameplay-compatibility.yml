@@ -1,0 +1,444 @@
+name: SLR gameplay compatibility
+
+on:
+  push:
+    branches: ['checkpoint/slr-gameplay-compatibility-20261206', 'integration/system-stability-routing-bridges-20261207']
+  # The combined candidate must qualify the same synthetic merge as Powers.
+  # No PR path filter: large integration diffs can exceed GitHub's 300-file limit.
+  pull_request:
+    branches: [main, integration/system-stability-unified-slr-20261207]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [auras, hunterlife, both]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Offline compatibility controls
+        run: |
+          python -m unittest discover -s tests -p 'test_slr*.py' -v
+          python -m unittest discover -s tests -p 'test_hunterlife*.py' -v
+          python -m unittest discover -s tests -p 'test_plan_slr_combined_runtime.py' -v
+          python -m unittest discover -s tests -p 'test_power_release.py' -v
+      - name: Prepare exact baseline dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+      - name: Prepare exact optional Auras archive
+        if: matrix.profile == 'auras' || matrix.profile == 'both'
+        run: python tools/prepare_slr_auras_trial.py --directory "$RUNNER_TEMP/slr-auras"
+      - name: Prepare exact HunterLife provider closure
+        if: matrix.profile == 'hunterlife' || matrix.profile == 'both'
+        run: python tools/prepare_hunterlife_trial.py --directory "$RUNNER_TEMP/hunterlife-trial"
+      - name: Complete JVM suite including optional Aura controls
+        if: matrix.profile == 'auras'
+        working-directory: addon
+        run: |
+          ./gradlew --no-daemon --no-parallel --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" \
+            -PfullPackRuntime=true :test
+      - name: Build and inspect exact compatibility candidate archive
+        if: matrix.profile == 'auras'
+        env:
+          JAVA_TOOL_OPTIONS: '-Xmx2G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+        run: |
+          (cd addon && ./gradlew --no-daemon --no-parallel --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" :jar)
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          sys.path.insert(0, 'tools')
+          import publish_power_release as release
+          root = pathlib.Path.cwd()
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if source != os.environ['GITHUB_SHA'] or subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip():
+              raise SystemExit('Candidate packaging requires a clean exact-source checkout.')
+          version = release.version_at(root)
+          artifact = root / 'addon/build/libs' / f'huntersgates-{version}.jar'
+          data = artifact.read_bytes()
+          provider = release.inspect_jar(data, version, require_provider=True)
+          record = {'schema': 1, 'scope': 'candidate-archive-content-inspection',
+                    'source_commit': source,
+                    'source_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+                    'filename': artifact.name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                    'archive_inspection': 'passed', 'provider': provider,
+                    'runtime_acceptance_asserted': False, 'approved_for_activation': False}
+          destination = pathlib.Path(os.environ['RUNNER_TEMP']) / 'slr-candidate-package.json'
+          destination.write_text(json.dumps(record, indent=2) + '\n')
+          print(json.dumps(record, indent=2))
+          PY
+      - name: Same-source baseline native suite
+        id: baseline_native
+        env:
+          JAVA_TOOL_OPTIONS: '-Xmx3G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+        working-directory: addon
+        run: |
+          rm -f ../wukong-port-compile/build/gametest-world/gametest-results.xml \
+            ../wukong-port-compile/build/gametest-world/native-results.json \
+            ../wukong-port-compile/build/gametest-world/logs/latest.log
+          ./gradlew --no-daemon --no-parallel --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" \
+            -PfullPackRuntime=true runGameTestServer :wukongProvider:assemble
+      - name: Require original Wukong native baseline and inspected archives
+        run: python tools/verify_wukong_staff_native.py --source "$GITHUB_SHA"
+      - name: Preserve original Wukong baseline before the next invocation
+        if: always() && steps.baseline_native.outcome != 'skipped'
+        run: |
+          mkdir -p "$RUNNER_TEMP/wukong-native-baseline/logs"
+          for file in gametest-results.xml native-results.json logs/latest.log; do
+            if [ -f "wukong-port-compile/build/gametest-world/$file" ]; then
+              cp "wukong-port-compile/build/gametest-world/$file" "$RUNNER_TEMP/wukong-native-baseline/$file"
+            fi
+          done
+      - name: Original native suite with candidate graph
+        id: candidate_native
+        env:
+          JAVA_TOOL_OPTIONS: '-Xmx3G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+        working-directory: addon
+        run: |
+          args=("-PslrAddonTrial=$PROFILE")
+          if [ "$PROFILE" = auras ] || [ "$PROFILE" = both ]; then
+            args+=("-PslrAurasTrialJar=$RUNNER_TEMP/slr-auras/SLR Aura - 1.0.0.jar"
+              -PslrAurasTrialSha256=4cf324ace098537f1f46a3502c580760efe27913a539d75fb88a77c3f313a84e
+              -PslrAurasTrialModIds=slr_aura)
+          fi
+          if [ "$PROFILE" = hunterlife ] || [ "$PROFILE" = both ]; then
+            args+=(-PhunterLifeMcaPolicy=preserve-owned-population
+              "-PhunterLifeTrialDir=$RUNNER_TEMP/hunterlife-trial"
+              "-PslrHunterLifeTrialJar=$RUNNER_TEMP/hunterlife-trial/SLR-HunterLife-1.3.0.jar"
+              -PslrHunterLifeTrialSha256=640cf5df6dd663d1e3c93b00ddce091bf12932aef593d6e1a29ce38264c600d3
+              -PslrHunterLifeTrialModIds=hunterbond)
+          fi
+          rm -f ../wukong-port-compile/build/gametest-world/gametest-results.xml \
+            ../wukong-port-compile/build/gametest-world/native-results.json \
+            ../wukong-port-compile/build/gametest-world/logs/latest.log
+          ./gradlew --no-daemon --no-parallel --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" \
+            -PfullPackRuntime=true "${args[@]}" runGameTestServer :wukongProvider:assemble
+      - name: Require original Wukong companion suite and inspected archives
+        run: python tools/verify_wukong_staff_native.py --source "$GITHUB_SHA"
+      - name: Preserve original Wukong companion evidence from the candidate invocation
+        if: always() && steps.candidate_native.outcome != 'skipped'
+        run: |
+          mkdir -p "$RUNNER_TEMP/wukong-native-candidate/logs"
+          for file in gametest-results.xml native-results.json logs/latest.log; do
+            if [ -f "wukong-port-compile/build/gametest-world/$file" ]; then
+              cp "wukong-port-compile/build/gametest-world/$file" "$RUNNER_TEMP/wukong-native-candidate/$file"
+            fi
+          done
+      - name: Require original coverage, exact loaded archives and applicable native policy
+        run: |
+          if [ "$PROFILE" = auras ]; then
+            python tools/verify_slr_addon_trial.py --audit addon/slr-addon-trial.audit.json \
+              --profile auras --source "$GITHUB_SHA" --native-only > "$RUNNER_TEMP/slr-candidate-native.json"
+          else
+            python tools/verify_hunterlife_native.py --source "$GITHUB_SHA" \
+              --profile "$PROFILE" --mca-policy preserve-owned-population > "$RUNNER_TEMP/slr-candidate-native.json"
+          fi
+      - name: Retain original native evidence and failure logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-gameplay-native-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/slr-auras/auras-observation.json
+            ${{ runner.temp }}/slr-auras/auras-public-signatures.txt
+            ${{ runner.temp }}/hunterlife-trial/trial-metadata.json
+            ${{ runner.temp }}/slr-candidate-native.json
+            ${{ runner.temp }}/slr-candidate-package.json
+            ${{ runner.temp }}/wukong-native-baseline/
+            ${{ runner.temp }}/wukong-native-candidate/
+            addon/build/test-results/test/
+            addon/build/reports/tests/test/
+            addon/build/libs/huntersgates-*.jar
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/family-evidence.json
+            addon/build/gametest-world/logs/latest.log
+            addon/build/slr-addon-gametest-*/gametest-results.xml
+            addon/build/slr-addon-gametest-*/family-evidence.json
+            addon/build/slr-addon-gametest-*/logs/latest.log
+            addon/build/slr-addon-gametest-*/hunterlife-mca-policy*.json
+            addon/build/slr-addon-gametest-*/config/mca.json
+          if-no-files-found: warn
+
+  monarch_aura:
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [auras, both]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      LP_NUM_THREADS: '4'
+      MALLOC_ARENA_MAX: '2'
+      JAVA_TOOL_OPTIONS: '-Xmx2G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare exact Auras pack and isolated display
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+          python tools/prepare_slr_auras_trial.py --directory "$RUNNER_TEMP/slr-auras"
+      - name: Prepare exact combined providers
+        if: matrix.profile == 'both'
+        run: python tools/prepare_hunterlife_trial.py --directory "$RUNNER_TEMP/hunterlife-trial"
+      - name: Actual native Monarch claim and Aura render save rejoin
+        working-directory: addon
+        run: |
+          args=(-PfullPackRuntime=true -PslrMonarchAuraOnly=true "-PslrAddonTrial=$PROFILE"
+            "-PslrAurasTrialJar=$RUNNER_TEMP/slr-auras/SLR Aura - 1.0.0.jar"
+            -PslrAurasTrialSha256=4cf324ace098537f1f46a3502c580760efe27913a539d75fb88a77c3f313a84e
+            -PslrAurasTrialModIds=slr_aura)
+          if [ "$PROFILE" = both ]; then
+            args+=(-PhunterLifeMcaPolicy=preserve-owned-population
+              "-PhunterLifeTrialDir=$RUNNER_TEMP/hunterlife-trial"
+              "-PslrHunterLifeTrialJar=$RUNNER_TEMP/hunterlife-trial/SLR-HunterLife-1.3.0.jar"
+              -PslrHunterLifeTrialSha256=640cf5df6dd663d1e3c93b00ddce091bf12932aef593d6e1a29ce38264c600d3
+              -PslrHunterLifeTrialModIds=hunterbond)
+          fi
+          timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' \
+            ./gradlew --no-daemon --no-parallel --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" "${args[@]}" :runClientSmoke
+      - name: Require original focused native aura evidence
+        run: |
+          python tools/verify_slr_monarch_auras.py --profile "$PROFILE" --source "$GITHUB_SHA" \
+            > "$RUNNER_TEMP/slr-monarch-aura.json"
+      - name: Retain original Monarch aura evidence and failure logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-monarch-aura-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/slr-monarch-aura.json
+            ${{ runner.temp }}/slr-auras/auras-observation.json
+            ${{ runner.temp }}/hunterlife-trial/trial-metadata.json
+            addon/build/slr-monarch-client-*/client-evidence/
+            addon/build/slr-monarch-client-*/config/
+            addon/build/slr-monarch-client-*/options.txt
+            addon/build/slr-monarch-client-*/hunterlife-mca-policy*.json
+            addon/build/slr-monarch-client-*/logs/latest.log
+          if-no-files-found: warn
+
+  routing:
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [pinned, prefer-sls]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      LP_NUM_THREADS: '4'
+      MALLOC_ARENA_MAX: '2'
+      JAVA_TOOL_OPTIONS: '-Xmx2G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare original pinned pack and isolated display
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+      - name: Actual System key, native Architect state, renderer and saved-world route
+        working-directory: addon
+        run: |
+          timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' \
+            ./gradlew --no-daemon --no-parallel --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" \
+            -PfullPackRuntime=true -PslrSystemRoutingOnly=true \
+            "-PslrSystemPresentation=$PROFILE" :runClientSmoke
+      - name: Require focused evidence without claiming full acceptance
+        run: |
+          python tools/verify_slr_system_routing.py --presentation "$PROFILE" --source "$GITHUB_SHA" \
+            > "$RUNNER_TEMP/slr-system-routing.json"
+      - name: Retain source-bound captures, config and original logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-system-routing-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/slr-system-routing.json
+            addon/build/slr-routing-client-*/client-evidence/result.json
+            addon/build/slr-routing-client-*/client-evidence/slr_system_*.png
+            addon/build/slr-routing-client-*/client-evidence/failure-frame.png
+            addon/build/slr-routing-client-*/config/slrdungeons-common.toml
+            addon/build/slr-routing-client-*/logs/latest.log
+          if-no-files-found: warn
+
+  rendered:
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [baseline, auras, hunterlife, both]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      LP_NUM_THREADS: '4'
+      MALLOC_ARENA_MAX: '2'
+      JAVA_TOOL_OPTIONS: '-Xmx2G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare pinned full pack and isolated display
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+          python tools/inspect_sls_icons.py
+      - name: Prepare exact optional aura archive
+        if: matrix.profile == 'auras' || matrix.profile == 'both'
+        run: python tools/prepare_slr_auras_trial.py --directory "$RUNNER_TEMP/slr-auras"
+      - name: Prepare exact HunterLife provider closure
+        if: matrix.profile == 'hunterlife' || matrix.profile == 'both'
+        run: python tools/prepare_hunterlife_trial.py --directory "$RUNNER_TEMP/hunterlife-trial"
+      - name: Original complete rendered suite
+        working-directory: addon
+        run: |
+          args=(-PfullPackRuntime=true)
+          if [ "$PROFILE" != baseline ]; then
+            args+=("-PslrAddonTrial=$PROFILE")
+          fi
+          if [ "$PROFILE" = auras ] || [ "$PROFILE" = both ]; then
+            args+=("-PslrAurasTrialJar=$RUNNER_TEMP/slr-auras/SLR Aura - 1.0.0.jar"
+              -PslrAurasTrialSha256=4cf324ace098537f1f46a3502c580760efe27913a539d75fb88a77c3f313a84e
+              -PslrAurasTrialModIds=slr_aura)
+          fi
+          if [ "$PROFILE" = hunterlife ] || [ "$PROFILE" = both ]; then
+            args+=(-PhunterLifeMcaPolicy=preserve-owned-population
+              "-PhunterLifeTrialDir=$RUNNER_TEMP/hunterlife-trial"
+              "-PslrHunterLifeTrialJar=$RUNNER_TEMP/hunterlife-trial/SLR-HunterLife-1.3.0.jar"
+              -PslrHunterLifeTrialSha256=640cf5df6dd663d1e3c93b00ddce091bf12932aef593d6e1a29ce38264c600d3
+              -PslrHunterLifeTrialModIds=hunterbond)
+          fi
+          timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' \
+            ./gradlew --no-daemon --no-parallel --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" "${args[@]}" runClientSmoke
+      - name: Original full rendered acceptance verifier
+        run: |
+          if [ "$PROFILE" = auras ]; then
+            python tools/verify_slr_auras_rendered.py --audit addon/slr-addon-trial.audit.json \
+              --source "$GITHUB_SHA" > "$RUNNER_TEMP/slr-rendered.json"
+          elif [ "$PROFILE" = hunterlife ] || [ "$PROFILE" = both ]; then
+            python tools/verify_hunterlife_rendered.py --profile "$PROFILE" \
+              --source "$GITHUB_SHA" > "$RUNNER_TEMP/slr-rendered.json"
+          else
+            python tools/verify_slr_system_presentation.py --profile pinned \
+              --source "$GITHUB_SHA" > "$RUNNER_TEMP/slr-rendered.json"
+          fi
+      - name: Original Wukong staff rendered acceptance verifier
+        run: |
+          python tools/verify_wukong_staff_client.py \
+            --evidence wukong-port-compile/build/client-test-world/client-evidence \
+            --expected-source "$GITHUB_SHA" > "$RUNNER_TEMP/wukong-rendered.json"
+      - name: Retain complete original rendered receipts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-gameplay-rendered-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/slr-rendered.json
+            ${{ runner.temp }}/wukong-rendered.json
+            addon/build/client-test-world/client-evidence/
+            addon/build/client-test-world/logs/latest.log
+            addon/build/client-test-world/config/slrdungeons-common.toml
+            addon/build/slr-addon-client-*/client-evidence/
+            addon/build/slr-addon-client-*/logs/latest.log
+            addon/build/slr-addon-client-*/config/slrdungeons-common.toml
+            addon/build/slr-addon-client-*/config/mca.json
+            addon/build/slr-addon-client-*/hunterlife-mca-policy*.json
+            wukong-port-compile/build/client-test-world/client-evidence/
+            wukong-port-compile/build/client-test-world/logs/latest.log
+          if-no-files-found: warn
+
+  integration-slr-acceptance:
+    needs: [native, monarch_aura, routing, rendered]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Collect same-attempt SLR evidence and verify exact checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTEGRATION_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hg-slr"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hg-slr/jobs.json"
+          python tools/integration_acceptance.py --scope slr --jobs "$RUNNER_TEMP/hg-slr/jobs.json" --output "$RUNNER_TEMP/hg-slr/receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: integration-slr-acceptance-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hg-slr/receipt.json
+          if-no-files-found: error
+          retention-days: 7

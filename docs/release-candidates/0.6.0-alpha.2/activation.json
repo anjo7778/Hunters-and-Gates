@@ -2,26 +2,26 @@
   "schema": 1,
   "status": "INACTIVE; exact public addon size and SHA-256 intentionally pending",
   "version": "0.6.0-alpha.2",
-  "definition_base_commit": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+  "definition_base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
   "live_definition_unchanged": true,
   "template_first_party_pending_fields": [
     "size",
     "sha256"
   ],
   "planned_artifacts": {
-    "curseforge": 12,
+    "curseforge": 13,
     "external_runtime": 2,
     "first_party": 1,
-    "total": 15
+    "total": 16
   },
   "provenance": {
-    "manifest_source": "Current main plus pinned Lost Cities/MTR dependencies",
+    "manifest_source": "Preserved active Sans alpha1, pinned Phase4 Lost Cities/MTR and current main reviewed Curios development dependency",
     "native_staff": "Reviewed native provider remains bundled with its source companion, license and exact loader identity",
     "immutable_prior_release": "huntersgates-v0.6.0-alpha.1 is the separate Sans release and must never be replaced",
     "accepted_sans_implementation": "afc794a1a461afb365ed6c3cde3124da83328d0f"
   },
   "remaining_gates": [
-    "Combined AFC/Phase4 repository, JVM, native full/absence and rendered acceptance, including native staff",
+    "Final combined Phase4/current-main repository, JVM, full/absence native, rendered journey, native staff and relevant inherited Phase6 regression gates",
     "Reviewed PR52 merge preserving current main",
     "Publish alpha.2 from accepted merged main; authenticate actual public bytes/tag/source/checksum",
     "Installed-pack dedicated-server and Windows install/update/rollback/resync/repair",

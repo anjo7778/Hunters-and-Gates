@@ -10,6 +10,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -155,16 +156,20 @@ public final class RoadConstructionPlan {
     private final Map<SiteKey, Integer> cityGrades;
     private final Map<Integer, List<Indexed>> horizontal, vertical;
     private final Map<Integer, List<Vertex>> junctions;
+    private final RoadChunkReservations chunkReservations;
 
     private RoadConstructionPlan(Snapshot snapshot) {
         this.snapshot = snapshot;
         var grades = new TreeMap<SiteKey, Integer>(); snapshot.cityGrades().forEach(g -> grades.put(g.city(), g.groundY()));
         cityGrades = Map.copyOf(grades);
         var h = new HashMap<Integer, List<Indexed>>(); var v = new HashMap<Integer, List<Indexed>>();
+        var reservations = new RoadChunkReservations.Builder(HALF_WIDTH + SHOULDER);
         int[] axes = new int[snapshot.vertices().size()];
         for (Span span : snapshot.spans()) {
             var indexed = new Indexed(snapshot.vertices().get(span.from()), snapshot.vertices().get(span.to()));
             (indexed.horizontal() ? h : v).computeIfAbsent(indexed.fixed(), ignored -> new ArrayList<>()).add(indexed);
+            if (indexed.horizontal()) reservations.horizontal(indexed.fixed(), indexed.minimum(), indexed.maximum());
+            else reservations.vertical(indexed.fixed(), indexed.minimum(), indexed.maximum());
             int axis = indexed.horizontal() ? 1 : 2;
             axes[span.from()] |= axis; axes[span.to()] |= axis;
         }
@@ -172,12 +177,14 @@ public final class RoadConstructionPlan {
         var turns = new HashMap<Integer, List<Vertex>>();
         for (int i = 0; i < axes.length; i++) if (axes[i] == 3) {
             var vertex = snapshot.vertices().get(i);
+            reservations.junction(vertex.point().x(), vertex.point().z());
             turns.computeIfAbsent(vertex.point().z(), ignored -> new ArrayList<>()).add(vertex);
         }
         var frozenTurns = new HashMap<Integer, List<Vertex>>();
         turns.forEach((z, row) -> frozenTurns.put(z, row.stream()
                 .sorted(Comparator.comparingInt(vertex -> vertex.point().x())).toList()));
-        junctions = Map.copyOf(frozenTurns);
+        junctions = Collections.unmodifiableMap(frozenTurns);
+        chunkReservations = reservations.build();
     }
 
     public static int initialCityGrade(CityTerrainSurvey.Decision decision) {
@@ -393,16 +400,11 @@ public final class RoadConstructionPlan {
                 : Optional.of(new Column(halfY, nearest, nearest > HALF_WIDTH, directions == 3));
     }
     public boolean reservesChunk(int chunkX, int chunkZ) {
-        int minX = Math.multiplyExact(chunkX, 16), minZ = Math.multiplyExact(chunkZ, 16);
-        int padding = HALF_WIDTH + SHOULDER;
-        for (int z = minZ - padding; z <= minZ + 15 + padding; z++) if (overlaps(horizontal.get(z), minX, minX + 15)) return true;
-        for (int x = minX - padding; x <= minX + 15 + padding; x++) if (overlaps(vertical.get(x), minZ, minZ + 15)) return true;
-        for (int z = minZ - padding; z <= minZ + 15 + padding; z++) {
-            var row = junctions.get(z); if (row == null) continue;
-            int i = firstJunction(row, minX - padding);
-            if (i < row.size() && row.get(i).point().x() <= minX + 15 + padding) return true;
-        }
-        return false;
+        // Retain the public coordinate overflow checks. The derived index has
+        // exactly the old segment/shoulder/turn footprint, without scanning
+        // block rows for every recursive native city-planner query.
+        Math.multiplyExact(chunkX, 16); Math.multiplyExact(chunkZ, 16);
+        return chunkReservations.contains(chunkX, chunkZ);
     }
     /** Exact upper road floor in a small rectangle, using the frozen segment
      * index rather than querying every block of each native rail candidate. */
@@ -627,7 +629,9 @@ public final class RoadConstructionPlan {
     private static Map<Integer, List<Indexed>> freezeIndex(Map<Integer, List<Indexed>> source) {
         var result = new HashMap<Integer, List<Indexed>>();
         source.forEach((key, list) -> result.put(key, list.stream().sorted(Comparator.comparingInt(Indexed::minimum)).toList()));
-        return Map.copyOf(result);
+        // Sparse grid coordinates can cluster in Map.copyOf's linear probe table.
+        // Retain the private HashMap's mixed hashes and collision tree bins.
+        return Collections.unmodifiableMap(result);
     }
     private static Indexed at(List<Indexed> list, int coordinate) {
         if (list == null) return null;
@@ -640,12 +644,6 @@ public final class RoadConstructionPlan {
         int lo = 0, hi = row.size();
         while (lo < hi) { int mid = (lo + hi) >>> 1; if (row.get(mid).point().x() < x) lo = mid + 1; else hi = mid; }
         return lo;
-    }
-    private static boolean overlaps(List<Indexed> list, int minimum, int maximum) {
-        if (list == null) return false;
-        int lo = 0, hi = list.size();
-        while (lo < hi) { int mid = (lo + hi) >>> 1; if (list.get(mid).minimum() <= maximum) lo = mid + 1; else hi = mid; }
-        return lo > 0 && list.get(lo - 1).maximum() >= minimum;
     }
     private static boolean onAny(Collection<Raw> sections, Point point) {
         for (Raw section : sections) if ((section.first().x() == section.second().x() ? point.x() == section.first().x() : point.z() == section.first().z())

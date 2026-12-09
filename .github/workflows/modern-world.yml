@@ -39,16 +39,23 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Test physical roads, native engines, aircraft, ownership and civilian integration
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
+        run: |
+          python ../tools/verify_modern_native.py prepare --profile full --source "$GITHUB_SHA"
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
       - name: Reject stale transport test holders when switching to the city-only runtime
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation
       - name: Verify optional Society absence with city and transport engines installed
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
+        run: |
+          python ../tools/verify_modern_native.py prepare --profile without-society --source "$GITHUB_SHA"
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
       - name: Restore the full test profile without inheriting absence-run outputs
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Require complete fresh native reports for both transport profiles
+        if: always()
+        run: python tools/verify_modern_native.py verify --source "$GITHUB_SHA"
       - name: Preserve exact-source native acceptance records
         if: always()
         run: |
@@ -130,6 +137,8 @@ jobs:
               'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
               'profiles': funds_retention}, indent=2) + '\n')
           PY
+          python tools/retain_native_observations.py --source addon/build/gametest-world/logs/latest.log --output addon/build/modern-native-evidence --profile full
+          python tools/retain_native_observations.py --source addon/build/gametest-without-society/logs/latest.log --output addon/build/modern-native-evidence --profile without-society
       - name: Inventory pinned native wallet writers and rail movement symbols
         # Diagnostic only; no native test result, assertion or deadline is replaced.
         if: always()
@@ -221,7 +230,9 @@ jobs:
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
       - name: Collect bounded scrubbed client diagnostics
         if: always()
-        run: python tools/verify_modern_smoke.py --collect-only
+        run: |
+          python tools/verify_modern_smoke.py --collect-only
+          python tools/retain_native_observations.py --source addon/build/modern-test-world/logs/latest.log --output addon/build/modern-test-world/modern-evidence --profile rendered-journeys
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:

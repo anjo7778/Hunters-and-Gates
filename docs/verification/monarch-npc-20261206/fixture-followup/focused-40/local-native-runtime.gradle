@@ -1,0 +1,20 @@
+// Local invocation-only resource limits; no repository/gameplay inputs are edited.
+gradle.projectsEvaluated {
+    new File('/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/owned-gradle-process.json').text = groovy.json.JsonOutput.toJson([
+        pid: java.lang.ProcessHandle.current().pid(),
+        observedBy: 'owned local Gradle init script'
+    ]) + '\n'
+    allprojects {
+        tasks.withType(org.gradle.api.tasks.JavaExec).configureEach {
+            if (name == 'runGameTestServer') {
+                minHeapSize = '256m'
+                maxHeapSize = '3072m'
+                jvmArgs '-XX:ActiveProcessorCount=2', '-XX:+PrintCommandLineFlags',
+                        '-Xlog:gc=info,gc+heap=info:file=/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/native-gc.log:utctime,uptime,level,tags'
+                doFirst {
+                    logger.lifecycle('HG_LOCAL_NATIVE_LIMITS nativeHeapMiB=3072 nativeProcessors=2')
+                }
+            }
+        }
+    }
+}

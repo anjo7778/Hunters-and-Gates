@@ -42,7 +42,7 @@ public final class PowerPolicyNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("2");
+        var registrar = event.registrar("3");
         registrar.playToServer(Read.TYPE, Read.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player && allowed(player)) {
                 context.reply(reply(player,payload.requestId(), "loaded", "World settings loaded.", PowerPolicyServer.snapshot(player)));

@@ -19,6 +19,18 @@ public final class MonsterGuardRuntime {
     private static final Map<MinecraftServer, Map<MonsterSocietyState.Region, Core>> CORES = new WeakHashMap<>();
     private static final int[][] OFFSETS = {{6,0},{-6,0},{0,6},{0,-6},{8,0},{0,8},{-8,0},{0,-8}};
     private MonsterGuardRuntime() {}
+    /** Durable identity is authenticated by the current physical lease, not an entity tag alone. */
+    public static Optional<UUID> activeIdentity(MonsterGuardEntity guard) {
+        if(!(guard.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||!guard.isAlive()||guard.isRemoved()||!guard.isAddedToLevel()||guard.lease()==null)return Optional.empty();
+        var records=ACTIVE.get(level.getServer());var active=records==null?null:records.get(guard.lease().id());
+        var saved=MonsterSocietyServer.existingData(level.getServer());
+        if(active==null||active.entity()!=guard||level.getEntity(guard.getUUID())!=guard
+                ||saved==null||!saved.healthy(level.getServer().overworld().getSeed())
+                ||saved.state().presence(guard.lease().home()).filter(guard.lease()::equals).isEmpty())return Optional.empty();
+        return saved.state().presenceVitals(guard.lease().home()).map(MonsterPresences.Vitals::individualId)
+                .filter(guard.individualId()::equals);
+    }
     private static boolean authorized(ServerPlayer player, MonsterSocietySavedData saved) {
         MinecraftServer server=player.getServer();
         return server!=null && server.isSameThread() && com.huntersandgates.country.CountryServer.canEdit(player)
@@ -159,6 +171,7 @@ public final class MonsterGuardRuntime {
     public static boolean finish(MonsterSocietyState state, MonsterGuardEntity guard) {
         var lease=guard.lease(); if (lease==null) return false;
         boolean dead=guard.confirmedDead();
+        if(!dead)com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.debrief(state,guard);
         if (!dead) state.updatePresenceHealth(lease.home(),lease.id(),Math.max(Float.MIN_VALUE,guard.getHealth()/guard.getMaxHealth()));
         if(dead){
             var killer=guard.getLastHurtByMob();
@@ -227,7 +240,7 @@ public final class MonsterGuardRuntime {
                     if (!outside && viewer!=null && viewer.distanceToSqr(guard)<=32*32
                             && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(viewer,guard)) {
                         if (saved.state().observePresence(lease.home(),lease.id(),guard.getBlockX(),guard.getBlockZ())) saved.setDirty();
-                        if (saved.state().disasters().observeTerritory(lease.home(),server.overworld().getGameTime()/24_000L)) saved.setDirty();
+                        if (MonsterSocietyServer.observeTerritory(server,saved,lease.home())) saved.setDirty();
                     }
                 }
                 boolean pendingDeath=guard.isDeadOrDying()&&!guard.confirmedDead();
@@ -251,7 +264,7 @@ public final class MonsterGuardRuntime {
                 var witness=observer(server,core,record.observer(),record.automatic(),32);
                 if (admitted && !core.isRemoved() && !core.confirmedDead() && witness!=null
                         && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(witness,core)
-                        && saved.state().disasters().observeTerritory(core.home(),server.overworld().getGameTime()/24_000L)) saved.setDirty();
+                        && MonsterSocietyServer.observeTerritory(server,saved,core.home())) saved.setDirty();
                 if (!admitted || core.isRemoved() || core.confirmedDead() || server.overworld().getDifficulty()==Difficulty.PEACEFUL
                         || !core.isDeadOrDying()&&observer(server,core,record.observer(),record.automatic(),96)==null&&!locallyEngaged(core)) { core.discard(); it.remove(); }
             }

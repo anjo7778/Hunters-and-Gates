@@ -1,0 +1,141 @@
+name: SLR five Monarch Aura matrix
+
+on:
+  pull_request:
+    branches: [main, integration/system-stability-unified-slr-20261207]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monarchs:
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/fix/routing-bridges-completion-20261207') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && ((github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207') || (github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207'))) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [auras, both]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      LP_NUM_THREADS: '4'
+      MALLOC_ARENA_MAX: '2'
+      JAVA_TOOL_OPTIONS: '-Xmx2G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare exact Auras pack and display
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+          python tools/prepare_slr_auras_trial.py --directory "$RUNNER_TEMP/slr-auras"
+      - name: Prepare exact combined providers
+        if: matrix.profile == 'both'
+        run: python tools/prepare_hunterlife_trial.py --directory "$RUNNER_TEMP/hunterlife-trial"
+      - name: Run every original Monarch case in its own client directory
+        working-directory: addon
+        run: |
+          failed=0
+          for monarch in soul_warden iron_body plague creation void; do
+            receipt="$RUNNER_TEMP/slr-monarch-matrix/$PROFILE/$monarch"
+            mkdir -p "$receipt"
+            args=(-PfullPackRuntime=true -PslrMonarchAuraOnly=true
+              "-PslrMonarchAuraIdentity=$monarch" "-PslrAddonTrial=$PROFILE"
+              "-PslrAurasTrialJar=$RUNNER_TEMP/slr-auras/SLR Aura - 1.0.0.jar"
+              -PslrAurasTrialSha256=4cf324ace098537f1f46a3502c580760efe27913a539d75fb88a77c3f313a84e
+              -PslrAurasTrialModIds=slr_aura)
+            world="$(PYTHONPATH=../tools MONARCH="$monarch" python -c \
+              'import os; from verify_slr_monarch_auras import runtime_directory; print(runtime_directory(os.environ["PROFILE"], os.environ["MONARCH"]))')"
+            if [ "$PROFILE" = both ]; then
+              args+=(-PhunterLifeMcaPolicy=preserve-owned-population
+                "-PhunterLifeTrialDir=$RUNNER_TEMP/hunterlife-trial"
+                "-PslrHunterLifeTrialJar=$RUNNER_TEMP/hunterlife-trial/SLR-HunterLife-1.3.0.jar"
+                -PslrHunterLifeTrialSha256=640cf5df6dd663d1e3c93b00ddce091bf12932aef593d6e1a29ce38264c600d3
+                -PslrHunterLifeTrialModIds=hunterbond)
+            fi
+            code=0
+            timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' \
+              ./gradlew --no-daemon --no-parallel --max-workers=2 \
+              "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2" "${args[@]}" :runClientSmoke \
+              > "$receipt/gradle.log" 2>&1 || code=$?
+            printf '%s\n' "$code" > "$receipt/process-exit.txt"
+            if [ "$code" -ne 0 ]; then
+              failed=1
+              tail -n 80 "$receipt/gradle.log"
+            fi
+            for item in "$world/client-evidence" "$world/config" "$world/options.txt" \
+                "$world/logs" "$world"/hunterlife-mca-policy*.json; do
+              if [ -e "$item" ]; then cp -a -- "$item" "$receipt/"; fi
+            done
+            if ! python ../tools/verify_slr_monarch_auras.py --source "$GITHUB_SHA" \
+                --profile "$PROFILE" --monarch "$monarch" --evidence "$receipt/client-evidence" \
+                > "$receipt/verification.json" 2> "$receipt/verification-error.log"; then
+              failed=1
+              cat "$receipt/verification-error.log"
+            fi
+          done
+          exit "$failed"
+      - name: Retain original cases and all failed observations
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-monarch-matrix-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/slr-monarch-matrix/${{ matrix.profile }}/
+          if-no-files-found: error
+
+  verify_matrix:
+    needs: [monarchs]
+    if: ${{ !cancelled() && needs.monarchs.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Download this run and attempt's original evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for profile in auras both; do
+            gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+              --name "slr-monarch-matrix-$profile-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+              --dir "$RUNNER_TEMP/slr-monarch-matrix/$profile"
+          done
+      - name: Require all ten raw cases from this exact source
+        run: |
+          args=(--source "$GITHUB_SHA")
+          for profile in auras both; do
+            for monarch in soul_warden iron_body plague creation void; do
+              directory="$RUNNER_TEMP/slr-monarch-matrix/$profile/$monarch"
+              test "$(cat "$directory/process-exit.txt")" = 0
+              args+=(--evidence "$monarch:$profile=$directory/client-evidence")
+            done
+          done
+          python tools/verify_slr_monarch_matrix.py "${args[@]}" > "$RUNNER_TEMP/slr-monarch-matrix.json"
+      - name: Preserve the supplemental matrix result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-monarch-matrix-verified-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/slr-monarch-matrix.json
+          if-no-files-found: warn

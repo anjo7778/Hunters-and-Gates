@@ -4,9 +4,7 @@ import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 
@@ -25,6 +23,12 @@ public final class RoadConstruction {
     private RoadConstruction() {}
 
     public static Result build(ChunkAccess chunk, RoadConstructionPlan plan) {
+        return build(chunk,plan,RoadSurfacePalette.legacy());
+    }
+
+    /** New surface policies are explicit; old callers and frozen worlds retain their exact original output. */
+    public static Result build(ChunkAccess chunk,RoadConstructionPlan plan,RoadSurfacePalette palette){
+        java.util.Objects.requireNonNull(palette);
         if (!chunk.getPersistedStatus().isBefore(ChunkStatus.FEATURES))
             throw new IllegalStateException("Road construction never rewrites an already generated chunk");
         var columns = new RoadConstructionPlan.Column[256];
@@ -65,10 +69,7 @@ public final class RoadConstruction {
             int index = z * 16 + x; var column = columns[index]; if (column == null) continue;
             int worldX = minX + x, worldZ = minZ + z, floor = column.floorY();
             position.set(worldX, floor, worldZ);
-            BlockState surface = column.slab() ? Blocks.POLISHED_BLACKSTONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM)
-                    : column.shoulder() ? Blocks.SMOOTH_STONE.defaultBlockState()
-                    : column.distanceFromCenter() == 0 && !column.intersection() && Math.floorMod(worldX + worldZ, 12) < 6
-                    ? Blocks.YELLOW_CONCRETE.defaultBlockState() : Blocks.GRAY_CONCRETE.defaultBlockState();
+            BlockState surface = palette.surface(column,worldX,worldZ);
             writes += set(chunk, position, surface);
             // Piers repeat in world coordinates, so a chunk boundary cannot
             // create a missing support or a different bridge pattern.

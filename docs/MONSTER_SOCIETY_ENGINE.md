@@ -166,7 +166,16 @@ history, stale source rejection, actual retreat movement, native coalition and
 clearance ownership, all species renderers, public Association cards and a real
 save/disconnect/rejoin of an injured production sentry.
 
-The saturated schema-9 fixture round-trips 1,425,470 bytes, below the 4 MB ceiling.
+The historical saturated schema-9 fixture round-trips 1,425,470 bytes. Schema 12
+also preserves bounded group knowledge and every retained elite objective
+history; the combined capacity fixture exceeds the former 4 MB ceiling. Its
+finite checkpoint ceiling is 8,000,000 bytes, with strict oversize rejection and
+exact round-trip checks for both ledgers. Schema 12 additionally separates native
+elapsed observation/delivery/departure ticks from Living Time ecology dates;
+its combined capacity fixture round-trips 6,342,452 bytes. The conservative
+current serialized upper bound is 6,574,581 bytes, including maximum modified-UTF
+incident names. Historical schema-10/11 data retains its original timestamps and
+strict legacy checks during migration.
 The 360-day / 1,024-region simulation fixture retained 30,182 managed members in
 a 349,556-byte checkpoint before adding the fixed-size civil episode field.
 These are bounded Java simulation measurements, not Minecraft FPS or a human

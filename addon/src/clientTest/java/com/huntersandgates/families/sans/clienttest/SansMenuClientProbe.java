@@ -14,6 +14,45 @@ import net.minecraft.nbt.CompoundTag;
  * server packet. Page clicks use the actual widgets and all captures use the framebuffer. */
 final class SansMenuClientProbe {
     private static final String ID="sans_gaster_constellation",PREFIX="probe_"+ID+"_menu_";
+    // The 69 accepted Sans roots from main 83018d47 plus the two integrated Judgment roots.
+    // Keep this explicit: comparing the packet to its own runtime catalogue would hide omissions.
+    private static final Set<String> EXPECTED_ROOT_IDS = Set.of(
+            "bone_barrage", "shortcut",
+            "gaster_blaster", "sans_authority",
+            "sans_blaster_wall", "sans_twin_blasters",
+            "sans_quad_blasters", "sans_crossfire",
+            "sans_blaster_barrage", "sans_tracking_blasters",
+            "sans_blaster_shield", "sans_counter_blaster",
+            "sans_orbital_blasters", "sans_blaster_formation",
+            "sans_concentrated_judgment", "sans_blaster_dome",
+            "sans_blaster_tunnel", "sans_judgment_rain",
+            "sans_bone_spikes", "sans_bone_wall",
+            "sans_bone_prison", "sans_bone_wave",
+            "sans_bone_armor", "sans_blue_bones",
+            "sans_bone_storm", "sans_autonomous_bone_manipulation",
+            "sans_blue_soul", "sans_soul_slam",
+            "sans_gravity_reversal", "sans_soul_immobilization",
+            "sans_chain_shortcut", "sans_emergency_shortcut",
+            "sans_instinctive_dodge", "sans_karmic_retribution",
+            "sans_judgment_domain", "sans_absolute_judgment",
+            "sans_gaster_colossus", "sans_bone_lance",
+            "sans_soul_impact", "sans_soul_restoration",
+            "sans_soul_grip", "sans_bone_vortex",
+            "sans_soul_crush", "sans_skeletal_cataclysm",
+            "sans_skeletal_reconstruction", "sans_soul_dominion",
+            "sans_blastermination", "sans_osteoforge",
+            "sans_bone_platform", "sans_shortcut_anchor",
+            "sans_bone_cage", "sans_spatial_pursuit",
+            "sans_spatial_exchange", "sans_bone_fortress",
+            "sans_soul_drain", "sans_soul_levitation",
+            "sans_soul_marionette", "sans_soul_overdrive",
+            "sans_battle_trance", "sans_causality_lock",
+            "sans_orange_bones", "sans_phantom_step",
+            "sans_spatial_prison", "sans_absolute_dominion",
+            "sans_gaster_constellation", "sans_final_judgment",
+            "sans_gaster_armageddon", "sans_dimensional_shortcut",
+            "sans_infinite_corridor", "monarch_judgment_domain",
+            "monarch_judgment_manifestation");
     private SansMenuClientProbe() {}
     static void plan(Host host){
         CompoundTag[] progression={null};
@@ -21,8 +60,11 @@ final class SansMenuClientProbe {
         host.action("open production Sans controls with the owner command",()->Minecraft.getInstance().player.connection.sendCommand("huntersans menu"));
         host.await("actual owner menu packet opens its production screen",()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT
                 &&screen().observedState().owner().equals(Minecraft.getInstance().player.getUUID()));
-        host.action("assert the native server supplied the full loadout",()->host.check(screen().observedState().abilities().size()==69,
-                "The production Loadout page received all 69 original and new native roots"));
+        host.action("assert the native server supplied the full loadout",()->{
+            var ids=screen().observedState().abilities().stream().map(SansMenuNetwork.Ability::id).toList();
+            host.check(ids.size()==EXPECTED_ROOT_IDS.size()&&new HashSet<>(ids).equals(EXPECTED_ROOT_IDS),
+                    "The production Loadout page received all 69 original Sans roots and both Judgment roots exactly once, with no unrelated row");
+        });
         capture(host,SansControlScreen.Page.LOADOUT);
         page(host,SansControlScreen.Page.BLASTERS,"Blasters");
         host.action("assert the production Judgment button retains native qualification",()->host.check(screen().children().stream()

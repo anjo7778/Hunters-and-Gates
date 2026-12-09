@@ -60,7 +60,9 @@
     "registered_ids": [
       "destruction_1",
       "destruction_2",
-      "destruction_authority"
+      "destruction_authority",
+      "monarch_destruction_breath",
+      "monarch_destruction_manifestation"
     ],
     "authority_eligible": true,
     "fusion_paths": [],

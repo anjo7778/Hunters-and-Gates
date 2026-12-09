@@ -299,7 +299,13 @@ public final class NativeSocietySquadGameTests {
         try (var hunter = fixture(helper, "Fighter"); var cover = fixture(helper, "Tanker");
              var lane = longRangeLane(helper, hunter)) {
             team(hunter, cover);
-            cover.hunter().setPos(hunter.hunter().position().add(0, 0, 8));
+            // Keep the cover inside the template's already tracked chunk footprint.
+            // Loading the longer attack lane does not immediately expose a moved ally to the native team query.
+            cover.hunter().setPos(hunter.hunter().position().add(0, 0, 4));
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(HunterEntity.class,
+                            hunter.hunter().getBoundingBox().inflate(30), HunterPresenceManager::isSocietyCombatant)
+                            .contains(cover.hunter()),
+                    "The healthy frontline cover is present in the real native team query before the retreat decision");
             hunter.hunter().setHealth(hunter.hunter().getMaxHealth() * .2f);
             var nearby = level.getEntitiesOfClass(HunterEntity.class, hunter.hunter().getBoundingBox().inflate(30));
             helper.assertTrue(nearby.contains(hunter.hunter()) && nearby.contains(cover.hunter())

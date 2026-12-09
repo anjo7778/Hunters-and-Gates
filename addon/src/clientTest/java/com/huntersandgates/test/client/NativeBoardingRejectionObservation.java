@@ -425,18 +425,27 @@ public final class NativeBoardingRejectionObservation {
             }
         });
     }
-    /** Only direct writes leaving the observed native body, outside the wire counters. */
+    /** The donor may clear its own body in movePlayer before the rejection arrives.
+     * Retain that actual transition separately; it is never a synthetic stop call. */
     public static void nativeDirectRideWrite(long value,boolean matchedBefore) {
         if(!matchedBefore)return;
         safe(()->{
             Scope s=active;if(s==null||VehicleRidingMovement.isRiding(s.vehicle))return;
             synchronized(s){
                 if(s.nativeDirectRideWrites.size()>=4)return;
-                s.nativeDirectRideWrites.add(Map.of(
-                        "arrival_elapsed_nanos",elapsed(s.arrival),"wire_sequence",s.sequence,
-                        "assigned_vehicle",Long.toString(value),"original_body_riding_after",false,
-                        "unmounted_after",VehicleRidingMovement.isRiding(0),
-                        "rejection_dispatch",DISPATCH.get(),"thread",Thread.currentThread().getName()));
+                var mc=Minecraft.getInstance();var clock=NativeTransportClientClock.snapshot();
+                var row=new LinkedHashMap<String,Object>();
+                row.put("elapsed_nanos",Math.max(0,System.nanoTime()-s.started));
+                row.put("arrival_elapsed_nanos",elapsed(s.arrival));row.put("wire_sequence",s.sequence);
+                row.put("vehicle",Long.toString(s.vehicle));row.put("assigned_vehicle",Long.toString(value));
+                row.put("original_body_riding_before",matchedBefore);row.put("original_body_riding_after",false);
+                row.put("unmounted_after",VehicleRidingMovement.isRiding(0));row.put("rejection_dispatch",DISPATCH.get());
+                row.put("player",mc.player==null?"":mc.player.getUUID().toString());
+                row.put("dimension",mc.level==null?"":mc.level.dimension().location().toString());
+                row.put("current_connection",mc.getConnection()!=null&&mc.getConnection().getConnection()==s.connection);
+                row.put("clock_session",clock.session()==null?"":clock.session().toString());
+                row.put("client_thread",mc.isSameThread());row.put("thread",Thread.currentThread().getName());
+                s.nativeDirectRideWrites.add(Map.copyOf(row));
             }
         });
     }
@@ -488,9 +497,13 @@ public final class NativeBoardingRejectionObservation {
     public static boolean leaveBefore(long id,boolean rejected) {
         return safeBoolean(()->{Scope s=active;return s!=null&&DISPATCH.get()&&rejected&&id==s.vehicle&&VehicleRidingMovement.isRiding(id);});
     }
-    public static void leaveAfter(long id,boolean rejected,boolean matchedBefore) {
+    public static boolean leaveUnmountedBefore(long id,boolean rejected) {
+        return safeBoolean(()->{Scope s=active;return s!=null&&DISPATCH.get()&&rejected&&id==s.vehicle&&VehicleRidingMovement.isRiding(0);});
+    }
+    public static void leaveAfter(long id,boolean rejected,boolean matchedBefore,boolean unmountedBefore) {
         safe(()->{Scope s=active;if(s!=null&&DISPATCH.get()&&rejected&&id==s.vehicle)
-            record("client_leave",Map.of("vehicle",Long.toString(id),"matched_before",matchedBefore,"unmounted_after",VehicleRidingMovement.isRiding(0)));});
+            record("client_leave",Map.of("vehicle",Long.toString(id),"matched_before",matchedBefore,
+                    "unmounted_before",unmountedBefore,"unmounted_after",VehicleRidingMovement.isRiding(0)));});
     }
     public static void stopped() {
         safe(()->{if(active!=null&&DISPATCH.get())record("native_stop",Map.of("unmounted_after",VehicleRidingMovement.isRiding(0)));});
@@ -520,7 +533,7 @@ public final class NativeBoardingRejectionObservation {
     private static boolean observed(Scope s) {
         synchronized(s){
             if(s.errors!=0)return false;
-            for(String kind:KINDS)if(!kind.equals("exit_called")&&s.counts.get(kind)==0)return false;
+            for(String kind:KINDS)if(!kind.equals("exit_called")&&!kind.equals("native_stop")&&s.counts.get(kind)==0)return false;
             if(s.counts.get("native_mount")!=1||s.counts.get("exit_called")!=0)return false;
             var rejected=s.first.get("server_reject");var admission=s.last.get("admission");
             var dispatch=s.last.get("client_dispatch");var leave=s.first.get("client_leave");var clear=s.last.get("replay_clear");
@@ -530,7 +543,7 @@ public final class NativeBoardingRejectionObservation {
                     &&Boolean.FALSE.equals(admission.get("allowed"))&&Boolean.FALSE.equals(admission.get("registered_after"))
                     &&Boolean.TRUE.equals(dispatch.get("current_connection"))&&Boolean.TRUE.equals(dispatch.get("client_thread"))
                     &&s.dimension.equals(dispatch.get("dimension"))
-                    &&Boolean.TRUE.equals(leave.get("matched_before"))&&Boolean.TRUE.equals(leave.get("unmounted_after"))
+                    &&nativeUnmountObserved(s)&&Boolean.TRUE.equals(leave.get("unmounted_after"))
                     &&Boolean.TRUE.equals(clear.get("original_argument_null"))&&Boolean.TRUE.equals(clear.get("unmounted"))
                     &&Boolean.TRUE.equals(correction.get("original_connection"))
                     &&correction.get("operands").equals(correction.get("authoritative_position"))
@@ -539,6 +552,44 @@ public final class NativeBoardingRejectionObservation {
                     &&position.get("teleport_id").equals(s.last.get("server_ack").get("teleport_id"));
         }
     }
+    /** Exactly one genuine native mount has either its real rejection stop, or
+     * its own observed pre-dispatch movePlayer clear. Both retain the full wire
+     * denial, replay clearing, ordinary remount denial and vanilla correction. */
+    private static boolean nativeUnmountObserved(Scope s) {
+        var leave=s.first.get("client_leave");var dispatch=s.first.get("client_dispatch");
+        var clear=s.first.get("replay_clear");
+        if(Boolean.TRUE.equals(leave.get("matched_before"))){
+            if(!Boolean.FALSE.equals(leave.get("unmounted_before"))||s.counts.get("native_stop")==0
+                    ||!s.nativeDirectRideWrites.isEmpty())return false;
+            var stop=s.first.get("native_stop");
+            return Boolean.TRUE.equals(stop.get("unmounted_after"))
+                    &&sequence(dispatch)<sequence(stop)&&sequence(stop)<sequence(clear)&&sequence(clear)<sequence(leave);
+        }
+        if(!Boolean.FALSE.equals(leave.get("matched_before"))||!Boolean.TRUE.equals(leave.get("unmounted_before"))
+                ||s.counts.get("native_stop")!=0||s.nativeDirectRideWrites.size()!=1)return false;
+        var nativeClear=s.nativeDirectRideWrites.getFirst();
+        var mount=s.first.get("native_mount");var update=s.first.get("native_update");
+        long wire=((Number)nativeClear.get("wire_sequence")).longValue();
+        long nanos=((Number)nativeClear.get("elapsed_nanos")).longValue();
+        long arrivalNanos=((Number)nativeClear.get("arrival_elapsed_nanos")).longValue();
+        return s.vehicle!=0&&Long.toString(s.vehicle).equals(nativeClear.get("vehicle"))
+                &&"0".equals(nativeClear.get("assigned_vehicle"))
+                &&Boolean.TRUE.equals(nativeClear.get("original_body_riding_before"))
+                &&Boolean.FALSE.equals(nativeClear.get("original_body_riding_after"))
+                &&Boolean.TRUE.equals(nativeClear.get("unmounted_after"))
+                &&Boolean.FALSE.equals(nativeClear.get("rejection_dispatch"))
+                &&s.ownerId.toString().equals(nativeClear.get("player"))&&s.dimension.equals(nativeClear.get("dimension"))
+                &&s.clockSession.equals(nativeClear.get("clock_session"))
+                &&Boolean.TRUE.equals(nativeClear.get("current_connection"))&&Boolean.TRUE.equals(nativeClear.get("client_thread"))
+                &&wire>=sequence(mount)&&wire>=sequence(update)&&wire<sequence(dispatch)
+                &&nanos>=((Number)mount.get("elapsed_nanos")).longValue()&&nanos>=((Number)update.get("elapsed_nanos")).longValue()
+                &&nanos<=((Number)dispatch.get("elapsed_nanos")).longValue()
+                &&arrivalNanos>=((Number)mount.get("arrival_elapsed_nanos")).longValue()
+                &&arrivalNanos>=((Number)update.get("arrival_elapsed_nanos")).longValue()
+                &&arrivalNanos<=((Number)dispatch.get("arrival_elapsed_nanos")).longValue()
+                &&sequence(dispatch)<sequence(clear)&&sequence(clear)<sequence(leave);
+    }
+    private static long sequence(Map<String,Object> row){return ((Number)row.get("sequence")).longValue();}
     private static boolean requestMatches(Scope s,String content) {
         if(content==null||content.length()>16_384)return false;
         var json=org.mtr.core.tool.Utilities.parseJson(content);

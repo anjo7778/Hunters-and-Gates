@@ -162,6 +162,43 @@ def _arming(value, leg, player):
     return armed_at, input_at
 
 
+def _native_unmount(value, first, counts, player):
+    """Require the actual stop, or the same mounted body's native pre-dispatch clear."""
+    leave, dispatch, replay = first["client_leave"], first["client_dispatch"], first["replay_clear"]
+    direct = value.get("native_direct_ride_writes", [])
+    require(type(direct) is list and len(direct) <= 4, "Native direct-write observation bound changed.")
+    if leave["matched_before"]:
+        require(leave["unmounted_before"] is False and counts["native_stop"] > 0 and not direct,
+                "Matching rejection must retain its actual native stop without an unrelated earlier clear.")
+        require(dispatch["sequence"] < first["native_stop"]["sequence"] < replay["sequence"],
+                "The actual matching native stop did not occur inside rejection dispatch.")
+        return
+
+    require(leave["unmounted_before"] is True and counts["native_stop"] == 0 and len(direct) == 1,
+            "Already-unmounted rejection requires its sole observed native clear, without an invented stop.")
+    clear = mapping(direct[0], "Actual original-body native movePlayer clear")
+    require(len(clear) <= 20, "Native direct-write field bound changed.")
+    require(clear.get("vehicle") == value["vehicle"] and int(value["vehicle"]) != 0
+            and clear.get("assigned_vehicle") == "0"
+            and clear.get("original_body_riding_before") is True
+            and clear.get("original_body_riding_after") is False
+            and clear.get("unmounted_after") is True and clear.get("rejection_dispatch") is False,
+            "The native write did not clear this exact nonzero body before rejection dispatch.")
+    require(clear.get("player") == player and clear.get("dimension") == value["dimension"]
+            and clear.get("clock_session") == value["clock_session"]
+            and clear.get("current_connection") is True and clear.get("client_thread") is True,
+            "The native clear changed the original rider, client connection, dimension or clock.")
+    require(type(clear.get("thread")) is str and 0 < len(clear["thread"]) <= 128,
+            "Native direct-write thread is missing.")
+    mount, update = first["native_mount"], first["native_update"]
+    integer(clear.get("wire_sequence"), max(mount["sequence"], update["sequence"]), dispatch["sequence"] - 1,
+            "Native clear after this sole mount/update and before rejection dispatch")
+    elapsed = integer(clear.get("elapsed_nanos"), max(mount["elapsed_nanos"], update["elapsed_nanos"]),
+                      dispatch["elapsed_nanos"], "Actual native clear wall interval")
+    integer(clear.get("arrival_elapsed_nanos"), max(elapsed, mount["arrival_elapsed_nanos"], update["arrival_elapsed_nanos"]),
+            dispatch["arrival_elapsed_nanos"], "Actual native clear since original arrival")
+
+
 def validate(result):
     journeys = mapping(result.get("journeys"), "Original journey receipts")
     value = mapping(journeys.get("unpaid_native_reentry"), "Actual unpaid native re-entry")
@@ -206,7 +243,7 @@ def validate(result):
     counts = mapping(value.get("counts"), "Actual native call counts")
     require(set(counts) == KINDS, "Native wire call inventory changed.")
     for kind, count in counts.items():
-        integer(count, 0 if kind == "exit_called" else 1, 4096, "Actual " + kind + " count")
+        integer(count, 0 if kind in {"exit_called", "native_stop"} else 1, 4096, "Actual " + kind + " count")
     require(counts["native_mount"] == 1 and counts["exit_called"] == 0, "Control retried a mount or used a server exit relocation.")
     total = integer(value.get("events_total"), 1, 65_536, "Actual native event count")
     require(sum(counts.values()) == total, "Native call accounting is inconsistent.")
@@ -215,7 +252,7 @@ def validate(result):
     require(type(events) is list and 1 <= len(events) <= 48 and len(events) + dropped == total,
             "Native observation retention accounting changed.")
     first, last = mapping(value.get("first"), "First actual calls"), mapping(value.get("last"), "Last actual calls")
-    populated = KINDS - {"exit_called"}
+    populated = {kind for kind, count in counts.items() if count > 0}
     require(set(first) == set(last) == populated, "An original wire stage has no retained call.")
     for kind in populated:
         _row(first[kind], kind, total); _row(last[kind], kind, total)
@@ -255,8 +292,14 @@ def validate(result):
                 and rows["server_payload"].get("dimension") == value["dimension"], "Actual server rejection payload is missing.")
         require(rows["client_dispatch"].get("current_connection") is True and rows["client_dispatch"].get("client_thread") is True
                 and rows["client_dispatch"].get("dimension") == value["dimension"], "Rejection did not reach the current registered client receiver.")
-        require(type(rows["client_leave"].get("matched_before")) is bool and rows["client_leave"].get("unmounted_after") is True
-                and rows["native_stop"].get("unmounted_after") is True, "Actual body-specific native unmount is missing.")
+        leave = rows["client_leave"]
+        require(type(leave.get("matched_before")) is bool and type(leave.get("unmounted_before")) is bool
+                and leave["matched_before"] is not leave["unmounted_before"] and leave.get("unmounted_after") is True,
+                "Actual body-specific rejection did not begin matching or already unmounted and finish unmounted.")
+        if counts["native_stop"]:
+            require(rows["native_stop"].get("unmounted_after") is True, "The actual native stop did not unmount.")
+        else:
+            require(leave["matched_before"] is False, "Matching native rejection omitted its actual stop.")
         require(rows["replay_clear"].get("original_argument_null") is True and rows["replay_clear"].get("unmounted") is True,
                 "Original native position replay was not cleared.")
         require(rows["mount_blocked"].get("original_return") is True
@@ -281,11 +324,11 @@ def validate(result):
     require(input_at <= first["native_update"]["arrival_elapsed_nanos"]
             and input_at <= first["native_mount"]["arrival_elapsed_nanos"],
             "Native unpaid mounting preceded the original ordinary movement input.")
-    require(first["client_leave"].get("matched_before") is True, "First actual rejection did not unmount its matching native body.")
+    _native_unmount(value, first, counts, player)
     for a, b in (("client_ready", "native_update"), ("native_update", "native_packet"),
                  ("native_packet", "server_reject"), ("server_reject", "server_payload"),
-                 ("server_payload", "client_dispatch"), ("client_dispatch", "native_stop"),
-                 ("native_stop", "replay_clear"), ("replay_clear", "client_leave"),
+                 ("server_payload", "client_dispatch"), ("client_dispatch", "replay_clear"),
+                 ("replay_clear", "client_leave"),
                  ("position_correction", "client_position"), ("client_leave", "can_mount_denied")):
         require(first[a]["sequence"] < first[b]["sequence"], "Original native wire stages are out of order.")
     require(first["can_mount_denied"]["elapsed_nanos"] - first["client_dispatch"]["elapsed_nanos"] < 3_000_000_000,

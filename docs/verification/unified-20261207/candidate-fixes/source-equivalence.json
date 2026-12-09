@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "scope": "Verified content trees and ordered-parent equivalence for the correction series; GitHub reissued commit metadata. Local executions retain their original SHA. No hosted acceptance is inferred.",
+  "base": "4fdc4a478edc4e9712f3552c5e179506bbaeba50",
+  "local_head": "cb01bbae76308381c53373158dd158f87d23d295",
+  "uploaded_equivalent_head": "bcb95cbd02df951d2a5de9e0ace31832422b8154",
+  "commits": [
+    {
+      "local_sha": "e1fffd682f2dda7f4ac138b25b669f1a19de738c",
+      "remote_sha": "0abb8929075acf4a7d56e35dd60ac2901d50afe5",
+      "tree": "a7c889e82b88f3cdb3ab44d4d3c2dfe298f09ddf",
+      "local_parents": [
+        "4fdc4a478edc4e9712f3552c5e179506bbaeba50"
+      ],
+      "remote_parents": [
+        "4fdc4a478edc4e9712f3552c5e179506bbaeba50"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "1349f4179df2a4a9a12753d1ef22612f258bd1de",
+      "remote_sha": "a24a4122d81b8444a3428528441e1d69c214047d",
+      "tree": "9e42144734d8f5c56d60ffd2a2dfe3e83959fefa",
+      "local_parents": [
+        "e1fffd682f2dda7f4ac138b25b669f1a19de738c"
+      ],
+      "remote_parents": [
+        "0abb8929075acf4a7d56e35dd60ac2901d50afe5"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "f2e268e44165cbe7b68b55582af32b8fd4e41436",
+      "remote_sha": "752bb98e696120464841b8cc5e7779fe505af608",
+      "tree": "68624368a0fae0caef82e6ae943904669c17bb79",
+      "local_parents": [
+        "1349f4179df2a4a9a12753d1ef22612f258bd1de"
+      ],
+      "remote_parents": [
+        "a24a4122d81b8444a3428528441e1d69c214047d"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "3dc1a7c31d076529ac51fa939c25a65aca4654e4",
+      "remote_sha": "7785b1b1ee0e0cf8646622b1aa9c9d357351b7b2",
+      "tree": "2a4c1a1fef37425328ff2fe7ae9dc4d2fa07a3e2",
+      "local_parents": [
+        "f2e268e44165cbe7b68b55582af32b8fd4e41436"
+      ],
+      "remote_parents": [
+        "752bb98e696120464841b8cc5e7779fe505af608"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "2f4185a6e05794d01cc0712ee9797930d7e7d83e",
+      "remote_sha": "04b269419e4f251e6b4236a9dd08336bfb3d65b7",
+      "tree": "aa4b0c0a0a0b032e92441c46f3a314826450c3f8",
+      "local_parents": [
+        "3dc1a7c31d076529ac51fa939c25a65aca4654e4"
+      ],
+      "remote_parents": [
+        "7785b1b1ee0e0cf8646622b1aa9c9d357351b7b2"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "3efb4072d446fd7509ba443139151498dfd8e5be",
+      "remote_sha": "1d7d6ddeb9121e0aca91c6b1a31812d1a1891dc4",
+      "tree": "143e35b0821dd1550cdd3c234d9539c97fa94aaf",
+      "local_parents": [
+        "2f4185a6e05794d01cc0712ee9797930d7e7d83e"
+      ],
+      "remote_parents": [
+        "04b269419e4f251e6b4236a9dd08336bfb3d65b7"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "e19e0207ecb0bc38a2e35d364f989d83a8b77f81",
+      "remote_sha": "91e2051d713dc7b12b5cc956ad57c084130799c9",
+      "tree": "89f370f987d4c7e171066ef0bb1ddd6046fa4712",
+      "local_parents": [
+        "3efb4072d446fd7509ba443139151498dfd8e5be"
+      ],
+      "remote_parents": [
+        "1d7d6ddeb9121e0aca91c6b1a31812d1a1891dc4"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "daa2064424bbd1b092ad58b7f04ebe76bc5a18a4",
+      "remote_sha": "09b6a19a139cc5989d80cd5987dc3063b7b6bbe6",
+      "tree": "e54ba53cd613c5e0057fd2bd348ee363429ebed2",
+      "local_parents": [
+        "e19e0207ecb0bc38a2e35d364f989d83a8b77f81"
+      ],
+      "remote_parents": [
+        "91e2051d713dc7b12b5cc956ad57c084130799c9"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "1fa5f372a9dd419a459a48bb5b0567be211fe0cc",
+      "remote_sha": "12b2b5a2bb32cb2aa6c2a36c5c3869cfef56a5ba",
+      "tree": "e0fa233825e5c4a4af33cdc042be94614d99609f",
+      "local_parents": [
+        "daa2064424bbd1b092ad58b7f04ebe76bc5a18a4"
+      ],
+      "remote_parents": [
+        "09b6a19a139cc5989d80cd5987dc3063b7b6bbe6"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "89aff5db091c1d22638e675db88fbb6e0059edea",
+      "remote_sha": "8f5a04840622ef3903f7eb80cad772e67971a38f",
+      "tree": "1689329a6b2c81345d31215054322cc852d874c6",
+      "local_parents": [
+        "1fa5f372a9dd419a459a48bb5b0567be211fe0cc"
+      ],
+      "remote_parents": [
+        "12b2b5a2bb32cb2aa6c2a36c5c3869cfef56a5ba"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "51b522b90ae870ff2c72d81b126d348210ef5ac8",
+      "remote_sha": "8cd6447021c8fcffecf397a8714d4d4d0038713b",
+      "tree": "4466ca810918c0b8e608ad5deafd4d44109dabe7",
+      "local_parents": [
+        "89aff5db091c1d22638e675db88fbb6e0059edea"
+      ],
+      "remote_parents": [
+        "8f5a04840622ef3903f7eb80cad772e67971a38f"
+      ],
+      "verified": true
+    },
+    {
+      "local_sha": "cb01bbae76308381c53373158dd158f87d23d295",
+      "remote_sha": "bcb95cbd02df951d2a5de9e0ace31832422b8154",
+      "tree": "efac5e0c4da97d978d1fa19dba13663eb57c2f6f",
+      "local_parents": [
+        "51b522b90ae870ff2c72d81b126d348210ef5ac8"
+      ],
+      "remote_parents": [
+        "8cd6447021c8fcffecf397a8714d4d4d0038713b"
+      ],
+      "verified": true
+    }
+  ]
+}

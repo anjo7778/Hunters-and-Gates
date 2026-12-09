@@ -60,6 +60,10 @@ public final class ModernTerrainBaseline {
     public static final long MAX_BLOCK_ENTITY_NBT_BYTES = 2L * 1024 * 1024;
     public static final long MAX_ATTACHMENT_NBT_BYTES = 8L * 1024 * 1024;
     private static final Set<String> FIELDS = Set.of("schema", "policy", "x", "z", "min_y", "height", "sections", "block_entities");
+    // The authoritative palettes stay with their original native chunk. Cache
+    // only a bounded set of duplicate encodings, independent of loaded-world size.
+    private static final BoundedIdentityCache<Baseline,CompoundTag> ENCODED =
+            new BoundedIdentityCache<>(128,16L*1024*1024);
     private static final Codec<PalettedContainer<BlockState>> PALETTE_CODEC = PalettedContainer.codecRW(
             Block.BLOCK_STATE_REGISTRY, BlockState.CODEC, PalettedContainer.Strategy.SECTION_STATES, Blocks.AIR.defaultBlockState());
 
@@ -269,6 +273,8 @@ public final class ModernTerrainBaseline {
 
         private synchronized CompoundTag encode() {
             requireHealthy();
+            var cached=ENCODED.get(this);
+            if (cached != null) return cached.copy();
             var tag = new CompoundTag();
             tag.putInt("schema", SCHEMA); tag.putString("policy", POLICY); tag.putInt("x", chunkX); tag.putInt("z", chunkZ);
             tag.putInt("min_y", minY); tag.putInt("height", height);
@@ -285,7 +291,8 @@ public final class ModernTerrainBaseline {
             long bytes = checkedSize(tag);
             if (bytes > MAX_ATTACHMENT_NBT_BYTES) throw new IllegalStateException("Original CARVERS attachment exceeds its saved budget");
             encodedNbtBytes = bytes;
-            return tag;
+            ENCODED.put(this,tag,bytes);
+            return tag.copy();
         }
     }
 

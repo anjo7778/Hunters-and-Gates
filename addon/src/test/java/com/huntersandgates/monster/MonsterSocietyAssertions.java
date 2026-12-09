@@ -77,7 +77,7 @@ public final class MonsterSocietyAssertions {
         check(advanced.summary().colonies() == 2, "Noncolonizing species expanded");
         check(advanced.colony(undead).orElseThrow().population() == 9, "Undead reproduced without supported mechanic");
         check(advanced.colony(dragon).orElseThrow().population() <= 12, "Dragon capacity");
-        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 11;
+        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 13;
         rejects(() -> MonsterSocietyState.decode(future));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length + 1)));

@@ -173,7 +173,7 @@ public final class NativeSocietyWorldEventGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 800, batch = "huntersgates_native_ecology_annex")
+    @GameTest(template = "empty", timeoutTicks = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 800, batch = "huntersgates_native_ecology_annex")
     public static void nativeTwoBossDungeonRevealsOrdinaryHiddenRoomWithoutEarlyClearOrDuplicateInstance(GameTestHelper helper) throws Exception {
         var fixture = new NativeSocietyCityLifeGameTests.Fixture(helper, false); var hunter = TestHunters.awakened(helper); var level = fixture.level;
         BlockPos origin = new BlockPos(900_000 + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(), 400) * 96, 100, 950_000);
@@ -182,6 +182,7 @@ public final class NativeSocietyWorldEventGameTests {
             chunks.add(ChunkPos.asLong(x, z)); level.setChunkForced(x, z, true); level.getChunk(x, z);
         }
         UUID[] id = {null}; int[] ticks = {0}, stage = {0}; boolean[] done = {false};
+        long readinessStarted = System.nanoTime();
         Runnable close = () -> {
             if (done[0]) return; done[0] = true;
             if (id[0] != null) {
@@ -194,10 +195,10 @@ public final class NativeSocietyWorldEventGameTests {
             hunter.close(); fixture.close();
             for (long key : chunks) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false);
         };
-        helper.onEachTick(() -> {
+        NativeFixtureReadiness.run(helper, "native_hidden_annex", () -> NativeFixtureReadiness.ready(level, chunks, origin.getY()), 750, () -> {
             if (done[0]) return;
             try {
-                if (++ticks[0] > 750) helper.fail("Native hidden combat annex did not finish; stage=" + stage[0]);
+                if (++ticks[0] > 750) helper.fail("Native hidden combat annex did not finish; stage=" + stage[0] + "/instance=" + id[0] + "/player_ticks=" + hunter.player.tickCount + "/" + NativeFixtureReadiness.describe(level, chunks, origin.getY(), readinessStarted));
                 if (chunks.stream().anyMatch(key -> !level.areEntitiesLoaded(key)) || !level.isPositionEntityTicking(origin)) return;
                 if (id[0] == null) {
                     helper.assertTrue(DungeonDataManager.snapshot().dungeon(HiddenDungeonService.DUNGEON).isPresent(),
@@ -254,7 +255,7 @@ public final class NativeSocietyWorldEventGameTests {
                     close.run(); helper.succeed();
                 }
             } catch (Exception | Error failure) { close.run(); rethrow(failure); }
-        });
+        }, close, () -> NativeFixtureReadiness.describe(level, chunks, origin.getY(), readinessStarted));
     }
 
     private static void kill(GameTestHelper helper, ServerLevel level, DungeonInstanceSavedData.EncounterState encounter) {

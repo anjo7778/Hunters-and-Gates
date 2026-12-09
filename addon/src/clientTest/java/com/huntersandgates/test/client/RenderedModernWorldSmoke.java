@@ -123,6 +123,7 @@ public final class RenderedModernWorldSmoke {
         if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
         ModernRuntimeCostProbe.arm();
         watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);
+        ModernRuntimeCostProbe.observeTicks(watchdog);
         observerProtection=new ModernObserverProtection(watchdog::active);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::rendered);
@@ -170,6 +171,7 @@ public final class RenderedModernWorldSmoke {
                     check(nativeJourneyObservations.containsKey(name)||nativeJourneyObservations.size()<32,"Native journey diagnostic receipt bound exceeded");
                     nativeJourneyObservations.put(name,safe);
                 }
+                watchdog.flightContext(name,safe);
             }
             public void serverAction(String name,Consumer<ServerPlayer> action){RenderedModernWorldSmoke.this.serverAction(name,action);}
             public void serverAwait(String name,Function<ServerPlayer,Boolean> condition){RenderedModernWorldSmoke.this.serverAwait(name,condition);}
@@ -292,8 +294,17 @@ public final class RenderedModernWorldSmoke {
             check(!simulator.stations.isEmpty()&&!simulator.platforms.isEmpty()&&!simulator.routes.isEmpty()&&!simulator.depots.isEmpty()&&!simulator.sidings.isEmpty(),"Native rail registry is incomplete");
             Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put("native_stations",simulator.stations.size());updated.put("native_platforms",simulator.platforms.size());updated.put("native_routes",simulator.routes.size());updated.put("native_depots",simulator.depots.size());updated.put("native_sidings",simulator.sidings.size());serviceEvidence=Map.copyOf(updated);
         });
-        transitJourneys.appendJourneys();
-        privateAircraftJourneys.appendJourneysAndGallery();
+        // Complete the same independent aircraft work between whole passenger
+        // journeys while the native fleets continue their original schedules.
+        // No active ticket, boarding window or piloted flight is interrupted.
+        transitJourneys.appendOutboundTrain();
+        privateAircraftJourneys.appendHangarJourneyAndGallery();
+        transitJourneys.appendReturnTrain();
+        privateAircraftJourneys.appendHelicopterJourneyAndGallery();
+        transitJourneys.appendMetroAndFlight();
+        privateAircraftJourneys.appendPlaneJourneyAndGallery();
+        privateAircraftJourneys.appendCheckpoint();
+        transitJourneys.appendCharterJourney();
         serverAction("remove the disposable observer guard before the real checkpoint",observerProtection::end);
         serverAction("checkpoint the original wallet deed and native fleet",p->{
             walletSaved=PlayerGuildFunds.balance(p);savedGameTime=p.serverLevel().getGameTime();
@@ -510,6 +521,9 @@ public final class RenderedModernWorldSmoke {
     }
     private void rendered(RenderLevelStageEvent e){if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES)worldFrames++;}
     private void frame(RenderFrameEvent.Post e){
+        if(!finished&&watchdog.active()&&transitJourneys!=null){
+            try{transitJourneys.tickBoardingAfterRender();}catch(Throwable error){fail(error);}
+        }
         frames++;if(finished||!watchdog.active()||captureName==null||(captureGui?frames:worldFrames)<captureAfter)return;
         if(captureReady==null||!captureReady.getAsBoolean()||captureGui&&mc.screen==null)return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
@@ -594,6 +608,7 @@ public final class RenderedModernWorldSmoke {
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
         evidence.put("fixture",TAXI_DIAGNOSTIC?(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation")?"modern_taxi_after_bus_diagnostic":"modern_taxi_diagnostic"):FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
+        evidence.put("flight_slowdown_observation",watchdog.flightSummary());
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));

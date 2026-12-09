@@ -39,7 +39,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -67,8 +66,24 @@ public final class FoodRuntime {
     private FoodRuntime(){}
     public static FoodSavedData data(MinecraftServer server){
         requireThread(server);
-        return ACTIVE.computeIfAbsent(server,key->key.overworld().getDataStorage().computeIfAbsent(
-                new SavedData.Factory<>(FoodSavedData::new,FoodSavedData::load),FoodSavedData.NAME));
+        return ACTIVE.computeIfAbsent(server,key->{
+            var storage=key.overworld().getDataStorage();
+            var saved=FoodSavedData.readExisting(storage,key.getWorldPath(LevelResource.ROOT).resolve("data"));
+            if(saved==null){saved=new FoodSavedData();storage.set(FoodSavedData.NAME,saved);}
+            return saved;
+        });
+    }
+    /** Existing ownership only, including disabled ledgers and admission before ServerStarted. */
+    public static FoodSavedData existingData(MinecraftServer server){
+        requireThread(server);
+        var active=ACTIVE.get(server);
+        if(active!=null)return active;
+        var level=server.overworld();
+        // Reuse the authoritative checkpoint-aware read: a genuinely absent
+        // ledger stays absent; an unreadable/recovery-only checkpoint quarantines.
+        // Neither path starts the controller or seeds a new healthy food ledger.
+        return level==null?null:FoodSavedData.readExisting(level.getDataStorage(),
+                server.getWorldPath(LevelResource.ROOT).resolve("data"));
     }
     public static boolean enabled(MinecraftServer server){
         if(server==null||!server.isSameThread())return false;
@@ -81,7 +96,10 @@ public final class FoodRuntime {
     @SubscribeEvent public static void start(ServerStartedEvent event){
         var server=event.getServer();var saved=data(server);
         var owner=server.getSingleplayerProfile();
-        if(owner!=null)NewWorldFoodHandoff.consume(server.getWorldPath(LevelResource.ROOT),owner.getId()).ifPresent(saved::settings);
+        if(owner!=null){
+            var requested=NewWorldFoodHandoff.consume(server.getWorldPath(LevelResource.ROOT),owner.getId());
+            if(saved.healthy())requested.ifPresent(saved::settings);
+        }
         if(saved.healthy())catalog(server,saved);
     }
     @SubscribeEvent public static void stop(ServerStoppedEvent event){

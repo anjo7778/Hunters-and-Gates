@@ -1,0 +1,179 @@
+{
+  "scope": "Read-only comparison. No source, native execution, route, clock, physics, timetable, or limit changes.",
+  "baseline": {
+    "run_id": 47685762009,
+    "job_id": 146251551199,
+    "attempt": 2,
+    "source": "83018d47e24310c6add022f7ed8db5d2216584bb",
+    "artifact_id": 16013600965,
+    "artifact_created_at": "2026-12-06T22:37:07Z",
+    "archive_bytes": 19162441,
+    "archive_sha256": "e3b0c8bda8ffc8d9c9f00e777338eb335266fefe6ee7afe52f10c9642379474f",
+    "status": "passed",
+    "native_process_step_start": "2026-12-06T21:22:08Z",
+    "native_process_step_end": "2026-12-06T22:36:07Z",
+    "native_process_step_seconds": 4439,
+    "independent_verifier": "success",
+    "fixture_total_limit_millis": 4500000,
+    "last_retained_memory_elapsed_seconds": 4396,
+    "exact_fixture_elapsed_millis": "not emitted by successful result; process-step duration includes startup/shutdown",
+    "seed": 24,
+    "completed_checks": 1381,
+    "frames": 58,
+    "reload": {
+      "game_tick_delta": 85,
+      "native_millis_delta": 4250,
+      "deed_preserved": true
+    }
+  },
+  "current": {
+    "run_id": 47851837140,
+    "job_id": 146742262921,
+    "artifact_id": 16081423277,
+    "source": "d1a9bbb84975cefb26ed5a10b92cd8ed8e041b13",
+    "status": "failed",
+    "fixture_total_limit_millis": 4500000,
+    "fixture_total_elapsed_millis": 4500022,
+    "failure_step": "wait for a real empty charter aircraft with open doors",
+    "seed": 24,
+    "reload_reached": false
+  },
+  "same_source_prior_failure": {
+    "source": "83018d47e24310c6add022f7ed8db5d2216584bb",
+    "run_id": 47685762009,
+    "job_id": 146196798123,
+    "attempt": 1,
+    "conclusion": "failure",
+    "native_process_step_start": "2026-12-06T18:49:19Z",
+    "native_process_step_end": "2026-12-06T20:04:47Z",
+    "artifact_id": 16006662506,
+    "artifact_created_at": "2026-12-06T20:04:49Z",
+    "artifact_downloaded": false,
+    "qualification": "Metadata proves same-source failure; exact failure cause not inspected."
+  },
+  "rail_waits": [
+    {
+      "journey": "international_train_journey",
+      "leg": 1,
+      "baseline_wall_seconds": 349.894,
+      "current_wall_seconds": 621.491,
+      "difference_seconds": 271.597,
+      "same_native_rotation": true,
+      "baseline_native_seconds": 349.95,
+      "current_native_seconds": 607.0
+    },
+    {
+      "journey": "return_train_journey",
+      "leg": 1,
+      "baseline_wall_seconds": 521.879,
+      "current_wall_seconds": 518.328,
+      "difference_seconds": -3.551,
+      "same_native_rotation": true,
+      "baseline_native_seconds": 521.9,
+      "current_native_seconds": 518.35
+    },
+    {
+      "journey": "metro_transfer_journey",
+      "leg": 1,
+      "baseline_wall_seconds": 245.799,
+      "current_wall_seconds": 774.927,
+      "difference_seconds": 529.128,
+      "same_native_rotation": true,
+      "baseline_native_seconds": 245.8,
+      "current_native_seconds": 774.95
+    },
+    {
+      "journey": "metro_transfer_journey",
+      "leg": 2,
+      "baseline_wall_seconds": 72.865,
+      "current_wall_seconds": 73.056,
+      "difference_seconds": 0.191,
+      "same_native_rotation": true,
+      "baseline_native_seconds": 72.9,
+      "current_native_seconds": 73.1
+    }
+  ],
+  "rail_wait_totals": {
+    "baseline_wall_seconds": 1190.437,
+    "current_wall_seconds": 1987.802,
+    "additional_wall_seconds": 797.365
+  },
+  "road_elapsed_ticks": [
+    {
+      "journey": "bus_journey",
+      "baseline_native_ticks": 556,
+      "current_native_ticks": 2134,
+      "additional_native_seconds": 78.9,
+      "same_road_distance": true,
+      "same_fare": true
+    },
+    {
+      "journey": "border_taxi_journey",
+      "baseline_native_ticks": 6265,
+      "current_native_ticks": 8657,
+      "additional_native_seconds": 119.60000000000001,
+      "same_road_distance": true,
+      "same_fare": true
+    }
+  ],
+  "flight": {
+    "baseline": {
+      "route": "-6821857069838878450",
+      "origin": "f/0/1/airport/0",
+      "destination": "f/1/0/airport/0",
+      "native_start_tick": 42593,
+      "native_arrival_tick": 45312,
+      "native_movement_seconds": 135.95000000000002,
+      "distance_metres": 9132.957982338534,
+      "boarding_wall_seconds": 65.384,
+      "boarding_native_seconds": 65.4,
+      "retained_result_observations": {
+        "first_at": "2026-12-06T22:07:39.960123853Z",
+        "last_at": "2026-12-06T22:18:47.597333625Z",
+        "first_tick": 43310,
+        "last_tick": 45312,
+        "wall_seconds": 667.63721,
+        "native_seconds": 100.10000000000001
+      },
+      "first_flight_preparation_memory_sample": 2411,
+      "first_charter_preparation_memory_sample": 3388
+    },
+    "current": {
+      "route": "-6821857069838878450",
+      "origin": "f/0/1/airport/0",
+      "destination": "f/1/0/airport/0",
+      "native_start_tick": 61916,
+      "native_arrival_tick": 64620,
+      "native_movement_seconds": 135.20000000000002,
+      "distance_metres": 9142.653647125191,
+      "boarding_wall_seconds": 65.369,
+      "boarding_native_seconds": 65.35,
+      "retained_result_observations": {
+        "first_at": "2026-12-07T16:30:16.909769484Z",
+        "last_at": "2026-12-07T16:39:33.502692269Z",
+        "first_tick": 62847,
+        "last_tick": 64620,
+        "wall_seconds": 556.592923,
+        "native_seconds": 88.65
+      },
+      "first_flight_preparation_memory_sample": 3338,
+      "first_charter_preparation_memory_sample": 4405
+    },
+    "preparation_sample_delay_seconds": 927,
+    "charter_preparation_sample_delay_seconds": 1017,
+    "baseline_flight_stage_sample_span_seconds": 977,
+    "current_flight_stage_sample_span_seconds": 1067,
+    "sampling_caveat": "Stage boundaries are periodic memory observations, about15seconds apart, not exact transition timestamps. Retained movement spans cover different subsets; do not directly ratio them as full-flight durations."
+  },
+  "baseline_charter": {
+    "wait_wall_seconds": 688.637,
+    "native_movement_seconds": 137.20000000000002
+  },
+  "conclusions": [
+    "Successful baseline already had multi-minute generation-related flight slowdown.",
+    "Most elapsed delay before current passenger flight is explained by longer actual train boarding waits; native route rotations are unchanged.",
+    "Road journey elapsed ticks also differ and precede rail entry; the cause of those differences is not established by this comparison.",
+    "Current evidence does not establish a new production chunk-generation regression or justify cache, route, timing, physics, or acceptance-limit changes.",
+    "Both accepted baseline and current must retain full75min fixture,78min native process,90min job qualification."
+  ]
+}

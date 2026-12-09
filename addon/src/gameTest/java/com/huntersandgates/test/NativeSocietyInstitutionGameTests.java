@@ -44,9 +44,9 @@ public final class NativeSocietyInstitutionGameTests {
                     "The facility requests the original priced quote without charging before acceptance");
             helper.assertTrue(offer.card() instanceof QuotePreview preview&&preview.gold()==350&&preview.days()==7,
                     "The physical counter retains the priced native quote card and its location binding");
-            var filteredQuote=CityInstitutionService.handle(actor.player,counter.id(),
+            var filteredBrowse=CityInstitutionService.handle(actor.player,counter.id(),
                     request(Page.SERVICES,"browse","insurance","no matching policy text"));
-            helper.assertTrue(filteredQuote.status().equals("loaded")&&filteredQuote.rows().stream().anyMatch(r->r.id().equals(offer.id())
+            helper.assertTrue(filteredBrowse.status().equals("loaded")&&filteredBrowse.rows().stream().anyMatch(r->r.id().equals(offer.id())
                     &&r.card() instanceof QuotePreview)&&actor.state().golds==1000,
                     "A permitted directory browse retains the pending physical quote despite section search without charging");
             actor.player.setPos(Vec3.atCenterOf(fixture.workshop.terminal()));

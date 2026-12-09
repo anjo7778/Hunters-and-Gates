@@ -13,8 +13,9 @@ public abstract class NativeBoardingClientObservationMixin {
     @WrapMethod(method="leave")
     private static void huntersgates$observeLeave(long vehicle,boolean rejected,Operation<Void> original){
         boolean matched=NativeBoardingRejectionObservation.leaveBefore(vehicle,rejected);
+        boolean unmounted=NativeBoardingRejectionObservation.leaveUnmountedBefore(vehicle,rejected);
         original.call(vehicle,rejected);
-        NativeBoardingRejectionObservation.leaveAfter(vehicle,rejected,matched);
+        NativeBoardingRejectionObservation.leaveAfter(vehicle,rejected,matched,unmounted);
     }
     @WrapMethod(method="mountBlocked")
     private static boolean huntersgates$observeBlocked(long vehicle,Operation<Boolean> original){

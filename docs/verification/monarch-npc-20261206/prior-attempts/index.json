@@ -1,0 +1,1299 @@
+{
+  "schema_version": 1,
+  "captured_utc": "2026-12-06T22:18:27.212656+00:00",
+  "scope": "Compact immutable copies of selected unsuccessful qualification attempts. No historical attempt in this index is a final passing gate.",
+  "source_root": "/workspace/scratch/91228df107c9/monarch-build-cache",
+  "copy_policy": "Summaries, XML, diagnostics, failure excerpts, and provenance remain readable byte-identical copies. Only source-before/source-after JSON manifests use deterministic gzip (level 9, mtime 0, no embedded filename); their decompressed bytes exactly match the original cache JSON. Each compressed entry records packaged and original hashes/sizes plus an extraction command. Original build-cache files remain untouched. Full runtime logs, GC logs, world directories, and unrelated runs are not copied; original log hashes and exact failure line provenance are retained where available.",
+  "attempts": [
+    {
+      "attempt": 27,
+      "directory": "core-27",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108",
+      "result": "completed_with_native_assertion_failures",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "source": {
+        "recorded_checkout_head": "a50a124c56451581a190004409b07a02de1e2769",
+        "summary_source_commit": null,
+        "source_digest": "34ba9c5e01e72385c54f23a0d216e25fc283e5396db7060e1d5e02558f61ddf5",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "fresh_native_xml_present": true,
+      "files": [
+        {
+          "path": "core-27/command.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/command.json",
+          "size_bytes": 204,
+          "sha256": "544202f004a491840b871a058fc9236be2c7be53fe7ad21d721384ae19048bc4",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-27/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/summary.json",
+          "size_bytes": 1421,
+          "sha256": "847b5b6112d19d305de87c491341c2057ae5d40f1980fa5035a9512c4a131044",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-27/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/source-before.json",
+          "size_bytes": 199270,
+          "sha256": "3d8a8f4cbacc5f8044093347088714d8d116f230274d63d2b839940acc9ad536",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "c558c3b5cb42e61c456360822291c495b56c9300132e39070359677835d7825c",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-27/source-before.json.gz > core-27/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-27/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/source-after.json",
+          "size_bytes": 199271,
+          "sha256": "f9fa4bda56d8adfd099eca7d28c4acc4eb83412ebddca263bc471a5492571412",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "336c271f7e25f41efbf54e1761569b5aa905e7da0d6e1ec5c104f58c8899fa80",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-27/source-after.json.gz > core-27/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-27/gametest-results.xml",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/gametest-results.xml",
+          "size_bytes": 125621,
+          "sha256": "eb5da0501af0d38c2a1831f3184198a0612d87fb8c64c69da2830759c80e59ce",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-27/family-evidence.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/family-evidence.json",
+          "size_bytes": 33302,
+          "sha256": "f7834483d176a1f7b816d23c5ff777f433e6793c2714695eba2b78aea10417f6",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-27/family-validation.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/family-validation.json",
+          "size_bytes": 115,
+          "sha256": "fb41aa0d11506f9a37b0b510422f1fd011f904b5f45493de2ed7755c23fb5fd2",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-27/failure-excerpts.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/failure-excerpts.txt",
+          "size_bytes": 22696,
+          "sha256": "8de60329a2373aefe90bd8302753c754c2ff5282ca26ce59924697c78f5b9862",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-27/failure-excerpt-provenance.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/failure-excerpt-provenance.json",
+          "size_bytes": 725,
+          "sha256": "91cd0504f2eeab1846eb81bf74db1541326bb67468bd6abce92630ce6953f02d",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-27/summary-initial-wrapper-error.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/summary-initial-wrapper-error.json",
+          "size_bytes": 449,
+          "sha256": "6fea8bc6a463b8a0b14da6e1071b6f683b9048aa21fa35ef13ac852e9a84fa60",
+          "byte_identical_to_original": true
+        }
+      ],
+      "native_xml_result": {
+        "test_case_entries": 1049,
+        "passed_entries": 1046,
+        "failed_entries": 3,
+        "skipped_entries": 0,
+        "failures": [
+          {
+            "name": "sansmenureadoutpreservesnativestateandmatchesactualprofilepayments",
+            "kind": "failure",
+            "message": "(865681, -60, 7618305) The actual readout identifies its owner and all canonical Sans roots"
+          },
+          {
+            "name": "huntersgates:family_npc_sans",
+            "kind": "failure",
+            "message": "(865807, -60, 7618799) The genuine paid Judgment field discharges a finite confirmed receipt into real native hostile damage"
+          },
+          {
+            "name": "worlduniqueaegishasoneidentityandguardedpaidtokentransitions",
+            "kind": "failure",
+            "message": "(865746, -60, 7619381) Fresh disposable world unique ledger"
+          }
+        ]
+      },
+      "failure_provenance_validation": {
+        "original_log_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-27-20261206T210108/latest.log",
+        "original_log_sha256_matches_sidecar": true,
+        "excerpt_sha256_matches_sidecar": true,
+        "excerpt_matches_recorded_source_line_ranges": true
+      },
+      "family_validation": {
+        "status": "fail",
+        "error": "Monarch lineage gameplay requires exact declared earned-certificate fixtures."
+      },
+      "notes": [
+        "The original wrapper discovery/XML mismatch receipt is preserved separately as summary-initial-wrapper-error.json. The corrected summary records all 1,049 XML entries, three actual native failures, duplicate test names, and the failed lineage-evidence validation.",
+        "The recorded checkout HEAD is a50a124c; the before/after source manifests identify the actual working-tree inputs for this attempt."
+      ]
+    },
+    {
+      "attempt": 30,
+      "directory": "core-30",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827",
+      "result": "completed_with_native_assertion_failures",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "source": {
+        "recorded_checkout_head": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+        "summary_source_commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+        "source_digest": "641a03ed6d0b3230387974edb16575314995945f8c3cfbf500eec126952addeb",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "fresh_native_xml_present": true,
+      "files": [
+        {
+          "path": "core-30/command.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/command.json",
+          "size_bytes": 204,
+          "sha256": "544202f004a491840b871a058fc9236be2c7be53fe7ad21d721384ae19048bc4",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-30/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/summary.json",
+          "size_bytes": 1412,
+          "sha256": "fb48ce9d67bfb2e184cad3ab099dddda342bb8fc2308408457db5482af7d06b8",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-30/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/source-before.json",
+          "size_bytes": 199275,
+          "sha256": "3eef4de176fed48b30a92a2b47955b58d528adb67ea6359a76ed9a52e9f16726",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "ac8b19994678c08a4f56ff7e7da37d25efbc12e1444ac76b153748bd6a064e05",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-30/source-before.json.gz > core-30/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-30/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/source-after.json",
+          "size_bytes": 199275,
+          "sha256": "ddd4e0f80f846cd57922cb6227808c08b940726a54f47b528349e1b843ac5cf9",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "8908ac7fe6fdc9073e339aa4f496579baeac99b1f684b47952f4bc3e907633ae",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-30/source-after.json.gz > core-30/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-30/gametest-results.xml",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/gametest-results.xml",
+          "size_bytes": 125558,
+          "sha256": "14ff33febec4345d103a30e64d9a91ec9012f39c50841cce580cc7c955f752dd",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-30/family-evidence.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/family-evidence.json",
+          "size_bytes": 33810,
+          "sha256": "6016fb25eac3aa0026db6aaadd16da3da4a5de58417a8de644669d00ca4b727c",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-30/family-validation.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/family-validation.json",
+          "size_bytes": 195,
+          "sha256": "c83bd987f3232549f60ebebffed12aaf9a28996e722c9efef51bcc4a128e9f19",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-30/failure-excerpts.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/failure-excerpts.txt",
+          "size_bytes": 12567,
+          "sha256": "5e8aabbb755e8b6ddbe1ef5d2cd50933756efeadb2563bb0bf49e0824b9f7a3d",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-30/failure-excerpt-provenance.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/failure-excerpt-provenance.json",
+          "size_bytes": 605,
+          "sha256": "bdd0f33a3a286bd45604017a9c5aac03fba09e066c1c6f5bbbc2827cc2857f84",
+          "byte_identical_to_original": true
+        }
+      ],
+      "native_xml_result": {
+        "test_case_entries": 1049,
+        "passed_entries": 1047,
+        "failed_entries": 2,
+        "skipped_entries": 0,
+        "failures": [
+          {
+            "name": "briefheatandexitbetweenwinterpulsesresetshatterbuildup",
+            "kind": "failure",
+            "message": "(-13572298, -60, 4260442) The hostile spends several server ticks outside the actual seven-block winter radius"
+          },
+          {
+            "name": "judgmentneedsactualharmlosesescapeddebtandexhaustsfinitereturn",
+            "kind": "failure",
+            "message": "(-13572322, -60, 4260574) The paid field turns the second genuine damage receipt into one real hostile discharge"
+          }
+        ]
+      },
+      "failure_provenance_validation": {
+        "original_log_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827/latest.log",
+        "original_log_sha256_matches_sidecar": true,
+        "excerpt_sha256_matches_sidecar": true,
+        "excerpt_matches_recorded_source_line_ranges": true
+      },
+      "family_validation": {
+        "status": "pass",
+        "families": 74,
+        "player_abilities": 336,
+        "player_native_qualification_denied": 5,
+        "npc_abilities": 294,
+        "npc_authority_denied": 16,
+        "npc_only_capabilities": 2
+      }
+    },
+    {
+      "attempt": 32,
+      "directory": "core-32",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-32-20261206T213147",
+      "result": "incomplete_without_fresh_native_xml",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "source": {
+        "recorded_checkout_head": "a711a8853df085803e0414ed08e9fcfa757eb742",
+        "summary_source_commit": "a711a8853df085803e0414ed08e9fcfa757eb742",
+        "source_digest": "a567f0749221136d72f98fa733338b21b2dfc7b43aeab6fe14fcd38066de657c",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "fresh_native_xml_present": false,
+      "files": [
+        {
+          "path": "core-32/command.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-32-20261206T213147/command.json",
+          "size_bytes": 204,
+          "sha256": "544202f004a491840b871a058fc9236be2c7be53fe7ad21d721384ae19048bc4",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-32/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-32-20261206T213147/summary.json",
+          "size_bytes": 522,
+          "sha256": "4edd0b2076a11c1bf1695316c7188498b0f24d68df56093e4d4e0fa8f94a4220",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-32/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-32-20261206T213147/source-before.json",
+          "size_bytes": 199276,
+          "sha256": "e98c5f73d9f5a43b186f9e35fa222a117eb940d8884b0040a8301efc2692b53f",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "339c765b93f0da96ba113327aa81bb9652b0c01b82f122d65e43a9cf325404dc",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-32/source-before.json.gz > core-32/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-32/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-32-20261206T213147/source-after.json",
+          "size_bytes": 199276,
+          "sha256": "4fbbefa06a9fb7bc6081d7e1da26a5545b65f52c6c2f587b78e72cca542a59f4",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "a1488d1164c7ffc01ec587cdab978480f04a7ec8d1baceffc426c60d91e90cd9",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-32/source-after.json.gz > core-32/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-32/termination-diagnostic.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-32-20261206T213147/termination-diagnostic.json",
+          "size_bytes": 873,
+          "sha256": "112d5363e8fc23f27f8ed609c502a22a276fec793b01593e9fc85857415fddd4",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-32/native-vm-arguments.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-32-20261206T213147/native-vm-arguments.txt",
+          "size_bytes": 2518,
+          "sha256": "f59d0fd5767f7c8b7997e8e959bdcc3d079361b3a35083b3fdbc6c5a7c90c2e6",
+          "byte_identical_to_original": true
+        }
+      ],
+      "termination": {
+        "native_process_exit": 137,
+        "fresh_xml_present": false,
+        "source_stable": true,
+        "last_observed_progress": {
+          "+": 875,
+          "X": 0,
+          "unfinished": 174
+        },
+        "full_native_acceptance": false,
+        "cause": "Process killed; reason not yet proven from available host evidence.",
+        "original_gradle_log_sha256": "b44a6a09ed22e61267b813d86c6bbb2ec7f31b2364700611d4613d7a3ed546e9",
+        "partial_native_log_sha256": "36cafd7420a68644f7e4ae7440c2d53ebc7626bcfc313032995ecfc40b3060ee",
+        "host_observations": {
+          "cgroup_memory_events_available": false,
+          "cgroup_path": "0::/",
+          "cross_session_process_visibility": false,
+          "cleanup_performed": false,
+          "native_ergonomic_max_heap_bytes": 2613051392,
+          "visible_processors": 9,
+          "native_parallel_gc_threads": 8,
+          "gradle_project_max_heap": "2G",
+          "available_memory_after_termination_mib": 3023
+        }
+      },
+      "termination_log_hashes_checked": true,
+      "notes": [
+        "No fresh native XML was produced. The diagnostic records exit 137 with 875 observed completed markers and 174 unfinished; the available evidence does not prove why the process was killed. Those progress markers are not a complete acceptance receipt."
+      ]
+    },
+    {
+      "attempt": 33,
+      "directory": "core-33",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429",
+      "result": "incomplete_without_fresh_native_xml",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "source": {
+        "recorded_checkout_head": "a711a8853df085803e0414ed08e9fcfa757eb742",
+        "summary_source_commit": "a711a8853df085803e0414ed08e9fcfa757eb742",
+        "source_digest": "a567f0749221136d72f98fa733338b21b2dfc7b43aeab6fe14fcd38066de657c",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "fresh_native_xml_present": false,
+      "files": [
+        {
+          "path": "core-33/command.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/command.json",
+          "size_bytes": 204,
+          "sha256": "544202f004a491840b871a058fc9236be2c7be53fe7ad21d721384ae19048bc4",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-33/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/summary.json",
+          "size_bytes": 999,
+          "sha256": "8d981b29f632fb2294e22fa5041101ea23ab6763085432520d93302c491455c9",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-33/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/source-before.json",
+          "size_bytes": 199276,
+          "sha256": "4c4242b23312c3dd350a2ca2472507aee9444f6116e20380d4ce6c0f5ca9ee69",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "d393350dc4b625aa4b7dc3433fdc2337546c74b014bc6079410b16a3ac966fad",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-33/source-before.json.gz > core-33/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-33/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/source-after.json",
+          "size_bytes": 199276,
+          "sha256": "427aa57832c1813b4a4fcf96ff2919628d531600d1f56fc1ca6b6f6bb145a796",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "33cf132a938b1018ea878d7381603b4709d3016ce1799ab84a33c6b086a12dbe",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-33/source-after.json.gz > core-33/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-33/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/runtime-settings.json",
+          "size_bytes": 305,
+          "sha256": "b6496eff7e39bf2066a4880c59fcdaf9bb2247b85b74b18fe4993e0e273cd3f0",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-33/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/local-native-runtime.gradle",
+          "size_bytes": 773,
+          "sha256": "0d8a75a86f852fcd742f414039d40c7a9c6a927347c28ebaf92052da441494d3",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-33/gc-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/gc-summary.json",
+          "size_bytes": 281,
+          "sha256": "9935b03f59d513080e15eadd155863f1184858c7fa6b0bcbc7cee3246f60ff51",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-33/memory-failure.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/memory-failure.json",
+          "size_bytes": 658,
+          "sha256": "bbdc3d28da0b6cc27d2bc310303c6166bdf6ad8d7bd61ac21bbb8d9d6a739e9e",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-33/memory-failure-excerpts.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/memory-failure-excerpts.txt",
+          "size_bytes": 8441,
+          "sha256": "2a25c4bfb3ec291d554a35ed282576fc2c72d726c37c88267c97fd12ed218b26",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-33/crash-2026-12-06_16.52.42-server.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/crash-2026-12-06_16.52.42-server.txt",
+          "size_bytes": 8794,
+          "sha256": "7bfe5f34231abaf98f0a045434c71e6789ece2a3c67d0f30ccd44042ba8d23a8",
+          "byte_identical_to_original": true
+        }
+      ],
+      "memory_failure": {
+        "source_stable": true,
+        "full_native_acceptance": false,
+        "native_java_heap_out_of_memory": true,
+        "native_process_exit": 1,
+        "preceding_observed_assertion_failures": [],
+        "heap_cap_mib": 2048,
+        "gc_samples": 627,
+        "maximum_after_collection_mib": 2048,
+        "scope": "Actual Java heap OOME in this bounded run. This does not establish the cause of the earlier exit137. The wrapper gc-summary out_of_memory_logged field inspected the GC file only; exceptions are recorded in gradle.log.",
+        "process_log_sha256": "dd3742b8a372e9b6cd26c17fe4c9c6ed894c62feb34bd464242b1996f90956c9",
+        "excerpt_lines": [
+          16532,
+          16547,
+          16573,
+          16595
+        ]
+      },
+      "memory_process_and_gc_log_hashes_checked": true,
+      "notes": [
+        "No fresh native XML was produced. The process log and crash report establish a Java heap OutOfMemoryError at the 2,048 MiB cap.",
+        "The preserved original gc-summary.json out_of_memory_logged=false describes only its GC stream scan; memory-failure.json records the process exception. This does not prove the cause of attempt 32 exit 137."
+      ]
+    },
+    {
+      "attempt": 34,
+      "directory": "core-34",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443",
+      "result": "completed_with_native_assertion_failures",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "source": {
+        "recorded_checkout_head": "a711a8853df085803e0414ed08e9fcfa757eb742",
+        "summary_source_commit": "a711a8853df085803e0414ed08e9fcfa757eb742",
+        "source_digest": "a567f0749221136d72f98fa733338b21b2dfc7b43aeab6fe14fcd38066de657c",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "fresh_native_xml_present": true,
+      "files": [
+        {
+          "path": "core-34/command.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/command.json",
+          "size_bytes": 204,
+          "sha256": "544202f004a491840b871a058fc9236be2c7be53fe7ad21d721384ae19048bc4",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/summary.json",
+          "size_bytes": 1678,
+          "sha256": "45d509dc525f84188449b891505004380d1fbaa37e1ce75fbe134b550c0761b5",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/source-before.json",
+          "size_bytes": 199277,
+          "sha256": "ac3e0d660e4dc1be11fd8e5a4e74a4855c79d650aa948235cfa2cbf3ed9e5be5",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "b26a9ae7a0e69bbb6d414c5a635204693e3beedcde1cd9f0178c618002551f39",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-34/source-before.json.gz > core-34/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-34/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/source-after.json",
+          "size_bytes": 199276,
+          "sha256": "8303a58cec67d884cd6d917cd9e0f9209bff118d581955cc940f02164fb935d1",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "a750951c8ec570c754a071353b04e1e3c71f73f551174afe5d110574082fc54c",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-34/source-after.json.gz > core-34/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-34/gametest-results.xml",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/gametest-results.xml",
+          "size_bytes": 125385,
+          "sha256": "c4309b343d9f051b4af226baac0d95799dc393d83b8d0ecb151c5b971e83049d",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/family-evidence.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/family-evidence.json",
+          "size_bytes": 33810,
+          "sha256": "9db974b34711f28caa485e8e8915c5fba3945a67f7d8866930575366cc3ae033",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/family-validation.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/family-validation.json",
+          "size_bytes": 195,
+          "sha256": "c83bd987f3232549f60ebebffed12aaf9a28996e722c9efef51bcc4a128e9f19",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/failure-excerpts.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/failure-excerpts.txt",
+          "size_bytes": 7424,
+          "sha256": "663ae2f33aca5912a3517ed3ccf5e73f0202fed6ae71a9ce60298a0d6cc96e1b",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/failure-excerpt-provenance.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/failure-excerpt-provenance.json",
+          "size_bytes": 381,
+          "sha256": "d23d6f2315ec0a15a7f11f422bb15b2544d262fb6d681a10a8b1903689318540",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/runtime-settings.json",
+          "size_bytes": 305,
+          "sha256": "69ed81c79b8a48b0a34cebfb4babe1fd25bdd2efcebbecc19787b17c31e066c8",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/local-native-runtime.gradle",
+          "size_bytes": 773,
+          "sha256": "1699b4b9c5eb28f73c88158b0fcd61a9ce492a4168f5d6123a9b1484e617cb94",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-34/gc-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/gc-summary.json",
+          "size_bytes": 325,
+          "sha256": "b96aba8b220b9d04444057d26a203296046740220d15b3123ddc234b72d0b15c",
+          "byte_identical_to_original": true
+        }
+      ],
+      "native_xml_result": {
+        "test_case_entries": 1049,
+        "passed_entries": 1048,
+        "failed_entries": 1,
+        "skipped_entries": 0,
+        "failures": [
+          {
+            "name": "earnedfrostascensionfundswinterandretainspoweracrossworldmodes",
+            "kind": "failure",
+            "message": "(6012426, -60, 9534962) Native hostility protects a real passive bystander inside the winter radius"
+          }
+        ]
+      },
+      "failure_provenance_validation": {
+        "original_log_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-34-20261206T215443/latest.log",
+        "original_log_sha256_matches_sidecar": true,
+        "excerpt_sha256_matches_sidecar": true,
+        "excerpt_matches_recorded_source_line_ranges": true
+      },
+      "family_validation": {
+        "status": "pass",
+        "families": 74,
+        "player_abilities": 336,
+        "player_native_qualification_denied": 5,
+        "npc_abilities": 294,
+        "npc_authority_denied": 16,
+        "npc_only_capabilities": 2
+      },
+      "gc_log_hash_checked": true
+    },
+    {
+      "attempt": 36,
+      "directory": "core-36",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037",
+      "result": "completed_with_native_assertion_failures",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "source": {
+        "recorded_checkout_head": "03026255268e0fdec0b1bb9075f37929b5df1998",
+        "summary_source_commit": "03026255268e0fdec0b1bb9075f37929b5df1998",
+        "source_digest": "6311745e33d8147ae1789c7af213245f7c9a289899143f3626e8f392249cc32d",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "fresh_native_xml_present": true,
+      "files": [
+        {
+          "path": "core-36/command.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/command.json",
+          "size_bytes": 204,
+          "sha256": "544202f004a491840b871a058fc9236be2c7be53fe7ad21d721384ae19048bc4",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/summary.json",
+          "size_bytes": 1686,
+          "sha256": "148b29686c59a2cb971d6a554ebfdb6088fa296bfe794d587fcbd2adb47349e5",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/source-before.json",
+          "size_bytes": 199278,
+          "sha256": "e0bf0a401dabc8b79ebc6da430579422e5d490fad63627ebfc25afb3ac293e97",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "f3000a77f6f9804d166fce1d301f61c693780cd1b4bf3c8cf9846c3064dd5d6f",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-36/source-before.json.gz > core-36/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-36/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/source-after.json",
+          "size_bytes": 199278,
+          "sha256": "89bbb5f3c185790117c085ba3b66ae70cac47ef0f38496d2a16a154e0a05fa96",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "a5ff8766e83a3f82273d307fbe76a771abc8f587bfb379b1729620cc04fc685a",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-36/source-after.json.gz > core-36/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-36/gametest-results.xml",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/gametest-results.xml",
+          "size_bytes": 125439,
+          "sha256": "2ca06a21bf5ed33b1f65b83c591b83bb25e1a6e686de78799a36e53a180f1ab7",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/family-evidence.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/family-evidence.json",
+          "size_bytes": 33810,
+          "sha256": "a7c36ef7ef211b33dc8084d0788876f166927b1178be89a9aba03bffcc100b35",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/family-validation.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/family-validation.json",
+          "size_bytes": 195,
+          "sha256": "c83bd987f3232549f60ebebffed12aaf9a28996e722c9efef51bcc4a128e9f19",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/failure-excerpts.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/failure-excerpts.txt",
+          "size_bytes": 6625,
+          "sha256": "9786f53b47590bab9234a91c80f2a7729d2faa8c9899e34aba9d758a8a558287",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/failure-excerpt-provenance.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/failure-excerpt-provenance.json",
+          "size_bytes": 369,
+          "sha256": "bf22383af6ce3b9e2f3f83e0a48950919f72492725cf957d83b63a47d0e54ab9",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/runtime-settings.json",
+          "size_bytes": 305,
+          "sha256": "69ed81c79b8a48b0a34cebfb4babe1fd25bdd2efcebbecc19787b17c31e066c8",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/local-native-runtime.gradle",
+          "size_bytes": 771,
+          "sha256": "c8b5543ad70bf46bd98aa243c2753a6b9625bfc593385badbefa4b8e761b2860",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-36/gc-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/gc-summary.json",
+          "size_bytes": 325,
+          "sha256": "32c5f3ab3cc83df5e1adf6b4db1084dd6d5a68f249e09703190296d7c6e86ca4",
+          "byte_identical_to_original": true
+        }
+      ],
+      "native_xml_result": {
+        "test_case_entries": 1049,
+        "passed_entries": 1048,
+        "failed_entries": 1,
+        "skipped_entries": 0,
+        "failures": [
+          {
+            "name": "ruinlocksitsconeandcreditsonlyrealpostidentitycombat",
+            "kind": "failure",
+            "message": "(12082966, -60, 10558511) A real paid sovereign breath creates one filtered certificate outcome in the native portfolio"
+          }
+        ]
+      },
+      "failure_provenance_validation": {
+        "original_log_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037/latest.log",
+        "original_log_sha256_matches_sidecar": true,
+        "excerpt_sha256_matches_sidecar": true,
+        "excerpt_matches_recorded_source_line_ranges": true
+      },
+      "family_validation": {
+        "status": "pass",
+        "families": 74,
+        "player_abilities": 336,
+        "player_native_qualification_denied": 5,
+        "npc_abilities": 294,
+        "npc_authority_denied": 16,
+        "npc_only_capabilities": 2
+      },
+      "gc_log_hash_checked": true
+    },
+    {
+      "attempt": 39,
+      "directory": "core-39",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711",
+      "result": "incomplete_without_fresh_native_xml",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "source": {
+        "recorded_checkout_head": "6e70e18f9d0192bb505b5a0b4314c02397a81020",
+        "summary_source_commit": "6e70e18f9d0192bb505b5a0b4314c02397a81020",
+        "source_digest": "e3fdebf0253a2cfca2c916e60eecf24b46f57afe19011fb997ac8e3ffcc524e8",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "fresh_native_xml_present": false,
+      "files": [
+        {
+          "path": "core-39/command.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/command.json",
+          "size_bytes": 204,
+          "sha256": "544202f004a491840b871a058fc9236be2c7be53fe7ad21d721384ae19048bc4",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/summary.json",
+          "size_bytes": 1043,
+          "sha256": "364427a8ff10f4846b864fcb4ca6a16c31f3bb4aa7b3d3f730aba65e47e44b3a",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/termination-diagnostic.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/termination-diagnostic.json",
+          "size_bytes": 552,
+          "sha256": "ab9d602974c00ff8b1e9825ab4037b000dd2e72e13e90db04df2681df560873d",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/failure-excerpts.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/failure-excerpts.txt",
+          "size_bytes": 8432,
+          "sha256": "9780a9ace6aae03c821116e0d76e70588f66bcd00002ed32b45c5bbc6e2673c9",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/failure-excerpt-provenance.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/failure-excerpt-provenance.json",
+          "size_bytes": 389,
+          "sha256": "734a57cb702fe4504237fef5f39d4f6dbefdac0cd7459ae9e6cae87b9e099c68",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/runtime-settings.json",
+          "size_bytes": 305,
+          "sha256": "69ed81c79b8a48b0a34cebfb4babe1fd25bdd2efcebbecc19787b17c31e066c8",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/local-native-runtime.gradle",
+          "size_bytes": 771,
+          "sha256": "e1b6aea7461901be8afb96419df62ed908d0bbf796d15629eafae72a038f57eb",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/gc-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/gc-summary.json",
+          "size_bytes": 325,
+          "sha256": "caeb5eb7d073f9674d8c5b5c5d07308a1a27a03612eb3c45622d6f037e83408e",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/working-tree.patch",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/working-tree.patch",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "core-39/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/source-before.json",
+          "size_bytes": 199275,
+          "sha256": "5b772d93f87468f79508df13f69a86d12f0afedf4383e5c27bf239e6d838fa9c",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "c1a07a4f48cbb15306deadae6e3d4b342a1d391f03bfbbccfbc361b9af32fac2",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-39/source-before.json.gz > core-39/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "core-39/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/source-after.json",
+          "size_bytes": 199275,
+          "sha256": "2671f5485c82b0c8011b046961593c5bb80bb2546508e4172ade9d3f3c15fd0a",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "744edfd7ef8b1551f8dbeb82af7ac9356c0fa5eb8d0fd93ad0f95b14f7f55ecb",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc core-39/source-after.json.gz > core-39/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        }
+      ],
+      "termination": {
+        "native_process_exit": 137,
+        "fresh_xml_present": false,
+        "source_stable": true,
+        "last_observed_progress": {
+          "passed": 874,
+          "failed": 1,
+          "unfinished": 174
+        },
+        "full_native_acceptance": false,
+        "out_of_memory_logged": false,
+        "cause": "Process termination cause unproven; a real Plague assertion failure preceded termination.",
+        "original_gradle_log_sha256": "e5dd7b9853936bd3a04ad79493f511883e81d2c47d96cd82ad603e7b3cd39c10",
+        "partial_native_log_sha256": "927c02fe5fbb66de1448ac676bb60ce46682c01e2782cc6c4785a4d0b049ec9a"
+      },
+      "recorded_native_assertion_failures": [
+        {
+          "name": "paidplagueneedsaneligibleseedandspreadsthroughlatergenerations",
+          "message": "The first paid pulse creates only one real source infection, not an instant whole-area colony",
+          "evidence_basis": "Recorded HG_NATIVE_FAILURE and assertion stack in the partial native process log; no final XML was produced."
+        }
+      ],
+      "failure_provenance_validation": {
+        "original_log_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-39-20261206T222711/latest-partial.log",
+        "original_log_sha256_matches_sidecar": true,
+        "excerpt_sha256_matches_sidecar": true,
+        "excerpt_matches_recorded_source_line_ranges": true
+      },
+      "termination_log_hashes_checked": true,
+      "gc_log_hash_checked": true,
+      "working_tree_patch_empty": true,
+      "notes": [
+        "This attempt ended without fresh native XML, family evidence, or family validation; no stale receipts are included and it is not a full passing gate.",
+        "The last observed process markers reported 874 passed, one failed, and 174 unfinished. These are partial log observations, not a completed XML result.",
+        "A real Plague assertion failure was recorded before native process exit 137. The assertion's precise gameplay or fixture cause was not established by this uninstrumented result.",
+        "The cause of native exit 137 remains unproven. Neither the absence of a logged Java OutOfMemoryError nor the GC peak of 2613 MiB after collection establishes why the process terminated.",
+        "The native launch requested a 3072 MiB heap and two processors; the Gradle launch requested 768 MiB and two workers. Invocation-only settings and their original launch-time Gradle file are retained.",
+        "The working-tree patch at launch is empty; the exact committed checkout HEAD and all original before/after source bytes remain independently identified by the source manifests."
+      ]
+    },
+    {
+      "attempt": 43,
+      "directory": "absence-43",
+      "profile": "absence",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012",
+      "result": "incomplete_native_run_with_assertion_failure_and_filesystem_enospc",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "fresh_native_xml_present": false,
+      "source": {
+        "recorded_checkout_head": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+        "source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "original_after_manifest_complete": false,
+        "original_after_partial_bytes": 0,
+        "recovered_after_is_separate_capture": true,
+        "recovered_capture_utc": "2026-12-06T23:04:16.630814+00:00",
+        "recovered_source_and_validation_maps_match_before": true
+      },
+      "last_observed_progress": {
+        "passed": 542,
+        "failed": 1,
+        "unfinished": 64
+      },
+      "known_assertion_failure": {
+        "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+        "message": "The still-live native paid source has a fresh warning older than four ticks",
+        "source": "SansRemoteCueGameTests.java:63"
+      },
+      "termination": {
+        "native_exit": 1,
+        "wrapper_exit": 1,
+        "native_process_error": "java.io.IOException: No space left on device",
+        "wrapper_error": "OSError: [Errno 28] No space left on device while writing source-after.json",
+        "disk_observation": {
+          "volume_size": "20G",
+          "used": "19G",
+          "free": "104K",
+          "usage": "100%",
+          "command": "df -h /workspace/scratch/91228df107c9"
+        },
+        "source_after_partial_bytes": 0,
+        "after_recovered_separate_file": "source-after-recovered.json",
+        "scope": "Full gate incomplete. A genuine native assertion preceded the storage failure; neither is converted to a passing result."
+      },
+      "files": [
+        {
+          "path": "absence-43/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/summary.json",
+          "size_bytes": 1333,
+          "sha256": "5bb3e7aaedf1e14066cebfa52f8455bd724e6995d8bb663f7f91d3f3a72de746",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/termination-diagnostic.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/termination-diagnostic.json",
+          "size_bytes": 622,
+          "sha256": "46092bb8a56d24f72dbafd04dafdd9c76dff3ee3f375335616b0874808012b70",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/failure-excerpts.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/failure-excerpts.txt",
+          "size_bytes": 12009,
+          "sha256": "6c22eb8e94f3b89616ca0e2905c87782b8236a02e11a3c604668e17f15b724e5",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/failure-excerpts-provenance.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/failure-excerpts-provenance.json",
+          "size_bytes": 362,
+          "sha256": "34610b5d0b49a6bb7a50b3340ec9c4a7c506936ed5c0f1e9b1c46397058fb536",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/source-before.json",
+          "size_bytes": 199277,
+          "sha256": "6ba0201eb422313f5b8ae809075b8a4ad1522c8c55d51dac93217e715e9db30d",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "91c627d0e097ce298f1cfbc6162ef1edefdaad496291009a95184ece4e38369d",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc absence-43/source-before.json.gz > absence-43/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "absence-43/source-after.partial.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/source-after.partial.json",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_identical_to_original": true,
+          "content_status": "Original zero-byte partial after-manifest; deliberately retained without parsing or compression."
+        },
+        {
+          "path": "absence-43/source-after-recovered.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/source-after-recovered.json",
+          "size_bytes": 199279,
+          "sha256": "64846d1a9fbef639d682a4f26c7ab796106d98dec8e877d430064b0bb260feb0",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "a9f56b371857599c16611e6713a5771e0ccabf223a92e2218e7d693d6e9690ec",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc absence-43/source-after-recovered.json.gz > absence-43/source-after-recovered.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/prior-attempts"
+        },
+        {
+          "path": "absence-43/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/runtime-settings.json",
+          "size_bytes": 305,
+          "sha256": "b82bd1ef3b3471dccb1ce40c530e93b9ae793ded6de05ddc0db1963d80b35de1",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/local-native-runtime.gradle",
+          "size_bytes": 1074,
+          "sha256": "5685509244fa1b4580bbe317def3f7b17b7f954df7f6c067fc2aaaa56429d70f",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/command.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/command.json",
+          "size_bytes": 231,
+          "sha256": "e80c3632a31113ba22e5c6a2e0dd47eca42aa951dc4d816db22df19a6e82adf7",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/fresh-world-setup.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/fresh-world-setup.json",
+          "size_bytes": 849,
+          "sha256": "c3a6296a49c0bd9ed0065480bc8bdfe5717887f186593552c4186547dfc19b6c",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/gc-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/gc-summary.json",
+          "size_bytes": 375,
+          "sha256": "513a9a75d158a2f074bf2367d99a0fc903cbc4e41021d5cf020908ab516ebde3",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/owned-process-memory-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/owned-process-memory-summary.json",
+          "size_bytes": 1136,
+          "sha256": "1ca78f56093770baaa8c3369a230e060726bdcc7f2383d78cfe604d010ae8003",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/owned-gradle-process.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/owned-gradle-process.json",
+          "size_bytes": 57,
+          "sha256": "7d281ab0df65cb8f55f2be24aeec4e693bdf260abb12ae553ccbb3346397afb7",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/space-recovery-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/space-recovery-summary.json",
+          "size_bytes": 6755,
+          "sha256": "784482aed5c3b922e3baed1de7feb43e53b91cee1b0fee15535f35e4be1274dd",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "absence-43/working-tree.patch",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/working-tree.patch",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_identical_to_original": true
+        }
+      ],
+      "failure_provenance_validation": {
+        "original_log_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/gradle.log",
+        "original_log_sha256_matches_sidecar": true,
+        "excerpt_sha256_matches_sidecar": true,
+        "all_numbered_source_lines_match_exactly": true,
+        "text_transform": "Original source lines prefixed by their one-based line number and colon; blank separators retained."
+      },
+      "space_recovery_metadata_validation": {
+        "summary": "absence-43/space-recovery-summary.json",
+        "retained_world_archive_and_manifest_checks": [
+          {
+            "archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-03026255-20261206T222033.tar.gz",
+            "archive_bytes": 29370327,
+            "archive_sha256": "442ddca923759856b38937e32b8d1a0285574969e893f797cbed20231b413655",
+            "archive_hash_and_size_verified": true,
+            "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-03026255-20261206T222033.archive.json",
+            "manifest_sha256": "465081e93e21ad28da2f786cd24a4fd012323555f5ca4eb72d2fd47ed5dc4758",
+            "manifest_hash_verified": true,
+            "manifest_file_count": 1424,
+            "manifest_regular_file_bytes": 312640806
+          },
+          {
+            "archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T215440.tar.gz",
+            "archive_bytes": 19678267,
+            "archive_sha256": "aa9292c630fa10851c57752f7c2be82c8e0dbc7678b02ee025e6c014fa70082c",
+            "archive_hash_and_size_verified": true,
+            "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T215440.archive.json",
+            "manifest_sha256": "d33b5843a425729364f538cc6de5aae7ea1f8dff7b42ada9c07907834758ca87",
+            "manifest_hash_verified": true,
+            "manifest_file_count": 1081,
+            "manifest_regular_file_bytes": 197310947
+          },
+          {
+            "archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T220831.tar.gz",
+            "archive_bytes": 28927379,
+            "archive_sha256": "67ae88d5c74d72615699eda61224629feb9acaf4f1069c59c53b76008c2a70f5",
+            "archive_hash_and_size_verified": true,
+            "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-a711a885-20261206T220831.archive.json",
+            "manifest_sha256": "ea597e489893b8cb9408cee128b5a1bbe98ab8090c27d68395acd76217b8c0d1",
+            "manifest_hash_verified": true,
+            "manifest_file_count": 1431,
+            "manifest_regular_file_bytes": 311315000
+          },
+          {
+            "archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T211826.tar.gz",
+            "archive_bytes": 57471816,
+            "archive_sha256": "43fdfe317788d9d7969df537061f9b7a91163447f8d48a03f049692905139275",
+            "archive_hash_and_size_verified": true,
+            "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T211826.archive.json",
+            "manifest_sha256": "cab71e3474a59bdd65a642246a51e41aa190f040c200d4baa622f3e9a9841d55",
+            "manifest_hash_verified": true,
+            "manifest_file_count": 3145,
+            "manifest_regular_file_bytes": 648141794
+          },
+          {
+            "archive": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T212854.tar.gz",
+            "archive_bytes": 28679964,
+            "archive_sha256": "4fe3f14a33f448409be88521e469c7753fc778fe77f5a89b7922cd6797748536",
+            "archive_hash_and_size_verified": true,
+            "manifest_file": "/workspace/scratch/91228df107c9/monarch-build-cache/native-core-world-before-fresh-c9da05ef-20261206T212854.archive.json",
+            "manifest_sha256": "e331f951da97643abcae837a7725fc0258c5507aa107fa88a8c4783c86b177d3",
+            "manifest_hash_verified": true,
+            "manifest_file_count": 1430,
+            "manifest_regular_file_bytes": 311777311
+          }
+        ],
+        "retained_jdk_receipt_matches_removed_redundant_download_metadata": true,
+        "retained_jdk_binary_present": true,
+        "scope": "Verified retained archive and manifest hashes/sizes plus manifest counts and byte totals. The original recovery receipts record per-file content/mode verification before expanded-directory removal; no world was copied or extracted during this packaging check."
+      },
+      "unpackaged_incomplete_family_receipt": {
+        "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012/family-evidence-partial.json",
+        "size_bytes": 12288,
+        "sha256": "94a3e01eba7ab5d14229d17ffe6b227c15d13b028d7cd9453e8983e031fec566",
+        "status": "Incomplete original receipt; retained in cache and not used as acceptance evidence."
+      },
+      "notes": [
+        "A genuine Sans remote-warning assertion preceded filesystem ENOSPC. The run produced no fresh XML and remains incomplete.",
+        "source-after.partial.json is the unchanged original zero-byte output; source-after-recovered.json.gz is a separately captured recovery manifest, not a replacement original after-file.",
+        "The recorded progress markers and partial family receipt are not complete-suite acceptance. No full logs, retained worlds, or toolchain archive are packaged."
+      ]
+    }
+  ],
+  "packaged_file_count": 86,
+  "packaged_file_bytes": 3949204,
+  "pending_additions": [],
+  "updated_utc": "2026-12-06T23:13:04.251336+00:00",
+  "original_file_bytes": 11323274,
+  "compressed_manifest_count": 16
+}

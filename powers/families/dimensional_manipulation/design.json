@@ -78,7 +78,10 @@
     "registered_ids": [
       "dimensional_manipulation_1",
       "dimensional_manipulation_2",
-      "dimensional_manipulation_authority"
+      "dimensional_manipulation_authority",
+      "monarch_void_domain",
+      "monarch_void_route",
+      "monarch_void_manifestation"
     ],
     "authority_eligible": true,
     "fusion_paths": [

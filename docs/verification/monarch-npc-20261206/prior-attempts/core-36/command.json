@@ -1,0 +1,6 @@
+[
+  "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "/workspace/scratch/91228df107c9/monarch-build-cache/run_gradle.py",
+  "-PfullPackRuntime=true",
+  ":runGameTestServer"
+]

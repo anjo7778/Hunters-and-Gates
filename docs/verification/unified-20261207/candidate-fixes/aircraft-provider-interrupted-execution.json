@@ -1,0 +1,35 @@
+{
+  "source": "51b522b90ae870ff2c72d81b126d348210ef5ac8",
+  "tree": "4466ca810918c0b8e608ad5deafd4d44109dabe7",
+  "scope": "Selected exact native cases; not full acceptance",
+  "expected_tests": [
+    "nativeprivateplanetakesoffburnsrealfuelandlandsfromthegeneratedairport"
+  ],
+  "command": [
+    "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+    "-p",
+    "addon",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx768m",
+    "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+    "-I",
+    "/workspace/scratch/46b6d3246026/native-focus-runtime.gradle",
+    "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+    "-PcityProviderPreview=true",
+    "-PfullPackRuntime=true",
+    "-PtransportRuntime=true",
+    "-PwithoutSociety=false",
+    "-PgameTestFilter=(?:^|[.:])(?:nativeprivateplanetakesoffburnsrealfuelandlandsfromthegeneratedairport)$",
+    ":runGameTestServer"
+  ],
+  "status": "interrupted_environment",
+  "started_at": "2026-12-07T16:22:32.303611+00:00",
+  "exit_code": 130,
+  "finished_at": "2026-12-07T16:34:56.779064+00:00",
+  "source_after": "51b522b90ae870ff2c72d81b126d348210ef5ac8",
+  "source_dirty": false,
+  "native_report_present": false,
+  "reason": "Interrupted only this local diagnostic after the shared execution environment stalled during native mod startup; no native gameplay result was produced."
+}

@@ -265,6 +265,21 @@ public final class NativeTransportMtrGameTests {
             var sender=new org.mtr.packet.PacketBufferSender();sender.writeString(json);sender.writeBoolean(false);int[] received={0};
             sender.send(bytes->org.mtr.packet.PacketBufferReceiver.receive(bytes,buffer->{received[0]++;new org.mtr.packet.PacketUpdateVehicleRidingEntities(buffer).runServer(player.player.server,player.player);},Runnable::run),Runnable::run);
             var ridersField=MTR.class.getDeclaredField("RIDING_PLAYERS");ridersField.setAccessible(true);
+            // An existing native rider is a separate source. Rejecting another
+            // vehicle cannot revoke its registry, flags or position protocol.
+            MTR.updateRidingEntity(player.player,false);
+            com.huntersandgates.transport.service.mixin.MtrMainAccessor.huntersgates$updatePlayer(player.player,true);
+            player.drainOutboundPackets();
+            try{
+                helper.assertFalse(com.huntersandgates.transport.service.MtrTicketGuard.allowPacket(player.player,json),"The stale request is still denied");
+                helper.assertTrue(((Map<?,?>)ridersField.get(null)).containsKey(player.player.getUUID())
+                        &&player.player.isNoGravity()&&player.player.noPhysics,"A different existing native passenger retains its source-owned movement mode");
+                helper.assertTrue(player.drainOutboundPackets().stream().noneMatch(packet->packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket
+                        ||packet instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload
+                        &&payload.payload() instanceof com.huntersandgates.transport.service.TransportPassengerNetwork.Rejected),
+                        "A stale foreign-body denial sends no position correction or revocation to the existing native passenger");
+            }finally{MTR.updateRidingEntity(player.player,true);}
+
             helper.assertTrue(received[0]==1&&!((Map<?,?>)ridersField.get(null)).containsKey(player.player.getUUID()),"The actual native packet mixin rejects unpaid boarding before native no-physics riding is enabled");
             // An existing native rider is a separate source. Rejecting another
             // vehicle cannot revoke its registry, flags or position protocol.

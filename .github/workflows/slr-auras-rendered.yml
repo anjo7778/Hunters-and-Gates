@@ -1,0 +1,66 @@
+name: SLR Auras rendered qualification
+
+on:
+  push:
+    branches: ['checkpoint/slr-addon-evidence-verifier']
+    paths:
+      - '.github/workflows/slr-auras-rendered.yml'
+      - 'tools/verify_slr_auras_rendered.py'
+      - 'addon/src/clientTest/java/com/huntersandgates/test/client/SlrAuraClientProbe.java'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rendered:
+    if: github.ref == 'refs/heads/checkpoint/slr-addon-evidence-verifier'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install virtual display and software rendering
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare reviewed candidate and exact baseline
+        run: |
+          python tools/prepare_slr_auras_trial.py --directory "$RUNNER_TEMP/slr-auras"
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/family_content.py generate --check
+          python tools/inspect_sls_icons.py
+      - name: Full rendered client with actual Auras key input
+        working-directory: addon
+        run: |
+          timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon \
+            -PfullPackRuntime=true -PslrAddonTrial=auras \
+            "-PslrAurasTrialJar=$RUNNER_TEMP/slr-auras/SLR Aura - 1.0.0.jar" \
+            -PslrAurasTrialSha256=4cf324ace098537f1f46a3502c580760efe27913a539d75fb88a77c3f313a84e \
+            -PslrAurasTrialModIds=slr_aura runClientSmoke
+      - name: Require full existing rendered verifier and original aura input
+        run: |
+          python tools/verify_slr_auras_rendered.py --audit addon/slr-addon-trial.audit.json \
+            --source "$GITHUB_SHA" > "$RUNNER_TEMP/slr-auras-rendered.json"
+          cat "$RUNNER_TEMP/slr-auras-rendered.json"
+      - name: Retain bounded evidence only (no worlds or JARs)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: slr-auras-rendered-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/slr-auras-rendered.json
+            addon/build/slr-addon-client-*/client-evidence/result.json
+            addon/build/slr-addon-client-*/client-evidence/slr_auras_on.png
+            addon/build/slr-addon-client-*/client-evidence/slr_auras_off.png
+            addon/build/slr-addon-client-*/client-evidence/failure-frame.png
+          if-no-files-found: warn

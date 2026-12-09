@@ -167,6 +167,23 @@ public final class ModernFeatureReadBoundsGameTests {
         CompoundTag saved=original.writeAttachmentsToNBT(level.registryAccess());
         helper.assertTrue(saved!=null&&saved.contains("huntersgates:modern_carvers_baseline"),
                 "The native NeoForge attachment writer persists the original terrain on the actual chunk");
+        // Native attachment and codec callers own their returned mutable NBT.
+        // Corrupt both nested palette data and the original chest inventory in
+        // those results; neither may poison a later save or immutable read.
+        CompoundTag escaped=original.writeAttachmentsToNBT(level.registryAccess());
+        var escapedBaseline=escaped.getCompound("huntersgates:modern_carvers_baseline");
+        escapedBaseline.putInt("x",far.x+1);
+        escapedBaseline.getList("sections",10).getCompound(original.getSectionIndex(80)).getList("palette",10)
+                .getCompound(0).putString("Name","minecraft:air");
+        escapedBaseline.getList("block_entities",10).getCompound(0).putString("id","minecraft:furnace");
+        CompoundTag escapedCodec=(CompoundTag)ModernTerrainBaseline.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE,baseline).getOrThrow();
+        escapedCodec.getList("sections",10).clear();escapedCodec.getList("block_entities",10).clear();
+        helper.assertTrue(saved.equals(original.writeAttachmentsToNBT(level.registryAccess()))
+                        &&saved.getCompound("huntersgates:modern_carvers_baseline").equals(
+                                ModernTerrainBaseline.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE,baseline).getOrThrow())
+                        &&baseline.blockState(position).is(Blocks.DIAMOND_BLOCK)
+                        &&baseline.blockEntityNbt(chestPosition).equals(originalNbt),
+                "Mutating returned native attachment and codec trees cannot alter future serialization or original terrain/NBT");
         ProtoChunk reopened=proto(level,far);
         reopened.setBlockState(position,Blocks.IRON_BLOCK.defaultBlockState(),false);
         reopened.setBlockState(position.above(),Blocks.LAVA.defaultBlockState(),false);

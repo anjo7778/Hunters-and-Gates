@@ -17,5 +17,6 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "common"
-  }
+  },
+  "client_test_provider": "com.huntersandgates.families.ice.clienttest.MonarchFrostClientProbe"
 }

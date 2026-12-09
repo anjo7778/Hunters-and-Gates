@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "sololeveling:high_orc",
+      "required": false
+    },
+    {
+      "id": "sololeveling:orc",
+      "required": false
+    },
+    {
+      "id": "sololeveling:green_orc",
+      "required": false
+    },
+    {
+      "id": "sololeveling:polar_bear",
+      "required": false
+    },
+    {
+      "id": "sololeveling:stone_golem",
+      "required": false
+    },
+    {
+      "id": "sololeveling:ancient_golem",
+      "required": false
+    },
+    {
+      "id": "sololeveling:gem_golem",
+      "required": false
+    },
+    {
+      "id": "sololeveling:goblin_king",
+      "required": false
+    }
+  ]
+}

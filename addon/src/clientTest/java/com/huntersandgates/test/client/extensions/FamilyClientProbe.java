@@ -11,6 +11,9 @@ public interface FamilyClientProbe {
     boolean supports(PowerCatalog.Ability ability);
     /** Scheduled after ordinary fixture setup, before native hotbar input. */
     default void beforeCast(Host host,PowerCatalog.Ability ability) {}
+    /** Final native-input prerequisites, after capture arming and viewport settling.
+     * May schedule ordinary test input/observations; never a cast or native state override. */
+    default void beforeNativeInput(Host host,PowerCatalog.Ability ability) {}
     /** Scheduled after native cost/cooldown is observed, while the real effect is live. */
     void plan(Host host,PowerCatalog.Ability ability);
     /** A replacement-source probe may require the original gallery stimulus and

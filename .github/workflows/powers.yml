@@ -26,12 +26,21 @@ on:
       - 'tools/city_physical_evidence.py'
       - '.github/workflows/city-client.yml'
       - '.github/workflows/modern-world.yml'
+      - '.github/workflows/modern-city-overhaul.yml'
+      - '.github/workflows/phase6-workshop-preflight.yml'
+      - '.github/workflows/phase6-workshop-restart.yml'
+      - '.github/workflows/legacy-save-migration.yml'
+      - 'tools/run_monster_save_migration.py'
+      - 'tools/verify_monster_save_migration.py'
+      - 'tools/verify_native_street_navigation.py'
+      - 'tools/verify_modern_native.py'
       - 'tools/verify_modern_smoke.py'
       - 'tools/verify_modern_journeys.py'
       - 'tools/verify_native_boarding_rejection.py'
       - 'tools/verify_modern_ferry.py'
       - 'tools/compare_modern_generation_order.py'
       - 'tools/collect_addon_results.py'
+      - 'tools/retain_native_observations.py'
       - 'tools/publish_power_release.py'
       - 'tools/wukong_provider.py'
       - 'tools/prepare_wukong_provider.py'
@@ -41,6 +50,9 @@ on:
       - 'wukong-port-compile/**'
       - '.github/workflows/wukong-staff-port.yml'
       - 'tools/packlib.py'
+      - 'tools/integration_preflight.py'
+      - 'tools/integration_acceptance.py'
+      - 'tools/integration_receipts.py'
       - 'tools/patch_automobility.py'
       - 'tests/**'
       - 'manifest.json'
@@ -55,6 +67,8 @@ on:
       - 'tools/verify_currency_results.py'
       - 'tools/food_ci_diagnostics.py'
       - '.github/workflows/client.yml'
+      - '.github/workflows/npc-locomotion.yml'
+      - 'tools/verify_npc_locomotion.py'
       - 'tools/verify_client_smoke.py'
       - 'tools/verify_interface_journeys.py'
       - 'tools/verify_tournament_enrollment.py'
@@ -75,7 +89,8 @@ permissions:
 
 concurrency:
   group: hunter-powers-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') }}
+  # Retain the original complete travel run while PR52's corrected successor waits.
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') && github.head_ref != 'feature/phase4-final-acceptance' }}
 
 jobs:
   native-staff:
@@ -84,11 +99,33 @@ jobs:
   client-smoke:
     uses: ./.github/workflows/client.yml
 
+  npc-locomotion-smoke:
+    uses: ./.github/workflows/npc-locomotion.yml
+
   city-smoke:
     uses: ./.github/workflows/city-client.yml
 
   modern-smoke:
     uses: ./.github/workflows/modern-world.yml
+
+  native-city-smoke:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/modern-city-overhaul.yml
+
+  workshop-preflight:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/phase6-workshop-preflight.yml
+    with:
+      integration_candidate: true
+
+  workshop-restart:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/phase6-workshop-restart.yml
+    with:
+      integration_candidate: true
+
+  legacy-save-migration:
+    uses: ./.github/workflows/legacy-save-migration.yml
 
   food-economy:
     uses: ./.github/workflows/food-economy.yml
@@ -203,7 +240,7 @@ jobs:
           sys.path.insert(0, 'tools')
           from verify_npc_entrant_cadence import verify_cadence
           from verify_npc_aegis_acquisition import verify_entrant_target_scope
-          
+
           expected = os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA']
           assert re.fullmatch(r'[0-9a-f]{40}', expected)
           assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == expected
@@ -259,6 +296,7 @@ jobs:
               'npc-companion-restoration.json': 'npc-companion-restoration.json',
               'npc-entrant-combat-observation.json': 'npc-entrant-combat-observation.json',
               'npc-native-spawn-provenance-observation.json': 'npc-native-spawn-provenance-observation.json',
+              'npc-native-motion-observation.json': 'npc-native-motion-observation.json',
               'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',
               'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',
               'npc-entrant-detour-observation.json': 'npc-entrant-detour-observation.json',
@@ -278,6 +316,7 @@ jobs:
                        'npc-companion-restoration.json': 8 * 1024,
                        'npc-entrant-combat-observation.json': 32 * 1024,
                        'npc-native-spawn-provenance-observation.json': 64 * 1024,
+                       'npc-native-motion-observation.json': 16 * 1024,
                        'npc-altar-ground-route-observation.json': 32 * 1024,
                        'npc-entrant-approach-observation.json': 16 * 1024,
                        'npc-entrant-detour-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)
@@ -358,6 +397,53 @@ jobs:
               'schema': 1, 'status': 'diagnostic_only', 'source_commit': os.environ['GITHUB_SHA'],
               'retained': retained, 'unavailable': unavailable,
           }, indent=2) + '\n', encoding='utf-8')
+
+          # Preserve the existing one-case failure file, without widening whole-log limits.
+          import re
+          from itertools import islice
+          iron_pattern = re.compile(r'full-native-iron-self-counter-failure-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.json')
+          iron_limit = 512 * 1024
+          iron = {'schema': 1, 'status': 'diagnostic_only', 'source_commit': os.environ['GITHUB_SHA'],
+                  'case': 'realnativemeleespendsoneaggressorsimpactonaboundedbreach',
+                  'file_limit': 1, 'file_byte_limit': iron_limit, 'retained': {}, 'unavailable': {}}
+          candidates = list(islice((p for p in source.glob('full-native-iron-self-counter-failure-*.json')
+                                    if iron_pattern.fullmatch(p.name)), 2))
+          if len(candidates) != 1:
+              iron['unavailable']['case'] = 'no_failure_file' if not candidates else 'multiple_case_files'
+          else:
+              path = candidates[0]
+              reason = None
+              if not path.is_file() or path.is_symlink():
+                  reason = 'missing_or_linked'
+              else:
+                  try:
+                      with path.open('rb') as stream:
+                          data = stream.read(iron_limit + 1)
+                      if len(data) > iron_limit:
+                          reason = 'exceeds_writer_524288_byte_bound'
+                      else:
+                          report = json.loads(data)
+                          timeline = report.get('timeline') if isinstance(report, dict) else None
+                          count = report.get('retained_events') if isinstance(report, dict) else None
+                          if (not isinstance(report, dict) or report.get('schema') != 1
+                                  or report.get('kind') != 'native_iron_self_counter_failure_v1'
+                                  or report.get('source_commit') != os.environ['GITHUB_SHA']
+                                  or report.get('profile') != 'full'
+                                  or report.get('owner') != iron_pattern.fullmatch(path.name).group(1)
+                                  or str(report.get('test', '')).lower().rsplit(':', 1)[-1].rsplit('.', 1)[-1] != iron['case']
+                                  or report.get('event_limit') != 256 or type(count) is not int or not 0 < count <= 256
+                                  or not isinstance(timeline, list) or len(timeline) != count
+                                  or not all(isinstance(row, str) for row in timeline)):
+                              reason = 'invalid_source_case_or_bounded_timeline'
+                          else:
+                              (output / path.name).write_bytes(data)
+                              iron['retained'][path.name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                                                            'source_commit': report['source_commit'], 'retained_events': count}
+                  except (OSError, ValueError, TypeError):
+                      reason = 'unreadable_or_invalid_json'
+              if reason is not None:
+                  iron['unavailable'][path.name] = reason
+          (output / 'iron-retention.json').write_text(json.dumps(iron, indent=2) + '\n', encoding='utf-8')
       - name: Package verified first-party addon and checksums
         id: release-bundle
         run: python tools/publish_power_release.py package
@@ -369,7 +455,7 @@ jobs:
           import json
           import os
           from pathlib import Path
-          
+
           source = Path('addon/build/modern-native-evidence')
           output = Path('test-results/powers/npc-aegis-acquisition/native-observations')
           output.mkdir(parents=True, exist_ok=True)
@@ -427,8 +513,41 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  integration-acceptance:
+    needs: [build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, native-city-smoke, workshop-preflight, workshop-restart, legacy-save-migration, food-economy, currency-economy]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Collect same-attempt workflow leaves and verify exact checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTEGRATION_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hg-integration"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hg-integration/jobs.json"
+          python tools/integration_acceptance.py --jobs "$RUNNER_TEMP/hg-integration/jobs.json" --output "$RUNNER_TEMP/hg-integration/receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: integration-acceptance-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hg-integration/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff, food-economy, currency-economy]
+    needs: [build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, legacy-save-migration, food-economy, currency-economy]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

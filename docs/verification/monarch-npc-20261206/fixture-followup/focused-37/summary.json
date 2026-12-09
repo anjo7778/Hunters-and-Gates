@@ -1,0 +1,31 @@
+{
+  "exit": 1,
+  "expected_count": 1,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036",
+  "excluded_stale_files": [],
+  "runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "3072",
+    "HG_GRADLE_HEAP_MIB": "768",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "2"
+  },
+  "source_digest": "b31b022ba9aa57a7db9dc288c1f5917caa88f2750f02f93c2e1b8de3bc163a5d",
+  "source_files": 4166,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "count": 1,
+  "missing": [],
+  "unexpected": [],
+  "failures": [
+    {
+      "name": "ruinlocksitsconeandcreditsonlyrealpostidentitycombat",
+      "kind": "failure",
+      "message": "(14333158, -60, -9811570) The physical breath scene stays clear and fully inside its reserved arena: escaped behind the original direction destination=(1.4333164844011758E7, -58.349978630988176, -9811563.155988242)"
+    }
+  ],
+  "passed": false
+}

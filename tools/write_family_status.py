@@ -2,8 +2,8 @@
 from pathlib import Path
 import json
 import argparse
-from family_evidence import catalog_at, catalog_hash_at, PLAYER_ONLY_ADDITIONS, NATIVE_ADMISSION_DENIALS
-from verify_client_smoke import verify_native_qualification_denials
+from family_evidence import catalog_at, catalog_hash_at, PLAYER_ONLY_ADDITIONS, NATIVE_ADMISSION_DENIALS, NPC_ONLY_CAPABILITIES, verify_npc_only_capabilities
+from verify_client_smoke import verify_native_qualification_denials,verify_npc_monarch_gallery
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -23,6 +23,10 @@ def main():
     if client_path.is_file():client=json.loads(client_path.read_text(encoding='utf-8'))
     try:client_denied=verify_native_qualification_denials(catalog,client)
     except (ValueError,TypeError):client_denied=set()
+    try:native_npc_only=verify_npc_only_capabilities(catalog,native.get('npc_only_capabilities',{}));native_scope=True
+    except (ValueError,TypeError):native_npc_only=set();native_scope=False
+    try:client_npc_only=verify_npc_monarch_gallery(catalog,client)
+    except (ValueError,TypeError):client_npc_only=set()
     lines=['# All-family implementation status — 0.5 development','',
         f"All 74 requested families retain their development kits ({len(catalog['abilities'])} registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.",'',
         'The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.','',
@@ -44,8 +48,10 @@ def main():
         authority=next(a for a in kit if a['id']==f['authority'])
         authority_gate=(f['id'] in native.get('npc_authority_denied',[]))==bool(f.get('authority_eligible',False))
         denied={a['id'] for a in kit if native.get('player_native_qualification_denied',{}).get(a['id'])==NATIVE_ADMISSION_DENIALS.get(a['id']) and a['id'] in NATIVE_ADMISSION_DENIALS}
-        server=native.get('catalog_sha256')==fingerprint and set(native.get('players',{}).get(f['id'],[]))=={a['id'] for a in kit}-denied and set(native.get('npcs',{}).get(f['id'],[]))=={a['id'] for a in starters if a['id'] not in PLAYER_ONLY_ADDITIONS} and authority_gate
-        rendered=client.get('catalog_sha256')==fingerprint and client.get('status')=='passed' and all(a['id'] in legacy or a['id'] in client_denied or a['id'] in client.get('family_render_audit',{}) and 'family_'+a['id'] in client.get('screenshots',{}) for a in kit)
+        server=native_scope and native.get('catalog_sha256')==fingerprint and set(native.get('players',{}).get(f['id'],[]))=={a['id'] for a in kit}-denied-native_npc_only and set(native.get('npcs',{}).get(f['id'],[]))=={a['id'] for a in starters if a['id'] not in PLAYER_ONLY_ADDITIONS} and authority_gate
+        rendered=client.get('catalog_sha256')==fingerprint and client.get('status')=='passed' and client.get('verification_scope','full')=='full' and all(
+            a['id'] in client_npc_only if a['id'] in NPC_ONLY_CAPABILITIES else a['id'] in legacy or a['id'] in client_denied
+            or a['id'] in client.get('family_render_audit',{}) and 'family_'+a['id'] in client.get('screenshots',{}) for a in kit)
         server_label='Passed '+args.evidence_label if server else 'Pending'
         if denied:server_label+=f'; {len(denied)} native prerequisites unavailable'
         render_label='Passed '+args.evidence_label if rendered else 'Pending'

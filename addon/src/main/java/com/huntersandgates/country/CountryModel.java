@@ -87,7 +87,7 @@ public final class CountryModel {
         List<String> names = new ArrayList<>(NAMES); Collections.shuffle(names, random);
         int columns = (int) Math.ceil(Math.sqrt(config.countryCount()));
         int rows = (config.countryCount() + columns - 1) / columns;
-        int size = config.countrySize(), west = -(columns * size) / 2, north = -(rows * size) / 2;
+        int size = config.countrySize(), west = config.originX() - (columns * size) / 2, north = config.originZ() - (rows * size) / 2;
         List<Country> countries = new ArrayList<>();
         for (int i = 0; i < config.countryCount(); i++) {
             int x = west + (i % columns) * size, z = north + (i / columns) * size;

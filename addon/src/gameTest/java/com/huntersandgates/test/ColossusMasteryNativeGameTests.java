@@ -75,13 +75,18 @@ public final class ColossusMasteryNativeGameTests {
             for(int at=240;at<=1360;at+=160)scenario.later(at,()->scenario.spawnEncounter(false));
             scenario.later(1390,()->h.assertTrue(ColossusSessions.earnedLimit(f.player)==1,
                     "Fewer than sixty actual paid combat seconds cannot unlock another source"));
-            scenario.later(1530,()->{
+            // Native knockback/recovery can delay the first confirmed combat hit.
+            // Observe only the actual certificate during the existing final
+            // sixty ticks of slack; every original threshold and the 1600-tick cap stay.
+            scenario.later(1530,()->scenario.awaitCertificate(60,()->{
                 var branch=com.huntersandgates.progression.PowerProgression.get(f.player).orElseThrow()
                         .families().get("sans").evidence().get("sans_cert_blaster_colossus");
                 h.assertTrue(branch!=null&&branch.outcomes()>=1&&branch.targets().size()>=3&&!branch.encounters().isEmpty(),
                         "Actual paid native Colossus hits also reach the independent SUMMON_ASSIST branch certificate");
                 h.assertTrue(ColossusSessions.earnedLimit(f.player)==2,
-                        "Real hits against separate hostiles plus sixty paid combat seconds must earn slot two: "+scenario.status());
+                        "Real hits against separate hostiles plus sixty paid combat seconds must earn slot two: "+scenario.status()
+                                +"; target="+scenario.target.position()+"; velocity="+scenario.target.getDeltaMovement()
+                                +"; hp="+scenario.target.getHealth()+"; body="+scenario.body().position());
                 double spent=scenario.maximum-HunterMana.current(f.player);
                 h.assertTrue(HunterMana.current(f.player)>0&&spent>=ColossusSkillRules.summonCost(scenario.maximum)
                                 +60L*ColossusCombatController.cost(scenario.maximum,1),
@@ -96,7 +101,7 @@ public final class ColossusMasteryNativeGameTests {
                 h.assertTrue(ColossusSessions.earnedLimit(f.player)==2,
                         "Cast-session cleanup must not revoke earned saved progress");
                 scenario.close();h.succeed();
-            });
+            }));
         }catch(RuntimeException|Error failure){scenario.close();throw failure;}
     }
 
@@ -112,6 +117,10 @@ public final class ColossusMasteryNativeGameTests {
             h.runAfterDelay(ticks,()->{if(closed)return;try{action.run();}
                 catch(RuntimeException|Error failure){close();throw failure;}});
         }
+        void awaitCertificate(int remaining,Runnable verify){
+            if(ColossusSessions.earnedLimit(fixture.player)==2||remaining==0){verify.run();return;}
+            later(1,()->awaitCertificate(remaining-1,verify));
+        }
         List<ColossusLeaseAnchor> anchors(){return h.getLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,
                 fixture.player.getBoundingBox().inflate(40),a->a.ownedBy(fixture.player)&&!a.isRemoved());}
         ColossusBody body(){
@@ -126,7 +135,9 @@ public final class ColossusMasteryNativeGameTests {
             if(facing.lengthSqr()<.1)facing=new Vec3(0,0,1);
             Vec3 position=body.position().add(facing.scale(3.7)).add(0,.2,0);
             target=h.spawnWithNoFreeWill(EntityType.HUSK,h.relativePos(BlockPos.containing(position)));
-            target.setPos(position);target.setNoGravity(true);target.setPersistenceRequired();
+            // Keep the ordinary native hostile grounded after real Colossus knockback.
+            // A gravity-disabled target can float out of melee reach for the entire encounter.
+            target.setPos(position);target.setNoGravity(false);target.setPersistenceRequired();
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);target.setHealth(1024);
             target.setTarget(fixture.player);
             if(farm)target.getPersistentData().putBoolean("huntersgates_mastery_farm",true);

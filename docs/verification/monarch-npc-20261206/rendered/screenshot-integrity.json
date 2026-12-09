@@ -1,0 +1,155 @@
+{
+  "verified": 30,
+  "images": [
+    {
+      "filename": "settings_creation.png",
+      "size": 68925,
+      "sha256": "e6f13d204eba0891ac4c7f7395c52fc265531464e35578ce8748c69620145bd6"
+    },
+    {
+      "filename": "countries_creation.png",
+      "size": 62343,
+      "sha256": "d40896f86178003aceb1fea115d2c871ece70a501b4df2413281a94a67b9b890"
+    },
+    {
+      "filename": "settings_availability.png",
+      "size": 72176,
+      "sha256": "bcdd6a8a5053e38ac7a5c448920dfb0bc50a69e1587f873576b37b74ab5da01f"
+    },
+    {
+      "filename": "settings_awakening.png",
+      "size": 67068,
+      "sha256": "e2ff3e55b48251f7ef674a3522d28866f1445e93c4501b7f2d151e88c2cb62bd"
+    },
+    {
+      "filename": "settings_conflict.png",
+      "size": 70173,
+      "sha256": "1216c04d7c64b0f4a2f76306c9eb83ad2c0484106f2fb2906c3a1c0f8319e621"
+    },
+    {
+      "filename": "settings_mastery.png",
+      "size": 65889,
+      "sha256": "087f966ece9e22d5d4838db180d61a29e87065e802770d203000892ac547c193"
+    },
+    {
+      "filename": "settings_mastery_wide.png",
+      "size": 73879,
+      "sha256": "9080c9ecf8d6479ba05761fa75cd07c56569f3e3aec1a0a5de470a9b44124c51"
+    },
+    {
+      "filename": "family_monarch_evolution_manifestation.png",
+      "size": 196623,
+      "sha256": "7dcebc625c93f4b268c9ef0e3c23c7a502ca2378ffc25a423e12fcfcee3a640a"
+    },
+    {
+      "filename": "family_monarch_evolution_pack.png",
+      "size": 206381,
+      "sha256": "8e953e807e443498e75acdc421f26252d3528d54f897a4da4f8e82c32e48d234"
+    },
+    {
+      "filename": "family_monarch_creation_construct.png",
+      "size": 211414,
+      "sha256": "f7e331dc1afe0d1a8d7d5f82b943229a001f725921e4a32efbb688bc81a6c62b"
+    },
+    {
+      "filename": "family_monarch_creation_manifestation.png",
+      "size": 194687,
+      "sha256": "d59926137412902dca1678b8f81c52346d61bc33802c6a08342f6d5893e1d095"
+    },
+    {
+      "filename": "family_monarch_creation_workshop.png",
+      "size": 202148,
+      "sha256": "6080f7160d5911b11456c663782c48c923b0dcf3b5e58f428ede6020a9f287c4"
+    },
+    {
+      "filename": "family_monarch_destruction_breath.png",
+      "size": 192449,
+      "sha256": "fedc7bfcab6e86864038ffbcb873e5c8b3000029f37444abf6f7d4812dcde1e9"
+    },
+    {
+      "filename": "probe_monarch_destruction_breath_cone.png",
+      "size": 193307,
+      "sha256": "cfe31b038220b2a62aa9ebe9873cada03cd3f1445e00e66296ab8caebd3741c5"
+    },
+    {
+      "filename": "family_monarch_destruction_manifestation.png",
+      "size": 214843,
+      "sha256": "b34464afdd529b48b578c4b95b99eca2fdd34ce3e9ffe35d11945607d84d81c0"
+    },
+    {
+      "filename": "family_monarch_void_domain.png",
+      "size": 200164,
+      "sha256": "84038fc6f5fb20312cde5fe5ce51db4cf8d735948de51b80033baef2c17f5866"
+    },
+    {
+      "filename": "family_monarch_void_manifestation.png",
+      "size": 193845,
+      "sha256": "75d865e57ca66fa68241504c52dccc339e3926f3d822934ca8353a2cb9e76fb5"
+    },
+    {
+      "filename": "family_monarch_void_route.png",
+      "size": 198282,
+      "sha256": "09958a3333ea2a5639b4e0a1f543f65bd96df4b285aa1e6168c2ff5e4f5b1e45"
+    },
+    {
+      "filename": "family_monarch_frost_domain.png",
+      "size": 193972,
+      "sha256": "dae92e25e672477c83b0a2bb5503aba801c5af6476930740e9dc1fecfaa1fb56"
+    },
+    {
+      "filename": "family_monarch_frost_manifestation.png",
+      "size": 193621,
+      "sha256": "00a3346528120a1e02de7e8306a140d4af2abc1525ce097776d02cabb7ddc094"
+    },
+    {
+      "filename": "npc_family_monarch_shadow_manifestation.png",
+      "size": 169804,
+      "sha256": "9a6587d64b632e98eef0313e3bdd621ee3e274fb6c707c51c890eb61fef81dab"
+    },
+    {
+      "filename": "npc_family_monarch_shadow_retinue.png",
+      "size": 194842,
+      "sha256": "a8d5516d1092866e60067d5b7b307384b6c06d3dcdff15322bf8d32358869a50"
+    },
+    {
+      "filename": "family_monarch_plague_brood.png",
+      "size": 215752,
+      "sha256": "0c40c53e800595e5d37de4452b95601b7f16705709d4da6c1c1627f2fed49dc6"
+    },
+    {
+      "filename": "family_monarch_plague_domain.png",
+      "size": 205712,
+      "sha256": "1348bea7657253d984cbe8baee76481a1baef5244aab44caa839a3dc5eb2fc21"
+    },
+    {
+      "filename": "family_monarch_plague_manifestation.png",
+      "size": 203190,
+      "sha256": "31e90e91f4ae54098d9e318bba9e667bd6d4530e95e26027edf81740fd2ba830"
+    },
+    {
+      "filename": "family_monarch_judgment_domain.png",
+      "size": 189876,
+      "sha256": "d01e777033e234541c9d0958356495545083952aee61c4d916e86370fe192cee"
+    },
+    {
+      "filename": "probe_monarch_judgment_domain_verdict.png",
+      "size": 191767,
+      "sha256": "5b221327996e6f531cbc797ea1bbb3f06cfc819b0a44355fa69b0b7817ef8073"
+    },
+    {
+      "filename": "family_monarch_judgment_manifestation.png",
+      "size": 172456,
+      "sha256": "8ebfbcd412bb16f5dcfc63d7508488734e81563061614ab6a2f7d866780720f6"
+    },
+    {
+      "filename": "family_monarch_iron_manifestation.png",
+      "size": 190385,
+      "sha256": "04797cd2664eb06b674be8c2f1b9c1421a6dd9fb99734e920afe8b4d3b08962e"
+    },
+    {
+      "filename": "family_monarch_iron_rebuke.png",
+      "size": 204198,
+      "sha256": "c5d7dabfa1b8c63b924f563bb5543389c3d7ea2a4312e71b1327d505d78b8e2c"
+    }
+  ]
+}

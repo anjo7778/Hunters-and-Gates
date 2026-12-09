@@ -3,10 +3,8 @@ package com.huntersandgates.currency;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.currency.compat.LightmanCredits;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -21,17 +19,8 @@ public final class WorldCredits {
     public static final String PERMIT_UNIT_TAG = "huntersgates:permit_currency";
     private WorldCredits() {}
     private static WorldCreditsSavedData present(MinecraftServer server) {
-        var storage = server.overworld().getDataStorage();
-        var factory = new SavedData.Factory<WorldCreditsSavedData>(WorldCreditsSavedData::unreadableFile, WorldCreditsSavedData::load, null);
-        var saved = storage.get(factory, WorldCreditsSavedData.NAME);
-        if (saved != null) return saved;
-        var directory = server.getWorldPath(LevelResource.ROOT).resolve("data");
-        if (Files.exists(directory.resolve(WorldCreditsSavedData.NAME + ".dat"))
-                || Files.exists(directory.resolve(WorldCreditsSavedData.NAME + ".dat_old"))) {
-            saved = WorldCreditsSavedData.unreadableFile();
-            storage.set(WorldCreditsSavedData.NAME, saved);
-        }
-        return saved;
+        return WorldCreditsSavedData.readExisting(server.overworld().getDataStorage(),
+                server.getWorldPath(LevelResource.ROOT).resolve("data"));
     }
     public static WorldCreditsSavedData data(MinecraftServer server) {
         requireThread(server);

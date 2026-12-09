@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
+import com.huntersandgates.monarch.MonarchRules;
 import java.io.IOException;
 import java.io.StringReader;
 import java.math.BigDecimal;
@@ -22,7 +23,15 @@ public final class PowerPolicyCodec {
 
     public static String write(PowerPolicy policy) {
         var root = new JsonObject();
-        root.addProperty("schema", 1);
+        boolean extended = !policy.monarchs().equals(MonarchRules.legacy());
+        root.addProperty("schema", extended ? 2 : 1);
+        if (extended) {
+            var monarchs = new JsonObject();
+            monarchs.addProperty("mode", policy.monarchs().mode().name());
+            monarchs.addProperty("exceptional_awakenings", policy.monarchs().exceptionalAwakenings());
+            monarchs.addProperty("candidate_chance_per_million", policy.monarchs().candidateChancePerMillion());
+            root.add("monarchs", monarchs);
+        }
         var families = new JsonObject();
         policy.families().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey()).forEach(entry -> {
             var rule = entry.getValue();
@@ -52,7 +61,16 @@ public final class PowerPolicyCodec {
         if (encoded == null || encoded.length() > MAX_JSON_LENGTH) throw new IllegalArgumentException("Invalid policy size");
         validateJson(encoded);
         var root = JsonParser.parseString(encoded).getAsJsonObject();
-        if (integer(root, "schema") != 1) throw new IllegalArgumentException("Unknown policy schema");
+        int schema = integer(root, "schema");
+        if (schema != 1 && schema != 2) throw new IllegalArgumentException("Unknown policy schema");
+        if (schema == 1 && root.has("monarchs")) throw new IllegalArgumentException("Monarch rules require policy schema 2");
+        MonarchRules monarchs = MonarchRules.legacy();
+        if (schema == 2) {
+            var rules = object(root, "monarchs");
+            monarchs = new MonarchRules(MonarchRules.Mode.valueOf(text(rules, "mode", 32)),
+                    flag(rules, "exceptional_awakenings"),
+                    integer(rules, "candidate_chance_per_million", 1_000_000));
+        }
         var families = new LinkedHashMap<String, PowerPolicy.FamilyRule>();
         var rules = object(root, "families");
         if (rules.size() > PowerPolicy.MAX_FAMILIES) throw new IllegalArgumentException("Too many family policies");
@@ -69,7 +87,7 @@ public final class PowerPolicyCodec {
         return new PowerPolicy(families, pools(object(root, "player_pools")), pools(object(root, "npc_pools")),
                 mastery(object(root, "npc_mastery")), new PowerPolicy.PlayerStart(
                         PowerPolicy.StartMode.valueOf(text(start, "mode", 24)),
-                        PowerPolicy.Rarity.valueOf(text(start, "rarity", 24)), text(start, "family", 80)));
+                        PowerPolicy.Rarity.valueOf(text(start, "rarity", 24)), text(start, "family", 80)), monarchs);
     }
 
     /** Gson's tree parser otherwise accepts duplicate names and lenient syntax before validation. */
@@ -142,11 +160,14 @@ public final class PowerPolicyCodec {
         return item.getAsString();
     }
     private static int integer(JsonObject value, String key) {
+        return integer(value, key, PowerPolicy.MAX_WEIGHT);
+    }
+    private static int integer(JsonObject value, String key, int maximum) {
         JsonElement item = value.get(key);
         if (item == null || !item.isJsonPrimitive() || !item.getAsJsonPrimitive().isNumber()) throw new IllegalArgumentException("Invalid policy number: " + key);
         try {
             var number = new BigDecimal(item.getAsString());
-            if (number.signum() < 0 || number.compareTo(BigDecimal.valueOf(PowerPolicy.MAX_WEIGHT)) > 0) {
+            if (number.signum() < 0 || number.compareTo(BigDecimal.valueOf(maximum)) > 0) {
                 throw new IllegalArgumentException("Invalid policy number: " + key);
             }
             return number.intValueExact();

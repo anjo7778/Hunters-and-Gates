@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.GateAppearanceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:43.593Z" hostname="652b197e67a4" time="0.018">
+  <properties/>
+  <testcase name="omegaIsExplicitGateRankNotPlayerGodClass()" classname="com.huntersandgates.appearance.GateAppearanceTest" time="0.006"/>
+  <testcase name="stabilizationIsAnExplicitFiniteCosmeticTransition()" classname="com.huntersandgates.appearance.GateAppearanceTest" time="0.009"/>
+  <testcase name="unknownInputsNeverInventAValidRankOrStableStatus()" classname="com.huntersandgates.appearance.GateAppearanceTest" time="0.001"/>
+  <testcase name="slowMotionIsBoundedAndPeriodic()" classname="com.huntersandgates.appearance.GateAppearanceTest" time="0.002"/>
+  <testcase name="rankTypeAndThreatAreIndependent()" classname="com.huntersandgates.appearance.GateAppearanceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

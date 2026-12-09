@@ -3,16 +3,19 @@ package com.huntersandgates.food;
 import com.google.gson.JsonParser;
 import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.food.world.FoodDistrictPlan;
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -23,6 +26,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.DimensionDataStorage;
 
 /**
  * One authoritative world ledger. Malformed/future data is preserved and quarantined, never reseeded.
@@ -54,12 +58,30 @@ public final class FoodSavedData extends SavedData {
     final Map<String,Map<Long,String>> cropAssignments=new HashMap<>();
     private final Set<String> suspendedSites=new HashSet<>();
     private CompoundTag quarantine;
+    private boolean unreadableFile;
     String notice="";
     public FoodSavedData(){}
     public FoodSettings settings(){return settings;}
     public FoodEconomy economy(){return economy;}
+    /** These food identities retain native Hunter bodies and must not acquire villagers. */
+    public boolean hasNativeHunter(UUID id){return nativeHunters.contains(id);}
     public List<District> districts(){return List.copyOf(districts);}
-    public boolean healthy(){return quarantine==null;}
+    public boolean healthy(){return quarantine==null&&!unreadableFile;}
+    /** Failed native reads and recovery-only saves cannot authorize a fresh stock or payment ledger. */
+    public static FoodSavedData readExisting(DimensionDataStorage storage,Path dataDirectory){
+        Objects.requireNonNull(storage);Objects.requireNonNull(dataDirectory);
+        var factory=new SavedData.Factory<FoodSavedData>(FoodSavedData::unreadableFile,FoodSavedData::load,null);
+        var saved=storage.get(factory,NAME);
+        if(saved==null&&SaveCheckpointGuard.mayHaveCheckpoint(dataDirectory,NAME)){
+            saved=unreadableFile();storage.set(NAME,saved);
+        }
+        return saved;
+    }
+    public static FoodSavedData unreadableFile(){
+        var data=new FoodSavedData();data.unreadableFile=true;
+        data.notice="Food economy paused: saved data could not be read; original records preserved.";
+        data.setDirty(false);return data;
+    }
     /** Native damage observations survive unloading and restart until an actual loaded repair is observed. */
     public void observeSiteReadiness(String businessId,boolean ready){
         if(!healthy()||economy.business(businessId)==null)throw new IllegalStateException("Cannot observe an unknown or quarantined food site");
@@ -166,6 +188,7 @@ public final class FoodSavedData extends SavedData {
     }
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries){
         if(quarantine!=null)return quarantine.copy();
+        if(!healthy())throw new IllegalStateException("Cannot overwrite unreadable food economy");
         tag.putInt("schema",SCHEMA);tag.putBoolean("enabled",settings.enabled());tag.putString("hunger",settings.hunger().name());
         tag.putByteArray("economy",encodeEconomy());
         var ds=new ListTag();

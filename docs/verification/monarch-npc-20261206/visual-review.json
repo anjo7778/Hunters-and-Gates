@@ -1,0 +1,17 @@
+{
+  "scope": "Manual visibility review; not full polished client acceptance",
+  "final_frame": "rendered/client-evidence/family_monarch_void_manifestation.png",
+  "final_frame_sha256": "75d865e57ca66fa68241504c52dccc339e3926f3d822934ca8353a2cb9e76fb5",
+  "reviewers": [
+    "primary implementation review",
+    "independent visual audit"
+  ],
+  "finding": "The final frame clearly shows purple tilted orbit ribbons from the previously failing angle; the dual-winding change resolves the observed culled-geometry defect.",
+  "prior_review_scope": "Unchanged Creation, Plague, Evolution, Judgment, Destruction and NPC Shadow form geometry was inspected in gallery25. The only production rendering delta since that review is the Void winding correction.",
+  "remaining_limits": [
+    "Judgment is too distant in the focused capture for fine visual detail.",
+    "Cohort labels can overlap.",
+    "The native observer awakening hologram and Hunter body partly obscure the NPC Shadow retainer.",
+    "No certification of every camera angle, full visual polish, reconnection or installed-pack behavior."
+  ]
+}

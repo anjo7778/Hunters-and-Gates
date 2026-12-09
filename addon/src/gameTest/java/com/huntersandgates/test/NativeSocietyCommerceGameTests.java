@@ -428,6 +428,19 @@ public final class NativeSocietyCommerceGameTests {
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
             customer.state().golds=10_000;var smith=f.hunter("Recipe smith",50);
             LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);
+            smith.professionalReputation=0;
+            var growthOwner=(com.huntersandgates.society.NativeGrowthCarrier)(Object)smith;
+            var careerGrowth=com.huntersandgates.society.NativeGrowthState.enroll(smith.hunterId,
+                    com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,
+                    smith.awakeningPower,smith.powerCeiling,smith.potential,
+                    smith.trainingSessions,smith.raids,smith.wins,f.cycle)
+                    .adoptBounded(smith.trainingSessions,smith.raids,smith.wins);
+            growthOwner.hg$setGrowth(careerGrowth);
+            long innate=smith.awakeningPower,cap=smith.powerCeiling,training=smith.trainingSessions;
+            int mastery=smith.level;
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPresentationBridge
+                    .publicProgressionLabel(f.server,smith.hunterId).equals("Apprentice Blacksmith"),
+                    "A professional's public proficiency reads existing reputation and completed work");
             customer.player.getInventory().setItem(0,new ItemStack(Items.IRON_INGOT,2));
             customer.player.getInventory().setItem(1,new ItemStack(Items.STICK,1));
             var result=CommerceService.commissionRecipe(customer.player,f.data,f.state,smith.hunterId,ResourceLocation.withDefaultNamespace("iron_sword"));
@@ -439,7 +452,21 @@ public final class NativeSocietyCommerceGameTests {
                             &&CommerceService.claimOrder(customer.player,f.data,f.state,result.id()).ok()
                             &&customer.player.getMainHandItem().is(Items.IRON_SWORD),
                     "The registered recipe's result appears only after its materials and finite paid work are consumed");
-            helper.assertTrue(smith.xp==0,"Professional work does not mint combat XP through a second progression owner");
+            var person=SocietyServices.state(f.server).life().person(smith.hunterId);
+            helper.assertTrue(smith.xp==0 && smith.level==mastery && smith.trainingSessions==training
+                            && smith.awakeningPower==innate && smith.powerCeiling==cap
+                            && careerGrowth.equals(growthOwner.hg$getGrowth())
+                            && person.workDays()==order.requiredWork && smith.professionalReputation==1,
+                    "Paid work earns only professional practice and reputation, preserving native combat mastery and bounded raw power");
+            var body=f.materialize(smith);
+            helper.assertTrue(body.getCustomName()!=null
+                            && body.getCustomName().getString().contains("Practiced Blacksmith")
+                            && !body.getCustomName().getString().contains("Lv."),
+                    "The actual native nameplate displays earned professional proficiency without a combat level");
+            int work=person.workDays();
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+order.requiredWork,8);
+            helper.assertTrue(person.workDays()==work && smith.professionalReputation==1 && smith.xp==0,
+                    "A repeated completion cannot replay career practice, professional reputation or combat experience");
         }
         helper.succeed();
     }
@@ -1533,6 +1560,7 @@ public final class NativeSocietyCommerceGameTests {
             observeVisionWallet(f,buyer,wallet,"after_paid_equipment");
             var lamp=new BlockPos(3,3,3);
             helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.GLOWSTONE);
+            completeNativeVisionLighting(helper,lamp);
             var night=net.minecraft.world.effect.MobEffects.NIGHT_VISION;
             helper.startSequence().thenIdle(25).thenExecute(()->{
                 try{
@@ -1546,6 +1574,7 @@ public final class NativeSocietyCommerceGameTests {
                     observeVisionWallet(f,buyer,wallet,"after_bright_control");
                     hunter.setNoAi(true);
                     helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.AIR);
+                    completeNativeVisionLighting(helper,lamp);
                 }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
             }).thenIdle(25).thenExecute(()->{
                 try{
@@ -1623,6 +1652,18 @@ public final class NativeSocietyCommerceGameTests {
                 }finally{cleanup.run();}
             }).thenSucceed();
         }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
+    }
+
+    private static void completeNativeVisionLighting(GameTestHelper helper,BlockPos lamp){
+        // GameTest's accelerated game ticks do not await the separate native
+        // lighting mailbox. Finish its actual queued work, preserving the
+        // original bright/dark levels, observation intervals and game deadline.
+        var level=helper.getLevel();
+        var position=helper.absolutePos(lamp);
+        var lighting=level.getChunkSource().getLightEngine();
+        var ready=lighting.waitForPendingTasks(Math.floorDiv(position.getX(),16),Math.floorDiv(position.getZ(),16));
+        level.getServer().managedBlock(()->{lighting.tryScheduleUpdate();return ready.isDone();});
+        ready.join();
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
@@ -2690,6 +2731,7 @@ public final class NativeSocietyCommerceGameTests {
             var constructor=chargeType.getDeclaredConstructor(UUID.class,UUID.class,UUID.class,String.class,String.class,
                 int.class,BlockPos.class,BlockPos.class,CompoundTag.class,int.class,int.class,long.class,long.class,phaseType,int.class);
             constructor.setAccessible(true);
+            var phaseReader=chargeType.getDeclaredMethod("phase");phaseReader.setAccessible(true);
             Object intent=java.lang.Enum.valueOf((Class)phaseType,"INTENT");UUID id=UUID.randomUUID();
             Object charge=constructor.newInstance(id,buyer.hunterId,lot.id,"controlled-workshop","a".repeat(64),0,
                 station,pylon,lot.stack,0,50,level.getGameTime(),f.cycle,intent,-1);
@@ -2723,17 +2765,28 @@ public final class NativeSocietyCommerceGameTests {
                     int charged=NativeForgePowerGameTests.integer(source,"storedMana");
                     helper.assertTrue(charged>0&&cached.getStackInSlot(0).isEmpty(),"Ordinary native ticks absorb the original crystal");
                     assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"CHARGED");
-                    helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
-                    var remaining=restored.lot(lot.id);
-                    helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
-                        "Only one original fuel unit was consumed; surplus remains held; observed status="
-                            +remaining.status+", count="+remaining.stack.getInt("count"));
+                    Object beforeCharge=map.get(id);
+                    helper.assertTrue((Boolean)advance.invoke(null,level,beforeCharge),"Advance the original checkpoint after real native charging");
+                    var remaining=restored.lot(lot.id);Object afterCharge=map.get(id);
+                    // CHARGED presentation is valid in both INSERTED and SETTLED.
+                    // A normal scheduler may already have settled before this
+                    // explicit advance; then that advance releases the remainder.
+                    boolean held=afterCharge!=null&&phaseReader.invoke(afterCharge).toString().equals("SETTLED")
+                        &&remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL;
+                    boolean released=afterCharge==null&&remaining.status==CommerceState.LotStatus.STORED;
+                    helper.assertTrue(remaining.stack.getInt("count")==1&&(held||released),
+                        "Exactly one original crystal is consumed; coherent surplus phase="
+                            +(afterCharge==null?"missing":phaseReader.invoke(afterCharge))+" status="+remaining.status+" count="+remaining.stack.getInt("count"));
                     var reloaded=CommerceState.fromTag(restored.toTag());
                     f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
                     var receipt=((java.util.Map<UUID,Object>)field.get(reloaded)).get(id);
-                    helper.assertTrue((Boolean)advance.invoke(null,level,receipt),"Reopen the actual empty charged Pylon after verified settled save");
-                    assertWorkshopCue(helper,cue,receipt,reloaded,level.getBlockEntity(station),source,null);
-                    helper.assertTrue(!(Boolean)advance.invoke(null,level,receipt)
+                    Object finishedReceipt=receipt==null?beforeCharge:receipt;
+                    if(held)helper.assertTrue(receipt!=null&&(Boolean)advance.invoke(null,level,receipt),
+                        "Reopen the actual empty charged Pylon after verified settled save");
+                    else helper.assertTrue(receipt==null&&!(Boolean)advance.invoke(null,level,finishedReceipt),
+                        "A released native checkpoint reloads without restoring its stale journal");
+                    assertWorkshopCue(helper,cue,finishedReceipt,reloaded,level.getBlockEntity(station),source,null);
+                    helper.assertTrue(!(Boolean)advance.invoke(null,level,finishedReceipt)
                         &&reloaded.lot(lot.id).status==CommerceState.LotStatus.STORED
                         &&reloaded.lot(lot.id).stack.getInt("count")==1
                         &&NativeForgePowerGameTests.integer(source,"storedMana")==charged

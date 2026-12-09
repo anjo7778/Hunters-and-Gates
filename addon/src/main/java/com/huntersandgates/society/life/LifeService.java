@@ -130,6 +130,7 @@ public final class LifeService {
         // Observe residency before choosing mentors. No birthplace/nationality or physical position is changed.
         state.observe(profile.hunterId, cycle, Math.max(0, profile.trainingSessions), Math.max(0, profile.raids),
                 active, dead, country, routine(profile, person));
+        com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.returned(server,data,profile);
         if (!active) return;
         if (rawIdle(profile))
             com.huntersandgates.immersion.ProfessionDutyService.observeDaily(server, data, profile.hunterId, cycle);
@@ -232,6 +233,7 @@ public final class LifeService {
         teacher.combatFatigue = Math.min(100, teacher.combatFatigue + 2);
         pupil.releaseToIdleIfNotInjured();
         if (state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions)) {
+            com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.completedLesson(server,data,teacher,pupil,cycle);
             var earned = state.assessPaidLesson(pupil.hunterId, teacher.hunterId, cycle,
                     pupil.trainingSessions, pupil.raids, pupil.wins);
             if (earned != null && earned.tier() == AcademyQualifications.Tier.ADVANCED)

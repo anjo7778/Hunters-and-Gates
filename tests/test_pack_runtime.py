@@ -18,7 +18,6 @@ from test_pack import fixture, release_entry, released_jar, p
 import fetch_addon_dependencies as dependencies
 import patch_automobility
 
-
 def add_currency_defaults(root, lock):
     base = Path(__file__).resolve().parents[1] / 'addon/currency-config'
     for name in p.CURRENCY_TEXT_SETTINGS.keys() | {p.CURRENCY_COIN_CONFIG}:
@@ -65,7 +64,7 @@ class RuntimeDeliveryTests(unittest.TestCase):
         auto.update(sha256=p.digest(self.transformed), size=len(self.transformed))
         auto['sourceArtifact'].update(sha256=self.source_hash, size=len(self.source_bytes))
         plane.update(sha256=p.digest(self.plane_bytes), size=len(self.plane_bytes))
-        patch.object(p, 'REVIEWED_EXTERNAL_RUNTIME', self.reviewed).start()
+        patch.object(p, 'REVIEWED_EXTERNAL_RUNTIME', {**deepcopy(p.REVIEWED_EXTERNAL_RUNTIME), **self.reviewed}).start()
         self.blobs[auto['url']], self.blobs[plane['url']] = self.source_bytes, self.plane_bytes
         self.blobs[currency['url']] = self.currency_bytes
 

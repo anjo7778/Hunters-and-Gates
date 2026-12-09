@@ -1,0 +1,23 @@
+{
+  "original_filename": "latest.log",
+  "original_sha256": "32154f1f9f66782f9426893ae6ae40bc592d15b9dee9d6eb988e672c454e5d41",
+  "excerpts": [
+    {
+      "start_line": 9537,
+      "end_line": 9561,
+      "test": "sansmenureadoutpreservesnativestateandmatchesactualprofilepayments"
+    },
+    {
+      "start_line": 9720,
+      "end_line": 9744,
+      "test": "huntersgates:family_npc_sans"
+    },
+    {
+      "start_line": 15727,
+      "end_line": 15751,
+      "test": "worlduniqueaegishasoneidentityandguardedpaidtokentransitions"
+    }
+  ],
+  "excerpt_sha256": "8de60329a2373aefe90bd8302753c754c2ff5282ca26ce59924697c78f5b9862",
+  "text_transform": "Unchanged full source lines, separated by one additional blank line."
+}

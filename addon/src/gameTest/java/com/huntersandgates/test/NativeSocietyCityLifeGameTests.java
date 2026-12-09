@@ -645,7 +645,7 @@ public final class NativeSocietyCityLifeGameTests {
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
 
-    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=260)
+    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
     public static void civilianViewsKeepOneIndependentIdentityAcrossProximityAndNativeReload(GameTestHelper helper)throws Exception{
         whenResidenceReady(helper,(fixture,observer)->{
             fixture.state.density(2);
@@ -670,7 +670,7 @@ public final class NativeSocietyCityLifeGameTests {
         });
     }
 
-    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=260)
+    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
     public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{
         whenResidenceReady(helper,(fixture,observer)->{
             fixture.state.density(1);var person=fixture.state.civilians().iterator().next();
@@ -734,28 +734,27 @@ public final class NativeSocietyCityLifeGameTests {
             long preparationStarted=System.nanoTime();
             java.util.function.BooleanSupplier residenceReady=()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
                     &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
-            helper.onEachTick(()->{
+            // Preserve both setup contracts: the original 240 unready polls with
+            // at most 50 ms of native completion work per poll, and the shared
+            // 30-second preparation bound. The 20 gameplay ticks start only
+            // after the unchanged native entity-loading predicates are true.
+            NativeFixtureReadiness.run(helper,"native_residence",()->{
+                if(residenceReady.getAsBoolean())return true;
+                helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status; polls="+ticks[0]
+                        +", wallMillis="+(System.nanoTime()-preparationStarted)/1_000_000L+", pending="+required.stream()
+                        .filter(chunk->!fixture.level.areEntitiesLoaded(chunk.toLong())
+                                ||!fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())))
+                        .map(chunk->chunk+"/forced="+fixture.level.getForcedChunks().contains(chunk.toLong())
+                                +"/loaded="+fixture.level.areEntitiesLoaded(chunk.toLong())
+                                +"/ticking="+fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))).toList());
+                long sliceEnd=System.nanoTime()+50_000_000L;
+                fixture.level.getServer().managedBlock(()->residenceReady.getAsBoolean()||System.nanoTime()>=sliceEnd);
+                return false;
+            },20,()->{
                 if(done[0])return;
-                try{
-                    if(!residenceReady.getAsBoolean()){
-                        helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status; polls="+ticks[0]
-                                +", wallMillis="+(System.nanoTime()-preparationStarted)/1_000_000L+", pending="+required.stream()
-                                .filter(chunk->!fixture.level.areEntitiesLoaded(chunk.toLong())
-                                        ||!fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())))
-                                .map(chunk->chunk+"/forced="+fixture.level.getForcedChunks().contains(chunk.toLong())
-                                        +"/loaded="+fixture.level.areEntitiesLoaded(chunk.toLong())
-                                        +"/ticking="+fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))).toList());
-                        // GameTestServer runs unpaced ticks. Service native completion work for
-                        // at most one normal 50 ms tick, then let the next ordinary entity-manager
-                        // tick consume its IO inbox. Keep all 240 polls, the 260-tick test cap,
-                        // native readiness predicates and actual UUID assertions unchanged.
-                        long sliceEnd=System.nanoTime()+50_000_000L;
-                        fixture.level.getServer().managedBlock(()->residenceReady.getAsBoolean()||System.nanoTime()>=sliceEnd);
-                        return;
-                    }
-                    assertion.check(fixture,observer);cleanup.run();helper.succeed();
-                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
-            });
+                try{assertion.check(fixture,observer);cleanup.run();helper.succeed();}
+                catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
+            },cleanup,()->NativeFixtureReadiness.describe(fixture.level,required.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,preparationStarted));
         }catch(Exception|Error error){cleanup.run();throw error;}
     }
 

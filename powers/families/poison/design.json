@@ -66,7 +66,10 @@
     "registered_ids": [
       "poison_1",
       "poison_2",
-      "poison_authority"
+      "poison_authority",
+      "monarch_plague_domain",
+      "monarch_plague_brood",
+      "monarch_plague_manifestation"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

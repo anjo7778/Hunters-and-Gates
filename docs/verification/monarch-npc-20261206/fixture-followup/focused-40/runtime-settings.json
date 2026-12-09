@@ -1,0 +1,9 @@
+{
+  "requested_limits": {
+    "HG_NATIVE_HEAP_MIB": "3072",
+    "HG_GRADLE_HEAP_MIB": "512",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "1"
+  },
+  "scope": "Invocation-only resource limits; original native selectors and test guards are unchanged."
+}

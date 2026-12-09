@@ -1,0 +1,16 @@
+...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1067 tests in 126.190s
+
+OK
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 2/3.
+Verified fixture.jar (9180c12463d8aa4bb5ae54837efe76a8cc29db40f8f2d91b52c3af26c0c45757)
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 3/3.
+Native dependency transfer interrupted; retry 2/3.
+Native dependency transfer interrupted; retry 2/3.
+HG_NPC_GROUND_COLUMNS_JDK_COMPILED {"compiled_helper_classes": {"NpcGroundColumns$Column.class": "a66026a05cc7ad9b3f02e008a54289749596ddd3bcc370e2b1dfe662ff411229", "NpcGroundColumns.class": "ae590f2fff171d70cd8edceae9f5f908deb10cbeb2918273fc007ee98ef69ed7"}, "declared_probe_cases": 8, "geometry": "Synthetic full-block corridor using recorded6cef offsets and width; no historical-world route claim.", "helper": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java", "helper_bytes": 1767, "helper_sha256": "8c9400d50357c3352b6b030d6d037bcf15953363621ac7ace7e2aeea6168540c", "probe_sha256": "3aeb8d9c00b4089b95cdc7142f8a50f6c031caf799f9573d9f7dcd3ee16dfd9b", "scope": "Actual pure-JDK helper compilation; individual unittest probes report their own outcomes.", "test_module_sha256": "a216dc7aef544f65ddee30fd483b16f634ef0c55f59026d6e23b0d6f01123c6c"}
+Verified and generated native Wukong staff source 8fabccd3e2753907cbb102a8c0d6e84aa150f65c
+Verified and generated native Wukong staff source 8fabccd3e2753907cbb102a8c0d6e84aa150f65c
+Verified and generated native Wukong staff source 8fabccd3e2753907cbb102a8c0d6e84aa150f65c

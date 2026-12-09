@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.economy.FoodEconomyTest" tests="39" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:46.092Z" hostname="652b197e67a4" time="1.668">
+  <properties/>
+  <testcase name="restaurantReservesTableMealAndPaymentThenServesExactlyOnce()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.023"/>
+  <testcase name="monsterIngredientSaleRequiresRegisteredInspectedMaterialAndActualPantryStock()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003"/>
+  <testcase name="noWorkerNoSeedNoHarvestAndClosedWorldElapsedTimeCannotMassProduce()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002"/>
+  <testcase name="unpaidWorkersCannotManufactureGoodsAndWagesConserveMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.007"/>
+  <testcase name="menuReconciliationPreservesStockMoneyAndPreviouslyPaidOrdersAcrossReload()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.006"/>
+  <testcase name="groceryPurchaseTransfersExactlyOneStockOwnerAndConservesMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <testcase name="interruptedDiningRefundsFromEscrowAndRestoresMeal()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002"/>
+  <testcase name="coffeeAndFriesUseFiniteInputsAndCoffeeReturnsItsOneOwnedBottleOnlyAfterDrinking()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.021"/>
+  <testcase name="oldPurchaseRemainsRejectedAfterLaterTransactionsAndSave()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003"/>
+  <testcase name="failedPurchasesDoNotDebitReserveOrAdvanceSequence()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002"/>
+  <testcase name="repeatedClockAndClockRewindNeverDoubleHarvest()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <testcase name="playerAccountsNeverAutomaticallyShopEatOrEarnEmployeeWages()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.018"/>
+  <testcase name="saveRejectsUnknownVersionMissingStateNegativeBalancesAndDanglingCargo()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.016"/>
+  <testcase name="modRecipesAreRegisteredWithExactInputsOutputsAndRemainders()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.007"/>
+  <testcase name="commissioningIsFiniteIdempotentAndContainsEveryRequestedBusiness()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.016"/>
+  <testcase name="districtRunsWithoutPlayerAcrossSaveReloadWithFiniteStocksAndConservedMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="1.366"/>
+  <testcase name="dispatchedCargoLeavesSourceImmediatelyAndPersistsUntilActualArrival()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003"/>
+  <testcase name="guildCafeteriaServesOnlyCurrentMembersAndPersistsRevocation()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003"/>
+  <testcase name="removedFoodModFreezesOwnedStockAndRecipeReservationUntilDependencyReturns()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002"/>
+  <testcase name="optionalMenusDoNotCreateTheirFoodDuringCommissioning()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.055"/>
+  <testcase name="consumedNpcRationSlowsHungerForOneBoundedSavedWindow()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003"/>
+  <testcase name="paidWorkerMustBePhysicallyAtTheirOwnRoleStation()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.032"/>
+  <testcase name="physicallyAbsentCustomersCannotBuyAndAbsentStaffCannotServe()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.016"/>
+  <testcase name="unavailableExternalCreditsPreserveSaleIngredientsAndBuyerCash()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.01"/>
+  <testcase name="courierMustCollectReservedCargoBeforeTravelClockStarts()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.009"/>
+  <testcase name="productionReservationPreventsIncomingStockFromOverfillingCommittedOutputs()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <testcase name="fullDestinationRetainsCargoAndEscrowWithoutLosingOrCloningItems()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.0"/>
+  <testcase name="stockExportsAndPantryDrainsRejectUnderflow()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <testcase name="unknownIngredientsAndOverridingRegisteredRecipeIdentitiesAreRejected()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003"/>
+  <testcase name="unavailableExternalCreditsLeavePurchaseStockCashAndSequenceUnchanged()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.002"/>
+  <testcase name="unloadedDeliveryStillTakesTravelTime()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.0"/>
+  <testcase name="closedShopDoesNotSell()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.0"/>
+  <testcase name="playerDiningReturnsRealMealToPantryWithoutSyntheticEatingOrBenefits()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <testcase name="agricultureConsumesFiniteSeedThenProducesOnlyAfterGrowthAndPhysicalHarvest()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.004"/>
+  <testcase name="transactionReplayAndSkippedSequenceCannotDuplicatePurchaseAcrossReload()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.003"/>
+  <testcase name="stockAndPhysicalChecksRunBeforeTouchingExternalCredits()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <testcase name="optionalDishContainersSurviveEatingAndSaveReload()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <testcase name="starvationDoesNotFabricateFoodOrMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <testcase name="districtCollisionFailsBeforeCreatingAnyPartialBusinessesOrMoney()" classname="com.huntersandgates.food.economy.FoodEconomyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

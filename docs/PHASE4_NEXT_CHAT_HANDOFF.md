@@ -1,4 +1,4 @@
-# Phase 4 â€” saved progress and next-chat handoff
+# Phase 4 — saved progress and next-chat handoff
 
 ## Newer Codex takeover checkpoint
 
@@ -54,7 +54,7 @@ The following saved handoff is retained as the original checkpoint history.
 ## Original saved handoff
 
 Saved at the user's request on **December 2, 2026**, before changing chats.
-The task remains: **finish Hunters & Gates Phase 4.1â€“4.18 completely**, including
+The task remains: **finish Hunters & Gates Phase 4.1–4.18 completely**, including
 source acceptance, the actual addon release, and separate Test Studio activation.
 The user has already authorized this work. The latest request pauses further
 implementation in this chat to preserve progress. Do not request the same
@@ -79,13 +79,13 @@ authorization again when the user asks to resume.
 
 | Item | State at save |
 |---|---|
-| Durable working checkpoint | `checkpoint/phase4-final-20261202` â€” use its current remote head |
+| Durable working checkpoint | `checkpoint/phase4-final-20261202` — use its current remote head |
 | Continuing source branch | `feature/phase4-final-acceptance` |
 | Draft source review | [PR #52](https://github.com/anjo7778/Hunters-and-Gates/pull/52) |
 | Published feature head, before newest fixes | `1f9b9114d3ffc38682be0a6b2aadcd5064e204d3` |
 | Its complete tree | `ffd5e4742fa1e42e40e696a42cfc5b91045186ee` |
 | Equal-tree PR test checkout | `8a3179da4dc5c51a333881abea503f87f615e079` |
-| Preserved main baseline | `0ee7d04ae382e763f98d4ac86c9cdd319c1bb141` â€” recheck before merge |
+| Preserved main baseline | `0ee7d04ae382e763f98d4ac86c9cdd319c1bb141` — recheck before merge |
 | Addon source version | `0.6.0-alpha.1` |
 | Active pack | `0.5.0-alpha.5`, schema 2 |
 | New release and activation | Not published or activated |
@@ -211,7 +211,7 @@ The 18-vertex/17-span neighborhood preserves original grades; surface queries
 match the complete saved plan at all 7,178 bounded columns. Its original JSON
 SHA-256 is `11633710430cbd70eb42431d9a0f73b4c177908937b86398665ac44d1f941438`.
 
-## Running ferry diagnostic â€” inspect before doing more
+## Running ferry diagnostic — inspect before doing more
 
 - Branch: `diagnostic/phase4-coastal-20261202b`.
 - Head: `526235f76c6156cf0803050df36533cb706222e6`.

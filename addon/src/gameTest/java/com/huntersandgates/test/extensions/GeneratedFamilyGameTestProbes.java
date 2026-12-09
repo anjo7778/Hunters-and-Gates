@@ -5,6 +5,8 @@ public final class GeneratedFamilyGameTestProbes {
     private GeneratedFamilyGameTestProbes() {}
     public static java.util.List<FamilyGameTestProbe> create() {
         return java.util.List.of(
+                scoped("adaptation", new com.huntersandgates.families.adaptation.gametest.EvolutionNativeProbe()),
+                scoped("destruction", new com.huntersandgates.families.destruction.gametest.DestructionNativeProbe()),
                 scoped("earth", new com.huntersandgates.families.earth.gametest.EarthNativeProbe()),
                 scoped("gate_of_babylon", new com.huntersandgates.families.gate_of_babylon.gametest.TreasuryNativeProbe()),
                 scoped("sans", new com.huntersandgates.families.sans.gametest.ColossusNativeProbe())

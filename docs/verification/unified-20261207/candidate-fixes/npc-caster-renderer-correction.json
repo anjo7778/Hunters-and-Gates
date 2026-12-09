@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "status": "Reviewed committed fixture correction; exact-source full-pack client compilation passed; corrected rendered qualification pending",
+  "scope": "Native NPC caster renderer compatibility and passive observation only; not integration or release acceptance",
+  "recorded_at_utc": "2026-12-07T22:12:10.844035+00:00",
+  "failed_hosted_binding": {
+    "pull_request": 275,
+    "run_id": 47917725329,
+    "attempt": 1,
+    "job_id": 146972127938,
+    "head": "f1da3c97f5654db0fe3d074263a22a08d420732b",
+    "synthetic": "a02ad9f2d08c226729fe9a104ad409bc385e3271",
+    "tree": "e2063fb7f05b69accbfc84d0006022ccfe236a56",
+    "local_equivalent": "3981fe83919483638efc0406c1594667eaa3f97e",
+    "artifact_id": 16106493664,
+    "artifact_sha256": "513e42538f5161a01dfbe29c3dd59b08487950c3ebd55e584a006b23f54fedc3",
+    "failure": "Timed out: actual native NPC caster gesture screenshot; screen=none",
+    "missing_capture": "probe_gaster_blaster_native_hunter_cast",
+    "historical_cue_or_last_draw_retained": false
+  },
+  "detailed_failed_source_diagnosis": {
+    "path": "qualification-f1da3c/client-review/npc-gesture-diagnosis.json",
+    "sha256": "8820cf4451ae4cc91f5286040ebb3598bfecc662e9279e6286f85042842420f9"
+  },
+  "source_conclusion": "Merged native NPC locomotion supplies an actual weighted Epic Fight renderer for this exact Hunter type. Pinned Epic Fight dispatch cancels the vanilla render when that patch owns presentation. The old fixture requires native_humanoid and excludes the legitimate epicfight_native Sans draw. The failed artifact did not retain the cue or lastDraw, so the exact historical frame rejection is not reconstructed.",
+  "correction": {
+    "commit": "852e286d8b587218edfb742700628d8f7560bed6",
+    "parent": "6578e48bcdfc09ec09ecfba1a47e09319f378334",
+    "tree": "9be89dc6fb9ac86a0b80403ed23bc6865c3488c0",
+    "patch_base": "2bcff35e5129a632c69881ff2474d17e395221fb",
+    "patch_sha256": "789dd3adaa3529684e37e15175659ae9f5713869d0259bd39b82cf2600667fcb",
+    "files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeNpcCasterClientProbe.java",
+        "sha256": "89940e5aadb07a347b79a9e8ccee684107f7b566e61f319f516b8a95153ad146"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeSocietyClientProbe.java",
+        "sha256": "f1335b9d9d270983118c3b2a2c3d6e93b7032c138c2415927bdcadcee53285c3"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+        "sha256": "f96d257efe1c8bd548eede749ae96ebe4c90d35bb63ed99fad6bc14db9afa4b5"
+      }
+    ],
+    "behavior": "Wait for the original exact Hunter to be tracked and completed by its installed weighted renderer before the existing startCombat. Capture only that body\u2019s current completed Epic Fight frame with the original source, new cue generation, Flick gesture, arm displacement and other-parts predicates, plus finite hand/root/thigh matrices and observed same-generation hand movement.",
+    "lifecycle": "Frame Pre clears pending/completed markers. The first completed native frame binds the exact entity object; later lookups require the same entity ID, UUID, world and liveness. Capture completion makes the observer inert and releases body/world references. Foreign or stale worlds and replacement bodies cannot qualify.",
+    "observations": "First8/latest8 scalar rows, first active cue and first draw, one original server cue snapshot; no full logs or per-tick gameplay writes."
+  },
+  "unchanged_contract": [
+    "Production cue/renderer/AI/physics and source-owned expiry remain unchanged.",
+    "The existing single original native cast, fatigue/cooldown payment, beam damage and save/rejoin assertions remain.",
+    "Original8-tick Flick,24-tick beam charge,120-second screenshot wait and20-minute complete-client bound remain.",
+    "No cue replay, orientation/velocity/health changes, manual native tick or clock write.",
+    "No fixed root or leg pose is required while ordinary native NPC locomotion remains active."
+  ],
+  "production_source_identity": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/SansCastMotions.java",
+      "sha256": "9b0512d3a7e93ee6a45743fc4733097f1c98ff3efa067bdb7aca9145bbc8620a",
+      "identical_to_failed_source": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/SansEpicFightAnimations.java",
+      "sha256": "05eacbf27b10aca212c15def5f852058a7b928d803cd4e81ba872846a49be845",
+      "identical_to_failed_source": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java",
+      "sha256": "108952dbecfa7fb4e8503b9f379cd3f2fad4e1ec0b91fc95befdc6aabaaca306",
+      "identical_to_failed_source": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/client/SansEpicFightClient.java",
+      "sha256": "ce851773bf85fdf18a12ffbc91313b733f94958a5f35b07d43377d7aeea9fdd9",
+      "identical_to_failed_source": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/epic/NativeNpcLocomotionClient.java",
+      "sha256": "990d76dcf74159c445ba0323d10c7b6453d5147bbc729d8190ef56db92159b67",
+      "identical_to_failed_source": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/epic/NativeHumanLocomotionRenderer.java",
+      "sha256": "e8549ad9abd74aa87965bd3c03886d17ab59e5b3fbf727a3863533c2fcf1ab57",
+      "identical_to_failed_source": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/integration/epic/NativeHumanLocomotionPatch.java",
+      "sha256": "53651392ea48f1de856b65e0578fe9acd16a1a1cbe56fb95f579000098a1fd54",
+      "identical_to_failed_source": true
+    }
+  ],
+  "pinned_order_verification": {
+    "provider": "NeoForge21.1.259",
+    "source": "net/minecraft/client/Minecraft.java",
+    "facts": "Client ticks including ClientTick.Post execute before RenderFrame.Pre; then GameRenderer.render and RenderFrame.Post. Thus pre-start readiness can observe the preceding completed native frame, while gesture capture requires a new current-frame completion.",
+    "read_only_renderer_bytecode": "RenderEngine-client-gesture.javap.txt",
+    "bytecode_report_sha256": "4851aa27b7150f4720365418c64c963a0b6e854a0f6cdde18ddc580903877c33"
+  },
+  "independent_review": {
+    "reviewer": "integration_readiness",
+    "final_patch_sha256": "789dd3adaa3529684e37e15175659ae9f5713869d0259bd39b82cf2600667fcb",
+    "result": "No remaining source blocker; exact current renderer ownership, finite matrices, event ordering, stale-scope rejection and unchanged original gameplay predicates reviewed."
+  },
+  "validation": {
+    "compilation": {
+      "receipt_path": "npc-gesture-corrections-reviewed-execution.json",
+      "receipt_sha256": "5d27523d6c08393a77c56c234bca2befff5b03f77b15b3fe24799566351269dd",
+      "log_path": "npc-gesture-corrections-reviewed.log",
+      "log_sha256": "22f399fcceeaf6ed3459c508dbd578fee2830fab1ceb290da47379fca4faaf2c",
+      "log_bytes": 2838,
+      "source": "852e286d8b587218edfb742700628d8f7560bed6",
+      "tree": "9be89dc6fb9ac86a0b80403ed23bc6865c3488c0",
+      "started_at": "2026-12-07T22:11:01.928472+00:00",
+      "finished_at": "2026-12-07T22:11:24.045999+00:00",
+      "exit_code": 0,
+      "source_clean_after": true,
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "--no-build-cache",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/rail-client-compile-no-incremental.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PfullPackRuntime=true",
+        ":compileClientTestJava"
+      ],
+      "forced_nonincremental": true,
+      "build_cache": false,
+      "gradle_heap_mib": 512,
+      "javac_version": "javac 21.0.13.1",
+      "init_sha256": "10051b5b533f9af592335b9b7bb2708a251bc34674ac875451724b560e3d1985",
+      "scope": "Original full-pack client-profile compilation only; no native NPC gesture or hosted acceptance"
+    },
+    "corrected_rendered_client": "Not run or claimed by this review",
+    "full_same_attempt_integration": "Pending new candidate; no partial f1 result reused",
+    "native_processes_started_by_reviewer": 0
+  }
+}

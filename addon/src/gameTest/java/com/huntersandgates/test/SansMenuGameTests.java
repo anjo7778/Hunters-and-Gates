@@ -106,7 +106,7 @@ public final class SansMenuGameTests {
                     &&net.solocraft.api.vessel.VesselRegistry.of(f.player).equals(nativeJob)&&NativeHunterAccess.rank(f.player).equals(rank)
                     &&!SansQualification.newTranscendent(f.player),"Repeated preview, snapshot, and codec work changes no native resources, cooldowns, session, skills, job, rank, or qualification");
             h.assertTrue(snapshot.owner().equals(f.player.getUUID())&&snapshot.world().equals(h.getLevel().dimension().location())
-                    &&snapshot.abilities().size()==69,"The actual readout identifies its owner and all canonical Sans roots");
+                    &&snapshot.abilities().size()==71,"The actual readout identifies its owner and all 69 preserved Sans roots plus the two Monarch Judgment techniques");
             int titan=SansBlasterProfiles.weightedPrice(HunterMana.cost(f.player,PowerAbilities.byId("gaster_blaster").cost()),2.75);
             h.assertTrue(row(snapshot,"gaster_blaster").mana()==titan&&row(snapshot,"gaster_blaster").cooldown()>0,
                     "The Titan price and existing native recovery are displayed without restarting the clock");

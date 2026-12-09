@@ -14,7 +14,10 @@
     "ArsenalEngineObservationMixin",
     "ArsenalArmamentObservationMixin",
     "TreasuryRainObservationMixin",
-    "NpcNativeAbilitySpawnObservationMixin"
+    "JudgmentDamageObservationMixin",
+    "NpcNativeAbilitySpawnObservationMixin",
+    "NativeWeaponFundsMarketObservationMixin",
+    "NativeEncounterRollbackSpawnObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

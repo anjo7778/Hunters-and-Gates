@@ -69,8 +69,8 @@
         "status": "design_pending_implementation_and_gameplay_verification"
       }
     ],
-    "weaknesses_and_limits": "Heat breaks layers, stationary braced targets resist sliding, and frozen control has escape windows; the field cannot grief terrain or freeze entire chunks.",
-    "npc_strategy": "Use containment on an isolated threat, keep friendly footing stable, and shatter a safe route when its squad retreats.",
+    "weaknesses_and_limits": "Heat breaks layers, stationary braced targets resist sliding, and frozen control has escape windows; the field cannot grief terrain or freeze entire chunks. Implemented Monarch constructions are native-health temporary entities: a 32-health guardian or three 16-health bastion pillars. Pillars intercept only hostile attacks crossing their real hitboxes, at most 75 percent and eight health per hit. Fire disables their special work and deals doubled native fire damage; invalid owners, source expiry, obstructed geometry and finite leashes retire them. No saved learned record grants permanent bodies.",
+    "npc_strategy": "Use containment on an isolated threat, keep friendly footing stable, and shatter a safe route when its squad retreats. An authenticated Frost Monarch earns guardian deployment from real Winter Sovereignty combat, then bastion deployment from real guardian hits. Both deepen the existing paid form/domain without adding technique IDs; native target eligibility and paid lease ownership remain authoritative.",
     "optional_artifact": "Winter Heart",
     "id": "ice",
     "name": "Ice",
@@ -78,7 +78,9 @@
     "registered_ids": [
       "ice_1",
       "ice_2",
-      "ice_authority"
+      "ice_authority",
+      "monarch_frost_domain",
+      "monarch_frost_manifestation"
     ],
     "authority_eligible": false,
     "fusion_paths": [
@@ -88,6 +90,6 @@
       "legacy_id": "ice_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks. Frost guardians and pillars reuse the native packed-ice/blue-ice block atlas through the existing entity renderer path, with real attackable collision bounds and no imported art or animation pipeline."
   }
 }

@@ -56,6 +56,9 @@ public final class PowerPolicyServer {
             if (selected == null || !selected.enabled() || !selected.playerUse()) {
                 throw new IllegalArgumentException("Starting family must have an implemented player kit");
             }
+            if (!result.monarchs().permitsNewFamily(selected.id())) {
+                throw new IllegalArgumentException("That starting family is retired from new acquisition in Monarch mode. Choose a roster power or Random.");
+            }
         }
         return result;
     }
@@ -106,7 +109,7 @@ public final class PowerPolicyServer {
             data.policy().families().forEach((id, rule) -> {
                 if (!PowerCatalog.get().families().containsKey(id)) families.putIfAbsent(id, rule);
             });
-            candidate = new PowerPolicy(families, candidate.playerPools(), candidate.npcPools(), candidate.npcMastery(), candidate.playerStart());
+            candidate = new PowerPolicy(families, candidate.playerPools(), candidate.npcPools(), candidate.npcMastery(), candidate.playerStart(), candidate.monarchs());
             if (!candidate.equals(data.policy())) {
                 data.changePolicy(candidate);
                 changed = true;

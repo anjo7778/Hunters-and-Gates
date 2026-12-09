@@ -1,13 +1,18 @@
 package com.huntersandgates.monster;
 
+import com.huntersandgates.monster.intelligence.group.ColonyIntelligence;
+import com.huntersandgates.monster.intelligence.model.IntelligenceSettings;
+import com.huntersandgates.monster.intelligence.model.CognitionTraits;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /** Persistent first-party monster ecology. Native adapters retain entity, gate, reward and chunk ownership. */
 public final class MonsterSocietyState {
-    public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 4_000_000;
-    private static final int SCHEMA = 10, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    // The jointly saturated knowledge and objective ledgers exceed the former 4 MB envelope.
+    // Retain every bounded record while keeping a finite decoder and checkpoint ceiling.
+    public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 8_000_000;
+    private static final int SCHEMA = 12, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -110,12 +115,119 @@ public final class MonsterSocietyState {
     private final MonsterCampaigns campaigns = new MonsterCampaigns();
     private final EliteObjectives objectives = new EliteObjectives();
     private MonsterDisasters disasters = new MonsterDisasters();
+    private final ColonyIntelligence intelligence = new ColonyIntelligence();
+    private IntelligenceSettings intelligenceSettings = IntelligenceSettings.defaults();
+    private boolean intelligenceEnabled = true;
+    private Optional<ColonyIntelligence.Clock> intelligenceClock = Optional.empty();
 
     public MonsterSocietyState(long seed, long completedDay) {
         if (completedDay < 0) throw new IllegalArgumentException("Negative world day");
         this.seed = seed; this.completedDay = completedDay;
     }
     public long seed() { return seed; }
+    public ColonyIntelligence intelligence() { return intelligence; }
+    /** Settings come from the existing world's runtime configuration, not from rank or population. */
+    public void configureIntelligence(IntelligenceSettings settings) { configureIntelligence(settings,intelligenceEnabled); }
+    /** Disabling the extension preserves all knowledge and native ecology ownership. */
+    public void configureIntelligence(IntelligenceSettings settings,boolean enabled) {
+        intelligenceSettings=Objects.requireNonNull(settings);intelligenceEnabled=enabled;
+    }
+    /** Supplied by the existing clock owner; absence must never synthesize an ecology day. */
+    public void configureIntelligenceClock(Optional<ColonyIntelligence.Clock> sample) {
+        intelligenceClock=Objects.requireNonNull(sample);
+    }
+    private Optional<ColonyIntelligence.Clock> intelligenceClock(long day) {
+        return intelligenceClock.filter(c->day>=0&&day<=c.ecologyDay())
+                .map(c->new ColonyIntelligence.Clock(c.elapsedTick(),day));
+    }
+    long intelligenceElapsedTick(long day) { return intelligenceClock(day).map(ColonyIntelligence.Clock::elapsedTick).orElse(-1L); }
+    public List<ColonyIntelligence.Knowledge> groupKnowledge(Region home,long currentTick) {
+        Colony c=colonies.get(home); return c==null?List.of():intelligence.knowledge(c.id,currentTick,intelligenceSettings);
+    }
+    public boolean preparingDefense(Region home,long day) {
+        Colony c=colonies.get(home);
+        return intelligenceEnabled&&c!=null&&!c.extinct()&&canLearnStrategy(c)
+                &&intelligenceClock(day).filter(clock->intelligence.preparingDefense(c.id,clock.elapsedTick(),intelligenceSettings)).isPresent();
+    }
+    boolean cautiousExpedition(Region home,Region target,long day) {
+        Colony a=colonies.get(home),b=colonies.get(target);
+        return intelligenceEnabled&&a!=null&&b!=null&&canLearnStrategy(a)
+                &&intelligenceClock(day).filter(clock->intelligence.cautiousAbout(a.id,b.id,clock.elapsedTick(),intelligenceSettings)).isPresent();
+    }
+    private static boolean canLearnStrategy(Colony colony) {
+        var traits=CognitionTraits.forSpecies(colony.species.name(),colony.id,false);
+        return traits.intelligence()>=35&&traits.cooperation()>=20&&traits.selfPreservation()>=25;
+    }
+    /** Only the current conserved representative may report its own directly witnessed combat facts.
+     * The native caller must additionally verify a local communication channel or a surviving return/debrief;
+     * possessing a lease alone is not a telepathic channel to the colony. */
+    public boolean reportPresenceKnowledge(Region home,UUID leaseId,UUID individualId,
+            ColonyIntelligence.Report report,long currentTick) {
+        Colony c=colonies.get(home);
+        if (!intelligenceEnabled||c==null||c.extinct()||report==null||currentTick<0
+                ||intelligenceClock.filter(clock->clock.elapsedTick()==currentTick&&clock.ecologyDay()==c.lastDay).isEmpty()
+                ||report.observedTick()>currentTick
+                ||!report.sourceId().equals(individualId)
+                ||presence(home).filter(p->p.id().equals(leaseId)).isEmpty()
+                ||presenceVitals(home).filter(v->v.individualId().equals(individualId)).isEmpty()) return false;
+        return intelligence.record(c.id,report,individualId,ColonyIntelligence.Origin.LIVE_WITNESS,intelligenceClock.orElseThrow(),intelligenceSettings);
+    }
+    private void recordBorderKnowledge(Colony own,Colony rival,long day,int lost) {
+        var clock=intelligenceClock(day).orElse(null);if (!intelligenceEnabled||clock==null) return;
+        UUID event=UUID.nameUUIDFromBytes(("hg-border-knowledge-1:"+own.id+":"+rival.id+":"+day).getBytes(StandardCharsets.UTF_8));
+        intelligence.record(own.id,new ColonyIntelligence.Report(event,own.id,rival.id,"encounter:border",
+                clock.elapsedTick(),85,lost>0),own.id,ColonyIntelligence.Origin.BORDER_CONTACT,clock,intelligenceSettings);
+    }
+    /** The native adapter calls this only while the exact living escapee is being handed to its recorded colony. */
+    public boolean reportEscapeKnowledge(UUID incident,UUID creature,Region home,ColonyIntelligence.Report report,long currentTick){
+        Colony colony=colonies.get(home);
+        if(!intelligenceEnabled||colony==null||colony.extinct()||report==null||currentTick<0
+                ||intelligenceClock.filter(clock->clock.elapsedTick()==currentTick&&clock.ecologyDay()==colony.lastDay()).isEmpty()
+                ||report.observedTick()>currentTick||!creature.equals(report.sourceId())
+                ||disasters.incidentFor(home).filter(i->i.id().equals(incident)).isEmpty())return false;
+        var member=disasters.incident(incident).stream().flatMap(i->i.members().stream())
+                .filter(m->m.id().equals(creature)&&m.status()==MonsterDisasters.MemberStatus.TRANSFERRED
+                        &&home.equals(m.home())&&m.species()==colony.species()).findFirst();
+        if(member.isEmpty())return false;
+        return intelligence.record(colony.id(),report,creature,ColonyIntelligence.Origin.ESCAPE_DEBRIEF,intelligenceClock.orElseThrow(),intelligenceSettings);
+    }
+    /** A survivor physically/abstractly returning home delivers its actual mission observation once. */
+    void debriefExpedition(Region home,MonsterExpeditions.Mission mission,long day) {
+        Colony own=colonies.get(home),rival=colonies.get(mission.target());
+        var clock=intelligenceClock(day).orElse(null);
+        if (!intelligenceEnabled||clock==null||own==null||own.extinct()||own.lastDay!=day||rival==null||mission.active()
+                ||mission.status()==MonsterExpeditions.Status.DISPERSED
+                ||mission.observation()!=MonsterExpeditions.Observation.RIVAL
+                ||mission.observedDay()<0||mission.observedDay()>day) return;
+        boolean raid=mission.kind()==MonsterExpeditions.Kind.RAID;
+        // Abstract mission provenance retains observedDay in its own ecology domain.
+        // This report is observed at the actual returning/debrief operation; never invent
+        // a historical native tick by multiplying that ecology date by 24,000.
+        var report=new ColonyIntelligence.Report(mission.id(),mission.id(),rival.id,
+                raid?"encounter:raid":"encounter:scout",clock.elapsedTick(),
+                raid?90:70,raid&&mission.attackerLosses()>0);
+        intelligence.record(own.id,report,mission.id(),raid?ColonyIntelligence.Origin.RAID_DEBRIEF:
+                ColonyIntelligence.Origin.SCOUT_DEBRIEF,clock,intelligenceSettings);
+    }
+    /** Called only during an actual local allied border meeting. */
+    void shareGroupKnowledge(Colony first,Colony second,long day) {
+        var clock=intelligenceClock(day).orElse(null);
+        if (!intelligenceEnabled||clock==null||first.extinct()||second.extinct()||first.lastDay!=day||second.lastDay!=day) return;
+        UUID a=controller(first.region),b=controller(second.region);
+        boolean compatible=a.equals(b)||relation(a,b).filter(r->r.stance()==MonsterDiplomacy.Stance.COOPERATIVE).isPresent();
+        if (!compatible) return;
+        intelligence.share(first.id,second.id,clock,intelligenceSettings);
+        intelligence.share(second.id,first.id,clock,intelligenceSettings);
+    }
+    /** Reinforcements stay at their destination; they cannot telepathically send its reports home. */
+    void deliverReinforcementKnowledge(Region origin,Region destination,long day,long departed,long departedTick) {
+        Colony first=colonies.get(origin),second=colonies.get(destination);
+        var clock=intelligenceClock(day).orElse(null);
+        if (!intelligenceEnabled||clock==null||departedTick<0||departedTick>clock.elapsedTick()
+                ||first==null||second==null||first.extinct()||second.extinct()||first.lastDay!=day||second.lastDay!=day
+                ||!controller(origin).equals(controller(destination))) return;
+        intelligence.share(first.id,second.id,clock,departed,departedTick,intelligenceSettings);
+    }
     public MonsterDisasters disasters() { return disasters; }
     public MonsterCampaigns campaigns() { return campaigns; }
     public EliteObjectives objectives() { return objectives; }
@@ -248,7 +360,7 @@ public final class MonsterSocietyState {
         };
         int scouts = ordinary / scoutDivisor;
         int remaining = ordinary - scouts;
-        int defensivePercent = strategies.get(region).alert >= 35 ? 75 : switch (c.species) {
+        int defensivePercent = strategies.get(region).alert >= 35 || preparingDefense(region,c.lastDay) ? 75 : switch (c.species) {
             case INSECTOID, UNDEAD, FUNGAL -> 65; case GOBLIN -> 50;
             case ORC, DRAGON, DEMON, BEAST -> 35;
         };
@@ -440,6 +552,7 @@ public final class MonsterSocietyState {
             Strategy a = strategies.get(region), b = strategies.get(otherRegion);
             if (a.faction.equals(b.faction)) {
                 shareSupplies(current, other);
+                shareGroupKnowledge(current,other,day);
                 continue;
             }
             boolean scarcity = current.stock < current.population() * 2 || other.stock < other.population() * 2;
@@ -467,6 +580,7 @@ public final class MonsterSocietyState {
             }
             strategies.put(region, a.contact(b.faction, day, lossA));
             strategies.put(otherRegion, b.contact(a.faction, day, lossB));
+            if (clash) { recordBorderKnowledge(current,other,day,lossA);recordBorderKnowledge(other,current,day,lossB); }
         }
     }
     /** One weekly contact can transfer surplus, never create it; no transfer from a starving ally. */
@@ -497,7 +611,7 @@ public final class MonsterSocietyState {
     /** Transfers existing adults and supplies, rather than generating a free army. No physical structures are created. */
     private void expand(Colony c, long day) {
         if (occupied(c.region) || campaigns.ruined(c.region) || !c.species.colonizes || c.stage() < 2 || day % 7 != 0 || c.workers < 24 || c.guards < 4
-                || strategies.get(c.region).alert >= 50
+                || strategies.get(c.region).alert >= 50 || preparingDefense(c.region,day)
                 || c.stock < c.population() * 2 + 18 || colonies.size() >= MAX_COLONIES) return;
         int[][] offsets = {{1,0},{0,1},{-1,0},{0,-1}};
         int start = Math.floorMod(Long.hashCode(seed ^ c.id.getLeastSignificantBits() ^ day), 4);
@@ -554,6 +668,7 @@ public final class MonsterSocietyState {
                 presences.write(out);
                 campaigns.write(out);
                 disasters.write(out);
+                intelligence.write(out);
                 objectives.write(out);
             }
             byte[] result = bytes.toByteArray();
@@ -564,6 +679,28 @@ public final class MonsterSocietyState {
     public static MonsterSocietyState decode(byte[] bytes) {
         Objects.requireNonNull(bytes);
         if (bytes.length > MAX_BYTES) throw new IllegalArgumentException("Ecology checkpoint too large");
+        // The accepted ecology and the isolated intelligence candidate each used schema 10
+        // for different append-only ledgers. Decode both complete bounded formats in fresh
+        // owners; do not erase one ledger or reinterpret an ambiguous nonempty checkpoint.
+        if (bytes.length >= Integer.BYTES && java.nio.ByteBuffer.wrap(bytes).getInt() == 10) {
+            MonsterSocietyState objectives = null, intelligence = null;
+            IllegalArgumentException originalFailure = null;
+            try { objectives = decode(bytes, false); }
+            catch (IllegalArgumentException malformed) { originalFailure = malformed; }
+            try { intelligence = decode(bytes, true); }
+            catch (IllegalArgumentException malformed) {
+                if (originalFailure != null) originalFailure.addSuppressed(malformed);
+            }
+            if (objectives != null && intelligence != null
+                    && !Arrays.equals(objectives.encode(), intelligence.encode()))
+                throw new IllegalArgumentException("Ambiguous legacy ecology checkpoint");
+            if (objectives != null) return objectives;
+            if (intelligence != null) return intelligence;
+            throw originalFailure;
+        }
+        return decode(bytes, false);
+    }
+    private static MonsterSocietyState decode(byte[] bytes, boolean legacyIntelligence) {
         try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(bytes))) {
             int schema = in.readInt();
             if (schema < 1 || schema > SCHEMA) throw new IllegalArgumentException("Unknown ecology schema");
@@ -635,7 +772,12 @@ public final class MonsterSocietyState {
                 state.campaigns.read(in,state);
                 state.disasters = MonsterDisasters.read(in,state);
             }
-            if(schema>=10)state.objectives.read(in,state);
+            if (schema >= 11 || schema == 10 && legacyIntelligence) {
+                Map<UUID,Long> colonyDays=new HashMap<>();
+                for (Colony c:state.colonies.values()) colonyDays.put(c.id,c.lastDay);
+                state.intelligence.read(in,colonyDays,schema<12);
+            }
+            if (schema >= 11 || schema == 10 && !legacyIntelligence) state.objectives.read(in,state);
             for (Colony c : state.colonies.values()) {
                 Elite elite = state.elites.get(c.region);
                 if (elite != null && elite.alive() && c.guards == 0 && !state.campaigns.departedElite(c.region) && !state.projectedElite(c.region))

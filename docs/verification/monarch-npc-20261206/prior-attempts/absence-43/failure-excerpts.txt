@@ -1,0 +1,86 @@
+5137: [18:01:31] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ]
+5138: [18:01:31] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE remotecuescarryactualpaidgeometrytonativeaudienceandexpire
+5139: net.minecraft.gametest.framework.GameTestAssertException: The still-live native paid source has a fresh warning older than four ticks
+5140: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:896) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}
+5141: 	at TRANSFORMER/huntersgates_test@0.6.0-alpha.4/com.huntersandgates.test.SansRemoteCueGameTests.lambda$remoteCuesCarryActualPaidGeometryToNativeAudienceAndExpire$4(SansRemoteCueGameTests.java:63) ~[%23129!/:?] {re:classloading}
+5142: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}
+5143: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}
+5144: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:39) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+5145: 	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?] {}
+5146: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:39) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+5147: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+5148: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+5149: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+5150: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+5151: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+5152: 	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+5153: [18:01:31] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'elemental_lightning_journey:0' (1 tests)...
+5154: [18:01:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ]
+5155: [18:01:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ]
+5156: [18:01:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ]
+5157: [18:01:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ]
+5158: [18:01:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ]
+5159: [18:01:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ]
+
+14704: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ProcessorMailbox.run(ProcessorMailbox.java:90) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+14705: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+14706: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+14707: 	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+14708: [18:02:59] [IOWorker-chunk/ERROR] [minecraft/MinecraftServer]: Failed to save chunk 536371,69987
+14709: java.util.concurrent.CompletionException: java.io.IOException: No space left on device
+14710: 	at java.base/java.util.concurrent.CompletableFuture.encodeRelay(CompletableFuture.java:368) ~[?:?] {}
+14711: 	at java.base/java.util.concurrent.CompletableFuture.completeRelay(CompletableFuture.java:377) ~[?:?] {}
+14712: 	at java.base/java.util.concurrent.CompletableFuture$UniRelay.tryFire(CompletableFuture.java:1097) ~[?:?] {}
+14713: 	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+14714: 	at java.base/java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2194) ~[?:?] {}
+14715: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.IOWorker.runStore(IOWorker.java:223) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+14716: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.IOWorker.storePendingChunk(IOWorker.java:208) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+14717: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.StrictQueue$IntRunnable.run(StrictQueue.java:77) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+14718: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.lambda$wrapThreadWithTaskName$5(Util.java:286) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+14719: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ProcessorMailbox.pollTask(ProcessorMailbox.java:81) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+14720: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ProcessorMailbox.pollUntil(ProcessorMailbox.java:129) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+14721: 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ProcessorMailbox.run(ProcessorMailbox.java:90) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+14722: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+14723: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+14724: 	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+
+14838: 
+14839: 
+14840: 
+14841: 
+14842: 
+14843: 
+14844: 
+14845: 
+14846: 
+14847: > Task :runGameTestServer FAILED
+14848: 
+14849: FAILURE: Build completed with 2 failures.
+14850: 
+14851: 1: Task failed with an exception.
+14852: -----------
+14853: * What went wrong:
+14854: Execution failed for task ':runGameTestServer'.
+14855: > Process 'command '/workspace/scratch/91228df107c9/monarch-build-cache/jdk/jdk-21.0.13.1+2/bin/java'' finished with non-zero exit value 1
+14856: 
+14857: * Try:
+14858: > Run with --stacktrace option to get the stack trace.
+14859: > Run with --info or --debug option to get more log output.
+14860: > Run with --scan to generate a Build Scan (powered by Develocity).
+14861: > Get more help at https://help.gradle.org.
+14862: ==============================================================================
+14863: 
+14864: 2: Task failed with an exception.
+14865: -----------
+14866: * What went wrong:
+14867: java.io.IOException: No space left on device
+14868: 
+14869: * Try:
+14870: > Run with --stacktrace option to get the stack trace.
+14871: > Run with --info or --debug option to get more log output.
+14872: > Run with --scan to generate a Build Scan (powered by Develocity).
+14873: > Get more help at https://help.gradle.org.
+14874: ==============================================================================
+14875: 
+14876: BUILD FAILED in 2m 46s
+14877: 19 actionable tasks: 7 executed, 12 up-to-date

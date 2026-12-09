@@ -1,0 +1,761 @@
+{
+  "schema": 1,
+  "status": "candidate_only_full_acceptance_pending",
+  "scope": "Post-47ecd failure evidence and scoped local follow-up; not a release, installation, activation, or complete acceptance receipt.",
+  "hosted_attempt": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "run_id": 47875040641,
+    "attempt": 1,
+    "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641",
+    "head": "47ecd36584d8050c6ed3abec515ae9bc24488fe0",
+    "executed_synthetic_merge": "82635f3c27292d53c5e4cbd82adb06e94545fde1",
+    "base": "83018d47e24310c6add022f7ed8db5d2216584bb",
+    "required_leaves": 35,
+    "required_groups": 12,
+    "required_critical_steps": 141,
+    "completed_execution_leaves": 35,
+    "successful_execution_leaves": 28,
+    "failed_execution_leaves": 7,
+    "acceptance_collector": {
+      "job_id": 146891367549,
+      "status": "queued_at_inventory_read",
+      "accepted": false
+    },
+    "publish_prerelease": "skipped",
+    "inventory_source": "Authenticated GitHub run jobs and artifact metadata, independently fetched for this record."
+  },
+  "candidate": {
+    "local_commit": "d895be04420f221dc218e043f4827d7bb164aa0a",
+    "local_tree": "4bcfb55a781637dc73f9a72b9eedcedfb26a55d0",
+    "accepted_main_parent": "2c716afdf7c887dd8d38ea3ef60827b4fd94d7eb",
+    "remote_continuation": {
+      "branch": "integration/system-stability-unified-clientfix-20261207",
+      "head": "d524b0aeb4f622f86c71fa8b4aa9c2ca26bf5cbe",
+      "tree": "4bcfb55a781637dc73f9a72b9eedcedfb26a55d0",
+      "local_equivalent": "d895be04420f221dc218e043f4827d7bb164aa0a",
+      "new_commits_uploaded": 10,
+      "previous_prefix": {
+        "head": "7c42c5301bf50c1d4e83152d000d32485c9fbc3c",
+        "tree": "3b5012c8311fbadae95c7790af49e53e2d928cac",
+        "local_equivalent": "5e2b57aefbdb44b6ea69e5f3683c2abdeb7faec6",
+        "new_commits_uploaded": 8
+      },
+      "new_mappings": [
+        {
+          "local": "9a36182ddb542b32f0646f6df43cbd695603b9eb",
+          "remote": "a3a316b549e3b1df7fd1d917d31bba1d298a0c09",
+          "tree": "069ae7bd565ab7534c492369dc1e3dd7c78c3a5c",
+          "remote_parents": [
+            "7c42c5301bf50c1d4e83152d000d32485c9fbc3c"
+          ]
+        },
+        {
+          "local": "d895be04420f221dc218e043f4827d7bb164aa0a",
+          "remote": "d524b0aeb4f622f86c71fa8b4aa9c2ca26bf5cbe",
+          "tree": "4bcfb55a781637dc73f9a72b9eedcedfb26a55d0",
+          "remote_parents": [
+            "a3a316b549e3b1df7fd1d917d31bba1d298a0c09"
+          ]
+        }
+      ],
+      "receipt": "alpha5-clientfix-d895-push-receipt.json",
+      "receipt_sha256": "8570582560564321b3c2da688e72820bdaa8a3648d002650c9ab219d3928ca38",
+      "verified_at_utc": "2026-12-07T18:55:24.240412+00:00",
+      "expected_previous_head": "7c42c5301bf50c1d4e83152d000d32485c9fbc3c",
+      "force": false,
+      "post_update_api_verified": true,
+      "status": "Source backup only; no PR/main/release/activation change and no complete hosted acceptance."
+    }
+  },
+  "release_state": {
+    "live_managed_pack": "alpha.4",
+    "live_main": "2c716afdf7c887dd8d38ea3ef60827b4fd94d7eb",
+    "alpha5_published": false,
+    "alpha5_active": false,
+    "optional_city_pilot_active": false
+  },
+  "failed_leaves": [
+    {
+      "job_id": 146824349773,
+      "name": "build-and-test",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641/job/146824349773",
+      "conclusion": "failure",
+      "completed_at": "2026-12-07T17:39:23Z",
+      "artifact": {
+        "id": 16087536789,
+        "name": "huntersgates-test-results-82635f3c27292d53c5e4cbd82adb06e94545fde1",
+        "created_at": "2026-12-07T17:39:17Z",
+        "bytes": 697486,
+        "sha256": "64092640407786e460504dee9cbfef01a35c62c01f9393510eef12963d08b854",
+        "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16087536789",
+        "complete_zip_verified": true
+      },
+      "reports": [
+        {
+          "member": "result.json / unit_tests",
+          "type": "unit_junit",
+          "cases": 1469,
+          "failures": 0,
+          "skipped": 0
+        },
+        {
+          "member": "gametest-world/gametest-results.xml",
+          "type": "native_junit",
+          "cases": 1160,
+          "failures": 1,
+          "failed_cases": [
+            "monsterintelligencedodgespaidbeamthroughordinarynavigation"
+          ],
+          "finding": "The original pre-cast engagement prerequisite never became ready before the target closed to 5.8095746 blocks; no paid cast or dodge outcome was reached."
+        },
+        {
+          "member": "npc-aegis-acquisition/native.xml",
+          "type": "native_junit",
+          "cases": 1,
+          "failures": 1,
+          "failed_cases": [
+            "huntersgates:npc_aegis_native_acquisition"
+          ],
+          "finding": "Original 10000-combat-tick bound ended at stage 4; diagnostics retained a native boss/body overlap blocking the downward-only recovery path. No movement correction is claimed."
+        }
+      ],
+      "failed_steps": [
+        "Test native System integration in a disposable game world",
+        "Require exactly one genuine God acquisition and original saved receipts",
+        "Acquire the NPC-first Aegis through its separate always-fresh native world",
+        "Require exactly one genuine NPC acquisition and original custody receipts",
+        "Require complete original-world NPC ground-route evidence",
+        "Require complete original-world NPC entrant detour diagnostics",
+        "Require actual native charged entrant cadence"
+      ]
+    },
+    {
+      "job_id": 146824351287,
+      "name": "client-smoke / rendered-client",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641/job/146824351287",
+      "conclusion": "failure",
+      "completed_at": "2026-12-07T17:32:14Z",
+      "artifact": {
+        "id": 16086258882,
+        "name": "huntersgates-rendered-client-82635f3c27292d53c5e4cbd82adb06e94545fde1",
+        "created_at": "2026-12-07T17:32:10Z",
+        "bytes": 100721372,
+        "sha256": "80485d3aa777c01239e1dd5631c36b388f88af8d1c4ef722f3f793764562f692",
+        "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16086258882",
+        "complete_zip_verified": true
+      },
+      "reports": [
+        {
+          "member": "result.json",
+          "type": "rendered_fixture",
+          "status": "failed",
+          "native_junit_cases": null,
+          "completed_check_labels": 4443,
+          "frame_records": 491,
+          "current_step": "family prerequisite frame saved family_monarch_iron_rebuke",
+          "finding": "The same-source future counter capture was armed before the base family prerequisite; all 3558 considered frames were refused as FAMILY_CONDITION while 257 source draw frames existed. The prerequisite and counter outcome formed a deterministic wait cycle.",
+          "result_json_sha256": "ff003eefa58687df07653431ebd0d6a3498491388876cb4d5383c82f38d3ce76"
+        }
+      ],
+      "failed_steps": [
+        "Require current successful client evidence"
+      ]
+    },
+    {
+      "job_id": 146824351306,
+      "name": "modern-smoke / rendered-journeys",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641/job/146824351306",
+      "conclusion": "failure",
+      "completed_at": "2026-12-07T18:43:16Z",
+      "artifact": {
+        "id": 16093206570,
+        "name": "huntersgates-modern-journeys-82635f3c27292d53c5e4cbd82adb06e94545fde1",
+        "created_at": "2026-12-07T18:43:12Z",
+        "bytes": 14774791,
+        "sha256": "c5a65fa1c68ca3e5b8c96460dcec0b89d5df94cadfd2fe49a514b21403c91060",
+        "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16093206570",
+        "complete_zip_verified": true
+      },
+      "reports": [
+        {
+          "member": "result.json",
+          "type": "rendered_journey",
+          "status": "failed",
+          "native_junit_cases": null,
+          "completed_check_labels": 1025,
+          "frame_records": 49,
+          "current_step": "private_charter leg 1 native movement checkpoint 1024m",
+          "finding": "The unchanged 4,500,000 ms total watchdog fired at 4,500,009 ms. The current 1024 m checkpoint was 3,057 ms old. Passenger flight had completed; charter was recorded through 768 m, with no charter completion or save/reopen result.",
+          "result_json_sha256": "c2f81d79d463c7fd5a901b2ec8b2109ed82ffc40043bec59600261a0e74322f5"
+        }
+      ],
+      "failed_steps": [
+        "Exercise actual modern creation, paid journeys and same-world save/reopen"
+      ]
+    },
+    {
+      "job_id": 146824351307,
+      "name": "modern-smoke / native-modern",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641/job/146824351307",
+      "conclusion": "failure",
+      "completed_at": "2026-12-07T18:09:40Z",
+      "artifact": {
+        "id": 16089048468,
+        "name": "huntersgates-modern-native-82635f3c27292d53c5e4cbd82adb06e94545fde1",
+        "created_at": "2026-12-07T18:09:36Z",
+        "bytes": 62260,
+        "sha256": "51d606be62eea7c877d4d7ddd7309e9a81197afdf40276fec58602c5ebcf99e2",
+        "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16089048468",
+        "complete_zip_verified": true
+      },
+      "reports": [
+        {
+          "member": "full-native.xml",
+          "type": "native_junit",
+          "cases": 1278,
+          "failures": 1,
+          "failed_cases": [
+            "recordedroaddamagesurvivesownerreloadandonlyfundedphysicalrepairreleasesitssource"
+          ],
+          "finding": "The native safety predicate retained one nearby Hunter. The road stayed DAMAGED, no paid restoration existed, and the original wallet stayed 10000. Repair correctly refused before charging; actor origin is unknown."
+        }
+      ],
+      "failed_steps": [
+        "Test physical roads, native engines, aircraft, ownership and civilian integration",
+        "Require complete fresh native reports for both transport profiles"
+      ]
+    },
+    {
+      "job_id": 146824353200,
+      "name": "native-city-smoke / native-regressions (absent)",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641/job/146824353200",
+      "conclusion": "failure",
+      "completed_at": "2026-12-07T17:46:33Z",
+      "artifact": {
+        "id": 16088152049,
+        "name": "city-provider-native-absent-82635f3c27292d53c5e4cbd82adb06e94545fde1",
+        "created_at": "2026-12-07T17:46:31Z",
+        "bytes": 776265,
+        "sha256": "aacd0a12a4b2984406f96876b84c8744c9eb8ba2116d2dcdb75b8b0cd44d390d",
+        "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16088152049",
+        "complete_zip_verified": true
+      },
+      "reports": [
+        {
+          "member": "gametest-without-society/gametest-results.xml",
+          "type": "native_junit",
+          "cases": 744,
+          "failures": 1,
+          "failed_cases": [
+            "unpaiddirectexecutioncannotearnironcertificates"
+          ],
+          "finding": "The original unpaid negative case failed its native melee-opportunity prerequisite. No payment/certificate rule change is justified by this archive."
+        }
+      ],
+      "failed_steps": [
+        "Run JVM and real native regressions with replacement generators loaded"
+      ]
+    },
+    {
+      "job_id": 146824353215,
+      "name": "native-city-smoke / native-regressions (present)",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641/job/146824353215",
+      "conclusion": "failure",
+      "completed_at": "2026-12-07T17:42:31Z",
+      "artifact": {
+        "id": 16087376974,
+        "name": "city-provider-native-present-82635f3c27292d53c5e4cbd82adb06e94545fde1",
+        "created_at": "2026-12-07T17:42:29Z",
+        "bytes": 1096293,
+        "sha256": "bfd39084e07fe6e5594b4076ab905b59dfd49001c32bba3a74346eee187d48af",
+        "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16087376974",
+        "complete_zip_verified": true
+      },
+      "reports": [
+        {
+          "member": "gametest-world/gametest-results.xml",
+          "type": "native_junit",
+          "cases": 1244,
+          "failures": 1,
+          "failed_cases": [
+            "hunterknowledgeactualharmchangesnativewithdrawalintent"
+          ],
+          "finding": "Two actual harmful observations existed, but withdraw=false and native intent changed STRAFE to FLANK. The old archive did not retain actual dossier traits; the native periodic initializer is a demonstrated fixture hazard, not a retrospectively proven cause for this specific attempt."
+        }
+      ],
+      "failed_steps": [
+        "Run JVM and real native regressions with replacement generators loaded"
+      ]
+    },
+    {
+      "job_id": 146824353586,
+      "name": "currency-economy / legacy-wallet-with-bank",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47875040641/job/146824353586",
+      "conclusion": "failure",
+      "completed_at": "2026-12-07T18:11:50Z",
+      "artifact": {
+        "id": 16090446684,
+        "name": "currency-preserved-legacy-82635f3c27292d53c5e4cbd82adb06e94545fde1",
+        "created_at": "2026-12-07T18:11:47Z",
+        "bytes": 55274,
+        "sha256": "3c55cf2767670c0335dcae24f4eac4b18677b8ae6c18c6c7b34c021a8c69e654",
+        "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16090446684",
+        "complete_zip_verified": true
+      },
+      "reports": [
+        {
+          "member": "addon/build/gametest-food-world/gametest-results.xml",
+          "type": "native_junit",
+          "cases": 1280,
+          "failures": 2,
+          "failed_cases": [
+            "evolutionrequireslearnedbeastsbeforeanydeployment",
+            "recordedroaddamagesurvivesownerreloadandonlyfundedphysicalrepairreleasesitssource"
+          ],
+          "finding": "Evolution failed the actual native melee-hit assertion; the road failed its original debit/restoration/receipt assertion. Retained wallet observations contain no road failure rows proving the same nearby-Hunter cause."
+        }
+      ],
+      "failed_steps": [
+        "Run unchanged Phase 4 native payments with the bank and all nine food mods installed"
+      ]
+    }
+  ],
+  "actual_fixture_corrections": [
+    {
+      "id": "iron_capture_order",
+      "local_commit": "ab040297ab114e9258078c017b42647c8841fc3f",
+      "remote_equivalent": "9f96675ea1bdc1f6f5c6f9ebd74f1643ed212aef",
+      "change": "Move the unchanged future counter capture arm after the base family capture wait and before the original guarded hit.",
+      "preserved": "Pre-cast frame observer, shared renderer deferral, readiness predicates, payments, native damage/melee, finite lifetimes, all assertions and 120-second step bound.",
+      "qualification": "Compiled locally; corrected full rendered fixture not yet qualified."
+    },
+    {
+      "id": "withdrawal_dossier_initialization",
+      "local_commit": "9a36182ddb542b32f0646f6df43cbd695603b9eb",
+      "authored_commit": "7ca9eb8215bcf3c1e69723d2a5c075e910065ef4",
+      "change": "Call the original native dossier initializer before assigning controlled fixture traits; add a regression through an actual periodic 200-tick native scan.",
+      "preserved": "Production policies, 260-tick original case bound, eight attempts, 22-tick hit spacing, two accepted harmful hits and all original withdrawal/resource outcomes.",
+      "qualification": "Original case and real-scan regression passed 2/2 on clean d895; complete provider leaf still pending.",
+      "remote_equivalent": "a3a316b549e3b1df7fd1d917d31bba1d298a0c09"
+    },
+    {
+      "id": "road_positive_precondition",
+      "local_commit": "d895be04420f221dc218e043f4827d7bb164aa0a",
+      "authored_commit": "52189ef11a01cc4aa4c450b015ed009a30f660d2",
+      "change": "Prefer the original route sample; inspect at most 25 loaded-only samples on the same lane within 0..min(24,path.distance()/2), requiring all original physical checks plus unchanged danger/occupancy predicates before damage.",
+      "preserved": "No actor deletion/movement, additional chunks, time extension or production safety change. No safe sample fails explicitly. All original damage/debit/receipt/reload/closure/escrow assertions remain.",
+      "qualification": "Original road case passed on clean d895 in the 3/3 legacy-bank selection. It chose the preferred 24-block sample immediately; the fallback branch was not exercised by that run. Complete native leaves remain pending.",
+      "remote_equivalent": "d524b0aeb4f622f86c71fa8b4aa9c2ca26bf5cbe"
+    }
+  ],
+  "diagnostic_only_changes": [
+    {
+      "id": "beam_precast",
+      "local_commit": "f020fd4535bc210cf480175e9c58c2aad91f9ca9",
+      "authored_commit": "759a5deef8bb2334e5c07d227718556f73dbca56",
+      "scope": "Bounded passive first 32/tail 8 readiness observations; original conditions, one paid cast, 45-tick outcome and 12,000-tick bound unchanged. Focused pass does not establish a repair for the full-core failure."
+    },
+    {
+      "id": "npc_native_motion",
+      "local_commits": [
+        "fc43348b29ca0908108dc87528a6e15c8ae0ef4e",
+        "26332c5c2db630d773bcf4008216e94402245451"
+      ],
+      "scope": "Passive original NPC motion/recovery trace plus diagnostic build placement; no physics, routing, boss removal, combat, 240-second native wall bound or 10,000-combat-tick limit change."
+    },
+    {
+      "id": "unpaid_iron",
+      "local_commit": "b4bead58d35d1b11898c4f56a0bec8473093017d",
+      "scope": "Observe native elapsed ticks, actor ticks, hurt frames and original melee opportunity; no free payments/certificates, changed opportunity or deadline."
+    },
+    {
+      "id": "evolution_native_melee",
+      "local_commit": "5e2b57aefbdb44b6ea69e5f3683c2abdeb7faec6",
+      "authored_commit": "482c58f67e52b6f0dbe3ea35906d9a6c9ff7cf82",
+      "scope": "Bounded passive reads around the original native melee damage decision; no retiming, recast, damage writes or production changes. Original archive does not establish a behavioral correction."
+    },
+    {
+      "id": "withdrawal_traits",
+      "local_commit": "f54922f46b2e34d832fb431e17df3183679ebede",
+      "authored_commit": "cebb4ecd18204256e9a17e29dc1127540fa80c58",
+      "scope": "Configured/current dossier trait observations. Separate from the later native initializer correction."
+    }
+  ],
+  "accepted_main_configuration": {
+    "merge": "8247939eb6766a11d9e58da902697cf4f47a3f1c",
+    "retained": "Accepted alpha.4 pack activation/inventory, original Sans Eye observations, LP_NUM_THREADS=1 and bounded host/native thread-pressure samplers.",
+    "qualification": "Configuration inherited from accepted main; no new journey performance repair or passing corrected journey is claimed. Routes, clocks, physics and 75/78/90-minute limits remain."
+  },
+  "focused_local_results": [
+    {
+      "record": "unpaid-ready-26332-execution.json",
+      "record_sha256": "39bb9584dfb81b03424d2f1df9a9eccde26f34f2b7adf63c24d12475cad29a8f",
+      "source": "26332c5c2db630d773bcf4008216e94402245451",
+      "tree": "8f01be5aa3f58d526b53e64aa4cf365bcc846bee",
+      "source_clean": true,
+      "profile": "provider runtime, Hunter Society absent",
+      "status": "pass",
+      "native_tests": 1,
+      "failed": 0,
+      "cases": [
+        "unpaiddirectexecutioncannotearnironcertificates"
+      ],
+      "started_at": "2026-12-07T17:55:24.714957+00:00",
+      "finished_at": "2026-12-07T17:56:58.508332+00:00",
+      "process_wall_seconds": 93.793375,
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/native-final-runtime.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PcityProviderPreview=true",
+        "-PfullPackRuntime=true",
+        "-PtransportRuntime=true",
+        "-PwithoutSociety=true",
+        "-PgameTestFilter=(?:^|[.:])(?:unpaiddirectexecutioncannotearnironcertificates)$",
+        ":runGameTestServer"
+      ],
+      "scope": "Selected local cases only; not complete hosted acceptance.",
+      "qualification_limit": "The original negative case passed with observations only; no free certificate/payment behavior or full-profile repair is claimed."
+    },
+    {
+      "record": "beam-ready-observed-f020-execution.json",
+      "record_sha256": "a286fc1c3a138a6e60e6afb7b3af990ecefc88b05fd0bc8fcd8b9224b629be86",
+      "source": "f020fd4535bc210cf480175e9c58c2aad91f9ca9",
+      "tree": "a46e479040669ec4b4ab3c55a4d25fedeb8f02eb",
+      "source_clean": true,
+      "profile": "original full core runtime",
+      "status": "pass",
+      "native_tests": 1,
+      "failed": 0,
+      "cases": [
+        "monsterintelligencedodgespaidbeamthroughordinarynavigation"
+      ],
+      "started_at": "2026-12-07T18:12:51.390928+00:00",
+      "finished_at": "2026-12-07T18:13:57.394419+00:00",
+      "process_wall_seconds": 66.003491,
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/native-final-runtime.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PfullPackRuntime=true",
+        "-PgameTestFilter=(?:^|[.:])(?:monsterintelligencedodgespaidbeamthroughordinarynavigation)$",
+        ":runGameTestServer"
+      ],
+      "scope": "Selected local cases only; not complete hosted acceptance.",
+      "observation": {
+        "polls": 27,
+        "native_pursuit_first_tick": 105,
+        "fresh_decision_tick": 113,
+        "ready_tick": 114,
+        "fixture_elapsed_at_ready": 69,
+        "ready_distance": 14.29,
+        "native_facing_since": 105,
+        "original_paid_outcome_ticks": 45
+      },
+      "qualification_limit": "Readiness observations only; the isolated pass does not diagnose or repair the full-core failure."
+    },
+    {
+      "record": "npc-motion-bounded-f020-execution.json",
+      "record_sha256": "3f9c780db60da3eb166e8a05c1a94c83204f830a7e4fde8dd0945f84b85d96b0",
+      "source": "f020fd4535bc210cf480175e9c58c2aad91f9ca9",
+      "tree": "a46e479040669ec4b4ab3c55a4d25fedeb8f02eb",
+      "source_clean": true,
+      "profile": "original dedicated NPC acquisition",
+      "status": "pass",
+      "native_tests": 1,
+      "failed": 0,
+      "cases": [
+        "huntersgates:npc_aegis_native_acquisition"
+      ],
+      "started_at": "2026-12-07T18:25:54.670911+00:00",
+      "finished_at": "2026-12-07T18:29:58.191276+00:00",
+      "process_wall_seconds": 243.520365,
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx384m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/native-npc-memory-bounded-runtime.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PfullPackRuntime=true",
+        ":runNpcAegisAcquisitionGameTest"
+      ],
+      "scope": "Selected local cases only; not complete hosted acceptance.",
+      "init_script_sha256": "57d5b24fe1cae45749ed322c420dbea76aed9ccfc8ed217723311ec10ed1154c",
+      "native_case_wall_seconds": 175.528,
+      "native_xml_sha256": "84aaf591a2fcc972f59de8b4d9374cb5370dd4d53994d829a820cfbbad3ce5e6",
+      "original_native_wall_limit_seconds": 240,
+      "original_combat_tick_limit": 10000,
+      "native_heap_mib": 1024,
+      "gradle_heap_mib": 384,
+      "motion_trace_sha256": "00ad78e49efe758d06580beec09d737770f6e156a9ddbe370f1a2303999f2f6d",
+      "qualification_limit": "243.520365s includes Gradle and startup; the native case itself took 175.528 s. The original 240s native limit was not extended. This is non-reproduction, not a motion repair."
+    },
+    {
+      "record": "dossier-provider-d895-execution.json",
+      "record_sha256": "af8d35e8f179a2591b180062603411bc7a7333df3a77e0082f940ad3c90e6d88",
+      "source": "d895be04420f221dc218e043f4827d7bb164aa0a",
+      "tree": "4bcfb55a781637dc73f9a72b9eedcedfb26a55d0",
+      "source_clean": true,
+      "profile": "replacement providers, Hunter Society present",
+      "status": "pass",
+      "native_tests": 2,
+      "failed": 0,
+      "cases": [
+        "hunterknowledgeactualharmchangesnativewithdrawalintent",
+        "hunterknowledgecontrolledtraitssurviveactualnativedossierscan"
+      ],
+      "started_at": "2026-12-07T18:43:06.530033+00:00",
+      "finished_at": "2026-12-07T18:44:22.980291+00:00",
+      "process_wall_seconds": 76.450258,
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx384m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/native-selected-memory-bounded-runtime.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PcityProviderPreview=true",
+        "-PfullPackRuntime=true",
+        "-PtransportRuntime=true",
+        "-PwithoutSociety=false",
+        "-PgameTestFilter=(?:^|[.:])(?:hunterknowledgeactualharmchangesnativewithdrawalintent|hunterknowledgecontrolledtraitssurviveactualnativedossierscan)$",
+        ":runGameTestServer"
+      ],
+      "scope": "Selected local cases only; not complete hosted acceptance.",
+      "native_heap_mib": 1024,
+      "gradle_heap_mib": 384,
+      "init_script_sha256": "7ceb0bccab13e1f9f4e294d70129203d3531435038a0c7a6d68f16ea971dd90f",
+      "log_sha256": "e2ea99a8d786b9fd0e3d277fd66ca369a14299fea1fe4067ca3afcf8ceb43b99",
+      "native_xml_sha256": "2f5357fd39ab5e48bd43a102567d24be3f87fefab6a3df7444bb878ae02a1a42"
+    },
+    {
+      "record": "legacy-bank-road-evolution-d895-execution.json",
+      "record_sha256": "dd594e704f2e007450baa8d11a85d0e4dccc81c9891b8320a501c0034c73e4b0",
+      "source": "d895be04420f221dc218e043f4827d7bb164aa0a",
+      "tree": "4bcfb55a781637dc73f9a72b9eedcedfb26a55d0",
+      "source_clean": true,
+      "profile": "full cities/transport, legacy wallet, Lightman and all nine food dependencies",
+      "status": "pass",
+      "native_tests": 3,
+      "failed": 0,
+      "cases": [
+        "recordedroaddamagesurvivesownerreloadandonlyfundedphysicalrepairreleasesitssource",
+        "evolutionrequireslearnedbeastsbeforeanydeployment",
+        "installinglightmanpreservestheexistingnativewalletanditsfractionalmoney"
+      ],
+      "started_at": "2026-12-07T18:45:24.958713+00:00",
+      "finished_at": "2026-12-07T18:47:11.167020+00:00",
+      "process_wall_seconds": 106.208307,
+      "command": [
+        "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+        "-p",
+        "addon",
+        "--offline",
+        "--no-daemon",
+        "--max-workers=1",
+        "-Dorg.gradle.jvmargs=-Xmx384m",
+        "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+        "-I",
+        "/workspace/scratch/46b6d3246026/native-selected-memory-bounded-runtime.gradle",
+        "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=true",
+        "-PfoodRuntime=true",
+        "-PcurrencyRuntime=true",
+        "-PcurrencyBackend=preserve",
+        "-PgameTestFilter=(?:^|[.:])(?:evolutionrequireslearnedbeastsbeforeanydeployment|recordedroaddamagesurvivesownerreloadandonlyfundedphysicalrepairreleasesitssource|installinglightmanpreservestheexistingnativewalletanditsfractionalmoney)$",
+        ":runGameTestServer"
+      ],
+      "scope": "Selected local cases only; not complete hosted acceptance.",
+      "native_heap_mib": 1024,
+      "gradle_heap_mib": 384,
+      "init_script_sha256": "7ceb0bccab13e1f9f4e294d70129203d3531435038a0c7a6d68f16ea971dd90f",
+      "log_sha256": "417b079ee3acaaa3a19cd00cc3efe41edf36843c394eda9d8b4213e4d7550f00",
+      "native_xml_sha256": "f69342c0a6a6add098832d11cf14de95ea7edd2b2a8a01709194ea3a9ce9c65b",
+      "legacy_currency_runtime_sha256": "a8fd539f594c4dec8848637d4d929e0f075390a13e4852d66eb0050336202449",
+      "road_selection": {
+        "preferred_distance": 24,
+        "selected_distance": 24,
+        "candidates_inspected": 1,
+        "road_rejected": 0,
+        "danger_rejected": 0,
+        "occupied_rejected": 0,
+        "fallback_exercised": false
+      },
+      "evolution_observation": {
+        "original_attempt_tick": 12,
+        "native_hit_return": true,
+        "health_before": 1024,
+        "health_after": 1007.54895,
+        "invulnerability_before": 0,
+        "invulnerability_after": 20,
+        "paid_fatigue": 31,
+        "observer_errors": 0,
+        "behavioral_repair_claimed": false
+      }
+    }
+  ],
+  "incomplete_local_execution": {
+    "record": "npc-motion-observed-f020-interruption.json",
+    "source": "f020fd4535bc210cf480175e9c58c2aad91f9ca9",
+    "status": "execution_session_lost_no_native_result",
+    "native_xml_exists": false,
+    "exit_code": null,
+    "qualification": "Not running and not a pass; cause unestablished. Separate bounded execution below supplies the completed NPC result."
+  },
+  "acceptance_requirements": [
+    "Run one complete Powers attempt for the actual final synthetic merge with all 35 required leaves, 12 groups and 141 critical steps.",
+    "Keep matching independent compatibility, original native/rendered report verifiers and source/base/head/tree bindings; do not combine passing leaves from different attempts into acceptance.",
+    "Filtered local passes do not replace failed or unexecuted full-profile stages.",
+    "Alpha.5 public-byte authentication, complete pack delivery/save-reopen checks and activation remain separate prerequisites."
+  ],
+  "legacy_runtime_witness": {
+    "record": "legacy-bank-road-evolution-d895-legacy-currency-runtime.json",
+    "sha256": "a8fd539f594c4dec8848637d4d929e0f075390a13e4852d66eb0050336202449",
+    "source": "d895be04420f221dc218e043f4827d7bb164aa0a",
+    "backend": "legacy",
+    "configuration": "preserve",
+    "lightman_version": "1.21-2.3.0.6",
+    "lightman_sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+    "food_dependencies_ready": 9,
+    "native_gold": [
+      1000.25,
+      963.25,
+      974.25
+    ],
+    "bank": [
+      50,
+      50
+    ],
+    "built_in_mirror_accounts": 0,
+    "authority_persisted": true
+  },
+  "journey_artifact_review": {
+    "record": "qualification-47ecd/journey-review/evidence-review.json",
+    "record_sha256": "d7322249869122285311fa2f1d83ccda4d8ce358c15398bd8542a4ebbe05718c",
+    "result_json_sha256": "c2f81d79d463c7fd5a901b2ec8b2109ed82ffc40043bec59600261a0e74322f5",
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 1025,
+      "step_elapsed_ms": 3057,
+      "total_elapsed_ms": 4500009,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "completed_journeys": 6,
+    "frames_verified": 49,
+    "frame_dimensions": [
+      1280,
+      720
+    ],
+    "visual_reviewed_frames": [
+      "passenger_flight_leg1_arrival.png",
+      "private_charter_leg1_boarded.png",
+      "private_charter_leg1_moving.png"
+    ],
+    "charter_arrival_present": false,
+    "reload_present": false,
+    "native_wait_clock_receipts": [
+      {
+        "name": "passenger_flight_journey/1",
+        "quantum_millis": 50,
+        "progress_samples": 14,
+        "clock_error_max_ms": 0
+      },
+      {
+        "name": "international_train_journey/1",
+        "quantum_millis": 50,
+        "progress_samples": 238,
+        "clock_error_max_ms": 0
+      },
+      {
+        "name": "return_train_journey/1",
+        "quantum_millis": 50,
+        "progress_samples": 257,
+        "clock_error_max_ms": 0
+      },
+      {
+        "name": "metro_transfer_journey/1",
+        "quantum_millis": 50,
+        "progress_samples": 121,
+        "clock_error_max_ms": 0
+      },
+      {
+        "name": "metro_transfer_journey/2",
+        "quantum_millis": 50,
+        "progress_samples": 37,
+        "clock_error_max_ms": 0
+      },
+      {
+        "name": "private_charter/incomplete_journey",
+        "quantum_millis": 50,
+        "progress_samples": 134,
+        "clock_error_max_ms": 0
+      }
+    ],
+    "completed_passenger_air_wait_existing_validator": {
+      "result": "passed",
+      "source_head": "47ecd36584d8050c6ed3abec515ae9bc24488fe0",
+      "unchanged_dependency_blobs": {
+        "tools/verify_air_timetable.py": "d44c73b66fa128d1b825482f2cb852db1076ae66",
+        "tools/verify_native_timetable.py": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e",
+        "tools/verify_city_smoke.py": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+      }
+    },
+    "missing_acceptance": [
+      "private charter arrival",
+      "remaining private-aircraft stages",
+      "same-world save/reopen",
+      "full independent final verification"
+    ],
+    "full_workflow_verifier": "skipped after failed native process",
+    "tested_lp_num_threads": 2,
+    "current_source_lp1_performance_claim": false
+  },
+  "inventory_read_utc": "2026-12-07 18:48:29 UTC",
+  "snapshot_utc": "2026-12-07T18:56:44.457350+00:00",
+  "retained_diagnostic_init_scripts": [
+    {
+      "name": "native-selected-memory-bounded-runtime.gradle",
+      "sha256": "7ceb0bccab13e1f9f4e294d70129203d3531435038a0c7a6d68f16ea971dd90f",
+      "contents": "gradle.projectsEvaluated {\n    rootProject.extensions.getByName('neoForge').runs.named('gameTestServer').configure {\n        jvmArgument '-Xmx1024m'\n        jvmArgument '-XX:ActiveProcessorCount=2'\n    }\n}\n",
+      "scope": "Local selected execution resource limits only; original fixture/gameplay time bounds remain unchanged."
+    },
+    {
+      "name": "native-npc-memory-bounded-runtime.gradle",
+      "sha256": "57d5b24fe1cae45749ed322c420dbea76aed9ccfc8ed217723311ec10ed1154c",
+      "contents": "gradle.projectsEvaluated {\n    rootProject.extensions.getByName('neoForge').runs.named('npcAegisAcquisitionGameTest').configure {\n        jvmArgument '-Xmx1024m'\n        jvmArgument '-XX:ActiveProcessorCount=2'\n    }\n}\n",
+      "scope": "Local selected execution resource limits only; original fixture/gameplay time bounds remain unchanged."
+    }
+  ]
+}

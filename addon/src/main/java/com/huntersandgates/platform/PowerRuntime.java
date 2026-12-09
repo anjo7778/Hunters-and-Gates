@@ -954,6 +954,7 @@ public final class PowerRuntime {
         if(state.summons.isEmpty())return;
         // One finite target query per paid source, shared by every member of its formation.
         boolean brood=MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId());
+        var trialTarget=com.huntersandgates.monarch.MonarchAuthorityTrials.npcTrialTargetRule(actor).orElse(null);
         var candidates=new ArrayList<>(PowerTargets.hostiles(actor,12,8));
         if(state.focusTarget!=null&&state.level.getEntity(state.focusTarget) instanceof LivingEntity focus
                 &&focus.isAlive()&&!focus.isRemoved()&&actor.distanceToSqr(focus)<=144
@@ -975,6 +976,7 @@ public final class PowerRuntime {
             LivingEntity nativeTarget=actor instanceof net.solocraft.entity.HunterEntity hunter?hunter.getTarget():null;
             LivingEntity target=order==com.huntersandgates.society.NativeShadowOrders.Order.RECALL?null:candidates.stream()
                     .filter(t->t.isAlive()&&!t.isRemoved()&&t.level()==state.level
+                            &&(trialTarget==null||trialTarget.matches(t.getUUID()))
                             &&state.level.getEntity(t.getUUID())==t&&actor.distanceToSqr(t)<=144
                             &&NativeHunterAccess.isValidTarget(actor,t)&&PowerCombat.hasLoadedLineOfSight(actor,t)
                             &&MonarchFormationRules.pursues(role,actor.distanceToSqr(t))

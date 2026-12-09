@@ -416,6 +416,21 @@ public final class MonarchFields {
         }
         return List.copyOf(patients);
     }
+    private RepairObservation currentRepair;
+    /** One callback-local measurement of actual self equipment repair by the original paid field. */
+    public static final class RepairObservation {
+        private final MonarchFields field;private final int restored;private final long tick;private boolean used;
+        private RepairObservation(MonarchFields field,int restored){this.field=field;this.restored=restored;tick=field.level.getGameTime();}
+        public LivingEntity actor(){return field.actor;}
+        public PowerEngine.StepLease lease(){return field.lease;}
+        public int restored(){return restored;}
+        public boolean claim(){
+            if(used||field.currentRepair!=this)return false;used=true;
+            return restored>0&&restored<=4&&field.level.getServer().isSameThread()&&field.level.getGameTime()==tick
+                    &&field.live()&&MonarchTechniques.CREATION_WORKSHOP.equals(field.lease.abilityId())
+                    &&MonarchSoloTrials.active(field.actor)&&PowerRuntime.ownsPaidMonarchField(field.actor,field.lease,field);
+        }
+    }
     private void workshop(){
         int budget=Math.min(4,repairReserve),repaired=0;
         double range=lease.step().number("radius",6);
@@ -452,6 +467,10 @@ public final class MonarchFields {
                 if(ally instanceof HunterEntity hunter&&ModList.get().isLoaded("hunter_society"))
                     com.huntersandgates.society.commerce.CreationMaterialAccess.captureRepairs(hunter);
                 PowerMasteryEvents.repaired(actor,ally,lease,changed);
+                if(ally==actor&&MonarchSoloTrials.active(actor)){
+                    var observation=new RepairObservation(this,changed);currentRepair=observation;
+                    try{PowerMasteryEvents.soloWorkshopRepair(observation);}finally{currentRepair=null;}
+                }
             }
         }
         repairReserve=Math.max(0,repairReserve-repaired);

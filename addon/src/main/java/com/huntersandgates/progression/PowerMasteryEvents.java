@@ -170,6 +170,14 @@ public final class PowerMasteryEvents {
         var wound=WOUNDS.get(actor);if(wound==null||wound.until()<clock(actor))return;
         outcome(actor,actor,source,Kind.REPAIR,restored,false);
     }
+    /** Personal trial evidence only; ordinary mastery keeps its existing recent hostile wound requirement. */
+    public static void soloWorkshopRepair(com.huntersandgates.monarch.MonarchFields.RepairObservation observed){
+        if(observed==null||!observed.claim())return;
+        var actor=observed.actor();var lease=observed.lease();
+        var evidence=new MasteryEvidence(UUID.randomUUID(),encounter(actor).id,actor.getUUID(),lease.abilityId(),
+                Kind.REPAIR,clock(actor),observed.restored(),false,false,false,Set.of());
+        authority(actor,actor,lease,evidence);
+    }
     /** A source-owned allied repair uses that patient's recent actual hostile wound, not an unrelated caster injury. */
     public static void repaired(LivingEntity actor,LivingEntity patient,PowerEngine.StepLease lease,int restored){
         if(actor==null||patient==null||lease==null||!lease.valid(actor)||restored<=0

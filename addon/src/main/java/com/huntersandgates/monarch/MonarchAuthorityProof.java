@@ -116,12 +116,14 @@ public final class MonarchAuthorityProof {
         };
     }
     /** Solo facts use a new protocol; retained party awards keep their original meaning. */
-    public static String soloHeader(String monarch, Stage stage) { return prefix(monarch, stage) + "solo_expedition_v3"; }
+    public static String soloHeader(String monarch, Stage stage) { return prefix(monarch, stage) + "solo_expedition_v4"; }
+    private static String soloV3Header(String monarch,Stage stage){return prefix(monarch,stage)+"solo_expedition_v3";}
     public static boolean solo(Attempt attempt) {
         return attempt != null && attempt.stage() != Stage.ATTUNED && attempt.facts().values().stream()
-                .anyMatch(f -> f.objective().equals(soloHeader(attempt.monarch(), attempt.stage())));
+                .anyMatch(f -> f.objective().equals(soloHeader(attempt.monarch(), attempt.stage()))
+                        ||f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage())));
     }
-    public static List<Goal> soloGoals(String monarch, Stage stage) {
+    private static List<Goal> soloV3Goals(String monarch, Stage stage) {
         if (stage != Stage.COMPLETE) return goals(monarch, stage);
         return switch (monarch) {
             case "iron_body" -> List.of(g("rampart_endures_alone", IRON_REBUKE, Kind.GUARD),
@@ -139,8 +141,51 @@ public final class MonarchAuthorityProof {
             default -> goals(monarch,stage);
         };
     }
+    /** Personal mastery in one continuous guardian encounter. Health, source lifetime,
+     * native cooldowns and owned payment remain authoritative; old v3 journals retain their choreography. */
+    public static List<Goal> soloGoals(String monarch,Stage stage){
+        if(stage==Stage.PARTIAL)return switch(monarch){
+            case "shadow"->List.of(g("retinue_pressure",SHADOW_RETINUE,Kind.SUMMON_ASSIST),
+                    g("mantle_reckoning",SHADOW_MANIFESTATION,Kind.TRANSFORMATION).within(600));
+            case "frost"->List.of(g("winter_holds",FROST_DOMAIN,Kind.DOMAIN),
+                    g("guardian_reaches",FROST_MANIFESTATION,Kind.SUMMON_ASSIST).within(600));
+            case "iron_body"->List.of(g("rebuke_absorbs",IRON_REBUKE,Kind.GUARD),
+                    g("iron_answers_alone",IRON_MANIFESTATION,Kind.TRANSFORMATION).within(600));
+            default->goals(monarch,stage);
+        };
+        if(stage!=Stage.COMPLETE)return List.of();
+        return switch(monarch){
+            case "shadow"->List.of(g("mantle_lead",SHADOW_MANIFESTATION,Kind.TRANSFORMATION),
+                    g("retinue_follow",SHADOW_RETINUE,Kind.SUMMON_ASSIST).within(600),
+                    g("retinue_flank",SHADOW_RETINUE,Kind.SUMMON_ASSIST).target(1,false).cast(1,true).within(600),
+                    g("mantle_finish",SHADOW_MANIFESTATION,Kind.TRANSFORMATION).cast(0,true).within(600));
+            case "destruction"->List.of(g("legion_marks",DESTRUCTION_MANIFESTATION,Kind.SUMMON_ASSIST),
+                    g("ruin_follows",DESTRUCTION_BREATH,Kind.BEAM).within(600),
+                    g("ruin_flank",DESTRUCTION_BREATH,Kind.BEAM).target(1,false).cast(1,true).within(60),
+                    g("dragon_heart_strikes",DESTRUCTION_MANIFESTATION,Kind.TRANSFORMATION).cast(0,true).within(600));
+            case "frost"->List.of(g("winter_front",FROST_DOMAIN,Kind.DOMAIN),
+                    g("winter_second_front",FROST_DOMAIN,Kind.DOMAIN).target(0,false).cast(0,true).within(200),
+                    g("guardian_advances",FROST_MANIFESTATION,Kind.SUMMON_ASSIST).within(600),
+                    g("winter_mantle_strikes",FROST_MANIFESTATION,Kind.TRANSFORMATION).cast(2,true).within(600));
+            case "iron_body"->List.of(g("rampart_endures_alone",IRON_REBUKE,Kind.GUARD),
+                    g("tempered_counter",IRON_REBUKE,Kind.CONTROL).target(0,true).cast(0,true).within(80),
+                    g("iron_advance",IRON_MANIFESTATION,Kind.TRANSFORMATION).within(600));
+            case "creation"->List.of(g("construct_engages_alone",CREATION_CONSTRUCT,Kind.SUMMON_ASSIST),
+                    g("own_equipment_restored",CREATION_WORKSHOP,Kind.REPAIR).amount(2).within(600),
+                    g("maker_answers",CREATION_MANIFESTATION,Kind.TRANSFORMATION).within(600),
+                    g("construct_rejoins",CREATION_CONSTRUCT,Kind.SUMMON_ASSIST).cast(0,true).within(600));
+            case "judgment"->List.of(g("native_harm",INCOMING,Kind.HIT),
+                    g("verdict_returns",JUDGMENT_DOMAIN,Kind.DOMAIN).target(0,true).within(600),
+                    g("own_wounds_restored",JUDGMENT_DOMAIN,Kind.HEAL).cast(1,true).within(160),
+                    g("personal_bone_guard",JUDGMENT_MANIFESTATION,Kind.INTERCEPT,Kind.GUARD).within(600));
+            default->goals(monarch,stage);
+        };
+    }
     public static List<Goal> goals(Attempt attempt) {
-        return attempt == null ? List.of() : solo(attempt) ? soloGoals(attempt.monarch(),attempt.stage()) : goals(attempt.monarch(),attempt.stage());
+        if(attempt==null)return List.of();
+        if(attempt.facts().values().stream().anyMatch(f->f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage()))))
+            return soloV3Goals(attempt.monarch(),attempt.stage());
+        return solo(attempt)?soloGoals(attempt.monarch(),attempt.stage()):goals(attempt.monarch(),attempt.stage());
     }
     public static String attunement(String monarch) { return "authority_" + monarch + "_attuned_original_v1"; }
     public static String header(String monarch, Stage stage) {
@@ -165,6 +210,7 @@ public final class MonarchAuthorityProof {
         var headers = attempt.facts().values().stream().filter(f ->
                 f.objective().equals(header(attempt.monarch(), attempt.stage()))
                         || f.objective().equals(soloHeader(attempt.monarch(), attempt.stage()))
+                        || f.objective().equals(soloV3Header(attempt.monarch(),attempt.stage()))
                         || plagueBattlefieldTrial(attempt) && f.objective().equals(prefix("plague", attempt.stage()) + EXPEDITION_V1))
                 .limit(2).toList();
         return headers.size() == 1 ? headers.getFirst() : null;
@@ -361,6 +407,10 @@ public final class MonarchAuthorityProof {
         var reviewed = reviewedPrefix(attempt, false);
         return reviewed != null && reviewed.terminal() == null && reviewed.objectives().size() == goals(attempt).size();
     }
+    static Fact objectiveFact(Attempt attempt,int index) {
+        var reviewed=reviewedPrefix(attempt,false);
+        return reviewed!=null&&index>=0&&index<reviewed.objectives().size()?reviewed.objectives().get(index):null;
+    }
     public static boolean matches(Attempt attempt, Goal goal, UUID target, UUID cast, String ability, Kind kind,
                                   double magnitude, long tick, boolean incoming) {
         var reviewed = reviewedPrefix(attempt, false);
@@ -395,7 +445,8 @@ public final class MonarchAuthorityProof {
     }
     /** A continuation is a real paid hostile outcome after the authored sequence, never idle time. */
     public static String continuation(String monarch, Stage stage, int index, String ability) {
-        if (index < 1 || index > 30 || goals(monarch, stage).stream().noneMatch(g -> !g.incoming() && g.ability().equals(ability)))
+        if (index < 1 || index > 30 || java.util.stream.Stream.concat(goals(monarch,stage).stream(),soloGoals(monarch,stage).stream())
+                .noneMatch(g -> !g.incoming() && g.ability().equals(ability)))
             throw new IllegalArgumentException("Invalid paid continuation");
         return prefix(monarch, stage) + "continuation_" + index + "/" + ability;
     }

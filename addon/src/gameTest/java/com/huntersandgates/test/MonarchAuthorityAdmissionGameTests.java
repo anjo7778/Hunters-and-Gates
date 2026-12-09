@@ -155,7 +155,7 @@ public final class MonarchAuthorityAdmissionGameTests {
         helper.succeed();
     }
 
-    private static final class Scene implements AutoCloseable {
+    static final class Scene implements AutoCloseable {
         final GameTestHelper helper;
         final FamilyTestFixture fixture;
         final PowerPolicy original;

@@ -14,6 +14,7 @@ import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.progression.PowerMasteryEvents;
 import com.huntersandgates.progression.PowerProgression;
+import com.huntersandgates.progression.MasteryEvidence.Kind;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -155,6 +156,18 @@ public final class MonarchAuthorityTrials {
     }
 
     public static String begin(LivingEntity actor, Stage stage) { return MonarchSoloTrials.enter(actor,stage); }
+    /** A personal opponent preference, including an outcome from an already paid source.
+     * Defensive and summon owners still validate range, hostility, visibility and payment. */
+    public static Optional<MonarchAuthorityProof.NpcTargetRule> npcTrialTargetRule(LivingEntity actor) {
+        var session=SESSIONS.get(actor);
+        if(!(actor instanceof HunterEntity)||session==null||!MonarchSoloTrials.active(actor)||!live(session,false))return Optional.empty();
+        var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
+        var next=MonarchAuthorityProof.next(attempt).orElse(null);
+        if(next==null||next.incoming()||next.targetReference()<0
+                ||next.kinds().stream().anyMatch(k->k==Kind.HEAL||k==Kind.REPAIR))return Optional.empty();
+        var reference=MonarchAuthorityProof.objectiveFact(attempt,next.targetReference());
+        return reference==null?Optional.empty():Optional.of(new MonarchAuthorityProof.NpcTargetRule(reference.target(),next.sameTarget()));
+    }
     static String entryBlocker(LivingEntity actor,Stage stage) {
         if(stage!=Stage.PARTIAL&&stage!=Stage.COMPLETE)return "Choose partial or complete.";
         var admitted=admission(actor,stage);if(admitted==null)return denied(actor);
@@ -162,6 +175,14 @@ public final class MonarchAuthorityTrials {
         if(!retainedProof(actor,admitted.holder(),admitted.definition().id(),stage==Stage.PARTIAL?Stage.ATTUNED:Stage.PARTIAL))
             return "Earn your original fragment attunement and preceding Authority stage first.";
         if(MonarchAuthorityProof.qualified(ledger,admitted.holder(),admitted.definition().id(),stage))return "Your earned Authority stage is already retained.";
+        String identity=admitted.definition().id();
+        if(identity.equals("frost")&&(!MonarchFrostDevelopment.has(actor,MonarchFrostDevelopment.GUARDIANS)
+                ||stage==Stage.COMPLETE&&!MonarchFrostDevelopment.has(actor,MonarchFrostDevelopment.BASTION)))
+            return stage==Stage.PARTIAL?"Learn Ice Guardians before this personal trial.":"Learn Winter Bastion before Complete Authority.";
+        if(identity.equals("iron_body")&&stage==Stage.COMPLETE&&!MonarchIronDevelopment.has(actor,MonarchIronDevelopment.TEMPERED_COUNTER))
+            return "Learn Tempered Counter before Complete Authority.";
+        if(stage==Stage.COMPLETE&&java.util.Set.of("destruction","evolution").contains(identity)
+                &&MonarchLineages.deployments(actor,identity,1).isEmpty())return "Develop your own lineage before Complete Authority.";
         return "";
     }
     static String beginAdmitted(LivingEntity actor, Stage stage) {

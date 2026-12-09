@@ -11,12 +11,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class MonarchSoloProofTest {
     private static Attempt copy(Attempt a,Map<UUID,Fact> facts){return new Attempt(a.id(),a.holder(),a.monarch(),a.stage(),a.fragment(),a.startedAt(),facts,a.status(),a.endedAt(),a.qualifyingFacts(),a.consumedBy());}
     private static Attempt complete(String identity,Stage stage,PowerHolder holder){
+        return complete(identity,stage,holder,MonarchAuthorityProof.soloHeader(identity,stage));
+    }
+    private static Attempt complete(String identity,Stage stage,PowerHolder holder,String header){
         var attempt=UUID.randomUUID();var instance=UUID.randomUUID();var body=holder.npc()?UUID.randomUUID():holder.id();
         var facts=new LinkedHashMap<UUID,Fact>();
-        facts.put(attempt,new Fact(attempt,MonarchAuthorityProof.soloHeader(identity,stage),instance,body,null,100));
+        facts.put(attempt,new Fact(attempt,header,instance,body,null,100));
         var original=new Attempt(attempt,holder,identity,stage,UUID.randomUUID(),100,facts,AttemptStatus.ACTIVE,-1,Set.of(),null);
         var prior=new ArrayList<Fact>();long tick=110;
-        for(var goal:MonarchAuthorityProof.soloGoals(identity,stage)){
+        for(var goal:MonarchAuthorityProof.goals(original)){
             UUID target=goal.kinds().contains(Kind.REPAIR)||goal.kinds().contains(Kind.HEAL)?body:
                     goal.targetReference()>=0&&goal.sameTarget()?prior.get(goal.targetReference()).target():UUID.randomUUID();
             UUID cast=goal.incoming()?null:goal.castReference()>=0&&goal.sameCast()?prior.get(goal.castReference()).nativeCast():UUID.randomUUID();
@@ -28,6 +31,16 @@ class MonarchSoloProofTest {
         }
         facts.put(MonarchAuthorityProof.terminalEvent(holder,instance),new Fact(MonarchAuthorityProof.terminalEvent(holder,instance),MonarchAuthorityProof.terminal(identity,stage),instance,UUID.randomUUID(),null,tick+10));
         return copy(original,facts);
+    }
+    @Test void retainedV3JournalsUseTheirOriginalRequirementsAndCannotBeRelabeledV4(){
+        for(String identity:List.of("iron_body","frost","creation")){
+            var currentHeader=MonarchAuthorityProof.soloHeader(identity,Stage.COMPLETE);
+            var old=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()),currentHeader.replace("_v4","_v3"));
+            assertFalse(MonarchAuthorityProof.qualifyingFacts(old).isEmpty(),"The original v3 proof remains valid: "+identity);
+            var facts=new LinkedHashMap<>(old.facts());var header=MonarchAuthorityProof.headerFact(old);
+            facts.put(header.event(),new Fact(header.event(),currentHeader,header.encounter(),header.target(),null,header.tick()));
+            assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(old,facts)).isEmpty(),"Changing the stored protocol cannot retrofit its old actions: "+identity);
+        }
     }
     @Test void allNinePersonalProtocolsRequireOwnedPaymentsAndRejectAnotherInstanceOrBody(){
         for(String identity:MonarchAuthorityProof.IDENTITIES)for(var holder:List.of(PowerHolder.player(UUID.randomUUID()),PowerHolder.nativeHunter(UUID.randomUUID())))

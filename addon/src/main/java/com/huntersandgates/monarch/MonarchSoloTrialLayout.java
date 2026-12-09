@@ -15,7 +15,7 @@ public final class MonarchSoloTrialLayout {
     public static Point boss(int slot){return new Point(origin(slot)+16,FLOOR+1,25);}
     public static List<Point> guards(int slot){
         int x=origin(slot);return List.of(new Point(x+12,FLOOR+1,13),new Point(x+14,FLOOR+1,13),
-                new Point(x+17,FLOOR+1,13),new Point(x+19,FLOOR+1,13));
+                new Point(x+17,FLOOR+1,25),new Point(x+19,FLOOR+1,25));
     }
     public static boolean inside(int slot,double x,double y,double z){
         int origin=origin(slot);

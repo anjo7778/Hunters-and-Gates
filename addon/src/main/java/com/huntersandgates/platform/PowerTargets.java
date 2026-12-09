@@ -119,7 +119,10 @@ public final class PowerTargets {
     }
     public static void effects(LivingEntity actor,LivingEntity target,PowerCatalog.Step spec,PowerEngine.StepLease lease){
         if(lease==null||!lease.permits(actor,spec)||!NativeHunterAccess.isValidTarget(actor,target))return;
-        if(spec.integer("fire_ticks",0)>0&&!target.fireImmune())target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(),spec.integer("fire_ticks",0)));
+        if(spec.integer("fire_ticks",0)>0&&!target.fireImmune()){
+            target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(),spec.integer("fire_ticks",0)));
+            com.huntersandgates.monarch.MonarchSoloTrials.ignited(actor,target,lease);
+        }
         if(spec.integer("frost_ticks",0)>0)target.setTicksFrozen(Math.max(target.getTicksFrozen(),spec.integer("frost_ticks",0)));
         String name=spec.text("effect","");if(name.isBlank())return;
         var key=ResourceLocation.tryParse(name);if(key==null)return;

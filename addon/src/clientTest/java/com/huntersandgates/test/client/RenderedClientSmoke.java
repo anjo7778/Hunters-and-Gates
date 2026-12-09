@@ -475,6 +475,7 @@ public final class RenderedClientSmoke {
         settingsPlan();
         if(!focusedGallery.isEmpty()){
             planNativeAwakening();
+            monarchIdentityPlan();
             planFamilyGallery();
             if(focusedGallery.contains(com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.SOURCE))
                 com.huntersandgates.families.sans.clienttest.SansCastClientProbe.planEyeAcceptance(
@@ -600,6 +601,7 @@ public final class RenderedClientSmoke {
         serverAction("restore original armor and held equipment",Phase2AppearanceProbe::restore);
         action("restore account skin and initial camera", () -> Phase2AppearanceProbe.reset(mc));
         planNativeAwakening();
+        monarchIdentityPlan();
         action("request actual appearance editor through client command",
                 () -> mc.player.connection.sendCommand("hunterappearance edit"));
         waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof PowerAppearanceScreen);
@@ -3341,6 +3343,45 @@ public final class RenderedClientSmoke {
         action("return from world settings to pause menu", () -> clickWidget("Done"));
         action("resume from native pause menu", () -> clickWidget(Component.translatable("menu.returnToGame").getString()));
         waitFor("world resumed after policy editor", () -> mc.screen == null);
+    }
+
+    private void monarchIdentityPlan(){
+        var originalFamily=new String[1];var originalProgress=new net.minecraft.nbt.CompoundTag[1];
+        var hadAttachments=new boolean[2];var originalAuthority=new com.huntersandgates.policy.AuthorityLedger[1];
+        serverAction("prepare disclosed earlier Monarch identity for real privacy controls",p->{
+            hadAttachments[0]=p.hasData(PowerProfiles.FAMILY);hadAttachments[1]=p.hasData(PowerProfiles.PROGRESSION);
+            originalFamily[0]=p.getData(PowerProfiles.FAMILY);originalProgress[0]=p.getData(PowerProfiles.PROGRESSION).copy();
+            PowerProfiles.assignForTest(p,PowerFamily.fromId("destruction").orElseThrow());grantFixtureMastery(p,"destruction");
+            galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(p,
+                    com.huntersandgates.monarch.MonarchTechniques.DESTRUCTION_BREATH);
+            originalAuthority[0]=PowerPolicyServer.authorityLedger(p.server);
+            check(!com.huntersandgates.monarch.MonarchDisclosure.displayed(p.server,com.huntersandgates.policy.PowerHolder.player(p.getUUID()),"destruction"),
+                    "A newly qualified native Monarch starts concealed");
+        });
+        action("open pause menu for personal Monarch privacy",()->mc.setScreen(new PauseScreen(true)));
+        action("open settings for personal Monarch privacy",()->clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("personal Monarch settings snapshot loaded",()->mc.screen instanceof PowerSettingsScreen screen&&!screen.pending());
+        action("show personal identity controls",()->{clickWidget("NPC mastery");settingsRuleList().setScrollAmount(0);});
+        waitFor("personal identity reveal control visible",()->revealSettingsWidget("Reveal"));
+        screenCapture("monarch_identity_controls");
+        action("reveal earned identity through the actual client button",()->clickWidget("Reveal"));
+        serverAwait("actual reveal command updates private server data",p->com.huntersandgates.monarch.MonarchDisclosure.displayed(p.server,
+                com.huntersandgates.policy.PowerHolder.player(p.getUUID()),"destruction"));
+        action("conceal earned identity through the actual client button",()->clickWidget("Conceal"));
+        serverAwait("actual conceal command updates private server data",p->!com.huntersandgates.monarch.MonarchDisclosure.displayed(p.server,
+                com.huntersandgates.policy.PowerHolder.player(p.getUUID()),"destruction"));
+        action("request private status through the actual client button",()->clickWidget("Status"));
+        serverAction("privacy controls preserve Authority and restore disclosed fixture prerequisites",p->{
+            check(PowerPolicyServer.authorityLedger(p.server).equals(originalAuthority[0]),"Privacy buttons changed earned Authority");
+            closeMonarchQualification();
+            if(hadAttachments[0])p.setData(PowerProfiles.FAMILY,originalFamily[0]);else p.removeData(PowerProfiles.FAMILY);
+            if(hadAttachments[1])p.setData(PowerProfiles.PROGRESSION,originalProgress[0]);else p.removeData(PowerProfiles.PROGRESSION);
+            settingsEvidence.put("monarch_identity_buttons",Map.of("rendered",true,"actual_reveal_command",true,
+                    "actual_conceal_command",true,"authority_preserved",true,"identity_setup","disclosed_native_qualification_fixture"));
+        });
+        action("close personal Monarch controls",()->clickWidget("Done"));
+        action("resume after personal Monarch controls",()->clickWidget(Component.translatable("menu.returnToGame").getString()));
+        waitFor("world resumed after personal Monarch controls",()->mc.screen==null);
     }
 
     private void countryPlan() {

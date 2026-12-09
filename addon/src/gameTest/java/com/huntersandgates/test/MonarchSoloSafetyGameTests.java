@@ -1,0 +1,80 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.monarch.*;
+import com.huntersandgates.policy.*;
+import com.huntersandgates.test.equipment.AuthorityFragmentFixture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.*;
+
+/** Actual outsiders and copied tags cannot help the original candidate or certify a solo award. */
+@GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
+public final class MonarchSoloSafetyGameTests {
+    @GameTest(template="empty",batch="monarch_solo_journal_codec",timeoutTicks=40)
+    public static void actualPersonalJournalRoundTripsAndPreservesMalformedOriginals(GameTestHelper helper){
+        var registry=helper.getLevel().registryAccess();var server=helper.getLevel().getServer();
+        var original=MonarchSoloTrialSavedData.get(server);var encoded=original.save(new net.minecraft.nbt.CompoundTag(),registry);
+        var restored=MonarchSoloTrialSavedData.load(encoded.copy(),registry);
+        helper.assertTrue(restored.healthy()&&restored.state().equals(original.state()),"The actual native journal round-trips every original holder and return point");
+        for(String key:java.util.List.of("schema","revision","visits","unknown")){
+            var malformed=encoded.copy();malformed.putString(key,"invalid");
+            var rejected=MonarchSoloTrialSavedData.load(malformed,registry);
+            helper.assertTrue(!rejected.healthy()&&rejected.save(new net.minecraft.nbt.CompoundTag(),registry).equals(malformed),
+                    "Malformed original "+key+" is preserved without opening an empty replacement journal");
+        }
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch="monarch_solo_foreign_presence",timeoutTicks=80)
+    public static void copiedSummonerTagsCannotBringACompanionIntoAPersonalTrial(GameTestHelper helper){
+        probe(helper,false);
+    }
+    @GameTest(template="empty",batch="monarch_solo_foreign_damage",timeoutTicks=80)
+    public static void foreignAttackCannotDamageAnOriginalTrialGuardOrGrantAuthority(GameTestHelper helper){
+        probe(helper,true);
+    }
+    private static void probe(GameTestHelper helper,boolean attack){
+        var scene=new MonarchAuthorityAdmissionGameTests.Scene(helper);LivingEntity outsider=null;
+        try{
+            scene.transcendent();var actor=scene.fixture.player;
+            var entry=helper.absolutePos(new BlockPos(2,3,2));
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+                helper.getLevel().setBlock(entry.offset(dx,-1,dz),Blocks.STONE.defaultBlockState(),3);
+                for(int dy=0;dy<3;dy++)helper.getLevel().setBlock(entry.offset(dx,dy,dz),Blocks.AIR.defaultBlockState(),3);
+            }
+            actor.connection.teleport(entry.getX()+.5,entry.getY(),entry.getZ()+.5,0,0);
+            AuthorityFragmentFixture.issue(helper,actor,"evolution");MonarchAuthorityTrials.attune(actor);
+            String message=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
+            helper.assertTrue(MonarchSoloTrials.active(actor),"Original survival player enters its actual private trial: "+message);
+            var realm=actor.serverLevel();var saved=MonarchSoloTrialSavedData.get(actor.server);
+            var visit=saved.state().active(scene.holder()).orElseThrow();
+            var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(realm).getInstance(visit.instance()).orElseThrow();
+            var guard=(LivingEntity)realm.getEntity(instance.encounter("vanguard").orElseThrow().trackedMobs().iterator().next());
+            outsider=EntityType.HUSK.create(realm);helper.assertTrue(outsider!=null,"Actual outsider exists");
+            outsider.setPos(actor.position().add(1,0,0));((Mob)outsider).setNoAi(true);
+            outsider.getPersistentData().putString("huntersgates_summoner",actor.getUUID().toString());
+            outsider.getPersistentData().putBoolean("huntersgates_temporary_summon",true);
+            // A copied ownership tag alone is insufficient; use a real body without a forged runtime session.
+            outsider.getPersistentData().remove("huntersgates_temporary_summon");
+            helper.assertTrue(realm.addFreshEntity(outsider),"The actual outsider reaches the chamber for rejection");
+            if(attack){
+                float before=guard.getHealth();
+                guard.hurt(outsider.damageSources().mobAttack(outsider),20);
+                helper.assertTrue(guard.getHealth()==before,"The foreign attack is rejected before it can reduce original guard health");
+            }
+            var foreign=outsider;
+            helper.runAfterDelay(3,()->{
+                try{
+                    helper.assertTrue(!MonarchAuthorityTrials.observing(actor)&&actor.level()==helper.getLevel()
+                            &&saved.state().visits().get(visit.instance()).status()==MonarchSoloTrialState.Status.CLOSED
+                            &&!saved.state().visits().get(visit.instance()).victory(),"The original candidate returns and the failed solo reservation closes");
+                    var progress=PowerPolicyServer.authorityLedger(actor.server).progress(scene.holder(),"evolution").orElseThrow();
+                    helper.assertTrue(progress.stage()==AuthorityLedger.Stage.ATTUNED&&!MonarchAuthorityTrials.partialQualified(actor)
+                            &&!MonarchAuthorityTrials.completeQualified(actor),"Foreign help neither refunds the original fragment nor grants Authority");
+                    helper.succeed();
+                }finally{foreign.discard();MonarchAuthorityTrials.abandon(actor);scene.close();}
+            });
+        }catch(Throwable failure){if(outsider!=null)outsider.discard();MonarchAuthorityTrials.abandon(scene.fixture.player);scene.close();throw failure;}
+    }
+}

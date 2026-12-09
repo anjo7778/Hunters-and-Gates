@@ -46,6 +46,7 @@ public final class MonarchSoloTrials {
     private static final class Run {
         final ServerLevel level;final Visit visit;final LivingEntity actor;
         final Set<ChunkPos> chunks=new HashSet<>();final Set<UUID> mobs=new HashSet<>();
+        final Map<UUID,Long> ownedFire=new HashMap<>();
         UUID boss;boolean returning;
         Run(ServerLevel level,Visit visit,LivingEntity actor){this.level=level;this.visit=visit;this.actor=actor;}
     }
@@ -82,6 +83,7 @@ public final class MonarchSoloTrials {
         var server=actor.getServer();var level=server.getLevel(DIMENSION);var data=MonarchSoloTrialSavedData.get(server);
         if(level==null||level.getDifficulty()==Difficulty.PEACEFUL)return "The solo trial realm requires hostile difficulty and its registered dimension.";
         if(!data.healthy())return "Your private trial return journal is unavailable; its original is preserved.";
+        if(level.getEntity(actor.getUUID())!=null)return "Your previous dimension transfer is settling. Try again in a moment.";
         var holder=AuthorityFragmentCustody.holder(actor);var state=data.state();int slot=state.availableSlot();
         if(state.active(holder).isPresent()||slot<0)return "A solo trial or return recovery is already reserved. Return or abandon it first.";
         if(!actor.level().dimension().equals(Level.OVERWORLD)||actor.isPassenger()||actor.isVehicle()
@@ -191,7 +193,7 @@ public final class MonarchSoloTrials {
     }
     private static LivingEntity move(LivingEntity actor,ServerLevel level,Vec3 at,float yaw,float pitch){
         actor.stopRiding();
-        if(actor instanceof ServerPlayer player){player.teleportTo(level,at.x,at.y,at.z,yaw,pitch);return player;}
+        if(actor instanceof ServerPlayer player){player.teleportTo(level,at.x,at.y,at.z,yaw,pitch);player.setDeltaMovement(Vec3.ZERO);player.fallDistance=0;return player;}
         return actor.changeDimension(new DimensionTransition(level,at,Vec3.ZERO,yaw,pitch,DimensionTransition.DO_NOTHING)) instanceof LivingEntity moved?moved:null;
     }
     private static boolean safe(ServerLevel level,LivingEntity actor,Vec3 at){
@@ -255,13 +257,29 @@ public final class MonarchSoloTrials {
     }
     private static void focus(Run run){
         if(!(run.actor instanceof HunterEntity hunter))return;
-        var rule=MonarchAuthorityTrials.npcCastPlan(hunter).targetRule().orElse(null);var current=hunter.getTarget();
+        var rule=MonarchAuthorityTrials.npcTrialTargetRule(hunter).orElse(null);var current=hunter.getTarget();
         if(current!=null&&current.isAlive()&&run.mobs.contains(current.getUUID())&&(rule==null||rule.matches(current.getUUID())))return;
         var target=run.mobs.stream().map(run.level::getEntity).filter(e->e instanceof LivingEntity).map(e->(LivingEntity)e)
                 .filter(e->e.isAlive()&&!e.isRemoved()&&(rule==null||rule.matches(e.getUUID()))
                     &&com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,e)&&PowerCombat.hasLoadedLineOfSight(hunter,e))
                 .min(Comparator.comparingDouble(hunter::distanceToSqr)).orElse(null);
         if(target!=null)hunter.setTarget(target);
+    }
+    /** Attribute only the exact finite ignition installed by a completed paid native cast.
+     * No entity tag, new damage or additional fire duration is created here. */
+    public static void ignited(LivingEntity actor,LivingEntity target,com.huntersandgates.platform.PowerEngine.StepLease lease){
+        var run=run(actor);
+        if(run==null||run.returning||target.level()!=run.level||!run.mobs.contains(target.getUUID())
+                ||!target.isOnFire()||!com.huntersandgates.power.NativeCastCommits.paidLease(actor,lease))return;
+        run.ownedFire.put(target.getUUID(),run.level.getGameTime()+target.getRemainingFireTicks());
+    }
+    private static boolean ownedIndirectDamage(Run run,LivingEntity victim,net.minecraft.world.damagesource.DamageSource source){
+        if(source.getEntity()!=null)return false;
+        if(source.is(net.neoforged.neoforge.common.NeoForgeMod.POISON_DAMAGE))
+            return PowerRuntime.ownsPhysicalStatus(run.actor,victim,net.minecraft.world.effect.MobEffects.POISON);
+        var until=run.ownedFire.get(victim.getUUID());long now=run.level.getGameTime();
+        return source.is(net.minecraft.world.damagesource.DamageTypes.ON_FIRE)&&until!=null&&now<=until
+                &&victim.isOnFire()&&victim.getRemainingFireTicks()<=until-now+1;
     }
     /** Region tickets own only our four chunks. Keep vanilla's empty-dimension timer from
      * suspending an actual NPC encounter; all entity, AI and cooldown ticks remain native. */
@@ -286,7 +304,14 @@ public final class MonarchSoloTrials {
                 com.mojang.logging.LogUtils.getLogger().warn("Monarch solo foreign presence instance={} bodies={}",run.visit.instance(),outsiders);
                 finish(run,false);continue;
             }
-            if(run.boss==null&&MonarchAuthorityTrials.readyForSoloBoss(run.actor))spawn(run,"sovereign",true);
+            // The guardian is also a real opportunity to demonstrate personal mastery.
+            // Clearing the vanguard may open its encounter; only the full paid proof plus
+            // original guardian defeat can award a stage.
+            boolean vanguardDefeated=run.boss==null&&run.mobs.stream().noneMatch(id->run.level.getEntity(id) instanceof LivingEntity mob&&mob.isAlive());
+            if(run.boss==null&&(vanguardDefeated||MonarchAuthorityTrials.readyForSoloBoss(run.actor)))spawn(run,"sovereign",true);
+            if(run.boss!=null&&run.level.getEntity(run.boss) instanceof LivingEntity boss&&!boss.isAlive()){
+                finish(run,false);continue;
+            }
             if(server.getTickCount()%10==0)focus(run);
             for(UUID id:run.mobs)if(run.level.getEntity(id) instanceof Mob mob&&mob.isAlive()&&mob.getTarget()==null)mob.setTarget(run.actor);
             if(server.getTickCount()%20==0&&run.actor instanceof HunterEntity hunter)com.huntersandgates.society.NativeSocietyMonarchAccess.checkpointSolo(hunter);
@@ -317,8 +342,7 @@ public final class MonarchSoloTrials {
         var source=event.getSource().getEntity();
         for(var run:List.copyOf(runs(level.getServer()).values()))if(run.mobs.contains(victim.getUUID())){
             if(source!=null&&run.mobs.contains(source.getUUID())&&source.level()==level)return;
-            if(source==null&&event.getSource().is(net.neoforged.neoforge.common.NeoForgeMod.POISON_DAMAGE)
-                    &&PowerRuntime.ownsPhysicalStatus(run.actor,victim,net.minecraft.world.effect.MobEffects.POISON))return;
+            if(ownedIndirectDamage(run,victim,event.getSource()))return;
             if(source!=run.actor&&!PowerRuntime.liveOwnedSummons(run.actor).contains(source)){
                 com.mojang.logging.LogUtils.getLogger().warn("Monarch solo foreign damage instance={} victim={} uuid={} source={} type={} key={} poison={} physicalOwned={} path={}",
                         run.visit.instance(),victim,victim.getUUID(),source,event.getSource().type(),event.getSource().typeHolder().unwrapKey(),victim.getEffect(net.minecraft.world.effect.MobEffects.POISON),
@@ -331,7 +355,7 @@ public final class MonarchSoloTrials {
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void death(LivingDeathEvent event){
         var boss=event.getEntity();if(!(boss.level() instanceof ServerLevel level)||!level.dimension().equals(DIMENSION))return;
         for(var run:runs(level.getServer()).values())if(boss.getUUID().equals(run.boss)&&authenticated(run,true)
-                &&(event.getSource().getEntity()==run.actor||PowerRuntime.liveOwnedSummons(run.actor).contains(event.getSource().getEntity()))
+                &&(event.getSource().getEntity()==run.actor||PowerRuntime.liveOwnedSummons(run.actor).contains(event.getSource().getEntity())||ownedIndirectDamage(run,boss,event.getSource()))
                 &&MonarchAuthorityTrials.readyForSoloBoss(run.actor))DEATHS.put(boss,new Terminal(run,boss));
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent event){

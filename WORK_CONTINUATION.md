@@ -1,22 +1,24 @@
-# Monarch development — active user direction
+# Monarch development â€” active user direction
 
 User explicitly requested private-by-default identity disclosure for **all nine Monarchs, players and NPCs**, voluntary reveal/conceal, and continued work until Monarch development is complete. Personal advancement trials are intended to be solo; ordinary raids may retain parties and earned owned summons may be used appropriately.
 
 Work on `diagnostic/monarch-void-pursuit-viability-20261207`. Public PR #318 remains draft. Read [identity privacy](docs/MONARCH_PRIVACY.md), [retained source-specific evidence](docs/verification/monarch-authority-20261208/monarch-completion/README.md), and the scratch implementation ledger `work/monarch-development-plan.json` / `work/monarch-solo-design.json`.
 
-**Privacy is implemented and passes the focused all-identity native tests. Overall development and solo Authority progression are NOT complete.** Player controls are in Power Settings → Mastery and `/huntermonarch identity`. Authenticated NPCs have saved private choices, operator controls and personality-driven decisions. Public inspection, local nameplates, remote Association/rankings and saved-nameplate loading use the privacy boundary. Private native job data remains owner-only in the pinned network sync.
+**Privacy is implemented and passes the focused all-identity native tests. Overall development and solo Authority progression are NOT complete.** Player controls are in Power Settings â†’ Mastery and `/huntermonarch identity`. Authenticated NPCs have saved private choices, operator controls and personality-driven decisions. Public inspection, local nameplates, remote Association/rankings and saved-nameplate loading use the privacy boundary. Private native job data remains owner-only in the pinned network sync.
 
 At `28c5054`, all 1,264 JVM tests / 279 suites, client-test compilation and all 119 selected native Monarch integration cases pass. Six focused native cases at `f18cbac` cover all nine player and nine NPC identities, real commands, unauthorized control, local witness memory, NPC choices, saved-data rejection and legacy nameplate loading. At `8467291`, all 633 Society-absent native cases pass in a fresh world. The original 632/633 failures are retained, including their exact stale-ledger and Iron fixture causes.
 
-Earlier Plague Partial awards were independently verified **under the older group-assisted battlefield protocol**. They do not validate the newly clarified solo design. Preserve every original receipt and failure without calling them solo acceptance. Latest old full journeys failed original boss altar navigation before any terminal award; prior second expeditions also failed true same-source spread. No Complete award is verified.
+Earlier Plague Partial awards were independently verified **under the older group-assisted battlefield protocol**. They do not validate the newly clarified solo design. Preserve every original receipt and failure without calling them solo acceptance. Latest old full journeys failed original boss altar navigation before any terminal award; prior second expeditions also failed true same-source spread. Those records do not qualify the new solo protocol. A later actual solo campaign is described below.
 
-Private native solo entry/encounter/return is implemented. Three actual player/NPC admission and return cases pass at `d20e9e6`. The source uses a separate `solo_expedition_v3` proof header and personal goals for Iron, Creation and NPC Judgment, while preserving native player Shadow and Judgment Hall owners. At `19506d7`, the first unaided Plague Partial combat test is running; no solo terminal award has yet passed. Next resolve the actual combat result and independently earn/audit both required stages, then exercise all nine supported NPC identities and the supported player routes. Reuse actual native encounter/spawn/scaling and paid effect owners; do not fabricate receipts, change God boss protection, create fake player companions, reset resources/cooldowns or relabel historical facts. Address NPC lifecycle/return durability, foreign aid rejection and original actor/owned-summon provenance. Complete final regression, rendered client verification, meaningful all-identity progression and balance checks before claiming completion.
+Private native solo entry/encounter/return is implemented. Three actual player/NPC admission and return cases pass at `d20e9e6`. New personal goals use `solo_expedition_v3`; native player Shadow and Judgment Hall retain their original progression owners. At `1add04a`, `samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials` passes in a fresh disposable world: the same original S-rank NPC consumes one fragment, earns both stages in distinct native instances through actual paid powers and original guardian defeats, and returns. Earlier mastery, identity qualification and fragment discovery are explicit fixture prerequisites. No companions, fake player, in-trial health/fatigue/cooldown resets, invulnerability or supplied later-stage facts are used. Saved native files, raw payment observations and an independent NBT/payment/roster audit are retained under `work/finish-monarch-solo-plague-complete-4`. Eight negative evidence controls also reject correctly. This is not a full-game acquisition or process-restart claim.
+
+Overall development remains active. The new all-nine NPC campaign found actual unmet prerequisite, owned-fire attribution, summon/opponent preference and same-tick return/reentry issues. Fixes and fresh runs are in progress; no all-nine success is claimed. Keep legitimate failed attempts, normal native resources and earlier-source results distinct. Next finish all supported solo routes, native lifecycle/return/foreign-aid controls, final regression and actual client conceal/reveal controls. Do not relabel old group awards as solo proof, weaken God boss protection, fabricate payments or modify installed packs/user saves.
 
 Prior authorization permits source/evidence publication to the existing draft branch. No merge, release, installed-pack activation or user-save modifications are authorized. Keep all finished and failed source-specific executions.
 
 The Food/Credits and Phase records below are inherited history.
 
-# Historical Food and Credits integration — alpha.4 candidate
+# Historical Food and Credits integration â€” alpha.4 candidate
 
 The active task in this integration branch is to finish the authorized food and
 Credits expansion while preserving existing worlds and the latest accepted source.
@@ -82,7 +84,7 @@ Current main's immutable Sans alpha.1, active pack pins and guide are preserved.
 The six paused power workers remain paused.
 
 
-# Phase 6 continuation — candidate, not released
+# Phase 6 continuation â€” candidate, not released
 
 ## Current Phase 6 acceptance checkpoint
 
@@ -142,7 +144,7 @@ provider preserves four stances, 21 combos, native Focus and dodge; it grants no
 independent Wukong spells. Agony and Moonless retain their original providers.
 
 For use, close Minecraft and Prism, open Test Studio **0.5.1 or newer**, choose
-**Hunters & Gates → Get latest build**, and confirm **Pack 0.6.0-alpha.1** and
+**Hunters & Gates â†’ Get latest build**, and confirm **Pack 0.6.0-alpha.1** and
 **Powers 0.6.0-alpha.1** before launching. Publication and activation do not by
 themselves update a user's local installation.
 
@@ -239,7 +241,7 @@ Their present-tense status, older version numbers, default-off policy and
 remaining-gate descriptions apply to those recorded sources; the current
 status above supersedes them without changing their original evidence.
 
-### Manhwa / Phase 2 / Phase 4 integration candidate — NOT RELEASED
+### Manhwa / Phase 2 / Phase 4 integration candidate â€” NOT RELEASED
 
 This frozen reconciliation combines stacked immersion a500e88ab65fdec504027bae947c993c68ef78f0 with main b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5. Preserve both acceptance histories. The retained 0.6.0-alpha.1 addon version is a development candidate only; no tag, publication, release or activation is authorized by this merge. See docs/MANHWA_CITY_INTEGRATION.md.
 
@@ -256,7 +258,7 @@ not yet published or activated; the managed pack still selects `0.5.0-alpha.5`.
 The previous Phase 5 delivery record is retained below as historical release
 evidence. It is not the acceptance record for this branch's new source.
 
-### Phase 5 — historical release handoff and delivery guide
+### Phase 5 â€” historical release handoff and delivery guide
 
 #### Completed implementation and publication
 
@@ -302,10 +304,10 @@ must pass actual-pack compatibility and Windows installation, update, rollback,
 resynchronization and repair before merge. The merged review and successful
 checks form the activation receipt; no self-referential commit field is needed.
 
-Once that accepted definition reaches `main`, Studio's **Hunters & Gates →
+Once that accepted definition reaches `main`, Studio's **Hunters & Gates â†’
 Get latest build** synchronizes it. The synchronized details should show
 **Pack 0.5.0-alpha.5** and **Powers 0.5.0-alpha.5** before **Launch test instance**.
-Open **Hunter Tablet → Tournaments** or **Hunter Society → Tournaments** to use
+Open **Hunter Tablet â†’ Tournaments** or **Hunter Society â†’ Tournaments** to use
 the new system. The release and pin do not establish a user's local installation.
 
 For later maintenance, use the recorded release bytes and
@@ -315,13 +317,13 @@ continues to govern other phases, and historical Phase 3 evidence is preserved.
 
 #### Scope and evidence boundaries
 
-The owner explicitly builds and registers arenas on suitable loaded 27 × 27
+The owner explicitly builds and registers arenas on suitable loaded 27 Ã— 27
 fields; city generation does not place them automatically. Guild championships
 use one representative per native guild in individual bouts. Phase 3's existing
 seven-day raid challenges remain separate.
 
-Client8 observes native/HUD mana maxima **11,000 → 1,000 → 11,000**, effective
-intelligence **100 → 5 → 100**, movement **0.6 → 0.12 → 0.6**, and spent mana
+Client8 observes native/HUD mana maxima **11,000 â†’ 1,000 â†’ 11,000**, effective
+intelligence **100 â†’ 5 â†’ 100**, movement **0.6 â†’ 0.12 â†’ 0.6**, and spent mana
 **275 unchanged during lease apply/clear**. Native/civic S rank, the 10,000-gold
 wallet and country 5 remain unchanged through real E-ceiling entry/withdrawal.
 Regeneration was paused for that isolated comparison and restored; later
@@ -360,9 +362,9 @@ not a claim of acceptance or the latest repository/pack state.
 
 ---
 
-### Phase 4 — finish acceptance, publication and activation
+### Phase 4 â€” finish acceptance, publication and activation
 
-## Current handoff to Codex — December 2, 2026
+## Current handoff to Codex â€” December 2, 2026
 
 The user asked Codex to handle the remaining work. Start with
 [PHASE4_CODEX_HANDOFF.md](docs/PHASE4_CODEX_HANDOFF.md) on
@@ -377,7 +379,7 @@ loading for the user's handoff; it is interrupted, neither passed nor failed.
 Main and the active alpha.5 pack remain unchanged. Complete actual acceptance,
 publication and separate activation before calling Phase 4 finished.
 
-The user explicitly requested complete Phase 4.1–4.18 delivery, most recently
+The user explicitly requested complete Phase 4.1â€“4.18 delivery, most recently
 on 2026-12-02. Continue through publication and separate Test Studio activation.
 The prior Phase 5 release history below remains valid and must be preserved.
 
@@ -388,7 +390,7 @@ continue in a new chat. Start with
 Phase 4 is **not finished, released, or activated**. Do not restart completed
 work or mistake the historical passing checks below for final-source acceptance.
 
-#### Resumed continuation — road controls and native terminal correction
+#### Resumed continuation â€” road controls and native terminal correction
 
 The saved remote checkpoint `4a43b13adf19fdc373059fe4ef432bd16c6e57f9`
 was authenticated against its complete tree
@@ -612,7 +614,7 @@ Other fixture budgets, native per-wait bounds and 240-second step/stall guards
 remain unchanged. Actual final combined acceptance, publication and activation
 are still pending; component proofs do not grant completion.
 
-#### Prior Phase 5 — release handoff and delivery guide
+#### Prior Phase 5 â€” release handoff and delivery guide
 
 #### Completed implementation and publication
 
@@ -658,10 +660,10 @@ must pass actual-pack compatibility and Windows installation, update, rollback,
 resynchronization and repair before merge. The merged review and successful
 checks form the activation receipt; no self-referential commit field is needed.
 
-Once that accepted definition reaches `main`, Studio's **Hunters & Gates →
+Once that accepted definition reaches `main`, Studio's **Hunters & Gates â†’
 Get latest build** synchronizes it. The synchronized details should show
 **Pack 0.5.0-alpha.5** and **Powers 0.5.0-alpha.5** before **Launch test instance**.
-Open **Hunter Tablet → Tournaments** or **Hunter Society → Tournaments** to use
+Open **Hunter Tablet â†’ Tournaments** or **Hunter Society â†’ Tournaments** to use
 the new system. The release and pin do not establish a user's local installation.
 
 For later maintenance, use the recorded release bytes and
@@ -671,13 +673,13 @@ continues to govern other phases, and historical Phase 3 evidence is preserved.
 
 #### Scope and evidence boundaries
 
-The owner explicitly builds and registers arenas on suitable loaded 27 × 27
+The owner explicitly builds and registers arenas on suitable loaded 27 Ã— 27
 fields; city generation does not place them automatically. Guild championships
 use one representative per native guild in individual bouts. Phase 3's existing
 seven-day raid challenges remain separate.
 
-Client8 observes native/HUD mana maxima **11,000 → 1,000 → 11,000**, effective
-intelligence **100 → 5 → 100**, movement **0.6 → 0.12 → 0.6**, and spent mana
+Client8 observes native/HUD mana maxima **11,000 â†’ 1,000 â†’ 11,000**, effective
+intelligence **100 â†’ 5 â†’ 100**, movement **0.6 â†’ 0.12 â†’ 0.6**, and spent mana
 **275 unchanged during lease apply/clear**. Native/civic S rank, the 10,000-gold
 wallet and country 5 remain unchanged through real E-ceiling entry/withdrawal.
 Regeneration was paused for that isolated comparison and restored; later

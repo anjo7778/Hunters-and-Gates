@@ -15,52 +15,124 @@ import net.neoforged.neoforge.gametest.*;
 public final class NativeSocietyMonarchSoloGameTests {
     @GameTest(template="empty",batch="monarch_solo_paid_plague",timeoutTicks=3600)
     public static void plagueNpcEarnsPartialInItsOwnNativeTrialWithoutPartyAssistance(GameTestHelper helper){
-        var probe=new PlagueProbe(helper,false);
+        var probe=new SoloProbe(helper,"plague",false);
         helper.onEachTick(probe::tick);
     }
     @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=18000)
     public static void samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials(GameTestHelper helper){
-        var probe=new PlagueProbe(helper,true);helper.onEachTick(probe::tick);
+        var probe=new SoloProbe(helper,"plague",true);helper.onEachTick(probe::tick);
     }
-    private static final class PlagueProbe {
+    @GameTest(template="empty",batch="monarch_solo_paid_shadow",timeoutTicks=18000)
+    public static void sameShadowNpcEarnsBothStagesAlone(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"shadow",true);helper.onEachTick(probe::tick);
+    }
+    @GameTest(template="empty",batch="monarch_solo_paid_destruction",timeoutTicks=18000)
+    public static void sameDestructionNpcEarnsBothStagesAlone(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"destruction",true);helper.onEachTick(probe::tick);
+    }
+    @GameTest(template="empty",batch="monarch_solo_paid_judgment",timeoutTicks=18000)
+    public static void sameJudgmentNpcEarnsBothStagesAlone(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"judgment",true);helper.onEachTick(probe::tick);
+    }
+    @GameTest(template="empty",batch="monarch_solo_paid_frost",timeoutTicks=18000)
+    public static void sameFrostNpcEarnsBothStagesAlone(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"frost",true);helper.onEachTick(probe::tick);
+    }
+    @GameTest(template="empty",batch="monarch_solo_paid_evolution",timeoutTicks=18000)
+    public static void sameEvolutionNpcEarnsBothStagesAlone(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"evolution",true);helper.onEachTick(probe::tick);
+    }
+    @GameTest(template="empty",batch="monarch_solo_paid_iron_body",timeoutTicks=18000)
+    public static void sameIronBodyNpcEarnsBothStagesAlone(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"iron_body",true);helper.onEachTick(probe::tick);
+    }
+    @GameTest(template="empty",batch="monarch_solo_paid_creation",timeoutTicks=18000)
+    public static void sameCreationNpcEarnsBothStagesAlone(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"creation",true);helper.onEachTick(probe::tick);
+    }
+    @GameTest(template="empty",batch="monarch_solo_paid_void",timeoutTicks=18000)
+    public static void sameVoidNpcEarnsBothStagesAlone(GameTestHelper helper){
+        var probe=new SoloProbe(helper,"void",true);helper.onEachTick(probe::tick);
+    }
+    private static final class SoloProbe {
         final GameTestHelper helper;final net.minecraft.server.MinecraftServer server;final PowerPolicy original;
         final ManagedFamilyFixture fixture;final java.util.UUID body;final PowerHolder holder;
+        final String monarch,family;final java.util.List<com.huntersandgates.test.monarch.MonarchMaterialFixture.Scope> stock=new java.util.ArrayList<>();
+        final java.util.List<java.util.UUID> initialGear=new java.util.ArrayList<>();
         final boolean completeJourney;final AuthoritySettings originalAuthority;
-        HunterEntity actor;boolean closed;long started,partialFinished=-1;java.util.UUID partialInstance;
+        HunterEntity actor;boolean closed;long started,partialFinished=-1,returnedAt=-1;java.util.UUID partialInstance;
         com.huntersandgates.power.NativeCastCommits.Subscription watch;HunterEntity watched;long refreshWatch;
         final java.util.Map<java.util.UUID,com.huntersandgates.power.NativeCastCommits.Receipt> payments=new java.util.LinkedHashMap<>();
-        PlagueProbe(GameTestHelper helper,boolean completeJourney){
-            this.helper=helper;this.completeJourney=completeJourney;server=helper.getLevel().getServer();original=PowerPolicyServer.policy(server);
+        SoloProbe(GameTestHelper helper,String monarch,boolean completeJourney){
+            this.helper=helper;this.monarch=monarch;this.family=MonarchRoster.byId(monarch).orElseThrow().npcFamilyId();this.completeJourney=completeJourney;server=helper.getLevel().getServer();original=PowerPolicyServer.policy(server);
             originalAuthority=PowerPolicyServer.authorityLedger(server).settings();
             if(completeJourney){var ledger=PowerPolicyServer.authorityLedger(server);PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),ledger,
                     ledger.withSettings(new AuthoritySettings(originalAuthority.npcFragmentOwnership(),originalAuthority.npcTrading(),originalAuthority.npcPartial(),true,
                             originalAuthority.discoveryChancePerMillion(),originalAuthority.npcAccess())));}
-            var families=new java.util.LinkedHashMap<>(original.families());var rule=families.get("poison");
-            families.put("poison",new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED,rule.rarity(),rule.playerWeight(),rule.npcWeight(),true,false,
+            var families=new java.util.LinkedHashMap<>(original.families());var rule=families.get(family);
+            families.put(family,new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED,rule.rarity(),rule.playerWeight(),rule.npcWeight(),true,false,
                     new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.TRANSCENDENT)));
             PowerPolicyServer.update(server,PowerPolicyServer.revision(server),new PowerPolicy(families,original.playerPools(),original.npcPools(),original.npcMastery(),original.playerStart(),
                     new MonarchRules(MonarchRules.Mode.LIVING_WORLD,false,0)));
-            fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow(),"S");actor=fixture.hunter;body=actor.getUUID();holder=MonarchDisclosure.holder(actor);
+            String role=switch(monarch){case "iron_body"->"Tanker";default->"Fighter";};
+            fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId(family).orElseThrow(),"S",role);actor=fixture.hunter;body=actor.getUUID();holder=MonarchDisclosure.holder(actor);
             try{
-                NativeSocietyMonarchFixtures.qualify(helper,actor,"plague");actor.setNoGravity(false);actor.setHealth(actor.getMaxHealth());
+                NativeSocietyMonarchFixtures.qualify(helper,actor,monarch);prepareEarlierKit();actor.setNoGravity(false);actor.setHealth(actor.getMaxHealth());
                 helper.getLevel().setBlock(actor.blockPosition().below(),Blocks.STONE.defaultBlockState(),3);
                 MonarchAuthorityRuntimeFixture.attuned(helper,actor);fixture.target.discard();actor.setTarget(null);fixture.allowNativeDecisions();
                 String result=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
                 var realm=server.getLevel(MonarchSoloTrials.DIMENSION);
                 if(realm!=null&&realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
-                helper.assertTrue(MonarchAuthorityTrials.observing(actor),"The actual attuned Plague holder enters alone: "+result);
+                helper.assertTrue(MonarchAuthorityTrials.observing(actor),"The actual attuned "+monarch+" holder enters alone: "+result);
                 started=helper.getTick();observePayments();
                 com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_BEGIN holder={} body={} health={}/{} nativePower={}",holder.key(),body,actor.getHealth(),actor.getMaxHealth(),NativePowerStorage.state(actor));
             }catch(Throwable failure){close();throw failure;}
+        }
+        /** Explicit earlier training and finite initial supplies, never Authority facts or in-trial refills. */
+        void prepareEarlierKit(){
+            var portfolio=com.huntersandgates.progression.PowerProgression.get(actor).orElseThrow();
+            var progress=portfolio.families().get(family);var certificates=new java.util.HashSet<>(progress.completed());
+            if(monarch.equals("frost"))MonarchFrostDevelopment.challenges().forEach(c->certificates.add(c.id()));
+            if(monarch.equals("iron_body"))MonarchIronDevelopment.challenges().forEach(c->certificates.add(c.id()));
+            MonarchLineages.certificates().stream().filter(c->c.monarch().equals(monarch)).forEach(c->certificates.add(c.challenge().id()));
+            if(monarch.equals("judgment"))certificates.add(MonarchResearch.JUDGMENT_AID);
+            helper.assertTrue(certificates.equals(progress.completed())||SocietyPowerAccess.updatePortfolio(actor,portfolio.revision(),portfolio.progress(family,
+                    new com.huntersandgates.progression.FamilyProgress(progress.earned(),certificates,progress.evidence(),progress.legacyAbilities(),progress.lastOutcomeTick()))),
+                    "Earlier learned kit is an explicit fixture prerequisite, not an earned Authority stage");
+            // The same disclosed S-rank expedition investment for every identity.
+            // Each actual original item has finite encoded charges and native cooldowns;
+            // its normal NPC decision owner may spend it, including between distinct trials.
+            try{
+                var commerce=SocietyServices.state(server).commerce();
+                var field=com.huntersandgates.society.commerce.CommerceState.class.getDeclaredField("lots");field.setAccessible(true);
+                @SuppressWarnings("unchecked") var lots=(java.util.Map<java.util.UUID,com.huntersandgates.society.commerce.CommerceState.Lot>)field.get(commerce);
+                for(String id:java.util.List.of("huntersgates:regeneration_ring","huntersgates:lifeweaver_pendant")){
+                    var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
+                    var original=new net.minecraft.world.item.ItemStack(item);
+                    helper.assertTrue(!original.isEmpty(),"An actual registered finite earlier expedition item exists: "+id);
+                    var lot=new com.huntersandgates.society.commerce.CommerceState.Lot(java.util.UUID.randomUUID(),
+                            com.huntersandgates.society.commerce.CommerceState.Owner.hunter(holder.id()),
+                            (net.minecraft.nbt.CompoundTag)original.save(server.registryAccess()),"HG TEST ONLY - disclosed finite S-rank expedition supplies",0);
+                    helper.assertTrue(lots.putIfAbsent(lot.id,lot)==null,"One original finite gear lot is allocated before the first trial");initialGear.add(lot.id);
+                }
+                com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld()).setDirty();
+            }catch(ReflectiveOperationException error){throw new AssertionError("Cannot prepare original finite expedition items",error);}
+            if(monarch.equals("creation")){
+                var supplier=((NativeSocietyCombatGameTests.Fixture)fixture.nativeFixture).observer().player;
+                for(int n=0;n<8;n++)stock.add(com.huntersandgates.test.monarch.MonarchMaterialFixture.prepare(actor,supplier,MonarchTechniques.CREATION_WORKSHOP));
+                var armor=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE);armor.setDamageValue(64);
+                actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,armor);
+            }
         }
         void tick(){
             if(closed)return;
             try{
                 for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity current){actor=current;break;}
-                var ledger=PowerPolicyServer.authorityLedger(server);var progress=ledger.progress(holder,"plague").orElseThrow();
-                if(helper.getTick()%100==0||helper.getTick()-started<100&&helper.getTick()%10==0)com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_TICK elapsed={} health={}/{} target={} status={} proof={}",
-                        helper.getTick()-started,actor.getHealth(),actor.getMaxHealth(),actor.getTarget(),MonarchAuthorityTrials.describe(actor),
-                        ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.stage()!=AuthorityLedger.Stage.ATTUNED).toList());
+                var ledger=PowerPolicyServer.authorityLedger(server);var progress=ledger.progress(holder,monarch).orElseThrow();
+                if(helper.getTick()%100==0)com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_PROGRESS monarch={} elapsed={} health={}/{} target={} status={} liveFacts={}",
+                        monarch,helper.getTick()-started,actor.getHealth(),actor.getMaxHealth(),actor.getTarget(),MonarchAuthorityTrials.describe(actor),
+                        ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.status()==AuthorityLedger.AttemptStatus.ACTIVE)
+                            .map(a->a.facts().values().stream().map(AuthorityLedger.Fact::objective).toList()).toList());
                 observePayments();
                 helper.assertTrue(ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.stage()!=AuthorityLedger.Stage.ATTUNED).count()<=12,
                         "The diagnostic campaign has a finite twelve-attempt budget; repeated admission failures must be fixed");
@@ -76,6 +148,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 if(!MonarchAuthorityTrials.observing(actor)){
                     helper.assertTrue(actor.isAlive()&&!actor.isRemoved(),"Only the original living character can retry a failed personal trial");
                     if(actor.level().dimension().equals(MonarchSoloTrials.DIMENSION))return; // wait for the actual server-owned return
+                    if(returnedAt<0)returnedAt=helper.getTick();
                     if(progress.stage()==AuthorityLedger.Stage.PARTIAL){
                         helper.assertTrue(MonarchAuthorityTrials.partialQualified(actor)&&!MonarchAuthorityTrials.completeQualified(actor),"The original earned Partial remains qualified after return");
                         assertPayments(ledger.attempts().get(progress.partial()));
@@ -84,8 +157,8 @@ public final class NativeSocietyMonarchSoloGameTests {
                             com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_PARTIAL_RETURN holder={} instance={} health={} fatigue={} power={}",holder.key(),partialInstance,actor.getHealth(),profile().combatFatigue,NativePowerStorage.state(actor));}
                     }else helper.assertTrue(completeJourney,"This exact Partial-only case must complete its first native attempt");
                     var profile=profile();long now=server.overworld().getGameTime();var power=NativePowerStorage.state(actor).orElseThrow();
-                    if(profile.combatFatigue<=5&&power.ready(MonarchTechniques.PLAGUE_DOMAIN,now)&&power.ready(MonarchTechniques.PLAGUE_BROOD,now)
-                            &&power.ready(MonarchTechniques.PLAGUE_MANIFESTATION,now)&&actor.getHealth()>=actor.getMaxHealth()*.9f){
+                    if(helper.getTick()-returnedAt>=20&&profile.combatFatigue<=5&&MonarchAuthorityProof.soloGoals(monarch,progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE)
+                            .stream().filter(g->!g.incoming()).allMatch(g->power.ready(g.ability(),now))&&actor.getHealth()>=actor.getMaxHealth()*.5f){
                         var requested=progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE;
                         String result=MonarchAuthorityTrials.begin(actor,requested);
                         var realm=server.getLevel(MonarchSoloTrials.DIMENSION);if(realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
@@ -93,14 +166,15 @@ public final class NativeSocietyMonarchSoloGameTests {
                         var active=MonarchSoloTrialSavedData.get(server).state().active(holder).orElseThrow();
                         helper.assertTrue(partialInstance==null||!active.instance().equals(partialInstance),"Every retry and Complete use distinct actual native instances");
                         observePayments();
+                        returnedAt=-1;
                         com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_FRESH_ENTER holder={} stage={} instance={} elapsed={} health={} fatigue={} power={}",holder.key(),requested,active.instance(),
                                 helper.getTick()-started,actor.getHealth(),profile.combatFatigue,NativePowerStorage.state(actor));
                     }
                     if(helper.getTick()-started>17000)helper.fail("The original NPC did not naturally recover and earn both solo stages within the diagnostic budget");
                     return;
                 }
-                helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided Plague candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
-                if(helper.getTick()-started>(completeJourney?17000:3400))helper.fail("Solo Plague did not finish within the diagnostic combat budget");
+                helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided "+monarch+" candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
+                if(helper.getTick()-started>(completeJourney?17000:3400))helper.fail("Solo "+monarch+" did not finish within the diagnostic combat budget");
             }catch(Throwable failure){close();throw failure;}
         }
         com.nexshey.huntersociety.data.SocietyHunterProfile profile(){
@@ -132,7 +206,14 @@ public final class NativeSocietyMonarchSoloGameTests {
         void close(){
             if(closed)return;closed=true;if(watch!=null)watch.close();
             try{MonarchAuthorityTrials.abandon(actor);for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity returned){NativeSocietyMonarchFixtures.release(returned);returned.discard();}}
-            finally{try{fixture.close();}finally{PowerPolicyServer.update(server,PowerPolicyServer.revision(server),original);
+            finally{try{
+                for(var supplied:stock)supplied.close();
+                try{
+                    var commerce=SocietyServices.state(server).commerce();var field=com.huntersandgates.society.commerce.CommerceState.class.getDeclaredField("lots");field.setAccessible(true);
+                    var lots=(java.util.Map<?,?>)field.get(commerce);for(var id:initialGear)lots.remove(id);com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld()).setDirty();
+                }catch(ReflectiveOperationException error){throw new AssertionError("Cannot retire exact disposable expedition items",error);}
+                fixture.close();
+            }finally{PowerPolicyServer.update(server,PowerPolicyServer.revision(server),original);
                 var ledger=PowerPolicyServer.authorityLedger(server);PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),ledger,ledger.withSettings(originalAuthority));}}
         }
     }

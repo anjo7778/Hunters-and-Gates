@@ -169,6 +169,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         String trialIdentity() { return "plague"; }
         String trialFamily() { return "poison"; }
         @Override SocietyHunterProfile prerequisiteProfile(int index){
+            if(index==1&&trialIdentity().equals("plague"))return new SocietyHunterProfile(UUID.nameUUIDFromBytes(
+                    "huntersgates:plague_authority:original_cover".getBytes(java.nio.charset.StandardCharsets.UTF_8)),
+                    null,"Plague Authority native cover","S","Tanker");
             if(index!=0||!trialIdentity().equals("plague"))return super.prerequisiteProfile(index);
             return new SocietyHunterProfile(UUID.nameUUIDFromBytes("huntersgates:plague_authority:original_caster".getBytes(
                     java.nio.charset.StandardCharsets.UTF_8)),null,"Plague Authority native caster","S","Mage");
@@ -1088,6 +1091,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         int bossPlannerCalls,bossPlannerSuccesses;
         int transitPlannerCalls,transitPlannerSuccesses;
         int nativeBossMovementUpdates;
+        final List<HunterEntity> originalCover=new ArrayList<>();
+        final Map<UUID,Long> coverStartingSkills=new LinkedHashMap<>();
+        boolean coverConfigured,coverFinalPause;
         Vec3 lastNativeFollowingPosition;
         List<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds> originalRoomBounds;
         int[] originalLairDistance;
@@ -1103,7 +1109,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override boolean nativeAttackFrame(StackWalker.StackFrame frame){
             return super.nativeAttackFrame(frame)
                     ||frame.getClassName().equals(com.huntersandgates.integration.NativeHunterAccess.class.getName())&&frame.getMethodName().equals("hurt")
-                    ||frame.getClassName().equals(HunterCombatAIManager.class.getName())&&frame.getMethodName().equals("execute");
+                    ||frame.getClassName().equals(HunterCombatAIManager.class.getName())&&frame.getMethodName().equals("execute")
+                    ||frame.getClassName().equals(HunterCombatMovementManager.class.getName())&&frame.getMethodName().equals("tryBacklineBasicAttack");
         }
         @Override boolean hasRequiredNativeAttackEvidence(){return nativeHits>0&&damage>0;}
         @Override boolean approachForNpcMelee(boolean expectProtected)throws Exception{
@@ -1171,6 +1178,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                             && NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                     "The original paid sequence remains live through the same native boss expedition: "+status().substring(0,Math.min(700,status().length())));
             nextAction="original boss and native altar window";
+            updateOriginalCover();
             boolean nativeCasterPosition=ordinaryMeleeRefused&&"Mage".equalsIgnoreCase(finderProfile.hunterClass)
                     &&lair.bounds().contains(hunter.player.blockPosition());
             if ((!lair.bounds().contains(raidBody.blockPosition()) || !lair.bounds().contains(hunter.player.blockPosition()))
@@ -1230,6 +1238,41 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             if(target==null)return;
             raidBody.setTarget(target);refreshPlannerWatch();transitPlannerCalls++;
             if(NativeSocietyPowerBridge.tickCombat(raidBody))transitPlannerSuccesses++;
+        }
+        void updateOriginalCover(){
+            if(!coverConfigured){
+                coverConfigured=true;
+                var candidates=originalHelpers.keySet().stream().filter(body->body!=raidBody&&!authorityControlHelpers.contains(body))
+                        .sorted(Comparator.comparingInt(body->"Tanker".equalsIgnoreCase(originalHelpers.get(body).profile().hunterClass)?0:1)).toList();
+                for(var body:candidates){
+                    if(originalCover.size()==2)break;
+                    if(body.isRemoved()||!body.isAlive()||body.level()!=dungeon||dungeon.getEntity(body.getUUID())!=body)continue;
+                    body.setNoAi(false);
+                    if(NativeAegisDiscovery.npcParty(body,instance.id())==null){body.setNoAi(true);continue;}
+                    originalCover.add(body);coverStartingSkills.put(body.getUUID(),originalHelpers.get(body).profile().combatSkillsUsed);
+                }
+                helper.assertTrue(originalCover.size()==2,"Two exact original admitted companions supply controlled native cover");
+                companionsPausedForBoss=false;
+            }
+            if(boss.getHealth()<=initialBossMaxHealth*.3)coverFinalPause=true;
+            for(var body:originalCover){
+                helper.assertTrue(!body.isRemoved()&&body.isAlive()&&dungeon.getEntity(body.getUUID())==body,
+                        "Cover retains the same living original party bodies");
+                body.setNoAi(coverFinalPause);
+                if(!coverFinalPause){
+                    var target=PowerTargets.hostiles(body,16,8,enemy->enemy!=boss).stream().findFirst().orElse(null);
+                    body.setTarget(target);
+                }
+            }
+        }
+        Map<String,Object> originalCoverEvidence(){
+            var bodies=new LinkedHashMap<String,String>();long actions=0;
+            for(var body:originalCover){
+                var profile=originalHelpers.get(body).profile();bodies.put(body.getStringUUID(),profile.hunterId.toString());
+                actions+=Math.max(0,profile.combatSkillsUsed-coverStartingSkills.getOrDefault(body.getUUID(),profile.combatSkillsUsed));
+            }
+            return Map.of("original_bodies_and_profiles",bodies,"native_skill_actions",actions,"controlled_targets_and_final_pause",true,
+                    "final_pause_observed",coverFinalPause,"resources_or_cooldowns_reset",false);
         }
         static List<Integer> bounds(net.solocraft.dungeon.runtime.DungeonInstanceSavedData.Bounds value) {
             return List.of(value.min().getX(),value.min().getY(),value.min().getZ(),
@@ -1453,7 +1496,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("original_body_movement_during_player_only_routes",nativeBodyMovementObservations);
             row.put("boss_phase_planner_calls",bossPlannerCalls);row.put("boss_phase_planner_successes",bossPlannerSuccesses);
             row.put("transit_planner_calls",transitPlannerCalls);row.put("transit_planner_successes",transitPlannerSuccesses);
-            row.put("boss_damage_scope","original_native_melee_and_attributed_magic");row.put("native_boss_movement_updates",nativeBossMovementUpdates);
+            row.put("boss_damage_scope","original_native_melee_ranged_and_attributed_magic");row.put("native_boss_movement_updates",nativeBossMovementUpdates);
+            row.put("original_party_cover",originalCoverEvidence());
             row.put("saved_world_readback",true);
             row.put("ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));
@@ -1611,7 +1655,8 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("first_partial_award",firstAward);row.put("second_ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             row.put("second_native_deaths",realDeaths);row.put("second_native_drops",realDrops);row.put("second_native_hits",nativeHits);row.put("second_native_damage",damage);
             row.put("second_transit_planner_calls",transitPlannerCalls);row.put("second_transit_planner_successes",transitPlannerSuccesses);
-            row.put("boss_damage_scope","original_native_melee_and_attributed_magic");row.put("second_native_boss_movement_updates",nativeBossMovementUpdates);
+            row.put("boss_damage_scope","original_native_melee_ranged_and_attributed_magic");row.put("second_native_boss_movement_updates",nativeBossMovementUpdates);
+            row.put("second_original_party_cover",originalCoverEvidence());
             row.put("second_original_boss_health",initialBossHealth);row.put("second_original_boss_max_health",initialBossMaxHealth);
             Files.writeString(evidenceFile(),new GsonBuilder().setPrettyPrinting().create().toJson(row));completeSaved=true;return true;
         }
@@ -1645,6 +1690,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             bossPlayerRoute.clear();bossBodyRoute.clear();visitedBossWaypoints.clear();originalRoomBounds=null;originalLairDistance=null;originalLairRoom=-1;originalRoomGraph.clear();
             transitPlannerCalls=transitPlannerSuccesses=0;
             nativeBossMovementUpdates=0;
+            originalCover.clear();coverStartingSkills.clear();coverConfigured=coverFinalPause=false;
             originalNativeFollowing=false;lastNativeFollowingPosition=null;nextBossRouteSearch=nextPlagueTargetSearch=0;
             plagueDiagnosticSamples=plaguePlannerSamples=plaguePositionSamples=plagueBroodPositionSamples=plagueIncomingSamples=plagueDamageSamples=0;
             plaguePlannerTruncated=plagueDiagnosticOverflow=false;plagueTraceWindows.clear();plagueIncomingByPath.clear();plagueDamageByPath.clear();observedBroodBodies.clear();plagueHitBefore.clear();

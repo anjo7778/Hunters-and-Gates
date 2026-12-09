@@ -411,11 +411,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 if(!entryAcknowledged){acknowledgeTravel();entryAcknowledged=true;}
                 var id = UUID.fromString(hunter.player.getPersistentData().getString("slr_dungeon_instance"));
                 instance = DungeonInstanceSavedData.get(server).getInstance(id).orElseThrow();
+                boolean expectedInventory=expectedInstanceInventory();
                 helper.assertTrue(instance.dungeonId().equals(DUNGEON) && instance.dimension().equals(DESTINATION)
                                 && !instance.completed() && instance.participants().equals(Set.of(hunter.player.getUUID()))
                                 && id.toString().equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
-                                && expectedInstanceInventory(),
-                        "The real God gate generates one fresh native instance and admits exactly its authorized participant");
+                                && expectedInventory,
+                        "The real God gate generates one fresh native instance and admits exactly its authorized participant: dungeon="
+                                +instance.dungeonId()+" dimension="+instance.dimension().location()+" completed="+instance.completed()
+                                +" participants="+instance.participants()+" current="+id+" gate_instance="
+                                +gate.getPersistentData().getString("slr_datapack_gate_instance")+" inventory="+expectedInventory);
                 var deposits = GateDepositLedger.get(server);
                 helper.assertTrue(deposits.healthy() && deposits.size() == expectedDepositCount() && deposits.receipt(id)
                                 .filter(value -> value.nativeThreat() == 9 && value.plannedBlocks() == GateDepositPlan.count(9)

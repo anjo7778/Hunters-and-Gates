@@ -1608,7 +1608,21 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         @Override Path evidenceFile(){return Path.of(expedition==1?"monarch-npc-plague-first-partial-evidence.json":"monarch-npc-plague-complete-evidence.json");}
         @Override Stage trialStage(){return expedition==1?Stage.PARTIAL:Stage.COMPLETE;}
         @Override int expectedDepositCount(){return expedition;}
-        @Override boolean expectedInstanceInventory(){return net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(server).listInstances().size()==expedition;}
+        @Override boolean expectedInstanceInventory(){
+            var originals=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(server).listInstances();
+            if(expedition==1)return originals.size()==1;
+            // Native return may retire the completed first runtime instance.
+            // Its actual frozen award/save remains required; only the current
+            // distinct instance and, optionally, that completed original may exist.
+            boolean valid=!instance.id().equals(firstInstance)&&originals.size()>=1&&originals.size()<=2
+                    &&originals.stream().anyMatch(value->value.id().equals(instance.id()))
+                    &&originals.stream().allMatch(value->value.id().equals(instance.id())
+                        ||value.id().equals(firstInstance)&&value.completed());
+            com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_NPC_SECOND_INSTANCE_INVENTORY {}",new GsonBuilder().create().toJson(
+                    Map.of("current",instance.id().toString(),"first",firstInstance.toString(),"valid",valid,
+                            "originals",originals.stream().map(value->Map.of("id",value.id().toString(),"completed",value.completed())).toList())));
+            return valid;
+        }
         @Override boolean firstCoreExpected(){return expedition==1;}
         @Override void beforeEntry(){
             super.beforeEntry();
@@ -1699,6 +1713,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                     observed.put("raids_before",raidsBeforeFirstRaid);observed.put("raids_after",chosen.raids);
                     observed.put("public_successes_before",publicSuccessesBeforeFirstRaid);observed.put("public_successes_after",chosen.publicContractSuccesses);
                     observed.put("original_body_retired",true);firstReturnObservation=Map.copyOf(observed);
+                    Files.writeString(Path.of("npc-plague-first-native-return.json"),new GsonBuilder().setPrettyPrinting().create().toJson(firstReturnObservation));
                 }
                 firstReturnObserved=true;
                 while(profiles.stream().anyMatch(p->p.status==com.nexshey.huntersociety.data.HunterLifeStatus.INJURED||p.injuryDaysRemaining>0)){

@@ -18,7 +18,7 @@ public final class MonarchDisclosureGameTests {
                 actor.state().vesselIdentity=definition.nativeVesselId();
                 var vessel=MonarchNativeAccess.vessel(definition).orElseThrow();
                 actor.state().vesselType=vessel.kind().legacyType();
-                actor.state().JOB=vessel.hasLegacyJobId()?vessel.legacyJobId():0;
+                actor.state().JOB=vessel.hasLegacyJobId()?vessel.legacyJobId():net.solocraft.api.vessel.VesselRegistry.CUSTOM_VESSEL_LEGACY_MIRROR;
                 helper.assertTrue(MonarchNativeAccess.identity(actor.player).filter(definition.id()::equals).isPresent(),"Actual native identity for "+definition.id());
                 helper.assertTrue(MonarchDisclosure.inspect(witness.player,actor.player).equals(MonarchDisclosure.UNDISCLOSED),"Awakening does not disclose "+definition.id());
                 helper.assertTrue(MonarchDisclosure.choose(actor.player,true,true).isEmpty(),"Holder can reveal");

@@ -697,7 +697,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             var row = new LinkedHashMap<String, Object>();
             row.put("schema", 1); row.put("test", TEST); row.put("scope", "native_god_acquisition"); row.put("status", "pass");
             row.put("fresh_world_run", runId.toString()); row.put("world_directory", "gametest-god-acquisition");
-            row.put("live_discovery", true); row.put("controlled_entrant", true); row.put("entrant_invulnerable", true);
+            row.put("live_discovery", true); row.put("controlled_entrant", true); row.put("entrant_invulnerable", hunter.player.getAbilities().invulnerable);
             row.put("fixture_level", 350); row.put("fixture_stats", 3000); row.put("native_licence", 6); row.put("native_threat", 9);
             row.put("native_solo_power", soloPower); row.put("native_solo_requirement", soloRequirement);
             row.put("fixture_weapon", BuiltInRegistries.ITEM.getKey(ModItems.DIVINE_BLADE.get()).toString());

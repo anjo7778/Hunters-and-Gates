@@ -1119,6 +1119,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         final Map<UUID,Long> coverStartingSkills=new LinkedHashMap<>();
         boolean coverConfigured,coverFinalPause;
         Consumer<LivingDamageEvent.Post> coverDamageObserver;
+        Consumer<LivingIncomingDamageEvent> entrantSurvivalControl;
+        boolean originalEntrantInvulnerable;
+        int entrantIncomingDamageCancellations;
         int coverBossHits;
         double coverBossDamage;
         Vec3 lastNativeFollowingPosition;
@@ -1130,6 +1133,15 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
         PlagueAuthorityFixture(GameTestHelper helper) { super(helper); }
         @Override void beforeEntry(){
             super.beforeEntry();
+            // Keep disclosed survival assistance at the exact damage boundary.
+            // The invulnerable ability flag prevents untouched native mobs from
+            // acquiring this real player, disabling normal pursuit and grouping.
+            originalEntrantInvulnerable=hunter.player.getAbilities().invulnerable;
+            entrantSurvivalControl=event->{
+                if(event.getEntity()==hunter.player){entrantIncomingDamageCancellations++;event.setCanceled(true);}
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,LivingIncomingDamageEvent.class,entrantSurvivalControl);
+            hunter.player.getAbilities().invulnerable=false;hunter.player.onUpdateAbilities();
             coverDamageObserver=event->{
                 if(event.getEntity()==boss&&event.getSource().getEntity() instanceof HunterEntity body
                         &&originalCover.contains(body)&&event.getNewDamage()>0
@@ -1140,8 +1152,14 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,coverDamageObserver);
         }
         @Override public void close(){
-            try{if(coverDamageObserver!=null)NeoForge.EVENT_BUS.unregister(coverDamageObserver);}
-            finally{super.close();}
+            try{
+                if(coverDamageObserver!=null)NeoForge.EVENT_BUS.unregister(coverDamageObserver);
+                if(entrantSurvivalControl!=null){
+                    NeoForge.EVENT_BUS.unregister(entrantSurvivalControl);
+                    hunter.player.getAbilities().invulnerable=originalEntrantInvulnerable;
+                    hunter.player.onUpdateAbilities();
+                }
+            }finally{super.close();}
         }
         @Override boolean nativeDamageType(net.minecraft.world.damagesource.DamageSource source){
             return super.nativeDamageType(source)||source.is(net.minecraft.resources.ResourceKey.create(
@@ -1589,6 +1607,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("boss_original_health",initialBossHealth); row.put("boss_original_max_health",initialBossMaxHealth);
             row.put("boss_state_unmodified",true); row.put("direct_ability_calls",0);
             row.put("supplied_earlier_mastery_and_fragment",true); row.put("controlled_survival_and_navigation",true);
+            row.put("entrant_survival_control","exact_original_player_incoming_damage_cancellation");
+            row.put("entrant_incoming_damage_cancellations",entrantIncomingDamageCancellations);
+            row.put("entrant_invulnerable_ability",hunter.player.getAbilities().invulnerable);
             row.put("boss_route_plans",bossRoutePlans); row.put("boss_route_steps",bossRouteSteps);
             row.put("authenticated_corridor_observations",corridorObservations);
             row.put("controlled_client_collision_gravity",true);
@@ -1823,6 +1844,9 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             row.put("partial_earned",true);row.put("complete_earned",true);row.put("saved_world_readback",true);row.put("direct_ability_calls",0);
             row.put("supplied_earlier_mastery_and_starting_fragment",true);row.put("supplied_partial_or_complete_facts",false);
             row.put("controlled_survival_targeting_and_navigation",true);row.put("native_recovery_days",nativeRecoveryDays);
+            row.put("entrant_survival_control","exact_original_player_incoming_damage_cancellation");
+            row.put("entrant_incoming_damage_cancellations",entrantIncomingDamageCancellations);
+            row.put("entrant_invulnerable_ability",hunter.player.getAbilities().invulnerable);
             row.put("first_partial_award",firstAward);row.put("second_ordered_prefix",com.google.gson.JsonParser.parseString(Files.readString(EVIDENCE)));
             row.put("second_native_deaths",realDeaths);row.put("second_native_drops",realDrops);row.put("second_native_hits",nativeHits);row.put("second_native_damage",damage);
             row.put("second_transit_planner_calls",transitPlannerCalls);row.put("second_transit_planner_successes",transitPlannerSuccesses);

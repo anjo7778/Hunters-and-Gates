@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import time
 import uuid
-from verify_development_restart import ROOT, bounded, digest, require, verify_manifest, verify_pair, verify_run
+from verify_development_restart import ROOT, bounded, digest, require, verify_manifest, verify_pair, verify_growth_pair, verify_run
 
 SOURCE_PATHS = ("addon/src", "addon/build.gradle", "addon/gradle.properties", "addon/dependencies.lock.json", "tools", "tests",
                 ".github/workflows", "pack.lock.json", "manifest.json", "overrides")
@@ -38,10 +38,12 @@ def atomic_json(path: Path, data: dict) -> None:
 
 
 def launch(java: Path, vm: Path, program: Path, config: dict, classpath: Path,
-           case: Path, run: str, stage: str, timeout: int, heap: int) -> dict:
+           case: Path, run: str, stage: str, timeout: int, heap: int, scenario: str = "original") -> dict:
+    require(scenario in ("original", "growth"), "Unknown native restart scenario")
     command = [str(java), f"-Xmx{heap}m", "-Xms256m", "-XX:ActiveProcessorCount=4", "-XX:MaxDirectMemorySize=256m",
                "@" + str(classpath), "@" + str(vm), *config["jvm_provider_arguments"],
                "-Dhuntersgates.developmentRestartStage=" + stage, "-Dhuntersgates.developmentRestartRun=" + run,
+               "-Dhuntersgates.developmentRestartScenario=" + scenario,
                config["main_class"], "@" + str(program)]
     environment = os.environ.copy(); environment["MOD_CLASSES"] = config["mod_classes"]
     began = time.monotonic()
@@ -70,6 +72,8 @@ def retain_checkpoint(case: Path, expected: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, help="Exact clean source commit, required for both native JVMs")
+    parser.add_argument("--scenario", choices=("original", "growth"), default="original",
+                        help="Original shop by default; growth explicitly selects the automatically reserved annex")
     parser.add_argument("--java", type=Path)
     parser.add_argument("--checkpoint-timeout", type=int, default=1800)
     parser.add_argument("--resume-timeout", type=int, default=300)
@@ -102,13 +106,17 @@ def main() -> None:
     cp.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8")
     case = root / "native-case"; shutil.copytree(template, case, symlinks=False)
     run = str(uuid.uuid4()); (case / "development-restart-run.marker").write_text(run + "\n", encoding="ascii")
-    host = {"schema": 1, "status": "running", "run": run, "source": source, "source_mode": "exact_committed",
+    host = {"schema": 1, "status": "running", "run": run, "scenario": args.scenario,
+            "source": source, "source_mode": "exact_committed",
             "prepared_manifest_sha256": manifest["sha256"], "started": datetime.now(timezone.utc).isoformat(), "java": str(java),
-            "scope": "Controlled unfinished-shop component, normal dedicated save/reopen and saved 17-item cargo consumption"}
+            "scope": ("Controlled automatically reserved unfinished annex, normal dedicated save/reopen and saved 33-item cargo consumption"
+                      if args.scenario == "growth" else
+                      "Controlled unfinished-shop component, normal dedicated save/reopen and saved 17-item cargo consumption")}
     report = root / "host-result.json"; atomic_json(report, host)
     try:
-        print("checkpoint: waiting on original native cycle and second actual supplier pickup", flush=True)
-        host.update(launch(java, vm, program, config, cp, case, run, "checkpoint", args.checkpoint_timeout, args.heap_mib)); atomic_json(report, host)
+        print("checkpoint: waiting on the original native cycle and " +
+              ("automatic annex reservation, first pickup and paid step" if args.scenario == "growth" else "second actual supplier pickup"), flush=True)
+        host.update(launch(java, vm, program, config, cp, case, run, "checkpoint", args.checkpoint_timeout, args.heap_mib, args.scenario)); atomic_json(report, host)
         require(host["checkpoint_exit"] == 0 and host["checkpoint_timed_out"] is False, "Fresh native phase failed before normal saved checkpoint")
         checkpoint = json.loads(bounded(case / "checkpoint-result.json"))
         require(checkpoint.get("status") == "checkpoint_saved" and checkpoint.get("run") == run
@@ -119,9 +127,11 @@ def main() -> None:
         verify_manifest(manifest_path, ROOT)
         require(digest(manifest_path) == host["prepared_manifest_sha256"], "Prepared classes or source changed between processes")
         print("resume: reopening the exact stopped world; no fixture constructor or state hydration", flush=True)
-        host.update(launch(java, vm, program, config, cp, case, run, "resume", args.resume_timeout, args.heap_mib)); atomic_json(report, host)
+        host.update(launch(java, vm, program, config, cp, case, run, "resume", args.resume_timeout, args.heap_mib, args.scenario)); atomic_json(report, host)
         require(host["resume_exit"] == 0 and host["resume_timed_out"] is False, "Native recovery failed")
-        resume = json.loads(bounded(case / "resume-result.json")); host["verified"] = verify_pair(checkpoint, resume, host)
+        resume = json.loads(bounded(case / "resume-result.json"))
+        pair_reader = verify_growth_pair if args.scenario == "growth" else verify_pair
+        host["verified"] = pair_reader(checkpoint, resume, host)
         require(committed_source(args.source) == source, "Source changed during recovery"); verify_manifest(manifest_path, ROOT)
         host["status"] = "passed"; host["finished"] = datetime.now(timezone.utc).isoformat(); atomic_json(report, host)
         atomic_json(root / "qualification.json", verify_run(report, args.source))

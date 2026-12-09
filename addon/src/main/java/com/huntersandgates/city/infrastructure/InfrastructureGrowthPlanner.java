@@ -65,8 +65,8 @@ public final class InfrastructureGrowthPlanner {
                 int y=column.floorY()+1;
                 var entrance=new BlockPos(point.getX()-2*facing.getStepX(),y+1,point.getZ()-2*facing.getStepZ());
                 if(road.surface(entrance.getX(),entrance.getZ()).isPresent())continue;
-                int x=entrance.getX()-(facing==Direction.EAST?15:facing==Direction.WEST?0:7);
-                int z=entrance.getZ()-(facing==Direction.SOUTH?15:facing==Direction.NORTH?0:7);
+                int x=facing==Direction.EAST?entrance.getX()-15:facing==Direction.WEST?entrance.getX():minimumForCenter(entrance.getX());
+                int z=facing==Direction.SOUTH?entrance.getZ()-15:facing==Direction.NORTH?entrance.getZ():minimumForCenter(entrance.getZ());
                 if(!seen.add(x+":"+z+":"+facing))continue;
                 var box=new InfrastructurePlan.Footprint(x,z,x+15,z+15);
                 var facility=new InfrastructurePlan.Facility(id,site,kind,box,y,facing,InfrastructurePlan.EXTENSION_TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,box,y));
@@ -81,6 +81,11 @@ public final class InfrastructureGrowthPlanner {
         for(int i=start;i<end;i++)if(clearLoadedLand(level,candidates.get(i).facility()))return new SearchResult(Optional.of(candidates.get(i)),next);
         return new SearchResult(Optional.empty(),next);
     }
+
+    /** Invert the original 16-cell entrance midpoint. Its integer division
+     * truncates toward zero, so a negative centre has eight cells before it.
+     * Keep original facility entrances and their saved geometry unchanged. */
+    private static int minimumForCenter(int center){return center-(center<0?8:7);}
 
     /** Recheck immediately before appending the durable reservation. */
     public static boolean admissible(ServerLevel level,InfrastructurePlan plan,InfrastructurePlan.GrowthReservation reservation){

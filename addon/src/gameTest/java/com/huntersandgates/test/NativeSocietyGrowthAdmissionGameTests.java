@@ -99,7 +99,11 @@ public final class NativeSocietyGrowthAdmissionGameTests {
         final Map<ChunkPos,String> infrastructureProofs=new LinkedHashMap<>(),roadProofs=new LinkedHashMap<>();
         Map<ServerLevel,Object> cityActive,roadActive,furnitureActive;Object oldCity,oldRoad,oldFurniture;
         InfrastructurePlan plan;InfrastructureSavedData saved;RoadConstructionPlan road;InfrastructurePlan.GrowthReservation proposal;
-        Fixture(GameTestHelper h)throws Exception{
+        Fixture(GameTestHelper h)throws Exception{this(h,-39,false);}
+        /** The long automatic journey declares its original apartment and a
+         * nearer empty soil window before any native body is published. The
+         * existing admission/walking/transfer component geometry is unchanged. */
+        Fixture(GameTestHelper h,int annexMinZOffset,boolean apartment)throws Exception{
             original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             try{
                 var countries=CountryServer.data(level.getServer()).state().countries();var country=countries.getFirst();
@@ -112,6 +116,7 @@ public final class NativeSocietyGrowthAdmissionGameTests {
                 for(var kind:List.of(FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT,FacilityKind.SHOP,FacilityKind.HOUSE)){
                     rows.add(facility(site,kind,x+offset,z,InfrastructurePlan.HOUSING_TEMPLATE_POLICY));offset+=80;
                 }
+                if(apartment)rows.add(facility(site,FacilityKind.APARTMENT,x+offset,z,InfrastructurePlan.TEMPLATE_POLICY));
                 String graph=InfrastructurePlan.hash("declared-growth-native-road-graph");
                 var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
                 plan=(InfrastructurePlan)constructor.newInstance(level.getSeed(),cities.fingerprint(),graph,rows,List.of(),List.of());
@@ -163,7 +168,7 @@ public final class NativeSocietyGrowthAdmissionGameTests {
                         if(road.surface(xx,zz).isPresent())for(int y=60;y<=79;y++){var p=new BlockPos(xx,y,zz);put(p,proto.getBlockState(p));}
                     live.setData(RoadConstructionServer.CHUNK_PROOF,road.fingerprint());roadSaved.markComplete(cx,cz,road);
                 }
-                var box=new InfrastructurePlan.Footprint(roadX+8,z-39,roadX+23,z-24);
+                var box=new InfrastructurePlan.Footprint(roadX+8,z+annexMinZOffset,roadX+23,z+annexMinZOffset+15);
                 var target=new InfrastructurePlan.Facility("f/"+site.countryId()+"/0/shop/1",site,FacilityKind.SHOP,box,72,Direction.WEST,
                         InfrastructurePlan.EXTENSION_TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.SHOP,box,72));
                 proposal=new InfrastructurePlan.GrowthReservation(target,supplier.id(),supplier.id(),target.entrance().relative(target.facing(),2).below(),road.fingerprint());
@@ -177,7 +182,7 @@ public final class NativeSocietyGrowthAdmissionGameTests {
             var box=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
             return new InfrastructurePlan.Facility("f/"+site.countryId()+"/"+site.cityId()+"/"+kind.name().toLowerCase(Locale.ROOT)+"/0",site,kind,box,71,Direction.NORTH,policy,InfrastructurePlan.rooms(kind,box,71));
         }
-        private void put(BlockPos p,BlockState block){
+        void put(BlockPos p,BlockState block){
             if(!blocks.containsKey(p)){if(level.getBlockEntity(p)!=null)throw new IllegalStateException("Native fixture cannot replace an existing inventory");blocks.put(p,level.getBlockState(p));}
             level.setBlock(p,block,18);
         }

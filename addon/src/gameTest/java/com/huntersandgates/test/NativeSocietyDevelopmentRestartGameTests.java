@@ -37,9 +37,11 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
-/** A controlled component: the unchanged authored full-shop fixture reaches
+/** A controlled component: the default authored full-shop fixture reaches
  * its second real pickup; normal native stop saves unpaid custody. A second
  * ordinary JVM loads that same world and consumes its saved 17-item stack.
+ * The explicit growth scenario instead checkpoints the automatic annex's
+ * first paid foundation cell and its remaining 33 carried smooth stone.
  * This does not certify generated-world activation, crash atomicity, an entire
  * commissioned shop, or continuity of the transient physical civilian view. */
 public final class NativeSocietyDevelopmentRestartGameTests {
@@ -71,7 +73,8 @@ public final class NativeSocietyDevelopmentRestartGameTests {
         final MinecraftServer server;
         final ServerLevel level;
         final Path directory,world;
-        final String stage,run;
+        final String stage,run,scenario;
+        final boolean growth;
         final long bootTime;
         final Map<String,Object> report=new LinkedHashMap<>();
         final List<Map<String,Object>> placements=new ArrayList<>();
@@ -89,6 +92,8 @@ public final class NativeSocietyDevelopmentRestartGameTests {
         List<DevelopmentBlueprint.Step> steps;
         BarrelBlockEntity stock;
         CompoundTag witness,roadProofs;
+        Map<String,Object> stoppedGrowth;
+        List<Map<String,Object>> stoppedCells;
         Villager body;
         Vec3 previousPosition;
         Map<String,Integer> savedStock;
@@ -106,17 +111,21 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
             world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             stage=System.getProperty("huntersgates.developmentRestartStage","");
+            scenario=System.getProperty("huntersgates.developmentRestartScenario","original");
+            check(List.of("original","growth").contains(scenario),"Only the explicit original or growth restart scenario is supported");growth=scenario.equals("growth");
             run=System.getProperty("huntersgates.developmentRestartRun","");
             UUID.fromString(run);
             check(List.of("checkpoint","resume").contains(stage),"An exact host stage is required");
             check(Files.readString(directory.resolve("development-restart-run.marker")).trim().equals(run),"Same host run marker");
             check(world.startsWith(directory)&&world.getFileName().toString().equals("native-world"),"Only this disposable component world is in scope");
             check(server.tickRateManager().tickrate()==20F,"The normal 20-TPS clock is unchanged");
-            report.put("schema",1);report.put("run",run);report.put("stage",stage);
+            report.put("schema",1);report.put("run",run);report.put("stage",stage);report.put("scenario",scenario);
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("started",Instant.now().toString());report.put("world",world.toString());
             report.put("native_seed",level.getSeed());report.put("boot_time",bootTime);report.put("tick_rate",20);
-            report.put("scope","Authored finite full-shop input; normal stop/reopen of partial project and unpaid cargo; exact loaded infrastructure view reattachment only");
+            report.put("scope",growth?"Authored original prerequisites and finite annex inputs; automatic reservation and first paid foundation cell; normal stop/reopen of the same annex and33 held items; exact already-loaded infrastructure and immutable road view reattachment only; no generated-world activation or full-annex completion"
+                    :"Authored finite full-shop input; normal stop/reopen of partial project and unpaid cargo; exact loaded infrastructure view reattachment only");
+            report.put("build_tick_limit",BUILD_TICKS);report.put("resume_tick_limit",RESUME_TICKS);
             report.put("placements",placements);
             check(!Files.exists(directory.resolve(stage+"-result.json")),"A process may not overwrite a prior result");
             if(stage.equals("resume"))for(String name:List.of("resume-progress.jsonl","resume-movement-latest.json","resume-movement-latest.tmp"))
@@ -128,7 +137,7 @@ public final class NativeSocietyDevelopmentRestartGameTests {
         @SuppressWarnings("unchecked") void prepare(GameTestHelper helper) {
             try {
                 check(!Files.exists(directory.resolve("checkpoint.nbt")),"Fresh setup refuses prior custody evidence");
-                var type=Class.forName(NativeSocietyDevelopmentJourneyGameTests.class.getName()+"$Journey");
+                var type=Class.forName(journeyClass().getName()+"$Journey");
                 var constructor=type.getDeclaredConstructor(GameTestHelper.class);constructor.setAccessible(true);
                 journey=constructor.newInstance(helper);
                 state=(CityLifeState)value(journey,"state");infrastructure=(InfrastructureSavedData)value(journey,"infrastructure");
@@ -137,14 +146,17 @@ public final class NativeSocietyDevelopmentRestartGameTests {
                 company=(CityLifeState.Business)value(journey,"company");stock=(BarrelBlockEntity)value(journey,"sourceStock");
                 chunks.addAll((Set<Long>)value(journey,"chunks"));
                 for(var viewer:(List<TestHunters>)value(journey,"viewers"))players.add(viewer.player);
-                var activeRoads=(Map<ServerLevel,?>)value(journey,"activeRoads");
+                var activeRoads=(Map<ServerLevel,?>)(growth?value(value(journey,"fixture"),"roadActive"):value(journey,"activeRoads"));
                 roads=(RoadConstructionSavedData)value(activeRoads.get(level),"data");
+                if(growth)check(((RoadSurfacePalette)value(activeRoads.get(level),"palette")).policy().equals(RoadSurfacePalette.legacy().policy()),
+                        "The observed original annex road view uses its declared legacy surface palette");
                 // The existing controlled fixture's exact owners join native
                 // DataStorage once, before work. Resume never constructs these.
                 level.getDataStorage().set(InfrastructureSavedData.NAME,infrastructure);
                 level.getDataStorage().set(RoadConstructionSavedData.NAME,roads);
                 call(journey,"start");armed=true;
-                report.put("setup","Unchanged six-template, 393-item, three-customer full-shop fixture; no later material or account assignments");
+                report.put("setup",growth?"Unchanged automatic651-item annex journey and actual128 additional retail sales; original paidSHOP/0 prerequisite only; no later fixture material, account or geometry assignments"
+                        :"Unchanged six-template, 393-item, three-customer full-shop fixture; no later material or account assignments");
             } catch(Throwable failure){fail(failure);}
         }
 
@@ -155,15 +167,19 @@ public final class NativeSocietyDevelopmentRestartGameTests {
                 if(stage.equals("checkpoint")) {
                     checkpointProgress(false,null);
                     check(!(boolean)value(journey,"closed"),"Original journey cleanup did not replace active owners");
-                    project=state.development();
-                    if(project==null||project.cursor()!=2||cargo()!=17||number(journey,"pickups")!=2)return;
-                    check(cargoItem().equals("minecraft:white_concrete")
-                            &&project.escrow()==5_391&&!project.commissioned(),"The second observed native pickup carries exactly 17 unpaid original items");
+                    if(growth&&number(journey,"started")>=0)check(level.getGameTime()-number(journey,"started")<BUILD_TICKS,
+                            "The annex's early restart cut retains this component's original23999-tick total-work deadline");
+                    project=selectedProject();
+                    if(project==null||project.cursor()!=checkpointCursor()||cargo()!=checkpointCargo()||number(journey,"pickups")!=checkpointPickups()
+                            ||growth&&number(journey,"observedCursor")!=checkpointCursor())return;
+                    check(cargoItem().equals(checkpointItem())
+                            &&project.escrow()==commitment()-checkpointCursor()&&!project.commissioned(),"The exact selected native prefix retains its unpaid original carried stack");
                     body=(Villager)value(journey,"body");buildStarted=number(journey,"started");buildCycle=number(journey,"buildCycle");
                     check(body!=null&&worker.id().equals(project.worker()),"Original worker owns this unfinished project");
                     savedStock=sourceMaterials();baselineMoney=money();workerGold=worker.gold();wages=company.totalWages();
-                    check(savedStock.values().stream().mapToInt(Integer::intValue).sum()==374&&workerGold==245&&wages==45,
-                            "Two placed bars and 17 carried concrete leave exactly 374 source items and one ordinary wage");
+                    check(savedStock.values().stream().mapToInt(Integer::intValue).sum()==remainingSource()&&workerGold==245&&wages==45,
+                            "Placed and carried inputs leave the exact remaining finite source stock and one ordinary wage");
+                    if(growth){checkGrowthIdentity();report.put("growth_admission",growthAdmission());}
                     stop();
                 } else observeResume();
             } catch(Throwable failure){fail(failure);}
@@ -171,14 +187,16 @@ public final class NativeSocietyDevelopmentRestartGameTests {
 
         @SuppressWarnings("unchecked") void resume() throws Exception {
             witness=read(directory.resolve("checkpoint.nbt"));
+            check(witness.contains("scenario",Tag.TAG_STRING)?scenario.equals(witness.getString("scenario")):!growth,
+                    "The explicit restart scenario matches its stopped native witness");
             check(run.equals(witness.getString("run"))&&witness.getLong("seed")==level.getSeed()
                     &&bootTime==witness.getLong("saved_time"),"Normal Main reopened the exact saved world clock and seed");
             var carrier=(SocietyServicesCarrier)(Object)SocietyServices.nativeData(server);
             check(carrier.hg$getQuarantinedServices()==null&&carrier.hg$getServices()!=null,"Saved native Society loaded without reconstruction or quarantine");
             check(services().equals(witness.getCompound("services")),"The full saved service envelope, project, cargo and accounts loaded exactly");
-            state=carrier.hg$getServices().cityLife();project=state.development();
-            check(project!=null&&project.cursor()==2&&cargo()==17&&project.escrow()==5_391
-                    &&cargoItem().equals("minecraft:white_concrete")&&project.worker()!=null
+            state=carrier.hg$getServices().cityLife();project=selectedProject();
+            check(project!=null&&project.cursor()==checkpointCursor()&&cargo()==checkpointCargo()&&project.escrow()==commitment()-checkpointCursor()
+                    &&cargoItem().equals(checkpointItem())&&project.worker()!=null
                     &&project.worker().equals(witness.getUUID("worker")),"Original unpaid project custody survives the process boundary");
             var infraFactory=new SavedData.Factory<InfrastructureSavedData>(InfrastructureSavedData::unreadableFile,InfrastructureSavedData::load,null);
             infrastructure=level.getDataStorage().get(infraFactory,InfrastructureSavedData.NAME);
@@ -193,11 +211,12 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             source=infrastructure.plan().facility(project.supplier()).orElseThrow();
             target=infrastructure.plan().facility(project.facility()).orElseThrow();
             steps=DevelopmentBlueprint.steps(target);worker=state.civilian(project.worker());company=state.business(source.id());
-            check(steps.size()==393&&worker!=null&&company!=null&&project.anchor().equals(source.id()),"Original local anchor and blueprint are unchanged");
+            check(steps.size()==expectedSteps()&&worker!=null&&company!=null&&project.anchor().equals(source.id()),"Original local anchor and exact scenario blueprint are unchanged");
             for(long key:witness.getLongArray("chunks")) {
                 chunks.add(key);check(level.getForcedChunks().contains(key),"Original saved fixture tickets survive; resume creates none");
                 var chunk=level.getChunk(ChunkPos.getX(key),ChunkPos.getZ(key));
                 var proofs=witness.getCompound("road_chunk_proofs");String id=Long.toString(key);
+                if(growth)check(chunk.hasData(RoadConstructionServer.CHUNK_PROOF)==proofs.contains(id),"The annex road's saved proof presence and absence both reload exactly");
                 if(proofs.contains(id))check(chunk.hasData(RoadConstructionServer.CHUNK_PROOF)
                         &&chunk.getData(RoadConstructionServer.CHUNK_PROOF).equals(proofs.getString(id)),"Original road proof is loaded from its native chunk");
             }
@@ -213,15 +232,33 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             for(var raw:witness.getList("players",Tag.TAG_COMPOUND))loadPlayer((CompoundTag)raw);
             check(money()==baselineMoney,"All actual loaded wallets and original monetary custodians agree with the checkpoint");
             assertMaterials();
+            if(growth){
+                checkGrowthIdentity();
+                check(com.google.gson.JsonParser.parseString(new GsonBuilder().create().toJson(growthIdentity()))
+                                .equals(com.google.gson.JsonParser.parseString(witness.getString("growth_identity_json"))),
+                        "Native loaded annex manifest, reservation fingerprint, search cursor and originalSHOP/0 checkpoint match exactly");
+                check(com.google.gson.JsonParser.parseString(new GsonBuilder().create().toJson(nativeCells()))
+                                .equals(com.google.gson.JsonParser.parseString(new String(witness.getByteArray("native_cells_json"),java.nio.charset.StandardCharsets.UTF_8))),
+                        "Every saved paid and unpaid annex cell loads exactly before any active view is attached");
+                report.put("growth_admission",com.google.gson.JsonParser.parseString(witness.getString("growth_admission_json")));
+                report.put("exact_saved_growth_loaded",true);report.put("exact_saved_native_cells_loaded",true);
+            }
             report.put("checkpoint_nbt_sha256",sha(directory.resolve("checkpoint.nbt")));
             report.put("exact_saved_services_loaded",true);report.put("exact_saved_infrastructure_loaded",true);
             report.put("native_playerdata_loaded",true);report.put("same_logical_worker",worker.id());
             report.put("saved_time",bootTime);report.put("build_started",buildStarted);report.put("build_cycle",buildCycle);
-            report.put("initial_cursor",2);report.put("initial_cargo",17);report.put("initial_escrow",5_391);
+            report.put("initial_cursor",checkpointCursor());report.put("initial_cargo",checkpointCargo());report.put("initial_escrow",commitment()-checkpointCursor());
             report.put("initial_money",baselineMoney);report.put("original_body_absent",true);
             // Admit the exact loaded component view only after every saved
             // owner, native chunk, prefix and player account has been checked.
             active.put(level,infrastructure);
+            if(growth){
+                attachLoadedGrowthRoadView();
+                var reservation=infrastructure.plan().growthReservation(target.id()).orElseThrow();
+                check(InfrastructureGrowthPlanner.accessReady(level,reservation)&&InfrastructureGeneration.developmentClear(level,target,steps,project.cursor()),
+                        "The exact loaded road and actual untouched annex cells satisfy their original production access guards");
+                report.put("native_growth_access_ready_after_reload",true);
+            }
             armed=true;
         }
 
@@ -230,7 +267,7 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             long now=level.getGameTime();
             check(now-bootTime<RESUME_TICKS&&now-buildStarted<BUILD_TICKS&&CityLifeService.cycle(server)==buildCycle,
                     "Recovery must consume the saved stack within 2400 new real ticks and the unchanged original 23999-tick build window");
-            check(state==SocietyServices.state(server).cityLife()&&state.development()==project&&worker.id().equals(project.worker())
+            check(state==SocietyServices.state(server).cityLife()&&selectedProject()==project&&worker.id().equals(project.worker())
                     &&project.repairIndex()==-1&&!(boolean)value(project,"cargoReturn")&&!project.commissioned(),"Original unfinished owner and cargo purpose remain stable");
             check(state.business(target.id())==null&&state.property(target.id())==null&&!InfrastructureServer.isReady(level,target.id()),
                     "A partial paid prefix cannot register a shop or retail readiness");
@@ -251,30 +288,34 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             if(cursor!=priorCursor){
                 long paid=number(project,"lastBuildTick");
                 check(cursor==priorCursor+1&&cargo==priorCargo-1&&paid>lastPlacement&&paid-lastPlacement>=20
-                        &&paid>=now-1&&paid<=now&&project.escrow()==5_393-cursor,"Each actual resumed placement consumes one item and one saved escrow coin at native cadence");
+                        &&paid>=now-1&&paid<=now&&project.escrow()==commitment()-cursor,"Each actual resumed placement consumes one item and one saved escrow coin at native cadence");
                 var step=steps.get(priorCursor);
                 check(step.cells().stream().allMatch(cell->DevelopmentBlueprint.matches(level.getBlockState(cell.position()),cell.state())),"Every paid resumed cell exists in the actual native world");
-                placements.add(Map.of("tick",now,"paid_tick",paid,"cursor",cursor,"cargo",cargo,"escrow",project.escrow(),"money",money()));
+                var placement=new LinkedHashMap<String,Object>(Map.of("tick",now,"paid_tick",paid,"cursor",cursor,"cargo",cargo,"escrow",project.escrow(),"money",money()));
+                if(growth){placement.put("item",BuiltInRegistries.ITEM.getKey(step.item()).toString());placement.put("position",position(step.position()));}
+                placements.add(placement);
                 lastPlacement=paid;priorCursor=cursor;priorCargo=cargo;
             } else check(cargo==priorCargo,"No cargo disappears without an actual paid step");
-            if(cursor==19){check(cargo==0&&placements.size()==17&&walked>1,"The entire saved 17-item stack is physically installed once");stop();}
+            if(cursor==finalCursor()){check(cargo==0&&placements.size()==checkpointCargo()&&walked>1,"The entire selected saved stack is physically installed once");stop();}
         }
 
         void assertMaterials() throws Exception {
             var remaining=new TreeMap<>(savedStock);
             for(int i=0;i<project.cursor();i++)remaining.merge(BuiltInRegistries.ITEM.getKey(steps.get(i).item()).toString(),1,Integer::sum);
             if(cargo()>0)remaining.merge(cargoItem(),cargo(),Integer::sum);
-            @SuppressWarnings("unchecked") var original=(Map<String,Integer>)callStatic(NativeSocietyDevelopmentJourneyGameTests.class,"materials");
-            check(remaining.equals(original),"393 original inputs equal actual supplier stock plus carried unpaid items plus paid blueprint units");
-            check(project.escrow()==5_393-project.cursor(),"Original capital and unpaid labor stay in their persisted project escrow");
+            @SuppressWarnings("unchecked") var original=(Map<String,Integer>)callStatic(journeyClass(),"materials");
+            check(remaining.equals(original),"The scenario's original finite inputs equal actual supplier stock plus carried unpaid items plus paid blueprint units");
+            check(project.escrow()==commitment()-project.cursor(),"Original capital and unpaid labor stay in their persisted project escrow");
             for(int i=0;i<project.cursor();i++)for(var cell:steps.get(i).cells())
                 check(DevelopmentBlueprint.matches(level.getBlockState(cell.position()),cell.state()),"Original paid prefix survives and remains physically present");
         }
 
         void stop() throws Exception {
             stopping=true;
+            if(growth){checkGrowthIdentity();assertMaterials();stoppedGrowth=growthIdentity();stoppedCells=nativeCells();}
             roadProofs=new CompoundTag();
             for(long key:chunks){var chunk=level.getChunk(ChunkPos.getX(key),ChunkPos.getZ(key));if(chunk.hasData(RoadConstructionServer.CHUNK_PROOF))roadProofs.putString(Long.toString(key),chunk.getData(RoadConstructionServer.CHUNK_PROOF));}
+            if(growth&&stage.equals("resume"))check(roadProofs.equals(witness.getCompound("road_chunk_proofs")),"Resumed annex work cannot generate or change native road proof tags");
             for(var player:players)playerStorage(server).save(player);
             // NativeStopEvidence runs only after successful native stopServer
             // RETURN. No Journey.close, helper.succeed or replacement owner is
@@ -286,10 +327,11 @@ public final class NativeSocietyDevelopmentRestartGameTests {
         }
 
         void finishSaved() throws Exception {
-            check(state==SocietyServices.state(server).cityLife()&&state.development()==project,"Original owners survive through normal shutdown");
-            int expected=stage.equals("checkpoint")?2:19;
-            check(project.cursor()==expected&&cargo()==19-expected&&project.escrow()==5_393-expected
+            check(state==SocietyServices.state(server).cityLife()&&selectedProject()==project,"Original owners survive through normal shutdown");
+            int expected=stage.equals("checkpoint")?checkpointCursor():finalCursor();
+            check(project.cursor()==expected&&cargo()==finalCursor()-expected&&project.escrow()==commitment()-expected
                     &&money()==baselineMoney&&sourceMaterials().equals(savedStock),"No trailing shutdown step changes the selected custody boundary");
+            if(growth){checkGrowthIdentity();check(growthIdentity().equals(stoppedGrowth),"Normal shutdown cannot change the saved annex identity or search cursor");}
             var savedLevel=read(world.resolve("level.dat")).getCompound("Data");
             check(savedLevel.getLong("Time")==level.getGameTime(),"Native level.dat saved the actual stopping clock");
             var nativeServices=read(ownerFile(societyName())).getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY);
@@ -297,7 +339,7 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             check(read(ownerFile(InfrastructureSavedData.NAME)).getCompound("data").equals(infrastructure.save(new CompoundTag(),level.registryAccess()))
                     &&read(ownerFile(RoadConstructionSavedData.NAME)).getCompound("data").equals(roads.save(new CompoundTag(),level.registryAccess())),"Native DataStorage wrote the exact original infrastructure and road owners");
             if(stage.equals("checkpoint")) {
-                witness=new CompoundTag();witness.putString("run",run);witness.putLong("seed",level.getSeed());witness.putLong("saved_time",level.getGameTime());
+                witness=new CompoundTag();witness.putString("run",run);witness.putString("scenario",scenario);witness.putLong("seed",level.getSeed());witness.putLong("saved_time",level.getGameTime());
                 witness.put("services",nativeServices.copy());witness.put("infrastructure",infrastructure.save(new CompoundTag(),level.registryAccess()));
                 witness.put("roads",roads.save(new CompoundTag(),level.registryAccess()));witness.putString("society_name",societyName());
                 witness.putUUID("worker",worker.id());witness.putInt("worker_x",worker.position().x());witness.putInt("worker_y",worker.position().y());witness.putInt("worker_z",worker.position().z());
@@ -305,6 +347,13 @@ public final class NativeSocietyDevelopmentRestartGameTests {
                 witness.putLong("worker_gold",workerGold);witness.putLong("wages",wages);witness.putLong("money",baselineMoney);
                 witness.putLongArray("chunks",chunks.stream().mapToLong(Long::longValue).toArray());
                 witness.put("road_chunk_proofs",roadProofs.copy());witness.put("source_barrel",stock.saveWithFullMetadata(level.registryAccess()));
+                if(growth){
+                    var gson=new GsonBuilder().create();witness.putString("growth_identity_json",gson.toJson(stoppedGrowth));
+                    // All654 native cell rows exceed one NBT UTF string's
+                    // 65535-byte bound; retain their exact UTF-8 bytes instead.
+                    witness.putByteArray("native_cells_json",gson.toJson(stoppedCells).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    witness.putString("growth_admission_json",gson.toJson(report.get("growth_admission")));
+                }
                 var viewers=new ListTag();for(var player:players){var row=new CompoundTag();row.putUUID("id",player.getUUID());row.putString("name",player.getGameProfile().getName());row.putLong("gold",PlayerGuildFunds.balance(player));viewers.add(row);}witness.put("players",viewers);
                 writeNbt(directory.resolve("checkpoint.nbt"),witness);
             }
@@ -312,6 +361,12 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             report.put("saved_time",level.getGameTime());report.put("cursor",project.cursor());report.put("cargo",cargo());report.put("cargo_item",cargoItem());
             report.put("escrow",project.escrow());report.put("money",money());report.put("worker_gold",worker.gold());report.put("wages",company.totalWages());
             report.put("source_items",sourceMaterials().values().stream().mapToInt(Integer::intValue).sum());report.put("worker",worker.id());
+            if(growth){
+                report.put("growth",stoppedGrowth);report.put("native_cells",stoppedCells);report.put("source_materials",sourceMaterials());
+                var proofs=new TreeMap<String,String>();for(String key:roadProofs.getAllKeys())proofs.put(key,roadProofs.getString(key));report.put("road_chunk_proofs",proofs);
+                report.put("target",target.id());report.put("supplier",source.id());report.put("anchor",project.anchor());
+                report.put("expected_steps",expectedSteps());report.put("expected_commitment",commitment());
+            }
             report.put("last_placement",number(project,"lastBuildTick"));report.put("build_started",buildStarted);report.put("build_cycle",buildCycle);
             report.put("walked",walked);report.put("largest_step",largestStep);report.put("checkpoint_nbt_sha256",sha(directory.resolve("checkpoint.nbt")));
             report.put("owner_sha256",ownerHashes());report.put("finished",Instant.now().toString());writeReport();finished=true;
@@ -329,6 +384,105 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             level.addNewPlayer(player);var field=PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
             var accounts=(Map<UUID,ServerPlayer>)field.get(server.getPlayerList());check(accounts.putIfAbsent(player.getUUID(),player)==null,"One saved native player identity reconnects once");players.add(player);
         }
+
+        Class<?> journeyClass(){return growth?NativeSocietyGrowthJourneyGameTests.class:NativeSocietyDevelopmentJourneyGameTests.class;}
+        CityLifeState.DevelopmentProject selectedProject(){return state==null?null:growth?state.development("f/0/0/shop/1"):state.development();}
+        int checkpointCursor(){return growth?1:2;}
+        int checkpointCargo(){return growth?33:17;}
+        int checkpointPickups(){return growth?1:2;}
+        int finalCursor(){return checkpointCursor()+checkpointCargo();}
+        int expectedSteps(){return growth?651:393;}
+        int remainingSource(){return growth?617:374;}
+        long commitment(){return growth?5_651:5_393;}
+        String checkpointItem(){return growth?"minecraft:smooth_stone":"minecraft:white_concrete";}
+
+        void checkGrowthIdentity() throws Exception {
+            var plan=infrastructure.plan();var reservation=plan.growthReservation("f/0/0/shop/1").orElseThrow();
+            var original=state.development("f/0/0/shop/0");
+            check(target.id().equals("f/0/0/shop/1")&&target.equals(reservation.facility())&&project==selectedProject()
+                    &&state.development()!=project&&state.developments().size()==2&&project.steps()==651&&project.observedSales()==256
+                    &&project.supplier().equals(source.id())&&project.anchor().equals(source.id())
+                    &&reservation.supplier().equals(source.id())&&reservation.anchor().equals(source.id())
+                    &&Objects.equals(value(project,"reservationFingerprint"),reservation.fingerprint()),
+                    "The explicit annex project, rather than legacySHOP/0, retains the same exact saved reservation authority");
+            check(original!=null&&original.commissioned()&&original.steps()==393&&original.cursor()==393&&original.escrow()==0
+                    &&number(original,"cargoCount")==0&&original.worker()==null&&original.observedSales()==128
+                    &&state.property(original.facility())!=null&&state.business(original.facility())!=null&&infrastructure.ready(original.facility()),
+                    "The separately declared paid originalSHOP/0 checkpoint remains commissioned and unchanged");
+            check(plan.growthReservations().size()==1&&plan.generationPlan().facility(target.id()).isEmpty()
+                    &&plan.fingerprint().equals(plan.generationPlan().fingerprint())&&plan.fingerprint().equals(state.infrastructureFingerprint())
+                    &&reservation.roadFingerprint().equals(roads.snapshot().fingerprint())
+                    &&plan.generationPlan().roadFingerprint().equals(roads.snapshot().graph())
+                    &&plan.generationPlan().geometryFingerprint().equals(roads.snapshot().geometry()),
+                    "Append-only geometry preserves the exact original generation and frozen native road owners");
+            var saved=infrastructure.save(new CompoundTag(),level.registryAccess());
+            check(saved.getList("growth_search",Tag.TAG_COMPOUND).stream().map(raw->(CompoundTag)raw).anyMatch(row->row.getInt("country")==0
+                    &&row.getInt("city")==0&&row.getString("kind").equals("SHOP")
+                    &&row.getInt("cursor")==infrastructure.growthSearchCursor(target.site(),FacilityKind.SHOP)),
+                    "The actual bounded automatic search cursor is present in its original native owner");
+        }
+
+        Map<String,Object> growthIdentity() throws Exception {
+            var plan=infrastructure.plan();var reservation=plan.growthReservation(target.id()).orElseThrow();var b=target.footprint();
+            var row=new LinkedHashMap<String,Object>();row.put("target",target.id());row.put("supplier",source.id());row.put("anchor",reservation.anchor());
+            row.put("reservation_fingerprint",reservation.fingerprint());row.put("project_reservation_fingerprint",value(project,"reservationFingerprint"));
+            row.put("infrastructure_fingerprint",plan.fingerprint());row.put("generation_fingerprint",plan.generationPlan().fingerprint());
+            row.put("growth_fingerprint",plan.growthFingerprint());row.put("road_fingerprint",roads.snapshot().fingerprint());row.put("road_palette",RoadSurfacePalette.legacy().policy());
+            row.put("growth_reservations",plan.growthReservations().size());row.put("search_cursor",infrastructure.growthSearchCursor(target.site(),FacilityKind.SHOP));
+            var searches=new ArrayList<Map<String,Object>>();for(var raw:infrastructure.save(new CompoundTag(),level.registryAccess()).getList("growth_search",Tag.TAG_COMPOUND)){
+                var search=(CompoundTag)raw;searches.add(Map.of("country",search.getInt("country"),"city",search.getInt("city"),"kind",search.getString("kind"),"cursor",search.getInt("cursor")));
+            }row.put("growth_search",searches);row.put("frontage",position(reservation.frontage()));row.put("entrance",position(target.entrance()));
+            row.put("footprint",List.of(b.minX(),b.minZ(),b.maxX(),b.maxZ()));row.put("ground_y",target.groundY());row.put("facing",target.facing().name());row.put("template_policy",target.templateId());
+            row.put("development_ids",state.developments().stream().map(CityLifeState.DevelopmentProject::facility).sorted().toList());
+            var original=state.development("f/0/0/shop/0");row.put("original_shop",Map.of("facility",original.facility(),"steps",original.steps(),"cursor",original.cursor(),
+                    "cargo",number(original,"cargoCount"),"escrow",original.escrow(),"commissioned",original.commissioned(),"observed_sales",original.observedSales(),
+                    "property",state.property(original.facility())!=null,"business",state.business(original.facility())!=null));return row;
+        }
+
+        Map<String,Object> growthAdmission() throws Exception {
+            var result=new LinkedHashMap<String,Object>();
+            for(String key:List.of("prerequisite","demand","reservation","opening","purchases","events"))result.put(key,value(journey,key));
+            result.put("wage_receipts",value(journey,"wageReceipts"));
+            result.put("pickups",number(journey,"pickups"));result.put("observed_cursor",number(journey,"observedCursor"));return result;
+        }
+
+        /** Attach only a read-only index of the exact already-loaded native
+         * checkpoint. This controlled flat-world component does not run the
+         * full-world activation coordinator or recreate any saved owner. */
+        @SuppressWarnings("unchecked") void attachLoadedGrowthRoadView() throws Exception {
+            check(RoadConstructionServer.planFor(level).isEmpty()&&RoadConstructionServer.checkpointFor(level).isEmpty(),
+                    "An existing ordinary native road owner may never be overwritten by this component view");
+            RoadConstructionPlan.validate(roads.snapshot());
+            var constructor=RoadConstructionPlan.class.getDeclaredConstructor(RoadConstructionPlan.Snapshot.class);constructor.setAccessible(true);
+            var plan=(RoadConstructionPlan)constructor.newInstance(roads.snapshot());
+            for(long key:roads.save(new CompoundTag(),level.registryAccess()).getLongArray("completed"))check(plan.reservesChunk(ChunkPos.getX(key),ChunkPos.getZ(key)),
+                    "Every existing road completion belongs to the unchanged loaded snapshot");
+            var field=RoadConstructionServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);var active=(Map<ServerLevel,Object>)field.get(null);
+            var type=Class.forName("com.huntersandgates.transport.roads.RoadConstructionServer$Active");
+            var view=type.getDeclaredConstructor(RoadConstructionPlan.class,RoadConstructionSavedData.class,RoadConstructionServer.Diagnostics.class,RoadSurfacePalette.class);view.setAccessible(true);
+            check(active.putIfAbsent(level,view.newInstance(plan,roads,new RoadConstructionServer.Diagnostics(false,0,0),RoadSurfacePalette.legacy()))==null,
+                    "Only an absent immutable road view can attach to its already-loaded original SavedData owner");
+            check(RoadConstructionServer.checkpointFor(level).orElseThrow()==roads&&RoadConstructionServer.planFor(level).orElseThrow().snapshot().equals(roads.snapshot()),
+                    "Reattachment introduces no survey, generation, new road receipt or replacement saved data");
+            report.put("loaded_immutable_road_view_reattached",true);
+        }
+
+        List<Map<String,Object>> nativeCells(){
+            var result=new ArrayList<Map<String,Object>>();
+            for(int i=0;i<steps.size();i++)for(var cell:steps.get(i).cells()){
+                var p=cell.position();check(level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null,"Every annex evidence cell is already natively loaded");
+                var actual=level.getBlockState(p);boolean paid=i<project.cursor();
+                check(paid?DevelopmentBlueprint.matches(actual,cell.state()):actual.isAir(),"Only the exact paid prefix may exist in the annex");
+                check(actual.hasBlockEntity()==(level.getBlockEntity(p)!=null),"Native annex cell evidence includes its real block entity ownership");
+                var properties=new TreeMap<String,String>();for(var property:actual.getProperties())property(properties,actual,property);
+                var row=new LinkedHashMap<String,Object>();row.put("step",i);row.put("item",BuiltInRegistries.ITEM.getKey(steps.get(i).item()).toString());
+                row.put("position",position(p));row.put("paid",paid);row.put("block",BuiltInRegistries.BLOCK.getKey(actual.getBlock()).toString());row.put("properties",properties);
+                row.put("expected_block",BuiltInRegistries.BLOCK.getKey(cell.state().getBlock()).toString());row.put("block_entity",actual.hasBlockEntity());result.add(row);
+            }check(result.size()==654,"The entire exact annex footprint exposes654 native blueprint cells");return List.copyOf(result);
+        }
+        private static <T extends Comparable<T>> void property(Map<String,String> result,net.minecraft.world.level.block.state.BlockState state,
+                net.minecraft.world.level.block.state.properties.Property<T> property){result.put(property.getName(),property.getName(state.getValue(property)));}
+        private static List<Integer> position(BlockPos p){return List.of(p.getX(),p.getY(),p.getZ());}
 
         Map<String,Integer> sourceMaterials(){var result=new TreeMap<String,Integer>();for(int i=0;i<stock.getContainerSize();i++){var stack=stock.getItem(i);if(!stack.isEmpty())result.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),stack.getCount(),Integer::sum);}return result;}
         int cargo()throws Exception{return (int)number(project,"cargoCount");}
@@ -363,12 +517,12 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             var actual=(Villager)value(journey,"body");long now=level.getGameTime();
             if(!forceCapture&&(actual==null||now%100!=0||now==lastProgressTick))return;
             if(progressRecords>=512)throw new java.io.IOException("Fresh restart progress exceeded its bounded record count");
-            var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("run",run);row.put("stage",stage);
+            var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("run",run);row.put("stage",stage);row.put("scenario",scenario);
             row.put("tick",now);row.put("event",forceCapture?"existing_failure":"ordinary_progress");
             if(failure!=null)row.put("failure",failure.toString());
             try{row.put("journey_diagnostics",call(journey,"diagnostics"));}
             catch(Exception|Error diagnosticFailure){row.put("journey_diagnostic_error",diagnosticFailure.toString());}
-            var current=state==null?null:state.development();
+            var current=selectedProject();
             row.put("project",current==null?Map.of("present",false):Map.of("present",true,"cursor",current.cursor(),
                     "cargo",number(current,"cargoCount"),"cargo_item",value(current,"cargoItem"),"escrow",current.escrow(),
                     "worker",String.valueOf(current.worker()),"last_build_tick",number(current,"lastBuildTick")));
@@ -435,11 +589,11 @@ public final class NativeSocietyDevelopmentRestartGameTests {
             if(!stage.equals("resume"))return;
             long now=level.getGameTime();
             var row=new LinkedHashMap<String,Object>();
-            row.put("schema",1);row.put("run",run);row.put("stage",stage);row.put("tick",now);
+            row.put("schema",1);row.put("run",run);row.put("stage",stage);row.put("scenario",scenario);row.put("tick",now);
             row.put("event",forceCapture?"existing_failure":"ordinary_progress");
             row.put("elapsed_resume",now-bootTime);row.put("elapsed_build",now-buildStarted);
             if(failure!=null)row.put("failure",failure.toString());
-            var current=state==null?null:state.development();
+            var current=selectedProject();
             row.put("project",current==null?Map.of("present",false):Map.of("present",true,"cursor",current.cursor(),
                     "cargo",number(current,"cargoCount"),"cargo_item",value(current,"cargoItem"),"escrow",current.escrow(),
                     "worker",String.valueOf(current.worker()),"last_build_tick",number(current,"lastBuildTick"),

@@ -208,7 +208,8 @@ public final class CityFreightService {
                 for(int slot=0;slot<barrel.getContainerSize();slot++){
                     var held=barrel.getItem(slot);
                     if(!MunicipalRepairSupply.matches(held,type)||held.getCount()>held.getMaxStackSize())continue;
-                    int count=Math.min(request.count(),held.getCount());if(count<1)continue;
+                    int count=MunicipalRegionalStoneSupply.constructionOffer(level,state,from,to,held,
+                            Math.min(request.count(),held.getCount()));if(count<1)continue;
                     var item=new ItemStack(type,count);
                     if(MunicipalSupplyIntake.donationPlan(level,state,to.id(),item)!=null
                             &&bookPublicSupply(server,state,cycle,from,to,barrel,slot,item,false))return true;

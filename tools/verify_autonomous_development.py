@@ -53,6 +53,11 @@ GROWTH_NATIVE = (
     "commissionedgrowthlotrequiresitssavedroadandrealoriginalresidentarrival",
     "nativeroaddismountretainstheoriginalbodybeforeitssavedgrowthwalkingleg",
     "nativehunterroadtransferkeepsitsoriginalprofilejourneybodyandcarrieditems",
+    "fundedconstructionminesoriginalstonewithnativeattendanceandcustody",
+    "constructionstonepreservesrecoveryreserveandrejectschangedorforeigndemand",
+)
+GROWTH_JOURNEY = (
+    "originalengineerautomaticallyreservesbuildsandopensanadditionalshopfromnewsales",
 )
 NATIVE_GROUPS = {
     "new_native": NEW_NATIVE,
@@ -60,6 +65,7 @@ NATIVE_GROUPS = {
     "regression_native": REGRESSION_NATIVE,
     "optional_absence": NEW_NATIVE[:3] + GROWTH_NATIVE[:3],
     "combined_native": NEW_NATIVE + GROWTH_NATIVE + REGRESSION_NATIVE,
+    "growth_journey": GROWTH_JOURNEY,
 }
 JVM_REQUIRED = {
     "CityDevelopmentSitesStateTest": (
@@ -120,7 +126,9 @@ JVM_REQUIRED = {
 }
 SOURCE_PATHS = (
     "addon/src", "addon/build.gradle", "addon/settings.gradle", "addon/gradle.properties",
-    "addon/dependencies.lock.json", "tools", ".github/workflows/autonomous-development-completion.yml",
+    "addon/dependencies.lock.json", "tools", "tests/test_growth_journey_evidence.py",
+    "tests/test_development_restart_evidence.py", "tests/test_growth_restart_evidence.py",
+    ".github/workflows/autonomous-development-completion.yml",
 )
 
 

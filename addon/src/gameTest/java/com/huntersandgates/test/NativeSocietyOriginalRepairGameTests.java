@@ -243,7 +243,7 @@ public final class NativeSocietyOriginalRepairGameTests {
             var jobs=state.repairs().stream().filter(r->!before.contains(r.id())).toList();if(jobs.size()!=1)throw new AssertionError("Expected one exact original repair, got "+jobs.size());
             for(var point:points)level.setBlock(point,Blocks.AIR.defaultBlockState(),18);return jobs.getFirst();
         }
-        void advance(){CityReconstruction.advance(level,state,cycle+1,8);}
+        void advance(){CityReconstruction.advance(level,state,CityLifeService.cycle(level.getServer())+1,8);}
         void collect(RepairJob job,Item item)throws Exception{
             endpoint(source,MunicipalRepairSupply.locker(source));stock.setItem(0,new ItemStack(item));advance();
             if(job.repairWorker()==null)throw new AssertionError("Original repair owner did not reserve its actual engineer");

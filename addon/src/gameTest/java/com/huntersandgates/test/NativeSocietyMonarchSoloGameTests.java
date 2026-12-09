@@ -15,15 +15,26 @@ import net.neoforged.neoforge.gametest.*;
 public final class NativeSocietyMonarchSoloGameTests {
     @GameTest(template="empty",batch="monarch_solo_paid_plague",timeoutTicks=3600)
     public static void plagueNpcEarnsPartialInItsOwnNativeTrialWithoutPartyAssistance(GameTestHelper helper){
-        var probe=new PlagueProbe(helper);
+        var probe=new PlagueProbe(helper,false);
         helper.onEachTick(probe::tick);
+    }
+    @GameTest(template="empty",batch="monarch_solo_paid_plague_complete",timeoutTicks=10000)
+    public static void samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials(GameTestHelper helper){
+        var probe=new PlagueProbe(helper,true);helper.onEachTick(probe::tick);
     }
     private static final class PlagueProbe {
         final GameTestHelper helper;final net.minecraft.server.MinecraftServer server;final PowerPolicy original;
         final ManagedFamilyFixture fixture;final java.util.UUID body;final PowerHolder holder;
-        HunterEntity actor;boolean closed;long started;
-        PlagueProbe(GameTestHelper helper){
-            this.helper=helper;server=helper.getLevel().getServer();original=PowerPolicyServer.policy(server);
+        final boolean completeJourney;final AuthoritySettings originalAuthority;
+        HunterEntity actor;boolean closed;long started,partialFinished=-1;java.util.UUID partialInstance;
+        com.huntersandgates.power.NativeCastCommits.Subscription watch;HunterEntity watched;long refreshWatch;
+        final java.util.Map<java.util.UUID,com.huntersandgates.power.NativeCastCommits.Receipt> payments=new java.util.LinkedHashMap<>();
+        PlagueProbe(GameTestHelper helper,boolean completeJourney){
+            this.helper=helper;this.completeJourney=completeJourney;server=helper.getLevel().getServer();original=PowerPolicyServer.policy(server);
+            originalAuthority=PowerPolicyServer.authorityLedger(server).settings();
+            if(completeJourney){var ledger=PowerPolicyServer.authorityLedger(server);PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),ledger,
+                    ledger.withSettings(new AuthoritySettings(originalAuthority.npcFragmentOwnership(),originalAuthority.npcTrading(),originalAuthority.npcPartial(),true,
+                            originalAuthority.discoveryChancePerMillion(),originalAuthority.npcAccess())));}
             var families=new java.util.LinkedHashMap<>(original.families());var rule=families.get("poison");
             families.put("poison",new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED,rule.rarity(),rule.playerWeight(),rule.npcWeight(),true,false,
                     new PowerPolicy.MasteryRule(PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.TRANSCENDENT)));
@@ -38,7 +49,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 var realm=server.getLevel(MonarchSoloTrials.DIMENSION);
                 if(realm!=null&&realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
                 helper.assertTrue(MonarchAuthorityTrials.observing(actor),"The actual attuned Plague holder enters alone: "+result);
-                started=helper.getTick();
+                started=helper.getTick();observePayments();
                 com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_BEGIN holder={} body={} health={}/{} nativePower={}",holder.key(),body,actor.getHealth(),actor.getMaxHealth(),NativePowerStorage.state(actor));
             }catch(Throwable failure){close();throw failure;}
         }
@@ -50,19 +61,68 @@ public final class NativeSocietyMonarchSoloGameTests {
                 if(helper.getTick()%100==0||helper.getTick()-started<100&&helper.getTick()%10==0)com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_TICK elapsed={} health={}/{} target={} status={} proof={}",
                         helper.getTick()-started,actor.getHealth(),actor.getMaxHealth(),actor.getTarget(),MonarchAuthorityTrials.describe(actor),
                         ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.stage()!=AuthorityLedger.Stage.ATTUNED).toList());
-                if(progress.stage()==AuthorityLedger.Stage.PARTIAL){
+                observePayments();
+                if(progress.stage()==AuthorityLedger.Stage.COMPLETE){
+                    helper.assertTrue(completeJourney&&MonarchAuthorityTrials.completeQualified(actor)&&!actor.level().dimension().equals(MonarchSoloTrials.DIMENSION),
+                            "The same original NPC earns Complete and actually returns");
+                    var partial=ledger.attempts().get(progress.partial());var complete=ledger.attempts().get(progress.complete());
+                    helper.assertTrue(!MonarchAuthorityProof.headerFact(partial).encounter().equals(MonarchAuthorityProof.headerFact(complete).encounter())
+                            &&partial.fragment().equals(complete.fragment())&&ledger.transactions().values().stream().filter(t->t.kind()==AuthorityLedger.TxKind.CONSUME&&t.fragment().equals(progress.fragment())).count()==1,
+                            "Two genuine solo instances consume only the one original attunement fragment");
+                    assertPayments(partial);assertPayments(complete);close();helper.succeed();return;
+                }
+                if(progress.stage()==AuthorityLedger.Stage.PARTIAL&&!MonarchAuthorityTrials.observing(actor)){
                     helper.assertTrue(MonarchAuthorityTrials.partialQualified(actor)&&!MonarchAuthorityTrials.completeQualified(actor)
                             &&!actor.level().dimension().equals(MonarchSoloTrials.DIMENSION),"Actual paid native proof and original boss death award Partial and return the one candidate");
-                    close();helper.succeed();return;
+                    assertPayments(ledger.attempts().get(progress.partial()));
+                    if(!completeJourney){close();helper.succeed();return;}
+                    if(partialFinished<0){partialFinished=helper.getTick();partialInstance=MonarchAuthorityProof.headerFact(ledger.attempts().get(progress.partial())).encounter();
+                        com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_PARTIAL_RETURN holder={} instance={} health={} fatigue={} power={}",holder.key(),partialInstance,actor.getHealth(),
+                                ((com.nexshey.huntersociety.data.SocietyHunterProfile)fixture.profile).combatFatigue,NativePowerStorage.state(actor));}
+                    var profile=(com.nexshey.huntersociety.data.SocietyHunterProfile)fixture.profile;
+                    long now=server.overworld().getGameTime();var power=NativePowerStorage.state(actor).orElseThrow();
+                    if(profile.combatFatigue<=5&&power.ready(MonarchTechniques.PLAGUE_DOMAIN,now)&&power.ready(MonarchTechniques.PLAGUE_BROOD,now)
+                            &&power.ready(MonarchTechniques.PLAGUE_MANIFESTATION,now)&&actor.getHealth()>=actor.getMaxHealth()*.9f){
+                        String result=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.COMPLETE);
+                        var realm=server.getLevel(MonarchSoloTrials.DIMENSION);if(realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
+                        helper.assertTrue(MonarchAuthorityTrials.observing(actor),"The naturally recovered original character enters its own second trial: "+result);
+                        helper.assertTrue(!MonarchSoloTrialSavedData.get(server).state().active(holder).orElseThrow().instance().equals(partialInstance),"Complete is a distinct actual native instance");
+                        observePayments();
+                        com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_PLAGUE_COMPLETE_ENTER holder={} waited={} health={} fatigue={} power={}",holder.key(),helper.getTick()-partialFinished,
+                                actor.getHealth(),profile.combatFatigue,NativePowerStorage.state(actor));
+                    }
+                    if(helper.getTick()-started>9200)helper.fail("The original NPC did not naturally recover and complete the second solo trial within the diagnostic budget");
+                    return;
                 }
                 helper.assertTrue(actor.isAlive()&&!actor.isRemoved()&&MonarchAuthorityTrials.observing(actor),"The original unaided Plague candidate remains in its continuous native trial: "+MonarchAuthorityTrials.describe(actor));
-                if(helper.getTick()-started>3400)helper.fail("Solo Plague did not finish within the diagnostic combat budget");
+                if(helper.getTick()-started>(completeJourney?9200:3400))helper.fail("Solo Plague did not finish within the diagnostic combat budget");
             }catch(Throwable failure){close();throw failure;}
         }
+        void observePayments(){
+            long now=server.overworld().getGameTime();
+            if(watch!=null&&watched==actor&&now<refreshWatch)return;
+            if(watch!=null)watch.close();watched=actor;
+            watch=com.huntersandgates.power.NativeCastCommits.observe(actor,200,receipt->{
+                helper.assertTrue(payments.size()<128,"Native payment observations remain bounded");
+                if(!receipt.holder().equals(holder)||!receipt.actorId().equals(body)||receipt.borrowed()||receipt.paidAmount()<=0
+                        ||receipt.paymentKind()!=com.huntersandgates.power.NativeCastCommits.PaymentKind.MANAGED_FATIGUE)return;
+                payments.putIfAbsent(receipt.eventId(),receipt);
+                com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_PAYMENT holder={} body={} event={} ability={} paid={} tick={} world={} session={} fingerprint={}",
+                        holder.key(),body,receipt.eventId(),receipt.abilityId(),receipt.paidAmount(),receipt.tick(),receipt.world().location(),receipt.castSession(),receipt.catalogueFingerprint());
+            }).orElseThrow();refreshWatch=now+100;
+        }
+        void assertPayments(AuthorityLedger.Attempt attempt){
+            for(var fact:attempt.facts().values())if(fact.nativeCast()!=null){
+                var receipt=payments.get(fact.nativeCast());
+                helper.assertTrue(receipt!=null&&receipt.holder().equals(holder)&&receipt.actorId().equals(body)&&receipt.paidAmount()>0
+                        &&receipt.world().equals(MonarchSoloTrials.DIMENSION),"Each actual proof cast has an independently observed completed native payment");
+            }
+        }
         void close(){
-            if(closed)return;closed=true;
+            if(closed)return;closed=true;if(watch!=null)watch.close();
             try{MonarchAuthorityTrials.abandon(actor);for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity returned){NativeSocietyMonarchFixtures.release(returned);returned.discard();}}
-            finally{try{fixture.close();}finally{PowerPolicyServer.update(server,PowerPolicyServer.revision(server),original);}}
+            finally{try{fixture.close();}finally{PowerPolicyServer.update(server,PowerPolicyServer.revision(server),original);
+                var ledger=PowerPolicyServer.authorityLedger(server);PowerPolicyServer.updateAuthorityLedger(server,PowerPolicyServer.revision(server),ledger,ledger.withSettings(originalAuthority));}}
         }
     }
     @GameTest(template="empty",batch="monarch_solo_npc",timeoutTicks=100)

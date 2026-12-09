@@ -54,7 +54,7 @@ def receipts():
                "data/chunks.dat", "region/r.2734.2734.mca", "playerdata/" + PLAYER + ".dat")}
     for index, (stage, at) in enumerate(zip(stages, times)):
         row = dict(schema=1, run=RUN, stage=stage, status="passed" if index == 2 else stage + "_saved",
-                   pid=201 + index, process_started=f"2026-12-09T01:0{index}:00Z", world="/isolated/native-world", native_seed=707,
+                   pid=201 + index, process_started=f"2026-12-09T01:0{index}:00Z", world=str(Path("/isolated/native-world").resolve()), native_seed=707,
                    tick_rate=20, native_stop_returned=True, setup_process_only=index == 0,
                    boot_time=0 if index == 0 else times[index - 1], saved_time=at, fuel_started=100,
                    capture_phase="stop_request_before_native_shutdown", stop_requested_time=at,
@@ -367,7 +367,7 @@ class HostControls(unittest.TestCase):
     def test_explicit_archive_relocation_keeps_original_receipts_and_rejects_other_roots(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)/"downloaded-evidence"
-            recorded=Path("/original/addon/build/municipal-restart/runs")/RUN
+            recorded=Path("/original/addon/build/municipal-restart/runs").resolve()/RUN
             report,case=self.synthetic_run(root,recorded)
             originals={p:p.read_bytes() for p in case.glob("*-result.json")}
             with self.assertRaisesRegex(ValueError,"another native world"):verify_run(report,"a"*40)

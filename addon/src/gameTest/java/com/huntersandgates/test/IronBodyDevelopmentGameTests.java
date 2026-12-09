@@ -164,7 +164,7 @@ public final class IronBodyDevelopmentGameTests {
             timeline.put(35, () -> {
                 scene.place(hostile, scene.fixture.player.position().add(0, 0, 2));
                 helper.assertTrue(scene.fixture.player.getAttackStrengthScale(.5f) >= .95f && hostile.invulnerableTime <= 0,
-                        "The unpaid negative case still waits for the original native melee opportunity");
+                        "The unpaid negative case still waits for the original native melee opportunity: "+scene.formSnapshot(hostile));
                 helper.assertTrue(MonarchResearch.mayEarn(scene.fixture.player, "iron_body")
                                 && PowerRuntime.activeTechniques(scene.fixture.player, PowerCatalog.Operator.TRANSFORMATION).contains(MonarchTechniques.IRON_MANIFESTATION)
                                 && !PowerRuntime.hasPaidMonarchOutcomeSource(scene.fixture.player, MonarchTechniques.IRON_MANIFESTATION)
@@ -194,6 +194,9 @@ public final class IronBodyDevelopmentGameTests {
         final List<LivingEntity> entities = new ArrayList<>();
         final List<NativeCastCommits.Receipt> payments = new ArrayList<>();
         final Set<ChunkPos> forced = new HashSet<>();
+        final java.util.UUID chunkOwner=java.util.UUID.randomUUID();
+        static final net.minecraft.server.level.TicketType<java.util.UUID> SCENE_TICKET=
+                net.minecraft.server.level.TicketType.create("huntersgates_iron_scene",java.util.UUID::compareTo);
         final List<String> weaponTrace = new ArrayList<>();
         TestHunters fixture;
         MonarchQualificationFixture.Scope qualification;
@@ -267,7 +270,9 @@ public final class IronBodyDevelopmentGameTests {
                             && helper.getBounds().contains(box.maxX - .001, box.maxY - .001, box.maxZ - .001),
                     "The complete physical scene remains inside its reserved arena");
             var chunk = new ChunkPos(BlockPos.containing(position));
-            if (!helper.getLevel().getForcedChunks().contains(chunk.toLong())) { helper.getLevel().setChunkForced(chunk.x, chunk.z, true); forced.add(chunk); }
+            // A scoped entity-ticking lease cannot be revoked by another
+            // fixture restoring the shared world's global force-load bit.
+            if(forced.add(chunk))helper.getLevel().getChunkSource().addRegionTicket(SCENE_TICKET,chunk,2,chunkOwner);
             body.teleportTo(position.x, position.y, position.z);
             helper.assertTrue(PowerCombat.isLoadedAndUnobstructed(helper.getLevel(), body, body.getBoundingBox()),
                     "The actual body occupies clear loaded space");
@@ -298,7 +303,7 @@ public final class IronBodyDevelopmentGameTests {
         /** The embedded transport has no network tick. Run the same player maintenance
          * normally called by ServerGamePacketListenerImpl once per real server tick. */
         void maintainNativePlayer() {
-            long now = helper.getLevel().getGameTime();
+            long now = helper.getTick();
             if (weaponListening && !closed && !fixture.player.isRemoved() && lastNativeTick != now) {
                 lastNativeTick = now;
                 fixture.player.doTick();
@@ -324,10 +329,10 @@ public final class IronBodyDevelopmentGameTests {
                     "The original native player attachment round-trips the real refinement evidence and learned certificates");
         }
         void timeline(TreeMap<Integer, Runnable> work) {
-            began = helper.getLevel().getGameTime();
+            began = helper.getTick();
             helper.onEachTick(() -> { if (!closed) guard(() -> {
                 maintainNativePlayer();
-                long elapsed = helper.getLevel().getGameTime() - began;
+                long elapsed = helper.getTick() - began;
                 while (!work.isEmpty() && elapsed >= work.firstKey()) work.pollFirstEntry().getValue().run();
             }); });
         }
@@ -351,7 +356,7 @@ public final class IronBodyDevelopmentGameTests {
             try { PvpBatchFixture.cleanupAll(() -> { if (qualification != null) qualification.close(); },
                     () -> { if (fixture != null) fixture.close(); }, () -> entities.forEach(LivingEntity::discard)); }
             finally {
-                for (var chunk : forced) helper.getLevel().setChunkForced(chunk.x, chunk.z, false);
+                for (var chunk : forced) helper.getLevel().getChunkSource().removeRegionTicket(SCENE_TICKET,chunk,2,chunkOwner);
                 try { update(original); } finally { if (cleanup != null) cleanup.close(); }
             }
         }

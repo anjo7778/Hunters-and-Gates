@@ -197,7 +197,10 @@ public final class NativeIntelligenceClientProbe {
                 && !observer.swinging && observer.hurtTime == 0 && !observer.isUsingItem()
                 && (!ModList.get().isLoaded("epicfight") || EpicReadiness.uncommitted(observer));
         long tick = now(player);
-        if (!engaged) nativeFacingSince = -1;
+        // Record real visual alignment before the separate native chase owner
+        // starts, while retaining its current pursuit gate for the actual cast.
+        boolean visuallyFacing = observer.getTarget() == player && facing > .98;
+        if (!visuallyFacing) nativeFacingSince = -1;
         else if (nativeFacingSince < 0) nativeFacingSince = tick;
         long decisionTick = MonsterIntelligenceRuntime.lastDecisionTick(observer);
         boolean observedWhileFacing = nativeFacingSince >= 0 && tick > nativeFacingSince
@@ -225,7 +228,7 @@ public final class NativeIntelligenceClientProbe {
         CaveSpider observer = observer(player);
         require(!observer.isNoAi() && observer.onGround() && MonsterIntelligenceRuntime.canSee(observer, player),
                 "The native creature must actually see its opponent from physical ground support");
-        Vec3 aim = observer.getBoundingBox().getCenter().subtract(player.getEyePosition()).normalize();
+        Vec3 aim = aimFromNativeBeamMuzzle(player, observer.getBoundingBox().getCenter());
         float yaw = (float) Math.toDegrees(Math.atan2(-aim.x, aim.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, Math.hypot(aim.x, aim.z)));
         player.connection.teleport(player.getX(), player.getY(), player.getZ(), yaw, pitch);
@@ -615,6 +618,19 @@ public final class NativeIntelligenceClientProbe {
         return Map.of("samples", ordered.size(), "mean_ns", ordered.stream().mapToLong(Long::longValue).average().orElseThrow(),
                 "p95_ns", ordered.get(Math.min(ordered.size() - 1, (int) Math.ceil(ordered.size() * .95) - 1)),
                 "max_ns", ordered.getLast());
+    }
+
+    /** Test input only: aim the existing native offset muzzle at the real body. */
+    private static Vec3 aimFromNativeBeamMuzzle(ServerPlayer player, Vec3 target) {
+        Vec3 eye = player.getEyePosition(), aim = target.subtract(eye).normalize();
+        for (int iteration = 0; iteration < 6; iteration++) {
+            Vec3 side = new Vec3(-aim.z, 0, aim.x).normalize().scale(.7);
+            Vec3 muzzle = eye.add(side).add(0, .35, 0);
+            if (PowerCombat.blockedEnd(player.serverLevel(), player, eye, muzzle).distanceToSqr(muzzle) > .001)
+                muzzle = eye;
+            aim = target.subtract(muzzle).normalize();
+        }
+        return aim;
     }
 
     private static final class EpicReadiness {

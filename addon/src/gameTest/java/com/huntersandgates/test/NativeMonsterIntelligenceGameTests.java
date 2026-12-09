@@ -824,7 +824,12 @@ public final class NativeMonsterIntelligenceGameTests {
                     && !observer.swinging && observer.hurtTime == 0 && !nativePatch.isStunned()
                     && !nativeState.attacking() && !nativeState.inaction()
                     && !nativeState.hurt() && !nativeState.knockDown();
-            if (!engaged) nativeFacingSince[0] = -1;
+            // Visual engagement can precede the native chase goal's next
+            // scheduling turn. Timestamp actual sight/facing independently;
+            // the cast still requires every current pursuit/body gate above.
+            boolean visuallyFacing = observer.getTarget() == caster.player && facing > .98
+                    && MonsterIntelligenceRuntime.canSee(observer, caster.player);
+            if (!visuallyFacing) nativeFacingSince[0] = -1;
             else if (nativeFacingSince[0] < 0) nativeFacingSince[0] = now;
             // Initial spawn orientation is not native visual engagement: an
             // ordinary look goal may still turn away before pursuit starts.

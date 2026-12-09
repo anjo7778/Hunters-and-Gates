@@ -21,21 +21,32 @@ public final class NativeSocietyMonarchSoloGameTests {
         var slots=java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
                 net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET);
         var instance=MonarchSoloTrials.instance(actor);
+        var realm=(net.minecraft.server.level.ServerLevel)actor.level();
+        var admitted=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(realm).getInstance(instance).orElseThrow();
+        var originals=java.util.Set.copyOf(admitted.encounter("vanguard").orElseThrow().trackedMobs());
+        helper.assertTrue(originals.size()==4,"The actual native encounter owns four original opponents");
+        boolean[] finished={false};long started=helper.getTick();long[] nextHit={Long.MIN_VALUE};
         helper.onEachTick(()->{
+            if(finished[0])return;
             try{
-                // Native fresh entities join the query index on the next level
-                // tick. An immediate assertion leaked the disposable fixture's
-                // claim before the asynchronous check could close it.
-                var enemies=((net.minecraft.server.level.ServerLevel)actor.level()).getEntitiesOfClass(net.minecraft.world.entity.monster.Vindicator.class,
-                        actor.getBoundingBox().inflate(32),e->instance.toString().equals(e.getPersistentData().getString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.INSTANCE_TAG)));
-                if(enemies.size()!=4){if(helper.getTick()>40)helper.fail("The four original native trial opponents must join the loaded query index");return;}
+                // This damage/return control needs one living original source,
+                // not all four simultaneously indexed before ordinary combat.
+                // Polling callbacks can also be delivered together after a time
+                // advance; never repeat the probe after its successful return.
+                var enemies=originals.stream().map(realm::getEntity)
+                        .filter(e->e instanceof net.minecraft.world.entity.monster.Vindicator &&e.isAlive())
+                        .map(e->(net.minecraft.world.entity.monster.Vindicator)e).toList();
+                if(enemies.isEmpty()){if(helper.getTick()-started>40)helper.fail("A living original native trial opponent must join the loaded UUID index");return;}
                 enemies.forEach(e->e.setNoAi(true));
-                if(helper.getTick()%20!=1)return;
+                long now=realm.getGameTime();if(now<nextHit[0])return;nextHit[0]=now+20;
                 int before=slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum();float health=actor.getHealth();
                 actor.hurt(actor.damageSources().mobAttack(enemies.getFirst()),40);
-                if(actor.getHealth()>=health){if(helper.getTick()>300)helper.fail("An original guardian must actually wound the controlled native candidate");return;}
+                if(actor.getHealth()>=health){if(helper.getTick()-started>300)helper.fail("An original guardian must actually wound the controlled native candidate");return;}
                 helper.assertTrue(slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum()>before,
                         "Real guardian harm creates actual owned armor wear rather than a supplied repair target");
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_ARMOR_WEAR_CONTROL instance={} opponent={} original_vanguard={} actual_health_damage={} before_wear={} after_wear={}",
+                        instance,enemies.getFirst().getUUID(),originals.size(),health-actor.getHealth(),before,
+                        slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum());
                 var worn=new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack>(net.minecraft.world.entity.EquipmentSlot.class);
                 for(var slot:slots)worn.put(slot,actor.getItemBySlot(slot).copy());
                 MonarchAuthorityTrials.abandon(actor);var returned=(HunterEntity)helper.getLevel().getEntity(probe.body);
@@ -43,8 +54,8 @@ public final class NativeSocietyMonarchSoloGameTests {
                 for(var slot:slots)helper.assertTrue(net.minecraft.world.item.ItemStack.matches(worn.get(slot),returned.getItemBySlot(slot)),
                         "Return preserves the native combat wear and original owned token in "+slot);
                 helper.assertTrue(!MonarchAuthorityTrials.partialQualified(returned),"Armor wear alone grants no Authority award");
-                probe.close();helper.succeed();
-            }catch(Throwable failure){probe.close();throw failure;}
+                finished[0]=true;probe.close();helper.succeed();
+            }catch(Throwable failure){finished[0]=true;probe.close();throw failure;}
         });
     }
     @GameTest(template="empty",batch="monarch_solo_support_reserve",timeoutTicks=40)

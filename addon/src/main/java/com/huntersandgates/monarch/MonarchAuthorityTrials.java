@@ -4,6 +4,7 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.equipment.GateDepositLedger;
 import com.huntersandgates.equipment.GateDepositPlan;
 import com.huntersandgates.equipment.NativeAegisDiscovery;
+import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.policy.AuthorityLedger;
 import com.huntersandgates.policy.PowerHolder;
@@ -249,7 +250,7 @@ public final class MonarchAuthorityTrials {
         var session = SESSIONS.get(actor);
         if (session == null || !live(session, false)) return Optional.empty();
         var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
-        return actor instanceof HunterEntity?MonarchAuthorityProof.npcCastPlan(attempt,clock(actor)).preferredAbility()
+        return actor instanceof HunterEntity hunter?npcCastPlan(hunter).preferredAbility()
                 :MonarchAuthorityProof.nextPaidCastAbility(attempt);
     }
     /** Hold only the optional recast of a source needed by the next live trial objective. */
@@ -263,8 +264,28 @@ public final class MonarchAuthorityTrials {
     public static MonarchAuthorityProof.NpcCastPlan npcCastPlan(HunterEntity hunter) {
         var session = SESSIONS.get(hunter);
         if (session == null || !live(session, false)) return MonarchAuthorityProof.NpcCastPlan.empty();
-        return MonarchAuthorityProof.npcCastPlan(
-                PowerPolicyServer.authorityLedger(hunter.getServer()).attempts().get(session.attempt),clock(hunter));
+        var attempt=PowerPolicyServer.authorityLedger(hunter.getServer()).attempts().get(session.attempt);
+        var plan=MonarchAuthorityProof.npcCastPlan(attempt,clock(hunter));
+        // A finite Brood is legitimately vulnerable while approaching. After
+        // the ordered proof, prefer the already-authored infection source when
+        // a fresh original carrier is actually inside its native field radius.
+        // This changes advisory selection, never payment, activity or proof.
+        if(session.monarch.equals("plague")&&MonarchAuthorityProof.readyForBoss(attempt)
+                &&plan.budgetAbility().filter(MonarchTechniques.PLAGUE_BROOD::equals).isPresent()){
+            var domain=PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_DOMAIN);
+            var target=targetForPlagueSeed(hunter);
+            if(domain!=null&&target!=null&&com.huntersandgates.society.NativeSocietyPowerBridge.canUseAbility(hunter,domain)){
+                double radius=domain.steps().stream().filter(step->step.type()==PowerCatalog.Operator.DOMAIN)
+                        .mapToDouble(step->step.number("radius",0)).max().orElse(0);
+                if(radius>0&&hunter.distanceToSqr(target)<=radius*radius){
+                    boolean due=plan.preferredAbility().isPresent();var future=new java.util.HashSet<>(plan.futureAbilities());
+                    if(!due)future.add(domain.id());
+                    return new MonarchAuthorityProof.NpcCastPlan(due?Optional.of(domain.id()):Optional.empty(),
+                            plan.retainedAbilities(),future,Optional.empty(),Optional.empty(),Optional.of(domain.id()));
+                }
+            }
+        }
+        return plan;
     }
     /**
      * Resolve only the next preferred offensive cast's target. Ordinary native
@@ -285,8 +306,10 @@ public final class MonarchAuthorityTrials {
     public static boolean permitsInitialPlagueCarrier(LivingEntity actor,LivingEntity candidate) {
         if (!(actor instanceof HunterEntity hunter)) return true;
         var session=SESSIONS.get(actor);
-        if (session==null || !session.monarch.equals("plague") || !live(session,false)
-                || nextPaidCastAbilityFor(session).filter(MonarchTechniques.PLAGUE_DOMAIN::equals).isEmpty()) return true;
+        if (session==null || !session.monarch.equals("plague") || !live(session,false)) return true;
+        var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
+        if(nextPaidCastAbilityFor(session).filter(MonarchTechniques.PLAGUE_DOMAIN::equals).isEmpty()
+                &&!MonarchAuthorityProof.readyForBoss(attempt))return true;
         return eligibleTrialTarget(session,hunter,candidate);
     }
     private static Optional<String> nextPaidCastAbilityFor(Session session) {

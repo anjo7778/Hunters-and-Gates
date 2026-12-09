@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.PowerIconCatalogTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:09.110Z" hostname="BROWNIE" time="0.104">
+  <properties/>
+  <testcase name="categoryFallbackDoesNotEnableAPlannedPower()" classname="com.huntersandgates.appearance.PowerIconCatalogTest" time="0.097"/>
+  <testcase name="cellsAndWarningPriority()" classname="com.huntersandgates.appearance.PowerIconCatalogTest" time="0.005"/>
+  <testcase name="sevenContributedSkillsHaveDistinctArtwork()" classname="com.huntersandgates.appearance.PowerIconCatalogTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

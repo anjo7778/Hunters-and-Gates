@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchSovereignResistanceTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:30:31.079Z" hostname="BROWNIE" time="0.017">
+  <properties/>
+  <testcase name="missingOrUnknownOwnersCannotAcquireOrUseResistance()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceTest" time="0.003"/>
+  <testcase name="everyCertificateRequiresTwelveUsefulNativeFormOutcomesAcrossFourOpponentsAndThreeEncounters()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceTest" time="0.011"/>
+  <testcase name="repeatedTargetsAndNonMeleeOrFarmEvidenceDoNotSubstituteForTheTrial()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceTest" time="0.001"/>
+  <testcase name="anOptionalResistanceDoesNotChangeOrdinaryTranscendenceRequirements()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

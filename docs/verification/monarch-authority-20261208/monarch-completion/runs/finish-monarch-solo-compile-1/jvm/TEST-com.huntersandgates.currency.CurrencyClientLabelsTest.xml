@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.currency.CurrencyClientLabelsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:12.197Z" hostname="BROWNIE" time="0.002">
+  <properties/>
+  <testcase name="serverUnitAndDisconnectCannotLeakAcrossConnections()" classname="com.huntersandgates.currency.CurrencyClientLabelsTest" time="0.001"/>
+  <testcase name="eachPublicTemplateUsesTheCurrentServerUnitAtCallTime()" classname="com.huntersandgates.currency.CurrencyClientLabelsTest" time="0.0"/>
+  <testcase name="privateSystemTextAndUnrelatedWordsAreNeverRewritten()" classname="com.huntersandgates.currency.CurrencyClientLabelsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

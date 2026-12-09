@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.immersion.DutyKitTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:18.993Z" hostname="BROWNIE" time="0.008">
+  <properties/>
+  <testcase name="propsAreSmallImmutableDistinctOriginalGeometries()" classname="com.huntersandgates.immersion.DutyKitTest" time="0.005"/>
+  <testcase name="invalidGeometryIsRejected()" classname="com.huntersandgates.immersion.DutyKitTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

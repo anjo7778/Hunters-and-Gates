@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.policy.PowerOwnershipTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:30.167Z" hostname="BROWNIE" time="0.007">
+  <properties/>
+  <testcase name="malformedHolderAndFamilyIdentifiersCannotMutateTheIndex()" classname="com.huntersandgates.policy.PowerOwnershipTest" time="0.002"/>
+  <testcase name="capacityFailuresAreAtomicForObserveReplaceAndTransfer()" classname="com.huntersandgates.policy.PowerOwnershipTest" time="0.003"/>
+  <testcase name="identityKindsDoNotCollideAndLegacyUniqueConflictsRemainVisible()" classname="com.huntersandgates.policy.PowerOwnershipTest" time="0.0"/>
+  <testcase name="provenPresenceTransferWorksAtCapacityAndRetainsConflictingMetadata()" classname="com.huntersandgates.policy.PowerOwnershipTest" time="0.0"/>
+  <testcase name="explicitReassignmentReleasesOnlyThatHoldersPriorClaims()" classname="com.huntersandgates.policy.PowerOwnershipTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

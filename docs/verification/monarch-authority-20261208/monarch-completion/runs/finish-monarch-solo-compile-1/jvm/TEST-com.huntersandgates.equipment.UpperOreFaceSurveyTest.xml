@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.equipment.UpperOreFaceSurveyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:13.606Z" hostname="BROWNIE" time="0.016">
+  <properties/>
+  <testcase name="requiresExposedFaceBackingFloorAndHeadClearance()" classname="com.huntersandgates.equipment.UpperOreFaceSurveyTest" time="0.009"/>
+  <testcase name="finiteUpperRankBudgetUsesOnlyBoundedCompatibleFaces()" classname="com.huntersandgates.equipment.UpperOreFaceSurveyTest" time="0.003"/>
+  <testcase name="deterministicSelectionDoesNotMineAnotherFacesSupport()" classname="com.huntersandgates.equipment.UpperOreFaceSurveyTest" time="0.002"/>
+  <testcase name="protectedMarkerAndDoorMarginsAndRoomEdgeAreRejected()" classname="com.huntersandgates.equipment.UpperOreFaceSurveyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

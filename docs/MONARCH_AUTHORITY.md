@@ -1,5 +1,7 @@
 # Earned Monarch Authority
 
+**Current user direction:** personal advancement trials are solo. The historical party-based battlefield route below is superseded for new entry; its diagnostic awards are not solo acceptance. New candidates use `/huntermonarch authority begin partial|complete` from safe Overworld ground to enter their own private native trial. Player and NPC entry, isolation and abandonment return pass focused native cases; actual solo stage earning and full combat qualification remain open. [Monarch identity privacy](MONARCH_PRIVACY.md) is implemented separately, with private-by-default player/NPC disclosure controls. Overall Monarch completion remains open.
+
 The latest native NPC development status is recorded in
 [the active completion record](verification/monarch-authority-20261208/monarch-completion/README.md).
 Earlier pending-compilation statements describe their original publication
@@ -105,7 +107,7 @@ per Hunter and native cycle. Donation changes custody of the existing lot; it
 does not pay money, duplicate stock or reset a pending auction. The new guild
 holding period begins at the actual transfer.
 
-## The exceptional expedition route
+## Historical exceptional expedition route (party-based)
 
 For supported players and NPCs, the route begins after authentic native Monarch
 admission, the owned primary family, earned and effective Transcendent mastery,

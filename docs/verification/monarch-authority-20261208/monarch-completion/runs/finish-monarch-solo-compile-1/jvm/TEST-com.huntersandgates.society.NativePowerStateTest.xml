@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.NativePowerStateTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:33.287Z" hostname="BROWNIE" time="0.01">
+  <properties/>
+  <testcase name="nativeObservationKeepsEarnedMasteryWithoutChangingResourcesOrFamily()" classname="com.huntersandgates.society.NativePowerStateTest" time="0.002"/>
+  <testcase name="mutationOfInputOrReturnedDeadlineMapCannotResetCooldowns()" classname="com.huntersandgates.society.NativePowerStateTest" time="0.0"/>
+  <testcase name="castCommitsIndependentAbilityAndSharedDeadlines()" classname="com.huntersandgates.society.NativePowerStateTest" time="0.003"/>
+  <testcase name="deadlinesSaturateWithoutWrappingIntoAnImmediatelyReadyCast()" classname="com.huntersandgates.society.NativePowerStateTest" time="0.0"/>
+  <testcase name="malformedIdentifiersAndNegativeDeadlinesCannotBecomeSavedState()" classname="com.huntersandgates.society.NativePowerStateTest" time="0.002"/>
+  <testcase name="restoredIdentityRetainsCooldownAndRejectsTimeRollback()" classname="com.huntersandgates.society.NativePowerStateTest" time="0.001"/>
+  <testcase name="expiredEntriesArePrunedAndOutstandingEntryBudgetFailsClosed()" classname="com.huntersandgates.society.NativePowerStateTest" time="0.001"/>
+  <testcase name="successfulCastingNeverErasesTheNativeMasteryCheckpoint()" classname="com.huntersandgates.society.NativePowerStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,5 +1,22 @@
 # Monarch development: active completion work
 
+## New identity privacy and solo-route results
+
+Private-by-default choices, local voluntary disclosure, witness memory, player controls and NPC decisions are implemented for all nine identities. New Authority entry uses a private native instance owned by its candidate. Native player Shadow and Judgment Hall retain their existing progression owners. A distinct solo proof protocol preserves the meaning of older party awards.
+
+| Executed source and scope | Result |
+| --- | --- |
+| `f18cbac` focused native privacy | Six exact cases pass: all nine player and nine NPC identities, real command permissions, manual/autonomous choices, witness memory and legacy nameplate loading |
+| `28c5054` JVM and Monarch integration | 1,264 JVM tests / 279 suites, client-test compilation and 119 exact native Monarch cases pass |
+| `8467291` fresh Society-absent world | All 633 native cases pass; both earlier 632/633 failures and their exact causes remain retained |
+| `d20e9e6` personal entry and return | Three exact native cases pass: player entry/return, canonical NPC transfer/presence reservation/return, and copied old dungeon-tag rejection |
+| `d20e9e6` plus recorded durability diff | All 129 selected JVM cases / 22 suites pass; synthetic proof validation is not native stage earning |
+| `19506d7` unaided Plague Partial journey | The candidate entered its own native trial, but its continuous attempt ended early without an award. The next source traces that interruption |
+
+The retained actual disclosure save contains 87 records covering all nine identities. Its independent NBT audit establishes a disk-save observation, not a process-restart test. Actual solo stage earning, restart/death recovery, all-nine progression/balance, rendered UI and final-source regression remain open. PR #318 stays draft. The group-route results below are historical source-specific observations.
+
+**Superseding user clarification:** personal Monarch trials must be solo. The group-assisted Partial awards below remain valid historical observations under their executed protocol, but do not validate solo progression. Identity conceal/reveal for all nine players and NPCs is tracked separately in [Monarch privacy](../../../MONARCH_PRIVACY.md). Neither Complete nor overall development is finished.
+
 **Plague Partial is independently verified. NPC Complete and overall Monarch completion remain open.** The latest combined journey is a fresh controlled diagnostic, not a release or an autonomous difficulty qualification.
 
 ## Source-specific results

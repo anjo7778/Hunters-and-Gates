@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.SkinPngRulesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:09.261Z" hostname="BROWNIE" time="0.093">
+  <properties/>
+  <testcase name="rejectsBadHeaderAndUnsupportedDimensions()" classname="com.huntersandgates.appearance.SkinPngRulesTest" time="0.007"/>
+  <testcase name="exactDimensionsAndBudget()" classname="com.huntersandgates.appearance.SkinPngRulesTest" time="0.006"/>
+  <testcase name="worldLocalEnvelopePreservesExactBytesAndModel()" classname="com.huntersandgates.appearance.SkinPngRulesTest" time="0.05"/>
+  <testcase name="malformedEnvelopeFailsClosed()" classname="com.huntersandgates.appearance.SkinPngRulesTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

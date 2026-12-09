@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.phone.PhoneCivicSourcesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:29.350Z" hostname="BROWNIE" time="0.032">
+  <properties/>
+  <testcase name="contactsAreDisclosedDeduplicatedAndRecent()" classname="com.huntersandgates.phone.PhoneCivicSourcesTest" time="0.009"/>
+  <testcase name="guildOwnerOnlyAndRealRecruitmentOutcomeDoesNotReplay()" classname="com.huntersandgates.phone.PhoneCivicSourcesTest" time="0.014"/>
+  <testcase name="associationOnlyReadsVerifiedOwnRecordsAndActualLicense()" classname="com.huntersandgates.phone.PhoneCivicSourcesTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

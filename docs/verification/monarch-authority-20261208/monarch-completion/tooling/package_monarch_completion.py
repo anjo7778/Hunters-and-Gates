@@ -36,7 +36,7 @@ for name in ('run_stage.py','run_controls.py','run_monarch_checks.py','run_monar
              'audit_embedded_plague_partial.py','verify_monarch_retained_blobs.py','package_monarch_completion.py'):
     shutil.copyfile(root/'work'/name,tooling/name)
 for name in ('finish-run-index.json','finish-monarch-plan.json','finish-monarch-validators-latest.log',
-             'finish-monarch-validators-93.log'):
+             'finish-monarch-validators-93.log','monarch-development-plan.json','monarch-solo-design.json'):
     source=root/'work'/name
     if source.exists():shutil.copyfile(source,tooling/name)
 runtime=[dict(filename=p.name,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest())

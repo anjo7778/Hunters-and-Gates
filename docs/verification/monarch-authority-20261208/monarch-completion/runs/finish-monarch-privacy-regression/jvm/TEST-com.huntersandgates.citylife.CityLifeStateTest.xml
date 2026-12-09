@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.citylife.CityLifeStateTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:09.717Z" hostname="BROWNIE" time="0.319">
+  <properties/>
+  <testcase name="lockedPropertiesCheckOwnerRentalDeadlineAndRevocableGuests()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.156"/>
+  <testcase name="nativeAirlinePassengersKeepActualCruisingAltitudeAcrossCheckpoint()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.015"/>
+  <testcase name="printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.009"/>
+  <testcase name="realConsumerPurchasePaysBusinessOncePerDay()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="fullCheckpointKeepsCivilianLocationTripEmploymentAndSessionIdentity()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.01"/>
+  <testcase name="workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.009"/>
+  <testcase name="sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.005"/>
+  <testcase name="exactSchemaRejectsMissingUnknownWrongTypesAndOversizedLists()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.009"/>
+  <testcase name="automaticHouseholdsHaveIndependentCivilianIdentityAndConservedCapital()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="wagesRequireActualWorkAndCannotReplayOnSameOrOlderCycle()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.005"/>
+  <testcase name="installedSharedWorkshopPolicyFollowsPaidDeedAndRejectsPrivateOrInvalidOwnership()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.005"/>
+  <testcase name="practiceReportsCannotDuplicateAndCarryNoCurrencyOrRaidReward()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.015"/>
+  <testcase name="emptyLegacyMigrationIsAnExactStableEmptyState()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="nativeHunterJourneyKeepsOperationViewAndTicketWithoutDuplicateIdentity()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.014"/>
+  <testcase name="repeatedCommissioningCannotMintCapitalOrRerollPeople()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.017"/>
+  <testcase name="incidentIdempotencyKeepsActualSourceAndBoundedAffectedResidents()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.011"/>
+  <testcase name="employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.004"/>
+  <testcase name="interruptedParcelKeepsExactEscrowAndActualReturnTerminalAcrossCheckpoint()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.013"/>
+  <testcase name="forgedMoneyAndBrokenHouseholdReferencesAreRejected()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.RoadNetworkPlanTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:39.327Z" hostname="BROWNIE" time="1.232">
+  <properties/>
+  <testcase name="perAnchorNativeCandidatesAreHintsAndCannotAuthorizeAnUnadmittedSite()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.039"/>
+  <testcase name="frozenAdmissionNeverBecomesOperationalOrInventsLandmasses()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.023"/>
+  <testcase name="sharedBordersUseTwoOwnedAdjacentBlocksAndNoCornerOnlyCrossings()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.01"/>
+  <testcase name="nationalAndInternationalObligationsConnectEverySiteAtSupportedExtremes()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.946"/>
+  <testcase name="everyGeometricCrossingOrOverlapIsAnExplicitSharedPlannedVertex()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.022"/>
+  <testcase name="alternateCorridorGoesAroundAnUnrelatedCityInsteadOfThroughIt()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.003"/>
+  <testcase name="allCountryInternalWaypointsStayInsideTheirHalfOpenNationalBounds()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.101"/>
+  <testcase name="immutableSnapshotsAndBoundedUntrustedInputsFailClosed()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.003"/>
+  <testcase name="anAliasedFirstAlternativeIsSkippedForTheNextDistinctCorridor()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.004"/>
+  <testcase name="coincidentNativeAnchorsRemainConnectedWithoutFakeDistance()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.001"/>
+  <testcase name="namesLawsAndInputOrderDoNotRerollTheGraph()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.058"/>
+  <testcase name="strictRestoreRejectsResignedForgeryAndWrongWorldWithoutDiscoveringNewAnchors()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.018"/>
+  <testcase name="noAlternativeIsInventedWhenTheOnlyNonTreeCorridorIsFullyAliased()" classname="com.huntersandgates.transport.RoadNetworkPlanTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

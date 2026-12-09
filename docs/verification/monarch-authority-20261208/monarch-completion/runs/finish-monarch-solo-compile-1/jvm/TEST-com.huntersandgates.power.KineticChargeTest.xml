@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.power.KineticChargeTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:30.471Z" hostname="BROWNIE" time="0.01">
+  <properties/>
+  <testcase name="concurrentSpendsCannotConsumeTheSameBalanceTwice()" classname="com.huntersandgates.power.KineticChargeTest" time="0.005"/>
+  <testcase name="nonfiniteOrNegativeInputsAreRejectedBeforeTheyCanChangeCharge()" classname="com.huntersandgates.power.KineticChargeTest" time="0.002"/>
+  <testcase name="absorbingAfterIdleDecaysTheOldBalanceBeforeAddingNewCharge()" classname="com.huntersandgates.power.KineticChargeTest" time="0.001"/>
+  <testcase name="extremeFutureTickEmptiesChargeWithoutProducingInvalidNumbers()" classname="com.huntersandgates.power.KineticChargeTest" time="0.0"/>
+  <testcase name="failedSpendingDoesNotConsumeAndSuccessfulSpendingCannotBeRepeated()" classname="com.huntersandgates.power.KineticChargeTest" time="0.0"/>
+  <testcase name="decayUsesElapsedServerTicksOnceAndCannotBeRewound()" classname="com.huntersandgates.power.KineticChargeTest" time="0.0"/>
+  <testcase name="largeBlockedHitsCannotOverflowOrExceedCapacity()" classname="com.huntersandgates.power.KineticChargeTest" time="0.0"/>
+  <testcase name="dischargeConsumesExactlyTheRemainingBalance()" classname="com.huntersandgates.power.KineticChargeTest" time="0.0"/>
+  <testcase name="unblockedDamageNeverGeneratesCharge()" classname="com.huntersandgates.power.KineticChargeTest" time="0.0"/>
+  <testcase name="invalidConfigurationCannotCreateAnUnboundedChargeStore()" classname="com.huntersandgates.power.KineticChargeTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

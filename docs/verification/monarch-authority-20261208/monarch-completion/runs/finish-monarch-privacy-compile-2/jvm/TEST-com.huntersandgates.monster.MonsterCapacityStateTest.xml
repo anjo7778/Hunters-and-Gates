@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.MonsterCapacityStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:40:53.061Z" hostname="BROWNIE" time="0.395">
+  <properties/>
+  <testcase name="saturatedCheckpoint()" classname="com.huntersandgates.monster.MonsterCapacityStateTest" time="0.395"/>
+  <system-out><![CDATA[Saturated checkpoint: 1425474 bytes; 1024 colonies, 4096 exceptional identities, 2048 relations, 2048 raid/scout records, 1024 sightings and diasporas, 2048 native members/losses, 4096 responders
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

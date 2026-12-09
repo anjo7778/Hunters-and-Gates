@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.EmergencyOperationsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:40:52.651Z" hostname="BROWNIE" time="0.133">
+  <properties/>
+  <testcase name="staleAndOverCapacityResponseObservationsFailClosed()" classname="com.huntersandgates.monster.EmergencyOperationsTest" time="0.009"/>
+  <testcase name="withdrawnHealthAndReceiptBoundsAreExplicit()" classname="com.huntersandgates.monster.EmergencyOperationsTest" time="0.012"/>
+  <testcase name="terrainSamplesAndResponderBoundsAreImmutableAndExact()" classname="com.huntersandgates.monster.EmergencyOperationsTest" time="0.084"/>
+  <testcase name="cancellationCannotRecallAnAssignedRoster()" classname="com.huntersandgates.monster.EmergencyOperationsTest" time="0.001"/>
+  <testcase name="recallFreezesCurrentIdentitiesAndCannotUndoAnAssignmentReceipt()" classname="com.huntersandgates.monster.EmergencyOperationsTest" time="0.001"/>
+  <testcase name="nativeCallbacksOwnRequestsAndNeverReplay()" classname="com.huntersandgates.monster.EmergencyOperationsTest" time="0.0"/>
+  <testcase name="candidateProjectionIsBoundedAndCannotAuthorizeAQueuedCommand()" classname="com.huntersandgates.monster.EmergencyOperationsTest" time="0.001"/>
+  <testcase name="targetedRequestsNeverRetargetOrSelectAlreadyAssignedHunters()" classname="com.huntersandgates.monster.EmergencyOperationsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

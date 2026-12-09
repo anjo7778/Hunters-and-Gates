@@ -2410,7 +2410,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             // normally owned by its received movement packet. Never supply a
             // position, velocity, fall distance, ground flag or damage value.
             player.travel(Vec3.ZERO);
-            player.doCheckFallDamage(player.getX()-before.x,player.getY()-before.y,player.getZ()-before.z,player.onGround());
+            player.doCheckFallDamage(player.getY()-before.y,player.onGround());
             helper.assertTrue(player.position().distanceToSqr(before)<=16.000001
                     &&clearEntrantVolume(player.getBoundingBox(),custodyObservedDrop),
                 "Native assisting motion remains bounded in ready collision-free lair space outside the original core");

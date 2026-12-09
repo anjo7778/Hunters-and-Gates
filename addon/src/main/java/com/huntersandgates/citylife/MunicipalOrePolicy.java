@@ -5,8 +5,18 @@ package com.huntersandgates.citylife;
 final class MunicipalOrePolicy {
     static final int CELL_COUNT=48, WORK_TICKS=60, MAX_GAP=20;
     static final long MASK=(1L<<CELL_COUNT)-1;
+    static final int OPERATING_CELL_COUNT=63;
+    static final long OPERATING_MASK=Long.MAX_VALUE;
     private MunicipalOrePolicy(){}
     static boolean validMask(long mask){return mask>=0&&(mask&~MASK)==0;}
+    static boolean validOperatingMask(long mask){return mask>=0&&(mask&~OPERATING_MASK)==0;}
+    static boolean canExtractOperating(long mask,int index){
+        return validOperatingMask(mask)&&index>=0&&index<OPERATING_CELL_COUNT&&(mask&(1L<<index))==0;
+    }
+    static long extractOperating(long mask,int index){
+        if(!canExtractOperating(mask,index))throw new IllegalArgumentException("Unavailable finite operating source cell");
+        return mask|(1L<<index);
+    }
     static boolean canExtract(long mask,int index){
         return validMask(mask)&&index>=0&&index<CELL_COUNT&&(mask&(1L<<index))==0;
     }

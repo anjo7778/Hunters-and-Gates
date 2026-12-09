@@ -4,6 +4,30 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class RepairMaterialPolicyTest {
+    @Test void operatingConsumableQuotesDoNotExpandConstructionAdmission(){
+        var prices=java.util.Map.of("coal",4L,"charcoal",4L,"cobblestone",2L,"raw_iron",6L,"raw_copper",2L,"sand",2L);
+        for(var entry:prices.entrySet()){
+            String id="minecraft:"+entry.getKey();
+            assertEquals(entry.getValue().longValue(),RepairMaterialPolicy.price(id));
+            assertEquals(entry.getValue()/2,RepairMaterialPolicy.intakePrice(id));
+            assertNull(RepairMaterialPolicy.itemFor(id));
+            assertFalse(RepairMaterialPolicy.structural(id));
+        }
+    }
+    @Test void emptyOperatingEquipmentRequiresOneFinishedItemAndLeavesItsWorkFee(){
+        for(String item:java.util.List.of("minecraft:furnace","minecraft:barrel")){
+            assertEquals(item,RepairMaterialPolicy.itemFor(item));
+            assertEquals(8,RepairMaterialPolicy.price(item));
+            assertEquals(4,RepairMaterialPolicy.intakePrice(item));
+            assertEquals(1,RepairMaterialPolicy.intakeTarget(item,item));
+            assertFalse(RepairMaterialPolicy.canPay(8,0,0,item));
+            assertTrue(RepairMaterialPolicy.canPay(9,0,0,item));
+            assertFalse(RepairMaterialPolicy.structural(item));
+            assertEquals(0,RepairMaterialPolicy.intakeTarget(item,"minecraft:diamond"));
+        }
+        assertNull(RepairMaterialPolicy.itemFor("minecraft:chest"));
+        assertNull(RepairMaterialPolicy.itemFor("minecraft:shulker_box"));
+    }
     @Test void standingIntakeDemandIsBoundedByTheExactCurrentRecipeOrFinishedBlock(){
         assertTrue(RepairMaterialPolicy.structural("minecraft:white_concrete"));
         assertTrue(RepairMaterialPolicy.structural("minecraft:light_blue_stained_glass"));

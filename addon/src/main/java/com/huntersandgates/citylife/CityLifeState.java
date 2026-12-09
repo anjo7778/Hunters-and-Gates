@@ -420,6 +420,8 @@ public final class CityLifeState {
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
     String municipalOreSource="";
     long municipalOreMask;
+    final Map<String,Long> municipalOperatingOre=new LinkedHashMap<>();
+    final Map<String,MunicipalPlantOperations.Job> plantOperations=new LinkedHashMap<>();
     DevelopmentProject development;
     // The existing reconstruction entrypoints share treasury/provider ledgers.
     // Native callbacks cannot start another repair pass or sponsor commit
@@ -508,8 +510,26 @@ public final class CityLifeState {
     }
     boolean recordMunicipalOre(String facility,int index){
         var p=properties.get(facility);long mask=municipalOreMask(facility);
-        if(p==null||!p.kind.equals("WORKSHOP")||!MunicipalOrePolicy.canExtract(mask,index))return false;
+        if(p==null||!p.kind.equals("WORKSHOP")||!MunicipalOrePolicy.canExtract(mask,index)
+                ||municipalOperatingOre.keySet().stream().map(properties::get)
+                    .anyMatch(q->q!=null&&q.country==p.country&&q.city==p.city))return false;
         municipalOreSource=facility;municipalOreMask=MunicipalOrePolicy.extract(mask,index);changed();return true;
+    }
+    /** Separate explicit supplier reservations retain their own finite native
+     * ore depletion; the original single-source encoding remains unchanged. */
+    public long municipalOperatingOreMask(String facility){return municipalOperatingOre.getOrDefault(facility,0L);}
+    boolean recordOperatingMunicipalOre(String facility,int index){
+        var p=properties.get(facility);long mask=municipalOperatingOreMask(facility);
+        if(p==null||!p.kind.equals("WORKSHOP")||facility.equals(municipalOreSource)
+                ||!MunicipalOrePolicy.canExtractOperating(mask,index))return false;
+        if(!municipalOperatingOre.containsKey(facility)){
+            if(municipalOperatingOre.size()>=32*9)return false;
+            var original=properties.get(municipalOreSource);
+            if(original!=null&&original.country==p.country&&original.city==p.city)return false;
+            if(municipalOperatingOre.keySet().stream().map(properties::get)
+                    .anyMatch(q->q!=null&&q.country==p.country&&q.city==p.city))return false;
+        }
+        municipalOperatingOre.put(facility,MunicipalOrePolicy.extractOperating(mask,index));changed();return true;
     }
     /** Ordinary public retail is held while its existing original-block repair
      * records await inspection or restoration. A threatened block is not proof
@@ -675,6 +695,7 @@ public final class CityLifeState {
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
                 ||ordinaryRetailRepairPending(facility)
                 ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility))
+                ||MunicipalPlantOperations.holdsProperty(this,facility)
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

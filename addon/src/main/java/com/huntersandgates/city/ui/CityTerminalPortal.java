@@ -323,8 +323,9 @@ public final class CityTerminalPortal {
                 var plant=com.huntersandgates.citylife.MunicipalGeneration.reading(player.serverLevel(),f);
                 var first=com.huntersandgates.city.infrastructure.MunicipalPlantFixtures.furnace(f,0);
                 rows.add(row("Power plant operation",List.of(plant.activeBanks()+" / 3 generator banks supplying the substation.",
-                        "Load ordinary smelting input and fuel into each generator furnace. Native smelting consumes the fuel; exhausted banks stop supplying power.",
+                        "Local engineers carry real input and fuel, collect finished output and supply charcoal filters. Exhausted banks stop supplying power.",
                         "First furnace: "+first.getX()+", "+first.getY()+", "+first.getZ()+". Other banks are 2 and 4 blocks east.")));
+                rows.add(row("Plant workers",com.huntersandgates.citylife.MunicipalPlantOperations.status(player.serverLevel(),f)));
             }
         }
         if(f.municipalWaterPilot()){
@@ -335,20 +336,21 @@ public final class CityTerminalPortal {
             if(f.municipalOperatingUtilities()&&f.kind()==FacilityKind.GOVERNMENT)
                 rows.add(row("Water treatment",com.huntersandgates.citylife.MunicipalWaterWorks.status(player.serverLevel(),f)));
         }
-        if(f.municipalMaterialRepairPilot()||f.municipalOperatingUtilities()){
+        if(f.municipalMaterialRepairPilot()||f.municipalOperatingUtilities()||f.municipalOperatingSupplier()){
             var supply=com.huntersandgates.citylife.CityReconstruction.supplyStatus(player.serverLevel(),state,f);
             for(int i=0;i<supply.size();i+=2)rows.add(row("Municipal reconstruction supplies",supply.subList(i,Math.min(i+2,supply.size()))));
-            if(f.municipalOperatingUtilities()&&!f.kind().residential()){
+            if((f.municipalOperatingUtilities()||f.municipalOperatingSupplier())&&!CityLifeState.RESIDENTIAL.contains(f.kind().name())){
                 var locker=com.huntersandgates.citylife.MunicipalRepairSupply.locker(f);
                 rows.add(row("Utility maintenance",List.of("Local engineers use actual repair materials and receive payment after restoring damaged equipment.",
-                        "Repair stock: "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". Destroyed furnace inventories require manual replacement.")));
+                        "Repair stock: "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". Rebuilt furnaces and barrels start empty; their old contents are not recreated.")));
             }
         }
         if(f.municipalRepairSupplier()){
             var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
-            if(plan!=null&&plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalStructuralRepairPilot)){
+            if(plan!=null&&(plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalStructuralRepairPilot)
+                    ||plan.allPowerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalOperatingUtilities))){
                 var quote=com.huntersandgates.citylife.MunicipalSupplyIntake.quote(player,f.id());
-                rows.add(new Row("Municipal material intake",List.of(quote.message(),"Only real materials for outstanding repair demand; finite treasury."),
+                rows.add(new Row("Municipal material intake",List.of(quote.message(),"Buys needed materials for repairs, construction and plant operation from the existing public funds."),
                         quote.available()?List.of(new Action("Sell "+quote.count()+" · "+quote.total()+" gold","supply_sell",quote.item(),quote.count()+":"+quote.total())):List.of()));
             }
         }

@@ -29,12 +29,12 @@ final class RepairMaterialConservationTest {
         assertEquals(18,RepairMaterialPolicy.price("minecraft:redstone_block"));
         assertEquals(26,RepairMaterialPolicy.price("minecraft:water_bucket"));
         assertEquals("minecraft:cauldron",RepairMaterialPolicy.itemFor("minecraft:water_cauldron"));
-        for(String unsupported:List.of("minecraft:diamond_block","minecraft:chest","minecraft:barrel","unknown:material")){
+        for(String unsupported:List.of("minecraft:diamond_block","minecraft:chest","minecraft:shulker_box","unknown:material")){
             assertNull(RepairMaterialPolicy.itemFor(unsupported));assertEquals(0,RepairMaterialPolicy.price(unsupported));
         }
     }
     @Test void eachNewMaterialUsesTheExistingSingleItemCargoCodecIncludingPendingReturn(){
-        for(String item:List.of("smooth_quartz_stairs","smooth_quartz_slab","smooth_stone_slab","oak_fence","iron_door")){
+        for(String item:List.of("smooth_quartz_stairs","smooth_quartz_slab","smooth_stone_slab","oak_fence","iron_door","furnace","barrel")){
             var state=populated();var worker=state.civilians().iterator().next();String id="minecraft:"+item;
             var properties=item.endsWith("slab")?Map.of("type","double"):item.equals("iron_door")?Map.of("half","upper"):Map.<String,String>of();
             var job=new RepairJob(UUID.randomUUID(),"f/0/0/shop/0",List.of(new RepairBlock(new Position(4,81,4),id,properties)),1);

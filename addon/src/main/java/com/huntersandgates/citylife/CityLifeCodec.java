@@ -51,6 +51,12 @@ public final class CityLifeCodec {
             JsonObject ore=new JsonObject();ore.addProperty("source",s.municipalOreSource);ore.addProperty("mask",s.municipalOreMask);
             root.add("municipalOre",ore);
         }
+        if(!s.municipalOperatingOre.isEmpty()){
+            JsonArray sources=new JsonArray();s.municipalOperatingOre.forEach((source,mask)->{
+                JsonObject row=new JsonObject();row.addProperty("source",source);row.addProperty("mask",mask);sources.add(row);
+            });root.add("municipalOperatingOre",sources);
+        }
+        if(!s.plantOperations.isEmpty())root.add("plantOperations",MunicipalPlantOperations.write(s));
         root.add("parcels",JSON.toJsonTree(s.parcels.values()));
         root.add("hunterJourneys",JSON.toJsonTree(s.hunterJourneys.values()));
         JsonArray funds = new JsonArray(); s.publicFunds.forEach((country, amount) -> {
@@ -68,7 +74,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","development"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","municipalOperatingOre","plantOperations","development"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -234,6 +240,11 @@ public final class CityLifeCodec {
             s.municipalOreSource=text(ore,"source",128,false);
             s.municipalOreMask=number(ore,"mask",1,MunicipalOrePolicy.MASK);
         }
+        if(root.has("municipalOperatingOre"))for(var raw:array(root,"municipalOperatingOre",32*9)){
+            var ore=object(raw);fields(ore,"source","mask");
+            put(s.municipalOperatingOre,text(ore,"source",128,false),number(ore,"mask",1,MunicipalOrePolicy.OPERATING_MASK));
+        }
+        if(root.has("plantOperations"))MunicipalPlantOperations.read(s,array(root,"plantOperations",32*9));
         if(root.has("development")){
             var row=object(root.get("development"));optionalFields(row,Set.of("worker","repairIndex","cargoReturn"),"facility","supplier","anchor","observedSales","openedCycle","steps","cursor","cargoCount","escrow","lastBuildTick","cargoItem","commissioned");
             var project=new DevelopmentProject(text(row,"facility",128,false),text(row,"supplier",128,false),text(row,"anchor",128,false),
@@ -284,6 +295,16 @@ public final class CityLifeCodec {
             if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null
                     ||s.municipalOreMask==0||!MunicipalOrePolicy.validMask(s.municipalOreMask))throw invalid();
         }
+        var oreSites=new HashSet<String>();
+        if(!s.municipalOreSource.isEmpty()){
+            var p=s.property(s.municipalOreSource);oreSites.add(p.country+"/"+p.city);
+        }
+        if(s.municipalOperatingOre.size()>32*9)throw invalid();
+        for(var entry:s.municipalOperatingOre.entrySet()){
+            var p=s.property(entry.getKey());
+            if(p==null||!p.kind.equals("WORKSHOP")||s.business(p.id)==null||entry.getValue()==0
+                    ||!MunicipalOrePolicy.validOperatingMask(entry.getValue())||!oreSites.add(p.country+"/"+p.city))throw invalid();
+        }
         Set<UUID> repairCrew=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
             if(!s.properties.containsKey(job.facility))throw invalid();
@@ -294,7 +315,10 @@ public final class CityLifeCodec {
         Set<UUID> materialCarriers=new HashSet<>();
         for(RepairJob job:s.repairs.values())if(job.repairCargo!=null){
             var cargo=job.repairCargo;var source=s.property(cargo.supplier());var destination=s.property(job.facility);
-            if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null
+            boolean civicBarrel=source!=null&&source.kind.equals("GOVERNMENT")&&destination.kind.equals("WORKSHOP")
+                    &&job.work==RepairWork.RESTORE_BLOCK&&cargo.item().equals("minecraft:barrel")
+                    &&cargo.cursor()<job.blocks.size()&&job.blocks.get(cargo.cursor()).block().equals("minecraft:barrel");
+            if(source==null||!source.kind.equals("WORKSHOP")&&!civicBarrel||s.business(source.id)==null
                     ||source.country!=destination.country||source.city!=destination.city
                     ||source.id.equals(destination.id)||!s.civilians.containsKey(cargo.carrier())
                     ||cargo.cursor()>job.cursor&&cargo.cursor()!=job.supportIndex||cargo.cursor()>=job.blocks.size()
@@ -318,6 +342,7 @@ public final class CityLifeCodec {
                     ||s.property(project.facility)==null||s.business(project.facility)==null))throw invalid();
             if(!project.commissioned&&s.property(project.facility)!=null)throw invalid();
         }
+        MunicipalPlantOperations.validate(s);
         if(s.powerObservations.size()>CityLifeState.MAX_POWER_OBSERVATIONS
                 ||s.powerObservations.entrySet().stream().anyMatch(e->!CityLifeState.validPowerObservation(s.property(e.getKey()),e.getValue())))throw invalid();
         // Independent sites retain one endpoint per kind, with exactly the

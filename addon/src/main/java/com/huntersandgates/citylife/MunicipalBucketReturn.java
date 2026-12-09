@@ -24,9 +24,9 @@ final class MunicipalBucketReturn {
                 ||CityDevelopment.assigned(state,worker))return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return null;
-        var source=plan.repairSupplier().filter(InfrastructurePlan.Facility::municipalWaterSupplier).orElse(null);
         var civic=plan.facility(job.facility).orElse(null);
-        if(source==null||civic==null||civic.kind()!=FacilityKind.GOVERNMENT||!civic.municipalStructuralRepairPilot()
+        var source=civic==null?null:plan.repairSupplierAt(civic.site()).filter(InfrastructurePlan.Facility::municipalWaterSupplier).orElse(null);
+        if(source==null||civic==null||civic.kind()!=FacilityKind.GOVERNMENT||!(civic.municipalStructuralRepairPilot()||civic.municipalOperatingUtilities())
                 ||!source.site().equals(civic.site())||!source.id().equals(worker.workplace))return null;
         var point=job.blocks.getFirst().position();
         if(!MunicipalWaterMaintenance.required(civic,new BlockPos(point.x(),point.y(),point.z())))return null;

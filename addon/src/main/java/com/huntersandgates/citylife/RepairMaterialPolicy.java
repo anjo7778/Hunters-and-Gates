@@ -27,6 +27,11 @@ final class RepairMaterialPolicy {
             Map.entry("minecraft:oak_log",4L),Map.entry("minecraft:oak_pressure_plate",4L),
             Map.entry("minecraft:bookshelf",12L),Map.entry("minecraft:smithing_table",16L),
             Map.entry("minecraft:anvil",72L),Map.entry("minecraft:flower_pot",6L),
+            // Only exact v5 utility positions admit these empty machines.
+            // A quote alone never makes another inventory reconstructible.
+            Map.entry("minecraft:furnace",8L),Map.entry("minecraft:barrel",8L),
+            Map.entry("minecraft:coal",4L),Map.entry("minecraft:charcoal",4L),Map.entry("minecraft:cobblestone",2L),
+            Map.entry("minecraft:raw_iron",6L),Map.entry("minecraft:raw_copper",2L),Map.entry("minecraft:sand",2L),
             Map.entry("minecraft:azalea_leaves",2L),Map.entry("minecraft:dandelion",2L),
             Map.entry("minecraft:dirt",2L),Map.entry("minecraft:grass_block",4L),
             Map.entry("minecraft:stone",4L),Map.entry("minecraft:polished_andesite",4L),
@@ -35,6 +40,8 @@ final class RepairMaterialPolicy {
             Map.entry("minecraft:reinforced_deepslate",32L));
     private static final Set<String> STRUCTURE=Set.of("minecraft:white_concrete","minecraft:gray_concrete",
             "minecraft:smooth_stone","minecraft:smooth_quartz","minecraft:light_blue_stained_glass");
+    private static final Set<String> OPERATING_INPUTS=Set.of("minecraft:coal","minecraft:charcoal","minecraft:cobblestone",
+            "minecraft:raw_iron","minecraft:raw_copper","minecraft:sand");
     static boolean structural(String item){return item!=null&&STRUCTURE.contains(item);}
     /** A funded purchase of a genuine plain input or finished material.
      * These are provisional gameplay prices, not a new currency. */
@@ -81,7 +88,9 @@ final class RepairMaterialPolicy {
     private RepairMaterialPolicy(){}
     static long price(String item){return item==null?0:PRICES.getOrDefault(item,0L);}
     static String itemFor(String block){
-        if(block==null)return null;
+        // Fuel/filter/recipe-input trading does not expand original recorded
+        // construction admission, including legacy structural repair cohorts.
+        if(block==null||OPERATING_INPUTS.contains(block))return null;
         String item=block.equals("minecraft:water_cauldron")?"minecraft:cauldron":block;
         return price(item)>0?item:null;
     }

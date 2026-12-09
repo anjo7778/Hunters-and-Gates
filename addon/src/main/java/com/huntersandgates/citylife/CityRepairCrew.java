@@ -40,7 +40,7 @@ final class CityRepairCrew {
     }
     private static boolean eligible(CityLifeState state,Civilian worker,Business company){
         return worker!=null&&worker.job==Job.ENGINEER&&worker.health>=16&&worker.recoveryUntil<0
-                &&!CityDevelopment.assigned(state,worker)
+                &&!CityDevelopment.assigned(state,worker)&&!MunicipalPlantOperations.assigned(state,worker)
                 &&company.employees.contains(worker.id)&&company.facility.equals(worker.workplace)
                 &&(worker.routine==Routine.WORKING||worker.routine==Routine.COMMUTING)&&incidentFree(state,worker);
     }
@@ -65,7 +65,7 @@ final class CityRepairCrew {
                 &&(job.work()==RepairWork.WATER_REFILL||MunicipalRepairSupply.requiredItem(f,point(job),CityReconstruction.restore(job.blocks.get(job.workIndex())))!=null)
                 &&state.publicBalance(p.country)>=1&&employer(level,state,p,company)&&company.cash<CityLifeState.MAX_MONEY&&eligible(state,worker,company)
                 &&(worker.trip==null||job.facility.equals(worker.destination)
-                    ||f.municipalProcurementPilot()&&job.repairCargo==null&&worker.workplace.equals(worker.destination));
+                    ||CityRepairProcurement.supplied(f)&&CityRepairProcurement.collectingAt(level,state,job,worker.destination));
     }
     static Business provider(ServerLevel level,CityLifeState state,RepairJob job,Property site){
         var worker=job.repairWorker==null?null:state.civilian(job.repairWorker);

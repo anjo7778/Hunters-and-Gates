@@ -141,7 +141,8 @@ public final class MunicipalWaterWorks {
     private static MunicipalRepairSupply.Input filter(ServerLevel level,InfrastructurePlan.Facility source){
         var pos=MunicipalWaterFixtures.filterStorage(source);
         if(!writable(level,pos)||!level.getBlockState(pos).is(Blocks.BARREL)
-                ||!(level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel)||barrel.isRemoved())return null;
+                ||!(level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel)
+                ||!MunicipalPlantOperations.plainContainer(level,barrel))return null;
         for(int slot=0;slot<barrel.getContainerSize();slot++)if(MunicipalRepairSupply.matches(barrel.getItem(slot),Items.CHARCOAL))
             return new MunicipalRepairSupply.Input(pos,barrel,slot,new MunicipalRepairSupply.Required(Items.CHARCOAL,Blocks.AIR.defaultBlockState()));
         return null;

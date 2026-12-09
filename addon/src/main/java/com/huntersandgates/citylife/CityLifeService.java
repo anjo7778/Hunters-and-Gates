@@ -198,7 +198,9 @@ public final class CityLifeService {
                 state.restock(shop.facility,cycle);
         }
         if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
-            CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
+            CityReconstruction.advance(level,state,cycle,8);
+            MunicipalPlantOperations.advance(level,state,plan,cycle);
+            CityFreightService.advance(server,state,cycle,8);}
         TrainingService.tick(server, state);
         HunterCityTravel.advance(server,nativeData,state,cycle,work);
         state.changed(); // Cursors and actual entity locations are part of the same checkpoint.
@@ -219,6 +221,7 @@ public final class CityLifeService {
         if(CityMedicalResponse.reserved(server,state,person))return;
         if(CityRepairCrew.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if(CityDevelopment.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
+        if(MunicipalPlantOperations.duty(server.overworld(),state,person)){materialize(server,state,person,plan);return;}
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
                     .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
@@ -397,6 +400,7 @@ public final class CityLifeService {
                 &&level.hasChunkAt(responder.blockPosition())&&HunterCityTravel.nearPlayer(level,responder.position(),64)
                 &&(CityDisasterService.physicalResponse(level,state,person,responder)
                     ||CityRepairCrew.physicalResponse(level,state,person,responder)
+                    ||MunicipalPlantOperations.physicalResponse(level,state,person,responder)
                     ||CityDevelopment.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
@@ -446,6 +450,7 @@ public final class CityLifeService {
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
                 ||CityRepairCrew.physicalResponse(level,state,person,villager)
+                ||MunicipalPlantOperations.physicalResponse(level,state,person,villager)
                 ||CityDevelopment.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}

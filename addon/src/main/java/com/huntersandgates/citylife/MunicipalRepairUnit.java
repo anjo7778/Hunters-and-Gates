@@ -4,15 +4,21 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.tournament.TournamentService;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
@@ -31,7 +37,11 @@ final class MunicipalRepairUnit {
     private MunicipalRepairUnit(){}
 
     static Unit resolve(InfrastructurePlan.Facility facility,BlockPos position,BlockState state){
-        if(state==null||state.isAir()||state.hasBlockEntity()||!state.getFluidState().isEmpty())return null;
+        if(state==null||state.isAir()||!state.getFluidState().isEmpty())return null;
+        if(state.hasBlockEntity()){
+            var canonical=MunicipalEquipmentRepair.canonical(facility,position,state);
+            return canonical!=null&&inside(facility,position)?new Unit(position,List.of(new Cell(position,canonical))):null;
+        }
         if(state.getBlock() instanceof DoorBlock){
             var lower=state.getValue(DoorBlock.HALF)==DoubleBlockHalf.LOWER?position:position.below();
             if(!inside(facility,lower)||!inside(facility,lower.above()))return null;
@@ -47,7 +57,8 @@ final class MunicipalRepairUnit {
     /** Neighbor connections and ordinary activation are native behavior;
      * block identity, door half/hinge/facing and slab quantity are immutable. */
     static boolean matches(BlockState actual,BlockState expected){
-        if(!actual.is(expected.getBlock())||actual.hasBlockEntity()||!actual.getFluidState().isEmpty())return false;
+        if(!actual.is(expected.getBlock())||!actual.getFluidState().isEmpty()
+                ||actual.hasBlockEntity()&&!expected.is(Blocks.FURNACE)&&!expected.is(Blocks.BARREL))return false;
         for(var property:expected.getProperties()){
             if(Set.of("north","south","east","west","shape","open","powered","lit","distance").contains(property.getName()))continue;
             if(!actual.getValue(property).equals(expected.getValue(property)))return false;
@@ -74,6 +85,9 @@ final class MunicipalRepairUnit {
         if(!level.hasChunkAt(unit.requested()))return held(Hold.UNLOADED,"Native repair waits for its original work cell to be loaded.");
         for(var cell:unit.cells()){
             var pos=cell.position();
+            if(cell.state().hasBlockEntity()&&(MunicipalEquipmentRepair.canonical(facility,pos,cell.state())==null
+                    ||!MunicipalEquipmentRepair.publicSite(level,facility)))
+                return held(Hold.UNSAFE,"Only the original public operating equipment can be rebuilt empty.");
             if(!inside(facility,pos)||!level.getWorldBorder().isWithinBounds(pos)||level.isOutsideBuildHeight(pos))return held(Hold.UNSAFE,"The original repair leaves its reserved site.");
             if(!loadedNeighbors(level,pos))return held(Hold.UNLOADED,"Native repair waits for its actual neighboring terrain to be loaded.");
             if(TrainingService.blocksAt(level,pos)||TournamentService.protectedBlock(level,pos))return held(Hold.UNSAFE,"Native repair is paused by active site protection.");
@@ -99,9 +113,14 @@ final class MunicipalRepairUnit {
         for(var cell:unit.cells()){
             var pos=cell.position();
             if(!inside(facility,pos)||!level.getWorldBorder().isWithinBounds(pos)||level.isOutsideBuildHeight(pos)
-                    ||!loadedNeighbors(level,pos)||level.getBlockEntity(pos)!=null)return false;
+                    ||!loadedNeighbors(level,pos))return false;
             var actual=level.getBlockState(pos);
             if(!matches(actual,cell.state())||!actual.canSurvive(level,pos))return false;
+            if(cell.state().hasBlockEntity()){
+                if(MunicipalEquipmentRepair.canonical(facility,pos,cell.state())==null
+                        ||!MunicipalEquipmentRepair.publicSite(level,facility)
+                        ||!MunicipalEquipmentRepair.pristine(level,pos,cell.state(),level.getBlockEntity(pos)))return false;
+            }else if(level.getBlockEntity(pos)!=null)return false;
         }
         return true;
     }
@@ -134,6 +153,8 @@ final class MunicipalRepairUnit {
         private final InfrastructurePlan.Facility facility;
         private final Unit unit;
         private final List<Cell> written=new ArrayList<>();
+        private final Map<BlockPos,BlockEntity> created=new HashMap<>();
+        private final Set<UUID> existingEquipmentDrops=new HashSet<>();
         private WriteOutcome outcome=WriteOutcome.ROLLED_BACK;
         private boolean started;
         private WriteAttempt(ServerLevel level,InfrastructurePlan.Facility facility,Unit unit){
@@ -144,6 +165,9 @@ final class MunicipalRepairUnit {
             if(started)throw new IllegalStateException("A native repair write cannot be replayed");
             started=true;
             if(blocked(level,facility,unit)!=null)return outcome;
+            for(var cell:unit.cells())if(cell.state().hasBlockEntity())
+                for(var drop:level.getEntitiesOfClass(ItemEntity.class,new AABB(cell.position()).inflate(2),
+                        e->e.getItem().is(cell.state().getBlock().asItem())))existingEquipmentDrops.add(drop.getUUID());
             try{
                 if(writeCells())outcome=WriteOutcome.COMPLETED;
             }finally{
@@ -155,15 +179,23 @@ final class MunicipalRepairUnit {
             // Delay shape propagation only until both native door halves exist.
             // Existing compatible counterparts are never rewritten.
             for(var cell:unit.cells()){
+                if(!loadedNeighbors(level,cell.position()))return false;
                 if(!level.getBlockState(cell.position()).isAir())continue;
+                if(level.getBlockEntity(cell.position())!=null)return false;
                 if(!cell.state().canSurvive(level,cell.position()))return false;
                 // Retain the reservation unless rollback proves it is safe to
                 // return it, including when a native callback throws.
                 outcome=WriteOutcome.MATERIAL_RETAINED;
                 written.add(cell);
                 if(!level.setBlock(cell.position(),cell.state(),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))return false;
+                if(cell.state().hasBlockEntity()){
+                    var entity=level.getBlockEntity(cell.position());
+                    if(!MunicipalEquipmentRepair.pristine(level,cell.position(),cell.state(),entity))return false;
+                    created.put(cell.position(),entity);
+                }
             }
             for(var cell:written){
+                if(!loadedNeighbors(level,cell.position()))return false;
                 var actual=level.getBlockState(cell.position());
                 if(!matches(actual,cell.state()))return false;
                 var shaped=Block.updateFromNeighbourShapes(actual,level,cell.position());
@@ -171,14 +203,21 @@ final class MunicipalRepairUnit {
                 if(!actual.equals(shaped)&&!level.setBlock(cell.position(),shaped,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))return false;
             }
             for(var cell:written){
+                if(!loadedNeighbors(level,cell.position()))return false;
                 var actual=level.getBlockState(cell.position());
                 if(!matches(actual,cell.state()))return false;
                 actual.updateNeighbourShapes(level,cell.position(),Block.UPDATE_ALL);
                 level.updateNeighborsAt(cell.position(),actual.getBlock());
             }
             for(var cell:unit.cells()){
+                if(!loadedNeighbors(level,cell.position()))return false;
                 var actual=level.getBlockState(cell.position());
-                if(!matches(actual,cell.state())||!actual.canSurvive(level,cell.position())||level.getBlockEntity(cell.position())!=null)return false;
+                if(!matches(actual,cell.state())||!actual.canSurvive(level,cell.position()))return false;
+                if(cell.state().hasBlockEntity()){
+                    if(!MunicipalEquipmentRepair.publicSite(level,facility)
+                            ||TrainingService.blocksAt(level,cell.position())||TournamentService.protectedBlock(level,cell.position())
+                            ||!MunicipalEquipmentRepair.pristine(level,cell.position(),cell.state(),created.get(cell.position())))return false;
+                }else if(level.getBlockEntity(cell.position())!=null)return false;
             }
             return true;
         }
@@ -189,8 +228,13 @@ final class MunicipalRepairUnit {
                 // Never delete a foreign block, changed orientation or inventory.
                 var removed=new ArrayList<Cell>();
                 for(int i=written.size()-1;i>=0;i--){var cell=written.get(i);
-                    if(level.hasChunkAt(cell.position())&&level.getBlockEntity(cell.position())==null
-                            &&matches(level.getBlockState(cell.position()),cell.state()))
+                    boolean owned=cell.state().hasBlockEntity()
+                            ?MunicipalEquipmentRepair.publicSite(level,facility)&&loadedNeighbors(level,cell.position())
+                                &&!TrainingService.blocksAt(level,cell.position())&&!TournamentService.protectedBlock(level,cell.position())
+                                &&MunicipalEquipmentRepair.pristine(level,cell.position(),cell.state(),created.get(cell.position()))
+                            :level.hasChunkAt(cell.position())&&level.getBlockEntity(cell.position())==null
+                                &&matches(level.getBlockState(cell.position()),cell.state());
+                    if(owned)
                         if(level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))removed.add(cell);
                 }
                 for(var cell:removed)if(level.hasChunkAt(cell.position()))level.updateNeighborsAt(cell.position(),cell.state().getBlock());
@@ -198,7 +242,13 @@ final class MunicipalRepairUnit {
                 // Check after synchronous rollback notifications too. Unknown
                 // unloaded or changed native state cannot justify a refund.
                 if(written.stream().allMatch(cell->level.hasChunkAt(cell.position())
-                        &&level.getBlockEntity(cell.position())==null&&level.getBlockState(cell.position()).isAir()))
+                        &&level.getBlockEntity(cell.position())==null&&level.getBlockState(cell.position()).isAir()
+                        // A native destruction callback can turn the new shell
+                        // into a real item drop. Returning its reserved input
+                        // as well would duplicate that finite equipment.
+                        &&(!cell.state().hasBlockEntity()||level.getEntitiesOfClass(ItemEntity.class,
+                                new AABB(cell.position()).inflate(2),e->e.getItem().is(cell.state().getBlock().asItem())
+                                        &&!existingEquipmentDrops.contains(e.getUUID())).isEmpty())))
                     outcome=WriteOutcome.ROLLED_BACK;
             }
         }

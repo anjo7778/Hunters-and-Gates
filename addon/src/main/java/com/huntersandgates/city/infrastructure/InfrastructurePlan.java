@@ -25,6 +25,8 @@ public final class InfrastructurePlan {
     public static final String OPERATING_MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v5_utilities_material_repair";
     public static final String OPERATING_STRUCTURAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v5_utilities_structural_repair";
     public static final String OPERATING_DEVELOPMENT_TEMPLATE_POLICY="modern_furnished_v5_utilities_development";
+    public static final String OPERATING_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v5_utility_supplier";
+    public static final String OPERATING_PRIMARY_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v5_primary_supplier";
     public static final String UTILITY_TEMPLATE_POLICY="modern_furnished_v4_utility_pilot";
     public static final String MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_material_repair";
     public static final String PROCUREMENT_TEMPLATE_POLICY="modern_furnished_v4_repair_procurement";
@@ -76,7 +78,8 @@ public final class InfrastructurePlan {
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
                             ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
-                            ||RAIN_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
+                            ||RAIN_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
+                            ||OPERATING_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||OPERATING_PRIMARY_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
                     ||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
@@ -105,7 +108,9 @@ public final class InfrastructurePlan {
         public boolean municipalWaterSupplier(){return municipalReservoirSupplier()||municipalRainSupplier();}
         public boolean municipalReservoirSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public boolean municipalRainSupplier(){return RAIN_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalReserveSupplier();}
-        public boolean municipalReserveSupplier(){return RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalReserveSupplier(){return RESERVE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOperatingSupplier();}
+        public boolean municipalOperatingSupplier(){return OPERATING_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
+                ||OPERATING_PRIMARY_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -150,6 +155,7 @@ public final class InfrastructurePlan {
     private final List<Facility> allPowerFacilities;
     private final Map<SiteKey,List<Facility>> powerGrids;
     private final Facility repairSupplier;
+    private final Map<SiteKey,Facility> repairSuppliers;
     private final List<Omission> omissions;
     private final List<CoastalSurvey.Site> coasts;
     private final List<IslandSurvey.Site> islands;
@@ -187,11 +193,22 @@ public final class InfrastructurePlan {
             throw new IllegalArgumentException("Invalid district municipal power group");
         grids.replaceAll((site,group)->List.copyOf(group));
         powerGrids=Map.copyOf(grids);
-        var suppliers=this.facilities.stream().filter(Facility::municipalRepairSupplier).toList();
+        var suppliers=this.facilities.stream().filter(f->f.municipalRepairSupplier()
+                &&(!f.municipalOperatingSupplier()||OPERATING_PRIMARY_SUPPLIER_TEMPLATE_POLICY.equals(f.templateId()))).toList();
         boolean procurement=powerFacilities.stream().anyMatch(Facility::municipalProcurementPilot);
         if(suppliers.size()!=(procurement?1:0)||procurement&&!suppliers.getFirst().site().equals(powerFacilities.getFirst().site()))
             throw new IllegalArgumentException("Invalid municipal repair supplier reservation");
         repairSupplier=procurement?suppliers.getFirst():null;
+        var supplySites=new LinkedHashMap<SiteKey,Facility>();
+        if(repairSupplier!=null)supplySites.put(repairSupplier.site(),repairSupplier);
+        for(var facility:this.facilities)if(facility.municipalOperatingSupplier()&&!facility.equals(repairSupplier)){
+            var grid=powerGrids.get(facility.site());
+            if(grid==null||grid.stream().noneMatch(f->f.kind()==FacilityKind.GOVERNMENT&&f.municipalOperatingUtilities())
+                    ||supplySites.putIfAbsent(facility.site(),facility)!=null)
+                throw new IllegalArgumentException("Invalid operating utility supplier reservation");
+        }
+        if(supplySites.size()>288)throw new IllegalArgumentException("Operating supplier bound exceeded");
+        repairSuppliers=Map.copyOf(supplySites);
         byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));byChunk=Map.copyOf(frozen);
         fingerprint=hash(canonical());
     }
@@ -242,6 +259,10 @@ public final class InfrastructurePlan {
     public List<Facility> allWaterFacilities(){return allPowerFacilities.stream().filter(Facility::municipalWaterPilot).toList();}
     public List<Facility> waterGridAt(SiteKey site){return powerGridAt(site).stream().filter(Facility::municipalWaterPilot).toList();}
     public Optional<Facility> repairSupplier(){return Optional.ofNullable(repairSupplier);}
+    /** Explicit local supplier only. The old primary supplier accessor retains
+     * its original construction and reserve ownership. */
+    public Optional<Facility> repairSupplierAt(SiteKey site){return Optional.ofNullable(repairSuppliers.get(site));}
+    public List<Facility> repairSuppliers(){return repairSuppliers.values().stream().sorted(Comparator.comparing(Facility::id)).toList();}
     public List<Omission> omissions(){return omissions;}
     public List<CoastalSurvey.Site> coasts(){return coasts;}
     public List<IslandSurvey.Site> islands(){return islands;}
@@ -387,9 +408,16 @@ public final class InfrastructurePlan {
                     .filter(f->counts.merge(f.kind(),1,Integer::sum)<=(f.kind()==FacilityKind.HOUSE?2:1)).toList();
             if(validOperatingMembership(group))group.forEach(f->operatingIds.add(f.id()));
         });
+        var operatingSites=placed.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT&&operatingIds.contains(f.id()))
+                .map(Facility::site).collect(java.util.stream.Collectors.toSet());
+        var localSuppliers=new HashMap<SiteKey,String>();
+        for(var f:placed.stream().sorted(Comparator.comparing(Facility::id)).toList())
+            if(f.kind()==FacilityKind.WORKSHOP&&operatingSites.contains(f.site())&&!f.site().equals(sourceSite))
+                localSuppliers.putIfAbsent(f.site(),f.id());
         return placed.stream().map(f->{
             String policy=f.site().equals(sourceSite)&&MunicipalPowerFixtures.supported(f.kind())&&operatingIds.contains(f.id())?utilityPolicy
-                    :f.equals(supplier)?RESERVE_SUPPLIER_TEMPLATE_POLICY
+                    :f.equals(supplier)?OPERATING_PRIMARY_SUPPLIER_TEMPLATE_POLICY
+                    :f.id().equals(localSuppliers.get(f.site()))?OPERATING_SUPPLIER_TEMPLATE_POLICY
                     :operatingIds.contains(f.id())?OPERATING_UTILITY_TEMPLATE_POLICY:null;
             return policy==null?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),policy,f.rooms());
         }).toList();

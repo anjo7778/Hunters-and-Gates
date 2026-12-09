@@ -20,11 +20,16 @@ public final class NativeSocietyMonarchSoloGameTests {
         actor.getPersistentData().putLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_LAST_DECISION,Long.MAX_VALUE);
         var slots=java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,
                 net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET);
-        var enemies=((net.minecraft.server.level.ServerLevel)actor.level()).getEntitiesOfClass(net.minecraft.world.entity.monster.Vindicator.class,
-                actor.getBoundingBox().inflate(32));
-        helper.assertTrue(enemies.size()==4,"The actual original native trial opponents exist");enemies.forEach(e->e.setNoAi(true));
+        var instance=MonarchSoloTrials.instance(actor);
         helper.onEachTick(()->{
             try{
+                // Native fresh entities join the query index on the next level
+                // tick. An immediate assertion leaked the disposable fixture's
+                // claim before the asynchronous check could close it.
+                var enemies=((net.minecraft.server.level.ServerLevel)actor.level()).getEntitiesOfClass(net.minecraft.world.entity.monster.Vindicator.class,
+                        actor.getBoundingBox().inflate(32),e->instance.toString().equals(e.getPersistentData().getString("slr_dungeon_instance")));
+                if(enemies.size()!=4){if(helper.getTick()>40)helper.fail("The four original native trial opponents must join the loaded query index");return;}
+                enemies.forEach(e->e.setNoAi(true));
                 if(helper.getTick()%20!=1)return;
                 int before=slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum();float health=actor.getHealth();
                 actor.hurt(actor.damageSources().mobAttack(enemies.getFirst()),40);

@@ -1013,6 +1013,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
                         .filter(body -> raidBody.distanceToSqr(body) <= 24*24)
                         .sorted(Comparator.comparingDouble(raidBody::distanceToSqr)).limit(2)
                         .forEach(body -> combatChunks.add(body.chunkPosition().toLong()));
+                retainAdditionalCombatChunks(combatChunks);
                 releaseOldNavigationTickets(hunter.player.chunkPosition().toLong());
                 for (long key : combatChunks) {
                     var chunk = new ChunkPos(key); force(chunk.x, chunk.z);
@@ -1022,6 +1023,7 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             }
             super.tick(); return prefixVerified;
         }
+        void retainAdditionalCombatChunks(Set<Long> chunks) {}
         @Override void releaseOldNavigationTickets(long destination) {
             var retained = new HashSet<Long>(originalEntryChunks);
             retained.addAll(combatChunks); retained.add(destination);
@@ -1238,6 +1240,18 @@ public final class NativeSocietyMonarchNpcTrialPrefixGameTests {
             if(target==null)return;
             raidBody.setTarget(target);refreshPlannerWatch();transitPlannerCalls++;
             if(NativeSocietyPowerBridge.tickCombat(raidBody))transitPlannerSuccesses++;
+        }
+        @Override void retainAdditionalCombatChunks(Set<Long> chunks){
+            // Keep the exact original companions tracked across their next
+            // native movement step, within the existing sixteen-chunk bound.
+            // EntityLeaveLevelEvent can mean a tracking transition, without
+            // removal; retaining only the Monarch's chunk loses these bodies.
+            for(var body:originalCover)if(!body.isRemoved()&&body.isAlive()){
+                var bounds=body.getBoundingBox().inflate(2);
+                for(int x=net.minecraft.util.Mth.floor(bounds.minX)>>4;x<=net.minecraft.util.Mth.floor(bounds.maxX)>>4;x++)
+                    for(int z=net.minecraft.util.Mth.floor(bounds.minZ)>>4;z<=net.minecraft.util.Mth.floor(bounds.maxZ)>>4;z++)
+                        chunks.add(ChunkPos.asLong(x,z));
+            }
         }
         void updateOriginalCover(){
             if(!coverConfigured){

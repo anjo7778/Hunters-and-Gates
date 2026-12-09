@@ -113,7 +113,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             raw=('original verifier-test receipt bytes '+name).encode();path.write_bytes(raw)
             row[key]=hashlib.sha256(raw).hexdigest()
             if path.name in CHECKPOINTS:row['native_checkpoint_reads'][path.name]['compressed_bytes']=len(raw)
-        profile='pack-no-cities-no-transport-society-no-tacz'
+        profile='pack-no-cities-no-transport-society-legacy-city-provider-no-tacz'
         prefix='addon/src/main/java/com/huntersandgates/'
         sources=set(shared.MANIFEST_SOURCES)|{
             'addon/gradle.properties',prefix+'equipment/UniqueAegisService.java',
@@ -389,6 +389,30 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                     incomplete=copy.deepcopy(manifest);incomplete[group].pop(path)
                     target.write_text(json.dumps(incomplete))
                     with self.assertRaises(ValueError):verify_run(directory)
+            target.write_text(json.dumps(manifest))
+            self.assertEqual(verify_run(directory)[0]['passed'],1)
+
+    def test_npc_source_gate_rejects_old_and_other_runtime_profiles(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary)/WORLD;manifest=self.complete_receipt(directory)
+            target=directory/'npc-aegis-acquisition-source.json'
+            self.assertEqual(verify_run(directory)[0]['passed'],1)
+            original=manifest['runtime_profile']
+            for profile in (
+                'pack-no-cities-no-transport-society-no-tacz',
+                'pack-no-cities-no-transport-society-city-provider-preview-no-tacz',
+                'pack-no-cities-no-transport-society-city-provider-preview-tellus-terrain-no-tacz',
+                'pack-no-cities-no-transport-society-legacy-city-provider-currency-candidate-no-tacz',
+                'pack-no-cities-no-transport-society-legacy-city-provider-tacz',
+                'pack-no-cities-no-transport-no-society-legacy-city-provider-no-tacz',
+            ):
+                with self.subTest(profile=profile):
+                    changed=copy.deepcopy(manifest);changed['runtime_profile']=profile
+                    changed['compiled_files']={path.replace('gameTest-'+original+'/', 'gameTest-'+profile+'/'):digest
+                                               for path,digest in manifest['compiled_files'].items()}
+                    target.write_text(json.dumps(changed))
+                    with self.assertRaisesRegex(ValueError,'wrong pinned runtime profile'):
+                        verify_run(directory)
             target.write_text(json.dumps(manifest))
             self.assertEqual(verify_run(directory)[0]['passed'],1)
 

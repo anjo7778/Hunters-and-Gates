@@ -403,9 +403,9 @@ public final class NativeSocietyMonarchSoloGameTests {
                     }else helper.assertTrue(completeJourney,"This exact Partial-only case must complete its first native attempt");
                     var profile=profile();long now=server.overworld().getGameTime();var power=NativePowerStorage.state(actor).orElseThrow();
                     if(helper.getTick()%200==0)com.mojang.logging.LogUtils.getLogger().info(
-                            "HG_SOLO_NATIVE_RECOVERY_WAIT holder={} health={}/{} fatigue={} idle={} target={} ready={} combat_ticks={} recovery_ticks={} original_regeneration_charges={}",
+                            "HG_SOLO_NATIVE_RECOVERY_WAIT holder={} health={}/{} fatigue={} idle={} target={} ready={} combat_ticks={} recovery_ticks={} original_regeneration_charges={} preparing_with_owned_gear={}",
                             holder.key(),actor.getHealth(),actor.getMaxHealth(),profile.combatFatigue,profile.isOperationallyIdle(),actor.getTarget(),
-                            NativeSocietyMonarchAccess.readyForSolo(actor),combatTicks,recoveryTicks,originalRecoveryCharges());
+                            NativeSocietyMonarchAccess.readyForSolo(actor),combatTicks,recoveryTicks,originalRecoveryCharges(),NativeSocietyMonarchAccess.recoveringForSolo(actor));
                     if(helper.getTick()-returnedAt>=20&&profile.combatFatigue<=5&&MonarchAuthorityProof.soloGoals(monarch,progress.stage()==AuthorityLedger.Stage.ATTUNED?AuthorityLedger.Stage.PARTIAL:AuthorityLedger.Stage.COMPLETE)
                             .stream().filter(g->!g.incoming()).allMatch(g->power.ready(g.ability(),now))&&NativeSocietyMonarchAccess.readyForSolo(actor)){
                         com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_RECOVERED holder={} health={}/{} fatigue={} combat_ticks={} recovery_ticks={} original_regeneration_charges={}",

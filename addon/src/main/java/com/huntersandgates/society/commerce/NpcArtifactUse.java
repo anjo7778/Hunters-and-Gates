@@ -298,6 +298,7 @@ public final class NpcArtifactUse {
         try{
             long now=server.overworld().getGameTime();
             if(now<0)return false;
+            boolean trialRecovery=safeIdle&&com.huntersandgates.society.NativeSocietyMonarchAccess.recoveringForSolo(hunter);
             // Existing native night vision can notice another actual threat
             // without spending a second artifact charge.
             if(!jumping&&!mining&&NpcArtifactVision.noticeActive(hunter))return false;
@@ -333,7 +334,8 @@ public final class NpcArtifactUse {
                     recipient=NpcArtifactSupport.choose(hunter,effect,nearby);
                 }else if(effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY){
                     if(summons==null)summons=NpcArtifactSpecial.woundedSummons(hunter);
-                }else if(!jumping&&!mining&&safeIdle&&effect.mode()!=CatalogArtifactEffects.Mode.GATE_SCAN)continue;
+                }else if(!jumping&&!mining&&safeIdle&&effect.mode()!=CatalogArtifactEffects.Mode.GATE_SCAN
+                        &&!(trialRecovery&&effect.mode()==CatalogArtifactEffects.Mode.SELF_STATUS&&MobEffects.REGENERATION.equals(effect.status())))continue;
                 var recipients=effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY?summons:java.util.List.<LivingEntity>of();
                 Vec3 destination=effect.mode()==CatalogArtifactEffects.Mode.BLINK
                     ?NpcArtifactMobility.prepare(hunter,effect,recipient).orElse(null):null;

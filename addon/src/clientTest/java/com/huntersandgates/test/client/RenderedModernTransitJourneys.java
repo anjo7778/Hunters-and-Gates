@@ -145,6 +145,7 @@ public final class RenderedModernTransitJourneys {
         boolean railWaitPostureRecorded,railWaitDriftRecorded,railWaitHeightLost;
         boolean railReturningToWaitingPad;
         final com.huntersandgates.test.BoardingPadProgress<RailDoorKey> railPadProgress=new com.huntersandgates.test.BoardingPadProgress<>();
+        final com.huntersandgates.test.BoardingPadProgress<RailDoorKey> airPadProgress=new com.huntersandgates.test.BoardingPadProgress<>();
         net.minecraft.client.multiplayer.ClientLevel railRecoveryLevel;
         UUID railRecoveryPlayer;
         CompletableFuture<NativeAirArrivalPreview.Reading> approachPending;
@@ -888,6 +889,7 @@ public final class RenderedModernTransitJourneys {
                     "deadline_native_millis",leg.nativeReading.bound().deadlineMillis(),"fleet",leg.nativeReading.fleet())));
         }
         if(selected==null){
+            leg.airPadProgress.clear();
             if(rail){
                 leg.railPadProgress.clear();
                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
@@ -918,7 +920,12 @@ public final class RenderedModernTransitJourneys {
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
         leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
         if(airMode(ride)){
-            if(atAirDoorPad(selected.target)){
+            // Reach the original supported platform once, then keep walking
+            // through this same actual open doorway. Requiring the centre to
+            // remain above a platform block on every frame stops input halfway
+            // across its edge, before the native doorway can admit the body.
+            if(leg.airPadProgress.towardDoor(new RailDoorKey(selected.vehicle,selected.model,selected.car,selected.box),
+                    atAirDoorPad(selected.target)?0:Double.MAX_VALUE)){
                 leg.approachPath=List.of();leg.approachPoint=0;
             }else{
                 if(!guideAirApproach(ride,leg,selected.target))stopWalking();

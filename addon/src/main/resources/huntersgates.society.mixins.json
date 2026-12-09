@@ -54,6 +54,7 @@
     "HunterProgressionRulesMixin",
     "HunterAIHelperMixin",
     "HunterCombatAIManagerMixin",
+    "NativeCombatCostInvoker",
     "NativeSummonThreatMixin",
     "HunterCombatMovementManagerMixin",
     "HunterPresenceManagerMixin",

@@ -399,10 +399,10 @@ public final class NativeSocietyPowerBridge {
                 Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalScore(profile,situation,ability)).reversed());
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
-                .filter(ability -> !waitingForMelee || tacticalPriority(hunter,ability)>0)
+                .filter(ability -> !waitingForMelee || emergencyCast(hunter,ability))
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
                 .filter(ability -> !nativeTurn || authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent())
-                .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),tacticalPriority(hunter,ability)>0))
+                .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),emergencyCast(hunter,ability)))
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
             // An unaffordable preferred action must not make a cheaper
@@ -445,7 +445,7 @@ public final class NativeSocietyPowerBridge {
 
     private static boolean allowsAuthorityBudget(HunterEntity hunter, PowerCatalog.Ability ability,
                                                   MonarchAuthorityProof.NpcCastPlan plan) {
-        boolean emergency = tacticalPriority(hunter, ability) > 0;
+        boolean emergency = emergencyCast(hunter, ability);
         if (!plan.allowsOptionalCast(ability.id(), emergency)) return false;
         var budgetId = plan.budgetAbility().orElse(null);
         if (emergency || budgetId == null) return true;
@@ -456,12 +456,30 @@ public final class NativeSocietyPowerBridge {
         if (currentProfile == null) return false;
         int preferredCost = fatigueCost(currentProfile, preferred.cost());
         int followUpCost = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
-        if (plan.preferredAbility().filter(ability.id()::equals).isPresent()) return plan.allowsPreferredCast(
-                nativeFatigue(hunter.getPersistentData(), -1), preferredCost, followUpCost+(followUpCost>0
+        if (plan.preferredAbility().filter(ability.id()::equals).isPresent()) {
+            int fatigue=nativeFatigue(hunter.getPersistentData(),-1);
+            int execution=manifestationExecutionCost(hunter,currentProfile,ability);
+            return (execution==0||plan.allowsNativeOffense(fatigue,preferredCost,execution))
+                    &&plan.allowsPreferredCast(fatigue,preferredCost,followUpCost+(followUpCost>0
                         ?MonarchAuthorityProof.NpcCastPlan.movementAllowance(preferredCost,followUpCost,globalDelay(currentProfile)):0));
+        }
         return plan.allowsOptionalCast(ability.id(), false,
                 nativeFatigue(hunter.getPersistentData(), -1), fatigueCost(currentProfile, ability.cost()),
                 preferredCost+followUpCost+authorityMovementAllowance(plan,currentProfile,preferredCost,followUpCost));
+    }
+
+    /** A paid form still needs an ordinary native attack. Keep enough capacity
+     * for the cheapest original melee skill and its normal global wait rather
+     * than paying a form at exhaustion and immediately retreating. */
+    private static int manifestationExecutionCost(HunterEntity hunter,SocietyHunterProfile profile,PowerCatalog.Ability ability){
+        if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)
+                ||ability.steps().stream().noneMatch(s->s.type()==PowerCatalog.Operator.TRANSFORMATION))return 0;
+        int strike=HunterSkillLibrary.skillsFor(profile).stream().filter(s->switch(s.kind()){
+                    case STRIKE,HEAVY_STRIKE,DASH_STRIKE->true;default->false;
+                }).mapToInt(s->com.huntersandgates.society.mixin.NativeCombatCostInvoker.hg$cost(profile,s))
+                .filter(cost->cost>0&&cost<=100).min().orElse(0);
+        return strike==0?0:Math.min(100,strike+MonarchAuthorityProof.NpcCastPlan.movementAllowance(
+                fatigueCost(profile,ability.cost()),strike,globalDelay(profile)));
     }
 
     private static int authorityMovementAllowance(MonarchAuthorityProof.NpcCastPlan plan,
@@ -543,6 +561,13 @@ public final class NativeSocietyPowerBridge {
                 &&PowerCombat.kineticEnergy(hunter)>=1)return 100;
         if(hunter.getHealth()<hunter.getMaxHealth()*.5&&recoveryAbility(ability))return 200;
         return 0;
+    }
+
+    /** Charged offense is useful, but only immediate recovery/defense may
+     * spend a live trial's reserved capacity ahead of its required action. */
+    private static boolean emergencyCast(HunterEntity hunter,PowerCatalog.Ability ability){
+        int priority=tacticalPriority(hunter,ability);
+        return priority>=200||priority>0&&healthPercent(hunter)<=50;
     }
 
     private static boolean recoveryAbility(PowerCatalog.Ability ability){

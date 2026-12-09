@@ -412,7 +412,13 @@ public final class MonarchAuthorityProof {
         // but cannot hide the capacity needed for the actions following it.
         for(int i=observed;i<goals.size();i++){
             var pending=goals.get(i);
-            if(pending.incoming()||i>observed&&pending.maximumGap()>combinationWindow)break;
+            // Waiting for genuine incoming harm must not spend the response budget first.
+            // Reserve its later paid actions without selecting or casting them early.
+            if(pending.incoming()){
+                if(i==observed&&solo(attempt))continue;
+                break;
+            }
+            if(i>observed&&pending.maximumGap()>combinationWindow)break;
             if(pending.castReference()>=0&&pending.sameCast())continue;
             sequence.add(pending.ability());
         }

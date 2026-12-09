@@ -62,6 +62,19 @@ class MonarchSoloProofTest {
         assertFalse(plan.allowsPreferredCast(20,21,63));
         assertTrue(plan.allowsPreferredCast(10,21,63));
     }
+    @Test void waitingForRealSoloHarmReservesTheResponseWithoutCastingItEarly(){
+        var journal=complete("judgment",Stage.PARTIAL,PowerHolder.nativeHunter(UUID.randomUUID()));
+        var header=MonarchAuthorityProof.headerFact(journal);
+        var waiting=copy(journal,Map.of(header.event(),header));
+        var plan=MonarchAuthorityProof.npcCastPlan(waiting);
+        assertTrue(plan.preferredAbility().isEmpty());
+        assertEquals(MonarchTechniques.JUDGMENT_DOMAIN,plan.budgetAbility().orElseThrow());
+        assertEquals(List.of(MonarchTechniques.JUDGMENT_DOMAIN,MonarchTechniques.JUDGMENT_MANIFESTATION),plan.sequenceAbilities());
+        assertFalse(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_DOMAIN,false));
+        assertFalse(plan.allowsNativeOffense(50,12,42));
+        assertTrue(plan.allowsOptionalCast("emergency_guard",true));
+        assertEquals(1,waiting.facts().size());assertFalse(MonarchAuthorityProof.readyForBoss(waiting));
+    }
     @Test void allNinePersonalProtocolsRequireOwnedPaymentsAndRejectAnotherInstanceOrBody(){
         for(String identity:MonarchAuthorityProof.IDENTITIES)for(var holder:List.of(PowerHolder.player(UUID.randomUUID()),PowerHolder.nativeHunter(UUID.randomUUID())))
             for(Stage stage:List.of(Stage.PARTIAL,Stage.COMPLETE)){

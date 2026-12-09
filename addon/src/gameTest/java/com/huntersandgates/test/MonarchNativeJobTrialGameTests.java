@@ -9,7 +9,8 @@ import net.solocraft.util.JobChangeQuestManager;
 public final class MonarchNativeJobTrialGameTests {
     @GameTest(template="empty",batch="monarch_native_personal_job",timeoutTicks=100)
     public static void nativeJobTrialRejectsPartyDamageAndForgedAttemptOwnership(GameTestHelper helper){
-        try(var owner=TestHunters.unawakened(helper);var companion=TestHunters.unawakened(helper)){
+        try(var owner=TestHunters.opposing(helper);var companion=TestHunters.opposing(helper)){
+            owner.observeNativePresences();companion.observeNativePresences();
             owner.state().party="personal_trial_test";companion.state().party=owner.state().party;
             helper.assertTrue(JobChangeQuestManager.startDungeonRun(owner.player),"Original native job-change run starts");
             var attempt=JobChangeQuestManager.activeAttemptId(owner.player);

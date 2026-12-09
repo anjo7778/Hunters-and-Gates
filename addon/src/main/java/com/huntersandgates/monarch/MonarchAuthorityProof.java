@@ -422,7 +422,7 @@ public final class MonarchAuthorityProof {
                 ? Optional.of(new NpcTargetRule(
                         reviewed.objectives().get(next.targetReference()).target(), next.sameTarget()))
                 : Optional.<NpcTargetRule>empty();
-        int combinationWindow=solo(attempt)?600:240;
+        int combinationWindow=240;
         var following = observed + 1 < goals.size() ? goals.get(observed + 1) : null;
         var followUp = preferred.isPresent() && following != null && !following.incoming()
                 && !(following.castReference() >= 0 && following.sameCast())
@@ -440,7 +440,11 @@ public final class MonarchAuthorityProof {
                 if(i==observed&&solo(attempt))continue;
                 break;
             }
-            if(i>observed&&pending.maximumGap()>combinationWindow)break;
+            // A long personal window allows natural recovery. Do not demand
+            // the whole multi-cast pool before its first affordable action.
+            // While awaiting actual harm, still retain the first paid response.
+            if(i>observed&&pending.maximumGap()>combinationWindow
+                    &&!(solo(attempt)&&next.incoming()&&i==observed+1))break;
             if(pending.castReference()>=0&&pending.sameCast())continue;
             sequence.add(pending.ability());
         }

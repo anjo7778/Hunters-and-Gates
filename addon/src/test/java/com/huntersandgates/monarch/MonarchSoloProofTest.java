@@ -57,10 +57,10 @@ class MonarchSoloProofTest {
         assertFalse(MonarchAuthorityProof.qualifyingFacts(current).isEmpty());
         var originalHeader=MonarchAuthorityProof.headerFact(current);
         var plan=MonarchAuthorityProof.npcCastPlan(copy(current,Map.of(originalHeader.event(),originalHeader)));
-        assertEquals(List.of(MonarchTechniques.CREATION_CONSTRUCT,MonarchTechniques.CREATION_WORKSHOP,
-                MonarchTechniques.CREATION_MANIFESTATION,MonarchTechniques.CREATION_CONSTRUCT),plan.sequenceAbilities());
-        assertFalse(plan.allowsPreferredCast(20,21,63));
-        assertTrue(plan.allowsPreferredCast(10,21,63));
+        assertEquals(List.of(MonarchTechniques.CREATION_CONSTRUCT),plan.sequenceAbilities());
+        assertTrue(plan.allowsPreferredCast(20,21,0),"A real prior guard must not deadlock a long recoverable sequence");
+        assertFalse(plan.allowsOptionalCast(MonarchTechniques.CREATION_WORKSHOP,false));
+        assertFalse(plan.allowsOptionalCast(MonarchTechniques.CREATION_MANIFESTATION,false));
     }
     @Test void waitingForRealSoloHarmReservesTheResponseWithoutCastingItEarly(){
         var journal=complete("judgment",Stage.PARTIAL,PowerHolder.nativeHunter(UUID.randomUUID()));
@@ -69,9 +69,9 @@ class MonarchSoloProofTest {
         var plan=MonarchAuthorityProof.npcCastPlan(waiting);
         assertTrue(plan.preferredAbility().isEmpty());
         assertEquals(MonarchTechniques.JUDGMENT_DOMAIN,plan.budgetAbility().orElseThrow());
-        assertEquals(List.of(MonarchTechniques.JUDGMENT_DOMAIN,MonarchTechniques.JUDGMENT_MANIFESTATION),plan.sequenceAbilities());
+        assertEquals(List.of(MonarchTechniques.JUDGMENT_DOMAIN),plan.sequenceAbilities());
         assertFalse(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_DOMAIN,false));
-        assertFalse(plan.allowsNativeOffense(50,12,42));
+        assertFalse(plan.allowsNativeOffense(70,12,21));
         assertTrue(plan.allowsOptionalCast("emergency_guard",true));
         assertEquals(1,waiting.facts().size());assertFalse(MonarchAuthorityProof.readyForBoss(waiting));
     }

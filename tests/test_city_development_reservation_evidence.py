@@ -42,6 +42,20 @@ NATIVE_HOUSING_RESERVATION = {'block_sha256': '9554f365e15144416ba4ec3dd244faf1b
 
 
 class DevelopmentReservationEvidenceTests(unittest.TestCase):
+    def test_actual_native_municipal_cohort_still_has_no_unfunded_shop(self):
+        # Original stopped generated setup at 897b8e2c, unchanged native row.
+        observed = {
+            'schema': 1, 'facility': 'f/0/0/shop/0', 'template': 'modern_furnished_v10_municipal_district',
+            'society_present': True, 'deferred': True, 'land_ready': True,
+            'service_ready': False, 'property_registered': False, 'business_registered': False,
+            'initial_cells': 1282, 'superstructure_cells': 0, 'native_chunks': [[29218, -9671]],
+            'block_sha256': 'd9c35c61088aa44f7ac17798efca02765eb0a6e35e714b17a9bdd3d52e0e59ca',
+            'plan_sha256': '8e3c27abcb303d01e909634790487615be5e5e64b8e04ba3067e01265f42817d',
+        }
+        data = record(); data['development_reservation'] = deepcopy(observed)
+        data['checks'][0]['infrastructure'] = observed['plan_sha256']
+        self.assertEqual(reservation(data, True), observed)
+
     def test_actual_native_housing_cohort_shop_keeps_its_reservation_only(self):
         data = record()
         data['development_reservation'] = deepcopy(NATIVE_HOUSING_RESERVATION)
@@ -54,16 +68,17 @@ class DevelopmentReservationEvidenceTests(unittest.TestCase):
     def test_policy_admission_remains_explicit_and_absence_cannot_enroll_housing(self):
         for society in (True, False):
             policies = ['modern_furnished_v4', 'modern_furnished_v5_workshop_assets',
-                        'modern_furnished_v5_housing_infill_unknown', 'modern_furnished_v6_housing_infill']
+                        'modern_furnished_v5_housing_infill_unknown', 'modern_furnished_v6_housing_infill',
+                        'modern_furnished_v10_municipal_supplier', 'modern_furnished_v10_municipal_district_unknown']
             policies += ['modern_furnished_v4_structural_repair'] if society else [
-                'modern_furnished_v4_development', 'modern_furnished_v5_housing_infill']
+                'modern_furnished_v4_development', 'modern_furnished_v5_housing_infill', 'modern_furnished_v10_municipal_district']
             for policy in policies:
                 data = record(society); data['development_reservation']['template'] = policy
                 with self.subTest(society=society, policy=policy), self.assertRaises(ValueError):
                     reservation(data, society)
 
     def test_recognizing_housing_does_not_migrate_a_saved_shop_policy_on_reopen(self):
-        policies = ('modern_furnished_v4_development', 'modern_furnished_v5_housing_infill')
+        policies = ('modern_furnished_v4_development', 'modern_furnished_v5_housing_infill', 'modern_furnished_v10_municipal_district')
         with tempfile.TemporaryDirectory() as tmp:
             original = Path(tmp) / 'fresh.json'; result = Path(tmp) / 'reopen.json'
             for policy in policies:
@@ -87,7 +102,7 @@ class DevelopmentReservationEvidenceTests(unittest.TestCase):
             reservation(record(False), True)
 
     def test_unfunded_service_property_or_superstructure_is_rejected(self):
-        for policy in ('modern_furnished_v4_development', 'modern_furnished_v5_housing_infill'):
+        for policy in ('modern_furnished_v4_development', 'modern_furnished_v5_housing_infill', 'modern_furnished_v10_municipal_district'):
             for field, value in [('service_ready', True), ('property_registered', True),
                                  ('business_registered', True), ('superstructure_cells', 1), ('land_ready', False)]:
                 data = record(); data['development_reservation']['template'] = policy

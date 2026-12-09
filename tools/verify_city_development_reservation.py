@@ -28,8 +28,9 @@ def reservation(data: dict, society: bool) -> dict:
         raise ValueError('Missing explicit native owner/admission observations')
     if row['society_present'] is not society or row['deferred'] is not society or row['service_ready'] is society:
         raise ValueError('Fresh shop policy or readiness disagrees with its actual optional owner')
-    # The versioned housing cohort preserves the original deferred SHOP contract.
-    expected = (('modern_furnished_v4_development', 'modern_furnished_v5_housing_infill')
+    # Housing and municipal cohorts preserve the original deferred SHOP contract.
+    expected = (('modern_furnished_v4_development', 'modern_furnished_v5_housing_infill',
+                 'modern_furnished_v10_municipal_district')
                 if society else ('modern_furnished_v4_structural_repair',))
     if row['template'] not in expected or not row['land_ready'] or row['property_registered'] or row['business_registered']:
         raise ValueError('Native reservation cannot grant unfunded property or retail')

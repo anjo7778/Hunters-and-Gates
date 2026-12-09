@@ -1,0 +1,13 @@
+# Both original native pedestrian controls passed
+
+Clean source `1c1fa65543648cc7bbaeecd2ed4ce2dccf75c7bf` passed **both exact selected native methods**, with zero failures, errors or skips. The original native profile and module-isolation gate completed successfully, followed by normal save of all dimensions and server shutdown. The retained invocation took 69.417 seconds; no diagnostic interruption was used.
+
+`nativeColumnsPreserveFlatReceiptsAndRefuseUnsupportedStairs` observed actual blocks in its explicit bounded physical scene. It verified the fixed original flat receipt and lower-column precedence, all four canonical native stair orientations, material and unsupported-shape refusals, both headroom cells, and the existing half/full flat steps. Its **22 actual CityLife standing/restoration checks** preserved original full-support behavior and old-positive shapes, accepted only the exact canonical upper-stair fallback, and refused lower-half saved cells, water, obstructed headroom, another living body, unavailable chunks and out-of-range build heights. No saved cell was lifted or replaced.
+
+`sameNativeVillagerClimbsAndDescendsStairsAroundAPillar` retained one actual villager, UUID `081036d9-03aa-4e9e-805a-650e806e87a9`, through the same two stair rows in both directions and around the central pillar. It travelled **15.194124532991154 blocks over 97 observed walk ticks**. Maximum observed movement was 0.5486867578462482 blocks. AI, gravity and collision remained enabled. The actual CityLife target predicate accepted the canonical upper stair in the same course.
+
+Both fixtures use actual loaded world cells within the original endpoint coordinate and height domain, with their original chunk readiness, cleanup, assertions and timeouts. The earlier module-isolation launch refusal and out-of-domain column fixture failure remain preserved separately. Passing this corrected invocation does not change those earlier outcomes.
+
+The command, exact-method result, original JUnit XML, full compressed log, actual column/walk JSON receipts, launcher inputs, source/runtime hashes and complete stopped-world hashes are retained. Production code and the paper/book fixture compilation are unchanged from the [full `cb9f7a77` build](../regional-native-integration-cb9f7a77/README.md); the later source change moves only these constructed component scenes into their required coordinate domain.
+
+These controls establish physical pedestrian component behavior. They do not qualify an original generated civic lot, household, employee commute, regional delivery, commodity production chain or funded recovery. Those require their own exact-source native process observations.

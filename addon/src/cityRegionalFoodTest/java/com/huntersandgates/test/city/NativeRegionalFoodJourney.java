@@ -5,11 +5,13 @@ import com.google.gson.JsonObject;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityLifeState;
+import com.huntersandgates.citylife.FiniteGoodsSupplyCoordinator;
 import com.huntersandgates.food.FoodRuntime;
 import com.huntersandgates.food.FoodSavedData;
 import com.huntersandgates.food.economy.CitySupplyCoordinator;
 import com.huntersandgates.food.economy.CitySupplyRecovery;
 import com.huntersandgates.food.economy.FoodEconomy;
+import com.huntersandgates.food.economy.FoodFiniteGoodsSource;
 import com.huntersandgates.food.world.FoodDistrictPlan;
 import com.huntersandgates.food.world.FoodWorldActors;
 import com.huntersandgates.society.SocietyServices;
@@ -225,10 +227,10 @@ final class NativeRegionalFoodJourney {
         if(source!=null)require(source.courier().equals(driver)&&source.commodity().equals(manifest.commodity())
                         &&source.quantity()==manifest.quantity()&&source.escrow()==0,
                 "Regional custody changed or duplicated the original Food cargo");
-        var receipt=city.business(store.id()).lastFoodIntake();
-        if(receipt!=null&&receipt.shipmentSequence()==manifest.sequence())
-            require(receiverAtStore>=0&&truckArrived>=0&&driverReturned>=0
-                            &&receipt.equals(CitySupplyCoordinator.receipt(manifest)),
+        var received=receiverEvidence(city);
+        require(received!=CitySupplyRecovery.Receiver.CONFLICT,"Original receiving receipt conflicts with this exact typed manifest");
+        if(received==CitySupplyRecovery.Receiver.APPLIED)
+            require(receiverAtStore>=0&&truckArrived>=0&&driverReturned>=0,
                     "The original store accepted cargo before the measured handoffs and physical return");
         if(now%20==0)observePrimaries(now);
         completed=loadingHandoff!=null&&arrivalHandoff!=null&&readyPrimary>=0&&paidPrimary>=0&&receivedPrimary>=0&&driverReturned>=0&&retiredPrimary>=0;
@@ -281,7 +283,7 @@ final class NativeRegionalFoodJourney {
                 .ifPresent(root->SocietyServicesStorage.read(snapshot,root));
         var services=snapshot.quarantine==null?snapshot.services:null;
         var diskCity=services==null?null:services.cityLife();
-        if(diskCity!=null&&CitySupplyCoordinator.receiverEvidence(diskCity,CitySupplyCoordinator.receipt(manifest))
+        if(diskCity!=null&&receiverEvidence(diskCity)
                 ==CitySupplyRecovery.Receiver.APPLIED&&receivedPrimary<0){
             require(receiverAtStore>=0,"Original Society primary accepted unreturned regional cargo");receivedPrimary=now;
         }
@@ -290,6 +292,11 @@ final class NativeRegionalFoodJourney {
                 &&diskFood.economy().regionalShipment(manifest.sequence()).isEmpty()
                 &&TransportService.trip(level.getServer(),freight.tripId())==null&&services.transport().trip(freight.tripId())==null
                 &&retiredPrimary<0)retiredPrimary=now;
+    }
+    private CitySupplyRecovery.Receiver receiverEvidence(CityLifeState owner){
+        var foodReceipt=CitySupplyCoordinator.receipt(manifest);
+        return foodReceipt!=null?CitySupplyCoordinator.receiverEvidence(owner,foodReceipt)
+                :FiniteGoodsSupplyCoordinator.receiverEvidence(owner,FoodFiniteGoodsSource.receipt(manifest));
     }
     boolean complete(){return completed;}
     boolean driving(){return truckTrack!=null&&truckArrived<0;}
@@ -305,6 +312,7 @@ final class NativeRegionalFoodJourney {
         var row=new LinkedHashMap<String,Object>();
         row.put("shipment",manifest.shipmentId());row.put("sequence",manifest.sequence());row.put("source",manifest.source());
         row.put("destination",manifest.destination());row.put("commodity",manifest.commodity());row.put("quantity",manifest.quantity());
+        row.put("intake_contract",CitySupplyCoordinator.receipt(manifest)!=null?"food":"finite_goods_v1");
         row.put("position",Map.of("dimension",manifest.position().dimension(),"x",manifest.position().x(),"y",manifest.position().y(),"z",manifest.position().z()));
         row.put("invoice",manifest.payment());row.put("ticket",freight.tripId().toString());row.put("fare",paidFare);
         row.put("courier",driver.toString());row.put("receiver",receiver.toString());row.put("vehicle",vehicle==null?null:vehicle.toString());

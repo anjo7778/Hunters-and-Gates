@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "sha256": {
+    "CachedCityContextForecast.class.gz": "0d658bc2a32e94b2ee6d0cc4cd1a988f8d20a8021421fc55cb3e8c089bd51ec5",
+    "CachedCityContextForecast.java": "e474709c95c6bd447bc042ba26d211221822da6f735edd55ea08e6d18f5130a6",
+    "CitySites.javap.txt.gz": "61760bf2bf0f9128fe7be71279343694ffe7590d22e6ae0a030ecd5d9d166319",
+    "Odds.javap.txt.gz": "b384fc48ab438de47bbb45bd7c56f706909b74f39b03d73618fae023457a2e78",
+    "PlatMap.javap.txt.gz": "1f0a80ac3ce7fef8df222b9e15f31c5a483427036ac1b09f663143112903e19a",
+    "README.md": "e58ab3de3373a9959ba9f8122ff01179f703a28d58dbc5ab1ac24dc2c5be7073",
+    "ShapeProvider.javap.txt.gz": "36b4458c3b310fc4cb6c7d9d4dbcc31aca35d85249a3380aae009aed21b962ab",
+    "ShapeProvider_Vanilla.javap.txt.gz": "2a271aeaa2db0781a69eafdf1bdd83512c698cd9dff0186ea84402dfa20d9572",
+    "UrbanContext.javap.txt.gz": "c42a60ac3061c07b830bed791f025c5d7e11cf924fc945e993a6b9a6f3eeb3f9",
+    "accepted-original-sites.tsv": "000e86ffe43e6f69fcd5dde4471d4672e1d39b404a1d15d653f37afb349c4fa5",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "forecast.tsv": "53a1c9c44868eccebac5fd87d3de6ffffd190039711fe14c1e71c05a6c648774",
+    "manifest.json": "67ae5ba357c729a67c208f2acb2a78ff972490f0a942d13413584030dd540687",
+    "original-contexts-and-settings.javap.txt.gz": "60d18f78f3d9bb73b65232263a57f063931d7d0166482092b6403fe88c289816",
+    "regional06-interior-connectors-diagnostic.json": "c253f5953ef7e75c0ac49a8c3e7d14c1b2e9eb27153410d9d582a5f2d8da8a5b",
+    "regional06-interior-parking-diagnostic.json": "8ab6403f37f9bf9f03e3f3fac8fee33a5d6907ea7893cd678aee362663209cd4",
+    "same-city-protected-overlap.json": "6e222e20f781d1ded1ac2916a16542865bc99e44a248562421b8110c6ae7f3df",
+    "summary.json": "73460b3a217778d11f72e8aae075a75890681ccf51913706e5ddf855449a1568"
+  }
+}

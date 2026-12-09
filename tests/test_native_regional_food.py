@@ -29,7 +29,8 @@ def journey(sequence, report, complete=True):
                      "receiver_primary_observed", "source_ack_primary_observed", "ticket_retirement_primary_observed"):
             ticks[name] = -1
     row = {"sequence": sequence, "shipment": f"shipment:{sequence}", "source": "food/regional_native/warehouse",
-           "destination": report["store"], "commodity": "minecraft:bread", "quantity": 4, "invoice": 12,
+           "destination": report["store"], "commodity": "minecraft:" + ("bread" if report.get("commodity_mode", "food") == "food" else report["commodity_mode"]),
+           "intake_contract": "food" if report.get("commodity_mode", "food") == "food" else "finite_goods_v1", "quantity": 4, "invoice": 12,
            "position": {"dimension": "minecraft:overworld", "x": 64, "y": 65, "z": 8},
            "courier": uid(100 + sequence), "receiver": report["receiver"], "vehicle": uid(200 + sequence),
            "entity": uid(300 + sequence), "fare": 5, "road_distance": 64., "complete": complete, "ticks": ticks,
@@ -49,15 +50,19 @@ def journey(sequence, report, complete=True):
     return row
 
 
-def reports():
+def reports(mode="food"):
     source = "a" * 40
     fresh = {"schema": 1, "phase": "fresh", "status": "passed", "failure": None, "source": source,
+             "commodity_mode": mode,
+             "restart_scope": "normal_stop", "renewable_input_harvest_qualified": False, "abrupt_crash_livestock_consumption_qualified": False,
              "run_id": uid(1), "session": uid(2), "process_id": 1001, "receiver": uid(3), "owner": uid(4),
              "observer": uid(5), "infrastructure": "b" * 64, "origin": "native-parking/" + "1" * 64,
              "destination_parking": "native-parking/" + "2" * 64, "store": "native-storefront/" + "3" * 64,
              "maximum_chunks": 144, "maximum_parking_observations": 64,
              "chunks": [[x, z] for x in range(12) for z in range(12)], "original_native_scenes": {"parking": "c" * 64},
              "checks": sorted(proof.REQUIRED["fresh"]), "observations": {
+                 "storefront_attempts": [{"lot": "synthetic/native/shop", "chunk": [0, 0], "present": True, "retained": True}],
+                 "storefront_accepted": 1, "storefront_retained": 1,
                  "full_food_plan": {"fingerprint": "d" * 64, "sites": 19, "placements": 10000},
                  "scene_allocation": {"probe_chunks": [[0, 0], [1, 0]], "required_chunks_before_padding": 105,
                      "final_chunks": 144, "maximum_chunks": 144, "measured_cases": 8,
@@ -86,9 +91,115 @@ def reports():
     return fresh, reopen, source
 
 
+def original_owner_shapes(report):
+    """Synthetic original-owner JSON shapes; never a saved native checkpoint."""
+    row = report["deliveries"][-1]
+    manifest = {"sequence": row["sequence"], "source": row["source"], "destination": row["destination"],
+                "commodity": row["commodity"], "quantity": row["quantity"], "payment": row["invoice"], "position": row["position"]}
+    business = {"facility": report["store"], "employees": [report["receiver"]]}
+    if report["commodity_mode"] == "food":
+        business["lastFoodIntake"] = {"shipmentSequence": row["sequence"], "source": row["source"],
+            "destination": row["destination"], "good": "BREAD", "quantity": row["quantity"], "payment": row["invoice"]}
+        food = {"citySupplyAcknowledgements": {report["store"]: manifest}}
+    else:
+        good = "PRESS_PAPER" if report["commodity_mode"] == "paper" else "PRESS_BOOK"
+        business["finiteGoodsIntakes"] = {good: {"version": 1, "sequence": row["sequence"],
+            "supplier": {"version": 1, "owner": "FOOD_ECONOMY", "source": row["source"]},
+            "destination": row["destination"], "good": good, "commodity": row["commodity"],
+            "quantity": row["quantity"], "payment": row["invoice"]}}
+        food = {"cityGoodsAcknowledgements": {row["source"]: manifest}}
+    return food, {"businesses": [business]}
+
+
 class RegionalFoodVerifierTest(unittest.TestCase):
     def test_checker_shape_can_be_consistent_without_claiming_native_execution(self):
         proof.verify_reports(*reports())
+
+    def test_distinct_typed_modes_use_original_owner_receipt_shapes(self):
+        for mode in ("food", "paper", "book"):
+            with self.subTest(mode=mode):
+                fresh, reopen, source = reports(mode)
+                proof.verify_reports(fresh, reopen, source)
+                for report in (fresh, reopen):
+                    proof.verify_intake_owners(*original_owner_shapes(report), report)
+
+    def test_mode_and_receipt_contract_cannot_change_or_impersonate_food(self):
+        for defect in ("phase_mode", "unknown_mode", "food_contract", "other_good", "book_as_paper", "food_as_paper"):
+            with self.subTest(defect=defect):
+                fresh, reopen, source = reports("paper")
+                if defect == "phase_mode": reopen["commodity_mode"] = "book"
+                elif defect == "unknown_mode": fresh["commodity_mode"] = "stick"
+                elif defect == "food_contract": fresh["deliveries"][0]["intake_contract"] = "food"
+                elif defect == "other_good": fresh["deliveries"][0]["commodity"] = "minecraft:iron_ingot"
+                elif defect == "book_as_paper": fresh["deliveries"][0]["commodity"] = "minecraft:book"
+                elif defect == "food_as_paper": fresh["deliveries"][0]["commodity"] = "minecraft:bread"
+                with self.assertRaises(ValueError): proof.verify_reports(fresh, reopen, source)
+
+    def test_mode_receipts_do_not_claim_unobserved_production_or_crash_safety(self):
+        for mode in ("food", "paper", "book"):
+            for field, value in (("restart_scope", "abrupt_crash"), ("renewable_input_harvest_qualified", True),
+                                 ("abrupt_crash_livestock_consumption_qualified", True), ("renewable_input_harvest_qualified", 0)):
+                with self.subTest(mode=mode, field=field, value=value):
+                    fresh, reopen, source = reports(mode)
+                    fresh[field] = value
+                    with self.assertRaises(ValueError): proof.verify_reports(fresh, reopen, source)
+
+    def test_finite_goods_primary_requires_exact_namespace_good_and_source_wide_ack(self):
+        for mode in ("paper", "book"):
+            for defect in ("owner", "version", "boolean_version", "supplier_version", "boolean_supplier_version", "supplier_source", "sequence", "commodity", "good", "destination",
+                           "quantity", "payment", "food_receipt", "destination_ack", "ack_commodity", "ack_position", "future_watermark", "duplicate_watermark"):
+                with self.subTest(mode=mode, defect=defect):
+                    report = reports(mode)[0];food, city = original_owner_shapes(report)
+                    business = city["businesses"][0];receipts = business["finiteGoodsIntakes"]
+                    receipt = next(iter(receipts.values()));ack = next(iter(food["cityGoodsAcknowledgements"].values()))
+                    if defect == "owner": receipt["supplier"]["owner"] = "MUNICIPAL_RECOVERY"
+                    elif defect == "version": receipt["version"] = 2
+                    elif defect == "boolean_version": receipt["version"] = True
+                    elif defect == "supplier_version": receipt["supplier"]["version"] = 2
+                    elif defect == "boolean_supplier_version": receipt["supplier"]["version"] = True
+                    elif defect == "supplier_source": receipt["supplier"]["source"] += "/other"
+                    elif defect == "sequence": receipt["sequence"] += 1
+                    elif defect == "commodity": receipt["commodity"] = "minecraft:stick"
+                    elif defect == "good": receipt["good"] = "STICK"
+                    elif defect == "destination": receipt["destination"] += "/other"
+                    elif defect == "quantity": receipt["quantity"] += 1
+                    elif defect == "payment": receipt["payment"] += 1
+                    elif defect == "food_receipt": business["lastFoodIntake"] = receipts.pop(next(iter(receipts)))
+                    elif defect == "destination_ack": food["cityGoodsAcknowledgements"] = {report["store"]: ack}
+                    elif defect == "ack_commodity": ack["commodity"] = "minecraft:bread"
+                    elif defect == "ack_position": ack["position"] = {**ack["position"], "x": ack["position"]["x"] + 1}
+                    elif defect in ("future_watermark", "duplicate_watermark"):
+                        other = deepcopy(receipt);other["sequence"] += defect == "future_watermark"
+                        city["businesses"].append({"facility": "other", "employees": [], "finiteGoodsIntakes": {"PRESS_PAPER": other}})
+                    with self.assertRaises(ValueError): proof.verify_intake_owners(food, city, report)
+
+    def test_food_primary_ack_also_binds_every_original_manifest_field(self):
+        for field in ("source", "destination", "commodity", "quantity", "payment", "position"):
+            with self.subTest(field=field):
+                report = reports()[0];food, city = original_owner_shapes(report)
+                ack = food["citySupplyAcknowledgements"][report["store"]]
+                if field == "position": ack[field] = {**ack[field], "z": ack[field]["z"] + 1}
+                elif field in ("quantity", "payment"): ack[field] += 1
+                else: ack[field] += "/changed"
+                with self.assertRaises(ValueError): proof.verify_intake_owners(food, city, report)
+
+    def test_storefront_call_count_remains_distinct_from_retained_door_cap(self):
+        fresh, reopen, source = reports()
+        attempts = [{"lot": "synthetic/" + str(n), "chunk": [n // 12, n % 12], "present": True, "retained": n < 16} for n in range(20)]
+        fresh["observations"].update(storefront_attempts=attempts, storefront_accepted=20, storefront_retained=16)
+        proof.verify_reports(fresh, reopen, source)
+        for defect in ("early_drop", "seventeenth_retained", "false_present", "wrong_total", "duplicate_chunk"):
+            altered = deepcopy(fresh)
+            rows = altered["observations"]["storefront_attempts"]
+            if defect == "early_drop": rows[0]["retained"] = False
+            elif defect == "seventeenth_retained": rows[16]["retained"] = True
+            elif defect == "false_present": rows[0]["present"] = False
+            elif defect == "wrong_total": altered["observations"]["storefront_accepted"] = 16
+            elif defect == "duplicate_chunk": rows[1]["chunk"] = rows[0]["chunk"]
+            with self.subTest(defect=defect), self.assertRaises(ValueError): proof.verify_reports(altered, reopen, source)
+        fresh, reopen, source = reports()
+        fresh["observations"]["storefront_accepted"] = True
+        with self.assertRaises(ValueError): proof.verify_reports(fresh, reopen, source)
 
     def test_every_real_observation_is_required(self):
         for phase, required in proof.REQUIRED.items():

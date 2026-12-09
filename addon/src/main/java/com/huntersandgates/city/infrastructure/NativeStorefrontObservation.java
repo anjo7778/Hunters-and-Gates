@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.BedBlock;
@@ -288,31 +289,52 @@ public final class NativeStorefrontObservation {
                     &&Math.abs(cp.x-b.lot.chunk().x)+Math.abs(cp.z-b.lot.chunk().z)<=1){
                 var lot=b.provider.peekLot(level,cp).orElse(null);
                 if(lot!=null&&cp.equals(lot.chunk())&&(cp.equals(b.lot.chunk())?lot.equals(b.lot):lot.road())){
-                    // Preserve the original lower-support choice and receipt.
-                    // Only a failed lower scan may inspect the higher native
-                    // sidewalk already allowed by the connector's step bound.
-                    for(int pass=0;pass<2&&result==null;pass++){
-                        int firstY=pass==0?feetY-1:feetY,lastY=pass==0?feetY-4:feetY;
-                        for(int y=Math.min(level.getMaxBuildHeight()-3,firstY);y>=Math.max(level.getMinBuildHeight()+1,lastY);y--){
-                            var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
-                            if(state.isAir())continue;
-                            if(state.hasBlockEntity()||!state.getFluidState().isEmpty())break;
-                            if(!cp.equals(b.lot.chunk())&&!streetMaterials.test(state))continue;
-                            var boxes=state.getCollisionShape(chunk,at).toAabbs();if(boxes.size()!=1)continue;var shape=boxes.getFirst();
-                            int top=(int)Math.round(shape.maxY*16);
-                            if(shape.minX!=0||shape.minY!=0||shape.minZ!=0||shape.maxX!=1||shape.maxZ!=1||top<1||top>16||Math.abs(shape.maxY-top/16.0)>1e-7)continue;
-                            // A complete native floor over a basement is valid
-                            // pedestrian support; do not demand two solid layers.
-                            if(!chunk.getBlockState(at.above()).isAir()||!chunk.getBlockState(at.above(2)).isAir())continue;
-                            var s=new StringBuilder("native_storefront_column_v1\n").append(lot.id()).append('\n');
-                            for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
-                            result=new NativeParkingEndpoint.Column(x,z,y*16+top,InfrastructurePlan.hash(s.toString()));break;
-                        }
-                    }
+                    result=pedestrianColumn(chunk,x,z,feetY,lot.id(),state->cp.equals(b.lot.chunk())||streetMaterials.test(state));
                 }
             }
             cache.put(point,Optional.ofNullable(result));return result;
         }
+    }
+    /** Physical subroutine only. Reader retains every loaded native identity,
+     * country, material and column-count gate before admitting a column. */
+    static NativeParkingEndpoint.Column pedestrianColumn(BlockGetter chunk,int x,int z,int feetY,String lotId,
+            java.util.function.Predicate<BlockState> material){
+        NativeParkingEndpoint.Column result=null;
+        // Preserve both original flat scans, choices, break behavior and
+        // receipt bytes before considering any newly supported stair shape.
+        for(int pass=0;pass<2&&result==null;pass++){
+            int firstY=pass==0?feetY-1:feetY,lastY=pass==0?feetY-4:feetY;
+            for(int y=Math.min(chunk.getMaxBuildHeight()-3,firstY);y>=Math.max(chunk.getMinBuildHeight()+1,lastY);y--){
+                var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
+                if(state.isAir())continue;
+                if(state.hasBlockEntity()||!state.getFluidState().isEmpty())break;
+                if(!material.test(state))continue;
+                var boxes=state.getCollisionShape(chunk,at).toAabbs();if(boxes.size()!=1)continue;var shape=boxes.getFirst();
+                int top=(int)Math.round(shape.maxY*16);
+                if(shape.minX!=0||shape.minY!=0||shape.minZ!=0||shape.maxX!=1||shape.maxZ!=1||top<1||top>16||Math.abs(shape.maxY-top/16.0)>1e-7)continue;
+                // A complete native floor over a basement is valid
+                // pedestrian support; do not demand two solid layers.
+                if(!chunk.getBlockState(at.above()).isAir()||!chunk.getBlockState(at.above(2)).isAir())continue;
+                var s=new StringBuilder("native_storefront_column_v1\n").append(lotId).append('\n');
+                for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
+                result=new NativeParkingEndpoint.Column(x,z,y*16+top,InfrastructurePlan.hash(s.toString()));break;
+            }
+        }
+        if(result!=null)return result;
+        for(int pass=0;pass<2;pass++){
+            int firstY=pass==0?feetY-1:feetY,lastY=pass==0?feetY-4:feetY;
+            for(int y=Math.min(chunk.getMaxBuildHeight()-3,firstY);y>=Math.max(chunk.getMinBuildHeight()+1,lastY);y--){
+                var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
+                if(state.isAir())continue;
+                if(state.hasBlockEntity()||!state.getFluidState().isEmpty())break;
+                if(!material.test(state))continue;
+                var surface=NativePedestrianSupport.straightStairSurface16(chunk,at);if(surface.isEmpty())continue;
+                var s=new StringBuilder("native_storefront_stair_column_v1\n").append(lotId).append('\n');
+                for(int dy=-1;dy<=2;dy++)append(s,chunk.getBlockState(at.above(dy)));
+                return new NativeParkingEndpoint.Column(x,z,surface.getAsInt(),InfrastructurePlan.hash(s.toString()));
+            }
+        }
+        return null;
     }
     private static String facade(ServerLevel level,BlockPos door,Direction outward){
         var s=new StringBuilder("native_storefront_facade_v1\n");

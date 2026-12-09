@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.test.RailObserverHistoryTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:16:18.828Z" hostname="0b90cb3e02d9" time="0.012">
+  <properties/>
+  <testcase name="doorAndInputChangesAreObservedEvenWithinPeriodicInterval()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.002"/>
+  <testcase name="readFailureCannotReplaceTheOriginalFailureOrQualifyAcceptance()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.001"/>
+  <testcase name="crowdedNativePushCallbacksAreBoundedBeforeAnyWorldRead()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.0"/>
+  <testcase name="snapshotsDoNotRetainMutableNativeCollections()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.001"/>
+  <testcase name="originalFailureEmitsExactlyOnceAndDisarmsEvenIfTheSinkFails()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.0"/>
+  <testcase name="retainsTheLast32NativeSamplesAndReportsOverwriteCount()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.001"/>
+  <testcase name="unexpectedFieldsAreExplicitlyTruncatedWithinTheRetentionContract()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.001"/>
+  <testcase name="pushSpamCannotSuppressTheDistinguishingNativeDamageOrKnockbackCallback()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.001"/>
+  <testcase name="successOrDisconnectDisarmsEveryDeferredCallbackWithoutEmission()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.0"/>
+  <testcase name="physicsCannotEvictInputHistoryAndItsOwnRingIsBounded()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.001"/>
+  <testcase name="unicodeEscapesAndLoggerEnvelopeFitTheOriginal1024ByteRawLineLimit()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.003"/>
+  <testcase name="equalUuidOrEqualObjectValueCannotReplaceTheOriginalBodies()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.0"/>
+  <testcase name="serverAndClientEventBudgetsUseDistinctActualObjects()" classname="com.huntersandgates.test.RailObserverHistoryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

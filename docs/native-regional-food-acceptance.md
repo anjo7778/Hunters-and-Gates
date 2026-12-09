@@ -36,8 +36,12 @@ cached `CitySites.knownVerdictAt` results. Unknown and refused cells remain
 unknown and refused; this step never judges another site or loads a chunk.
 Actual accepted centers inside the same discovery circle are ordered by
 squared distance from the anchor, then X and Z. The next scene uses zero-based
-rank 1. If no second cached accepted center exists, the fixture records that
-failure without another discovery call. Its Y coordinate is the original
+rank 3. The retained pure forecast of the original selector gives ranks 3
+and 4 three generic urban maps each, and original distance breaks that tie.
+This fixed diagnostic rationale is not an online forecast or a guarantee of
+parking, shops or construction space. Rank 1's failed trial is preserved.
+If rank 3 is absent, the fixture records that failure without another
+discovery call. Its Y coordinate is the original
 site level plus one, matching the original nearest-city API.
 
 The report preserves every cache read, including misses and original refusal
@@ -47,6 +51,27 @@ the same 1,024-query allowance. Only one original 16-result parking query
 within 512 blocks and one original 16-result storefront query around that
 parking cluster are then made. The seed, anchor, physical scene bounds and
 original generated blocks remain unchanged.
+
+Physical parking observation has two finite roles, with at most 32 native
+calls each and 64 combined. SOURCE candidates retain the four original
+road-near offsets. RECEIVING candidates use each original parking/cardinal
+road group's nearest actually observed shop doorway. A fixed eight-point
+stencil projects that doorway into the parking box and steps inward by at
+most two blocks. It tries the same four original road-berth offsets, nearest
+first. These are geometric hypotheses; no preparatory scan of all parking
+columns occurs. Groups are visited across different lots before further
+variants, exact service/berth pairs are deduplicated, and the original
+16-endpoint retention limit remains. Every attempted role, target doorway,
+service/berth hypothesis, native result and retention decision is recorded.
+
+Only an endpoint observed through the SOURCE role can anchor the Food
+district. Receiving hypotheses cannot relocate its source geometry. The
+metadata prefilter uses the conservative distance between the parking box
+and the exterior-door box. Native observation still owns its 256-column
+read maximum and 33-column connector limit; measured walks still require
+24 blocks, roads 24 through 128 blocks, and every native query remains
+charged to the final 144-chunk ledger. Original endpoint/shop volume
+protection and the complete 19-site preflight remain mandatory.
 
 The same 144 chunks must also contain the original navigation search regions.
 Both short-walk adapters require 40 blocks around the actual body and eight
@@ -91,6 +116,39 @@ requires the driver's physical first mile and return, measured truck travel,
 the receiver's physical parking visit and store return, the original City
 receipt, the Food acknowledgement and durable ticket retirement. It never
 advances shipment phases or supplies a Boolean arrival result.
+
+The default `food` mode retains the existing food enrollment and intake
+contract. Explicit `paper` and `book` modes use the same full district, native
+SHOP employee, terminals, cargo journey and process-reopen scenario. They
+enroll the exact material through the original regional goods command API.
+The observer and independent checker use `FoodFiniteGoodsSource.receipt` and
+`FiniteGoodsSupplyCoordinator.receiverEvidence`, the City's typed
+`finiteGoodsIntakes` receipt and the Food owner's acknowledgement keyed by
+source. Every namespace, version, original source, sequence, good, quantity,
+invoice and destination must match. A food receipt cannot qualify paper or
+books. The immutable prepared source manifest records the chosen mode and
+reopening requires that same mode.
+
+If an original store has no initial paper or book stock, its existing deficit
+can request the first delivery. Otherwise the fixture purchases existing
+stock through the original retail API. After each completed delivery, further
+demand uses that same paid retail API. The fixture never grants printing
+materials, factory ingredients, receiver stock or supplier cash. These modes
+qualify repeated finite intake and normal-process continuity; their journey
+receipts alone do not qualify renewable input harvesting. The normal district
+starts with 24 cane across greenhouse and factory and no paper or books, so
+two eight-unit paper deliveries can still consume only opening inputs.
+
+Paper's production implementation checkpoints harvested cane blocks through
+the original chunk owner before crediting its job. A stronger renewable-paper
+claim requires separate native production observations and accounting beyond
+the opening cane. Book manufacturing additionally requires real leather. The
+current original livestock harvest removes the native cow before crediting
+leather, but does not complete an entity-storage checkpoint first. An abrupt
+crash between Food and entity saves can therefore retain credited leather
+and restore an older cow. This profile's normal stop/reopen scenario does not
+qualify that abrupt-crash cut. No global entity scan or new livestock ledger
+was added to the fixture or ordinary harvesting.
 
 Additional read-only observations at the actual successful loading and arrival
 callbacks record the original body, ticket, vehicle, native saved generation,
@@ -157,6 +215,13 @@ pin or runtime acceptance condition. Each native process retains the existing
 Choose a new `cityPreviewRun` for another fresh scene. Preparation refuses to
 replace an existing world or evidence directory.
 
+For printing-material intake, add `-PcityRegionalCommodity=paper` or
+`-PcityRegionalCommodity=book` to **both** commands and use a distinct new
+`cityPreviewRun` for each mode. Omitting the property selects `food`. All
+three modes retain the same 144-chunk scene, 64 parking observations,
+4,000 movement ticks per shipment and 20-minute bound per process. A timeout
+or unavailable producer remains a failed qualification.
+
 ## Evidence and rejection controls
 
 `regional-food-source.json` binds the exact source files, real compiled
@@ -180,6 +245,13 @@ native road, measured last-mile distance, protected native footprint, or
 scene-union budget. It retains every category's counts and distinguishes
 explicitly loaded chunks from charged query coordinates. An earlier road or
 door-distance failure is not labeled as a scene-capacity failure.
+
+Storefront receipts separately list every actual attempted lot, whether the
+original physical observation succeeded and whether that success entered the
+retained doorway list. The fixture continues observing eligible native lots
+in the already charged initial scene after 16 successful doorways; 16 limits
+retained endpoints, not calls. The report records accepted and retained totals
+so those two bounds cannot be conflated.
 
 The Python tests in `tests/test_native_regional_food.py` are rejection
 controls for the checker. Their synthetic dictionaries are never native

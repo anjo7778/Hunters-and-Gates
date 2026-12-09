@@ -207,6 +207,14 @@ before block removal. A failed write withholds output and retains the original
 job's input reservation; it can lose a harvested stalk but cannot credit stock
 while an older saved chunk can restore that same stalk.
 
+The original livestock path removes actual tagged cow bodies before crediting
+leather and beef. It does not have the crop path's independently flushed native
+storage proof. An abrupt process loss between saving the economic owner and
+persisting removed entity sections can therefore leave an older cow alongside
+credited output. Book production and normal-stop/reopen evidence must not be
+reported as abrupt-crash-safe livestock consumption. No global entity-region
+scan or additional animal ledger is introduced by this change.
+
 An explicitly [registered native workshop](REGIONAL_NATIVE_WORKSHOPS.md) receives
 sticks through its existing CityLife business, paid engineer and stock owner.
 Its real crafting table, furnace and anvil, loaded ground-floor access, original
@@ -271,6 +279,12 @@ The retained source-scoped results are:
 
 | Verification | Observed result | Scope |
 | --- | --- | --- |
+| [Integrated CityLife stair and typed-supply build at `cb9f7a77`](verification/regional-native-integration-cb9f7a77/README.md) | 1,686 tests in 339 classes passed; actual addon archive inspection passed | Production and all listed native fixture profiles compiled, including explicit paper/book modes; no industrial native run is implied |
+| [Two actual native stair controls at `1c1fa655`](verification/native-pedestrian-stairs-1c1fa655/README.md) | Both selected methods passed with normal save/shutdown | Actual block receipts, 22 CityLife standing/restoration checks, and one native villager's 15.19-block stair round trip; generated population qualification remains separate |
+| [Integrated pedestrian/selection build at `40749220`](verification/regional-native-integration-40749220/README.md) | 1,686 tests in 339 classes passed; actual addon archive inspection passed | Original production and listed native fixture sources compiled; the separate stair launch was refused by the unchanged split-package isolation gate before starting a server |
+| [Hosted compatibility for `581bfd91`](verification/compatibility-581bfd91/README.md) | All 1,561 Python tests and native boot/tick/save/stop/same-world reopen passed | Exact hosted merge source `0f3c7f69`; compatibility does not qualify later gameplay scenarios |
+| [Same-scene population05 at `cf2b5357`](verification/native-population-cf2b5357/README.md) | Home geometry qualified; courthouse stairs refused; normal save/shutdown, no population admission | Retains the original 143-chunk scene and prior worlds; no failed fresh process was reopened as if it passed |
+| [Regional07 at `cf2b5357`](verification/regional-native-siting-20261208/README.md) | Metadata selection failed with zero parking lots; normal save/shutdown | No physical scene, commissioning or delivery; later bounded selector diagnostics remain distinct from an executed native pass |
 | [Integrated courier and ownership build at `854adce4`](verification/regional-native-integration-854adce4/README.md) | 1,686 tests in 339 classes passed; original addon archive inspection passed | Includes thirteen bounded courier controls and six local/regional ownership controls; production and the listed native test source sets compiled |
 | [Five actual native controls at `854adce4`](verification/regional-native-body-controls-854adce4/README.md) | All five selected tests passed with normal shutdown | Same-body courier return and exact 24-block terminal round trip, plus the receiver and vehicle lifecycle/checkpoint controls; explicitly declared component fixtures |
 | [Exact Food archive contract](verification/compatibility-f84891e/README.md) | 40 release tests and all 1,561 Python checks passed | Repairs the hosted mismatch by requiring both exact Food mixins and compiled classes; preserves the original failed job and does not claim its skipped native steps passed |

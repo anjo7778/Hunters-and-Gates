@@ -1,0 +1,62 @@
+[
+  {
+    "path": "README.md",
+    "size": 2694,
+    "sha256": "a46a395e1ccda436f7a436277c0e86576790da863829e43b8298169aeba7a1a1"
+  },
+  {
+    "path": "command.json",
+    "size": 1384,
+    "sha256": "ec2956d33a52c5e6756e09aae2bcd979158d77594ce91280586a10598f81ff34"
+  },
+  {
+    "path": "gametest-results.xml",
+    "size": 396,
+    "sha256": "2be276769f7384ade0d1faa5f23c1e85104d66643a87c5cce6679f8f461ba528"
+  },
+  {
+    "path": "launcher-inputs/declared-artifacts.init.gradle",
+    "size": 1078,
+    "sha256": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+  },
+  {
+    "path": "launcher-inputs/run_native_component_controls.py",
+    "size": 5806,
+    "sha256": "3b4687b6ebcd5966ffe6df41f9c33feffb56d5ddea9588d9f02987edee2fb4d8"
+  },
+  {
+    "path": "launcher-inputs/run_regional_gradle.py",
+    "size": 1038,
+    "sha256": "6e4e40195c88437323fce9410c38d7338510cd046b492b4281c6205f83dbc838"
+  },
+  {
+    "path": "native-stair-columns.json",
+    "size": 594,
+    "sha256": "15b46778cfdae36a069a6d8eaed767c4208935ba1f156126934d5afa953c3d3a"
+  },
+  {
+    "path": "native-stair-walk.json",
+    "size": 2379,
+    "sha256": "39ed780eaa973e2c9c2dca3e91372a0d1bebbb220e37e5e9c5633da60e962939"
+  },
+  {
+    "path": "runtime.log.gz",
+    "size": 13224,
+    "sha256": "1a8d2dc489f085bcbbeecfedbbcb10a93d9cc31006a305c345eba104fecf28eb"
+  },
+  {
+    "path": "source-manifest.json.gz",
+    "size": 188224,
+    "sha256": "70cb402fd863f46d339711c6a7e5987254186779e39d4918df44fa29d774d9d4"
+  },
+  {
+    "path": "stopped-world.json",
+    "size": 14285,
+    "sha256": "9864f8ce4a938df9d2b8eb18ec2a2d7005bb5b9f9356bee78f06d81fba010b0d"
+  },
+  {
+    "path": "summary.json",
+    "size": 595,
+    "sha256": "7a4406023145f4b914eb404c523f7c4fc2312b3110b0b2607ef8edc5f39bd243"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "source_revision": "1c1fa65543648cc7bbaeecd2ed4ce2dccf75c7bf",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-PgameTestFilter=nativeColumnsPreserveFlatReceiptsAndRefuseUnsupportedStairs|sameNativeVillagerClimbsAndDescendsStairsAroundAPillar",
+    ":runGameTestServer"
+  ],
+  "cwd": "/workspace/scratch/9d34ff152c3f/native-regional-final-body-controls/addon",
+  "started_utc": "2026-12-09T04:33:31.606660+00:00",
+  "methods": [
+    "nativeColumnsPreserveFlatReceiptsAndRefuseUnsupportedStairs",
+    "sameNativeVillagerClimbsAndDescendsStairsAroundAPillar"
+  ],
+  "method_selection": "explicit methods only",
+  "launcher_inputs_sha256": {
+    "run_native_component_controls.py": "3b4687b6ebcd5966ffe6df41f9c33feffb56d5ddea9588d9f02987edee2fb4d8",
+    "run_regional_gradle.py": "6e4e40195c88437323fce9410c38d7338510cd046b492b4281c6205f83dbc838",
+    "declared-artifacts.init.gradle": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+  },
+  "monitor": "Read-only SIGQUIT and JDK thread dumps if shutdown remains unfinished for 60 seconds after actual tests complete. An interrupted invocation never qualifies as a completed process pass."
+}

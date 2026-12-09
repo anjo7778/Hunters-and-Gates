@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:16:03.219Z" hostname="0b90cb3e02d9" time="0.075">
+  <properties/>
+  <testcase name="preparedAndCommittedSchemaPreserveTypedSourceWithoutLegacyCompletion()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.011"/>
+  <testcase name="legacyConstructorCanonicalAndSchemaTwoStayUnchanged()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.01"/>
+  <testcase name="eachMaterialReceiptAndPoliticalSourceAffectsIdentity()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.004"/>
+  <testcase name="originalEconomicBootstrapRunsExactlyOnceAcrossAuthorizedRecovery()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.009"/>
+  <testcase name="partialAuthorizedRegistrationResumesWithoutReplacingAnOwner()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.006"/>
+  <testcase name="manifestOrderIsCanonicalAndFrozen()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.021"/>
+  <testcase name="incompleteDisconnectedSteepOrForeignEvidenceCannotBecomeEndpoint()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.001"/>
+  <testcase name="exactManifestSeparatesPedestriansAndVehicleBerth()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.003"/>
+  <testcase name="unknownTamperedAndForeignNativeSavesArePreservedVerbatim()" classname="com.huntersandgates.city.infrastructure.NativeParkingEndpointTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

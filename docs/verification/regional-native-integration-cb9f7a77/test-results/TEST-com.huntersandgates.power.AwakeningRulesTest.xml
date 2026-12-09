@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.power.AwakeningRulesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:29:03.969Z" hostname="0b90cb3e02d9" time="0.105">
+  <properties/>
+  <testcase name="familyIdsRoundTripAndUnknownSavedIdsAreNotRerolled()" classname="com.huntersandgates.power.AwakeningRulesTest" time="0.0"/>
+  <testcase name="fixedPopulationReflectsRareSansAndTheConfiguredFamilyWeights()" classname="com.huntersandgates.power.AwakeningRulesTest" time="0.068"/>
+  <testcase name="automaticPoolStaysOriginalWhileEveryKitRemainsAssignable()" classname="com.huntersandgates.power.AwakeningRulesTest" time="0.015"/>
+  <testcase name="unrelatedAssignmentsDoNotChangeAnExistingIdentity()" classname="com.huntersandgates.power.AwakeningRulesTest" time="0.007"/>
+  <testcase name="versionOneAssignmentMatchesSavedReferenceVectors()" classname="com.huntersandgates.power.AwakeningRulesTest" time="0.001"/>
+  <testcase name="bothIdentityHalvesAndTheWorldSeedAffectTheAssignment()" classname="com.huntersandgates.power.AwakeningRulesTest" time="0.011"/>
+  <testcase name="missingIdentityCannotProduceAProfile()" classname="com.huntersandgates.power.AwakeningRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,169 @@
+{
+  "classification": "read-only pure context forecast; no original lot query, terrain observation or physical qualification",
+  "source": "cf2b5357e1be9dfb4fdf5b03dd0d458024346433",
+  "retained_report_sha256": "d5445cd9f4283e9181e8012773bcfa3a8f532231e133ffb96d21a5988a64d20e",
+  "seed": 9,
+  "accepted_sites": [
+    {
+      "site": {
+        "near": 1.0,
+        "center": [
+          2656,
+          75,
+          -576
+        ],
+        "radius": 160,
+        "districts": 2,
+        "water": 0.02040816326530612,
+        "level": 74
+      },
+      "rank": 0,
+      "anchor_distance_squared": 2405376
+    },
+    {
+      "site": {
+        "near": 0.9591836734693877,
+        "center": [
+          4496,
+          71,
+          -2608
+        ],
+        "radius": 160,
+        "districts": 2,
+        "water": 0.08163265306122448,
+        "level": 70
+      },
+      "rank": 1,
+      "anchor_distance_squared": 6961664
+    },
+    {
+      "site": {
+        "near": 1.0,
+        "center": [
+          1296,
+          65,
+          -784
+        ],
+        "radius": 160,
+        "districts": 2,
+        "water": 0.20408163265306123,
+        "level": 64
+      },
+      "rank": 2,
+      "anchor_distance_squared": 8454656
+    },
+    {
+      "site": {
+        "near": 0.9387755102040817,
+        "center": [
+          1232,
+          72,
+          1152
+        ],
+        "radius": 160,
+        "districts": 2,
+        "water": 0.061224489795918366,
+        "level": 71
+      },
+      "rank": 3,
+      "anchor_distance_squared": 9529600
+    },
+    {
+      "site": {
+        "near": 0.9795918367346939,
+        "center": [
+          7104,
+          69,
+          -1136
+        ],
+        "radius": 160,
+        "districts": 2,
+        "water": 0.10204081632653061,
+        "level": 68
+      },
+      "rank": 4,
+      "anchor_distance_squared": 10338560
+    },
+    {
+      "site": {
+        "near": 0.8775510204081632,
+        "center": [
+          5712,
+          77,
+          3712
+        ],
+        "radius": 160,
+        "districts": 2,
+        "water": 0.08163265306122448,
+        "level": 76
+      },
+      "rank": 5,
+      "anchor_distance_squared": 16390400
+    }
+  ],
+  "original_native_jar": "/workspace/scratch/9d34ff152c3f/regional-native-acceptance/addon/.runtime-libs/cityworld-7.3.1-mc1.21.1.jar",
+  "original_native_jar_sha256": "7997840cd9cd786730a665059cc59397d0f5a5d82aa486881d05fd5320cf2ada",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/9d34ff152c3f/native-runtime/jdk-21.0.13.1+2/bin/javac",
+        "-J-Xmx64m",
+        "-proc:none",
+        "-cp",
+        "/workspace/scratch/9d34ff152c3f/regional-native-acceptance/addon/.runtime-libs/cityworld-7.3.1-mc1.21.1.jar",
+        "-d",
+        "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional07-context-forecast/classes",
+        "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/CachedCityContextForecast.java"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.0134090460014704,
+      "output": "compile.log"
+    },
+    {
+      "command": [
+        "/workspace/scratch/9d34ff152c3f/native-runtime/jdk-21.0.13.1+2/bin/java",
+        "-Xmx64m",
+        "-cp",
+        "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional07-context-forecast/classes:/workspace/scratch/9d34ff152c3f/regional-native-acceptance/addon/.runtime-libs/cityworld-7.3.1-mc1.21.1.jar",
+        "CachedCityContextForecast",
+        "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional07-context-forecast/accepted-original-sites.tsv"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.10723861400038004,
+      "output": "forecast.tsv"
+    },
+    {
+      "command": [
+        "/workspace/scratch/9d34ff152c3f/native-runtime/jdk-21.0.13.1+2/bin/javap",
+        "-J-Xmx64m",
+        "-c",
+        "-p",
+        "-classpath",
+        "/workspace/scratch/9d34ff152c3f/regional-native-acceptance/addon/.runtime-libs/cityworld-7.3.1-mc1.21.1.jar",
+        "me.daddychurchill.CityWorld.Context.HighriseContext",
+        "me.daddychurchill.CityWorld.Context.MidriseContext",
+        "me.daddychurchill.CityWorld.Context.LowriseContext",
+        "me.daddychurchill.CityWorld.Context.IndustrialContext",
+        "me.daddychurchill.CityWorld.Context.ConstructionContext",
+        "me.daddychurchill.CityWorld.CityWorldSettings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.38242334200185724,
+      "output": "original-contexts-and-settings.javap.txt"
+    }
+  ],
+  "output_sha256": {
+    "CachedCityContextForecast.java": "e474709c95c6bd447bc042ba26d211221822da6f735edd55ea08e6d18f5130a6",
+    "CitySites.javap.txt": "e9748b9d527a2eea7f2f2dd50a309d7843df5d8adc78c8c66b1328b16df55633",
+    "Odds.javap.txt": "d66c26887dcaf6637729dff52cf5b63616bfb9a7d0d935a4b7e4e93fe7ab9125",
+    "PlatMap.javap.txt": "672012bc976bc3962407d87b8963137547503d95377ce04183f73135907dfde2",
+    "ShapeProvider.javap.txt": "849f1a360dd38096bf0c884e22e807fd114dc2383dbd05ad7a992c3795c09678",
+    "ShapeProvider_Vanilla.javap.txt": "a58f44d2626c0aaaa41c4e7cc8b2640f0841cfb8d4805a4371ba383a346375ca",
+    "UrbanContext.javap.txt": "15cac5d798ae1320702cf840882d17c99d49366a4cdb529044186e5d71c6bc47",
+    "accepted-original-sites.tsv": "000e86ffe43e6f69fcd5dde4471d4672e1d39b404a1d15d653f37afb349c4fa5",
+    "classes/CachedCityContextForecast.class": "5e9e62234eb694a05241de22ceb01c58058c65f44dcda023b580e31c5bb3b73e",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "forecast.tsv": "53a1c9c44868eccebac5fd87d3de6ffffd190039711fe14c1e71c05a6c648774",
+    "original-contexts-and-settings.javap.txt": "c3f713c78c547a432564bfe31591f46da14f45f51ab70e3a183a10220011171c"
+  }
+}

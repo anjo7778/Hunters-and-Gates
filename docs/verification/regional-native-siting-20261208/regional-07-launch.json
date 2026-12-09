@@ -1,0 +1,37 @@
+{
+  "source": "cf2b5357e1be9dfb4fdf5b03dd0d458024346433",
+  "clean": true,
+  "cwd": "/workspace/scratch/9d34ff152c3f/regional-native-acceptance/addon",
+  "command": [
+    "python3",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/run_regional_gradle.py",
+    "-I",
+    "/workspace/scratch/9d34ff152c3f/native-runtime/declared-artifacts.init.gradle",
+    "-Dorg.gradle.jvmargs=-Xmx512m",
+    "-PcityPreviewRun=regional-07",
+    "runCityRegionalFoodNative"
+  ],
+  "run": "regional-07",
+  "started_utc": "2026-12-09T03:39:37.566879+00:00",
+  "log": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-native-fresh-cf2b5357-regional-07.log",
+  "memory_samples": "/workspace/scratch/9d34ff152c3f/native-runtime/evidence/regional-native-fresh-cf2b5357-regional-07-memory.jsonl",
+  "resource_policy": "Original native profile heap and deadlines unchanged; Gradle daemon capped at512MiB (repository default2GiB), matching the preceding native launch commands; one-second resource observations",
+  "sampler_pid": 2,
+  "pid_namespace": "pid:[4026532491]",
+  "measurement_limits": "PIDs and /proc memory are those visible in the launch tool namespace. RSS can include shared pages. One-second observations and VmHWM can miss the final interval before a kill. MemAvailable is not a process limit; no signal cause is inferred.",
+  "launch_input_sha256": {
+    "monitor_native_run.py": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8",
+    "run_regional_gradle.py": "6e4e40195c88437323fce9410c38d7338510cd046b492b4281c6205f83dbc838",
+    "declared-artifacts.init.gradle": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee"
+  },
+  "launcher_pid": 23,
+  "exit_code": 0,
+  "elapsed_seconds": 163.7621494690029,
+  "finished_utc": "2026-12-09T03:42:21.329445+00:00",
+  "termination": {
+    "launcher_returncode": 0,
+    "launcher_signal_number": null,
+    "native_exit_values_reported_by_gradle": [],
+    "scope": "Native exit values are attributed to the original Gradle log, not obtained by waiting on its grandchildren; 137 alone is not an OOM finding."
+  }
+}

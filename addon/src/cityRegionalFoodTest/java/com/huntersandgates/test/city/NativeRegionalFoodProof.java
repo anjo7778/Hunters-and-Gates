@@ -56,11 +56,13 @@ public final class NativeRegionalFoodProof {
     private static final int MAX_CHUNKS=144,MAX_ATTEMPTS=64,HOLD_TICKS=40;
     private final String phase=System.getProperty("huntersgates.regionalFoodPhase","");
     private final String source=System.getProperty("huntersgates.regionalFoodSource","");
+    private final String commodityMode=System.getProperty("huntersgates.regionalFoodCommodity","food");
     private final String session=UUID.randomUUID().toString(),startedUtc=Instant.now().toString();
     private final Path directory=FMLPaths.GAMEDIR.get();
     private final List<String> checks=new ArrayList<>();
     private final List<ChunkPos> chunks=new ArrayList<>();
     private final List<NativeParkingEndpoint> parking=new ArrayList<>();
+    private final Set<NativeParkingEndpoint> sourceParking=new HashSet<>();
     private final List<NativeStorefrontEndpoint> storefronts=new ArrayList<>();
     private record MeasuredScene(NativeParkingEndpoint source,NativeParkingEndpoint destination,
             NativeStorefrontEndpoint shop,FoodSavedData.District district,RoadVehicleRoute.Path road) {}
@@ -70,8 +72,9 @@ public final class NativeRegionalFoodProof {
     private final Set<ChunkPos> physicalProbes=new LinkedHashSet<>();
     private boolean observingPhysicalQuery,physicalProbeOverflow;
     private long physicalChunkQueries;
-    private final List<List<Point>> candidates=new ArrayList<>();
-    private final List<Map<String,Object>> placementFailures=new ArrayList<>(),pedestrianSteps=new ArrayList<>();
+    private final List<NativeRegionalParkingCandidates.Candidate> candidates=new ArrayList<>();
+    private final List<Map<String,Object>> parkingAttempts=new ArrayList<>();
+    private final List<Map<String,Object>> placementFailures=new ArrayList<>(),pedestrianSteps=new ArrayList<>(),storefrontAttempts=new ArrayList<>();
     private final List<Map<String,Object>> deliveries=new ArrayList<>();
     private final Map<String,String> initialNativeScenes=new LinkedHashMap<>(),startupOwners=new LinkedHashMap<>();
     private final Map<String,Object> observations=new LinkedHashMap<>(),closure=new LinkedHashMap<>();
@@ -90,6 +93,7 @@ public final class NativeRegionalFoodProof {
     public NativeRegionalFoodProof(){
         require(Set.of("fresh","reopen").contains(phase),"Regional native phase must be fresh or reopen");
         require(source.equals("local")||source.matches("[a-f0-9]{40}"),"Regional native source is unavailable");
+        require(Set.of("food","paper","book").contains(commodityMode),"Regional commodity mode must be food, paper or book");
         NeoForge.EVENT_BUS.addListener(this::aboutToStart);NeoForge.EVENT_BUS.addListener(this::started);
         NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::stopped);
         active=this;
@@ -166,10 +170,12 @@ public final class NativeRegionalFoodProof {
             require(!Files.exists(directory.resolve("regional-food-"+phase+".json")),"Preserve the previous native phase report");
             var sourceManifest=read(directory.resolve("regional-food-source.json"));
             require(source.equals(sourceManifest.get("source").getAsString()),"Native source manifest differs from this process");
+            require(commodityMode.equals(sourceManifest.get("commodity_mode").getAsString()),"Native commodity mode differs from its prepared source manifest");
             if(phase.equals("reopen")){
                 prior=read(directory.resolve("regional-food-fresh.json"));priorStop=read(directory.resolve("regional-food-fresh-stopped.json"));
                 require(prior.get("status").getAsString().equals("passed")&&priorStop.get("status").getAsString().equals("passed")
                                 &&source.equals(prior.get("source").getAsString())&&runId.equals(prior.get("run_id").getAsString())
+                                &&commodityMode.equals(prior.get("commodity_mode").getAsString())
                                 &&ProcessHandle.current().pid()!=prior.get("process_id").getAsLong()
                                 &&!session.equals(prior.get("session").getAsString()),
                         "Regional reopen requires the distinct stopped process and its unchanged original world");
@@ -258,7 +264,15 @@ public final class NativeRegionalFoodProof {
             }else if(stage==2){
                 if(cursor<candidates.size()&&attempts<MAX_ATTEMPTS){
                     var c=candidates.get(cursor++);attempts++;
-                    physical(()->NativeParkingObservation.observe(level,c.getFirst(),c.getLast())).ifPresent(e->{if(parking.size()<16&&!parking.contains(e))parking.add(e);});
+                    var endpoint=physical(()->NativeParkingObservation.observe(level,c.service(),c.berth())).orElse(null);
+                    var receipt=c.receipt();receipt.put("attempt",attempts);receipt.put("native_observed",endpoint!=null);
+                    if(endpoint!=null){
+                        if(parking.size()<16&&!parking.contains(endpoint))parking.add(endpoint);
+                        boolean retained=parking.contains(endpoint);receipt.put("retained_endpoint",retained);
+                        receipt.put("native_endpoint",endpoint);
+                        if(retained&&c.role()==NativeRegionalParkingCandidates.Role.SOURCE)sourceParking.add(endpoint);
+                    }
+                    parkingAttempts.add(receipt);
                     return;
                 }
                 allocateMeasuredScene();stage=1;
@@ -286,11 +300,17 @@ public final class NativeRegionalFoodProof {
                 observations.put("employee_paid_wages",city.business(store.id()).totalWages()-wageBefore);
                 checks.add("original_citylife_employee_materialized_and_paid_by_native_runtime");
                 savedOwners();
-                var result=physical(()->NativeRegionalFoodFreight.enroll(server.createCommandSourceStack().withPermission(4),store.id(),warehouse.id(),origin.id(),destination.id(),1000));
+                var result=physical(()->commodityMode.equals("food")
+                        ?NativeRegionalFoodFreight.enroll(server.createCommandSourceStack().withPermission(4),store.id(),warehouse.id(),origin.id(),destination.id(),1000)
+                        :NativeRegionalFoodFreight.enrollGoods(server.createCommandSourceStack().withPermission(4),store.id(),warehouse.id(),origin.id(),destination.id(),1000,"minecraft:"+commodityMode));
                 require(result.ok(),"Original regional enrollment refused the actual scene: "+result.message());
-                checks.add("explicit_native_regional_enrollment");deplete(CityLifeState.Good.BREAD,8);stage=5;
+                checks.add("explicit_native_regional_enrollment");
+                var initial=initialGood();
+                if(commodityMode.equals("food")||city.business(store.id()).stock().getOrDefault(initial,0)>0)deplete(initial,8);
+                else observations.put("initial_empty_good",initial.item());
+                stage=5;
             }else if(stage==5){
-                var manifest=FoodRuntime.data(server).economy().pendingCitySupply(store.id());if(manifest==null)return;
+                var manifest=pendingManifest();if(manifest==null)return;
                 journey=new NativeRegionalFoodJourney(level,manifest,receiver,warehouse,origin,destination,store,frozenScene);stage=6;
             }else if(stage==6){
                 journey.observe();
@@ -314,26 +334,45 @@ public final class NativeRegionalFoodProof {
 
     private void candidates(){
         var nativeLots=new ArrayList<Map<String,Object>>();
+        var available=new LinkedHashMap<ChunkPos,CityGenerationProvider.Lot>();
         var ordered=new ArrayList<>(chunks);
         ordered.sort(Comparator.comparingInt(cp->cp.equals(preferredSource)?0:cp.equals(preferredDestination)?1:cp.equals(preferredStorefront)?2:3));
         for(var cp:ordered){
             var lot=provider.peekLot(level,cp).orElse(null);if(lot==null)continue;
+            available.put(cp,lot);
             nativeLots.add(Map.of("id",lot.id(),"chunk",List.of(cp.x,cp.z),"type",lot.nativeType(),
                     "interior",lot.interior(),"road",lot.road(),"street_level",lot.streetLevel(),
                     "schematic",lot.schematic().orElse(""),"retail",lot.retail().map(r->r.scale()+":"+r.trade()).orElse("")));
-            if(provider.nativeStorefrontLot(lot))physical(()->NativeStorefrontObservation.observe(level,cp.x,cp.z)).ifPresent(e->{if(storefronts.size()<16)storefronts.add(e);});
-            if(!provider.nativeParkingLot(lot))continue;
-            for(int[] d:new int[][]{{-1,0},{1,0},{0,-1},{0,1}}){
-                var road=new ChunkPos(cp.x+d[0],cp.z+d[1]);
-                if(!chunks.contains(road)||!provider.peekLot(level,road).map(CityGenerationProvider.Lot::road).orElse(false))continue;
-                for(int offset:new int[]{7,8,4,11}){
-                    int x=d[0]<0?cp.getMinBlockX()+1:d[0]>0?cp.getMaxBlockX()-1:cp.getMinBlockX()+offset;
-                    int z=d[1]<0?cp.getMinBlockZ()+1:d[1]>0?cp.getMaxBlockZ()-1:cp.getMinBlockZ()+offset;
-                    int bx=d[0]==0?x:road.getMinBlockX()+(d[0]<0?8:7),bz=d[1]==0?z:road.getMinBlockZ()+(d[1]<0?8:7);
-                    if(candidates.size()<MAX_ATTEMPTS)candidates.add(List.of(new Point(x,z),new Point(bx,bz)));
-                }
+            if(provider.nativeStorefrontLot(lot)){
+                var observed=physical(()->NativeStorefrontObservation.observe(level,cp.x,cp.z));
+                boolean retained=observed.isPresent()&&storefronts.size()<16;
+                if(retained)storefronts.add(observed.orElseThrow());
+                storefrontAttempts.add(Map.of("lot",lot.id(),"chunk",List.of(cp.x,cp.z),"present",observed.isPresent(),"retained",retained));
+                observations.put("storefront_attempts",storefrontAttempts);
+                observations.put("storefront_accepted",storefrontAttempts.stream().filter(r->Boolean.TRUE.equals(r.get("present"))).count());
+                observations.put("storefront_retained",storefronts.size());
             }
         }
+        // Use only actual doors from the already charged probe. No physical
+        // scan of every parking column precedes the bounded native calls.
+        var sides=new ArrayList<NativeRegionalParkingCandidates.Side>();int originalSides=0;
+        for(var entry:available.entrySet()){
+            var cp=entry.getKey();if(!provider.nativeParkingLot(entry.getValue()))continue;
+            for(int[] d:new int[][]{{-1,0},{1,0},{0,-1},{0,1}}){
+                var road=new ChunkPos(cp.x+d[0],cp.z+d[1]);
+                var originalRoad=available.get(road);if(originalRoad==null||!originalRoad.road())continue;
+                originalSides++;
+                if(sides.size()<NativeRegionalParkingCandidates.MAX_SIDES)sides.add(new NativeRegionalParkingCandidates.Side(cp,road));
+            }
+        }
+        candidates.addAll(NativeRegionalParkingCandidates.select(sides,storefronts));
+        require(candidates.size()<=MAX_ATTEMPTS,"Candidate roles exceeded the original64 parking observation bound");
+        observations.put("parking_candidate_policy",Map.of("maximum_source_calls",32,"maximum_receiving_calls",32,
+                "maximum_total_calls",MAX_ATTEMPTS,"maximum_retained_endpoints",16,
+                "original_cardinal_road_sides",originalSides,"retained_road_side_groups",sides.size(),
+                "receiving_stencil_points",8,"all_parking_column_scan",false,"only_source_role_anchors_food",true));
+        observations.put("parking_candidate_hypotheses",candidates.stream().map(NativeRegionalParkingCandidates.Candidate::receipt).toList());
+        observations.put("parking_candidate_attempts",parkingAttempts);
         observations.put("original_native_lot_inventory",nativeLots);
         require(!candidates.isEmpty()&&!storefronts.isEmpty(),"The bounded unchanged native scene has no observed parking/storefront candidates");
     }
@@ -360,7 +399,7 @@ public final class NativeRegionalFoodProof {
                 "lot",s.lotId(),"entrance",coordinates(s.entrance()))).toList());
         pairs:for(int offset=1;offset<ordered.size();offset++)for(int index=0;index<ordered.size();index++){
             var a=ordered.get(index);var b=ordered.get((index+offset)%ordered.size());
-            if(a.lotId().equals(b.lotId()))continue;
+            if(!sourceParking.contains(a)||a.lotId().equals(b.lotId()))continue;
             if(checked>=MAX_ATTEMPTS)break pairs;
             observations.put("native_pair_checks",++checked);
             var path=physical(()->NativeRoadNavigation.discover(level,
@@ -504,6 +543,16 @@ public final class NativeRegionalFoodProof {
                 "Repeated demand did not use the original paid retail transaction: "+bought.message());
         owner.setup(origin.servicePosition());
     }
+    private CityLifeState.Good initialGood(){
+        return switch(commodityMode){case "paper"->CityLifeState.Good.PRESS_PAPER;case "book"->CityLifeState.Good.PRESS_BOOK;default->CityLifeState.Good.BREAD;};
+    }
+    private FoodEconomy.CitySupplyManifest pendingManifest(){
+        var economy=FoodRuntime.data(server).economy();
+        var manifest=commodityMode.equals("food")?economy.pendingCitySupply(store.id()):economy.pendingExternalSupply(store.id());
+        require(manifest==null||commodityMode.equals("food")||manifest.commodity().equals("minecraft:"+commodityMode),
+                "The original pending shipment differs from this declared commodity mode");
+        return manifest;
+    }
     private void savedOwners(){server.saveEverything(false,true,true);IOUtilities.waitUntilIOWorkerComplete();}
     private void closeDestination(){
         var column=destination.nativeEndpoint().service();obstruction=new BlockPos(column.x(),(int)Math.ceil(column.y()),column.z());
@@ -556,7 +605,7 @@ public final class NativeRegionalFoodProof {
                 ||level.getEntity(UUID.fromString(unfinished.get("entity").getAsString()))==null)return false;
         require(receiverPublications==1,"Original receiver was published more than once during the loaded cold scene");
         receiverPublication.verify(prior.getAsJsonObject("closure").getAsJsonObject("receiver"),receiver);
-        var manifest=FoodRuntime.data(server).economy().pendingCitySupply(store.id());require(manifest!=null,"Original reserved cargo disappeared during native reload");
+        var manifest=pendingManifest();require(manifest!=null,"Original reserved cargo disappeared during native reload");
         journey=new NativeRegionalFoodJourney(level,manifest,receiver,warehouse,origin,destination,store,frozenScene,unfinished,receiverPublication.resume());
         observations.put("original_receiver_publication",receiverPublication.receipt(level));receiverPublicationTransferred=true;
         checks.add("original_receiver_republished_at_saved_cell");
@@ -627,6 +676,9 @@ public final class NativeRegionalFoodProof {
         try{
             var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status",passed?"passed":"failed");row.put("phase",phase);
             row.put("source",source);row.put("run_id",runId);row.put("session",session);row.put("process_id",ProcessHandle.current().pid());row.put("started_utc",startedUtc);
+            row.put("commodity_mode",commodityMode);
+            row.put("restart_scope","normal_stop");row.put("renewable_input_harvest_qualified",false);
+            row.put("abrupt_crash_livestock_consumption_qualified",false);
             row.put("checks",checks);row.put("stage",stage);row.put("chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());
             row.put("maximum_chunks",MAX_CHUNKS);row.put("maximum_parking_observations",MAX_ATTEMPTS);row.put("parking_observations",attempts);
             row.put("infrastructure",plan==null?null:plan.fingerprint());row.put("origin",origin==null?null:origin.id());

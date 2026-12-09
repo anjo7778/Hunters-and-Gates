@@ -1,0 +1,132 @@
+{
+  "scope": "Read-only exact arithmetic over original SITE_SPACING23/SITE_SIZE17 and measured06 source services. The original horizontal protection gate rejects these placements at either declared height; this is not a newly executed native preflight.",
+  "source": "cf2b5357e1be9dfb4fdf5b03dd0d458024346433",
+  "plan_source_sha256": "38efeb0b34c2f695ad015d0e143265631147540ca2fbf471d26a274547122b41",
+  "rows": [
+    {
+      "source_service": [
+        2580,
+        75,
+        -511
+      ],
+      "district_origin_xz": [
+        2602,
+        -532
+      ],
+      "original_agricultural_center_floor_xz": [
+        2648,
+        -509,
+        2664,
+        -493
+      ],
+      "protected_destination_parking_xz": [
+        2656,
+        -496,
+        2671,
+        -481
+      ],
+      "overlapping_columns_xz": [
+        2656,
+        -496,
+        2664,
+        -493
+      ],
+      "overlapping_column_count": 36
+    },
+    {
+      "source_service": [
+        2583,
+        75,
+        -511
+      ],
+      "district_origin_xz": [
+        2605,
+        -532
+      ],
+      "original_agricultural_center_floor_xz": [
+        2651,
+        -509,
+        2667,
+        -493
+      ],
+      "protected_destination_parking_xz": [
+        2656,
+        -496,
+        2671,
+        -481
+      ],
+      "overlapping_columns_xz": [
+        2656,
+        -496,
+        2667,
+        -493
+      ],
+      "overlapping_column_count": 48
+    },
+    {
+      "source_service": [
+        2584,
+        75,
+        -511
+      ],
+      "district_origin_xz": [
+        2606,
+        -532
+      ],
+      "original_agricultural_center_floor_xz": [
+        2652,
+        -509,
+        2668,
+        -493
+      ],
+      "protected_destination_parking_xz": [
+        2656,
+        -496,
+        2671,
+        -481
+      ],
+      "overlapping_columns_xz": [
+        2656,
+        -496,
+        2668,
+        -493
+      ],
+      "overlapping_column_count": 52
+    },
+    {
+      "source_service": [
+        2587,
+        75,
+        -511
+      ],
+      "district_origin_xz": [
+        2609,
+        -532
+      ],
+      "original_agricultural_center_floor_xz": [
+        2655,
+        -509,
+        2671,
+        -493
+      ],
+      "protected_destination_parking_xz": [
+        2656,
+        -496,
+        2671,
+        -481
+      ],
+      "overlapping_columns_xz": [
+        2656,
+        -496,
+        2671,
+        -493
+      ],
+      "overlapping_column_count": 64
+    }
+  ],
+  "fixture_protection_source_at06": {
+    "source": "854adce44bc3e0972a466435549ed466aa014413",
+    "path": "addon/src/cityRegionalFoodTest/java/com/huntersandgates/test/city/NativeRegionalFoodProof.java",
+    "sha256": "86385c80b40aae10f2fc9e398ca23cc232cb66907d3ea4ce1a8c11436115e1eb"
+  }
+}

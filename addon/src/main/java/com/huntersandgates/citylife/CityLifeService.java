@@ -3,6 +3,7 @@ package com.huntersandgates.citylife;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.NativePedestrianSupport;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.food.NativeRegionalFoodFreight;
@@ -151,7 +152,9 @@ public final class CityLifeService {
         if(body.distanceToSqr(point)>REGIONAL_FREIGHT_WALK*REGIONAL_FREIGHT_WALK)
             return holdRegionalFreight(body,RegionalFreightMove.BLOCKED);
         if(!regionalFreightSearchLoaded(level,body,target))return holdRegionalFreight(body,RegionalFreightMove.UNAVAILABLE);
-        if(!safeSpawn(level,storeEntrance,body)||!safeSpawn(level,parkingService,body)
+        if(!(safeSpawn(level,storeEntrance,body)
+                ||nativePedestrianPremises(level,city,facility)&&safeNativePedestrianCell(level,storeEntrance,body))
+                ||!safeSpawn(level,parkingService,body)
                 ||!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),point))
             return holdRegionalFreight(body,RegionalFreightMove.BLOCKED);
         if(body.distanceToSqr(point)<=REGIONAL_FREIGHT_ARRIVAL*REGIONAL_FREIGHT_ARRIVAL)
@@ -215,7 +218,8 @@ public final class CityLifeService {
             if(active.size()>=city.density)return;
             var at=new BlockPos(person.position.x(),person.position.y(),person.position.z());
             if(!level.hasChunkAt(at)||!level.isPositionEntityTicking(at)
-                    ||!mayPublishView(level,person.id,at)||!safeSpawn(level,at,null)
+                    ||!mayPublishView(level,person.id,at)||!(safeSpawn(level,at,null)
+                        ||nativePedestrianPremises(level,city,person.workplace)&&safeNativeSavedCell(level,at))
                     ||!HunterCityTravel.nearPlayer(level,Vec3.atBottomCenterOf(at),96))return;
             if(createView(level,person,at,null)!=null)active.add(person.id);
         }
@@ -245,7 +249,7 @@ public final class CityLifeService {
         if(active.size()>=city.density)return;
         var at=new BlockPos(person.position.x(),person.position.y(),person.position.z());
         if(!level.hasChunkAt(at)||!level.isPositionEntityTicking(at)
-                ||!mayPublishView(level,person.id,at)||!safeSpawn(level,at,null)
+                ||!mayPublishView(level,person.id,at)||!safeNativeSavedCell(level,at)
                 ||!HunterCityTravel.nearPlayer(level,Vec3.atBottomCenterOf(at),96))return;
         if(createView(level,person,at,null)!=null)active.add(person.id);
     }
@@ -519,7 +523,7 @@ public final class CityLifeService {
         }
         var target=plan.facility(person.destination).orElseThrow().entrance();var point=Vec3.atBottomCenterOf(target);
         if(body.distanceToSqr(point)>NATIVE_LOCAL_WALK*NATIVE_LOCAL_WALK
-                ||!regionalFreightSearchLoaded(level,body,target)||!safeSpawn(level,target,body)
+                ||!regionalFreightSearchLoaded(level,body,target)||!safeNativePedestrianCell(level,target,body)
                 ||!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),point)){
             holdRegionalFreight(body,RegionalFreightMove.BLOCKED);return;
         }
@@ -568,7 +572,8 @@ public final class CityLifeService {
                 var at=person.position==null?activityPoint(level,location,person.id,null)
                         :new BlockPos(person.position.x(),person.position.y(),person.position.z());
                 active.removeIf(id->!knownView(level,id));
-                if(at!=null&&active.size()<state.density&&safeSpawn(level,at,null)
+                if(at!=null&&active.size()<state.density
+                        &&(person.position==null?safeSpawn(level,at,null):safeNativeSavedCell(level,at))
                         &&HunterCityTravel.nearPlayer(level,Vec3.atBottomCenterOf(at),96))
                     existing=createView(level,person,at,null);
             }
@@ -723,6 +728,31 @@ public final class CityLifeService {
                 && level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
                 && level.noCollision(ignored,body)&&!level.containsAnyLiquid(body)
                 &&level.getEntities(ignored,body,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty();
+    }
+    /** A ready native pedestrian target may stand on one exact canonical
+     * upper stair tread. Existing full-support success remains first. This
+     * checks a cell, never searches for or chooses a different floor. */
+    private static boolean safeNativePedestrianCell(ServerLevel level,BlockPos pos,Entity ignored){
+        if(safeSpawn(level,pos,ignored))return true;
+        if(!level.hasChunkAt(pos)||!level.hasChunkAt(pos.above())||!level.hasChunkAt(pos.below()))return false;
+        var surface=NativePedestrianSupport.straightStairSurface16(level,pos.below());
+        if(surface.isEmpty()||surface.getAsInt()!=pos.getY()*16)return false;
+        var body=new AABB(pos.getX()+.2,pos.getY(),pos.getZ()+.2,pos.getX()+.8,pos.getY()+1.95,pos.getZ()+.8);
+        return level.noCollision(ignored,body)&&!level.containsAnyLiquid(body)
+                &&level.getEntities(ignored,body,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty();
+    }
+    /** Native in-flight views may only return at the original recorded cell.
+     * A lower-half stair position still collides after integer quantization;
+     * no caller may lift that cell to the upper tread or substitute a target. */
+    private static boolean safeNativeSavedCell(ServerLevel level,BlockPos savedCell){
+        return safeNativePedestrianCell(level,savedCell,null);
+    }
+    /** A durable cargo reservation can outlive a route or mapping change. It
+     * does not itself authorize the additional native stair support policy. */
+    private static boolean nativePedestrianPremises(ServerLevel level,CityLifeState city,String facility){
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        return plan!=null&&plan.nativePlan()&&plan.fingerprint().equals(city.infrastructureFingerprint())
+                &&plan.facility(facility).filter(InfrastructurePlan.Facility::nativeStorefront).isPresent();
     }
     private static VillagerProfession profession(Job job) { return switch (job) {
         case DOCTOR, NURSE, RESEARCHER -> VillagerProfession.CLERIC;

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.food.economy.FoodReplenishmentTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:28:58.128Z" hostname="0b90cb3e02d9" time="0.105">
+  <properties/>
+  <testcase name="[1] WAREHOUSE" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.004"/>
+  <testcase name="[2] AGRICULTURAL_CENTER" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.004"/>
+  <testcase name="anActualRecipeReturnContainerCanSupplyItsNextProducer()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.001"/>
+  <testcase name="realHarvestAndBakingReplenishAConsumerAcrossReloadWithoutNewFoundingStock()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.088"/>
+  <testcase name="inboundIngredientsKeepTheirSpaceWhenLaterProductionWouldExpandStock()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.003"/>
+  <testcase name="warehouseNormalStockStillFlowsForwardToAnEmptyRetailer()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.001"/>
+  <testcase name="upstreamPurchasesUseRetailSurplusWithoutBuyingBackItsNormalMenuStock()" classname="com.huntersandgates.food.economy.FoodReplenishmentTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

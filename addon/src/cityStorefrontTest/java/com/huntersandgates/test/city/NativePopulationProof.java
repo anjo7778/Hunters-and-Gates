@@ -36,6 +36,7 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.*;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -58,7 +59,7 @@ public final class NativePopulationProof {
     private static final class Walk {
         final UUID person;UUID marker;Vec3 first,last,restorePosition;double distance,maximumStep;boolean pending,paid;long firstTick,paidTick,previousPaid=-1;String workplace="",job="";
         final List<Map<String,Object>> samples=new ArrayList<>(),publications=new ArrayList<>(),bodyObservations=new ArrayList<>();
-        Map<String,Object> arrival=Map.of();
+        Map<String,Object> arrival=Map.of(),checkpointCut=Map.of();
         int publicationCount;
         Walk(UUID person){this.person=person;}
     }
@@ -81,7 +82,7 @@ public final class NativePopulationProof {
         require(Set.of("fresh","reopen").contains(phase),"Native population phase must be fresh/reopen");
         require(source.matches("[a-f0-9]{40}"),"Native population evidence requires its exact source commit");
         active=this;
-        NeoForge.EVENT_BUS.addListener(this::started);NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::stopped);
+        NeoForge.EVENT_BUS.addListener(this::started);NeoForge.EVENT_BUS.addListener(this::stopped);
     }
     /** Read-only RETURN observation. Publication is never travel credit and
      * this callback changes no original person, entity, result or position. */
@@ -105,6 +106,10 @@ public final class NativePopulationProof {
     private void started(ServerStartedEvent event){
         server=event.getServer();level=server.overworld();started=System.nanoTime();
         try{
+            // The original SocietyBridgeEvents Post listener is already
+            // registered at LOWEST. Pinned bus8.0.5 appends equal-priority
+            // listeners, so observe only after that tick's original owners.
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,ServerTickEvent.Post.class,this::tick);
             require(server.isDedicatedServer()&&Files.isRegularFile(directory.resolve("population-fixture.marker")),"Missing declared native population fixture");
             require(!Files.exists(directory.resolve("population-"+phase+".json")),"Preserve the previous population result");
             provider=CityProviderServer.publishedProvider(level).orElseThrow();
@@ -174,17 +179,18 @@ public final class NativePopulationProof {
                 observeWalks();
                 if(phase.equals("fresh")&&walks.values().stream().allMatch(w->w.marker!=null&&w.distance>3)
                         &&walks.values().stream().anyMatch(w->{var person=city().civilian(w.person);var target=InfrastructureServer.facility(level,person.workplace()).orElse(null);
-                            return !person.destination().isEmpty()&&target!=null&&w.last.distanceTo(Vec3.atBottomCenterOf(target.entrance()))>6;})){
+                            return !person.destination().isEmpty()&&target!=null&&w.last.distanceTo(Vec3.atBottomCenterOf(target.entrance()))>6;})&&coherentStopCut()){
                     require(walks.values().stream().map(w->w.job).collect(java.util.stream.Collectors.toSet()).equals(Set.of("POLICE","ENGINEER")),"Original automatic hiring did not staff both eligible businesses");
                     checks.addAll(List.of("original_automatic_police_and_engineer_hiring","original_home_body_publication","same_original_bodies_started_real_local_walks",
-                            "no_native_passenger_ticket_or_offscreen_arrival","no_wage_before_actual_workplace_arrival","stopped_with_original_observed_inflight_commuter"));
+                            "no_native_passenger_ticket_or_offscreen_arrival","no_wage_before_actual_workplace_arrival","stopped_with_original_observed_inflight_commuter",
+                            "original_observed_cells_match_native_stop_cut"));
                     finish(null);return;
                 }
-                if(phase.equals("reopen")&&walks.values().stream().allMatch(w->w.paid&&w.marker!=null)){
+                if(phase.equals("reopen")&&walks.values().stream().allMatch(w->w.paid&&w.marker!=null)&&coherentStopCut()){
                     require(walks.values().stream().map(w->w.job).collect(java.util.stream.Collectors.toSet()).equals(Set.of("POLICE","ENGINEER")),"Original automatic hiring did not staff both eligible businesses");
                     checks.addAll(List.of("same_original_people_republished_at_saved_actual_positions","cold_original_commute_resumed_with_actual_navigation",
                             "original_police_and_engineer_reached_their_ready_workplaces","no_native_passenger_ticket_or_offscreen_arrival",
-                            "no_wage_before_actual_workplace_arrival","original_funded_employers_paid_after_actual_arrival"));
+                            "no_wage_before_actual_workplace_arrival","original_funded_employers_paid_after_actual_arrival","original_observed_cells_match_native_stop_cut"));
                     finish(null);return;
                 }
                 require(level.getGameTime()-walkingStarted<12_000,"Original residents did not physically reach and work at their local employers: "+walkRows());
@@ -430,6 +436,25 @@ public final class NativePopulationProof {
         }
         conserve();
     }
+    /** Wait for an original observation, never capture or rewrite it here.
+     * Ordinary owner observations can lag a moving body's current cell. Both
+     * existing success conditions use this read-only cut under their original
+     * tick/wall deadlines; a missing coherent cut is not a passing stop. */
+    private boolean coherentStopCut(){
+        if(walks.size()!=2)return false;
+        var cuts=new LinkedHashMap<UUID,Map<String,Object>>();
+        for(var walk:walks.values()){
+            var person=city().civilian(walk.person);var actual=level.getEntity(walk.person);
+            if(person==null||person.position()==null||!(actual instanceof Villager body)||!body.isAlive()
+                    ||body.isPassenger()||loadedBodies(level,walk.person)!=1||walk.last==null||!walk.last.equals(body.position()))return false;
+            var position=person.position();var saved=new BlockPos(position.x(),position.y(),position.z());
+            if(!saved.equals(body.blockPosition()))return false;
+            cuts.put(walk.person,Map.of("tick",level.getGameTime(),"entity",body.getUUID().toString(),"saved_cell",point(saved),
+                    "position",point(body.position()),"loaded_bodies",1));
+        }
+        for(var walk:walks.values())walk.checkpointCut=cuts.get(walk.person);
+        return true;
+    }
     private void reopened()throws Exception{
         require(rootHash.equals(hash(world().resolve("data/"+InfrastructureSavedData.NAME+".dat")))&&registryHash.equals(hash(world().resolve("data/"+NativeStorefrontSavedData.NAME+".dat"))),"Cold original physical receipts changed");
         require(List.of(home,police,workshop).stream().allMatch(e->NativeStorefrontObservation.matches(level,e)&&InfrastructureServer.isReady(level,e.facilityId())),"Cold generated premises/furniture did not regain exact loaded readiness");
@@ -451,7 +476,7 @@ public final class NativePopulationProof {
         row.put("workplace",w.workplace);row.put("job",w.job);row.put("first_position",w.first==null?null:point(w.first));row.put("last_position",w.last==null?null:point(w.last));
         row.put("actual_distance",w.distance);row.put("pending_observed",w.pending);row.put("paid",w.paid);row.put("first_tick",w.firstTick);row.put("paid_tick",w.paidTick);row.put("samples",w.samples);
         row.put("publication_count",w.publicationCount);row.put("publications",w.publications);row.put("body_observations",w.bodyObservations);
-        row.put("maximum_step",w.maximumStep);row.put("arrival",w.arrival);return (Map<String,Object>)row;}).toList();}
+        row.put("maximum_step",w.maximumStep);row.put("arrival",w.arrival);row.put("checkpoint_cut",w.checkpointCut);return (Map<String,Object>)row;}).toList();}
     private void progress(){
         lastProgress=System.nanoTime();
         try{Files.writeString(directory.resolve("population-progress.json"),JSON.toJson(Map.of("phase",phase,"source",source,"stage",stage,"chunks_loaded",cursor,"chunks_declared",chunks.size(),"metadata",inventory,"walks",walkRows(),"metadata_search",metadataSearch,"metadata_elapsed_ms",metadataMillis,"metadata_bounds",metadataBounds))+"\n");}

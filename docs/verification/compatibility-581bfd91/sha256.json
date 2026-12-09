@@ -1,0 +1,22 @@
+[
+  {
+    "path": "README.md",
+    "size": 1298,
+    "sha256": "6337a0a1a27f73ed3ffbd55fdf3017f15aa28e49ff6cdcceef5d1a392ef21009"
+  },
+  {
+    "path": "compatibility.log.gz",
+    "size": 68072,
+    "sha256": "22b17329abceaaa8aa216a7e11e697a81bc19bec8a2506d876bc961c98726a7d"
+  },
+  {
+    "path": "retrieved.json",
+    "size": 9248,
+    "sha256": "1bfb7d1f2021001b0c7d3d43d4d6d8182dff6f8c0ebf05d14dbe50f75c7900e9"
+  },
+  {
+    "path": "summary.json",
+    "size": 558,
+    "sha256": "2c35ffc618a0bc022e7c72e6fc99fa1fa83622256981c8b84e03fa67e1731fd4"
+  }
+]

@@ -1,7 +1,8 @@
 {
-  "README.md": "00879797756e7287ecf4a928f19d564d9b1831748cd8e294fb2bf24e9306d353",
+  "README.md": "0caab429d82bb6296cdaceaae9cb463a248c9131fd1f095ff82e50c60e1882b5",
   "metadata-analysis-regional-04.json": "9cddaa4d69967b2d0f00bd0d41c5564cbc0e942badbc4ee5f58d57afc53d59d4",
   "metadata-analysis-regional-05.json": "b618dae73649c704b190e5574e842dd45356dc45c40c10828466a8511f96557b",
+  "metadata-analysis-regional-07.json": "542879986418b79a51785b2074bd1f343b88e61ef5febe6eb56833633846ef96",
   "original-region-digests.json": "0daada99aa8bbb726b9fb90e278210d18a32bd158c173fad90350344e8d68aa3",
   "physical-analysis-regional-06.json": "b19498ed3da5f7a8eb9b19ad301d4e7c6260be06c1498548faf0020342ddcb6c",
   "regional-02-report.json": "afb527a76047f1c1b1b2b49e16d39b1fd2db04ee680e2d71ff18e926ba7f6575",
@@ -29,6 +30,15 @@
   "regional-06-saved-doors.json": "16927baf05760b0b617e0431219ddbb5a1d5ebb4c636961f07ac94db8c68a450",
   "regional-06-source.json.gz": "25ee01f7b6396e27e0c3783bccced408cc2bccafa4e8ea178c8f7205b575fd0e",
   "regional-06-stopped.json": "6bf7edfa201bdbd93fe66b23451774e011f3a35692f09ac80eb0bc1a05ae6a5f",
+  "regional-07-launch.json": "441dd3ad1c971b45d000f69877d474ed83ad0d279c55a4a80920ffb683973961",
+  "regional-07-memory.jsonl.gz": "685842bef706f921e145e747cdc87c0e11a8efad2c9d2c4bbc773c568795faf3",
+  "regional-07-original-artifacts.init.gradle": "93430f6a2bd4268c6ec7ead1be492c6320c0cb9395240e70774575313f5debee",
+  "regional-07-original-launcher.py": "6e4e40195c88437323fce9410c38d7338510cd046b492b4281c6205f83dbc838",
+  "regional-07-original-sampler.py": "c1c3ac2d628844d8da81b70d8e46bbcfcffa5c1c6f9f9a61ea66891c7d58e8d8",
+  "regional-07-report.json": "d5445cd9f4283e9181e8012773bcfa3a8f532231e133ffb96d21a5988a64d20e",
+  "regional-07-runtime.log.gz": "006c07605ab79611caa0924fa28110298fd72915fffd1a306578dc0c6e8286df",
+  "regional-07-source.json.gz": "58bf1796b02c427f42f0ee453363e533b2a405c11268aa65fe031e00f76a991f",
+  "regional-07-stopped.json": "4fc3d3ae82f3c0e258a26e894d4cf9a93de53bfeb68d1a91120f50675cee785b",
   "siting-analysis.json": "9a5846f152e9a79b531022f8e7e165b7281747f1eb816338810d0a75eb09f217",
-  "summary.json": "d3e427681021408503ef5c60ebc39852df1ccbc79554dd4f80de58396867262a"
+  "summary.json": "4f5828e3dfb1fe8323b200389d4c2849e0ee13cca07bb1e103eaaa15e35d0d14"
 }

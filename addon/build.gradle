@@ -387,6 +387,8 @@ def providerPins = new JsonSlurper().parse(file('modern-city-dependencies.lock.j
 def providerFiles = providerPins.collect { pin -> cityTerrainCandidate != null && pin.modId == 'cityworld' ? cityTerrainCandidate : file(".runtime-libs/${pin.filename}") }
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
+def cityRegionalCommodity = providers.gradleProperty('cityRegionalCommodity').getOrElse('food')
+if (!(cityRegionalCommodity in ['food', 'paper', 'book'])) throw new GradleException('Regional fixture commodity must be food, paper or book.')
 def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
 def cityParkingProfiles = [prepared: 'CityParkingPreparedCut', economics: 'CityParkingEconomicsCut',
                            recovered: 'CityParkingNative', reopen: 'CityParkingNativeReopen']
@@ -775,6 +777,7 @@ neoForge {
                 gameDirectory = layout.buildDirectory.dir('city-regional-food-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
                 systemProperty 'huntersgates.regionalFoodPhase', phase
                 systemProperty 'huntersgates.regionalFoodSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+                systemProperty 'huntersgates.regionalFoodCommodity', cityRegionalCommodity
             }
         }
         cityTerrainNative {
@@ -2214,6 +2217,7 @@ def regionalFoodInputs = {
             }
             def directory = layout.buildDirectory.dir('city-regional-food-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             def manifest = regionalFoodInputs()
+            manifest.commodity_mode = cityRegionalCommodity
             def checkpoint = new File(directory, 'regional-food-source.json')
             if (phase == 'fresh') {
                 if (new File(directory, 'world').exists() || checkpoint.exists())

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.MonsterIntelligenceSocietyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T04:29:00.422Z" hostname="0b90cb3e02d9" time="0.004">
+  <properties/>
+  <testcase name="escapedFounderDebriefsWithoutGivingAReplacementItsIdentity()" classname="com.huntersandgates.monster.MonsterIntelligenceSocietyTest" time="0.001"/>
+  <testcase name="legacyMigrationAndStrictDecode()" classname="com.huntersandgates.monster.MonsterIntelligenceSocietyTest" time="0.0"/>
+  <testcase name="authenticatedWitnessAndPreparedDefense()" classname="com.huntersandgates.monster.MonsterIntelligenceSocietyTest" time="0.001"/>
+  <testcase name="returningScoutDeliversOnlyAfterArrival()" classname="com.huntersandgates.monster.MonsterIntelligenceSocietyTest" time="0.001"/>
+  <testcase name="disabledIntelligencePreservesNativeOwner()" classname="com.huntersandgates.monster.MonsterIntelligenceSocietyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

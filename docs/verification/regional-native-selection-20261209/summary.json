@@ -1,0 +1,325 @@
+[
+  {
+    "rank": 0,
+    "site": {
+      "near": 1.0,
+      "center": [
+        2656,
+        75,
+        -576
+      ],
+      "radius": 160,
+      "districts": 2,
+      "water": 0.02040816326530612,
+      "level": 74
+    },
+    "contexts_within_1_15r": {
+      "LOWRISE": 1,
+      "NEIGHBORHOOD": 3,
+      "HIGHRISE": 1
+    },
+    "predicted_generic_urban_maps": 2,
+    "predicted_broad_urban_maps": 2,
+    "maps": [
+      {
+        "mapX": "150",
+        "mapZ": "-40",
+        "ratio": "1.104536101719",
+        "draw": "0.89825099740554930",
+        "context": "LOWRISE"
+      },
+      {
+        "mapX": "160",
+        "mapZ": "-50",
+        "ratio": "0.905538513814",
+        "draw": "0.49884943491907650",
+        "context": "NEIGHBORHOOD"
+      },
+      {
+        "mapX": "160",
+        "mapZ": "-40",
+        "ratio": "0.141421356237",
+        "draw": "0.40659027192490880",
+        "context": "HIGHRISE"
+      },
+      {
+        "mapX": "160",
+        "mapZ": "-30",
+        "ratio": "1.104536101719",
+        "draw": "0.075952294195795410",
+        "context": "NEIGHBORHOOD"
+      },
+      {
+        "mapX": "170",
+        "mapZ": "-40",
+        "ratio": "0.905538513814",
+        "draw": "0.45594377780849016",
+        "context": "NEIGHBORHOOD"
+      }
+    ]
+  },
+  {
+    "rank": 1,
+    "site": {
+      "near": 0.9591836734693877,
+      "center": [
+        4496,
+        71,
+        -2608
+      ],
+      "radius": 160,
+      "districts": 2,
+      "water": 0.08163265306122448,
+      "level": 70
+    },
+    "contexts_within_1_15r": {
+      "CONSTRUCTION": 1,
+      "FARM": 1,
+      "PARK": 1,
+      "NEIGHBORHOOD": 1
+    },
+    "predicted_generic_urban_maps": 0,
+    "predicted_broad_urban_maps": 1,
+    "maps": [
+      {
+        "mapX": "270",
+        "mapZ": "-170",
+        "ratio": "0.632455532034",
+        "draw": "0.56363202841862810",
+        "context": "CONSTRUCTION"
+      },
+      {
+        "mapX": "270",
+        "mapZ": "-160",
+        "ratio": "1.000000000000",
+        "draw": "0.72114920464616900",
+        "context": "FARM"
+      },
+      {
+        "mapX": "280",
+        "mapZ": "-170",
+        "ratio": "0.447213595500",
+        "draw": "0.042767927467894706",
+        "context": "PARK"
+      },
+      {
+        "mapX": "280",
+        "mapZ": "-160",
+        "ratio": "0.894427191000",
+        "draw": "0.36128451464825930",
+        "context": "NEIGHBORHOOD"
+      }
+    ]
+  },
+  {
+    "rank": 2,
+    "site": {
+      "near": 1.0,
+      "center": [
+        1296,
+        65,
+        -784
+      ],
+      "radius": 160,
+      "districts": 2,
+      "water": 0.20408163265306123,
+      "level": 64
+    },
+    "contexts_within_1_15r": {
+      "NEIGHBORHOOD": 1,
+      "MUNICIPAL": 1,
+      "CONSTRUCTION": 1,
+      "HIGHRISE": 1
+    },
+    "predicted_generic_urban_maps": 1,
+    "predicted_broad_urban_maps": 2,
+    "maps": [
+      {
+        "mapX": "70",
+        "mapZ": "-60",
+        "ratio": "0.848528137424",
+        "draw": "0.37087078529497440",
+        "context": "NEIGHBORHOOD"
+      },
+      {
+        "mapX": "70",
+        "mapZ": "-50",
+        "ratio": "0.721110255093",
+        "draw": "0.48440694406062280",
+        "context": "MUNICIPAL"
+      },
+      {
+        "mapX": "80",
+        "mapZ": "-60",
+        "ratio": "0.721110255093",
+        "draw": "0.56919000029312790",
+        "context": "CONSTRUCTION"
+      },
+      {
+        "mapX": "80",
+        "mapZ": "-50",
+        "ratio": "0.565685424949",
+        "draw": "0.26625589051182520",
+        "context": "HIGHRISE"
+      }
+    ]
+  },
+  {
+    "rank": 3,
+    "site": {
+      "near": 0.9387755102040817,
+      "center": [
+        1232,
+        72,
+        1152
+      ],
+      "radius": 160,
+      "districts": 2,
+      "water": 0.061224489795918366,
+      "level": 71
+    },
+    "contexts_within_1_15r": {
+      "MIDRISE": 1,
+      "HIGHRISE": 1,
+      "NEIGHBORHOOD": 1,
+      "LOWRISE": 1
+    },
+    "predicted_generic_urban_maps": 3,
+    "predicted_broad_urban_maps": 3,
+    "maps": [
+      {
+        "mapX": "70",
+        "mapZ": "60",
+        "ratio": "0.728010988928",
+        "draw": "0.14549231353561454",
+        "context": "MIDRISE"
+      },
+      {
+        "mapX": "70",
+        "mapZ": "70",
+        "ratio": "0.360555127546",
+        "draw": "0.80777822821089110",
+        "context": "HIGHRISE"
+      },
+      {
+        "mapX": "80",
+        "mapZ": "60",
+        "ratio": "1.063014581273",
+        "draw": "0.14370477276295568",
+        "context": "NEIGHBORHOOD"
+      },
+      {
+        "mapX": "80",
+        "mapZ": "70",
+        "ratio": "0.854400374532",
+        "draw": "0.80262540999240990",
+        "context": "LOWRISE"
+      }
+    ]
+  },
+  {
+    "rank": 4,
+    "site": {
+      "near": 0.9795918367346939,
+      "center": [
+        7104,
+        69,
+        -1136
+      ],
+      "radius": 160,
+      "districts": 2,
+      "water": 0.10204081632653061,
+      "level": 68
+    },
+    "contexts_within_1_15r": {
+      "LOWRISE": 1,
+      "NEIGHBORHOOD": 1,
+      "HIGHRISE": 1,
+      "MIDRISE": 1
+    },
+    "predicted_generic_urban_maps": 3,
+    "predicted_broad_urban_maps": 3,
+    "maps": [
+      {
+        "mapX": "430",
+        "mapZ": "-80",
+        "ratio": "0.984885780180",
+        "draw": "0.88998108553141210",
+        "context": "LOWRISE"
+      },
+      {
+        "mapX": "430",
+        "mapZ": "-70",
+        "ratio": "1.081665382639",
+        "draw": "0.066027619283085090",
+        "context": "NEIGHBORHOOD"
+      },
+      {
+        "mapX": "440",
+        "mapZ": "-80",
+        "ratio": "0.412310562562",
+        "draw": "0.53893189434619600",
+        "context": "HIGHRISE"
+      },
+      {
+        "mapX": "440",
+        "mapZ": "-70",
+        "ratio": "0.608276253030",
+        "draw": "0.080217643446439450",
+        "context": "MIDRISE"
+      }
+    ]
+  },
+  {
+    "rank": 5,
+    "site": {
+      "near": 0.8775510204081632,
+      "center": [
+        5712,
+        77,
+        3712
+      ],
+      "radius": 160,
+      "districts": 2,
+      "water": 0.08163265306122448,
+      "level": 76
+    },
+    "contexts_within_1_15r": {
+      "MUNICIPAL": 1,
+      "HIGHRISE": 1,
+      "NEIGHBORHOOD": 2
+    },
+    "predicted_generic_urban_maps": 1,
+    "predicted_broad_urban_maps": 1,
+    "maps": [
+      {
+        "mapX": "350",
+        "mapZ": "220",
+        "ratio": "0.728010988928",
+        "draw": "0.35493287040914845",
+        "context": "MUNICIPAL"
+      },
+      {
+        "mapX": "350",
+        "mapZ": "230",
+        "ratio": "0.360555127546",
+        "draw": "0.12501923518147195",
+        "context": "HIGHRISE"
+      },
+      {
+        "mapX": "360",
+        "mapZ": "220",
+        "ratio": "1.063014581273",
+        "draw": "0.33777023249707850",
+        "context": "NEIGHBORHOOD"
+      },
+      {
+        "mapX": "360",
+        "mapZ": "230",
+        "ratio": "0.854400374532",
+        "draw": "0.23910113329072080",
+        "context": "NEIGHBORHOOD"
+      }
+    ]
+  }
+]

@@ -21,7 +21,10 @@ import net.minecraft.world.entity.Mob;
  * those original physical checks remain. This planner edits no blocks. */
 final class NativeRegionalFoodScenePlanner {
     private static final int MAX_LOTS=16,MAX_QUERIES=1024,MAX_CASES=64;
-    private static final int DISCOVERY_RADIUS=4096,CACHED_SITE_RANK=1;
+    // Retained original pure context forecast: ranks3/4 tie on three generic
+    // urban maps and original distance breaks the tie. No online forecast,
+    // extra lot query, or physical approval follows from this ranking.
+    private static final int DISCOVERY_RADIUS=4096,CACHED_SITE_RANK=3;
     private static final long DISCOVERY_MILLIS=120_000L;
     private static final int[][] DIRECTIONS={{-1,0},{1,0},{0,-1},{0,1}};
     private static final BlockPos DISCOVERY_ANCHOR=new BlockPos(4096,0,0);
@@ -128,7 +131,7 @@ final class NativeRegionalFoodScenePlanner {
                 if(destinationRoads.isEmpty()){withoutRoad++;continue;}
                 nearbyParking++;
                 for(var shop:shops){
-                    pairs++;long lowerBound=minimumDeclaredWalkSquared(destination.chunk(),destinationRoads,shop.chunk());
+                    pairs++;long lowerBound=minimumDeclaredWalkSquared(destination.chunk(),shop.chunk());
                     nearestLowerBound=Math.min(nearestLowerBound,lowerBound);
                     if(lowerBound>24L*24){distanceRejections++;continue;}
                     if(footprint.containsKey(cp)||footprint.containsKey(destination.chunk())||footprint.containsKey(shop.chunk()))protectedHints++;
@@ -169,7 +172,7 @@ final class NativeRegionalFoodScenePlanner {
         recordQueryCounts();
         observations.put("complete_normal_footprint_columns",relativeColumns.size());
         observations.put("last_mile_metadata_gate",Map.of("maximum_walk",24,"parking_box_expansion",0,"storefront_box_expansion",1,
-                "scope","horizontal lower bound from declared road-adjacent service candidates to the exterior doorway box; actual native service and doorway approval remains mandatory"));
+                "scope","horizontal lower bound from the original parking box to the exterior doorway box; finite actual-door hypotheses and all native service/connector/walk approvals remain mandatory"));
         observations.put("source_side_observations",sourceSides);
         observations.put("maximum_candidate_cases",MAX_CASES);observations.put("candidates",rows);
         if(candidates.isEmpty())return new Selection(List.of(),null,null,null,observations);
@@ -188,7 +191,7 @@ final class NativeRegionalFoodScenePlanner {
         int cell=sites.cell();
         int minX=Math.floorDiv(DISCOVERY_ANCHOR.getX()-DISCOVERY_RADIUS,cell),maxX=Math.floorDiv(DISCOVERY_ANCHOR.getX()+DISCOVERY_RADIUS,cell);
         int minZ=Math.floorDiv(DISCOVERY_ANCHOR.getZ()-DISCOVERY_RADIUS,cell),maxZ=Math.floorDiv(DISCOVERY_ANCHOR.getZ()+DISCOVERY_RADIUS,cell);
-        observations.put("cached_site_selection_policy","zero-based rank1 among already accepted centers within the unchanged discovery circle, ordered by squared anchor distance then centerX and centerZ");
+        observations.put("cached_site_selection_policy","zero-based rank3 among already accepted centers within the unchanged discovery circle, ordered by squared anchor distance then centerX and centerZ; retained original pure context forecast ties ranks3/4 on three generic urban maps, original distance breaks the tie; no online forecast or additional city queries");
         observations.put("selected_cached_site_rank",CACHED_SITE_RANK);observations.put("original_site_cell_size",cell);
         observations.put("cached_site_cell_bounds",List.of(minX,minZ,maxX,maxZ));
         var reads=new ArrayList<Map<String,Object>>();observations.put("cached_site_verdict_reads",reads);
@@ -216,10 +219,10 @@ final class NativeRegionalFoodScenePlanner {
                 "anchor_distance_squared",siteDistanceSquared(ranked.get(rank))));
         observations.put("ranked_cached_accepted_sites",rankedRows);recordQueryCounts();
         if(ranked.size()<=CACHED_SITE_RANK)
-            throw new IllegalStateException("The unchanged nearest-city search did not cache a second accepted center within4096; no new city was judged or queried");
+            throw new IllegalStateException("The unchanged nearest-city search did not cache rank"+CACHED_SITE_RANK+" within4096; no new city was judged or queried");
         var selected=ranked.get(CACHED_SITE_RANK);
         var center=new BlockPos(selected.centreX(),selected.level()+1,selected.centreZ());
-        if(center.equals(nearest))throw new IllegalStateException("Cached rank1 equals the original nearest city; no different city may be invented");
+        if(center.equals(nearest))throw new IllegalStateException("Cached rank"+CACHED_SITE_RANK+" equals the original nearest city; no different city may be invented");
         observations.put("selected_cached_site",siteReceipt(selected));
         return center;
     }
@@ -351,17 +354,12 @@ final class NativeRegionalFoodScenePlanner {
         for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)
             for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)required.add(new ChunkPos(x,z));
     }
-    private static long minimumDeclaredWalkSquared(ChunkPos parking,List<ChunkPos> roads,ChunkPos shop){
-        long best=Long.MAX_VALUE;
-        for(var road:roads)for(int offset:new int[]{7,8,4,11}){
-            int dx=road.x-parking.x,dz=road.z-parking.z;
-            int x=dx<0?parking.getMinBlockX()+1:dx>0?parking.getMaxBlockX()-1:parking.getMinBlockX()+offset;
-            int z=dz<0?parking.getMinBlockZ()+1:dz>0?parking.getMaxBlockZ()-1:parking.getMinBlockZ()+offset;
-            long gapX=Math.max(0L,Math.max((long)shop.getMinBlockX()-1-x,(long)x-shop.getMaxBlockX()-1));
-            long gapZ=Math.max(0L,Math.max((long)shop.getMinBlockZ()-1-z,(long)z-shop.getMaxBlockZ()-1));
-            best=Math.min(best,gapX*gapX+gapZ*gapZ);
-        }
-        return best;
+    private static long minimumDeclaredWalkSquared(ChunkPos parking,ChunkPos shop){
+        long gapX=Math.max(0L,Math.max((long)shop.getMinBlockX()-1-parking.getMaxBlockX(),
+                (long)parking.getMinBlockX()-shop.getMaxBlockX()-1));
+        long gapZ=Math.max(0L,Math.max((long)shop.getMinBlockZ()-1-parking.getMaxBlockZ(),
+                (long)parking.getMinBlockZ()-shop.getMaxBlockZ()-1));
+        return gapX*gapX+gapZ*gapZ;
     }
     private static int distance(ChunkPos a,ChunkPos b){return Math.abs(a.x-b.x)+Math.abs(a.z-b.z);}
     private static long squaredChunkDistance(ChunkPos a,ChunkPos b){long x=(long)a.x-b.x,z=(long)a.z-b.z;return x*x+z*z;}

@@ -1,6 +1,6 @@
 # Regional native scene siting: preserved failures
 
-These five runs reached actual dedicated CityWorld servers with the original
+These six runs reached actual dedicated CityWorld servers with the original
 pinned runtime. All failed before the normal Food district was commissioned.
 These records are failure evidence. They do not qualify freight loading,
 vehicle delivery, receiving-employee handoff, settlement or cold reopening.
@@ -12,6 +12,7 @@ vehicle delivery, receiving-employee handoff, settlement or cold reopening.
 | `regional-04` | `ec54241f802ad9176b8985188749e217da23dc66` | Metadata selection rejected every receiving pair before any delivery-scene chunk was loaded; zero physical endpoint observations and zero district preflights |
 | `regional-05` | `01dbad8a2703f3dfea8673b41056dafb1cc4aedc` | Parking-medoid query found nearer stores, but conservative fixed-rectangle allocation rejected metadata cases before any physical endpoint observation or district preflight |
 | `regional-06` | `854adce44bc3e0972a466435549ed466aa014413` | Two-stage probing observed seven parking endpoints and four storefronts, but all tested receiving combinations exceeded 24 blocks; no full-district preflight or scene-budget rejection occurred |
+| `regional-07` | `cf2b5357e1be9dfb4fdf5b03dd0d458024346433` | The next already accepted native city returned zero parking lots and four storefront lots within the original bounded queries; failed metadata selection before loading a physical scene |
 
 All used seed 9 and retained the original 19-site Food layout, original
 commissioning preflight, 24-block external walk limit, 144-chunk maximum and
@@ -25,6 +26,9 @@ Run 06 used the same eastern city and explicitly loaded 45 initial probe
 chunks; its read-only physical observation hook charged 48 distinct queried
 chunks to the unchanged 144-chunk maximum. Queried chunks outside the initial
 probe were not silently counted as loaded.
+Run 07 kept the same eastern discovery anchor and selected rank 1 from the
+accepted sites already cached by that original discovery. It stopped before
+any delivery-scene chunk was explicitly loaded.
 
 ## Original physical observations from runs 02 and 03
 
@@ -196,17 +200,55 @@ arithmetic, road lower bounds, saved boundary blocks and resource summary.
 The original launcher, sampler and artifact-init files are archived as launch
 inputs; they are not alternate acceptance scripts.
 
+## Next cached accepted city in run 07
+
+The unchanged original discovery at `(4096,0,0)`, radius 4,096 and budget
+120 seconds retained six accepted city centers inside that circle. The
+fixture read 25 original cached cell verdicts using only `knownVerdictAt`;
+it did not judge a new site or choose a new seed. Those 25 lookups consumed
+the same 1,024-query counter used for subsequent additional lot observations.
+All known, rejected and absent verdict results are retained in the original
+report, including accepted sites outside the circle that were not candidates.
+
+The deterministic distance/X/Z ordering selected zero-based rank 1,
+`(4496,71,-2608)`. Rank 0 was the previously tested nearest city at
+`(2656,75,-576)`. The selected site's single original parking query, with
+radius 512 and at most 16 results, returned no `ParkingLot`. Its single
+storefront query retained four chunks: `(274,-164)`, `(274,-163)`,
+`(273,-164)` and `(273,-163)`. No fallback city received another lot query.
+
+This is a missing-parking metadata result. It is not a rejection by physical
+road observation, last-mile distance, the 144-chunk union, or the normal
+Food preflight. The run made zero additional `lotAt` queries, zero physical
+parking observations and zero explicit delivery-scene chunk loads. The
+other five accepted centers remain metadata candidates only. Their presence
+does not establish that any has a physically usable regional scene.
+
+Both the original fresh report and actual stopped receipt say `failed`.
+The launcher stopped normally in 163.762 seconds. The sampler retained 165
+observations, native resident high-water memory of 2,054,100 KiB and minimum
+available system memory of 2,189,292 KiB. It recorded no native nonzero exit
+or signal, and its final visible Java process list was empty. The original
+4 GiB native heap and explicitly declared 512 MiB Gradle cap remained
+unchanged. The same PID-namespace and unavailable-cgroup measurement limits
+apply as in run 06.
+
+`metadata-analysis-regional-07.json` identifies the precise failure boundary,
+the six accepted in-circle centers, query accounting and resource summary.
+The complete original cached-verdict trace remains in `regional-07-report.json`.
+
 ## Retained original outputs
 
-The five `*-report.json` files are byte-for-byte original native reports.
+The six `*-report.json` files are byte-for-byte original native reports.
 The compressed `*-source.json.gz` and `*-runtime.log.gz` files retain the exact
 source/compiled/runtime input inventories and complete original command logs.
 `summary.json` records the SHA-256 of their uncompressed original bytes.
 `checksums.json` identifies every retained payload in this directory.
 
-`regional-03-stopped.json`, `regional-04-stopped.json` and
-`regional-05-stopped.json` and `regional-06-stopped.json` are actual native
-failed-stop receipts. They bind their original reports, nine/seven/seven/11
+`regional-03-stopped.json`, `regional-04-stopped.json`,
+`regional-05-stopped.json`, `regional-06-stopped.json` and
+`regional-07-stopped.json` are actual native failed-stop receipts.
+They bind their original reports, nine/seven/seven/11/seven
 original owner files respectively,
 and two original checkpoint copies each.
 The infrastructure owner is explicitly absent because commissioning was never
@@ -220,12 +262,12 @@ secondary reporting failure. No receipt is reconstructed or invented for it.
 hashes for region bytes inspected in the geometry analysis; those hashes do
 not substitute for the missing native receipt.
 
-Run 06 additionally retains the exact original launch manifest and compressed
-one-second memory observations. The source manifest identifies 3,048 original
+Runs 06 and 07 additionally retain their exact original launch manifests and
+compressed one-second memory observations. Each source manifest identifies 3,048 original
 source inputs. Every archived compressed payload was checked against its
-uncompressed original bytes, and the run 06 owner/checkpoint/level hashes were
+uncompressed original bytes, and the run 06 and 07 owner/checkpoint/level hashes were
 checked against the stopped original world before archival.
 
-All five Gradle tasks printed `BUILD SUCCESSFUL` after the server stopped.
+All six Gradle tasks printed `BUILD SUCCESSFUL` after the server stopped.
 Their native reports explicitly say `failed`. A successful launcher exit is
 not a native acceptance result.

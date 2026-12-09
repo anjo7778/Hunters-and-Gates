@@ -24,6 +24,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DIGEST = re.compile(r"[a-f0-9]{64}")
 PARKING = re.compile(r"native-parking/[a-f0-9]{64}")
 SETS = ("main", "cityProvider", "cityRegionalFoodTest")
+GOODS = {"minecraft:bread": "BREAD", "minecraft:apple": "APPLE", "minecraft:baked_potato": "BAKED_POTATO",
+         "minecraft:cooked_beef": "COOKED_BEEF", "minecraft:paper": "PRESS_PAPER", "minecraft:book": "PRESS_BOOK"}
+MODES = {"food": frozenset(k for k in GOODS if k not in ("minecraft:paper", "minecraft:book")),
+         "paper": frozenset(("minecraft:paper",)), "book": frozenset(("minecraft:book",))}
 FIXED_OWNERS = {"data/huntersgates_food_economy.dat", "data/hunter_society.dat", "data/huntersgates_infrastructure.dat"}
 REQUIRED = {
     "fresh": {"cold_observation_requested_no_chunks_or_tickets", "actual_generated_parking_and_storefront_commissioned",
@@ -84,10 +88,25 @@ def vector(value: object) -> tuple[float, float, float]:
     return tuple(number(n, -30_000_000, 30_000_000) for n in value)
 
 
-def verify_inputs(directory: Path, expected_source: str) -> str:
+def commodity_mode(row: dict) -> str:
+    # Older food-only reports have no mode. They cannot qualify a non-food
+    # receipt because every manifest is independently checked against the mode.
+    mode = row.get("commodity_mode", "food")
+    require(type(mode) is str and mode in MODES, "Unknown declared regional commodity mode")
+    return mode
+
+
+def same_json(left: object, right: object) -> bool:
+    # Python treats True == 1. Native receipt versions, quantities, money and
+    # coordinates must keep their actual JSON scalar types as well as values.
+    return json.dumps(left, sort_keys=True, separators=(",", ":")) == json.dumps(right, sort_keys=True, separators=(",", ":"))
+
+
+def verify_inputs(directory: Path, expected_source: str, mode: str = "food") -> str:
     tree = parking.exact_source(expected_source)
     manifest = read(directory / "regional-food-source.json")
     require(manifest.get("schema") == 1 and manifest.get("source") == expected_source, "Native prepared source is not exact")
+    require(commodity_mode(manifest) == mode, "Prepared native commodity mode differs from its observed process")
     sources = manifest.get("sources")
     require(type(sources) is dict and 10 <= len(sources) <= 20_000, "Missing original regional source inventory")
     mandatory = {"addon/build.gradle", "addon/dependencies.lock.json", "addon/modern-city-dependencies.lock.json", "pack.lock.json",
@@ -110,6 +129,9 @@ def verify_inputs(directory: Path, expected_source: str) -> str:
         "cityRegionalFoodTest/com/huntersandgates/test/city/mixin/NativeRegionalCarrierObservationMixin.class",
         "cityRegionalFoodTest/huntersgates.regional-food-test.observation.mixins.json",
     }
+    if mode != "food":
+        required.update({"main/com/huntersandgates/food/economy/FoodFiniteGoodsSource.class",
+                         "main/com/huntersandgates/citylife/FiniteGoodsSupplyCoordinator.class"})
     require(required <= compiled.keys(), "The complete original native path was not compiled")
     for name, expected in compiled.items():
         source_set, path = relative(name).split("/", 1)
@@ -177,6 +199,10 @@ def motion(row: dict, entity: str, maximum_step: float) -> float:
 
 def verify_journey(row: dict, report: dict, complete: bool) -> str:
     require(type(row) is dict and row.get("complete") is complete, "Wrong original physical-delivery outcome")
+    mode = commodity_mode(report)
+    require(row.get("commodity") in MODES[mode], "Cargo differs from the explicitly declared regional commodity")
+    require(row.get("intake_contract", "food") == ("food" if mode == "food" else "finite_goods_v1"),
+            "The physical journey used the wrong original intake contract")
     require(row.get("destination") == report["store"] and row.get("receiver") == report["receiver"], "Original receiving owner changed")
     cargo, ticket = freight(row, report["origin"], report["destination_parking"])
     require(exact_uuid(row.get("ticket")) == ticket, "Paid ticket is not the canonical original Food manifest")
@@ -234,11 +260,17 @@ def verify_journey(row: dict, report: dict, complete: bool) -> str:
 
 
 def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> None:
+    mode = commodity_mode(fresh)
     for phase, row in (("fresh", fresh), ("reopen", reopen)):
         if row is None:
             continue
         require(row.get("schema") == 1 and row.get("phase") == phase and row.get("status") == "passed"
                 and row.get("failure") is None and row.get("source") == expected_source, "Missing successful exact native regional process")
+        require(commodity_mode(row) == mode, "Regional commodity mode changed across the separate native processes")
+        if "commodity_mode" in row:
+            require(row.get("restart_scope") == "normal_stop" and row.get("renewable_input_harvest_qualified") is False
+                    and row.get("abrupt_crash_livestock_consumption_qualified") is False,
+                    "Journey receipts cannot qualify unobserved renewable harvests or abrupt-crash livestock consumption")
         exact_uuid(row.get("run_id"));exact_uuid(row.get("session"));exact_uuid(row.get("receiver"))
         require(type(row.get("process_id")) is int and row["process_id"] > 0, "Missing actual native process identity")
         require(REQUIRED[phase] <= set(row.get("checks", [])), "A required native regional observation is missing")
@@ -246,6 +278,24 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
                 and type(row.get("chunks")) is list and len(row["chunks"]) == len({tuple(c) for c in row["chunks"]}) == 144,
                 "The explicit complete-district fixture escaped its original bound")
     observation = fresh.get("observations", {})
+    if "commodity_mode" in fresh:
+        attempts = observation.get("storefront_attempts")
+        require(type(attempts) is list and 1 <= len(attempts) <= 144, "Missing actual bounded storefront observation attempts")
+        accepted = retained = 0
+        seen = set()
+        for attempt in attempts:
+            require(type(attempt) is dict and type(attempt.get("present")) is bool and type(attempt.get("retained")) is bool
+                    and type(attempt.get("lot")) is str and attempt["lot"], "Invalid native storefront attempt receipt")
+            chunk = attempt.get("chunk")
+            require(type(chunk) is list and len(chunk) == 2 and all(type(n) is int for n in chunk)
+                    and chunk in fresh["chunks"] and tuple(chunk) not in seen, "Storefront observation repeated or escaped its charged scene")
+            seen.add(tuple(chunk))
+            should_retain = attempt["present"] and retained < 16
+            require(attempt["retained"] is should_retain, "The original first16 accepted-door retention policy changed")
+            accepted += attempt["present"];retained += attempt["retained"]
+        require(type(observation.get("storefront_accepted")) is int and type(observation.get("storefront_retained")) is int
+                and observation["storefront_accepted"] == accepted and observation["storefront_retained"] == retained,
+                "Native storefront attempted, accepted and retained counts disagree")
     allocation = observation.get("scene_allocation", {});probes = allocation.get("probe_chunks")
     require(type(probes) is list and probes and all(type(p) is list and len(p) == 2 and all(type(n) is int for n in p) for p in probes)
             and len(probes) == len({tuple(p) for p in probes})
@@ -314,6 +364,38 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
         require(final[2][key] == unfinished[key], "Restored cargo was replaced or paid again: " + key)
 
 
+def verify_intake_owners(food: dict, city: dict, report: dict) -> None:
+    """Check actual decoded original owners, not a receipt in the probe alone."""
+    mode = commodity_mode(report)
+    business = [b for b in city["businesses"] if b.get("facility") == report["store"]]
+    require(len(business) == 1 and report["receiver"] in business[0]["employees"],
+            "Original destination employee was replaced in the actual primary")
+    last = report["deliveries"][-1]
+    require(last.get("commodity") in MODES[mode], "Original receipt commodity differs from the declared fixture")
+    good = GOODS[last["commodity"]]
+    expected = {"sequence": last["sequence"], "source": last["source"], "destination": last["destination"],
+                "commodity": last["commodity"], "quantity": last["quantity"], "payment": last["invoice"],
+                "position": last["position"]}
+    if mode == "food":
+        receipt = {"shipmentSequence": last["sequence"], "source": last["source"], "destination": last["destination"],
+                   "good": good, "quantity": last["quantity"], "payment": last["invoice"]}
+        require(same_json(business[0].get("lastFoodIntake"), receipt), "Original receiver primary lacks the exact food receipt")
+        acknowledged = food.get("citySupplyAcknowledgements", {}).get(report["store"])
+    else:
+        supplier = {"version": 1, "owner": "FOOD_ECONOMY", "source": last["source"]}
+        receipt = {"version": 1, "sequence": last["sequence"], "supplier": supplier, "destination": last["destination"],
+                   "good": good, "commodity": last["commodity"], "quantity": last["quantity"], "payment": last["invoice"]}
+        require(same_json(business[0].get("finiteGoodsIntakes", {}).get(good), receipt),
+                "Original receiver primary lacks the exact typed finite-goods receipt")
+        matching = [r for b in city["businesses"] for r in b.get("finiteGoodsIntakes", {}).values()
+                    if same_json(r.get("supplier"), supplier)]
+        require(all(type(r.get("sequence")) is int and 0 < r["sequence"] <= last["sequence"] for r in matching)
+                and sum(r["sequence"] == last["sequence"] for r in matching) == 1,
+                "The source-wide original finite-goods watermark is conflicting or duplicated")
+        acknowledged = food.get("cityGoodsAcknowledgements", {}).get(last["source"])
+    require(same_json(acknowledged, expected), "Original source primary lacks the complete exact supplier acknowledgement")
+
+
 def verify_native_checkpoint(directory: Path, report: dict, final: bool) -> None:
     phase = report["phase"];stopped = read(directory / f"regional-food-{phase}-stopped.json")
     require(stopped.get("status") == "passed" and stopped.get("source") == report["source"]
@@ -333,13 +415,7 @@ def verify_native_checkpoint(directory: Path, report: dict, final: bool) -> None
     society = tag(read_nbt(directory / "checkpoints" / phase / "data/hunter_society.dat", 128*1024*1024), "data", 10)
     services = tag(society, "huntersgates_society_services", 10)
     city = parse_json(tag(services, "citylife", 7).decode("utf-8"))
-    business = [b for b in city["businesses"] if b.get("facility") == report["store"]]
-    require(len(business) == 1 and report["receiver"] in business[0]["employees"], "Original destination employee was replaced in the actual primary")
-    last = report["deliveries"][-1];receipt = business[0].get("lastFoodIntake", {})
-    require(receipt.get("shipmentSequence") == last["sequence"] and receipt.get("quantity") == last["quantity"]
-            and receipt.get("payment") == last["invoice"] and receipt.get("source") == last["source"], "Original receiver primary lacks the exact paid receipt")
-    acknowledged = food.get("citySupplyAcknowledgements", {}).get(report["store"], {})
-    require(acknowledged.get("sequence") == last["sequence"] and acknowledged.get("payment") == last["invoice"], "Original Food primary lacks the exact supplier acknowledgement")
+    verify_intake_owners(food, city, report)
     trips = [t.value for t in tag(tag(services, "transport", 10), "trips", 9)]
     original_cargo = {freight(j, report["origin"], report["destination_parking"])[0] for j in report["deliveries"]}
     require(not any(tag(t, "cargo", 8) in original_cargo for t in trips), "An acknowledged ticket was not safely retired from the original Society primary")
@@ -362,8 +438,9 @@ def verify_native_checkpoint(directory: Path, report: dict, final: bool) -> None
 
 def verify(directory: Path, expected_source: str, complete: bool = True) -> dict:
     require(directory.is_dir() and not directory.is_symlink(), "Missing original regional fixture directory")
-    tree = verify_inputs(directory, expected_source)
     fresh = read(directory / "regional-food-fresh.json")
+    mode = commodity_mode(fresh)
+    tree = verify_inputs(directory, expected_source, mode)
     reopen = read(directory / "regional-food-reopen.json") if complete else None
     verify_reports(fresh, reopen, expected_source)
     verify_native_checkpoint(directory, fresh, False)
@@ -372,8 +449,10 @@ def verify(directory: Path, expected_source: str, complete: bool = True) -> dict
         require(reopen["startup_owner_sha256"] == prior["owners_sha256"], "Cold startup did not verify every exact original owner before native load")
         verify_native_checkpoint(directory, reopen, True)
     return {"schema": 1, "status": "passed", "source": expected_source, "source_tree": tree,
+            "commodity_mode": mode, "intake_contract": "food" if mode == "food" else "finite_goods_v1",
             "completed_native_deliveries": 3 if complete else 2, "separate_process_reopen": complete,
             "normal_food_premises": 19, "maximum_chunks": 144,
+            "renewable_input_harvest_qualified": False, "abrupt_crash_livestock_consumption_qualified": False,
             "employee_scope": "declared original CityLife employee; generated city population is not qualified"}
 
 

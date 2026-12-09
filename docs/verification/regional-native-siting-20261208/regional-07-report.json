@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "phase": "fresh",
+  "source": "cf2b5357e1be9dfb4fdf5b03dd0d458024346433",
+  "run_id": "109abb61-5da8-4190-b5aa-8cb4e25111b4",
+  "session": "f2c8cf2d-ba44-4473-9658-80ee19e7a081",
+  "process_id": 152,
+  "started_utc": "2026-12-09T03:40:05.591336677Z",
+  "checks": [
+    "cold_observation_requested_no_chunks_or_tickets"
+  ],
+  "stage": 0,
+  "chunks": [],
+  "maximum_chunks": 144,
+  "maximum_parking_observations": 64,
+  "parking_observations": 0,
+  "infrastructure": null,
+  "origin": null,
+  "destination_parking": null,
+  "store": null,
+  "owner": null,
+  "observer": null,
+  "receiver": null,
+  "observations": {
+    "metadata_scene_selection": {
+      "maximum_candidate_cases": 64,
+      "additional_query_accounting": "one shared1024 budget for read-only cached-site lookups and later original lotAt queries; no separate per-city budget",
+      "maximum_additional_metadata_queries": 1024,
+      "seed": 9,
+      "additional_metadata_queries": 25,
+      "lot_search_radius": 512,
+      "cached_site_reads": 25,
+      "nearest_city_radius": 4096,
+      "parking_chunks": [],
+      "cached_site_cell_bounds": [
+        0,
+        -2,
+        4,
+        2
+      ],
+      "failure": "java.lang.IllegalStateException: Bounded native metadata has no source parking and receiving parking/storefront",
+      "storefront_search_anchor": [
+        4496,
+        71,
+        -2608
+      ],
+      "selected_cached_site_rank": 1,
+      "maximum_parking_lots": 16,
+      "nearest_city_budget_ms": 120000,
+      "cached_site_selection_policy": "zero-based rank1 among already accepted centers within the unchanged discovery circle, ordered by squared anchor distance then centerX and centerZ",
+      "native_city_center": [
+        4496,
+        71,
+        -2608
+      ],
+      "storefront_query_count": 1,
+      "maximum_storefront_lots": 16,
+      "original_lot_metadata_queries": 0,
+      "scope": "original metadata ranking only; physical approval remains mandatory; no terrain edits",
+      "original_site_cell_size": 2048,
+      "cached_site_verdict_reads": [
+        {
+          "cell": [
+            0,
+            -2
+          ],
+          "query_block": [
+            0,
+            -4096
+          ],
+          "known": true,
+          "refusals": "",
+          "accepted": true,
+          "site": {
+            "near": 0.9183673469387755,
+            "center": [
+              1232,
+              69,
+              -3728
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.02040816326530612,
+            "level": 68
+          },
+          "anchor_distance_squared": 22100480,
+          "inside_discovery_radius": false
+        },
+        {
+          "cell": [
+            0,
+            -1
+          ],
+          "query_block": [
+            0,
+            -2048
+          ],
+          "known": true,
+          "refusals": "(688, -1488) x2 water 47%; ",
+          "accepted": true,
+          "site": {
+            "near": 1.0,
+            "center": [
+              1296,
+              65,
+              -784
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.20408163265306123,
+            "level": 64
+          },
+          "anchor_distance_squared": 8454656,
+          "inside_discovery_radius": true
+        },
+        {
+          "cell": [
+            0,
+            0
+          ],
+          "query_block": [
+            0,
+            0
+          ],
+          "known": true,
+          "refusals": "",
+          "accepted": true,
+          "site": {
+            "near": 0.9387755102040817,
+            "center": [
+              1232,
+              72,
+              1152
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.061224489795918366,
+            "level": 71
+          },
+          "anchor_distance_squared": 9529600,
+          "inside_discovery_radius": true
+        },
+        {
+          "cell": [
+            0,
+            1
+          ],
+          "query_block": [
+            0,
+            2048
+          ],
+          "known": true,
+          "refusals": "",
+          "accepted": true,
+          "site": {
+            "near": 0.7142857142857143,
+            "center": [
+              624,
+              72,
+              3056
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.1836734693877551,
+            "level": 71
+          },
+          "anchor_distance_squared": 21393920,
+          "inside_discovery_radius": false
+        },
+        {
+          "cell": [
+            0,
+            2
+          ],
+          "query_block": [
+            0,
+            4096
+          ],
+          "known": true,
+          "refusals": "(336, 4800) x2 too high (y 80); (848, 5312) x2 water 67%; (1536, 4624) x2 water 71%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            1,
+            -2
+          ],
+          "query_block": [
+            2048,
+            -4096
+          ],
+          "known": true,
+          "refusals": "(2464, -3056) x2 too high (y 101); (2624, -2896) x2 too high (y 92); (2368, -3376) x2 too high (y 91); ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            1,
+            -1
+          ],
+          "query_block": [
+            2048,
+            -2048
+          ],
+          "known": true,
+          "refusals": "(2736, -1296) x2 water 47%; (3440, -448) x2 water 90%; ",
+          "accepted": true,
+          "site": {
+            "near": 1.0,
+            "center": [
+              2656,
+              75,
+              -576
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.02040816326530612,
+            "level": 74
+          },
+          "anchor_distance_squared": 2405376,
+          "inside_discovery_radius": true
+        },
+        {
+          "cell": [
+            1,
+            0
+          ],
+          "query_block": [
+            2048,
+            0
+          ],
+          "known": true,
+          "refusals": "(2624, 768) x2 too high (y 93); (3264, 464) x2 too high (y 97); (3136, 1440) x2 water 33%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "query_block": [
+            2048,
+            2048
+          ],
+          "known": true,
+          "refusals": "(3696, 2672) x2 water 31%; (3232, 3344) x2 too high (y 87); (3520, 2656) x2 water 57%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "query_block": [
+            2048,
+            4096
+          ],
+          "known": true,
+          "refusals": "(2880, 4528) x2 too high (y 105); (3744, 4576) x2 water 33%; (2576, 5504) x2 water 90%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            2,
+            -2
+          ],
+          "query_block": [
+            4096,
+            -4096
+          ],
+          "known": true,
+          "refusals": "(4832, -3264) x2 water 100%; (5024, -3104) x2 water 100%; ",
+          "accepted": true,
+          "site": {
+            "near": 0.9591836734693877,
+            "center": [
+              4496,
+              71,
+              -2608
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.08163265306122448,
+            "level": 70
+          },
+          "anchor_distance_squared": 6961664,
+          "inside_discovery_radius": true
+        },
+        {
+          "cell": [
+            2,
+            -1
+          ],
+          "query_block": [
+            4096,
+            -2048
+          ],
+          "known": true,
+          "refusals": "(5792, -976) x2 water 55%; (4416, -688) x2 water 94%; (4704, -512) x2 water 100%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            2,
+            0
+          ],
+          "query_block": [
+            4096,
+            0
+          ],
+          "known": true,
+          "refusals": "(5488, 752) x2 too high (y 79); (5280, 1488) x2 too high (y 107); (5520, 368) x2 too high (y 86); ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "query_block": [
+            4096,
+            2048
+          ],
+          "known": true,
+          "refusals": "",
+          "accepted": true,
+          "site": {
+            "near": 0.8775510204081632,
+            "center": [
+              5712,
+              77,
+              3712
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.08163265306122448,
+            "level": 76
+          },
+          "anchor_distance_squared": 16390400,
+          "inside_discovery_radius": true
+        },
+        {
+          "cell": [
+            2,
+            2
+          ],
+          "query_block": [
+            4096,
+            4096
+          ],
+          "known": true,
+          "refusals": "(5232, 4800) x2 water 100%; (4512, 5056) x2 water 71%; (4624, 5328) x2 too high (y 103); ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            3,
+            -2
+          ],
+          "query_block": [
+            6144,
+            -4096
+          ],
+          "known": true,
+          "refusals": "",
+          "accepted": true,
+          "site": {
+            "near": 0.8571428571428571,
+            "center": [
+              7600,
+              67,
+              -2464
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.24489795918367346,
+            "level": 66
+          },
+          "anchor_distance_squared": 18349312,
+          "inside_discovery_radius": false
+        },
+        {
+          "cell": [
+            3,
+            -1
+          ],
+          "query_block": [
+            6144,
+            -2048
+          ],
+          "known": true,
+          "refusals": "(7344, -992) x2 water 82%; ",
+          "accepted": true,
+          "site": {
+            "near": 0.9795918367346939,
+            "center": [
+              7104,
+              69,
+              -1136
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.10204081632653061,
+            "level": 68
+          },
+          "anchor_distance_squared": 10338560,
+          "inside_discovery_radius": true
+        },
+        {
+          "cell": [
+            3,
+            0
+          ],
+          "query_block": [
+            6144,
+            0
+          ],
+          "known": true,
+          "refusals": "(6880, 1696) x2 water 96%; (7504, 640) x2 water 100%; (7200, 1376) x2 water 98%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "query_block": [
+            6144,
+            2048
+          ],
+          "known": true,
+          "refusals": "",
+          "accepted": true,
+          "site": {
+            "near": 0.6938775510204082,
+            "center": [
+              7520,
+              72,
+              3248
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.22448979591836735,
+            "level": 71
+          },
+          "anchor_distance_squared": 22273280,
+          "inside_discovery_radius": false
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "query_block": [
+            6144,
+            4096
+          ],
+          "known": true,
+          "refusals": "(7648, 4704) x2 too high (y 79); ",
+          "accepted": true,
+          "site": {
+            "near": 0.8979591836734694,
+            "center": [
+              7648,
+              67,
+              4960
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.16326530612244897,
+            "level": 66
+          },
+          "anchor_distance_squared": 37218304,
+          "inside_discovery_radius": false
+        },
+        {
+          "cell": [
+            4,
+            -2
+          ],
+          "query_block": [
+            8192,
+            -4096
+          ],
+          "known": true,
+          "refusals": "(9648, -2624) x2 water 41%; (9680, -3712) x2 water 100%; (8960, -3664) x2 water 100%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            4,
+            -1
+          ],
+          "query_block": [
+            8192,
+            -2048
+          ],
+          "known": true,
+          "refusals": "(9600, -1136) x2 water 76%; (9616, -416) x2 water 39%; (8944, -464) x2 water 100%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            4,
+            0
+          ],
+          "query_block": [
+            8192,
+            0
+          ],
+          "known": true,
+          "refusals": "(9200, 1392) x2 water 31%; ",
+          "accepted": true,
+          "site": {
+            "near": 0.9591836734693877,
+            "center": [
+              8848,
+              67,
+              720
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.14285714285714285,
+            "level": 66
+          },
+          "anchor_distance_squared": 23099904,
+          "inside_discovery_radius": false
+        },
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "query_block": [
+            8192,
+            2048
+          ],
+          "known": true,
+          "refusals": "(8848, 2480) x2 water 33%; (9552, 2384) x2 water 43%; (9056, 3392) x2 water 98%; ",
+          "accepted": false
+        },
+        {
+          "cell": [
+            4,
+            2
+          ],
+          "query_block": [
+            8192,
+            4096
+          ],
+          "known": true,
+          "refusals": "(8800, 4464) x2 water 31%; (9200, 5328) x2 water 98%; (9520, 5104) x2 water 27%; ",
+          "accepted": false
+        }
+      ],
+      "selected_cached_site": {
+        "near": 0.9591836734693877,
+        "center": [
+          4496,
+          71,
+          -2608
+        ],
+        "radius": 160,
+        "districts": 2,
+        "water": 0.08163265306122448,
+        "level": 70
+      },
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "ranked_cached_accepted_sites": [
+        {
+          "site": {
+            "near": 1.0,
+            "center": [
+              2656,
+              75,
+              -576
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.02040816326530612,
+            "level": 74
+          },
+          "rank": 0,
+          "anchor_distance_squared": 2405376
+        },
+        {
+          "site": {
+            "near": 0.9591836734693877,
+            "center": [
+              4496,
+              71,
+              -2608
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.08163265306122448,
+            "level": 70
+          },
+          "rank": 1,
+          "anchor_distance_squared": 6961664
+        },
+        {
+          "site": {
+            "near": 1.0,
+            "center": [
+              1296,
+              65,
+              -784
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.20408163265306123,
+            "level": 64
+          },
+          "rank": 2,
+          "anchor_distance_squared": 8454656
+        },
+        {
+          "site": {
+            "near": 0.9387755102040817,
+            "center": [
+              1232,
+              72,
+              1152
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.061224489795918366,
+            "level": 71
+          },
+          "rank": 3,
+          "anchor_distance_squared": 9529600
+        },
+        {
+          "site": {
+            "near": 0.9795918367346939,
+            "center": [
+              7104,
+              69,
+              -1136
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.10204081632653061,
+            "level": 68
+          },
+          "rank": 4,
+          "anchor_distance_squared": 10338560
+        },
+        {
+          "site": {
+            "near": 0.8775510204081632,
+            "center": [
+              5712,
+              77,
+              3712
+            ],
+            "radius": 160,
+            "districts": 2,
+            "water": 0.08163265306122448,
+            "level": 76
+          },
+          "rank": 5,
+          "anchor_distance_squared": 16390400
+        }
+      ],
+      "parking_query_count": 1,
+      "storefront_search_policy": "one original query centered on the deterministic medoid of the original parking lots",
+      "storefront_chunks": [
+        [
+          274,
+          -164
+        ],
+        [
+          274,
+          -163
+        ],
+        [
+          273,
+          -164
+        ],
+        [
+          273,
+          -163
+        ]
+      ],
+      "original_nearest_city_center": [
+        2656,
+        75,
+        -576
+      ]
+    }
+  },
+  "full_district_preflight_rejections": [],
+  "declared_pedestrian_steps": [],
+  "original_native_scenes": {},
+  "startup_owner_sha256": {},
+  "deliveries": [],
+  "closure": {},
+  "unfinished_journey": null,
+  "original_regional_custody": [],
+  "failure": "java.lang.IllegalStateException: java.lang.IllegalStateException: Bounded native metadata has no source parking and receiving parking/storefront"
+}

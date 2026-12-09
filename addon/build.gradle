@@ -1626,6 +1626,12 @@ def prepareModernSmokeEnvironment = tasks.register('prepareModernSmokeEnvironmen
             target.parent.toFile().mkdirs()
             target.toFile().bytes = source.bytes
         }
+        // Match the other disposable clients: use Minecraft's actual render
+        // window without FML's optional preview and its union-filesystem race.
+        def earlyDisplayConfig = new File(directory, 'config/fml.toml')
+        earlyDisplayConfig.parentFile.mkdirs()
+        def earlyDisplayLines = earlyDisplayConfig.exists() ? earlyDisplayConfig.readLines('UTF-8').findAll { !it.trim().startsWith('earlyWindowControl') } : []
+        earlyDisplayConfig.setText(earlyDisplayLines.join('\n') + '\nearlyWindowControl = false\n', 'UTF-8')
     }
 }
 tasks.named('runModernClientSmoke').configure { dependsOn prepareModernSmokeEnvironment }

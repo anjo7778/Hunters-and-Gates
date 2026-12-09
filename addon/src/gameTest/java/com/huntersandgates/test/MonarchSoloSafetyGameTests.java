@@ -76,7 +76,12 @@ public final class MonarchSoloSafetyGameTests {
             var visit=saved.state().active(scene.holder()).orElseThrow();
             var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(realm).getInstance(visit.instance()).orElseThrow();
             var guardId=instance.encounter("vanguard").orElseThrow().trackedMobs().iterator().next();
+            // Native GameTest scheduling may revisit a callback that schedules its own verification.
+            // Foreign admission synchronously retires this visit, so perform the real attack once.
+            boolean[] actionStarted={false};
             helper.runAfterDelay(2,()->{
+            if(actionStarted[0])return;
+            actionStarted[0]=true;
             LivingEntity outsider=null;
             try{
             var guard=(LivingEntity)realm.getEntity(guardId);

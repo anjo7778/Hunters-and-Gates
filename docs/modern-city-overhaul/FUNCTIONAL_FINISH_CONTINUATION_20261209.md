@@ -1,4 +1,4 @@
-# Functional Building finish continuation â€” 2026-12-09
+# Functional Building finish continuation — 2026-12-09
 
 Status: baseline recovery in progress; not accepted, not merge ready.
 
@@ -88,3 +88,89 @@ the awake departure required by that component, with no clock edit, disabled
 AI, later relocation or changed bound. Its earlier owner-added observations
 retain Brain/home/pose/day data. Only this exact Java control file is imported
 from that source; its freight/economy changes are outside this integration.
+
+
+## First integrated Windows native run
+
+Exact source `3a98e33b2d3523f2b864edc4b93ae87787eb3b78`, tree
+`082e276380894d3153186eee48dbc7c9aa0ca34e`: production/test compilation and
+all 1,067 JVM tests passed, and 300 native holders linked. The source-bound
+38-case native selection finished normally: 32 passed, 6 failed, no skipped
+or missing cases. All 11,462 captured source, class, resource and dependency
+inputs were identical before/after. Native PID34632 exited6 after791.797s;
+peak working set3,353,407,488 bytes and private commit3,378,724,864 bytes.
+No interrupted run or selected pass is whole-workstream acceptance.
+
+All 25 retained functional/residence/arrival/policy cases passed. The actual
+HOUSE engineer consumed82 pickups and placed all391 paid steps, commissioning
+the original house with escrow0 in17,262 ticks within the unchanged23,999-tick
+build bound. Later occupancy failed after107 ticks because64 rejected native
+mount attempts exhausted an observation list. HOUSE as a whole remains failed.
+SHOP stalled at cursor39 with two carried concrete, genuine supported body,
+no active path and its original money/material guards intact. One lectern
+negative control missed actual path completion: retained path became done at
+tick80 while Brain installed another active path before the late test poll.
+Three newly imported positive sleep controls used non-household beds while
+WORKING, contrary to PR326's stricter household admission; the original
+household authorization/cleanup controls still pass.
+
+## Further owner dependencies identified before integration
+
+- `35c9b07667b0ed69808ae6eb79730e90a90cfefa`: retain at most64 joined
+  successful mount receipts and four recent denial diagnostics, without
+  treating repeated rejected pickup attempts as seat authority. Add the
+  original collision-checked slow final civilian taxi approach and require
+  actual entrance attendance before arrival. The native movement, fares,
+  identities and successful-mount bounds remain intact.
+- `4132266be9d847a63595f8e6eba2f2b29a8eff6f`: reject physically blocked
+  remaining cardinal door transitions before retaining a worker route;
+  preserve existing diagonal/height-change and occupied-contact guards.
+- `1a07222a311a91ac464fb34dbd4b42c8f6857d78`, followed by
+  `b0eefb8993b4afc7a6cc48ae9ddcfa445cd88353`: observe actual completed
+  WORK/OBSTRUCTED paths at the original native post-navigation/pre-Brain
+  boundary, still calling original Brain normally; retain AIRBORNE's original
+  later support-removal phase. No path cursor, relocation, AI suppression or
+  deadline is synthesized.
+
+These named changes are owner-authored follow-ups to the same workstream.
+They are integrated selectively with provenance, followed by fresh native
+testing. No historical pass qualifies the new combination. Alternate-branch
+iron-bar changes using a different movement architecture are not imported.
+
+The positive imported worksite sleep controls must use the actual assigned
+household bed, HOME routine and physically ready residence. This reconciles
+their scoped worksite admission with the existing stricter residence owner,
+instead of permitting a WORKING civilian to claim an arbitrary bed. Preserve
+the uncommissioned-worker denial, unmanaged-villager control, exact original
+POI, native sleep entry, original ledger and stock, ordinary AI and fixed100
+ticks. Count actual successful sleep entries separately from denied attempts.
+
+## Additional verified CI observations
+
+Current-head PR merge `d5630a35b4e0a150a39336e878f8a198261b34d5`
+is tree-identical to6f731ee3 (authenticated comparison: no changed files).
+Its verified native cohorts fail6/1169 build,4/1210 cities and6/1285 modern;
+HOUSE fails in all six current push/PR cohorts. Original ZIPs and SHA-256
+summaries are retained under the isolated J: evidence directory.
+
+Verified journey artifact16343980357 is17,980,748 bytes, SHA-256
+`2a20451cf7d9f615569c58e5b1aacbf485853c71e38e4af1fe9e60d73b4edb0e`.
+It retains1,263 checks and55 captures. It failed its75-minute total bound
+647ms into the private-plane landing step; this does not establish a landing
+deadlock. Its seven passenger itineraries, including actual charter arrival,
+remain incomplete overall without the final private-aircraft/reload proof.
+
+Cold proof48398717547 attempt2 failed before native execution: the original
+guard requires attempt1 and a separately reviewed source publication for a
+rerun. Artifact16347392440 (440,595 bytes, SHA-256
+`75956a5b75bbdb41cc165c046e360a0ac2ec0df1a090aab16ed5434785528dce`)
+contains only audit/source/preflight material, no native result. Its memory
+headroom was15,399,297,024 bytes and it had no Java processes or OOM events.
+The separate340,683,984-byte attempt1 archive remains uninspected here.
+
+The first local native preparation failed because the provider generator
+atomically replaces its owned output and cannot replace a Windows junction.
+The layout was corrected to an ordinary small generated directory; bulk
+builds/worlds/evidence remain onJ:. It is not a gameplay failure.
+Reader controls: functional12/12, residence18/18 after only portable synthetic
+fixture paths, construction13/13; strict reader implementations are unchanged.

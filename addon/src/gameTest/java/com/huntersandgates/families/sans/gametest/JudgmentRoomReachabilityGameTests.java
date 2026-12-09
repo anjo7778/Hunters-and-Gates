@@ -137,7 +137,7 @@ public final class JudgmentRoomReachabilityGameTests {
             // native casts, guards, hostile wounds and real guardian defeats.
             var originalOpponents=session().enemies().values();
             stageOpponents(originalOpponents);
-            if(room()==1||room()==2||room()==3||room()==5||room()==6)completeRoomChunkDependencies();
+            if(room()==1||room()==2||room()==3||room()==4||room()==5||room()==6)completeRoomChunkDependencies();
             f.acknowledgeNativeTeleports();
             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
@@ -259,7 +259,7 @@ public final class JudgmentRoomReachabilityGameTests {
         boolean stateSystem(){return NativeHunterAccess.isSystemPlayer(f.player);}
         void stageOpponents(Collection<? extends Mob> mobs){for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}}
         void completeRoomChunkDependencies(){
-            // The accelerated Arsenal, Endurance, Space, Colossus and Blasters fixtures use
+            // The Arsenal, Endurance, Space, Soul, Colossus and Blasters fixtures use
             // the whole room during melee, waves, seals, blinks and warning escapes.
             // Complete their native radius-two FULL prerequisites before timed
             // callbacks; actual entity-ticking readiness is still required. The
@@ -276,7 +276,7 @@ public final class JudgmentRoomReachabilityGameTests {
                     net.minecraft.world.level.ChunkPos.getZ(key),net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
             roomDependencyChunks=required.size();
             LOGGER.info("{} completed {} native FULL dependencies for the authored room footprint",
-                    room()==1?"JUDGMENT_ARSENAL_NATIVE":room()==2?"JUDGMENT_ENDURANCE_NATIVE":room()==3?"JUDGMENT_SPACE_NATIVE":room()==6?"JUDGMENT_BLASTERS_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
+                    room()==1?"JUDGMENT_ARSENAL_NATIVE":room()==2?"JUDGMENT_ENDURANCE_NATIVE":room()==3?"JUDGMENT_SPACE_NATIVE":room()==4?"JUDGMENT_SOUL_NATIVE":room()==6?"JUDGMENT_BLASTERS_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
         }
         void observeEndurance(JudgmentSessionTestAccess s,boolean ownerTicking,Boolean anyZeroTickMob){
             long now=f.player.level().getGameTime();

@@ -412,6 +412,8 @@ public final class NativeSocietyMonarchSoloGameTests {
                         +" nativeReady="+tag.getLong(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY)
                         +" local="+actor.level().getGameTime()+" world="+server.overworld().getGameTime()+" power="+state.globalReadyAt()+":"+state.readyAt()
                         +" active="+com.huntersandgates.platform.PowerRuntime.activeCount(actor)+":"+com.huntersandgates.platform.PowerOperations.activeCount(actor)
+                        +" formations="+((net.minecraft.server.level.ServerLevel)actor.level()).getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,
+                            actor.getBoundingBox().inflate(8),f->f.ownedBy(actor)).stream().map(f->f.sourceAbility()+":"+f.nodeCount()).limit(8).toList()
                         +" last="+tag.getString(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_LAST_SKILL)+" target="+target+" plan="+plan;
             }catch(ReflectiveOperationException error){throw new AssertionError("Cannot observe the existing native cast gates",error);}
         }

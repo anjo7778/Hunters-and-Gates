@@ -197,6 +197,15 @@ public final class MonarchAuthorityTrials {
         var goal=MonarchAuthorityProof.next(attempt).orElse(null);
         return goal!=null&&(goal.incoming()||goal.kinds().contains(Kind.GUARD)||goal.kinds().contains(Kind.INTERCEPT));
     }
+    /** Select the candidate's exact paid guard before an older optional
+     * formation consumes the shared reaction. This grants no new allowance. */
+    public static boolean prefersPaidPersonalGuard(LivingEntity actor,com.huntersandgates.platform.PowerEngine.StepLease lease){
+        if(!awaitingPersonalDefense(actor)||lease==null||!MonarchTechniques.JUDGMENT_MANIFESTATION.equals(lease.abilityId()))return false;
+        var session=SESSIONS.get(actor);var receipt=NativeCastCommits.paidReceipt(actor,lease).orElse(null);
+        return receipt!=null&&receipt.holder().equals(session.holder)&&receipt.actorId().equals(actor.getUUID())
+                &&receipt.level()==session.level&&receipt.castSession().equals(session.castSession)
+                &&receipt.tick()>session.localStart&&receipt.paidAmount()>0&&!receipt.borrowed();
+    }
     static String entryBlocker(LivingEntity actor,Stage stage) {
         if(stage!=Stage.PARTIAL&&stage!=Stage.COMPLETE)return "Choose partial or complete.";
         var admitted=admission(actor,stage);if(admitted==null)return denied(actor);

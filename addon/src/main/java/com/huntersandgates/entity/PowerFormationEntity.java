@@ -815,6 +815,10 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         if(!(direct instanceof Projectile)&&!(direct==attacker&&attacker.distanceToSqr(actor)<=16))return;
         var candidates=new ArrayList<PowerFormationEntity>();if(defenders!=null){defenders.removeIf(Entity::isRemoved);candidates.addAll(defenders);}
         candidates.addAll(actor.level().getEntitiesOfClass(PowerFormationEntity.class,actor.getBoundingBox().inflate(8),f->f.isAutonomous()&&!f.isRemoved()&&!candidates.contains(f)).stream().limit(8).toList());
+        if(actor instanceof net.solocraft.entity.HunterEntity&&actor.getHealth()>actor.getMaxHealth()*.25f
+                &&event.getAmount()<actor.getHealth()+actor.getAbsorptionAmount())
+            candidates.sort(java.util.Comparator.comparingInt(formation->formation.ownedBy(actor)
+                    &&com.huntersandgates.monarch.MonarchAuthorityTrials.prefersPaidPersonalGuard(actor,formation.lease)?0:1));
         for(var formation:candidates){
             var owner=formation.ownerId==null?null:((ServerLevel)actor.level()).getEntity(formation.ownerId);
             if(!(owner instanceof LivingEntity source)||!formation.protects(source,actor))continue;

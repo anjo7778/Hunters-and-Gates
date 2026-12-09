@@ -761,7 +761,7 @@ public final class NativeSocietyPowerBridge {
     public static void offerVoidTrialPursuit(HunterEntity hunter) {
         if (!com.huntersandgates.monarch.MonarchAuthorityTrials.observing(hunter)
                 || !eligible(hunter) || hunter.isPassenger()
-                || hunter.getHealth()<hunter.getMaxHealth()*.65
+                || hunter.getHealth()<=hunter.getMaxHealth()*(com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)?.5:.65)
                 || PowerCombat.kineticEnergy(hunter)>=1
                 || !nativeIntentAllowsAdvance(hunter)) return;
         var ability=PowerCatalog.get().abilities().get(

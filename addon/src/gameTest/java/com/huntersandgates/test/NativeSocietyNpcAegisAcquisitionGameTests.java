@@ -258,6 +258,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         ItemStack usedBearer,prerequisiteFrame;
         int custodyDiagnosticSnapshots,custodyLoggedMilestone=-1,custodyScopedPortalCount=-1;
         int entrantNativeJumpInputs;
+        int entrantNativeMotionSamples;
+        long lastEntrantNativeMotionTick=Long.MIN_VALUE;
         long custodyDiagnosticStarted=-1,custodyObservedTick=-1,custodyPortalQueryTick=-1,custodyNavigationObservedTick=-1;
         String custodyWait="not_observed",custodyLoggedWait="",custodyNavigationWait="not_observed";
         ItemEntity custodyObservedDrop;
@@ -2396,6 +2398,26 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 companionsResumed=true;
             }finally{if(!companionsResumed)for(var body:companions)body.setNoAi(true);}
         }
+        void advanceOriginalEntrantMotion(long now){
+            if(lastEntrantNativeMotionTick==now)return;
+            lastEntrantNativeMotionTick=now;
+            var player=hunter.player;var before=player.position();
+            helper.assertTrue(!player.noPhysics&&!player.isNoGravity()&&!player.getAbilities().flying&&!player.isPassenger(),
+                "The assisting survival entrant retains native gravity, collision and unmounted movement");
+            // ServerPlayer.tick restores its pre-tick position; there is no
+            // LocalPlayer on this embedded GameTest transport. Execute one
+            // actual native travel step, then the same native fall accounting
+            // normally owned by its received movement packet. Never supply a
+            // position, velocity, fall distance, ground flag or damage value.
+            player.travel(Vec3.ZERO);
+            player.doCheckFallDamage(player.getY()-before.y,player.onGround());
+            helper.assertTrue(player.position().distanceToSqr(before)<=16.000001
+                    &&clearEntrantVolume(player.getBoundingBox(),custodyObservedDrop),
+                "Native assisting motion remains bounded in ready collision-free lair space outside the original core");
+            if(++entrantNativeMotionSamples<=8)LogUtils.getLogger().info(
+                "HG_NPC_ENTRANT_NATIVE_MOTION sample={} game_time={} before={} after={} native_velocity={} native_ground={} native_fall={}",
+                entrantNativeMotionSamples,now,before,player.position(),player.getDeltaMovement(),player.onGround(),player.fallDistance);
+        }
         @Override boolean afterDrops(long now)throws Exception{
             helper.assertTrue(altarGroundTransition==null&&altarFallRecovery==null&&!groundRecoveryRequired,
                 "The original boss custody starts without an unfinished ground navigation transition");
@@ -2403,6 +2425,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(now-stageTick>=4000)custodySnapshot(now,true);
             helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
             if(afterPhase==0){
+                if(entrantNativeJumpInputs>0&&custodyObservedDrop!=null)advanceOriginalEntrantMotion(now);
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
                 var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)
                     ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();

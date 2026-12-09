@@ -22,6 +22,11 @@ import net.minecraft.world.level.block.state.properties.Property;
  * additionally replaces its exact native furnace empty, never its contents. */
 public final class CityReconstruction {
     private CityReconstruction() {}
+    // Native explosions include empty ray positions. Retain a finite pre-damage
+    // observation budget independently of the unchanged 128-cell job codec and
+    // 256-job Society bound. No later scan invents a lost original block state.
+    public static final int MAX_OBSERVATION_POSITIONS=65_536;
+    private static final int BLOCKS_PER_JOB=128;
     public static void observe(ServerLevel level,List<BlockPos> threatened){
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
         if(state==null||plan==null)return;
@@ -39,9 +44,10 @@ public final class CityReconstruction {
                 if(!existing.paidAhead.contains(index))claims.add(existing.blocks.get(index).position());
             }
         }
-        Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();int inspected=0;
+        Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();int inspected=0,reservedJobs=0;
+        int jobSlots=256-state.repairs.size();
         for(BlockPos pos:threatened){
-            if(++inspected>512)break;if(!level.hasChunkAt(pos))continue;
+            if(++inspected>MAX_OBSERVATION_POSITIONS)break;if(!level.hasChunkAt(pos))continue;
             var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);if(facility==null)continue;
             // Finite public ore is stock, never a repairable construction asset.
             if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null)continue;
@@ -54,16 +60,24 @@ public final class CityReconstruction {
             // Do not turn an unrelated replacement into a template repair order.
             if(structural!=null&&!previous.is(structural))continue;
             Position position=new Position(pos.getX(),pos.getY(),pos.getZ());
-            if(outstanding.getOrDefault(facility.id(),java.util.Set.of()).contains(position))continue;
-            var blocks=groups.computeIfAbsent(facility.id(),ignored->new ArrayList<>());if(blocks.size()>=128)continue;
-            if(blocks.stream().anyMatch(b->b.position().equals(position)))continue;
+            var claims=outstanding.computeIfAbsent(facility.id(),ignored->new java.util.HashSet<>());
+            if(claims.contains(position))continue;
+            var blocks=groups.get(facility.id());
+            boolean newJob=blocks==null||blocks.size()%BLOCKS_PER_JOB==0;
+            if(newJob&&reservedJobs>=jobSlots)continue;
+            if(blocks==null){blocks=new ArrayList<>();groups.put(facility.id(),blocks);}
+            if(newJob)reservedJobs++;
+            claims.add(position);
             Map<String,String> properties=new java.util.TreeMap<>();previous.getValues().forEach((key,value)->properties.put(key.getName(),propertyValue(key,value)));
             blocks.add(new RepairBlock(position,BuiltInRegistries.BLOCK.getKey(previous.getBlock()).toString(),properties));
         }
         long cycle=CityLifeService.cycle(level.getServer());
         for(var entry:groups.entrySet()){
-            if(state.repairs.size()>=256)break;
-            var job=new RepairJob(UUID.randomUUID(),entry.getKey(),entry.getValue(),cycle);state.repairs.put(job.id,job);state.changed();
+            var blocks=entry.getValue();
+            for(int start=0;start<blocks.size()&&state.repairs.size()<256;start+=BLOCKS_PER_JOB){
+                var job=new RepairJob(UUID.randomUUID(),entry.getKey(),blocks.subList(start,Math.min(start+BLOCKS_PER_JOB,blocks.size())),cycle);
+                state.repairs.put(job.id,job);state.changed();
+            }
         }
         if(!groups.isEmpty())SocietyServices.changed(level.getServer());
     }

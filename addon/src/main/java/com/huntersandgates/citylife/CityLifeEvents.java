@@ -105,7 +105,7 @@ public final class CityLifeEvents {
             return property!=null&&(property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC||property.renter()!=null);
         });
         CityReconstruction.observe(level,DestructionCityBridge.legacyObservationCandidates(
-                level,event.getAffectedBlocks(),pos->DestructionService.excludesLegacyRepair(level,pos)));
+                level,event.getAffectedBlocks(),pos->DestructionService.excludesLegacyRepair(level,pos),CityReconstruction.MAX_OBSERVATION_POSITIONS));
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void interact(PlayerInteractEvent.RightClickBlock event){

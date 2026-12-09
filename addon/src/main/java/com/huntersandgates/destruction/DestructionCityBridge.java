@@ -182,8 +182,17 @@ public final class DestructionCityBridge {
      */
     public static List<BlockPos> legacyObservationCandidates(ServerLevel level, List<BlockPos> threatened,
                                                              Predicate<BlockPos> journalOwns) {
+        return legacyObservationCandidates(level,threatened,journalOwns,512);
+    }
+
+    /** Explicit bounded observation capacity for the original city repair owner.
+     * The historical three-argument caller retains its 512-position contract.
+     * Journal claims and the actual native explosion list remain untouched. */
+    public static List<BlockPos> legacyObservationCandidates(ServerLevel level,List<BlockPos> threatened,
+                                                             Predicate<BlockPos> journalOwns,int limit){
+        if(limit<0||limit>65_536)throw new IllegalArgumentException("Invalid bounded repair observation capacity");
         if (threatened == null || journalOwns == null) return List.of();
-        return threatened.stream().limit(512).filter(pos -> loaded(level,pos))
+        return threatened.stream().limit(limit).filter(pos -> loaded(level,pos))
                 .filter(pos -> !journalOwns.test(pos)).map(BlockPos::immutable).toList();
     }
 

@@ -97,6 +97,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$EVIDENCE_ROOT"
+          evidence="addon/build/${{ matrix.world }}/native-airplane-failure.json"
+          if test -f "$evidence" && test ! -L "$evidence" && test "$(wc -c < "$evidence")" -le 65536; then
+            cp "$evidence" "$EVIDENCE_ROOT/native-airplane-failure.json"
+          fi
           python -B tools/verify_full_native_inventory.py verify \
             --source "$EXACT_SOURCE" --profile '${{ matrix.profile }}' \
             --workflow-run "$NATIVE_WORKFLOW_RUN" --output "$EVIDENCE_ROOT/gate" \

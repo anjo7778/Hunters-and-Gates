@@ -8,6 +8,89 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Hosted results at `e22bd1f8` — final acceptance remains pending
+
+Published source `e22bd1f831d613474b2db020f5e36981478c37ea` has tree
+`0b261eae4a62a6d6ef57f21b2a5f7e259322518e`. Its PR merge
+`d6e2b76601bdd96272564628bc906d615c4c7702` has the identical complete tree.
+Original downloaded archives were authenticated against GitHub size/digest metadata;
+source inventories, native result multiplicities and the existing strict readers
+were independently checked. Results qualify their stated profiles, not later edits.
+
+| Original check | Verified outcome |
+| --- | --- |
+| [Complete Society-present native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48405399153/job/148666139974) | Passed all 1,291 cases: 1,139 direct and 152 generated, 294 holders, exact name multiplicities, no missing, extra, failed, errored or skipped cases. Both original preparation/native processes exited zero. Original ZIP SHA-256 `b6b15c436c45718259affc25e05aa42f8605034e8af57d3ccbc91aabafbcb742`. |
+| [Complete Society-absent native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48405399153/job/148666140697) | Failed one of exactly 702 cases: the native airplane reached its destination while airborne but did not satisfy the original strict return predicate by tick 6,900. Neither process timed out; original native exit is one. ZIP SHA-256 `8dc17a564c8674e067f0951b90034a7da4f0395e461f6c7264b791e47e0efd95`. |
+| [Exact-head full rendered client](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48405387396/job/148666101500) and [identical-tree PR client](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48405399183/job/148666141993) | Both original strict reader replays passed: 5,649 checks and 653 decoded original PNGs each. Native Soul Warden selection, ordinary preparation, return, real hostile Hall entry, retired summon refusal and saved/rejoined Eye evidence pass. Exact-head ZIP SHA-256 `b1742e2122d7f14a4009ca2ecf6a753c7d6fb6252b326a68249071410214c130`; PR ZIP `d7c2b8348787f774e5cfee8e42d1d59b53f2fbd0a99dae201a32e2b85b587d20`. |
+| [Ordinary municipal process restart](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48405399295/job/148666139546) | Passed three original JVMs, saved ticks 349 → 1,722 → 1,942, 24 stone, two charcoal, four finite clean-water settlements, one original cargo delivery and 45 wages. Exact 3,057 source files, 11 pins and canonical launch were verified. This authored no-city/no-transport profile is not generated-city or crash-recovery acceptance. ZIP SHA-256 `d8d1c5c2b1507a97d5f77bd1e2780b520aea82a0d92925c8330af71832c7e77f`. |
+| [Powers push component](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48405387396/job/148666100767) | Passed 1,186 present native cases, 614 absent native cases and 1,069 unit cases across 257 suites. Family readers cover 74 families and refuse the retired Colossus identity. Actual executable bytes were checked by the hosted reader; copies of all compiled bytes are not in the archive for independent local rehashing. |
+| [Powers PR component](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48405399183/job/148666140874) | Exactly 1,186 native cases, with one failed prefix-54 development fixture preparation. All 95 chunks were ready at terminal observation, but the original receipt omits the day phase and earlier readiness operands. Gameplay and body publication had not begun. The later God acquisition run was skipped; its missing-run reader failure is not a demonstrated God gameplay failure. All 1,069 unit cases and family coverage pass. |
+| [City native prerequisite](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48405387396/job/148666101873) | Exactly 1,227 cases with two failures: disabled-player PvP cast accounting and NPC Treasury Rain confirmed damage. The latter recorded zero Treasury hits despite lower target health. Rendered city creation/rejoin was skipped. The separate full-profile pass does not replace this failed prerequisite. |
+
+The exact-head and PR generated municipal journeys both failed their unchanged
+240,000 ms first-extraction step. No extraction, cargo, furnace burn, clean-water
+refill or paid service witness was produced. Original ZIP SHA-256 values are
+`d54730f299250f9d3757a67661250f6be641bba15948e13d261ccb4eab9defb5`
+and `737f0a2818379bbd476341e6ec5a09d29a62672c904895f2b3dfd3c0d2a84ea5`.
+Both originals retain actual employees aboard their original authorized taxis.
+The push history has 639 advancing game ticks without a single vehicle tick;
+the PR history has only 120 vehicle ticks across 636 game ticks, with two cold
+plateaus before an ordinary final red-light stop. The PR observer was already
+five to six blocks away in the same chunk during those plateaus. Distance alone
+is therefore not an established cause of failed native chunk promotion.
+
+The next observer continuation removes the nearby-but-cold shortcut, considers
+only strictly closer safe standing points inside the existing search, and waits
+for the actual client's native teleport acknowledgement. It changes only the
+real observer's position. It retains the six-argument native teleport, original
+chunk request budget, all physical owners and the existing step deadlines.
+Bounded read-only snapshots now expose the actual observer tracking/acknowledgement
+state and the 25 native FULL-neighbor dependencies needed for entity promotion.
+No ticket, future join, synthetic tick or worker/vehicle relocation is added.
+On-foot evidence now requires the original UUID, an advancing native body tick,
+no passenger/vehicle and one continuous segment; absence, riding or cold bodies
+break unfinished continuity rather than earning walking distance.
+
+The disabled/enabled PvP fixture now declares its original two actors inside an
+opaque scene contained in its existing arena and asserts the actual aimed target
+before casting. Its 65-tick login wait, native casts, payment/cooldown predicates
+and 130-tick bound remain. This closes a demonstrated open-cone fixture hazard;
+the old failed receipt cannot prove that a third target caused its failure.
+Treasury diagnostics retain up to 20 passive native samples and 16 immutable
+damage-post observations within the original 85-tick window and 64 KiB failure
+record. The original damage predicate remains authoritative. Missing prefix-54
+readiness operands are recorded without changing the 30-second preparation guard,
+native day schedule, separate batch or 600-tick gameplay budget.
+
+The merged integration PR 218 retains the same native AIR fixture and strict
+platform-arrival implementation as `e22bd1f8`; no missing arrival correction was
+available to reconcile. Bounded AIR observations now retain deployment/milestone
+times, up to 32 samples of at most two original depot vehicles, native stop/door
+state and the adjacent original path segments. The failure record remains at
+most 64 KiB. Native arrival, timetable, route geometry and the 6,900/7,000-tick
+limits are unchanged. Review found that the proposed extra head-position getter
+could update the pinned native path cache and consume its RNG. That duplicate
+read was removed; the existing gameplay read still occurs once. The first
+three-case diagnostic passed but is retained as superseded evidence and does not
+qualify the corrected diagnostic source.
+The corrected fresh attempt compiled and linked all 294 present-profile holders,
+then its native process exited 137 after approximately 54 seconds without a final
+XML report. It did not exceed the outer deadline. All 3,524 native source inputs,
+5,107 compiled inputs and six launch files remained unchanged. This is an
+unqualified failed attempt; the available host observation does not establish
+which process issued the termination or its cause. Hosted final-source native
+qualification remains required, with the existing resource policy and limits.
+
+The focused four-case continuation passed the original enabled/disabled player
+casts and complete player/NPC Treasury matrices, with stable native inputs,
+compiled bytes, all 15 pins and six launch files. Its XML SHA-256 is
+`010604ff9c78abedac199f65129fe755ef526b485cc409e26a8d450108a41f0a`.
+The municipal client continuation compiled successfully and all 89 affected
+commissioning/complete-journey reader controls passed on frozen inputs. These are
+local continuation checks, not final committed-source generated-city acceptance.
+PR 327 remains draft; complete final-source native, rendered, restart and original
+municipal journey qualification is still required.
+
 ## Published continuation and summon retirement
 
 The two prepared municipal commits were published after direct user approval.

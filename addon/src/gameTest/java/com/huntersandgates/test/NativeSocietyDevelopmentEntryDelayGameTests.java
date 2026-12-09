@@ -86,6 +86,11 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         final List<Map<String,Object>> early=new ArrayList<>();
         final ArrayDeque<Map<String,Object>> tail=new ArrayDeque<>();
         final long setupStarted=System.nanoTime();
+        // Passive preparation operands only. The original readiness predicate,
+        // 30-second wall guard, native clocks and 600-tick gameplay stay unchanged.
+        long readinessStartedNanos=-1,readinessInitialGame=-1,readinessInitialDay=-1;
+        long readinessChecks,readinessGame=-1,readinessDay=-1,firstReadyGame=-1;
+        boolean readinessChunks,readinessWorkWindow,readinessAll;
         InfrastructurePlan plan;
         InfrastructureSavedData infrastructure;
         RoadConstructionPlan road;
@@ -262,10 +267,18 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             return ItemStack.EMPTY;
         }
         void start(){
-            NativeFixtureReadiness.run(helper,"development_entry_delay_"+prefix,
-                    ()->NativeFixtureReadiness.ready(level,chunks,target.groundY()+1)
-                            &&(prefix!=54||Math.floorMod(level.getDayTime(),24_000)>=2_000&&Math.floorMod(level.getDayTime(),24_000)<=8_000),600,
+            readinessStartedNanos=System.nanoTime();readinessInitialGame=level.getGameTime();readinessInitialDay=level.getDayTime();
+            NativeFixtureReadiness.run(helper,"development_entry_delay_"+prefix,this::ready,600,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
+        }
+        private boolean ready(){
+            readinessChunks=NativeFixtureReadiness.ready(level,chunks,target.groundY()+1);
+            readinessGame=level.getGameTime();readinessDay=level.getDayTime();readinessChecks++;
+            long phase=Math.floorMod(readinessDay,24_000);
+            readinessWorkWindow=prefix!=54||phase>=2_000&&phase<=8_000;
+            readinessAll=readinessChunks&&readinessWorkWindow;
+            if(readinessAll&&firstReadyGame<0)firstReadyGame=readinessGame;
+            return readinessAll;
         }
         private void step()throws ReflectiveOperationException{
             if(closed)return;
@@ -391,7 +404,13 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         private String diagnostics(){
             return NativeFixtureReadiness.describe(level,chunks,target.groundY()+1,setupStarted)+"/prefix="+prefix+"/cursor="+(project==null?-1:project.cursor())
                     +"/body="+(body==null?"absent":body.position())+"/path="+(body==null?"none":pathObservation(body.getNavigation().getPath()))
-                    +"/pickedUp="+pickedUp+"/entrancePath="+sawEntrancePath+"/entranceArrived="+entranceArrived+"/entered="+entered+"/walked="+walked+"/largestStep="+largestStep;
+                    +"/pickedUp="+pickedUp+"/entrancePath="+sawEntrancePath+"/entranceArrived="+entranceArrived+"/entered="+entered+"/walked="+walked+"/largestStep="+largestStep
+                    +(prefix!=54?"":"/readiness_initial_game="+readinessInitialGame+"/readiness_initial_day="+readinessInitialDay
+                            +"/readiness_game="+readinessGame+"/readiness_day="+readinessDay+"/readiness_phase="+Math.floorMod(readinessDay,24_000)
+                            +"/daylight_cycle="+level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT)
+                            +"/readiness_checks="+readinessChecks+"/readiness_chunks="+readinessChunks+"/readiness_work_window="+readinessWorkWindow
+                            +"/readiness_all="+readinessAll+"/first_ready_game="+firstReadyGame
+                            +"/readiness_wall_ms="+(readinessStartedNanos<0?-1:(System.nanoTime()-readinessStartedNanos)/1_000_000));
         }
         @Override public void close(){
             if(closed)return;closed=true;RuntimeException receiptFailure=null;

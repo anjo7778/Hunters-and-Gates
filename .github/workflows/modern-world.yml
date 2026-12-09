@@ -62,6 +62,12 @@ jobs:
           if test -f addon/build/gametest-without-society/gametest-results.xml; then
             cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml
           fi
+          for world in gametest-world gametest-without-society; do
+            evidence="addon/build/${world}/native-airplane-failure.json"
+            if test -f "$evidence" && test ! -L "$evidence" && test "$(wc -c < "$evidence")" -le 65536; then
+              cp "$evidence" "addon/build/modern-native-evidence/${world}-airplane-failure.json"
+            fi
+          done
           python - <<'PY'
           from pathlib import Path
           import shutil

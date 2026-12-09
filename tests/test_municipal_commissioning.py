@@ -112,8 +112,10 @@ def synthetic():
                      "reserve_positions": [[100 + x, 70, z] for z in (16, 18) for x in (7, 9, 11)],
                      "witnesses": {"finite_extraction": deepcopy(input_carry), "input_carry": input_carry, "fuel_carry": fuel_carry, "refill_carry": refill,
                                    "native_burn": burn, "filled_cistern": filled},
-                     "native_worker_movement": {operator: {"distance": 8, "maximum_step": 4, "witness_completed": True, "witness_distance": 8, "samples": [
-                         {"game_tick": tick, "entity_id": 10, "position": [x, 72, 10]} for tick, x in ((100, 100), (120, 104), (140, 108))]}},
+                     "native_worker_movement": {operator: {"policy": gate.WALK_POLICY, "distance": 8, "maximum_step": 4, "witness_completed": True, "witness_distance": 8, "samples": [
+                         {"game_tick": tick, "entity_id": 10, "uuid": operator, "position": [x, 72, 10], "passenger": False,
+                          "vehicle": "", "native_ticks": tick, "entity_ticking": True, "on_foot_segment": 1}
+                         for tick, x in ((100, 100), (120, 104), (140, 108))]}},
                      "readiness": [{"phase": phase, "observation": deepcopy(latest)} for phase in
                                    ("initial generated startup", "before grocery", "before medical")],
                      "services": {"grocery": service("grocery", shop, 24240, 1000), "medical": service("medical", hospital, 24260, 996)}}
@@ -382,10 +384,30 @@ class MunicipalCommissioningControls(unittest.TestCase):
         value = result["municipal_commissioning"]
         track = next(iter(value["native_worker_movement"].values()))
         track.update(distance=4.8, maximum_step=.2, witness_distance=4.8,
-                     samples=[{"game_tick": 100 + index * 20, "entity_id": 10, "position": [100 + index * .6, 72, 10]}
-                              for index in range(9)])
+                     samples=[{"game_tick": 100 + index * 20, "entity_id": 10, "uuid": value["original_operators"][0],
+                               "position": [100 + index * .6, 72, 10], "passenger": False, "vehicle": "", "entity_ticking": True,
+                               "native_ticks": 100 + index * 20, "on_foot_segment": 1} for index in range(9)])
         value["latest"]["workers"][0]["body"].update(entity_id=11, position=[112, 72, 10])
         self.assertEqual(gate.validate(result)["paid_municipal_services"], 2)
+
+    def test_native_walk_requires_actual_on_foot_fields(self):
+        for changed in ({"passenger": True}, {"vehicle": str(UUID(int=999))}, {"entity_ticking": False},
+                        {"uuid": str(UUID(int=999))}, {"native_ticks": -1}, {"on_foot_segment": 0}):
+            with self.subTest(changed=changed):
+                self.reject(lambda r: next(iter(r["municipal_commissioning"]["native_worker_movement"].values()))["samples"][1].update(changed))
+
+    def test_native_walk_cannot_bridge_riding_or_stalled_native_ticks(self):
+        for changed in ({"on_foot_segment": 2}, {"native_ticks": 100}):
+            with self.subTest(changed=changed):
+                self.reject(lambda r: next(iter(r["municipal_commissioning"]["native_worker_movement"].values()))["samples"][1].update(changed))
+
+    def test_native_walk_requires_policy_and_observed_passenger_state(self):
+        self.reject(lambda r: next(iter(r["municipal_commissioning"]["native_worker_movement"].values())).pop("policy"))
+        self.reject(lambda r: next(iter(r["municipal_commissioning"]["native_worker_movement"].values()))["samples"][0].pop("passenger"))
+
+    def test_cleared_on_foot_continuity_does_not_inherit_claimed_distance(self):
+        self.reject(lambda r: next(iter(r["municipal_commissioning"]["native_worker_movement"].values())).update(
+            distance=1000, witness_completed=False, witness_distance=0, samples=[]))
 
     def test_different_native_bodies_do_not_prove_one_walk(self):
         def mutate(r):

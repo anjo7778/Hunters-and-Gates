@@ -50,6 +50,14 @@ jobs:
           if test -f addon/build/gametest-world/terrain-evidence/terrain-calibration.json; then
             cp addon/build/gametest-world/terrain-evidence/terrain-calibration.json addon/build/city-test-world/city-evidence/terrain-calibration.json
           fi
+          # Exactly two optional native-failure records, each retaining its
+          # producer's unchanged 64 KiB limit; no full stdout or tree upload.
+          for actor in npc player; do
+            evidence="addon/build/modern-native-evidence/full-treasury-${actor}-failure.json"
+            if test -f "$evidence" && test ! -L "$evidence" && test "$(wc -c < "$evidence")" -le 65536; then
+              cp "$evidence" "addon/build/city-test-world/city-evidence/treasury-${actor}-failure.json"
+            fi
+          done
       - name: Upload bounded client evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

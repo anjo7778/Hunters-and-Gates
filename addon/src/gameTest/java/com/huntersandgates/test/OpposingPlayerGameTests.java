@@ -2,11 +2,13 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.power.*;
 import com.huntersandgates.test.extensions.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
@@ -39,6 +41,7 @@ public final class OpposingPlayerGameTests {
         void start(){
             registration=PvpBatchFixture.observe(h,enabled,this::close);
             try{
+                encloseOriginalPair();
                 caster=FamilyTestFixture.opposing(h);patient=FamilyTestFixture.opposing(h);
                 caster.observeNativePresences();patient.observeNativePresences();
                 h.assertTrue(caster.player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&patient.player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL
@@ -55,6 +58,29 @@ public final class OpposingPlayerGameTests {
                 h.runAfterDelay(65,this::cast);
             }catch(RuntimeException|Error error){close();throw error;}
         }
+        private void encloseOriginalPair(){
+            // Explicit initial scene geometry, entirely inside the existing
+            // 32x16x32 arena. Keep both original bodies and their three-block
+            // separation; native opaque blocks isolate their real target query.
+            // No foreign entity is removed and no targeting rule is overridden.
+            for(int x=4;x<=12;x++)for(int y=1;y<=6;y++)for(int z=2;z<=13;z++)
+                if(x==4||x==12||y==1||y==6||z==2||z==13)
+                    h.setBlock(new BlockPos(x,y,z),Blocks.STONE);
+            h.setBlock(new BlockPos(4,4,7),Blocks.GLOWSTONE);
+        }
+        private String target(net.minecraft.world.entity.LivingEntity entity){
+            if(entity==null)return "none";
+            String type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
+            return entity.getUUID()+"/"+type.substring(0,Math.min(64,type.length()))+"@"+entity.blockPosition().toShortString();
+        }
+        private String observedState(){
+            // Read the pinned native tag directly; remainingTicks may clear
+            // expired cooldown metadata and is not a passive diagnostic getter.
+            return "tick="+caster.player.level().getGameTime()+"/hp="+patient.player.getHealth()
+                    +"/mp="+HunterMana.current(caster.player)+"/raw_max="+caster.state().Mana
+                    +"/native_max="+HunterMana.maximum(caster.player)
+                    +"/cooldown_deadline="+caster.player.getPersistentData().getLong("cd_huntersgates:"+TETHER);
+        }
         void cast(){
             if(closed)return;
             try{
@@ -69,6 +95,14 @@ public final class OpposingPlayerGameTests {
                 double before=HunterMana.current(caster.player),other=HunterMana.current(patient.player);float health=patient.player.getHealth();
                 h.assertTrue(before>=HunterMana.cost(caster.player,PowerAbilities.byId(TETHER).cost()),"The positive and denial cases begin with actual affordable native reserves");
                 var ability=PowerCatalog.get().abilities().get(TETHER);
+                double range=ability.steps().getFirst().number("range",14);
+                var selected=PowerTargets.aimed(caster.player,range);
+                var candidates=PowerTargets.hostiles(caster.player,range,16).stream()
+                        .filter(t->t.getEyePosition().subtract(caster.player.getEyePosition()).normalize().dot(PowerTargets.aim(caster.player))>.55)
+                        .limit(4).map(this::target).toList();
+                String initial=observedState(),scene="selected="+target(selected)+"/candidates="+candidates;
+                h.assertTrue(selected==(enabled?patient.player:null),
+                        "The declared two-player scene has the exact original native target for its PvP policy; "+scene+"; "+initial);
                 var opponentContext=new FamilyGameTestProbe.Context(h,caster.player,patient.player,ability,false);
                 if(enabled){
                     h.assertTrue(FamilyPrerequisiteRunner.nativeReady(opponentContext,ability)&&NativeHunterAccess.hasLearned(caster.player,PowerAbilities.byId(TETHER).name()),"The real opponent enters a learned native-ready action");
@@ -78,12 +112,14 @@ public final class OpposingPlayerGameTests {
                             +" cooldown="+AbilityCooldowns.remainingTicks(caster.player,"huntersgates",TETHER)+" target="+NativeHunterAccess.isValidTarget(caster.player,patient.player)
                             +" range="+caster.player.distanceTo(patient.player)+" los="+PowerCombat.hasLoadedLineOfSight(caster.player,patient.player));
                     h.assertTrue(patient.player.getHealth()<health&&HunterMana.current(caster.player)==before-HunterMana.cost(caster.player,PowerAbilities.byId(TETHER).cost())
-                            &&HunterMana.current(patient.player)==other,"A genuine opponent cast produces native damage and spends only its own real mana once");
+                            &&HunterMana.current(patient.player)==other,"A genuine opponent cast produces native damage and spends only its own real mana once"
+                                    +"; "+scene+"; before="+initial+"; after="+observedState());
                 }else{
-                    HunterAbilityRegistry.cast(caster.player,PowerAbilities.byId(TETHER).name());
+                    boolean cast=HunterAbilityRegistry.cast(caster.player,PowerAbilities.byId(TETHER).name());
                     h.assertTrue(patient.player.getHealth()==health&&HunterMana.current(caster.player)==before
                             &&!AbilityCooldowns.isOnCooldown(caster.player,"huntersgates",TETHER),
-                            "Disabled PvP denies the real cast with no damage, resource payment or cooldown");
+                            "Disabled PvP denies the real cast with no damage, resource payment or cooldown"
+                                    +"; returned="+cast+"; "+scene+"; before="+initial+"; after="+observedState());
                 }
             }finally{close();}
             h.succeed();

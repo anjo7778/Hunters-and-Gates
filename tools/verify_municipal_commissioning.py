@@ -13,6 +13,7 @@ from verify_city_smoke import digest, finite_vector, integer, mapping, require
 from verify_modern_smoke import BLUEPRINTS
 
 POLICY = "original_generated_municipal_commissioning_v1"
+WALK_POLICY = "original_native_on_foot_movement_v1"
 OPERATING = {"modern_furnished_v5_utilities", "modern_furnished_v5_utilities_material_repair",
              "modern_furnished_v5_utilities_structural_repair", "modern_furnished_v5_utilities_development"}
 SUPPLIERS = {"modern_furnished_v5_utility_supplier", "modern_furnished_v5_primary_supplier"}
@@ -342,16 +343,23 @@ def validate(result):
     walked = False
     for identity, track in movement.items():
         require(identity in operators, "Movement belongs to a substituted employee.")
+        require(track.get("policy") == WALK_POLICY, "Missing original on-foot movement observation policy.")
         samples = track.get("samples")
-        require(type(samples) is list and 1 <= len(samples) <= 16, "Native body movement samples are absent or unbounded.")
+        require(type(samples) is list and 0 <= len(samples) <= 16, "Native body movement samples are unbounded.")
         observed_distance = 0
         for sample in samples:
             integer(sample.get("entity_id"), 0, 2 ** 31 - 1, "Original movement body")
             integer(sample.get("game_tick"), entry["game_tick"], latest["game_tick"], "Original movement tick")
+            require(sample.get("uuid") == identity and sample.get("passenger") is False and sample.get("vehicle") == ""
+                    and sample.get("entity_ticking") is True, "A passenger, cold body, or substituted actor cannot prove an original on-foot walk.")
+            integer(sample.get("native_ticks"), 0, 2 ** 31 - 1, "Original movement native body tick")
+            integer(sample.get("on_foot_segment"), 1, 2 ** 31 - 1, "Original continuous on-foot segment")
             position(sample.get("position"))
         for before, after in zip(samples, samples[1:]):
             require(integer(after.get("game_tick"), 0, MAX, "Movement tick") > integer(before.get("game_tick"), 0, MAX, "Movement tick"), "Movement did not use advancing native ticks.")
             require(before["entity_id"] == after["entity_id"], "A retained movement witness switched native body identities.")
+            require(after["native_ticks"] > before["native_ticks"] and before["on_foot_segment"] == after["on_foot_segment"],
+                    "An on-foot walk cannot bridge native tick loss, riding, or alighting.")
             observed_distance += math.dist(before["position"], after["position"])
         require(type(track.get("distance")) in (int, float) and math.isfinite(track["distance"]), "Native movement distance is invalid.")
         require(type(track.get("witness_completed")) is bool and type(track.get("witness_distance")) in (int, float)

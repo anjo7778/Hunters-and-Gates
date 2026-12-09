@@ -8,6 +8,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.function.Consumer;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
@@ -26,7 +31,111 @@ import net.solocraft.api.HunterMana;
 public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
     private static final int MAX_FAILURE_BYTES=64*1024;
-    private static final class Before {float targetHealth;Wolf ally;TreasuryController treasury;Arrow threat;}
+    private static final int MAX_TIMELINE_SAMPLES=20, SAMPLE_SPACING=5, MAX_DAMAGE_EVENTS=16;
+    // Context is a value record: cleanupScope constructs an equivalent Context
+    // before capture, rather than retaining this exact record instance.
+    private final Map<Context,Trace> traces=new HashMap<>();
+    private static final class Before {float targetHealth;Wolf ally;TreasuryController treasury;Arrow threat;Trace trace;}
+    @Override public void cleanup(Context context){var trace=traces.remove(context);if(trace!=null)trace.close();}
+    /** Disposable evidence listeners only; all gameplay remains in the original cast/85-tick harness. */
+    private static final class Trace {
+        final Context context;final Before before;final long started;
+        final List<Map<String,Object>> timeline=new ArrayList<>(),damage=new ArrayList<>();
+        final Consumer<ServerTickEvent.Post> ticks;
+        final Consumer<LivingDamageEvent.Post> damages;
+        long lastSample;int damageEventsSeen;boolean sampled,closed,ticksRegistered,damageRegistered;
+        String observationError="none";
+        Trace(Context context,Before before){
+            this.context=context;this.before=before;started=context.helper().getLevel().getGameTime();
+            ticks=event->{if(!closed&&event.getServer()==context.helper().getLevel().getServer())sample();};
+            damages=this::damage;
+        }
+        void start(){
+            try{
+                ticksRegistered=true;NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,ServerTickEvent.Post.class,ticks);
+                damageRegistered=true;NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,damages);
+                sample();
+            }catch(RuntimeException|LinkageError failure){failed(failure);}
+        }
+        boolean inWindow(){long now=context.helper().getLevel().getGameTime();return now>=started&&now-started<=85;}
+        void sample(){
+            if(closed||!inWindow()||timeline.size()>=MAX_TIMELINE_SAMPLES)return;
+            try{
+                long now=context.helper().getLevel().getGameTime();
+                if(sampled&&(now<lastSample||now-lastSample<SAMPLE_SPACING))return;
+                var row=new LinkedHashMap<String,Object>();row.put("native_game_time",now);row.put("elapsed_native_ticks",now-started);
+                row.put("actor",motion(context,context.actor()));row.put("target",motion(context,context.target()));
+                row.put("loaded_line_of_sight",PowerCombat.hasLoadedLineOfSight(context.actor(),context.target()));
+                row.put("controller",controller(before.treasury));timeline.add(Collections.unmodifiableMap(row));
+                lastSample=now;sampled=true;
+            }catch(RuntimeException|LinkageError failure){failed(failure);}
+        }
+        void damage(LivingDamageEvent.Post event){
+            if(closed||!inWindow()||(event.getEntity()!=context.actor()&&event.getEntity()!=context.target())
+                    ||event.getEntity().level()!=context.helper().getLevel()||!context.helper().getLevel().getServer().isSameThread())return;
+            damageEventsSeen++;if(damage.size()>=MAX_DAMAGE_EVENTS)return;
+            try{
+                // Post exposes immutable native damage-container getters. No event
+                // cancellation, damage setter, hurt call or invulnerability write is used.
+                var row=new LinkedHashMap<String,Object>();long now=context.helper().getLevel().getGameTime();
+                row.put("native_game_time",now);row.put("elapsed_native_ticks",now-started);
+                row.put("victim_uuid",event.getEntity().getUUID().toString());row.put("victim_type",entityType(event.getEntity()));
+                row.put("source",identity(event.getSource().getEntity()));row.put("direct_source",identity(event.getSource().getDirectEntity()));
+                row.put("damage_type",event.getSource().getMsgId());row.put("original_damage",event.getOriginalDamage());
+                row.put("final_damage",event.getNewDamage());row.put("health_observed_in_post",event.getEntity().getHealth());
+                row.put("invulnerable_ticks_observed",event.getEntity().invulnerableTime);
+                row.put("post_attack_invulnerability_ticks",event.getPostAttackInvulnerabilityTicks());
+                row.put("controller",controller(before.treasury));damage.add(Collections.unmodifiableMap(row));
+            }catch(RuntimeException|LinkageError failure){failed(failure);}
+        }
+        void failed(Throwable failure){
+            if(observationError.equals("none"))observationError=failure.getClass().getSimpleName();
+            LOGGER.warn("HG_NATIVE_TREASURY_TRACE_UNAVAILABLE reason={}",observationError);close();
+        }
+        void close(){
+            if(closed)return;closed=true;
+            try{if(ticksRegistered)NeoForge.EVENT_BUS.unregister(ticks);}
+            catch(RuntimeException|LinkageError failure){cleanupError(failure);}
+            try{if(damageRegistered)NeoForge.EVENT_BUS.unregister(damages);}
+            catch(RuntimeException|LinkageError failure){cleanupError(failure);}
+        }
+        void cleanupError(Throwable failure){
+            if(observationError.equals("none"))observationError=failure.getClass().getSimpleName();
+            LOGGER.warn("HG_NATIVE_TREASURY_TRACE_CLEANUP_UNAVAILABLE reason={}",failure.getClass().getSimpleName());
+        }
+        Map<String,Object> report(){
+            var result=new LinkedHashMap<String,Object>();result.put("scope","Original actor/target only; passive server Post samples and immutable native damage Post observations");
+            result.put("started_native_game_time",started);result.put("maximum_native_ticks",85);
+            result.put("maximum_timeline_samples",MAX_TIMELINE_SAMPLES);result.put("minimum_sample_spacing",SAMPLE_SPACING);
+            result.put("maximum_damage_events",MAX_DAMAGE_EVENTS);result.put("damage_events_seen",damageEventsSeen);
+            result.put("damage_event_cap_reached",damageEventsSeen>MAX_DAMAGE_EVENTS);result.put("observation_error",observationError);
+            result.put("timeline_observed",timeline.size());result.put("damage_events_observed",damage.size());
+            result.put("timeline",new ArrayList<>(timeline));result.put("damage_events",new ArrayList<>(damage));return result;
+        }
+    }
+    private static String entityType(Entity entity){return BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();}
+    private static Map<String,Object> identity(Entity entity){return entity==null?Map.of("present",false):Map.of("present",true,"uuid",entity.getUUID().toString(),"type",entityType(entity));}
+    private static Map<String,Object> motion(Context context,LivingEntity entity){
+        var result=new LinkedHashMap<String,Object>();var level=context.helper().getLevel();
+        result.put("uuid",entity.getUUID().toString());result.put("position",coordinates(entity.position()));result.put("velocity",coordinates(entity.getDeltaMovement()));
+        result.put("health",entity.getHealth());result.put("invulnerable_ticks",entity.invulnerableTime);result.put("alive",entity.isAlive());result.put("removed",entity.isRemoved());
+        result.put("same_fixture_level",entity.level()==level);result.put("loaded_exact_body",level.getEntity(entity.getUUID())==entity);
+        result.put("native_entities_loaded",level.areEntitiesLoaded(entity.chunkPosition().toLong()));result.put("native_position_entity_ticking",level.isPositionEntityTicking(entity.blockPosition()));
+        if(entity instanceof Mob mob){result.put("no_ai",mob.isNoAi());result.put("current_target",mob.getTarget()==null?"none":mob.getTarget().getUUID().toString());}
+        return Collections.unmodifiableMap(result);
+    }
+    private static Map<String,Object> controller(TreasuryController treasury){
+        if(treasury==null)return Map.of("present",false);
+        var result=new LinkedHashMap<String,Object>();result.put("present",true);result.put("uuid",treasury.getUUID().toString());
+        result.put("position",coordinates(treasury.position()));result.put("age",treasury.controllerAge());result.put("hits",treasury.hits());result.put("volleys",treasury.volleys());
+        result.put("removed",treasury.isRemoved());result.put("lease_valid",treasury.leaseValid());result.put("funded_active",treasury.fundedActive());
+        if(treasury.level() instanceof net.minecraft.server.level.ServerLevel level){
+            result.put("loaded_exact_body",level.getEntity(treasury.getUUID())==treasury);
+            result.put("native_entities_loaded",level.areEntitiesLoaded(treasury.chunkPosition().toLong()));
+            result.put("native_position_entity_ticking",level.isPositionEntityTicking(treasury.blockPosition()));
+        }
+        return Collections.unmodifiableMap(result);
+    }
     public String familyId(){return "gate_of_babylon";}
     public boolean supports(PowerCatalog.Ability ability){return ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION);}
     public int maximumObservationTicks(PowerCatalog.Ability ability){return 85;}
@@ -47,6 +156,7 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     public Object capture(Context context){
         var before=new Before();before.targetHealth=context.target().getHealth();
         if(mode(context.ability()).equals("cover"))before.ally=coverAlly(context,6);
+        cleanup(context);before.trace=new Trace(context,before);traces.put(context,before.trace);before.trace.start();
         return before;
     }
     public void afterCast(Context context,Object snapshot){
@@ -113,13 +223,13 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
         if(mode(context.ability()).equals("return"))context.helper().assertTrue(treasury.hits()>0,"A returned armament damages a hostile only after its real interception");
         if(before.ally!=null)before.ally.discard();
     }
-    /** One terminal observation only. No native tick, geometry, damage or budget is changed. */
+    /** One bounded failure record. No native tick, geometry, damage or budget is changed. */
     private static void damageFailure(Context context,Before before,int hits,float targetHealth){
         try{
             var treasury=before.treasury;var result=new LinkedHashMap<String,Object>();
             result.put("schema",1);result.put("kind","native_treasury_damage_failure");
             result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));
-            result.put("scope","Terminal failure observation only; original 85-tick predicate remains authoritative");
+            result.put("scope","Passive bounded cast timeline and terminal observation; original 85-tick predicate remains authoritative");
             result.put("ability",context.ability().id());result.put("mode",mode(context.ability()));result.put("npc",context.npc());
             result.put("native_game_time",context.helper().getLevel().getGameTime());result.put("observation_ticks",85);
             result.put("frozen_hits",hits);result.put("frozen_target_health_before",before.targetHealth);
@@ -144,7 +254,19 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
             result.put("published_node_scope","Presentation-only last synchronized frame; not live channel state or hit-target attribution");
             result.put("published_node_count",published.size());result.put("published_nodes_retained",nodes.size());
             result.put("published_nodes_truncated",published.size()>64);result.put("published_nodes",nodes);
-            String json=new com.google.gson.Gson().toJson(result);byte[] bytes=(json+"\n").getBytes(StandardCharsets.UTF_8);
+            if(before.trace!=null)before.trace.sample();
+            var trace=before.trace==null?new LinkedHashMap<String,Object>():before.trace.report();
+            result.put("trace",trace);trace.put("truncated_for_byte_limit",false);
+            var gson=new com.google.gson.Gson();String json=gson.toJson(result);byte[] bytes=(json+"\n").getBytes(StandardCharsets.UTF_8);
+            // Truncate only optional observation detail, preserving the frozen
+            // failure predicate and the original 64 KiB output limit.
+            @SuppressWarnings("unchecked") var timeline=(List<Map<String,Object>>)trace.getOrDefault("timeline",new ArrayList<Map<String,Object>>());
+            @SuppressWarnings("unchecked") var damage=(List<Map<String,Object>>)trace.getOrDefault("damage_events",new ArrayList<Map<String,Object>>());
+            while(bytes.length>MAX_FAILURE_BYTES&&(!timeline.isEmpty()||!damage.isEmpty())){
+                trace.put("truncated_for_byte_limit",true);
+                if(timeline.size()>2)timeline.remove(1);else if(!damage.isEmpty())damage.removeLast();else timeline.removeLast();
+                json=gson.toJson(result);bytes=(json+"\n").getBytes(StandardCharsets.UTF_8);
+            }
             if(bytes.length>MAX_FAILURE_BYTES){LOGGER.warn("HG_NATIVE_TREASURY_DAMAGE_FAILURE_UNAVAILABLE reason=byte_limit");return;}
             LOGGER.warn("HG_NATIVE_TREASURY_DAMAGE_FAILURE {}",json);
             // Native-modern already uploads this sibling directory in its always

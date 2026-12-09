@@ -333,6 +333,7 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
+            systemProperty 'huntersgates.monarchSoloRecoveryPhase', providers.gradleProperty('monarchSoloRecoveryPhase').getOrElse('')
             systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
             systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()

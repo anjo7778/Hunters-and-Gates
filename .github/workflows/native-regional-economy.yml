@@ -1,0 +1,127 @@
+name: Native regional economy qualification
+
+on:
+  pull_request:
+    branches: ['feature/complete-regional-economy-20261208']
+    paths: ['addon/**', 'tools/**', 'tests/**', 'pack.lock.json', 'overrides/**', '.github/workflows/native-regional-economy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-regional-economy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+# Native development qualification only. No release or activation.
+# Each lane uses a separate runner and its own untouched original world.
+jobs:
+  native-regional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lane: population
+            fresh: runCityPopulationNative
+            reopen: runCityPopulationNativeReopen
+            directory: city-population-native
+            reader: verify_native_population.py
+            controls: test_native_population.py
+            commodity: food
+          - lane: food
+            fresh: runCityRegionalFoodNative
+            reopen: runCityRegionalFoodNativeReopen
+            directory: city-regional-food-native
+            reader: verify_native_regional_food.py
+            controls: test_native_regional_food.py
+            commodity: food
+          - lane: paper
+            fresh: runCityRegionalFoodNative
+            reopen: runCityRegionalFoodNativeReopen
+            directory: city-regional-food-native
+            reader: verify_native_regional_food.py
+            controls: test_native_regional_food.py
+            commodity: paper
+          - lane: book
+            fresh: runCityRegionalFoodNative
+            reopen: runCityRegionalFoodNativeReopen
+            directory: city-regional-food-native
+            reader: verify_native_regional_food.py
+            controls: test_native_regional_food.py
+            commodity: book
+    env:
+      LANE: ${{ matrix.lane }}
+      COMMODITY: ${{ matrix.commodity }}
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind actual source and allocate a unique fixture directory
+        env:
+          DIRECTORY_PREFIX: ${{ matrix.directory }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          label="ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${LANE}"
+          echo "FIXTURE_LABEL=$label" >> "$GITHUB_ENV"
+          echo "FIXTURE_DIRECTORY=addon/build/${DIRECTORY_PREFIX}-${label}" >> "$GITHUB_ENV"
+          test ! -e "addon/build/${DIRECTORY_PREFIX}-${label}"
+      - name: Require independent evidence-reader rejection controls
+        env:
+          CONTROLS: ${{ matrix.controls }}
+        run: python -m unittest discover -s tests -p "$CONTROLS" -v
+      - name: Fetch the original pinned full pack and native provider
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Exercise the original native fresh-world fixture
+        working-directory: addon
+        env:
+          FRESH_TASK: ${{ matrix.fresh }}
+        run: |
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true \
+            -PcityProviderPreview=true -PtransportRuntime=true -PcurrencyBackend=builtin \
+            "-PcityPreviewRun=$FIXTURE_LABEL" "-PcityRegionalCommodity=$COMMODITY" ":$FRESH_TASK"
+      - name: Reopen the same original world in a distinct normal process
+        working-directory: addon
+        env:
+          REOPEN_TASK: ${{ matrix.reopen }}
+        run: |
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true \
+            -PcityProviderPreview=true -PtransportRuntime=true -PcurrencyBackend=builtin \
+            "-PcityPreviewRun=$FIXTURE_LABEL" "-PcityRegionalCommodity=$COMMODITY" ":$REOPEN_TASK"
+      - name: Independently require complete original source and native save evidence
+        env:
+          READER: ${{ matrix.reader }}
+        run: |
+          python "tools/$READER" --directory "$FIXTURE_DIRECTORY" --expected-source "$GITHUB_SHA" \
+            > "$FIXTURE_DIRECTORY/verified.json"
+          cat "$FIXTURE_DIRECTORY/verified.json"
+      - name: Retain exact original reports and bounded failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: regional-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            ${{ env.FIXTURE_DIRECTORY }}/population-*.json
+            ${{ env.FIXTURE_DIRECTORY }}/population-original-owners/
+            ${{ env.FIXTURE_DIRECTORY }}/regional-food-*.json
+            ${{ env.FIXTURE_DIRECTORY }}/checkpoints/
+            ${{ env.FIXTURE_DIRECTORY }}/verified.json
+            ${{ env.FIXTURE_DIRECTORY }}/world/data/
+            ${{ env.FIXTURE_DIRECTORY }}/logs/latest.log
+            ${{ env.FIXTURE_DIRECTORY }}/crash-reports/
+          if-no-files-found: error
+          retention-days: 14

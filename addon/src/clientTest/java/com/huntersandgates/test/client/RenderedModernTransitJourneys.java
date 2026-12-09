@@ -78,6 +78,8 @@ public final class RenderedModernTransitJourneys {
     private boolean railWaitingCrouch;
     private CompletableFuture<Boolean> unpaidArmPending;
     private boolean unpaidClientBound,unpaidWireObserved;
+    private java.util.function.BooleanSupplier boardingAfterRender;
+    private boolean boardingAfterRenderComplete;
 
     private static final class Ride {
         final String name,filter;
@@ -455,7 +457,11 @@ public final class RenderedModernTransitJourneys {
         String name=ride.name+" leg "+(index+1);
         h.serverAwait("wait for the paid "+name+" departure",p->{var trip=TransportService.trip(p.server,ride.ticket);return trip!=null&&trip.leg()==index&&TransportService.clock(p.server)>=trip.departureCycle();});
         String boardingStep="walk through the actual native open doors for "+name;
-        java.util.function.BooleanSupplier board=()->{var leg=ride.legs.get(index);leg.boardingStep=boardingStep;return walkIntoVehicle(ride,leg);};
+        java.util.function.BooleanSupplier input=()->{var leg=ride.legs.get(index);leg.boardingStep=boardingStep;return walkIntoVehicle(ride,leg);};
+        java.util.function.BooleanSupplier board=()->{
+            if(boardingAfterRenderComplete){boardingAfterRenderComplete=false;return true;}
+            boardingAfterRender=input;return false;
+        };
         if(boundedNativeWait(ride))h.nativeWaitFor(boardingStep,board);
         else h.waitFor(boardingStep,board);
         h.serverAwait("verify authenticated native boarding for "+name,p->{
@@ -489,6 +495,16 @@ public final class RenderedModernTransitJourneys {
         else h.serverAction("verify actual transfer platform for "+name,p->verifyPaidServerExit(p,ride,index));
         if(ride==train&&index==0)appendUnpaidReentry(ride,index);
         h.capture(ride.name+"_leg"+(index+1)+"_arrival",false,()->mc.player!=null&&mc.level!=null&&mc.screen==null&&!VehicleRidingMovement.isRiding(ride.legs.get(index).vehicle));
+    }
+
+    /** Use the current original renderer sample for ordinary walking input.
+     * Client catch-up ticks before rendering can otherwise reject every pose
+     * during a short door stop. The same boarding predicates and watchdog run;
+     * no smoothing call, age allowance or native admission is changed. */
+    void tickBoardingAfterRender(){
+        if(boardingAfterRender!=null&&boardingAfterRender.getAsBoolean()){
+            boardingAfterRender=null;boardingAfterRenderComplete=true;
+        }
     }
 
 
@@ -1038,7 +1054,8 @@ public final class RenderedModernTransitJourneys {
         }
         while(leg.approachPoint<leg.approachPath.size()){
             var point=leg.approachPath.get(leg.approachPoint);var delta=point.subtract(mc.player.position());
-            if(delta.horizontalDistanceSqr()<.16&&Math.abs(delta.y)<.65){leg.approachPoint++;continue;}
+            if(com.huntersandgates.test.BoardingWaypointProgress.reached(
+                    delta.horizontalDistanceSqr(),delta.y,mc.player.onGround())){leg.approachPoint++;continue;}
             if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){
                 leg.approachPath=List.of();leg.approachPoint=0;return false;
             }

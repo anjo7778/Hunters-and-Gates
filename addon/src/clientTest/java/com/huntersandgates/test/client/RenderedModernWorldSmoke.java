@@ -521,6 +521,9 @@ public final class RenderedModernWorldSmoke {
     }
     private void rendered(RenderLevelStageEvent e){if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES)worldFrames++;}
     private void frame(RenderFrameEvent.Post e){
+        if(!finished&&watchdog.active()&&transitJourneys!=null){
+            try{transitJourneys.tickBoardingAfterRender();}catch(Throwable error){fail(error);}
+        }
         frames++;if(finished||!watchdog.active()||captureName==null||(captureGui?frames:worldFrames)<captureAfter)return;
         if(captureReady==null||!captureReady.getAsBoolean()||captureGui&&mc.screen==null)return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){

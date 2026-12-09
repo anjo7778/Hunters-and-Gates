@@ -29,7 +29,7 @@ def sequences(identity, stage):
         return [goal("winter_holds",d,2400),goal("guardian_reaches",m)] if p else [goal("winter_front",d,2400),goal("winter_second_front",d,200,(0,False),(0,True)),goal("guardian_advances",m),goal("winter_mantle_strikes",m,cast=(2,True))]
     if identity=="evolution":
         a="adaptation_1";m=form(identity);pack="monarch_evolution_pack"
-        return [goal("carapace_reads",a,2400),goal("predator_answers",m,120,(0,True))] if p else [goal("pack_selects",pack,2400),goal("carapace_counters_alone",a),goal("predator_answers_alone",m),goal("pack_reassembled",pack,target=(0,False),cast=(0,False))]
+        return [goal("carapace_reads",a,2400),goal("predator_answers",m,120,(0,True))] if p else [goal("carapace_reads_alone",a,2400),goal("predator_leads",m),goal("pack_follows",pack),goal("pack_reassembled",pack,target=(0,False),cast=(2,False))]
     if identity=="plague":
         d="monarch_plague_domain";b="monarch_plague_brood";m=form(identity)
         return [goal("colony_takes_hold_infection_v2",d,2400),goal("brood_converges",b,200,(0,True))] if p else [goal("colony_origin_infection_v2",d,2400),goal("colony_spreads_infection_v2",d,120,(0,False),(0,True)),goal("brood_reinforces",b,160,(0,True)),goal("living_colony_strikes",m,160,(1,True))]
@@ -100,7 +100,7 @@ def audit(run):
             prefix="authority_"+identity+"_"+stage.lower()+"/"
             def one(objective):
                 found=[x for x in fs if x["objective"]==objective];require(len(found)==1,"Missing or repeated objective: "+objective);return found[0]
-            header=one(prefix+"solo_expedition_v6");instance=header["encounter"];body=header["target"]
+            header=one(prefix+("solo_expedition_v7" if identity=="evolution" and stage=="COMPLETE" else "solo_expedition_v6"));instance=header["encounter"];body=header["target"]
             require(header["event"]==aid and header["native_cast"] is None and header["tick"]==field(a,"started_at",4) and all(x["encounter"]==instance for x in fs),"Changed original body, clock or instance")
             require(instance not in all_instances,"Reused trial instance");all_instances.add(instance)
             visit=visits[instance]

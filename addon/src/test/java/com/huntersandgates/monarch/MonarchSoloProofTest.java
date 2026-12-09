@@ -78,12 +78,25 @@ class MonarchSoloProofTest {
     @Test void evolutionAndJudgmentPreserveTheOldSoloChoreography(){
         for(String identity:List.of("evolution","judgment")){
             var current=MonarchAuthorityProof.soloHeader(identity,Stage.COMPLETE);
-            var old=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()),current.replace("_v6","_v5"));
+            var old=complete(identity,Stage.COMPLETE,PowerHolder.nativeHunter(UUID.randomUUID()),current.replaceAll("_v[0-9]+$","_v5"));
             assertFalse(MonarchAuthorityProof.qualifyingFacts(old).isEmpty());
             var facts=new LinkedHashMap<>(old.facts());var header=MonarchAuthorityProof.headerFact(old);
             facts.put(header.event(),new Fact(header.event(),current,header.encounter(),header.target(),null,header.tick()));
             assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(old,facts)).isEmpty());
         }
+    }
+    @Test void evolutionDefendsBeforeItsPackAndRetainsEarlierV6Proof(){
+        var holder=PowerHolder.nativeHunter(UUID.randomUUID());var header=MonarchAuthorityProof.soloHeader("evolution",Stage.COMPLETE);
+        var old=complete("evolution",Stage.COMPLETE,holder,header.replace("_v7","_v6"));
+        assertFalse(MonarchAuthorityProof.qualifyingFacts(old).isEmpty());
+        var facts=new LinkedHashMap<>(old.facts());var original=MonarchAuthorityProof.headerFact(old);
+        facts.put(original.event(),new Fact(original.event(),header,original.encounter(),original.target(),null,original.tick()));
+        assertTrue(MonarchAuthorityProof.qualifyingFacts(copy(old,facts)).isEmpty());
+        var goals=MonarchAuthorityProof.soloGoals("evolution",Stage.COMPLETE);
+        assertEquals("adaptation_1",goals.getFirst().ability());assertEquals(Set.of(Kind.GUARD),goals.getFirst().kinds());
+        assertEquals(MonarchTechniques.EVOLUTION_PACK,goals.get(2).ability());
+        assertEquals(2,goals.getLast().castReference());assertFalse(goals.getLast().sameCast());
+        assertFalse(MonarchAuthorityProof.qualifyingFacts(complete("evolution",Stage.COMPLETE,holder)).isEmpty());
     }
     @Test void allNinePersonalProtocolsRequireOwnedPaymentsAndRejectAnotherInstanceOrBody(){
         for(String identity:MonarchAuthorityProof.IDENTITIES)for(var holder:List.of(PowerHolder.player(UUID.randomUUID()),PowerHolder.nativeHunter(UUID.randomUUID())))

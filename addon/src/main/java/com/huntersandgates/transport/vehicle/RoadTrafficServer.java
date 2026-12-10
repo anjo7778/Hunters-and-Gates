@@ -51,6 +51,8 @@ public final class RoadTrafficServer {
         final long generation;
         boolean observedRegistered;
         String validatedNativeData;
+        String trafficDecision="unobserved";
+        long trafficDecisionTick=-1;
         NativeBody(AutomobileEntity body) {
             this.body=body;entityId=body.getUUID();generation=body.getPersistentData().getLong(GENERATION);
         }
@@ -177,7 +179,7 @@ public final class RoadTrafficServer {
             Trip trip = state.trip(drive.tripId); Vehicle registration = state.vehicle(drive.vehicleId);
             if (!drive.nativeBody.matches(level,drive.vehicleId,registration)
                     ||trip==null||!trip.materialized()||!drive.vehicleId.equals(trip.vehicle())) {
-                if(raw==auto||drive.nativeBody.observeRegistration(level))AutomobilityAdapter.halt(auto);
+                if(raw==auto||drive.nativeBody.observeRegistration(level))observeHalt(level,drive,auto,"original_tick_hold_1");
                 active.remove(entry.getKey(),drive);continue;
             }
             if(municipalCourier(level,auto,trip.id())&&drive.path!=null){
@@ -187,12 +189,12 @@ public final class RoadTrafficServer {
             }
             boolean registered=drive.nativeBody.observeRegistration(level);
             if(raw!=auto||!registered){
-                if(raw==auto||raw==null&&registered)AutomobilityAdapter.halt(auto);
+                if(raw==auto||raw==null&&registered)observeHalt(level,drive,auto,"original_tick_hold_2");
                 if(raw!=null||!registered)active.remove(entry.getKey(),drive);
                 continue;
             }
             if (auto.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)) {
-                AutomobilityAdapter.halt(auto);
+                observeHalt(level,drive,auto,"original_tick_hold_3");
                 if (registration.owner().kind() == ActorKind.PUBLIC && registration.renter() == null)
                     preparePublicIncidentRecovery(level,registration.id(),auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT));
                 continue;
@@ -202,7 +204,7 @@ public final class RoadTrafficServer {
                 // chunks. Keep that same body halted in the existing view owner.
                 // At most one bounded restore is attempted per tick, and a
                 // failed view waits one game second so other views get a turn.
-                AutomobilityAdapter.halt(auto);
+                observeHalt(level,drive,auto,"original_tick_hold_4");
                 if (!entry.getKey().equals(nativeRestoreCandidate)) continue;
                 var restored = TransportService.roadPath(level, state.route(trip.currentRoute()));
                 if (restored == null) {
@@ -219,7 +221,7 @@ public final class RoadTrafficServer {
                 if(level.getGameTime()%20==0&&!com.huntersandgates.citylife.CityMedicalResponse.awaitingDispatch(patient,trip))
                     tags.putBoolean(CANCEL_DISPATCH,true);
                 if(tags.getBoolean(CANCEL_DISPATCH)||auto.getPassengers().stream().anyMatch(e->!CityMedicalResponse.assignedCrew(trip,e))){
-                    AutomobilityAdapter.halt(auto);
+                    observeHalt(level,drive,auto,"original_tick_hold_5");
                     if(tags.getBoolean(CANCEL_DISPATCH)&&Math.abs(auto.getHSpeed())<=.02
                             &&auto.getDeltaMovement().horizontalDistanceSqr()<=.0004
                             &&state.canReserveRefund(trip.actor(),trip.refundable())
@@ -236,7 +238,7 @@ public final class RoadTrafficServer {
                 boolean patientPresent=auto.getPassengers().stream().anyMatch(e->e instanceof ServerPlayer p
                         &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&trip.actor().id().equals(p.getUUID()));
                 if(!patientPresent){
-                    AutomobilityAdapter.halt(auto);
+                    observeHalt(level,drive,auto,"original_tick_hold_6");
                     var tags=auto.getPersistentData();long now=level.getGameTime();
                     if(!tags.contains(PATIENT_MISSING)||tags.getLong(PATIENT_MISSING)>now)tags.putLong(PATIENT_MISSING,now);
                     if(now-tags.getLong(PATIENT_MISSING)>=PATIENT_REJOIN_GRACE
@@ -263,20 +265,20 @@ public final class RoadTrafficServer {
                 if(passenger.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,passenger.actor().id(),passenger.id(),auto))boarded=false;
                 if(passenger.actor().kind()==ActorKind.CIVILIAN&&!materializeCivilian(level,passenger,auto))boarded=false;
             }
-            if(!boarded||level.getGameTime()<auto.getPersistentData().getLong(BOARD_UNTIL)){AutomobilityAdapter.halt(auto);continue;}
+            if(!boarded||level.getGameTime()<auto.getPersistentData().getLong(BOARD_UNTIL)){observeHalt(level,drive,auto,"original_tick_hold_7");continue;}
             Route route = state.route(trip.currentRoute());
-            if (!state.available(route)) { AutomobilityAdapter.halt(auto); continue; }
+            if (!state.available(route)) { observeHalt(level,drive,auto,"original_tick_hold_8"); continue; }
             if(TransportService.nativeRoadService(route)){
                 var origin=InfrastructureServer.facility(level,route.origin()).orElse(null);var destination=InfrastructureServer.facility(level,route.destination()).orElse(null);
                 if(!NativeParkingAccess.permission(level,origin)||!NativeParkingAccess.permission(level,destination)
                         ||trip.purpose()==Purpose.PERSONAL&&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p
                         &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&trip.actor().id().equals(p.getUUID()))){
-                    AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;
+                    observeHalt(level,drive,auto,"original_tick_hold_9");state.holdObserved(trip.id(),cycle);continue;
                 }
             }
             if (drive.path.nativeObserved() && (drive.path.nativeHalfWidth() < 3
                     || !com.huntersandgates.transport.service.NativeRoadNavigation.matchesProvider(level, drive.path))) {
-                AutomobilityAdapter.halt(auto); continue;
+                observeHalt(level,drive,auto,"original_tick_hold_10"); continue;
             }
             if(trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY
                     &&registration.model().equals("huntersgates:ambulance"))
@@ -288,14 +290,14 @@ public final class RoadTrafficServer {
             auto.getPersistentData().putInt(STUCK, progress > previous + 0.01 ? 0 : Math.min(1200, stuck + 1));
             boolean player = dispatching||auto.getPassengers().stream().anyMatch(e -> e instanceof ServerPlayer);
             if (!player && (state.options().trafficDensity() == 0 || !nearPlayer(level, auto.position(), 96)&&!municipalCourier(level,auto,trip.id()))) {
-                if(TransportService.nativeRoadService(route)){AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;}
+                if(TransportService.nativeRoadService(route)){observeHalt(level,drive,auto,"original_tick_hold_11");state.holdObserved(trip.id(),cycle);continue;}
                 for(Trip passenger:state.passengers(registration.id()))state.physicalProgress(passenger.id(), (long) (progress * route.duration() / Math.max(1, drive.path.distance())));
                 retire(level, state, auto, trip, cycle); continue;
             }
             var destination = drive.path.sample(drive.path.distance(), 0);
             double remaining = drive.path.distance() - progress;
             if (remaining <= AutomobilityAdapter.parkingApproach(auto) && auto.position().distanceToSqr(new Vec3(destination.x(), destination.y(), destination.z())) < Math.pow(AutomobilityAdapter.parkingApproach(auto)+2,2)) {
-                AutomobilityAdapter.halt(auto);
+                observeHalt(level,drive,auto,"original_tick_hold_12");
                 if (drive.path.nativeObserved() && (!pavementAhead(level, drive.path, progress,
                         Math.max(1.25, auto.getBbWidth()/2.0)) || !nativeSupportAtVehicle(level, drive.path, auto))) continue;
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
@@ -304,18 +306,19 @@ public final class RoadTrafficServer {
             // The endpoint taper is a shared throat. Let its actual outgoing
             // owner clear the original blend before another car enters it.
             if (terminalDepartureAhead(level,state,drive,route,remaining,terminalDepartures)) {
-                AutomobilityAdapter.halt(auto); continue;
+                observeHalt(level,drive,auto,"original_tick_hold_13"); continue;
             }
             var target = lookAhead(drive.path, progress, auto);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
             if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !clearPath(level, drive.path,
                     new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))) {
-                AutomobilityAdapter.halt(auto);
+                observeHalt(level,drive,auto,"original_tick_hold_14");
                 if (!player && stuck >= 200&&!TransportService.nativeRoadService(route)) retire(level, state, auto, trip, cycle);
                 continue;
             }
             // Stoplights at junctions alternate north/south and east/west, with an all-red clearance phase.
-            if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStopActiveVehicle(level, auto, new Vec3(target.x(),target.y(),target.z()), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
+            if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStopActiveVehicle(level, auto, new Vec3(target.x(),target.y(),target.z()), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { observeHalt(level,drive,auto,"original_tick_hold_15"); continue; }
+            observeTrafficDecision(level,drive,"original_steer");
             AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
             if (stuck >= 1000 && !player&&!TransportService.nativeRoadService(route)) retire(level, state, auto, trip, cycle);
         }
@@ -562,6 +565,15 @@ public final class RoadTrafficServer {
 
     /** Read only the original active body, saved generation and materialized
      * ticket. HIDDEN remains a real native owner; this never loads its chunk. */
+    private static void observeTrafficDecision(ServerLevel level,Drive drive,String decision){
+        if(OBSERVE_ADMISSION){drive.nativeBody.trafficDecision=decision;drive.nativeBody.trafficDecisionTick=level.getGameTime();}
+    }
+    /** Captures the original branch only; invokes the exact original halt once.
+     * No safety query is rerun and no movement, clock or ledger is changed. */
+    private static void observeHalt(ServerLevel level,Drive drive,AutomobileEntity auto,String decision){
+        observeTrafficDecision(level,drive,decision);AutomobilityAdapter.halt(auto);
+    }
+
     private static Route terminalRoute(ServerLevel level,TransportState state,Drive drive) {
         if(drive.path==null||drive.path.nativeObserved()||drive.nativeBody.body.isRemoved()
                 ||!drive.nativeBody.body.isAlive())return null;
@@ -1276,6 +1288,18 @@ public final class RoadTrafficServer {
             facts.put("activeDriverVehicle",drive.vehicleId().toString());facts.put("activeDriverTrip",drive.tripId().toString());
             facts.put("activeDriverBodyMatches",Boolean.toString(drive.nativeBody.body==auto));
             facts.put("activeDriverGeneration",Long.toString(drive.nativeBody.generation));
+            facts.put("activeDriverPathPresent",Boolean.toString(drive.path!=null));
+            facts.put("activeDriverPathDistance",drive.path==null?"unavailable":Long.toString(drive.path.distance()));
+            facts.put("activeDriverProgressTag",Double.toString(data.getDouble(PROGRESS)));
+            facts.put("activeDriverBoardUntil",Long.toString(data.getLong(BOARD_UNTIL)));
+            facts.put("activeDriverStuckTicks",Integer.toString(data.getInt(STUCK)));
+            facts.put("activeDriverTrafficDecision",drive.nativeBody.trafficDecision);
+            facts.put("activeDriverTrafficDecisionTick",Long.toString(drive.nativeBody.trafficDecisionTick));
+            facts.put("activeDriverPassengerOwnership",auto.getPassengers().stream().limit(8)
+                    .map(e->e.getUUID()+"/lookup="+(auto.level().getEntity(e.getUUID())==e)
+                            +"/registered="+NativeEntityRegistration.contains((ServerLevel)auto.level(),e)
+                            +"/alive="+e.isAlive()+"/riding_original="+(e.getVehicle()==auto)
+                            +"/civilian_tag="+e.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)).toList().toString());
         }
         addDiagnosticFacts(target,prefix,facts);
     }

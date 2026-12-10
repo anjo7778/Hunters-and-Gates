@@ -131,6 +131,8 @@ jobs:
         id: build
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :build
+      - name: Prepare only verified Minecraft assets before native tests
+        run: python tools/prepare_neoforge_assets.py --output test-results/powers/asset-preparation
       - name: Test native System integration in a disposable game world
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer
@@ -228,7 +230,7 @@ jobs:
           import gzip,hashlib,json,os,shutil
           from pathlib import Path
           root=Path.cwd()
-          profiles=(('full',root/'addon/build/gametest-world'),('without-society',root/'addon/build/gametest-without-society'))
+          profiles=(('full',root/'addon/build/gametest-world'),('without-society',root/'addon/build/gametest-without-society'),('god',root/'addon/build/gametest-god-acquisition'),('npc-aegis',root/'addon/build/gametest-npc-aegis-acquisition'))
           observations=root/'addon/build/modern-native-evidence'
           destination=root/'test-results/powers'
           destination.mkdir(parents=True,exist_ok=True)

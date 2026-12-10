@@ -1,0 +1,30 @@
+{
+  "result-original.json": {
+    "bytes": 94572,
+    "sha256": "45467f32af79df6734cc44fbbeef19577fd68d6fe3232b319d0ba6e29125da93"
+  },
+  "original-evidence-files.json": {
+    "bytes": 3615,
+    "sha256": "2001892274d8e7c6166d5542e56e310ac75ae9a14a2246d4e52a177f7fb39ff9"
+  },
+  "artifact-original.json": {
+    "bytes": 798,
+    "sha256": "172ea4240865082665d6d65fd5619479b1e55a5e0267913063b8fe382b91a5de"
+  },
+  "retained-original.json": {
+    "bytes": 333,
+    "sha256": "d1e6d28ba1b8bd5dca626b4d8413b9c736d8a00751c69d27f3aac1a95b2c76d5"
+  },
+  "original-job.log": {
+    "bytes": 732352,
+    "sha256": "ca5bf1e91267f91b5e46e129700524c42213a8b2571c3d28ea3028059351133b"
+  },
+  "independent-reader-02.log": {
+    "bytes": 213,
+    "sha256": "811f47da203ecb5ca19bdb2e5482a01f4c16bcf81a2001443e4558d8f7d68d5b"
+  },
+  "focused-reader-controls-02.log": {
+    "bytes": 7158,
+    "sha256": "a8f422d2bf48ebf29383b642ab4a3e5d9fca7cee3a0d35e49180f88a306c3616"
+  }
+}

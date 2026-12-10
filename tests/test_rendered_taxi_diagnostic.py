@@ -8,7 +8,7 @@ import verify_modern_journeys as full
 from test_modern_journeys import synthetic
 SOURCE='a'*40
 def sample():
-    result=synthetic();result.update(status='passed',source_commit=SOURCE,fixture='modern_taxi_after_bus_diagnostic',world={'seed':24,'country_size':1024},checks=['diagnostic native shutdown completed'])
+    result=synthetic();result.update(status='diagnostic_passed',fixture_total_limit_millis=1800000,source_commit=SOURCE,fixture='modern_taxi_after_bus_diagnostic',world={'seed':24,'country_size':1024},checks=['diagnostic native shutdown completed'])
     result['journeys']={k:v for k,v in result['journeys'].items() if k in ('bus_journey','border_taxi_journey')}
     taxi=result['journeys']['border_taxi_journey'];taxi.update(gold_before=899990,gold_after=899980)
     return result
@@ -18,7 +18,7 @@ class TaxiDiagnosticRejectionTests(unittest.TestCase):
         self.assertEqual(facts['status'],'diagnostic_verified');self.assertIn('NO_MODERN_OR_REGIONAL_ACCEPTANCE',facts['scope'])
         with self.assertRaises(ValueError):full.validate_journeys(result)
     def test_failure_wrong_source_scene_scope_budget_and_missing_stop_are_rejected(self):
-        edits=[lambda r:r.update(status='failed'),lambda r:r.update(source_commit='b'*40),lambda r:r.update(fixture='modern_complete'),lambda r:r['world'].update(seed=25),lambda r:r.update(fixture_total_limit_millis=4500001),lambda r:r.update(checks=[])]
+        edits=[lambda r:r.update(status='failed'),lambda r:r.update(status='passed'),lambda r:r.update(fixture_total_limit_millis=4500000),lambda r:r.update(source_commit='b'*40),lambda r:r.update(fixture='modern_complete'),lambda r:r['world'].update(seed=25),lambda r:r.update(fixture_total_limit_millis=4500001),lambda r:r.update(checks=[])]
         for edit in edits:
             result=sample();edit(result)
             with self.subTest(edit=edit),self.assertRaises(ValueError):gate.validate(result,SOURCE)

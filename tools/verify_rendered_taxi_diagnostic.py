@@ -6,9 +6,9 @@ from verify_city_smoke import _capture,_read_file,_unique_object,_invalid_consta
 
 def validate(result,source):
     require(type(source) is str and re.fullmatch('[a-f0-9]{40}',source),"Exact original diagnostic source required")
-    require(result.get('status')=='passed' and result.get('source_commit')==source
+    require(result.get('status')=='diagnostic_passed' and result.get('source_commit')==source
             and result.get('fixture')=='modern_taxi_after_bus_diagnostic',"Require original successful explicitly partial bus/taxi diagnostic")
-    require(result.get('fixture_total_limit_millis')==4500000 and result.get('world',{}).get('seed')==24
+    require(result.get('fixture_total_limit_millis')==1800000 and result.get('world',{}).get('seed')==24
             and result.get('world',{}).get('country_size')==1024,"Original scene/clock budget changed")
     require(result.get('checks',[]).count('diagnostic native shutdown completed')==1,"Missing normal native diagnostic stop")
     journeys=mapping(result.get('journeys'),'Original road diagnostic receipts');require(len(journeys)<=64,'Unbounded diagnostic receipts');seen=set();road={}

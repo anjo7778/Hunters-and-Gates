@@ -1,0 +1,3206 @@
+{
+  "schema": 1,
+  "status": "diagnostic_passed",
+  "source_commit": "f3e646760933c7028fe9302ac40b0e569bd02ded",
+  "recorded_at": "2026-12-10T13:06:58.007214688Z",
+  "current_step": "startup",
+  "error": null,
+  "screen": "net.minecraft.client.gui.screens.TitleScreen",
+  "fixture": "modern_taxi_after_bus_diagnostic",
+  "fixture_total_limit_millis": 1800000,
+  "memory": [
+    {
+      "heap_committed_bytes": 4311744512,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3225419776,
+      "gc_millis": 1837,
+      "step": "startup",
+      "elapsed_seconds": 16,
+      "gc_collections": 65
+    },
+    {
+      "heap_committed_bytes": 4311744512,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3250585600,
+      "gc_millis": 1837,
+      "step": "startup",
+      "elapsed_seconds": 32,
+      "gc_collections": 65
+    },
+    {
+      "heap_committed_bytes": 4387241984,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 2706460016,
+      "gc_millis": 3052,
+      "step": "fresh world joined",
+      "elapsed_seconds": 105,
+      "gc_collections": 98
+    },
+    {
+      "heap_committed_bytes": 4391436288,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3319565088,
+      "gc_millis": 3384,
+      "step": "explore reserved chunks for RAIL_STATION",
+      "elapsed_seconds": 120,
+      "gc_collections": 107
+    },
+    {
+      "heap_committed_bytes": 4433379328,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3862953984,
+      "gc_millis": 3607,
+      "step": "explore reserved chunks for RAIL_STATION",
+      "elapsed_seconds": 135,
+      "gc_collections": 117
+    },
+    {
+      "heap_committed_bytes": 4445962240,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3072327680,
+      "gc_millis": 3935,
+      "step": "explore reserved chunks for BUS_TERMINAL",
+      "elapsed_seconds": 150,
+      "gc_collections": 128
+    },
+    {
+      "heap_committed_bytes": 4777312256,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3898605568,
+      "gc_millis": 4188,
+      "step": "explore reserved chunks for BUS_TERMINAL",
+      "elapsed_seconds": 165,
+      "gc_collections": 138
+    },
+    {
+      "heap_committed_bytes": 4852809728,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3177185280,
+      "gc_millis": 4557,
+      "step": "explore reserved chunks for AIRPORT",
+      "elapsed_seconds": 180,
+      "gc_collections": 148
+    },
+    {
+      "heap_committed_bytes": 5209325568,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3904591296,
+      "gc_millis": 4879,
+      "step": "explore reserved chunks for AIRPORT",
+      "elapsed_seconds": 196,
+      "gc_collections": 158
+    },
+    {
+      "heap_committed_bytes": 5452595200,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4951375872,
+      "gc_millis": 5227,
+      "step": "explore reserved chunks for AIRPORT",
+      "elapsed_seconds": 211,
+      "gc_collections": 169
+    },
+    {
+      "heap_committed_bytes": 5452595200,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3251382064,
+      "gc_millis": 5578,
+      "step": "AIRPORT rendered scene settles",
+      "elapsed_seconds": 226,
+      "gc_collections": 180
+    },
+    {
+      "heap_committed_bytes": 5465178112,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4037017600,
+      "gc_millis": 5978,
+      "step": "TRAINING_CENTER rendered scene settles",
+      "elapsed_seconds": 241,
+      "gc_collections": 192
+    },
+    {
+      "heap_committed_bytes": 5544869888,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4990701792,
+      "gc_millis": 6353,
+      "step": "explore reserved chunks for SUPERMARKET",
+      "elapsed_seconds": 256,
+      "gc_collections": 204
+    },
+    {
+      "heap_committed_bytes": 5565841408,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4484584896,
+      "gc_millis": 6590,
+      "step": "explore reserved chunks for SUPERMARKET",
+      "elapsed_seconds": 271,
+      "gc_collections": 212
+    },
+    {
+      "heap_committed_bytes": 5574230016,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4833935360,
+      "gc_millis": 6872,
+      "step": "explore reserved chunks for SUPERMARKET",
+      "elapsed_seconds": 286,
+      "gc_collections": 219
+    },
+    {
+      "heap_committed_bytes": 5658116096,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3852468224,
+      "gc_millis": 7166,
+      "step": "supermarket screenshot captured",
+      "elapsed_seconds": 301,
+      "gc_collections": 228
+    },
+    {
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3957766368,
+      "gc_millis": 7643,
+      "step": "record original customer inventory and wallet",
+      "elapsed_seconds": 316,
+      "gc_collections": 241
+    },
+    {
+      "heap_committed_bytes": 6006243328,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5386790608,
+      "gc_millis": 7890,
+      "step": "explore only bus origin and destination footprints",
+      "elapsed_seconds": 331,
+      "gc_collections": 250
+    },
+    {
+      "heap_committed_bytes": 6006243328,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4373976624,
+      "gc_millis": 8128,
+      "step": "explore only bus origin and destination footprints",
+      "elapsed_seconds": 346,
+      "gc_collections": 257
+    },
+    {
+      "heap_committed_bytes": 6006243328,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4986615744,
+      "gc_millis": 8322,
+      "step": "explore only bus origin and destination footprints",
+      "elapsed_seconds": 361,
+      "gc_collections": 263
+    },
+    {
+      "heap_committed_bytes": 6006243328,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3886022656,
+      "gc_millis": 8637,
+      "step": "explore only bus origin and destination footprints",
+      "elapsed_seconds": 376,
+      "gc_collections": 270
+    },
+    {
+      "heap_committed_bytes": 6236930048,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5119231952,
+      "gc_millis": 9134,
+      "step": "end directions using the real native terminal button",
+      "elapsed_seconds": 391,
+      "gc_collections": 283
+    },
+    {
+      "heap_committed_bytes": 6291456000,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5211422720,
+      "gc_millis": 9685,
+      "step": "wait for the actual bus departure time",
+      "elapsed_seconds": 406,
+      "gc_collections": 299
+    },
+    {
+      "heap_committed_bytes": 6291456000,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4455426208,
+      "gc_millis": 10133,
+      "step": "bus_moving screenshot captured",
+      "elapsed_seconds": 421,
+      "gc_collections": 314
+    },
+    {
+      "heap_committed_bytes": 6291456000,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5558653056,
+      "gc_millis": 10651,
+      "step": "bus travelled checkpoint 256m",
+      "elapsed_seconds": 436,
+      "gc_collections": 330
+    },
+    {
+      "heap_committed_bytes": 6291456000,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3746791680,
+      "gc_millis": 11045,
+      "step": "bus travelled checkpoint 256m",
+      "elapsed_seconds": 451,
+      "gc_collections": 348
+    },
+    {
+      "heap_committed_bytes": 6291456000,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4633206832,
+      "gc_millis": 11285,
+      "step": "bus travelled checkpoint 256m",
+      "elapsed_seconds": 466,
+      "gc_collections": 363
+    },
+    {
+      "heap_committed_bytes": 6291456000,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5416897120,
+      "gc_millis": 11737,
+      "step": "bus travelled checkpoint 256m",
+      "elapsed_seconds": 481,
+      "gc_collections": 379
+    },
+    {
+      "heap_committed_bytes": 6291456000,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5901962056,
+      "gc_millis": 11879,
+      "step": "bus travelled checkpoint 256m",
+      "elapsed_seconds": 496,
+      "gc_collections": 395
+    },
+    {
+      "heap_committed_bytes": 6291456000,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5884608512,
+      "gc_millis": 12346,
+      "step": "explore only border_taxi origin and destination footprints",
+      "elapsed_seconds": 511,
+      "gc_collections": 412
+    },
+    {
+      "heap_committed_bytes": 6668943360,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4392640408,
+      "gc_millis": 12943,
+      "step": "observe initial continuous border_taxi road movement",
+      "elapsed_seconds": 526,
+      "gc_collections": 428
+    },
+    {
+      "heap_committed_bytes": 6727663616,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5435040976,
+      "gc_millis": 13373,
+      "step": "border_taxi travelled checkpoint 256m",
+      "elapsed_seconds": 541,
+      "gc_collections": 440
+    },
+    {
+      "heap_committed_bytes": 6727663616,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4199053872,
+      "gc_millis": 13852,
+      "step": "border_taxi travelled checkpoint 512m",
+      "elapsed_seconds": 556,
+      "gc_collections": 455
+    },
+    {
+      "heap_committed_bytes": 6727663616,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4023627264,
+      "gc_millis": 14136,
+      "step": "border_taxi travelled checkpoint 512m",
+      "elapsed_seconds": 572,
+      "gc_collections": 470
+    },
+    {
+      "heap_committed_bytes": 6727663616,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5337783944,
+      "gc_millis": 14449,
+      "step": "border_taxi travelled checkpoint 512m",
+      "elapsed_seconds": 587,
+      "gc_collections": 481
+    },
+    {
+      "heap_committed_bytes": 6727663616,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4022219392,
+      "gc_millis": 15087,
+      "step": "border_taxi travelled checkpoint 512m",
+      "elapsed_seconds": 602,
+      "gc_collections": 497
+    },
+    {
+      "heap_committed_bytes": 6727663616,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4054825040,
+      "gc_millis": 15493,
+      "step": "border_taxi travelled checkpoint 512m",
+      "elapsed_seconds": 617,
+      "gc_collections": 511
+    },
+    {
+      "heap_committed_bytes": 6727663616,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5990284448,
+      "gc_millis": 15885,
+      "step": "border_taxi travelled checkpoint 512m",
+      "elapsed_seconds": 632,
+      "gc_collections": 526
+    },
+    {
+      "heap_committed_bytes": 6857687040,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 6260048384,
+      "gc_millis": 16257,
+      "step": "border_taxi travelled checkpoint 512m",
+      "elapsed_seconds": 647,
+      "gc_collections": 540
+    },
+    {
+      "heap_committed_bytes": 7012876288,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4343128576,
+      "gc_millis": 16667,
+      "step": "border_taxi travelled checkpoint 768m",
+      "elapsed_seconds": 662,
+      "gc_collections": 549
+    },
+    {
+      "heap_committed_bytes": 7138705408,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 6392119296,
+      "gc_millis": 17034,
+      "step": "border_taxi travelled checkpoint 768m",
+      "elapsed_seconds": 677,
+      "gc_collections": 557
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 6673137664,
+      "gc_millis": 17115,
+      "step": "border_taxi travelled checkpoint 768m",
+      "elapsed_seconds": 692,
+      "gc_collections": 560
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5525995520,
+      "gc_millis": 17435,
+      "step": "border_taxi travelled checkpoint 1024m",
+      "elapsed_seconds": 707,
+      "gc_collections": 567
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5087690752,
+      "gc_millis": 17577,
+      "step": "border_taxi travelled checkpoint 1280m",
+      "elapsed_seconds": 722,
+      "gc_collections": 570
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 6569851400,
+      "gc_millis": 17619,
+      "step": "border_taxi travelled checkpoint 1280m",
+      "elapsed_seconds": 737,
+      "gc_collections": 572
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4353687552,
+      "gc_millis": 17726,
+      "step": "border_taxi travelled checkpoint 1536m",
+      "elapsed_seconds": 752,
+      "gc_collections": 574
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 6408896512,
+      "gc_millis": 17749,
+      "step": "border_taxi travelled checkpoint 1792m",
+      "elapsed_seconds": 767,
+      "gc_collections": 576
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4835274032,
+      "gc_millis": 17796,
+      "step": "border_taxi travelled checkpoint 1792m",
+      "elapsed_seconds": 782,
+      "gc_collections": 577
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5808352560,
+      "gc_millis": 17796,
+      "step": "border_taxi travelled checkpoint 1792m",
+      "elapsed_seconds": 797,
+      "gc_collections": 577
+    },
+    {
+      "heap_committed_bytes": 7189037056,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5546967040,
+      "gc_millis": 17849,
+      "step": "border_taxi travelled checkpoint 5120m",
+      "elapsed_seconds": 812,
+      "gc_collections": 578
+    }
+  ],
+  "flight_slowdown_observation": {
+    "closed": true,
+    "file": "diagnostic-flight-slowdown-modern-smoke.txt",
+    "maximum_file_bytes": 131072,
+    "observer_errors": 0,
+    "rejected_contexts": 0,
+    "retained": 0,
+    "scope": "DIAGNOSTIC_ONLY_NO_ACCEPTANCE",
+    "capture_attempts": 0
+  },
+  "runtime_cost": {
+    "dropped_sessions": 0,
+    "active_transport_passes": 0,
+    "windows": {
+      "journeys": {
+        "transport_returned_work_items": 19291,
+        "resource_samples": 449,
+        "server_ticks": {
+          "min_nanos": 525041,
+          "mean_nanos": 3.0283668302053113E7,
+          "max_nanos": 1023754508,
+          "p50_upper_nanos": 67108863,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            202,
+            64,
+            2252,
+            865,
+            320,
+            322,
+            4818,
+            115,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_upper_nanos": 67108863,
+          "count": 8962,
+          "p99_upper_nanos": 134217727,
+          "sum_nanos": 271402235323
+        },
+        "transport_work_lists": 8962,
+        "sampled_jvm_heap_committed_high_water_bytes": 7189037056,
+        "transport_max_requested_budget": 8,
+        "sampled_jvm_heap_used_high_water_bytes": 6729234952,
+        "transport_budget_violations": 0,
+        "last_game_tick": 11358,
+        "first_game_tick": 2397,
+        "loaded_chunk_holders_high_water": 5850,
+        "transport_nonempty_work_lists": 2616,
+        "resource_observation_nanos": 29956425,
+        "levels_high_water": 19,
+        "visible_entities_high_water": 80,
+        "transport_max_work_items": 8,
+        "transport_passes": {
+          "min_nanos": 5508,
+          "mean_nanos": 38717.57654541397,
+          "max_nanos": 5116231,
+          "p50_upper_nanos": 32767,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            186,
+            86,
+            6476,
+            1469,
+            626,
+            93,
+            7,
+            3,
+            3,
+            11,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_upper_nanos": 131071,
+          "count": 8962,
+          "p99_upper_nanos": 262143,
+          "sum_nanos": 346986921
+        }
+      },
+      "setup": {
+        "transport_returned_work_items": 336,
+        "resource_samples": 120,
+        "server_ticks": {
+          "min_nanos": 658852,
+          "mean_nanos": 2.2543815151439298E7,
+          "max_nanos": 1391330182,
+          "p50_upper_nanos": 16777215,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            208,
+            319,
+            290,
+            373,
+            241,
+            211,
+            684,
+            53,
+            15,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_upper_nanos": 67108863,
+          "count": 2397,
+          "p99_upper_nanos": 134217727,
+          "sum_nanos": 54037524918
+        },
+        "transport_work_lists": 2300,
+        "sampled_jvm_heap_committed_high_water_bytes": 6006243328,
+        "transport_max_requested_budget": 8,
+        "sampled_jvm_heap_used_high_water_bytes": 5512499680,
+        "transport_budget_violations": 0,
+        "last_game_tick": 2396,
+        "first_game_tick": 0,
+        "loaded_chunk_holders_high_water": 5033,
+        "transport_nonempty_work_lists": 56,
+        "resource_observation_nanos": 11148432,
+        "levels_high_water": 19,
+        "visible_entities_high_water": 57,
+        "transport_max_work_items": 8,
+        "transport_passes": {
+          "min_nanos": 1963,
+          "mean_nanos": 19186.692173913045,
+          "max_nanos": 3646760,
+          "p50_upper_nanos": 16383,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            497,
+            561,
+            650,
+            487,
+            46,
+            12,
+            34,
+            7,
+            2,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_upper_nanos": 32767,
+          "count": 2300,
+          "p99_upper_nanos": 262143,
+          "sum_nanos": 44129392
+        }
+      },
+      "reopen": {
+        "transport_returned_work_items": 0,
+        "resource_samples": 0,
+        "server_ticks": {
+          "min_nanos": 0,
+          "mean_nanos": 0.0,
+          "max_nanos": 0,
+          "p50_upper_nanos": 0,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_upper_nanos": 0,
+          "count": 0,
+          "p99_upper_nanos": 0,
+          "sum_nanos": 0
+        },
+        "transport_work_lists": 0,
+        "sampled_jvm_heap_committed_high_water_bytes": 0,
+        "transport_max_requested_budget": 0,
+        "sampled_jvm_heap_used_high_water_bytes": 0,
+        "transport_budget_violations": 0,
+        "last_game_tick": -1,
+        "first_game_tick": -1,
+        "loaded_chunk_holders_high_water": 0,
+        "transport_nonempty_work_lists": 0,
+        "resource_observation_nanos": 0,
+        "levels_high_water": 0,
+        "visible_entities_high_water": 0,
+        "transport_max_work_items": 0,
+        "transport_passes": {
+          "min_nanos": 0,
+          "mean_nanos": 0.0,
+          "max_nanos": 0,
+          "p50_upper_nanos": 0,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_upper_nanos": 0,
+          "count": 0,
+          "p99_upper_nanos": 0,
+          "sum_nanos": 0
+        }
+      }
+    },
+    "observer": "native_head_return_v1",
+    "active_ticks": 0,
+    "unbalanced_contexts": 0,
+    "totals": {
+      "transport_returned_work_items": 19627,
+      "resource_samples": 569,
+      "server_ticks": {
+        "min_nanos": 525041,
+        "mean_nanos": 2.8650388259617925E7,
+        "max_nanos": 1391330182,
+        "p50_upper_nanos": 67108863,
+        "buckets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          410,
+          383,
+          2542,
+          1238,
+          561,
+          533,
+          5502,
+          168,
+          18,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p95_upper_nanos": 67108863,
+        "count": 11359,
+        "p99_upper_nanos": 134217727,
+        "sum_nanos": 325439760241
+      },
+      "transport_work_lists": 11262,
+      "sampled_jvm_heap_committed_high_water_bytes": 7189037056,
+      "transport_max_requested_budget": 8,
+      "sampled_jvm_heap_used_high_water_bytes": 6729234952,
+      "transport_budget_violations": 0,
+      "last_game_tick": 11358,
+      "first_game_tick": 0,
+      "loaded_chunk_holders_high_water": 5850,
+      "transport_nonempty_work_lists": 2672,
+      "resource_observation_nanos": 41104857,
+      "levels_high_water": 19,
+      "visible_entities_high_water": 80,
+      "transport_max_work_items": 8,
+      "transport_passes": {
+        "min_nanos": 1963,
+        "mean_nanos": 34728.850381814955,
+        "max_nanos": 5116231,
+        "p50_upper_nanos": 32767,
+        "buckets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          497,
+          747,
+          736,
+          6963,
+          1515,
+          638,
+          127,
+          14,
+          5,
+          4,
+          13,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "p95_upper_nanos": 131071,
+        "count": 11262,
+        "p99_upper_nanos": 262143,
+        "sum_nanos": 391116313
+      }
+    },
+    "clock": "System.nanoTime",
+    "limits": {
+      "histogram_buckets": 64,
+      "resource_interval_ticks": 20,
+      "windows": 3,
+      "max_sessions": 4
+    },
+    "sessions": [
+      {
+        "first_game_tick": 0,
+        "index": 1,
+        "last_game_tick": 11358,
+        "tick_samples": 11359
+      }
+    ],
+    "schema": 1,
+    "observer_errors": 0,
+    "environment": {
+      "heap_max_bytes": 8589934592,
+      "java_version": "21.0.13.1",
+      "jvm_limits": [
+        "-Xms512m",
+        "-Xmx8192m"
+      ],
+      "available_processors": 4,
+      "os_name": "Linux",
+      "scope": "JVM-visible processor availability and heap limit; the processor count may be explicitly capped and is not a physical-host core count. The rendered fixture uses its existing 30 FPS cap and five-chunk view/simulation settings.",
+      "vm_name": "OpenJDK 64-Bit Server VM",
+      "os_arch": "amd64"
+    },
+    "resource_scope": "Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels, and sample MemoryMXBean heap use/commitment. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records. Heap samples cover this complete client/server JVM, not the addon alone, and can miss between-sample peaks; they exclude nonheap/native memory and do not force garbage collection.",
+    "scope": "Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim."
+  },
+  "native_journey_observations": {
+    "border_taxi_road": {
+      "passenger_position": [
+        411.027279993433,
+        72.2125,
+        -97.10109373957151
+      ],
+      "road_distance": 1743,
+      "observed_tick": 11183,
+      "diagnostics": {
+        "yaw": "-88.83335",
+        "input": "true/false/-0.024347607",
+        "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da]",
+        "rigidBoxUnloadedChunks": "[]",
+        "rigidBoxBlocksAvailable": "true",
+        "nativeDistanceTicking": "true",
+        "position": "(410.72375247320264, 72.0, -97.54486569053596)",
+        "vehicleStatus": "TRAVELLING",
+        "driverStop": "clear",
+        "signalGameTick": "11183",
+        "speed": "0.5273858",
+        "nativeChunk": "[25, -7]",
+        "driverCommand": "target\u003d(422.02969059150337, 72.5, -97.5)/stop\u003dfalse/until\u003d11203/target_speed\u003d0.55",
+        "routeAvailable": "true",
+        "nativeIncident": "none",
+        "boardingTicks": "0",
+        "target": "(422.02969059150337, 72.0, -97.5)",
+        "clearancePolicy": "completed_per_column_grade",
+        "loadedAhead": "true",
+        "stuckTicks": "0",
+        "state": "active",
+        "clearanceEntities": "[]",
+        "rigidBoxBlocks": "[]",
+        "clear": "true",
+        "nativeHitboxes": "[AABB[408.2591942990172, 72.0, -98.45189365210048] -\u003e [410.0091942990172, 74.40000009536743, -96.70189365210048], AABB[409.84875247320264, 72.0, -98.41986569053596] -\u003e [411.59875247320264, 74.40000009536743, -96.66986569053596], AABB[410.38368441277356, 72.0, -98.40534521977871] -\u003e [412.13368441277356, 74.40000009536743, -96.65534521977871]]",
+        "controller": "null",
+        "signalStop": "false",
+        "signalApproach": "west",
+        "playerTracking": "[2c6c04d7-358b-3034-a651-77d6014b06da/ticks\u003d8354/position\u003d(411.027279993433, 72.2125, -97.10109373957151)/lastSection\u003dSectionPos{x\u003d25, y\u003d4, z\u003d-7}/camera\u003d2c6c04d7-358b-3034-a651-77d6014b06da/ticking\u003dtrue]",
+        "signalBodyGeometry": "original_native_hitboxes",
+        "signalReason": "clear",
+        "clearanceEntityShapes": "0",
+        "signalDirection": "(0.9997915029525757, -0.0, 0.02041970007121563)",
+        "pavementAhead": "true",
+        "progress": "1717.2237524732027/1743",
+        "routeStatus": "PROVISIONED",
+        "nativeEntityTicking": "true",
+        "closedRouteEdges": "[]",
+        "nativeFrozen": "false",
+        "nativeTicks": "4220",
+        "nativeVelocity": "(0.5273131173072387, -0.0, 0.008753745403644868)",
+        "signalPhase": "383",
+        "destructionProjectionReady": "true",
+        "front": "CityAutopilotAttachment"
+      },
+      "destination": "f/1/0/rail_station/0",
+      "observed_distance": 1686.4277821866458,
+      "mode": "TAXI",
+      "ticket": "4711388c-0ebe-4505-b61a-449fe373790d",
+      "current_gold": 929921,
+      "projected_progress": 1717.2237524732027,
+      "origin": "f/0/1/bus_terminal/0",
+      "native_vehicle": "8c6d9501-88e0-3db3-a397-c920231b1ec6",
+      "gold_after_purchase": 929921,
+      "ticket_status": "TRAVELLING",
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "position": [
+        410.72375247320264,
+        72.0,
+        -97.54486569053596
+      ],
+      "fare": 14,
+      "kind": "native_road",
+      "native_entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8"
+    },
+    "bus_road": {
+      "passenger_position": [
+        -850.1097500345081,
+        72.2125,
+        -349.1373467297356
+      ],
+      "road_distance": 210,
+      "observed_tick": 5014,
+      "diagnostics": {
+        "yaw": "0.7385092",
+        "input": "true/false/0.24737054",
+        "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da]",
+        "rigidBoxUnloadedChunks": "[]",
+        "rigidBoxBlocksAvailable": "true",
+        "nativeDistanceTicking": "true",
+        "position": "(-849.5166852428462, 72.0, -351.5048993485576)",
+        "vehicleStatus": "TRAVELLING",
+        "driverStop": "clear",
+        "signalGameTick": "5014",
+        "speed": "0.5414544",
+        "nativeChunk": "[-54, -22]",
+        "driverCommand": "target\u003d(-850.9963254885818, 72.5, -345.5)/stop\u003dfalse/until\u003d5034/target_speed\u003d0.55",
+        "routeAvailable": "true",
+        "nativeIncident": "none",
+        "boardingTicks": "0",
+        "target": "(-850.9963254885818, 72.0, -345.5)",
+        "clearancePolicy": "completed_per_column_grade",
+        "loadedAhead": "true",
+        "stuckTicks": "1200",
+        "state": "active",
+        "clearanceEntities": "[]",
+        "rigidBoxBlocks": "[]",
+        "clear": "true",
+        "nativeHitboxes": "[AABB[-850.5566293881674, 72.0, -354.31725398063986] -\u003e [-848.4316293881674, 74.95000004768372, -352.19225398063986], AABB[-850.5791852428462, 72.0, -352.5673993485576] -\u003e [-848.4541852428462, 74.95000004768372, -350.4423993485576], AABB[-850.5523216891003, 72.0, -352.9768244259281] -\u003e [-848.4273216891003, 74.95000004768372, -350.8518244259281]]",
+        "controller": "null",
+        "signalStop": "false",
+        "signalApproach": "north",
+        "playerTracking": "[2c6c04d7-358b-3034-a651-77d6014b06da/ticks\u003d3672/position\u003d(-850.1097500345081, 72.2125, -349.1373467297356)/lastSection\u003dSectionPos{x\u003d-54, y\u003d4, z\u003d-22}/camera\u003d2c6c04d7-358b-3034-a651-77d6014b06da/ticking\u003dfalse]",
+        "signalBodyGeometry": "original_native_hitboxes",
+        "signalReason": "clear",
+        "clearanceEntityShapes": "0",
+        "signalDirection": "(-0.012846735306084156, -0.0, 0.9999162554740906)",
+        "pavementAhead": "true",
+        "progress": "184.99510065144239/210",
+        "routeStatus": "PROVISIONED",
+        "nativeEntityTicking": "false",
+        "closedRouteEdges": "[]",
+        "nativeFrozen": "false",
+        "nativeTicks": "526",
+        "nativeVelocity": "(-0.01934670150208956, -0.0, 0.5411086259896679)",
+        "signalPhase": "214",
+        "destructionProjectionReady": "true",
+        "front": "CityAutopilotAttachment"
+      },
+      "destination": "f/0/1/bus_terminal/0",
+      "observed_distance": 170.8715488166247,
+      "mode": "BUS",
+      "ticket": "94736fdc-cfea-4387-80d3-ebec33240a30",
+      "current_gold": 929935,
+      "projected_progress": 184.99510065144239,
+      "origin": "f/0/1/bus_stop/0",
+      "native_vehicle": "71eb669d-8972-36bb-b322-b11d6c462187",
+      "gold_after_purchase": 929935,
+      "ticket_status": "TRAVELLING",
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "position": [
+        -849.5166852428462,
+        72.0,
+        -351.5048993485576
+      ],
+      "fare": 1,
+      "kind": "native_road",
+      "native_entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca"
+    }
+  },
+  "observer_protection": {
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "cancelled_mob_damage_events": 0,
+    "entry_ability_invulnerable": false,
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "active": false,
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative.",
+    "entry_entity_invulnerable": false,
+    "entity_or_ability_state_modified": false,
+    "entry_server_tick": 2397,
+    "entry_game_mode": "survival"
+  },
+  "scope": "DIAGNOSTIC ONLY: one actual native paid taxi journey; not complete transport, reload or Phase4 acceptance.",
+  "world": {
+    "identities": {
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+      "facilities": "af6b7d4b7b1b379b8ef928c39e6be72e88d18beaf1b9665ed8dac737970d601c",
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+      "rail": "07d967d3102a006465b0653defa662fe75f887f06223a7720557b35f96f1536b",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0"
+    },
+    "showcase_country": 1,
+    "country_size": 1024,
+    "admitted_sites": [
+      {
+        "capital": false,
+        "city": 1,
+        "country": 0
+      },
+      {
+        "capital": true,
+        "city": 0,
+        "country": 1
+      }
+    ],
+    "native_rail_segments": 38,
+    "road_vertices": 414,
+    "regional_sites_per_country": 1,
+    "coastal_sites": 0,
+    "rail_omissions": [],
+    "seed": 24,
+    "countries": 2,
+    "facilities": 77,
+    "coastal_exclusions": []
+  },
+  "facilities": {
+    "f/1/0/airport/0": {
+      "palette": {
+        "minecraft:gray_concrete": 15870,
+        "minecraft:iron_bars": 12,
+        "minecraft:lectern": 9,
+        "minecraft:light_blue_stained_glass": 1364,
+        "minecraft:sea_lantern": 36,
+        "minecraft:smooth_quartz": 3726,
+        "minecraft:smooth_quartz_stairs": 71,
+        "minecraft:smooth_stone": 73838,
+        "minecraft:white_concrete": 3123,
+        "mtr:platform": 114
+      },
+      "kind": "AIRPORT",
+      "sha256": "c2877eb2b04b319595f489dc8734c04dc3b16805a7d2d55b23ea18bfead766d0",
+      "entrance": [
+        575,
+        72,
+        176
+      ],
+      "entrance_clear": true,
+      "complete": true,
+      "chunks": 72,
+      "block_count": 976896,
+      "bounds": [
+        480,
+        67,
+        176,
+        671,
+        119,
+        271
+      ]
+    },
+    "f/1/0/training_center/0": {
+      "palette": {
+        "minecraft:beacon": 1,
+        "minecraft:brewing_stand": 1,
+        "minecraft:enchanting_table": 1,
+        "minecraft:gray_concrete": 344,
+        "minecraft:iron_bars": 12,
+        "minecraft:iron_door": 6,
+        "minecraft:lectern": 2,
+        "minecraft:light_blue_stained_glass": 586,
+        "minecraft:lodestone": 1,
+        "minecraft:redstone_lamp": 1,
+        "minecraft:reinforced_deepslate": 4832,
+        "minecraft:sea_lantern": 89,
+        "minecraft:smooth_quartz": 5432,
+        "minecraft:smooth_quartz_slab": 172,
+        "minecraft:smooth_quartz_stairs": 32,
+        "minecraft:smooth_stone": 10368,
+        "minecraft:target": 2,
+        "minecraft:white_concrete": 781
+      },
+      "kind": "TRAINING_CENTER",
+      "sha256": "7f191433ec0461673a154634244f2411bf424e8206b55e6c5cb8487c3b75ec67",
+      "entrance": [
+        503,
+        72,
+        -113
+      ],
+      "entrance_clear": true,
+      "complete": true,
+      "chunks": 9,
+      "block_count": 71424,
+      "bounds": [
+        480,
+        59,
+        -160,
+        527,
+        89,
+        -113
+      ]
+    },
+    "f/1/0/parking/0": {
+      "palette": {
+        "minecraft:gray_concrete": 928,
+        "minecraft:iron_bars": 12,
+        "minecraft:lectern": 1,
+        "minecraft:sea_lantern": 5,
+        "minecraft:smooth_stone": 4096,
+        "minecraft:white_concrete": 96
+      },
+      "kind": "PARKING",
+      "sha256": "6b76f1e16f1f563b0c5b45ea7870d7a05f4449d634ef0f3e112d34440e446f15",
+      "entrance": [
+        287,
+        72,
+        -128
+      ],
+      "entrance_clear": true,
+      "complete": true,
+      "chunks": 4,
+      "block_count": 17408,
+      "bounds": [
+        256,
+        67,
+        -144,
+        287,
+        83,
+        -113
+      ]
+    },
+    "f/1/0/supermarket/0": {
+      "palette": {
+        "minecraft:barrel": 6,
+        "minecraft:copper_block": 2,
+        "minecraft:crafting_table": 1,
+        "minecraft:dirt": 1,
+        "minecraft:gray_concrete": 108,
+        "minecraft:iron_bars": 13,
+        "minecraft:iron_block": 1,
+        "minecraft:iron_door": 6,
+        "minecraft:lectern": 2,
+        "minecraft:light_blue_stained_glass": 419,
+        "minecraft:oak_sapling": 1,
+        "minecraft:sea_lantern": 19,
+        "minecraft:smoker": 1,
+        "minecraft:smooth_quartz": 1338,
+        "minecraft:smooth_quartz_slab": 108,
+        "minecraft:smooth_quartz_stairs": 11,
+        "minecraft:smooth_stone": 4336,
+        "minecraft:smooth_stone_slab": 5,
+        "minecraft:white_concrete": 245
+      },
+      "kind": "SUPERMARKET",
+      "sha256": "60a3fa2145bc065f577d8931dd12af9742d0ae2df58b3dd367e3eae1ed7da96f",
+      "entrance": [
+        367,
+        72,
+        96
+      ],
+      "entrance_clear": true,
+      "complete": true,
+      "chunks": 4,
+      "block_count": 18432,
+      "bounds": [
+        352,
+        67,
+        96,
+        383,
+        84,
+        127
+      ]
+    },
+    "f/1/0/bus_terminal/0": {
+      "palette": {
+        "minecraft:barrel": 1,
+        "minecraft:gray_concrete": 140,
+        "minecraft:iron_bars": 12,
+        "minecraft:iron_door": 6,
+        "minecraft:lectern": 2,
+        "minecraft:light_blue_stained_glass": 234,
+        "minecraft:sea_lantern": 29,
+        "minecraft:smooth_quartz": 2324,
+        "minecraft:smooth_quartz_slab": 140,
+        "minecraft:smooth_stone": 6448,
+        "minecraft:smooth_stone_slab": 5,
+        "minecraft:white_concrete": 317
+      },
+      "kind": "BUS_TERMINAL",
+      "sha256": "1a83468a19dcd2af055ad50d2377232b6d3778846586181ddfe125a868ceec66",
+      "entrance": [
+        528,
+        72,
+        -8
+      ],
+      "entrance_clear": true,
+      "complete": true,
+      "chunks": 6,
+      "block_count": 27648,
+      "bounds": [
+        528,
+        67,
+        -32,
+        559,
+        84,
+        15
+      ]
+    },
+    "f/1/0/hospital/0": {
+      "palette": {
+        "minecraft:brewing_stand": 3,
+        "minecraft:gray_concrete": 420,
+        "minecraft:iron_bars": 12,
+        "minecraft:iron_door": 6,
+        "minecraft:lectern": 4,
+        "minecraft:light_blue_stained_glass": 714,
+        "minecraft:sea_lantern": 77,
+        "minecraft:smooth_quartz": 4488,
+        "minecraft:smooth_quartz_slab": 140,
+        "minecraft:smooth_quartz_stairs": 20,
+        "minecraft:smooth_stone": 6448,
+        "minecraft:smooth_stone_slab": 15,
+        "minecraft:white_bed": 24,
+        "minecraft:white_concrete": 957
+      },
+      "kind": "HOSPITAL",
+      "sha256": "1a1068d8d13fed1fa4d3bec701743984a2bc4ac53fd645c886280820a48c4f60",
+      "entrance": [
+        319,
+        72,
+        -56
+      ],
+      "entrance_clear": true,
+      "complete": true,
+      "chunks": 6,
+      "block_count": 43008,
+      "bounds": [
+        288,
+        67,
+        -80,
+        319,
+        94,
+        -33
+      ]
+    },
+    "f/1/0/penthouse/0": {
+      "palette": {
+        "minecraft:barrel": 2,
+        "minecraft:crafting_table": 2,
+        "minecraft:flower_pot": 8,
+        "minecraft:furnace": 2,
+        "minecraft:gray_concrete": 1080,
+        "minecraft:iron_bars": 12,
+        "minecraft:iron_door": 6,
+        "minecraft:lectern": 1,
+        "minecraft:light_blue_bed": 4,
+        "minecraft:light_blue_stained_glass": 1834,
+        "minecraft:oak_fence": 2,
+        "minecraft:oak_pressure_plate": 2,
+        "minecraft:sea_lantern": 165,
+        "minecraft:smooth_quartz": 7454,
+        "minecraft:smooth_quartz_slab": 108,
+        "minecraft:smooth_quartz_stairs": 130,
+        "minecraft:smooth_stone": 4336,
+        "minecraft:water_cauldron": 2,
+        "minecraft:white_concrete": 2477
+      },
+      "kind": "PENTHOUSE",
+      "sha256": "16d9bdd43122e98234fb9b2459734adf2997cabd27d8ef489f33a704df6d1660",
+      "entrance": [
+        223,
+        72,
+        -96
+      ],
+      "entrance_clear": true,
+      "complete": true,
+      "chunks": 4,
+      "block_count": 64512,
+      "bounds": [
+        192,
+        67,
+        -112,
+        223,
+        129,
+        -81
+      ]
+    },
+    "f/1/0/rail_station/0": {
+      "palette": {
+        "minecraft:gray_concrete": 400,
+        "minecraft:iron_bars": 119,
+        "minecraft:lectern": 2,
+        "minecraft:polished_andesite": 18,
+        "minecraft:sea_lantern": 5,
+        "minecraft:smooth_quartz": 1364,
+        "minecraft:smooth_quartz_slab": 656,
+        "minecraft:smooth_quartz_stairs": 53,
+        "minecraft:smooth_stone": 7252,
+        "minecraft:yellow_concrete": 44,
+        "mtr:platform": 234
+      },
+      "kind": "RAIL_STATION",
+      "sha256": "6f6be095eb167595f741b91d1e6dfbdd8d9aecebd2d5911df8b7170b9e53c308",
+      "entrance": [
+        423,
+        72,
+        -113
+      ],
+      "entrance_clear": true,
+      "complete": true,
+      "chunks": 6,
+      "block_count": 56832,
+      "bounds": [
+        400,
+        67,
+        -144,
+        447,
+        103,
+        -113
+      ]
+    }
+  },
+  "services": {
+    "purchased_property": "f/1/0/penthouse/0",
+    "terminal_action_page": {
+      "total": 32,
+      "visible_rows": [
+        "Dummy",
+        "Dummy · choose difficulty"
+      ],
+      "offset": 0,
+      "verb": "train",
+      "active_widgets": [
+        "Overview",
+        "Travel",
+        "Property",
+        "Garage",
+        "Services",
+        "Directory",
+        "Practice · E",
+        "Practice · D",
+        "Practice · C",
+        "Next",
+        "Refresh",
+        "Close"
+      ]
+    },
+    "gold_after_purchase": 930000,
+    "original_retail_utilities": {
+      "power_capacity": 6,
+      "power_status": "SUPPLIED",
+      "retail": "f/1/0/supermarket/0",
+      "water_status": "SUPPLIED",
+      "source_receipt_ready": true,
+      "power_allocated": 4,
+      "civic": "f/1/0/government/0",
+      "water_allocated": 3,
+      "source_ready": true,
+      "water_capacity": 6
+    },
+    "price": 70000
+  },
+  "reload": {},
+  "journeys": {
+    "border_taxi_journey": {
+      "route_corridor_preload_requests": 0,
+      "native_vehicle": "8c6d9501-88e0-3db3-a397-c920231b1ec6",
+      "continuity": "One saved vehicle UUID and an actual passenger throughout travel; bounded native arrival alighting only",
+      "maximum_observed_step": 22.661609741214683,
+      "mode": "TAXI",
+      "observed_distance": 1704.904177460596,
+      "gold_before": 929935,
+      "gold_after": 929921,
+      "road_distance": 1743,
+      "native_entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+      "fare": 14,
+      "explicit_endpoint_chunk_requests": 6,
+      "ticket": "4711388c-0ebe-4505-b61a-449fe373790d",
+      "destination": "f/1/0/rail_station/0",
+      "origin": "f/0/1/bus_terminal/0",
+      "samples": [
+        {
+          "progress": 0.0,
+          "tick": 5507,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -861.5773300193243,
+            72.0,
+            -342.8939444711751
+          ]
+        },
+        {
+          "progress": 72.09182296775884,
+          "tick": 5647,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -792.4081770322412,
+            72.0,
+            -341.5008788079472
+          ]
+        },
+        {
+          "progress": 116.54337077731412,
+          "tick": 5747,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -777.2812444655605,
+            72.0,
+            -315.9566292226859
+          ]
+        },
+        {
+          "progress": 151.04379634128247,
+          "tick": 5848,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -768.4562036587175,
+            72.0,
+            -287.1491663292569
+          ]
+        },
+        {
+          "progress": 201.18502574795707,
+          "tick": 5948,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -718.3149742520429,
+            72.0,
+            -286.5072497848498
+          ]
+        },
+        {
+          "progress": 231.2325141018298,
+          "tick": 6050,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -688.2674858981702,
+            71.0,
+            -286.4997031049828
+          ]
+        },
+        {
+          "progress": 263.5267258300147,
+          "tick": 6151,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -655.9732741699853,
+            70.0,
+            -286.50002173134374
+          ]
+        },
+        {
+          "progress": 263.5267258300147,
+          "tick": 6251,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -655.9732741699853,
+            70.0,
+            -286.50002173134374
+          ]
+        },
+        {
+          "progress": 263.5267258300147,
+          "tick": 6351,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -655.9732741699853,
+            70.0,
+            -286.50002173134374
+          ]
+        },
+        {
+          "progress": 263.5267258300147,
+          "tick": 6454,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -655.9732741699853,
+            70.0,
+            -286.50002173134374
+          ]
+        },
+        {
+          "progress": 279.6587462438847,
+          "tick": 6554,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -639.8412537561153,
+            70.0,
+            -286.50003288845176
+          ]
+        },
+        {
+          "progress": 279.6587462438847,
+          "tick": 6655,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -639.8412537561153,
+            70.0,
+            -286.50003288845176
+          ]
+        },
+        {
+          "progress": 279.6587462438847,
+          "tick": 6755,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -639.8412537561153,
+            70.0,
+            -286.50003288845176
+          ]
+        },
+        {
+          "progress": 279.6587462438847,
+          "tick": 6856,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -639.8412537561153,
+            70.0,
+            -286.50003288845176
+          ]
+        },
+        {
+          "progress": 279.6587462438847,
+          "tick": 6956,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -639.8412537561153,
+            70.0,
+            -286.50003288845176
+          ]
+        },
+        {
+          "progress": 295.806756318977,
+          "tick": 7057,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -623.693243681023,
+            70.0,
+            -286.50003398063757
+          ]
+        },
+        {
+          "progress": 295.806756318977,
+          "tick": 7158,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -623.693243681023,
+            70.0,
+            -286.50003398063757
+          ]
+        },
+        {
+          "progress": 307.105057240894,
+          "tick": 7258,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -612.394942759106,
+            70.0,
+            -286.50003447450223
+          ]
+        },
+        {
+          "progress": 327.6021126522328,
+          "tick": 7358,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -591.8978873477672,
+            69.0,
+            -286.5000353704569
+          ]
+        },
+        {
+          "progress": 327.6021126522328,
+          "tick": 7458,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -591.8978873477672,
+            69.0,
+            -286.5000353704569
+          ]
+        },
+        {
+          "progress": 327.6021126522328,
+          "tick": 7559,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -591.8978873477672,
+            69.0,
+            -286.5000353704569
+          ]
+        },
+        {
+          "progress": 327.6021126522328,
+          "tick": 7659,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -591.8978873477672,
+            69.0,
+            -286.5000353704569
+          ]
+        },
+        {
+          "progress": 339.80886933715897,
+          "tick": 7760,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -579.691130662841,
+            69.0,
+            -286.5000380955237
+          ]
+        },
+        {
+          "progress": 392.66370681436615,
+          "tick": 7862,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -526.8362931856338,
+            69.0,
+            -286.50002962265995
+          ]
+        },
+        {
+          "progress": 437.93478315507076,
+          "tick": 7963,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -506.07165326468544,
+            69.0,
+            -265.56521684492924
+          ]
+        },
+        {
+          "progress": 491.25371433752787,
+          "tick": 8063,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -506.49931158843026,
+            69.0,
+            -212.2462856624721
+          ]
+        },
+        {
+          "progress": 545.6145263283454,
+          "tick": 8164,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -506.50003296840197,
+            69.0,
+            -157.88547367165464
+          ]
+        },
+        {
+          "progress": 600.4546040265761,
+          "tick": 8266,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -506.50003585305853,
+            69.0,
+            -103.0453959734239
+          ]
+        },
+        {
+          "progress": 654.752181109686,
+          "tick": 8367,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -506.50002828364916,
+            68.0,
+            -48.74781889031395
+          ]
+        },
+        {
+          "progress": 665.2905688068746,
+          "tick": 8467,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -506.5000300824263,
+            68.0,
+            -38.209431193125425
+          ]
+        },
+        {
+          "progress": 665.2905688068746,
+          "tick": 8567,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -506.5000300824263,
+            68.0,
+            -38.209431193125425
+          ]
+        },
+        {
+          "progress": 670.9887426203965,
+          "tick": 8667,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -506.5000294986288,
+            68.0,
+            -32.51125737960356
+          ]
+        },
+        {
+          "progress": 708.1826953837067,
+          "tick": 8768,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -483.3173046162933,
+            68.0,
+            -14.229051551191379
+          ]
+        },
+        {
+          "progress": 761.4929099225926,
+          "tick": 8868,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -430.0070900774073,
+            68.0,
+            -14.500483823713054
+          ]
+        },
+        {
+          "progress": 801.6759716624238,
+          "tick": 8969,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -405.8240283375762,
+            68.0,
+            1.4593529449251004
+          ]
+        },
+        {
+          "progress": 852.8779733780768,
+          "tick": 9069,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -354.6220266219232,
+            68.0,
+            1.4945281503338461
+          ]
+        },
+        {
+          "progress": 906.6955471939693,
+          "tick": 9169,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -300.8044528060306,
+            68.0,
+            1.4999872163531085
+          ]
+        },
+        {
+          "progress": 961.5449155873766,
+          "tick": 9271,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -245.95508441262336,
+            68.0,
+            1.4999654236582556
+          ]
+        },
+        {
+          "progress": 1015.3082590407839,
+          "tick": 9371,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -192.19174095921608,
+            68.0,
+            1.4999653871209477
+          ]
+        },
+        {
+          "progress": 1069.0874878472796,
+          "tick": 9471,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -138.4125121527204,
+            68.0,
+            1.4999653508381
+          ]
+        },
+        {
+          "progress": 1122.8826020068636,
+          "tick": 9571,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -84.61739799313636,
+            68.0,
+            1.4999653785211868
+          ]
+        },
+        {
+          "progress": 1176.693601519536,
+          "tick": 9671,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            -30.80639848046394,
+            68.0,
+            1.4999653419126613
+          ]
+        },
+        {
+          "progress": 1231.578382939767,
+          "tick": 9773,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            24.078382939766872,
+            69.5,
+            1.499965328618125
+          ]
+        },
+        {
+          "progress": 1285.9395979947558,
+          "tick": 9874,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            78.43959799475573,
+            75.5,
+            1.4999653575981873
+          ]
+        },
+        {
+          "progress": 1340.283696145486,
+          "tick": 9975,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            132.78369614548586,
+            80.0,
+            1.4999653794777474
+          ]
+        },
+        {
+          "progress": 1394.0382326549998,
+          "tick": 10075,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            186.53823265499972,
+            74.40000000223517,
+            1.4999654086705794
+          ]
+        },
+        {
+          "progress": 1448.3510981506815,
+          "tick": 10176,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            240.85109815068148,
+            73.0,
+            1.4999653489078475
+          ]
+        },
+        {
+          "progress": 1502.672846705388,
+          "tick": 10277,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            295.17284670538805,
+            72.5,
+            1.499965354131418
+          ]
+        },
+        {
+          "progress": 1547.5689377462586,
+          "tick": 10379,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            339.8709340941142,
+            72.0,
+            -4.068937746258676
+          ]
+        },
+        {
+          "progress": 1568.6627823989475,
+          "tick": 10479,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            354.16278239894734,
+            72.0,
+            -6.002140081888403
+          ]
+        },
+        {
+          "progress": 1568.6627823989475,
+          "tick": 10579,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            354.16278239894734,
+            72.0,
+            -6.002140081888403
+          ]
+        },
+        {
+          "progress": 1568.6627823989475,
+          "tick": 10679,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            354.16278239894734,
+            72.0,
+            -6.002140081888403
+          ]
+        },
+        {
+          "progress": 1568.6627823989475,
+          "tick": 10779,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            354.16278239894734,
+            72.0,
+            -6.002140081888403
+          ]
+        },
+        {
+          "progress": 1578.8289471420742,
+          "tick": 10879,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            364.3289471420741,
+            72.0,
+            -5.692953201733329
+          ]
+        },
+        {
+          "progress": 1617.7048030697115,
+          "tick": 10980,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            378.6865987287863,
+            72.0,
+            -34.2048030697115
+          ]
+        },
+        {
+          "progress": 1671.7961197463296,
+          "tick": 11081,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            378.5001406867061,
+            72.0,
+            -88.29611974632968
+          ]
+        },
+        {
+          "progress": 1717.2237524732027,
+          "tick": 11183,
+          "entity": "4e981bbd-a57b-31b0-8b02-fcd5fd9976b8",
+          "position": [
+            410.72375247320264,
+            72.0,
+            -97.54486569053596
+          ]
+        },
+        {
+          "position": [
+            423.5,
+            72.0,
+            -112.5
+          ],
+          "tick": 11239,
+          "event": "native destination alighting"
+        }
+      ],
+      "countries_observed": [
+        0,
+        1
+      ],
+      "native_ticks": 5732
+    },
+    "bus_journey": {
+      "route_corridor_preload_requests": 0,
+      "native_vehicle": "71eb669d-8972-36bb-b322-b11d6c462187",
+      "continuity": "One saved vehicle UUID and an actual passenger throughout travel; bounded native arrival alighting only",
+      "maximum_observed_step": 30.079584580627145,
+      "mode": "BUS",
+      "observed_distance": 183.11463899645443,
+      "gold_before": 929936,
+      "gold_after": 929935,
+      "road_distance": 210,
+      "native_entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+      "fare": 1,
+      "explicit_endpoint_chunk_requests": 7,
+      "ticket": "94736fdc-cfea-4387-80d3-ebec33240a30",
+      "destination": "f/0/1/bus_terminal/0",
+      "origin": "f/0/1/bus_stop/0",
+      "samples": [
+        {
+          "progress": 0.0,
+          "tick": 3239,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -823.5,
+            72.0,
+            -480.5
+          ]
+        },
+        {
+          "progress": 9.213845627466867,
+          "tick": 3339,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -823.7366308714887,
+            72.0,
+            -471.28615437253313
+          ]
+        },
+        {
+          "progress": 49.224087378347576,
+          "tick": 3440,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -808.8092454714384,
+            72.0,
+            -447.2759126216524
+          ]
+        },
+        {
+          "progress": 96.62101941345384,
+          "tick": 3540,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -815.1210194134538,
+            72.0,
+            -408.9305228792383
+          ]
+        },
+        {
+          "progress": 134.90983884501605,
+          "tick": 3641,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -848.6790130905791,
+            72.0,
+            -401.59016115498395
+          ]
+        },
+        {
+          "progress": 183.37412993072223,
+          "tick": 3742,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.4899411997122,
+            72.0,
+            -353.12587006927777
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 3843,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 3945,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4046,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4147,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4247,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4348,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4448,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4548,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4648,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4750,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4851,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 184.99510065144239,
+          "tick": 4951,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ]
+        },
+        {
+          "progress": 197.78940854794962,
+          "tick": 5052,
+          "entity": "fe09096b-9669-30a0-af2b-5c4e6a6a52ca",
+          "position": [
+            -852.2894085479496,
+            72.0,
+            -345.68601612470536
+          ]
+        },
+        {
+          "position": [
+            -864.5,
+            72.0,
+            -343.5
+          ],
+          "tick": 5075,
+          "event": "native destination alighting"
+        }
+      ],
+      "countries_observed": [
+        0
+      ],
+      "native_ticks": 1836
+    },
+    "road_navigation": {
+      "active_after_guidance_cycle": true,
+      "inactive_after_stop": true,
+      "explicit_chunk_requests": 0,
+      "observed_tick": 2788,
+      "destination": "f/0/1/bus_terminal/0",
+      "gold_after": 929936,
+      "start_player_tick": 2691,
+      "observed_player_tick": 2715,
+      "gold_before": 929936,
+      "route_fingerprint": "096c066c478f7d51622677a1446fc2d2-a396f4e8-382f-3237-bda2-9ad44eb73a5a",
+      "plan_fingerprint": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+      "stop_reply": "Road directions ended.",
+      "same_native_player_and_session": true,
+      "position_after": [
+        -818.5,
+        72.0,
+        -480.5
+      ],
+      "route_corridor_preload_requests": 0,
+      "position_before": [
+        -818.5,
+        72.0,
+        -480.5
+      ],
+      "start_tick": 2764,
+      "origin": "f/0/1/bus_stop/0",
+      "start_reply": "Directions started: 210 blocks to 185 Bus terminal Way, district 1. Follow the road guidance above your hotbar.",
+      "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "road_distance": 210,
+      "stopped_tick": 2856
+    },
+    "rail_pose_math": {
+      "tolerance": 1.0E-5,
+      "cases": 54,
+      "maximum_error": 0.0,
+      "native_pitch_enabled": true,
+      "native_model": "light_rail_3r_rht",
+      "points_per_case": 4,
+      "scope": "Geometry equivalence only; no native journey or movement acceptance"
+    },
+    "air_pose_math": {
+      "scope": "Geometry equivalence only; no native journey or movement acceptance",
+      "cases": 54,
+      "tolerance": 1.0E-5,
+      "maximum_error": 0.0,
+      "points_per_case": 3
+    }
+  },
+  "explicit_chunk_requests": 115,
+  "checks": [
+    "acknowledged the visible native MTR beta warning through Escape",
+    "lighting-free A320 geometry matches the original native renderer",
+    "lighting-free light-rail geometry matches the original native renderer",
+    "title screen ready",
+    "open ordinary new-world screen with exact native runtimes",
+    "native world settings ready",
+    "choose reproducible normal terrain and disposable observation rules",
+    "open Hunters and Gates creation tab",
+    "open creation settings",
+    "creation settings ready",
+    "open country editor",
+    "country editor ready",
+    "choose the declared countries with capitals and regional cities",
+    "enable the actual physical city creation option",
+    "apply the native creation draft",
+    "request creation screenshot",
+    "creation screenshot captured",
+    "return from country editor",
+    "return to native world creation",
+    "create the real modern world",
+    "fresh world joined",
+    "retain the actual customer identity",
+    "verify the automatic full-world activation",
+    "select naturally planned RAIL_STATION",
+    "explore reserved chunks for RAIL_STATION",
+    "verify actual completed RAIL_STATION",
+    "position observer for RAIL_STATION",
+    "RAIL_STATION client scene synchronized",
+    "RAIL_STATION rendered scene settles",
+    "request rail_station screenshot",
+    "rail_station screenshot captured",
+    "select naturally planned BUS_TERMINAL",
+    "explore reserved chunks for BUS_TERMINAL",
+    "verify actual completed BUS_TERMINAL",
+    "position observer for BUS_TERMINAL",
+    "BUS_TERMINAL client scene synchronized",
+    "BUS_TERMINAL rendered scene settles",
+    "request bus_terminal screenshot",
+    "bus_terminal screenshot captured",
+    "select naturally planned AIRPORT",
+    "explore reserved chunks for AIRPORT",
+    "verify actual completed AIRPORT",
+    "position observer for AIRPORT",
+    "AIRPORT client scene synchronized",
+    "AIRPORT rendered scene settles",
+    "request airport screenshot",
+    "airport screenshot captured",
+    "select naturally planned PENTHOUSE",
+    "explore reserved chunks for PENTHOUSE",
+    "verify actual completed PENTHOUSE",
+    "position observer for PENTHOUSE",
+    "PENTHOUSE client scene synchronized",
+    "PENTHOUSE rendered scene settles",
+    "request penthouse screenshot",
+    "penthouse screenshot captured",
+    "select naturally planned TRAINING_CENTER",
+    "explore reserved chunks for TRAINING_CENTER",
+    "verify actual completed TRAINING_CENTER",
+    "position observer for TRAINING_CENTER",
+    "TRAINING_CENTER client scene synchronized",
+    "TRAINING_CENTER rendered scene settles",
+    "request training_center screenshot",
+    "training_center screenshot captured",
+    "select naturally planned HOSPITAL",
+    "explore reserved chunks for HOSPITAL",
+    "verify actual completed HOSPITAL",
+    "position observer for HOSPITAL",
+    "HOSPITAL client scene synchronized",
+    "HOSPITAL rendered scene settles",
+    "request hospital screenshot",
+    "hospital screenshot captured",
+    "select naturally planned SUPERMARKET",
+    "explore reserved chunks for SUPERMARKET",
+    "verify actual completed SUPERMARKET",
+    "position observer for SUPERMARKET",
+    "SUPERMARKET client scene synchronized",
+    "SUPERMARKET rendered scene settles",
+    "request supermarket screenshot",
+    "supermarket screenshot captured",
+    "select naturally planned PARKING",
+    "explore reserved chunks for PARKING",
+    "verify actual completed PARKING",
+    "position observer for PARKING",
+    "PARKING client scene synchronized",
+    "PARKING rendered scene settles",
+    "request parking screenshot",
+    "parking screenshot captured",
+    "select the physical PENTHOUSE counter",
+    "close the previous native menu before PENTHOUSE",
+    "approach the real PENTHOUSE lectern",
+    "PENTHOUSE physical lectern synchronized",
+    "PENTHOUSE native counter approach settled",
+    "PENTHOUSE actual client ray reaches its lectern",
+    "use the actual PENTHOUSE lectern",
+    "PENTHOUSE authenticated menu opened",
+    "open native property page",
+    "property page received",
+    "request property_offer screenshot",
+    "property_offer screenshot captured",
+    "record the native wallet before purchase",
+    "buy the generated furnished penthouse native visible action",
+    "buy the generated furnished penthouse",
+    "purchase reply received",
+    "verify deed and exact shared-wallet debit",
+    "request property_owned screenshot",
+    "property_owned screenshot captured",
+    "close property terminal",
+    "select the original civic utility source",
+    "explore the original civic utility footprint",
+    "position observer for the original civic source",
+    "original civic source client scene synchronized",
+    "observe actual civic power and water for retail",
+    "select the physical SUPERMARKET counter",
+    "close the previous native menu before SUPERMARKET",
+    "approach the real SUPERMARKET lectern",
+    "SUPERMARKET physical lectern synchronized",
+    "SUPERMARKET native counter approach settled",
+    "SUPERMARKET actual client ray reaches its lectern",
+    "use the actual SUPERMARKET lectern",
+    "SUPERMARKET authenticated menu opened",
+    "open actual shop services",
+    "shop offers received",
+    "record original customer inventory and wallet",
+    "buy one actual grocery item native visible action",
+    "buy one actual grocery item",
+    "goods purchase reply received",
+    "verify real goods and debit",
+    "request shop_purchase screenshot",
+    "shop_purchase screenshot captured",
+    "close shop terminal",
+    "select the physical HOSPITAL counter",
+    "close the previous native menu before HOSPITAL",
+    "approach the real HOSPITAL lectern",
+    "HOSPITAL physical lectern synchronized",
+    "HOSPITAL native counter approach settled",
+    "HOSPITAL actual client ray reaches its lectern",
+    "use the actual HOSPITAL lectern",
+    "HOSPITAL authenticated menu opened",
+    "give disposable patient a bounded injury",
+    "open medical services",
+    "medical services received",
+    "record native treatment balance",
+    "request actual funded recovery native visible action",
+    "request actual funded recovery",
+    "medical reply received",
+    "verify physical healing and payment",
+    "request hospital_treatment screenshot",
+    "hospital_treatment screenshot captured",
+    "close medical terminal",
+    "select the physical TRAINING_CENTER counter",
+    "close the previous native menu before TRAINING_CENTER",
+    "approach the real TRAINING_CENTER lectern",
+    "TRAINING_CENTER physical lectern synchronized",
+    "TRAINING_CENTER native counter approach settled",
+    "TRAINING_CENTER actual client ray reaches its lectern",
+    "use the actual TRAINING_CENTER lectern",
+    "TRAINING_CENTER authenticated menu opened",
+    "open native training menu",
+    "training menu received",
+    "request training_systems screenshot",
+    "training_systems screenshot captured",
+    "start the real bounded training session native visible action",
+    "start the real bounded training session",
+    "native session is active",
+    "leave training menu",
+    "physical training runs",
+    "stop training through its production cleanup",
+    "begin observed journey cost window",
+    "protect the disposable noncombat journey observer from mob attacks",
+    "select bus from the actual frozen road graph",
+    "explore only bus origin and destination footprints",
+    "wait for bus endpoint construction receipts",
+    "close the previous native menu before bus departure",
+    "approach the real bus departure lectern",
+    "bus departure physical lectern synchronized",
+    "bus departure native counter approach settled",
+    "bus departure actual client ray reaches its lectern",
+    "use the actual bus departure lectern",
+    "bus departure authenticated menu opened",
+    "open the native TRAVEL section for bus departure",
+    "bus departure requested section ready",
+    "choose the real BUS ticket filter",
+    "record the original native player before road directions",
+    "start native road directions to the selected bus destination",
+    "verify the authenticated native road direction session",
+    "observe at least one real 20-tick road guidance cycle",
+    "request road_directions_active screenshot",
+    "road_directions_active screenshot captured",
+    "open the actual directory to end road directions",
+    "native road direction stop page ready",
+    "end directions using the real native terminal button",
+    "verify native road directions ended without charge or movement",
+    "return to the actual bus departure page",
+    "native bus departures restored after road directions",
+    "record the actual bus fare and wallet",
+    "buy the exact bus destination using its visible native button",
+    "verify one paid bus ticket and exact native gold debit",
+    "request bus_paid_ticket screenshot",
+    "bus_paid_ticket screenshot captured",
+    "wait for the actual bus departure time",
+    "board bus with the actual service button",
+    "close the bus departure menu",
+    "verify the real bus vehicle and native passenger seat",
+    "show the actual bus passenger vehicle",
+    "bus native client passenger synchronized",
+    "request bus_boarded screenshot",
+    "bus_boarded screenshot captured",
+    "observe initial continuous bus road movement",
+    "request bus_moving screenshot",
+    "bus_moving screenshot captured",
+    "bus travelled checkpoint 256m",
+    "bus travelled checkpoint 512m",
+    "bus travelled checkpoint 768m",
+    "bus travelled checkpoint 1024m",
+    "bus travelled checkpoint 1280m",
+    "bus travelled checkpoint 1536m",
+    "bus travelled checkpoint 1792m",
+    "bus travelled checkpoint 2048m",
+    "bus travelled checkpoint 2304m",
+    "bus travelled checkpoint 2560m",
+    "bus travelled checkpoint 2816m",
+    "bus travelled checkpoint 3072m",
+    "bus travelled checkpoint 3328m",
+    "bus travelled checkpoint 3584m",
+    "bus travelled checkpoint 3840m",
+    "bus travelled checkpoint 4096m",
+    "bus travelled checkpoint 4352m",
+    "bus travelled checkpoint 4608m",
+    "bus travelled checkpoint 4864m",
+    "bus travelled checkpoint 5120m",
+    "bus travelled checkpoint 5376m",
+    "bus travelled checkpoint 5632m",
+    "bus travelled checkpoint 5888m",
+    "bus travelled checkpoint 6144m",
+    "bus travelled checkpoint 6400m",
+    "bus travelled checkpoint 6656m",
+    "bus travelled checkpoint 6912m",
+    "bus travelled checkpoint 7168m",
+    "bus travelled checkpoint 7424m",
+    "bus travelled checkpoint 7680m",
+    "bus travelled checkpoint 7936m",
+    "bus travelled checkpoint 8192m",
+    "bus travelled checkpoint 8448m",
+    "bus travelled checkpoint 8704m",
+    "bus travelled checkpoint 8960m",
+    "bus travelled checkpoint 9216m",
+    "bus travelled checkpoint 9472m",
+    "bus travelled checkpoint 9728m",
+    "bus travelled checkpoint 9984m",
+    "bus travelled checkpoint 10240m",
+    "bus travelled checkpoint 10496m",
+    "bus travelled checkpoint 10752m",
+    "bus travelled checkpoint 11008m",
+    "bus travelled checkpoint 11264m",
+    "bus travelled checkpoint 11520m",
+    "bus travelled checkpoint 11776m",
+    "bus travelled checkpoint 12032m",
+    "bus travelled checkpoint 12288m",
+    "bus travelled checkpoint 12544m",
+    "bus travelled checkpoint 12800m",
+    "bus travelled checkpoint 13056m",
+    "bus travelled checkpoint 13312m",
+    "bus travelled checkpoint 13568m",
+    "bus travelled checkpoint 13824m",
+    "bus travelled checkpoint 14080m",
+    "bus travelled checkpoint 14336m",
+    "bus travelled checkpoint 14592m",
+    "bus travelled checkpoint 14848m",
+    "bus travelled checkpoint 15104m",
+    "bus travelled checkpoint 15360m",
+    "bus travelled checkpoint 15616m",
+    "bus travelled checkpoint 15872m",
+    "bus travelled checkpoint 16128m",
+    "bus travelled checkpoint 16384m",
+    "verify actual bus alighting at the generated destination",
+    "restore the normal camera after bus",
+    "select border_taxi from the actual frozen road graph",
+    "explore only border_taxi origin and destination footprints",
+    "wait for border_taxi endpoint construction receipts",
+    "close the previous native menu before border_taxi departure",
+    "approach the real border_taxi departure lectern",
+    "border_taxi departure physical lectern synchronized",
+    "border_taxi departure native counter approach settled",
+    "border_taxi departure actual client ray reaches its lectern",
+    "use the actual border_taxi departure lectern",
+    "border_taxi departure authenticated menu opened",
+    "open the native TRAVEL section for border_taxi departure",
+    "border_taxi departure requested section ready",
+    "choose the real TAXI ticket filter",
+    "record the actual border_taxi fare and wallet",
+    "buy the exact border_taxi destination using its visible native button",
+    "verify one paid border_taxi ticket and exact native gold debit",
+    "request border_taxi_paid_ticket screenshot",
+    "border_taxi_paid_ticket screenshot captured",
+    "wait for the actual border_taxi departure time",
+    "board border_taxi with the actual service button",
+    "close the border_taxi departure menu",
+    "verify the real border_taxi vehicle and native passenger seat",
+    "show the actual border_taxi passenger vehicle",
+    "border_taxi native client passenger synchronized",
+    "request border_taxi_boarded screenshot",
+    "border_taxi_boarded screenshot captured",
+    "observe initial continuous border_taxi road movement",
+    "request border_taxi_moving screenshot",
+    "border_taxi_moving screenshot captured",
+    "border_taxi travelled checkpoint 256m",
+    "border_taxi travelled checkpoint 512m",
+    "border_taxi travelled checkpoint 768m",
+    "border_taxi travelled checkpoint 1024m",
+    "border_taxi travelled checkpoint 1280m",
+    "border_taxi travelled checkpoint 1536m",
+    "border_taxi travelled checkpoint 1792m",
+    "border_taxi travelled checkpoint 2048m",
+    "border_taxi travelled checkpoint 2304m",
+    "border_taxi travelled checkpoint 2560m",
+    "border_taxi travelled checkpoint 2816m",
+    "border_taxi travelled checkpoint 3072m",
+    "border_taxi travelled checkpoint 3328m",
+    "border_taxi travelled checkpoint 3584m",
+    "border_taxi travelled checkpoint 3840m",
+    "border_taxi travelled checkpoint 4096m",
+    "border_taxi travelled checkpoint 4352m",
+    "border_taxi travelled checkpoint 4608m",
+    "border_taxi travelled checkpoint 4864m",
+    "border_taxi travelled checkpoint 5120m",
+    "border_taxi travelled checkpoint 5376m",
+    "border_taxi travelled checkpoint 5632m",
+    "border_taxi travelled checkpoint 5888m",
+    "border_taxi travelled checkpoint 6144m",
+    "border_taxi travelled checkpoint 6400m",
+    "border_taxi travelled checkpoint 6656m",
+    "border_taxi travelled checkpoint 6912m",
+    "border_taxi travelled checkpoint 7168m",
+    "border_taxi travelled checkpoint 7424m",
+    "border_taxi travelled checkpoint 7680m",
+    "border_taxi travelled checkpoint 7936m",
+    "border_taxi travelled checkpoint 8192m",
+    "border_taxi travelled checkpoint 8448m",
+    "border_taxi travelled checkpoint 8704m",
+    "border_taxi travelled checkpoint 8960m",
+    "border_taxi travelled checkpoint 9216m",
+    "border_taxi travelled checkpoint 9472m",
+    "border_taxi travelled checkpoint 9728m",
+    "border_taxi travelled checkpoint 9984m",
+    "border_taxi travelled checkpoint 10240m",
+    "border_taxi travelled checkpoint 10496m",
+    "border_taxi travelled checkpoint 10752m",
+    "border_taxi travelled checkpoint 11008m",
+    "border_taxi travelled checkpoint 11264m",
+    "border_taxi travelled checkpoint 11520m",
+    "border_taxi travelled checkpoint 11776m",
+    "border_taxi travelled checkpoint 12032m",
+    "border_taxi travelled checkpoint 12288m",
+    "border_taxi travelled checkpoint 12544m",
+    "border_taxi travelled checkpoint 12800m",
+    "border_taxi travelled checkpoint 13056m",
+    "border_taxi travelled checkpoint 13312m",
+    "border_taxi travelled checkpoint 13568m",
+    "border_taxi travelled checkpoint 13824m",
+    "border_taxi travelled checkpoint 14080m",
+    "border_taxi travelled checkpoint 14336m",
+    "border_taxi travelled checkpoint 14592m",
+    "border_taxi travelled checkpoint 14848m",
+    "border_taxi travelled checkpoint 15104m",
+    "border_taxi travelled checkpoint 15360m",
+    "border_taxi travelled checkpoint 15616m",
+    "border_taxi travelled checkpoint 15872m",
+    "border_taxi travelled checkpoint 16128m",
+    "border_taxi travelled checkpoint 16384m",
+    "verify actual border_taxi alighting at the generated destination",
+    "restore the normal camera after border_taxi",
+    "finish taxi diagnostic with normal world shutdown",
+    "diagnostic native shutdown completed"
+  ],
+  "screenshots": {
+    "property_owned": {
+      "height": 720,
+      "world_frame": 2746,
+      "filename": "property_owned.png",
+      "width": 1280,
+      "message": "Purchased 251 Penthouse Way, district 0. The existing furnished building and storage are yours.",
+      "section": "PROPERTY",
+      "gold": 930000,
+      "view": "CityTerminalScreen",
+      "sampled_colors": 509,
+      "facility": "f/1/0/penthouse/0",
+      "sha256": "8160fcc7ebc3a9f687713aba64a636af90e6604619bb7c1b27ff2483bcc34ec1"
+    },
+    "shop_purchase": {
+      "height": 720,
+      "world_frame": 2782,
+      "filename": "shop_purchase.png",
+      "width": 1280,
+      "message": "Purchased 1 Bread for 4 Gold.",
+      "section": "SERVICES",
+      "gold": 929996,
+      "view": "CityTerminalScreen",
+      "sampled_colors": 517,
+      "facility": "f/1/0/supermarket/0",
+      "sha256": "5be111f693bb482ef19c3cf458b3aa4165e9882b8801d7bdb6a9a6c8f6e4a29b"
+    },
+    "border_taxi_moving": {
+      "width": 1280,
+      "height": 720,
+      "view": "native gameplay",
+      "filename": "border_taxi_moving.png",
+      "sha256": "ede89489654bd7d0dd21b7c0031554bebbf3f74598a26129f0058536805fd457",
+      "sampled_colors": 1656,
+      "world_frame": 4884
+    },
+    "border_taxi_paid_ticket": {
+      "section": "TRAVEL",
+      "width": 1280,
+      "view": "CityTerminalScreen",
+      "gold": 929921,
+      "sha256": "e3139c5b187a263859e8d3cebe586178e5be3678f4e42b74730eede6308ee367",
+      "world_frame": 4795,
+      "sampled_colors": 458,
+      "height": 720,
+      "filename": "border_taxi_paid_ticket.png",
+      "message": "Ticket reserved for 14 Gold; boarding eligibility in 0 game seconds."
+    },
+    "rail_station": {
+      "view": "unmodified generated facility",
+      "sha256": "78c7ee29f6a29fdd700944eb8b613b80385399699800530f9a70aeae643a182d",
+      "height": 720,
+      "filename": "rail_station.png",
+      "width": 1280,
+      "sampled_colors": 254,
+      "facility": "f/1/0/rail_station/0",
+      "world_frame": 575
+    },
+    "training_center": {
+      "view": "unmodified generated facility",
+      "sha256": "ff1d0294ae64c55a6e7cd96ae98b525eefa8689aa57a1cda7927b262a68f7a27",
+      "height": 720,
+      "filename": "training_center.png",
+      "width": 1280,
+      "sampled_colors": 306,
+      "facility": "f/1/0/training_center/0",
+      "world_frame": 1968
+    },
+    "creation": {
+      "width": 1280,
+      "physical_cities": true,
+      "dashboard_contrast": true,
+      "sampled_colors": 112,
+      "page": "CREATION",
+      "height": 720,
+      "view": "CountryScreen",
+      "creation": true,
+      "result_status": "draft_applied",
+      "screen": "huntersgates_countries",
+      "sha256": "51b82c3f3d5901f1bdf6b51b7991d21d551a8cf424e61c34cd96a5556b8510bb",
+      "filename": "creation.png",
+      "world_frame": 0
+    },
+    "supermarket": {
+      "view": "unmodified generated facility",
+      "sha256": "0a0f4bcb8a24ec41b7896e5d527e6275180918af5243a5ad37038875342c399a",
+      "height": 720,
+      "filename": "supermarket.png",
+      "width": 1280,
+      "sampled_colors": 296,
+      "facility": "f/1/0/supermarket/0",
+      "world_frame": 2642
+    },
+    "bus_terminal": {
+      "view": "unmodified generated facility",
+      "sha256": "00fa43edf70abf62831244ff86e89c0633f54cd675ae47145e4e0b433470525f",
+      "height": 720,
+      "filename": "bus_terminal.png",
+      "width": 1280,
+      "sampled_colors": 1070,
+      "facility": "f/1/0/bus_terminal/0",
+      "world_frame": 1083
+    },
+    "parking": {
+      "view": "unmodified generated facility",
+      "sha256": "4c7b157b53b90024732f1a989ebf750c59bd7b1966194bd46bb7e1aec0479daa",
+      "height": 720,
+      "filename": "parking.png",
+      "width": 1280,
+      "sampled_colors": 1544,
+      "facility": "f/1/0/parking/0",
+      "world_frame": 2726
+    },
+    "hospital_treatment": {
+      "height": 720,
+      "world_frame": 2803,
+      "filename": "hospital_treatment.png",
+      "width": 1280,
+      "message": "Medical care restored up to eight health. The treatment is recorded for this society day.",
+      "section": "SERVICES",
+      "gold": 929956,
+      "view": "CityTerminalScreen",
+      "sampled_colors": 516,
+      "facility": "f/1/0/hospital/0",
+      "sha256": "6ebb71da87983e03906ee08fac236eef66716a5cb2068cd1f9ff6f5a952ab040"
+    },
+    "bus_paid_ticket": {
+      "section": "TRAVEL",
+      "width": 1280,
+      "view": "CityTerminalScreen",
+      "gold": 929935,
+      "sha256": "1e66f6c5fd2d1cff5ab3819a8e33b71f7a17b6c4e2f28a02a21558eea0b7cbe2",
+      "world_frame": 3384,
+      "sampled_colors": 541,
+      "height": 720,
+      "filename": "bus_paid_ticket.png",
+      "message": "Ticket reserved for 1 Gold; boarding eligibility in 16 game seconds."
+    },
+    "training_systems": {
+      "height": 720,
+      "world_frame": 2823,
+      "filename": "training_systems.png",
+      "width": 1280,
+      "message": "",
+      "section": "TRAINING",
+      "gold": 929956,
+      "view": "CityTerminalScreen",
+      "sampled_colors": 451,
+      "facility": "f/1/0/training_center/0",
+      "sha256": "6d4681d0020d891c43943d31d438f4835531d9ce7e924932ddf7eaf3036de95d"
+    },
+    "hospital": {
+      "view": "unmodified generated facility",
+      "sha256": "e8e03f2c102af46cb1cb0c6b493e0d747e72089a621873f005cb8628ca63e3b4",
+      "height": 720,
+      "filename": "hospital.png",
+      "width": 1280,
+      "sampled_colors": 2369,
+      "facility": "f/1/0/hospital/0",
+      "world_frame": 2086
+    },
+    "bus_moving": {
+      "width": 1280,
+      "height": 720,
+      "view": "native gameplay",
+      "filename": "bus_moving.png",
+      "sha256": "59acb3abf0db1353494dcdd4c0f2ffa090c89cb628710993cfaf73d99b0a924d",
+      "sampled_colors": 1150,
+      "world_frame": 3534
+    },
+    "road_directions_active": {
+      "section": "TRAVEL",
+      "width": 1280,
+      "view": "CityTerminalScreen",
+      "gold": 929936,
+      "sha256": "3d4b633c0b7443ad33ff97ea2bf01546f9891483ed0384badd1130a047083568",
+      "world_frame": 3364,
+      "sampled_colors": 438,
+      "height": 720,
+      "filename": "road_directions_active.png",
+      "message": "Directions started: 210 blocks to 185 Bus terminal Way, district 1. Follow the road guidance above your hotbar."
+    },
+    "border_taxi_boarded": {
+      "width": 1280,
+      "height": 720,
+      "view": "native gameplay",
+      "filename": "border_taxi_boarded.png",
+      "sha256": "f387cb8178a845ddd829c56420ab1a26476aa5fc43670e31858d4697a62d237e",
+      "sampled_colors": 1573,
+      "world_frame": 4825
+    },
+    "airport": {
+      "view": "unmodified generated facility",
+      "sha256": "ca50d7a480a981593bbfb112dafc27a8d81c5a54be980d9f244196e50b5f74bc",
+      "height": 720,
+      "filename": "airport.png",
+      "width": 1280,
+      "sampled_colors": 1387,
+      "facility": "f/1/0/airport/0",
+      "world_frame": 1721
+    },
+    "bus_boarded": {
+      "width": 1280,
+      "height": 720,
+      "view": "native gameplay",
+      "filename": "bus_boarded.png",
+      "sha256": "0451cba335d3f1c44530805aba20717e10615e507576a6c0be3ed20c65e43f00",
+      "sampled_colors": 1480,
+      "world_frame": 3447
+    },
+    "penthouse": {
+      "view": "unmodified generated facility",
+      "sha256": "a83c8eb4226e1fc91e1a0de1d8274ad003a44e7b5befc4d400f835ed0a0451ee",
+      "height": 720,
+      "filename": "penthouse.png",
+      "width": 1280,
+      "sampled_colors": 150,
+      "facility": "f/1/0/penthouse/0",
+      "world_frame": 1830
+    },
+    "property_offer": {
+      "height": 720,
+      "world_frame": 2737,
+      "filename": "property_offer.png",
+      "width": 1280,
+      "message": "",
+      "section": "PROPERTY",
+      "gold": 1000000,
+      "view": "CityTerminalScreen",
+      "sampled_colors": 435,
+      "facility": "f/1/0/penthouse/0",
+      "sha256": "5a835c54b87c1acb6bffdfb93b01fe0f822860d763fab028cfebc000a66c834f"
+    }
+  }
+}

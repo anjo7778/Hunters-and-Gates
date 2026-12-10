@@ -86,7 +86,14 @@ def artifact_contract(row, *, version, tag, filename, maximum):
             "Unreviewed paired release artifact identity or bound")
 
 
-def validate_record(record):
+def validate_record(record, *, historical_provider=False):
+    """Keep current publication and the pinned Studio reader contracts closed.
+
+    Only read-only historical acquisition passes historical_provider=True.
+    Preparing or publishing a new candidate always uses the current builder.
+    No inventory is inferred from untrusted receipt contents.
+    """
+    require(type(historical_provider) is bool, "Provider inspection scope must be explicit")
     keys = {"schema", "scope", "repository", "source_sha", "source_tree", "version", "tag", "filename",
             "sha256", "size", "provider_provenance", "paired_core", "qualification"}
     require(type(record) is dict and set(record) == keys and type(record["schema"]) is int and record["schema"] == 1
@@ -97,7 +104,11 @@ def validate_record(record):
     artifact_contract({key:record[key] for key in ("version", "tag", "filename", "sha256", "size")},
                       version=VERSION, tag=TAG, filename=provider.FILENAME, maximum=provider.MAX_JAR)
     artifact_contract(record["paired_core"], version=CORE_VERSION, tag=CORE_TAG, filename=CORE_FILENAME, maximum=core.MAX_JAR)
-    provider._provenance_contract(record["provider_provenance"])
+    if historical_provider:
+        import city_provider_inspector as historical
+        historical._provenance_contract(record["provider_provenance"])
+    else:
+        provider._provenance_contract(record["provider_provenance"])
     original = record["provider_provenance"]["source"]
     require(original["revision"] == record["source_sha"] and original["tree"] == record["source_tree"],
             "Provider source provenance differs from its independently qualified release")
@@ -245,8 +256,8 @@ def _assets(client, release, expected):
                 "Published paired asset does not match its exact digest, size or immutable URL")
 
 
-def verify_published_core(client, record):
-    validate_record(record)
+def verify_published_core(client, record, *, historical_provider=False):
+    validate_record(record, historical_provider=historical_provider)
     artifact = record["paired_core"]
     _tag_commit(client, artifact["tag"], record["source_sha"], record["source_tree"])
     release = client.request("GET", "/repos/" + REPOSITORY + "/releases/tags/" + artifact["tag"])
@@ -258,11 +269,11 @@ def verify_published_core(client, record):
     return pin(record, artifact, extension=False)
 
 
-def verify_published_pair(client, record, receipt_bytes):
+def verify_published_pair(client, record, receipt_bytes, *, historical_provider=False):
     """Read-only publication provenance; caller separately hashes downloaded bytes."""
-    validate_record(record)
+    validate_record(record, historical_provider=historical_provider)
     require(receipt_bytes == encoded(record), "Published provider receipt is not its exact canonical release record")
-    original_core = verify_published_core(client, record)
+    original_core = verify_published_core(client, record, historical_provider=historical_provider)
     _tag_commit(client, TAG, record["source_sha"], record["source_tree"])
     release = client.request("GET", "/repos/" + REPOSITORY + "/releases/tags/" + TAG)
     require(type(release) is dict and release.get("draft") is False and release.get("prerelease") is True

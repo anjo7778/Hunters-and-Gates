@@ -173,7 +173,7 @@ def acquire_published_pair(client, fetch=pack.download):
     receipt = get(publication.TAG, publication.RECEIPT, publication.MAX_RECEIPT)
     record = parsed(receipt)
     try:
-        publication.validate_record(record)
+        publication.validate_record(record, historical_provider=True)
         require(receipt == publication.encoded(record), "Published provider receipt is not canonical.")
         for row in (record, record["paired_core"]):
             checksums = get(row["tag"], publication.CHECKSUMS, 1024)
@@ -184,7 +184,7 @@ def acquire_published_pair(client, fetch=pack.download):
                 inspector.inspect_provider(data, record["provider_provenance"])
             else:
                 publication.core.inspect_jar(data, row["version"], require_provider=True)
-        pins = publication.verify_published_pair(client, record, receipt)
+        pins = publication.verify_published_pair(client, record, receipt, historical_provider=True)
         native.validate_pair({**pins, "native_runtime":deepcopy(native.REVIEWED_NATIVE_RUNTIME)})
     except (ValueError, KeyError, TypeError, publication.ReleaseError) as error:
         raise pack.PackError("Published paired assets or independent release provenance were rejected: " + str(error)) from error

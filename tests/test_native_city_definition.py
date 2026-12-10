@@ -39,6 +39,25 @@ def archive(files):
     return stream.getvalue()
 
 
+def published_provider_descriptor():
+    """Explicit synthetic bytes for the separately pinned Studio contract.
+
+    The current candidate requires its frontage mixins and twelve classes.
+    These historical published-byte reader controls must retain the original
+    independently reviewed two-class package; they do not qualify a candidate.
+    """
+    inspector = definition.inspector
+    raw = (ROOT/packages.package.RESOURCES[packages.package.DESCRIPTOR]).read_bytes()
+    marker = b'[[mixins]]\nconfig="huntersgates-cityworld-market-frontage.mixins.json"'
+    raw = raw.replace(b'\r\n', b'\n')
+    if raw.count(marker) != 1:
+        raise AssertionError("The candidate must retain its one mandatory frontage mixin declaration")
+    raw = raw.replace(marker, b'', 1)
+    inspector.validate_resources({name: raw if name == inspector.DESCRIPTOR else (ROOT/source).read_bytes()
+                                  for name, source in inspector.RESOURCES.items()})
+    return raw
+
+
 class SourceFixture:
     def __init__(self, root):
         self.root = root
@@ -47,7 +66,10 @@ class SourceFixture:
         names |= set(json.loads((ROOT/"pack.lock.json").read_bytes())["overrides"])
         for name in names:
             pack.atomic(root/name, (ROOT/name).read_bytes())
+        # Change only this synthetic Git source, never the real package.
+        pack.atomic(root/packages.package.RESOURCES[packages.package.DESCRIPTOR], published_provider_descriptor())
         self.command("init", "-q")
+        self.command("config", "core.autocrlf", "false")
         self.command("config", "user.name", "Definition fixture")
         self.command("config", "user.email", "fixture@example.invalid")
         self.commit()
@@ -165,9 +187,16 @@ class DefinitionFixture(unittest.TestCase):
     def reset_pair(self):
         package = packages.CityProviderPackageTests()
         package.setUp()
+        inspector = definition.inspector
+        # Build the explicitly historical fixture from the pinned inspector's
+        # closed inventory. Current candidate packaging is tested separately.
+        package.files = {name: raw for name, raw in package.files.items() if name in inspector.FILES}
+        package.files[inspector.DESCRIPTOR] = published_provider_descriptor()
+        package.expected["classes_sha256"] = {
+            name: pack.digest(package.files[name]) for name in inspector.CLASSES}
         package.expected["source"].update(revision=self.source.sha, tree=self.source.tree)
         package.expected["source"]["inputs_sha256"] = {
-            name:pack.digest((self.source.root/name).read_bytes()) for name in packages.package.SOURCE_INPUTS}
+            name:pack.digest((self.source.root/name).read_bytes()) for name in inspector.SOURCE_INPUTS}
         package.files[packages.package.PROVENANCE] = packages.package.canonical(package.expected)
         self.provider_bytes = package.archive()
         declaration = {"jars":[{"identifier":{"group":"com.p1nero.wukong", "artifact":"wukong-native-staff"},
@@ -202,6 +231,30 @@ class DefinitionFixture(unittest.TestCase):
 
 
 class NativeCityDefinitionTests(DefinitionFixture):
+    def test_candidate_package_cannot_substitute_for_pinned_published_inventory(self):
+        candidate = packages.CityProviderPackageTests()
+        candidate.setUp()
+        self.assertEqual(len(definition.inspector.CLASSES), 2)
+        self.assertEqual(len(packages.package.CLASSES), 12)
+        self.assertNotEqual(definition.inspector.SOURCE_INPUTS, packages.package.SOURCE_INPUTS)
+        with self.assertRaisesRegex(ValueError, "Incomplete provider source/class provenance"):
+            definition.inspector.inspect_provider(candidate.archive(), candidate.expected)
+        verified = definition.inspector.inspect_provider(self.provider_bytes, self.record["provider_provenance"])
+        self.assertEqual(verified["status"], "package_verified")
+        self.assertFalse(verified["native_qualified"])
+        self.assertFalse(verified["release_authorized"])
+        # Historical acquisition cannot authorize candidate publication, and
+        # the candidate's valid record cannot widen the pinned installer.
+        with self.assertRaisesRegex(ValueError, "Incomplete provider source/class provenance"):
+            publication.validate_record(self.record)
+        self.assertEqual(publication.validate_record(self.record, historical_provider=True), self.record)
+        candidate_record = deepcopy(self.record)
+        candidate.expected["source"].update(revision=self.record["source_sha"], tree=self.record["source_tree"])
+        candidate_record["provider_provenance"] = candidate.expected
+        self.assertEqual(publication.validate_record(candidate_record), candidate_record)
+        with self.assertRaisesRegex(ValueError, "Incomplete provider source/class provenance"):
+            publication.validate_record(candidate_record, historical_provider=True)
+
     def test_mirrors_bind_the_reviewed_studio_source_and_every_byte(self):
         receipt = definition.verify_mirrors(ROOT)
         self.assertEqual(receipt["upstream"]["revision"], definition.STUDIO["revision"])

@@ -61,4 +61,20 @@ class NativePassengerObservationTest {
                 NativePassengerObservation.assess(3,51,1,5,62));
     }
 
+    @Test void railCatchUpCannotUseDelayedPacketTimeOrRelaxTheOriginalJumpBound(){
+        // Actual661 rail failure:33.318m over2 reported server ticks. A synthetic
+        // delayed-pose error controls whether the old sample may earn credit.
+        double jump=33.31799171842993;long acceptedTick=38501;double travel=0;
+        var delayed=NativePassengerObservation.assess(30,0,38521-acceptedTick,30,55);
+        if(delayed==NativePassengerObservation.Decision.ACCEPT){acceptedTick=38521;travel+=0;}
+        assertEquals(NativePassengerObservation.Decision.DEFER_DELAYED_POSITION,delayed);
+        assertEquals(38501,acceptedTick);assertEquals(0,travel);
+        assertEquals(NativePassengerObservation.Decision.ACCEPT,
+                NativePassengerObservation.assess(0,jump,38523-acceptedTick,13,55));
+        assertEquals(NativePassengerObservation.Decision.UNEXPLAINED_JUMP,
+                NativePassengerObservation.assess(0,jump,2,13,55));
+        assertEquals(NativePassengerObservation.Decision.OUTSIDE_NATIVE_BODY,
+                NativePassengerObservation.assess(0,1,1,Math.nextUp(55d),55));
+    }
+
 }

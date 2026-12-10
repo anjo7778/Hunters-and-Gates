@@ -40,7 +40,7 @@ jobs:
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: python tools/verify_city_smoke.py --collect-only
-      - name: Retain native city regression XML
+      - name: Retain native city regression XML and bounded original fixture records
         if: always()
         run: |
           mkdir -p addon/build/city-test-world/city-evidence
@@ -50,6 +50,13 @@ jobs:
           if test -f addon/build/gametest-world/terrain-evidence/terrain-calibration.json; then
             cp addon/build/gametest-world/terrain-evidence/terrain-calibration.json addon/build/city-test-world/city-evidence/terrain-calibration.json
           fi
+          PYTHONPATH=tools python - <<'PY'
+          import os
+          from pathlib import Path
+          from collect_addon_results import retain_native_fixtures
+          root = Path.cwd()
+          retain_native_fixtures(root, root / "addon/build/city-test-world/city-evidence", os.environ["GITHUB_SHA"])
+          PY
       - name: Upload bounded client evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

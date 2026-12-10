@@ -46,6 +46,24 @@ public final class RoadVehicleRoute {
             var reverse=new ArrayList<>(points);Collections.reverse(reverse);return new Path(reverse,plan);
         }
         public long distance() { return distances[distances.length - 1]; }
+        // At the center of an endpoint the two native lanes taper to a
+        // single position over eight blocks. Reserve that taper and one
+        // ordinary braking sweep for each direction before spawning a taxi.
+        public static final int TERMINAL_APPROACH = 24;
+
+        /** The vehicle must be near the end both along its own route and
+         * in the world. A nearby parallel road or a much earlier pass
+         * through this neighborhood cannot reserve the departure. */
+        public boolean approachesDeparture(Path outbound, double progress, double x, double y, double z) {
+            if (!(progress > 0 && progress <= distance() && distance() - progress <= TERMINAL_APPROACH)
+                    || !points.getLast().equals(outbound.points.getFirst())) return false;
+            var end = sample(distance(), 0);
+            var start = outbound.sample(0, 0);
+            if (end.y() != start.y()) return false;
+            double dx = x - end.x(), dy = y - end.y(), dz = z - end.z();
+            return dx * dx + dy * dy + dz * dz <= TERMINAL_APPROACH * TERMINAL_APPROACH;
+        }
+
         public String fingerprint() { return plan.fingerprint().substring(0,32) + "-" + UUID.nameUUIDFromBytes(points.toString().getBytes(StandardCharsets.UTF_8)); }
         public List<String> cells() { Set<String> cells = new TreeSet<>(); for(int i=1;i<points.size();i++)cells.addAll(RoadVehicleRoute.cells(points.get(i-1),points.get(i))); return List.copyOf(cells); }
         public List<String> remainingCells(double along) {

@@ -58,6 +58,140 @@ public final class NativeSocietyHousingJourneyGameTests {
         new Journey(helper).start();
     }
 
+    @GameTest(template = "empty", batch = "huntersgates_native_apartment_exit",
+            timeoutTicks = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 602)
+    public static void nativeApartmentResidentDescendsOriginalStairToTheExteriorEntrance(GameTestHelper helper) throws Exception {
+        new ApartmentExit(helper).start();
+    }
+
+    /** The west entrance is close in straight-line distance, but the original
+     * staircase on the opposite side makes the complete walk longer than a
+     * villager's ordinary search range. No vehicle or transfer is involved. */
+    private static final class ApartmentExit implements AutoCloseable {
+        final GameTestHelper helper;
+        final NativeSocietyCityLifeGameTests.Fixture society;
+        final ServerLevel level;
+        final InfrastructurePlan.Facility apartment;
+        final Set<Long> chunks = new TreeSet<>(), forced = new TreeSet<>();
+        final long started = System.nanoTime();
+        UUID member;
+        Villager body;
+        Vec3 previous;
+        long lastTick;
+        int lastBodyTick, directNodes = -1;
+        boolean closed, checkedDirect, approached, descended;
+
+        ApartmentExit(GameTestHelper helper) throws Exception {
+            this.helper = helper;
+            int x = 1_920_000 + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(), 128) * 128;
+            int z = 1_920_000 + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(), 128) * 128;
+            apartment = facility(FacilityKind.APARTMENT, x, z, 71, Direction.WEST, InfrastructurePlan.TEMPLATE_POLICY);
+            society = new NativeSocietyCityLifeGameTests.Fixture(helper, false);
+            level = society.level;
+        }
+
+        void start() throws Exception {
+            try {
+                var box = apartment.footprint();
+                var constructor = InfrastructurePlan.class.getDeclaredConstructor(long.class, String.class, String.class, List.class, List.class, List.class);
+                constructor.setAccessible(true);
+                var plan = constructor.newInstance(23L, "a".repeat(64), "b".repeat(64), List.of(apartment), List.of(), List.of());
+                var saved = InfrastructureSavedData.create(plan);
+                // Original apartment plus the loaded navigation margin, without any extra walking surface.
+                for (int cx = (box.minX() >> 4) - 1; cx <= (box.maxX() >> 4) + 1; cx++)
+                    for (int cz = (box.minZ() >> 4) - 1; cz <= (box.maxZ() >> 4) + 1; cz++) {
+                        long key = ChunkPos.asLong(cx, cz);
+                        chunks.add(key);
+                        if (!level.getForcedChunks().contains(key)) {
+                            level.setChunkForced(cx, cz, true);
+                            forced.add(key);
+                        }
+                        level.getChunk(cx, cz);
+                    }
+                for (int y = apartment.groundY(); y <= apartment.maximumY(); y++)
+                    for (int z = box.minZ(); z <= box.maxZ(); z++) for (int x = box.minX(); x <= box.maxX(); x++)
+                        level.setBlock(new BlockPos(x, y, z), ModernFacilityTemplates.block(apartment, x, y, z), 18);
+                for (long key : chunks) if (plan.reservesChunk(ChunkPos.getX(key), ChunkPos.getZ(key)))
+                    saved.markComplete(ChunkPos.getX(key), ChunkPos.getZ(key));
+                society.active.put(level, saved);
+                var city = society.state;
+                city.bind(plan.fingerprint());
+                helper.assertTrue(InfrastructureServer.isReady(level, apartment.id())
+                        && city.registerFacility(apartment.id(), apartment.kind().name(), 0, 0, apartment.address()),
+                        "The complete original apartment registers its actual households");
+                var family = city.households().stream().filter(h -> h.home().equals(apartment.id()) && h.members().size() == 2
+                        && !h.members().contains(city.property(apartment.id()).owner().id()))
+                        .min(Comparator.comparing(CityLifeState.Household::id)).orElseThrow();
+                member = family.members().getFirst();
+                NativeFixtureReadiness.run(helper, "native_apartment_exit",
+                        () -> NativeFixtureReadiness.ready(level, chunks, apartment.entrance().getY()), 600,
+                        this::step, this::close, this::diagnostic);
+            } catch (Exception | Error failure) { close(); throw failure; }
+        }
+
+        void step() {
+            var entrance = apartment.entrance();
+            if (body == null) {
+                var start = entrance.offset(3, 5, 0);
+                body = EntityType.VILLAGER.create(level);
+                helper.assertTrue(body != null && level.getEntity(member) == null && society.state.civilian(member) != null,
+                        "One original household member receives one native walking body");
+                body.setUUID(member);
+                body.setPersistenceRequired();
+                body.setPos(Vec3.atBottomCenterOf(start));
+                helper.assertTrue(level.getBlockState(start.below()).isFaceSturdy(level, start.below(), Direction.UP)
+                        && level.noCollision(body, body.getBoundingBox()) && level.addFreshEntity(body),
+                        "The original upstairs stance is clear and supported before publication");
+                previous = body.position(); lastTick = level.getGameTime(); lastBodyTick = body.tickCount;
+                return;
+            }
+            helper.assertTrue(level.getGameTime() == lastTick + 1 && body.tickCount == lastBodyTick + 1
+                    && level.getEntity(member) == body && body.isAlive() && !body.isRemoved()
+                    && !body.isNoAi() && !body.isNoGravity() && !body.isPassenger()
+                    && body.position().distanceTo(previous) <= 1.5, "Only consecutive live native walking ticks count. " + diagnostic());
+            previous = body.position(); lastTick = level.getGameTime(); lastBodyTick = body.tickCount;
+            if (!checkedDirect) {
+                if (!body.onGround()) return;
+                var direct = body.getNavigation().createPath(entrance, 1);
+                directNodes = direct == null ? 0 : direct.getNodeCount();
+                helper.assertTrue(direct != null && !direct.canReach(),
+                        "The original direct entrance request cannot reach the door from upstairs");
+                com.mojang.logging.LogUtils.getLogger().info("HG_APARTMENT_DIRECT_CONTROL {}", diagnostic());
+                checkedDirect = true;
+            }
+            var feet = body.blockPosition();
+            if (body.onGround() && body.getY() > entrance.getY() && body.getY() < entrance.getY() + 5
+                    && (level.getBlockState(feet).is(Blocks.SMOOTH_QUARTZ_STAIRS)
+                    || level.getBlockState(feet.below()).is(Blocks.SMOOTH_QUARTZ_STAIRS))) descended = true;
+            if (body.onGround() && feet.equals(entrance)
+                    && level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)) {
+                helper.assertTrue(approached && descended, "The same member must use the authored staircase before reaching the original door");
+                close(); helper.succeed(); return;
+            }
+            if (CityLifeService.approachApartmentExit(level, body, apartment)) approached = true;
+            if (body.tickCount % 40 == 0) com.mojang.logging.LogUtils.getLogger().info("HG_APARTMENT_PROGRESS {}", diagnostic());
+        }
+
+        String diagnostic() {
+            return NativeFixtureReadiness.describe(level, chunks, apartment.entrance().getY(), started)
+                    + "/position=" + (body == null ? "unpublished" : body.position())
+                    + "/direct_nodes=" + directNodes + "/approached=" + approached + "/stairs=" + descended
+                    + (body == null ? "" : "/path=" + Journey.compactPath(body.getNavigation().getPath())
+                    + "/brain=" + body.getBrain().getMemory(MemoryModuleType.WALK_TARGET)
+                            .map(w -> w.getTarget().currentBlockPosition().toShortString()).orElse("none"));
+        }
+
+        @Override public void close() {
+            if (closed) return;
+            closed = true;
+            try { if (body != null) body.discard(); }
+            finally {
+                try { for (long key : forced) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false); }
+                finally { society.close(); }
+            }
+        }
+    }
+
     private static final class Journey implements AutoCloseable {
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture society;
@@ -1224,6 +1358,110 @@ public final class NativeSocietyHousingJourneyGameTests {
             return result;
         }
 
+        /** One failure-only snapshot of the two original residents before any
+         * cleanup. Read existing owners, paths and loaded blocks only: utility
+         * reading() refreshes state, so retain its cached operands instead. */
+        private void observeResidentFailure() {
+            try {
+                var row = new LinkedHashMap<String, Object>();
+                row.put("stage", lastStage); row.put("game_tick", level.getGameTime()); row.put("test_tick", helper.getTick());
+                row.put("day_time", level.getDayTime()); row.put("day_phase", Math.floorMod(level.getDayTime(), 24_000L));
+                row.put("commissioned_game_tick", commissionedTick);
+                row.put("occupancy_elapsed", commissionedTick < 0 ? -1 : level.getGameTime() - commissionedTick);
+                long cycle = Math.max(0, society.data.getSimulationCycle());
+                row.put("occupancy_tick_limit", OCCUPANCY_TICKS); row.put("native_cycle", cycle);
+                row.put("city_changes_before", state.changes()); row.put("reconstruction_commit", diagnosticField(state, "reconstructionCommit"));
+                var demand = state.housing(); var services = society.carrier.hg$getServices();
+                var transport = services == null ? null : services.transport();
+                row.put("same_city_owner", services != null && services.cityLife() == state);
+                row.put("purchased", demand != null && demand.purchased()); row.put("occupied", demand != null && demand.occupied());
+                row.put("expected_deed_version", demand == null ? "absent" : diagnosticField(demand, "deedVersion"));
+                row.put("expected_origin_version", demand == null ? "absent" : diagnosticField(demand, "originVersion"));
+                var applicant = CityLifeState.class.getDeclaredMethod("housingApplicantIntact"); applicant.setAccessible(true);
+                row.put("applicant_intact", applicant.invoke(state));
+                var origin = apartment == null ? null : state.property(apartment.id());
+                row.put("origin_property", origin == null ? Map.of("present", false) : Map.of("present", true,
+                        "owner", origin.owner(), "version", origin.version(), "renter", origin.renter() == null ? "" : origin.renter(),
+                        "original_members_are_guests", household != null && origin.guests().containsAll(household.members())));
+                var property = target == null ? null : state.property(target.id());
+                row.put("house_property", property == null ? Map.of("present", false) : Map.of("present", true,
+                        "owner", property.owner(), "version", property.version(), "renter", property.renter() == null ? "" : property.renter()));
+                row.put("cached_infrastructure_ready", target != null && infrastructure != null && infrastructure.ready(target.id()));
+                row.put("project", project == null ? Map.of("present", false) : Map.of("present", true,
+                        "commissioned", project.commissioned(), "cursor", project.cursor(), "steps", diagnosticField(project, "steps"),
+                        "repair_index", project.repairIndex(), "cargo_return", diagnosticField(project, "cargoReturn"),
+                        "cargo_count", diagnosticField(project, "cargoCount"), "cargo_item", diagnosticField(project, "cargoItem")));
+                row.put("infrastructure_matches", plan != null && plan.fingerprint().equals(state.infrastructureFingerprint()));
+                if (target != null) {
+                    var entry = target.entrance();
+                    row.put("entry_blocks", List.of(blockObservation(entry.below()), blockObservation(entry), blockObservation(entry.above())));
+                    row.put("entry_entity_ticking", level.isPositionEntityTicking(entry));
+                    row.put("entry_entities_loaded", level.areEntitiesLoaded(new ChunkPos(entry).toLong()));
+                }
+                row.put("utility_observations", plan == null ? List.of() : plan.facilities().stream().limit(8)
+                        .map(f -> Map.of("facility", f.id(), "power", state.municipalPowerObservation(f.id()),
+                                "water", state.municipalWaterObservation(f.id()))).toList());
+                var residents = new ArrayList<Map<String, Object>>();
+                var members = household == null ? List.<UUID>of() : household.members();
+                row.put("original_member_count", members.size()); row.put("member_limit", 2);
+                for (var id : members.stream().limit(2).toList()) {
+                    var value = new LinkedHashMap<String, Object>(); residents.add(value); value.put("id", id);
+                    var person = state.civilian(id); var resident = residentBodies.get(id);
+                    value.put("person_present", person != null); value.put("body", residentBodyObservation(resident));
+                    if (person != null) {
+                        value.put("routine", person.routine()); value.put("city_health", person.health());
+                        value.put("recovery_until", diagnosticField(person, "recoveryUntil"));
+                        value.put("last_routine_slot", diagnosticField(person, "lastRoutineSlot"));
+                        value.put("next_travel_tick", diagnosticField(person, "nextTravelTick"));
+                        value.put("home", person.home()); value.put("location", person.location()); value.put("destination", person.destination());
+                        value.put("may_enter_house", property != null && property.mayEnter(id, cycle));
+                        value.put("ticket", residentTicketObservation(transport,
+                                transport == null || person.trip() == null ? null : transport.trip(person.trip())));
+                        var incidents = state.incidents().stream().filter(i -> i.status() != CityLifeState.IncidentStatus.CLOSED
+                                && (i.affected().contains(id) || i.workers().contains(id))).toList();
+                        value.put("active_incident_count", incidents.size());
+                        value.put("active_incidents", incidents.stream().limit(4).map(i -> Map.of("id", i.id(), "status", i.status())).toList());
+                    }
+                    var tickets = residentTickets.getOrDefault(id, Set.of());
+                    value.put("observed_ticket_count", tickets.size());
+                    value.put("observed_tickets", tickets.stream().sorted().limit(4)
+                            .map(t -> residentTicketObservation(transport, transport == null ? null : transport.trip(t))).toList());
+                    value.put("actual_foot_entry_tick", residentFootEntryTick.getOrDefault(id, -1L));
+                    value.put("last_grounded_inside_tick", residentInsideTick.getOrDefault(id, -1L));
+                    if (resident != null) {
+                        value.put("inside_house", target != null && target.usableBounds().contains(resident.position()));
+                        value.put("velocity", vector(resident.getDeltaMovement())); value.put("sleeping", resident.isSleeping());
+                        value.put("navigation", compactPath(resident.getNavigation().getPath()));
+                        var brain = resident.getBrain();
+                        value.put("brain_activities", brain.getActiveActivities().stream().map(Object::toString).sorted().limit(8).toList());
+                        value.put("brain_walk_target", brain.getMemory(MemoryModuleType.WALK_TARGET)
+                                .map(w -> vector(w.getTarget().currentPosition())).orElse(List.of()));
+                        value.put("brain_path", compactPath(brain.getMemory(MemoryModuleType.PATH).orElse(null)));
+                        value.put("brain_home", brain.getMemory(MemoryModuleType.HOME)
+                                .map(h -> Map.of("dimension", h.dimension().location().toString(), "position", position(h.pos()))).orElse(Map.of()));
+                    }
+                }
+                row.put("residents", residents); row.put("all_members_recorded", members.size() <= 2);
+                row.put("city_changes_after", state.changes());
+                var json = new GsonBuilder().create().toJson(row); var bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if (bytes.length > 32 * 1024) {
+                    com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_HOUSING_FAILURE omitted=oversized bytes={} limit=32768", bytes.length); return;
+                }
+                com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_HOUSING_FAILURE {}", json);
+                var folder = Path.of("housing-journey-evidence"); Files.createDirectories(folder);
+                Files.write(folder.resolve("household-failure.json"), bytes);
+            } catch (Exception failure) {
+                com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_HOUSING_FAILURE observation_error={}", failure.toString());
+            }
+        }
+
+        private static Map<String, Object> compactPath(net.minecraft.world.level.pathfinder.Path path) {
+            if (path == null) return Map.of("present", false);
+            return Map.of("present", true, "target", position(path.getTarget()), "end",
+                    path.getEndNode() == null ? List.of() : position(path.getEndNode().asBlockPos()),
+                    "can_reach", path.canReach(), "done", path.isDone(), "nodes", path.getNodeCount(), "next_node", path.getNextNodeIndex());
+        }
+
         private String diagnostics() {
             var current = project; var navigation = body == null ? null : body.getNavigation().getPath();
             BlockPos next = current == null || steps == null || current.cursor() >= steps.size() ? null : steps.get(current.cursor()).position();
@@ -1244,6 +1482,7 @@ public final class NativeSocietyHousingJourneyGameTests {
 
         @Override public void close() {
             if (closed) return; closed = true;
+            if (!passed) observeResidentFailure();
             RuntimeException receiptFailure = null; var cleanupFailures = new ArrayList<Throwable>();
             try {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");

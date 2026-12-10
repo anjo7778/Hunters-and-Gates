@@ -115,8 +115,10 @@ public final class TransportHunterBridge {
             hunter=HunterCityTravel.spawn(level,profile,journey,spawn);if(hunter==null)return false;
         }
         hunter.setNoAi(false);hunter.setTarget(null);
-        if(hunter.distanceToSqr(vehicle)>36){
-            HunterCityTravel.navigate(level,hunter,vehicle.position());
+        boolean descending=trip.elapsed()==0&&trip.leg()==0&&hunter.getY()>vehicle.getY()+3
+                &&CityLifeService.approachApartmentExit(level,hunter,InfrastructureServer.facility(level,trip.origin()).orElse(null));
+        if(descending||hunter.distanceToSqr(vehicle)>36){
+            if(!descending)HunterCityTravel.navigate(level,hunter,vehicle.position());
             CityHunterPresenceInvoker.hg$save(profile,hunter,level.getGameTime());return false;
         }
         hunter.getNavigation().stop();hunter.setNoAi(true);

@@ -3,7 +3,10 @@
 This development branch adds policy version 1 to the existing
 `huntersgates_world_powers` SavedData record. Existing worlds without the field
 retain native stat calculations. The experimental server switch remains false
-by default. Adoption does not confer System access, jobs, ranks, points, mastery,
+by default and is honored only by development launches. Installed/production
+worlds ignore it and require persisted versioned adoption; editing the switch
+cannot bypass the offline backup or change policy during a live cast.
+Adoption does not confer System access, jobs, ranks, points, mastery,
 Authority, items, mana or health.
 
 The server snapshots the saved version at startup and sends that version to the

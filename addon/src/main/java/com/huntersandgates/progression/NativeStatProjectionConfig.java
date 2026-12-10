@@ -1,6 +1,7 @@
 package com.huntersandgates.progression;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 /** Candidate opt-in server configuration. Never enable this in an existing save
  * before native qualification, an offline backup, and explicit operator adoption.
@@ -11,15 +12,19 @@ public final class NativeStatProjectionConfig {
     public static final ModConfigSpec.BooleanValue ENABLED;
     static {
         var builder = new ModConfigSpec.Builder();
-        ENABLED = builder.comment("Experimental channel-specific progression. Default false preserves native calculations.",
-                "Only enable in an isolated test world until exact runtime qualification. Do not live-toggle during combat.")
+        ENABLED = builder.comment("Development-only channel-specific progression preview. Installed worlds require offline versioned adoption.",
+                "Ignored in production. Only enable in an isolated development test world; do not live-toggle during combat.")
                 .define("enableReviewedStatProjection", false);
         SPEC = builder.build();
     }
     private NativeStatProjectionConfig() {}
     public static boolean enabled() {
-        try { if (ENABLED.get()) return true; } catch (IllegalStateException notLoaded) { /* Startup policy remains authoritative. */ }
-        return SharedProgressionWorldPolicy.active();
+        boolean adopted=SharedProgressionWorldPolicy.active();
+        // The experimental fixture switch must never bypass persisted adoption
+        // or its closed-world backup requirements in an installed world.
+        if (FMLEnvironment.production) return adopted;
+        try { return ProgressionActivationPolicy.enabled(adopted,false,ENABLED.get()); }
+        catch (IllegalStateException notLoaded) { return adopted; }
     }
     /** Malformed saved numbers contribute no derived attribute. Keep raw saved
      * investments intact for diagnosis; they cannot obtain a reduced mana quote. */

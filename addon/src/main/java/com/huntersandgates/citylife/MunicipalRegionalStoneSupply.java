@@ -249,6 +249,26 @@ final class MunicipalRegionalStoneSupply {
         var tool=MunicipalRepairProduction.regionalPickaxePath(level,before);
         return tool!=null&&extraction(level,f,tool.finished())!=null?tool.first():null;
     }
+    /** Do not consume the last three real ingots for an axe when that
+     * would strand its own finite iron supply. A new pickaxe wins only if
+     * the actual remaining ore/fuel, native furnace and second tool recipe
+     * prove a complete path back to the same current timber demand. */
+    static List<ItemStack> timberReplacementBatch(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,Item product){
+        if(!f.regionalOre()||MunicipalRegionalProduction.workpoint(level,f,Items.FURNACE)==null)return null;
+        var timber=MunicipalTimberSupply.regionalTaskWithStock(level,f,before,product);
+        if(timber==null||timber.kind()!=MunicipalTimberSupply.Kind.TOOL)return null;
+        var axe=MunicipalRepairProduction.timberToolPath(level,before);if(axe==null)return null;
+        var needs=MunicipalRegionalIronSupply.pickaxeInputs(level,f,axe.finished());if(needs==null)return null;
+        int raw=Math.max(0,needs.raw()-MunicipalRawSupply.count(axe.finished(),Items.RAW_IRON));
+        int coal=needs.fuel()&&MunicipalRawSupply.count(axe.finished(),Items.COAL)==0?1:0;
+        var steps=oreSteps(level,f,raw,coal);if(steps.isEmpty())return null;
+        for(var tool:axe.finished())if(MunicipalRawSupply.ordinaryPickaxe(tool)
+                &&tool.getMaxDamage()-tool.getDamageValue()>=steps.size()
+                &&steps.stream().allMatch(step->!step.block().defaultBlockState().requiresCorrectToolForDrops()
+                    ||tool.isCorrectToolForDrops(step.block().defaultBlockState())))return null;
+        var pickaxe=MunicipalRepairProduction.regionalPickaxePath(level,before);
+        return pickaxe!=null&&oreExtraction(level,f,pickaxe.finished(),product)!=null?pickaxe.first():null;
+    }
     /** Exact shortage of real raw iron and fuel upstream of the existing
      * smelting plan. The original tool must have enough durability for
      * every remaining ore/fuel cell; no circular new-tool assumption. */

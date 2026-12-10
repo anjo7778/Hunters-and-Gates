@@ -194,10 +194,18 @@ public final class MunicipalRegionalProduction {
             if(barrel==null||point==null)continue;
             var before=List.copyOf(MunicipalRawSupply.snapshot(barrel));
             var after=MunicipalRepairProduction.regionalHardwareFirstBatch(level,type,before);
+            boolean pickaxeReplacement=false;
             var mining=after==null&&type==Items.FURNACE?MunicipalRegionalStoneSupply.task(level,f,before):null;
             if(after==null&&mining==null&&type==Items.FURNACE)
                 after=MunicipalRegionalStoneSupply.replacementBatch(level,f,before);
             var timber=after==null&&mining==null?MunicipalTimberSupply.regionalTask(level,state,f,barrel,type):null;
+            if(timber!=null&&timber.kind()==MunicipalTimberSupply.Kind.TOOL){
+                after=MunicipalRegionalStoneSupply.timberReplacementBatch(level,f,before,type);
+                if(after!=null){
+                    timber=null;pickaxeReplacement=true;point=workpoint(level,f,Items.FURNACE);
+                    if(point==null)continue;
+                }
+            }
             var iron=after==null&&mining==null&&timber==null?MunicipalRegionalIronSupply.plan(level,f,before,type):null;
             var ore=after==null&&mining==null&&timber==null&&iron==null
                     ?MunicipalRegionalStoneSupply.oreTask(level,f,before,type):null;
@@ -212,7 +220,8 @@ public final class MunicipalRegionalProduction {
                 if(!(mining!=null||ore!=null?MunicipalRegionalStoneSupply.present(level,body,f,target):CityRepairCrew.present(level,body,f,target))
                         ||body.isOnFire()||body.isInWater())continue;
                 if(MunicipalStorageRecovery.donorStock(level,state,f)!=barrel
-                        ||!point.equals(workpoint(level,f,type))||!MunicipalRawSupply.unchanged(barrel,before))continue;
+                        ||!point.equals(workpoint(level,f,pickaxeReplacement?Items.FURNACE:type))
+                        ||!MunicipalRawSupply.unchanged(barrel,before))continue;
                 if(cane!=null){
                     MunicipalRegionalStoneSupply.stopped(level);MunicipalTimberSupply.stopRegional(level);
                     MunicipalRegionalCaneSupply.work(level,state,currentDemand(level,state,plan,type),f,person,body,barrel,cane);
@@ -337,7 +346,12 @@ public final class MunicipalRegionalProduction {
             if(type==Items.FURNACE&&MunicipalRegionalStoneSupply.replacementBatch(level,f,before)!=null)
                 return CityRepairCrew.navigate(level,person,body,f,point);
             var timber=MunicipalTimberSupply.regionalTask(level,state,f,barrel,type);
-            if(timber!=null)return CityRepairCrew.navigate(level,person,body,f,timber.position());
+            if(timber!=null){
+                if(timber.kind()==MunicipalTimberSupply.Kind.TOOL
+                        &&MunicipalRegionalStoneSupply.timberReplacementBatch(level,f,before,type)!=null)
+                    return CityRepairCrew.navigate(level,person,body,f,workpoint(level,f,Items.FURNACE));
+                return CityRepairCrew.navigate(level,person,body,f,timber.position());
+            }
             var iron=MunicipalRegionalIronSupply.plan(level,f,before,type);
             if(iron!=null&&iron.actionable())return CityRepairCrew.navigate(level,person,body,f,iron.position());
             if(iron==null){

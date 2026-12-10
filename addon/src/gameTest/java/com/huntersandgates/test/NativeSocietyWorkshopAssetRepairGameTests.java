@@ -295,6 +295,65 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void regionalAxeBootstrapRetainsActualPickaxeAndTheSameFiniteTimberDemand(GameTestHelper h)throws Exception{
+        try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true,true,true,true)){
+            author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());
+            var remote=f.plan.regionalRecoveryDonors().getFirst();var stock=prepareTimberPlot(h,f,remote);
+            var smelter=com.huntersandgates.city.infrastructure.MunicipalRegionalSmelter.furnace(remote);
+            f.level.setBlock(smelter,ModernFacilityTemplates.block(remote,smelter.getX(),smelter.getY(),smelter.getZ()),18);
+            for(var resource:com.huntersandgates.city.infrastructure.MunicipalRegionalOreYard.Resource.values())
+                for(var cell:com.huntersandgates.city.infrastructure.MunicipalRegionalOreYard.cells(remote,resource))
+                    f.level.setBlock(cell,resource.block.defaultBlockState(),18);
+            var root=MunicipalTimberYard.root(remote);f.level.setBlock(root,Blocks.AIR.defaultBlockState(),18);
+            stock.setItem(0,new ItemStack(Items.OAK_SAPLING));stock.setItem(1,new ItemStack(Items.IRON_INGOT,3));
+            stock.setItem(2,new ItemStack(Items.STICK,4));
+            var worn=new ItemStack(Items.IRON_PICKAXE);worn.setDamageValue(worn.getMaxDamage()-3);stock.setItem(3,worn.copy());
+            var job=damage(f,bench(f.source));
+            var raw=Class.forName("com.huntersandgates.citylife.MunicipalRawSupply");
+            var snapshot=raw.getDeclaredMethod("snapshot",BarrelBlockEntity.class);snapshot.setAccessible(true);
+            var supply=Class.forName("com.huntersandgates.citylife.MunicipalRegionalStoneSupply");
+            var batch=supply.getDeclaredMethod("timberReplacementBatch",net.minecraft.server.level.ServerLevel.class,
+                    InfrastructurePlan.Facility.class,List.class,net.minecraft.world.item.Item.class);batch.setAccessible(true);
+            h.assertTrue(batch.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.CRAFTING_TABLE)!=null,
+                    "The same current missing bench can preserve its last viable mining path before spending actual iron on an axe");
+            stock.setItem(4,new ItemStack(Items.IRON_PICKAXE));
+            h.assertTrue(batch.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.CRAFTING_TABLE)==null,
+                    "An existing real adequate later pickaxe prevents unnecessary replacement");
+            stock.setItem(4,ItemStack.EMPTY);stock.setItem(2,new ItemStack(Items.STICK,3));
+            h.assertTrue(batch.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.CRAFTING_TABLE)==null,
+                    "Incomplete actual sticks cannot authorize a hypothetical pickaxe followed by an impossible axe");
+            stock.setItem(2,new ItemStack(Items.STICK,4));
+            var coal=com.huntersandgates.city.infrastructure.MunicipalRegionalOreYard.cells(remote,
+                    com.huntersandgates.city.infrastructure.MunicipalRegionalOreYard.Resource.COAL);
+            for(var cell:coal)f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            h.assertTrue(batch.invoke(null,f.level,remote,snapshot.invoke(null,stock),Items.CRAFTING_TABLE)==null,
+                    "A missing actual fuel source cannot justify preempting the current axe with an incomplete replacement path");
+            for(var cell:coal)f.level.setBlock(cell,Blocks.COAL_ORE.defaultBlockState(),18);
+            var clerk=f.state.civilians().stream().filter(p->p.workplace().isEmpty()&&p.job()!=CityLifeState.Job.STUDENT
+                    &&p.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            h.assertTrue(f.state.employ(clerk.id(),remote.id()),"Declared original component clerk");
+            field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
+            var body=regionalClerkBody(h,f,clerk,remote);var before=accounts(f);
+            // The current final product is a hand-crafted table, but this
+            // intermediate pickaxe still requires the original 3x3 bench.
+            // Close enough to the locker, outside the existing six-block
+            // native bench attendance radius; no production limit changes.
+            attendRegionalPoint(f,body,MunicipalRepairSupply.locker(remote).west(2));
+            com.huntersandgates.citylife.CityFreightService.advance(f.level.getServer(),f.state,f.cycle+1,8);
+            h.assertTrue(count(stock,Items.IRON_INGOT)==3&&count(stock,Items.IRON_PICKAXE)==1,
+                    "Locker attendance cannot counterfeit a native 3x3 pickaxe recipe");
+            var station=new BlockPos(remote.footprint().minX()+8,remote.groundY()+1,remote.footprint().maxZ()-4);
+            attendRegionalPoint(f,body,station);
+            com.huntersandgates.citylife.CityFreightService.advance(f.level.getServer(),f.state,f.cycle+2,8);
+            h.assertTrue(count(stock,Items.IRON_PICKAXE)==2&&ItemStack.matches(stock.getItem(3),worn)
+                            &&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.STICK)==2&&count(stock,Items.IRON_AXE)==0
+                            &&count(stock,Items.RAW_IRON)==0&&count(stock,Items.COAL)==0&&job.cursor()==0
+                            &&f.state.parcels().isEmpty()&&accounts(f).equals(before),
+                    "Only the first actual pickaxe recipe commits; the same demand must still physically mine, cook and craft its axe without invented inputs or payments");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void regionalForestryPlantsRealSeedAndReusesNativeToolAndAttendance(GameTestHelper h)throws Exception{
         try(var f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.WORKSHOP_ASSET_TEMPLATE_POLICY,true,false,true,true,true,true)){
             author(f,bench(f.source));author(f,MunicipalOreYard.furnace(f.source));author(f,f.source.terminal());

@@ -182,3 +182,50 @@ prior fixture day on cleanup. Only dayTime is initialized; native gameTime,
 simulation-cycle progression, money, construction and the100-tick observation
 budget are unchanged. This is explicit component setup, never natural-world
 or autonomous nighttime progression evidence.
+
+
+## Second selected native run and newly inspected owner dependencies
+
+Exact source `0fc9f64f54d6863c7b471c7cb8a3f10b46c2030d`: all 1,067 JVM
+tests pass. The 47-case native XML has 43 passes and four failures, no missing
+or skipped cases, and all 11,470 captured inputs remained unchanged. Three
+new sleep positives failed and AIRBORNE again missed the path-completion
+boundary. The other original components, road final approaches, rejected
+boarding controls, bed/table departures, WORK and OBSTRUCTED pass locally.
+This run did not stop normally: after gameplay ended, two thread samples
+retained repeated native ChunkMap unload rescheduling. Only its verified PID
+39696 was terminated; the incomplete saved world, XML, logs, memory samples,
+and exact compiled inputs are retained. No persistence acceptance is claimed.
+
+The following exact owner-authored dependencies were inspected before import:
+
+- `0c89864892651f225af4f72df5931c1bf67ec505`: declare one initial native
+  random stream for the finite lectern component, add a stationary real roof
+  observer within the unchanged construction view radius, and preserve native
+  transport fixture lifecycle prerequisites.
+- `230d3bf4ec0da5915de342d3b2f3c9dda3f44d7a`: record actual Brain activities.
+- `e22dfb74354ccd6ea25ec1cc13cb33f8041d0f1c`: observe AIRBORNE at the same
+  actual post-navigation/pre-Brain boundary as WORK and OBSTRUCTED; still
+  require subsequent real gravity and the original negative movement checks.
+- `192708d68420bd1f863f89cd0ae99f8ba9d6acf9`: after successful precise native
+  work-path admission, retire only conflicting older Brain walking intent;
+  preserve matching intents, ordinary transit, failed admission, panic, HOME,
+  schedules, native AI and body pose. Four native regression controls added.
+
+Only the named source/test files are imported; unrelated owner handoff edits
+are preserved in the owner's checkout. Every local import records provenance.
+
+The commissioned sleep component must retain the original household HOME
+until actual move-in. Commission settles the deed and does not itself change
+household residence. The full household journey remains responsible for
+proving physical move-in and use of the new home. Additional read-only native
+admission observations distinguish actual household, bed, floor and schedule
+preconditions without changing production authorization.
+
+The original cold proof attempt 1 (job 148642169031) is verified successful,
+not the later rejected rerun. Initial/final source and software pins match;
+fresh and reopened native readers each confirm four facilities, 13 households,
+26 civilians, 67 fixtures and 20 native chunks. Its residence restart confirms
+12 households, 24 people/beds, 12 barrels, unchanged 1,000,000 gold, actual
+normal stops and automatic shutdown of sleepers. This qualifies the original
+6f731ee3 source only; the new integration still needs its own proof.

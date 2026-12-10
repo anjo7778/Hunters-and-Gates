@@ -28,7 +28,7 @@ EVIDENCE = CLIENT / "client-evidence"
 LEGACY = {"bone_barrage", "shortcut", "gaster_blaster", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release"}
 CATALOG=json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_text(encoding="utf-8"))
 CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_bytes()).hexdigest()
-GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY and a['id'] not in NPC_ONLY_CAPABILITIES}
+GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY and a["id"] not in RETIRED_ABILITIES and a["id"] not in NPC_ONLY_CAPABILITIES}
 NPC_GALLERY={a['id']:a for a in CATALOG['abilities'] if a['id'] in NPC_ONLY_CAPABILITIES}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
 FIELDS={key for key,a in GALLERY.items()if any(s['type']=='field'for s in a['operators'])}

@@ -34,6 +34,11 @@ class SansMenuEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Colossus retirement"):
             verify_retired_ability_denials(self.catalog, changed)
 
+    def test_retired_root_has_only_its_strict_negative_evidence_contract(self):
+        import verify_client_smoke as client
+        self.assertNotIn(ID, client.GALLERY)
+        self.assertTrue(set(CAPTURES).issubset(client.REQUIRED))
+
     def test_complete_negative_contract_passes_without_claiming_runtime_execution(self):
         self.assertEqual(verify_retired_ability_denials(self.catalog, self.good), {ID})
         self.assertIn("Unit-test data only", self.good["synthetic_fixture"])

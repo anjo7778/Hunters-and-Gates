@@ -1,0 +1,149 @@
+name: Functional actual native bed-edge and whole-house acceptance
+'on':
+  push:
+    branches:
+    - ci/functional-bed-edge-finish-20261210
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: functional-bed-edge-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-native-work-and-house:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PROOF_ROOT: work/evidence/functional-bed-edge-and-house
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+      with:
+        distribution: temurin
+        java-version: '21'
+    - name: Bind the exact isolated native work source
+      run: 'mkdir -p "$PROOF_ROOT"
+
+        git rev-parse HEAD > "$PROOF_ROOT/source.txt"
+
+        git rev-parse HEAD^{tree} > "$PROOF_ROOT/tree.txt"
+
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+        git diff --exit-code
+
+        '
+    - name: Verify source aggregates and the asset preparation boundary controls
+      run: 'python tools/family_content.py generate --check
+
+        python -m unittest discover -s tests -p test_prepare_neoforge_assets.py -v
+
+        '
+    - name: Fetch original hash-locked native dependencies
+      run: 'set -o pipefail
+
+        python tools/fetch_addon_dependencies.py --full-pack 2>&1 | tee "$PROOF_ROOT/fetch-native.log"
+
+        python tools/audit_phase6_native_resources.py
+
+        python tools/verify_asset_library.py
+
+        '
+    - name: Compile the exact original complete addon and unit controls
+      working-directory: addon
+      run: 'set -o pipefail
+
+        ./gradlew --no-daemon -PfullPackRuntime=true :build 2>&1 | tee "$GITHUB_WORKSPACE/$PROOF_ROOT/build.log"
+
+        '
+    - name: Prepare only verified Minecraft assets before any native test
+      run: 'python tools/prepare_neoforge_assets.py --output "$PROOF_ROOT/asset-preparation"
+
+        '
+    - name: Run original native work controls and actual whole-house construction once
+      working-directory: addon
+      run: 'set -o pipefail
+
+        ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true "-PgameTestFilter=engineerrejectscornerpostandwalksoriginalsupportedfloortopaidwork|engineerwalksoriginalfloordetouraroundlecterntopaiduppertrim|engineerfinishesretiredfloorendpointaftershallowlecterndescent|groundedbededgefollowsanactualnativepathtofullfloor|airbornebodycannotborrowthegroundedbedcontactexception|arrivedbutoccludedengineerwalkstoanotheroriginalstanceandbuilds|existingengineerwalksalloriginaluppertrimatnormalworkcadence|constructionstancerejectspartialwalltoppathandkeepsreachablefloor|neighboringbedcontactretainsprecisefinishcollisionguards|existinghouseholdfundsentirehouseandactuallymovesintoit"
+        :runGameTestServer 2>&1 | tee "$GITHUB_WORKSPACE/$PROOF_ROOT/native.log"
+
+        '
+    - name: Require every original selected native case with zero failures or skips
+      if: always()
+      run: 'import collections,json,os,shutil
+
+        import xml.etree.ElementTree as ET
+
+        from pathlib import Path
+
+        root=Path(os.environ["PROOF_ROOT"]);root.mkdir(parents=True,exist_ok=True)
+
+        xml=Path("addon/build/gametest-world/gametest-results.xml")
+
+        shutil.copyfile(xml,root/"original-native.xml")
+
+        cases=list(ET.fromstring(xml.read_bytes()).iter("testcase"))
+
+        expected=[''engineerrejectscornerpostandwalksoriginalsupportedfloortopaidwork'', ''engineerwalksoriginalfloordetouraroundlecterntopaiduppertrim'',
+        ''engineerfinishesretiredfloorendpointaftershallowlecterndescent'', ''groundedbededgefollowsanactualnativepathtofullfloor'',
+        ''airbornebodycannotborrowthegroundedbedcontactexception'', ''arrivedbutoccludedengineerwalkstoanotheroriginalstanceandbuilds'',
+        ''existingengineerwalksalloriginaluppertrimatnormalworkcadence'', ''constructionstancerejectspartialwalltoppathandkeepsreachablefloor'',
+        ''neighboringbedcontactretainsprecisefinishcollisionguards'', ''existinghouseholdfundsentirehouseandactuallymovesintoit'']
+
+        actual=[case.get("name","").rsplit(".",1)[-1].lower() for case in cases]
+
+        failures=[{"name":c.get("name"),"tag":e.tag,"message":e.get("message") or e.text} for c in cases for e in c if e.tag
+        in ("failure","error","skipped")]
+
+        record={"source":os.environ["GITHUB_SHA"],"scope":"Original selected native gameplay controls and actual whole-house
+        case; full cohorts remain separate","expected":expected,"actual":actual,"failures":failures,"exact_set_matches":collections.Counter(expected)==collections.Counter(actual)}
+
+        (root/"original-native-result.json").write_text(json.dumps(record,indent=2)+"\n")
+
+        assert record["exact_set_matches"] and not failures
+
+        '
+      shell: python
+    - name: Preserve complete original stopped native world and compiled evidence
+      if: always()
+      shell: python
+      run: "import hashlib,json,os,stat,tarfile\nfrom pathlib import Path\nroot=Path.cwd().resolve();out=root/os.environ[\"\
+        PROOF_ROOT\"];out.mkdir(parents=True,exist_ok=True)\ngame=root/\"addon/build/gametest-world\"\nfor process in Path(\"\
+        /proc\").iterdir():\n    if not process.name.isdecimal():continue\n    try:\n        same_game=(process/\"cwd\").resolve()==game.resolve()\n\
+        \        executable=(process/\"exe\").resolve().name\n    except (OSError,RuntimeError):continue\n    assert not (same_game\
+        \ and executable==\"java\"), \"Original owned native process is still active; do not archive a changing world\"\n\
+        inputs=[game,root/\"addon/build/classes\",root/\"addon/build/resources\",root/\"addon/build/modern-native-evidence\"\
+        ]\npaths=[]\nfor base in inputs:\n    if not base.exists():continue\n    assert base.resolve().is_relative_to(root)\
+        \ and not base.is_symlink()\n    for path in sorted(base.rglob(\"*\")):\n        assert not path.is_symlink()\n  \
+        \      if path.is_file():paths.append(path)\nmanifest={}\ndef digest(path):\n    h=hashlib.sha256()\n    with path.open(\"\
+        rb\") as source:\n        for block in iter(lambda:source.read(1024*1024),b\"\"):h.update(block)\n    return h.hexdigest()\n\
+        archive=out/\"complete-stopped-native-inputs.tar.gz\"\nassert not archive.exists()\nwith tarfile.open(archive,\"x:gz\"\
+        ) as target:\n    for path in paths:\n        before=path.stat();sha=digest(path);name=path.relative_to(root).as_posix()\n\
+        \        target.add(path,arcname=name,recursive=False)\n        after=path.stat()\n        assert (before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns)\
+        \ and sha==digest(path)\n        manifest[name]={\"bytes\":before.st_size,\"sha256\":sha,\"mode\":stat.S_IMODE(before.st_mode),\"\
+        mtime_ns\":before.st_mtime_ns}\nreceipt={\"source\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Original stopped native\
+        \ work/whole-house world and actual compiled inputs, no native pass inferred\",\"archive\":archive.name,\"bytes\"\
+        :archive.stat().st_size,\"sha256\":digest(archive),\"files\":manifest}\n(out/\"complete-stopped-native-inputs.json\"\
+        ).write_text(json.dumps(receipt,indent=2)+\"\\n\")\n"
+    - name: Require source to remain unchanged
+      if: always()
+      run: 'git diff --exit-code
+
+        '
+    - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      if: always()
+      with:
+        name: functional-native-bed-edge-and-house-${{ github.sha }}
+        path: work/evidence/functional-bed-edge-and-house/
+        if-no-files-found: error
+        retention-days: 14

@@ -2,6 +2,7 @@ name: Natural material supply development checks
 
 on:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

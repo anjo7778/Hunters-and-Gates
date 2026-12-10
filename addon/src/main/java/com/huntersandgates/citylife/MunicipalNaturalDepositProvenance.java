@@ -95,6 +95,11 @@ public final class MunicipalNaturalDepositProvenance {
             var state=com.huntersandgates.society.SocietyServices.publishedCityState(level.getServer()).orElse(null);
             var plan=InfrastructureServer.planFor(level).orElse(null);
             if(state==null||plan==null||!state.infrastructureFingerprint().equals(plan.fingerprint()))return;
+            // External native mutations have no regional credit to settle.
+            // The chunk witness is already retired; preserve the original
+            // combined domain budget before appending an optional witness.
+            try{if(CityLifeCodec.encode(state).getBytes(java.nio.charset.StandardCharsets.UTF_8).length>CityLifeCodec.MAX_BYTES-1024)return;}
+            catch(IllegalStateException unavailable){return;}
             if(state.naturalDeposits.retire(census.x(),census.z(),census.fingerprint(),census.cells().size(),index)){
                 state.changed();com.huntersandgates.society.SocietyServices.changed(level.getServer());
             }

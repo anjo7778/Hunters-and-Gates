@@ -1,0 +1,172 @@
+name: PR339 native apartment departure arrival qualification
+
+on:
+  push:
+    branches: [diagnostic/pr339-apartment-egress-arrival-bdd]
+
+permissions:
+  contents: read
+
+jobs:
+  captured-upper-apartment-walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HG_BASE: fcb8ea45a6f5f0bbef3f08934acae0c59f27085f
+      HG_MAIN_SHA256: de128b6c48d394d3b883e8c456b9d36c6d4cbae374bc7ff5ef52f0a2b394fcc7
+      HG_REPRO_SHA256: 917cbf0b6cf5e123d00bf3341c29b83aaf6598d4661ad3900f3f4912b7d7d4bd
+      HG_CASE_FILTER: 'capturedUpperApartmentResidentUsesOriginalWalkingAndNativeArrival$'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify unchanged departure candidate and original holders with scoped diagnostic boundary
+        shell: python
+        run: |
+          from pathlib import Path
+          import hashlib, json, os, subprocess
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          base = os.environ['HG_BASE']; source = git('rev-parse', 'HEAD')
+          assert source == os.environ['GITHUB_SHA'] and git('rev-parse', 'HEAD^') == base
+          assert not git('status', '--porcelain=v1')
+          holder = 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyUpperApartmentWalkDiagnosticGameTests.java'
+          workflow = '.github/workflows/pr339-apartment-egress-arrival-qualification.yml'
+          candidate = {
+              'addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java': '594604209ce8cecfeafea0894f5865563cd1305b32678067b20902c1fc50804b',
+              'addon/src/main/java/com/huntersandgates/citylife/CityApartmentDeparture.java': '970426b842e024fc6d36fa73d1f430a78c9f5f9345b757bf5121a31107223699',
+              'addon/src/main/java/com/huntersandgates/citylife/CityLifeService.java': 'c509a6401014d5a37fcb55b8d0d3d67cc19254ccb1be294a83f5400ba16fa4a3',
+          }
+          expected = {'A\t'+workflow, 'M\t'+holder}
+          for path, digest in candidate.items():
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest, path
+          assert set(git('diff', '--name-status', base, 'HEAD').splitlines()) == expected
+          production = 'addon/src/main/java/com/huntersandgates/citylife/CityDevelopment.java'
+          assert hashlib.sha256(Path(production).read_bytes()).hexdigest() == os.environ['HG_MAIN_SHA256']
+          assert hashlib.sha256(Path(holder).read_bytes()).hexdigest() == os.environ['HG_REPRO_SHA256']
+          assert Path(holder).read_text().count('@GameTest(') == 1
+          unchanged = {}
+          for folder in ('addon/src/main', 'addon/src/test', 'addon/src/testSupport', 'addon/src/clientTest'):
+              before = git('rev-parse', base+':'+folder); after = git('rev-parse', 'HEAD:'+folder)
+              assert before == after; unchanged[folder] = after
+          existing = git('ls-tree', '-r', '--name-only', base, 'addon/src/gameTest').splitlines()
+          assert existing
+          for path in existing:
+              if path != holder:
+                  assert git('rev-parse', base+':'+path) == git('rev-parse', 'HEAD:'+path), path
+          observer = [
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeWalkNavigationObservation.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeWalkNavigationObservationMixin.java',
+              'addon/src/gameTest/resources/huntersgates.game_test.growth_cycle.mixins.json',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java',
+          ]
+          out = Path('test-results/pr339-apartment-egress-arrival-qualification'); out.mkdir(parents=True)
+          record = {
+              'scope': 'Same captured-upstairs movement component and exact unchanged production departure candidate; post-occupancy checks bind the stored original tickets. No original HOUSE execution, native construction, full-profile or final 1261-case acceptance credit.',
+              'source': source, 'tree': git('rev-parse', 'HEAD^{tree}'), 'base': base,
+              'profile': 'pack-cities-no-transport-society-legacy-city-provider-no-tacz',
+              'production_candidate_sha256': candidate,
+              'unchanged_development_sha256': os.environ['HG_MAIN_SHA256'], 'diagnostic_holder_sha256': os.environ['HG_REPRO_SHA256'],
+              'unchanged_source_trees': unchanged, 'unchanged_existing_game_test_files': len(existing)-1,
+              'temporary_diagnostic_modified_only_after_occupancy': True,
+              'observer_and_original_house_sha256': {p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in observer},
+              'filter': os.environ['HG_CASE_FILTER'], 'new_diagnostic_game_test_cases': 0,
+              'executed_diagnostic_game_test_cases': 1, 'original_cases_modified': 0, 'full_acceptance_credit': False,
+              'declared_inputs': ['finite paid HOUSE checkpoint through original placement/accounting',
+                                  'captured upper-floor initial native pose', 'actual old-HOME POI ticket and initial HOME/REST'],
+              'helper_receipt_scope': 'Original Journey helper setup/cleanup snapshots are supplemental only; its original start/step/publication are not executed.',
+          }
+          (out/'source.json').write_text(json.dumps(record, indent=2)+'\n')
+      - name: Fetch original pinned complete runtime dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Execute captured upstairs diagnostic with exact original arrival-ticket proof
+        id: native
+        working-directory: addon
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon --max-workers=2 --no-parallel \
+            -PfullPackRuntime=true -PcityRuntime=true \
+            "-PgameTestFilter=$HG_CASE_FILTER" :verifyGameTestRuntimeIsolation :runGameTestServer
+      - name: Require the exact diagnostic result and real upper-floor original query
+        shell: python
+        run: |
+          from pathlib import Path
+          from collections import Counter
+          import hashlib, json, xml.etree.ElementTree as ET
+          world = Path('addon/build/gametest-world'); xml = world/'gametest-results.xml'
+          cases = list(ET.parse(xml).getroot().iter('testcase'))
+          expected = Counter({'capturedupperapartmentresidentusesoriginalwalkingandnativearrival':1})
+          actual = Counter(c.attrib['name'] for c in cases)
+          assert actual == expected, {'expected':dict(expected),'actual':dict(actual)}
+          assert all(c.find(k) is None for c in cases for k in ('failure','error','skipped'))
+          receipt = world/'housing-journey-evidence/captured-upper-apartment-walk.json'
+          proof = json.loads(receipt.read_text()); assert proof['passed'] is True
+          assert proof['setup']['original_full_journey_started'] is False
+          query = proof['first_grounded_upper_original_query']
+          assert query and query['on_ground'] and query['phase'] == 'return'
+          assert query['method'] == 'createPath(Set,int,boolean,int,float)' and abs(query['position'][1]-77)<.01
+          assert any(c.startswith('com.huntersandgates.citylife.CityLifeService.walkPhysical:') for c in query['callers'])
+          assert proof['occupancy_tick_limit'] == 2400 and proof['final_tick']-proof['started_tick'] < 2400
+          assert len(proof['observations']) == 2
+          assert all(s['capture_or_registration_failures'] == 0 for s in proof['observations'])
+          arrivals = proof['original_arrival_tickets']
+          assert len(arrivals) == 2 and {r['actor'] for r in arrivals} == set(proof['original_household']['members'])
+          geometry = proof['setup']['road_and_templates']
+          for row in arrivals:
+              ticket = row['stored_original_ticket']
+              assert ticket['id'] == row['captured_ticket_id'] and ticket['actor'] == {'kind':'CIVILIAN','id':row['actor']}
+              assert ticket['status'] == 'ARRIVED' and ticket['origin'] == geometry['origin'] and ticket['destination'] == geometry['destination']
+              assert ticket['paid'] == ticket['refundable'] == 0 and ticket['materialized'] is False and ticket['completedCycle'] >= 0
+          record = {'scope':'Separate diagnostic only; original 1261-case suite remains unchanged and must run separately.',
+                    'cases':dict(actual),'failures':0,'errors':0,'skips':0,
+                    'xml_sha256':hashlib.sha256(xml.read_bytes()).hexdigest(),
+                    'receipt_sha256':hashlib.sha256(receipt.read_bytes()).hexdigest(),
+                    'actual_upper_grounded_query_observed':True,'original_arrival_tickets':arrivals,'full_acceptance_credit':False}
+          Path('test-results/pr339-apartment-egress-arrival-qualification/verification.json').write_text(json.dumps(record,indent=2)+'\n')
+      - name: Preserve original XML and bounded original-call receipts on every outcome
+        if: always()
+        shell: python
+        env:
+          HG_NATIVE_OUTCOME: ${{ steps.native.outcome }}
+        run: |
+          from pathlib import Path
+          import hashlib, json, os, shutil, subprocess, sys
+          sys.path.insert(0,str(Path('tools').resolve()))
+          from compatibility import scrub
+          from retain_native_fixture_evidence import retain
+          out = Path('test-results/pr339-apartment-egress-arrival-qualification'); out.mkdir(parents=True,exist_ok=True)
+          world = Path('addon/build/gametest-world')
+          record = {'scope':'Diagnostic preservation only; helper setup/cleanup snapshots are not original HOUSE results.',
+                    'native_outcome':os.environ['HG_NATIVE_OUTCOME']}
+          xml = world/'gametest-results.xml'
+          if xml.is_file():
+              assert xml.stat().st_size <= 4*1024*1024
+              shutil.copyfile(xml,out/'native.xml'); record['original_xml_sha256'] = hashlib.sha256(xml.read_bytes()).hexdigest()
+          source = world/'logs/latest.log'
+          if source.is_file():
+              size = source.stat().st_size
+              with source.open('rb') as stream:
+                  stream.seek(max(0,size-1024*1024)); raw = stream.read(1024*1024)
+              (out/'native.scrubbed.log').write_text(scrub(raw.decode('utf-8',errors='replace')))
+              record['log'] = {'original_bytes':size,'raw_tail_bytes':len(raw),'raw_prefix_omitted_bytes':max(0,size-len(raw)),'scrubbed':True}
+          retained = retain(world,out/'native-fixtures'); record['retained_fixture_files'] = retained['retained_files']
+          status = subprocess.run(['git','status','--porcelain=v1'],capture_output=True,text=True)
+          record['source_clean_after'] = status.returncode == 0 and not status.stdout.strip()
+          (out/'preservation.json').write_text(json.dumps(record,indent=2)+'\n')
+          assert record['source_clean_after']
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: pr339-apartment-egress-arrival-qualification-${{ github.sha }}
+          path: test-results/pr339-apartment-egress-arrival-qualification/
+          if-no-files-found: error
+          retention-days: 7

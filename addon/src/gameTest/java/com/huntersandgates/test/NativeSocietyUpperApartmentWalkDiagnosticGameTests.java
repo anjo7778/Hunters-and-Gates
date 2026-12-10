@@ -205,6 +205,7 @@ public final class NativeSocietyUpperApartmentWalkDiagnosticGameTests {
             observe("native_walk");captureUpperQuery();
             long elapsed=level.getGameTime()-started;
             helper.assertTrue(elapsed<OCCUPANCY_TICKS,"Captured upstairs original walking must complete within the unchanged2,400-tick occupancy bound: "+diagnostic());
+            boolean occupied=state.housing().occupied();
             for(var id:family.members()) {
                 var body=bodies.get(id);var person=state.civilian(id);
                 helper.assertTrue(level.getEntity(id)==body&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()
@@ -212,7 +213,10 @@ public final class NativeSocietyUpperApartmentWalkDiagnosticGameTests {
                 double distance=body.position().distanceTo(previous.get(id));previous.put(id,body.position());
                 travelled.put(id,travelled.get(id)+distance);
                 helper.assertTrue(distance<=1.5,"Every actual resident tick keeps the original1.5-block native movement bound: "+distance);
-                if(person.trip()!=null) {
+                // The captured move owns this guard only until the original
+                // all-member occupancy witness commits. Ordinary routines may
+                // already book a later trip from the new home in that pass.
+                if(!occupied&&person.trip()!=null) {
                     var ticket=transport().trip(person.trip());var route=ticket==null?null:transport().route(ticket.currentRoute());
                     helper.assertTrue(ticket!=null&&ticket.actor().equals(new Actor(ActorKind.CIVILIAN,id))
                             &&route!=null&&route.mode()==Mode.WALK&&route.fare()==0&&ticket.paid()==0&&ticket.refundable()==0&&!ticket.materialized(),
@@ -221,7 +225,7 @@ public final class NativeSocietyUpperApartmentWalkDiagnosticGameTests {
                     helper.assertTrue(prior==null||prior.equals(ticket.id()),"The original walking ticket is not replaced by a fixture retry");
                 }
             }
-            if(!state.housing().occupied()){originalHomeIntact();return;}
+            if(!occupied){originalHomeIntact();return;}
             helper.assertTrue(firstGroundedUpperQuery!=null,"Qualification requires an observed original grounded WALK query from the captured upper floor");
             var moved=state.households().stream().filter(h->h.id().equals(family.id())).findFirst().orElseThrow();
             var remaining=new HashSet<>(oldGuests);remaining.removeAll(family.members());
@@ -230,7 +234,9 @@ public final class NativeSocietyUpperApartmentWalkDiagnosticGameTests {
                     "Only the original all-member physical witness commits the household and old guest permissions");
             for(var id:family.members()) {
                 var body=bodies.get(id);var person=state.civilian(id);var ticket=transport().trip(tickets.get(id));
-                helper.assertTrue(ticket!=null&&ticket.status()==Status.ARRIVED&&person.trip()==null&&person.destination().isEmpty()
+                helper.assertTrue(ticket!=null&&ticket.status()==Status.ARRIVED
+                        &&ticket.actor().equals(new Actor(ActorKind.CIVILIAN,id))&&ticket.origin().equals(apartment.id())
+                        &&ticket.destination().equals(target.id())&&ticket.paid()==0&&ticket.refundable()==0&&!ticket.materialized()
                         &&person.location().equals(target.id())&&person.home().equals(target.id())&&body.onGround()
                         &&target.usableBounds().contains(body.position())&&travelled.get(id)>16,
                         "Each original same-UUID resident must complete its actual ticket and physically enter the original house");
@@ -308,6 +314,12 @@ public final class NativeSocietyUpperApartmentWalkDiagnosticGameTests {
                     proof.put("scope","Captured upstairs movement component with explicitly declared finite paid construction and initial pose/HOME/REST. No natural construction, original full-house-case or full-profile acceptance credit.");
                     proof.put("source",System.getProperty("huntersgates.roadHandlingSource","local"));proof.put("setup",setup);proof.put("original_household",family);
                     proof.put("occupancy_tick_limit",OCCUPANCY_TICKS);proof.put("started_tick",started);proof.put("final_tick",level.getGameTime());proof.put("diagnostic",diagnostic());
+                    var arrivals=new ArrayList<Map<String,Object>>();
+                    for(var entry:tickets.entrySet()){
+                        var row=new LinkedHashMap<String,Object>();row.put("actor",entry.getKey());row.put("captured_ticket_id",entry.getValue());
+                        row.put("stored_original_ticket",transport().trip(entry.getValue()));arrivals.add(row);
+                    }
+                    proof.put("original_arrival_tickets",arrivals);
                     proof.put("first_grounded_upper_original_query",firstGroundedUpperQuery);proof.put("observations",observations.values().stream().map(NativeWalkNavigationObservation.Session::snapshot).toList());
                     proof.put("frames_observed",frameCount);proof.put("frames_retained",firstFrames.size()+lastFrames.size());proof.put("frames_evicted",framesEvicted);
                     proof.put("frame_limits",Map.of("first",8,"last",64,"residents",2));proof.put("first_frames",firstFrames);proof.put("last_frames",List.copyOf(lastFrames));

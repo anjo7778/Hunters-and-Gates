@@ -414,7 +414,7 @@ public final class NativeCastCommits {
             if(depth>=MAX_DEPTH||CALLS.get().stream().anyMatch(f->f.actor==actor&&f.ranged!=null&&f.open))return false;
             var admission=RangedNativeAdmission.prepare(player,ability);
             ranged=admission.prepared().orElse(null);
-            if(ranged==null){player.displayClientMessage(net.minecraft.network.chat.Component.literal(admission.reason()),true);return false;}
+            if(ranged==null){com.huntersandgates.families.sans.ranged.RangedPlayerControls.feedback(player,admission.reason());return false;}
         }
         Frame frame=actor instanceof ServerPlayer player&&owningThread(player)&&nativeAbility!=null
                 &&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&canonical(ability)&&holder(player)!=null

@@ -110,9 +110,12 @@ public final class RangedNativeAdmission {
             // Authority stages will be supplied by the separate genuinely earned
             // trial owner; legacy Transcendent labels never grant them here.
             double reach=128; // Independent loaded Gaster reach; travel range never sets attack range.
-            var observed=RangedCombatObservation.capture(owner,reach,null,target->target.level()==owner.level()
+            var focus=runtime.focus().orElse(null);
+            var observed=RangedCombatObservation.capture(owner,reach,focus,target->target.level()==owner.level()
                     &&owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox())).orElse(null);
             if(observed==null)return deny(Denial.OBSERVATION,"No complete legal target observation is available.");
+            if(focus!=null&&observed.targets().stream().noneMatch(RangedCombatObservation.Target::focused))
+                return deny(Denial.OBSERVATION,"The focused target is outside the current legal visible observation.");
             var plan=RangedGasterPlanning.prepare(owner,choices,observed,runtime.capacity(),development,
                     development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),List.of(),runtime.committedDamage(),runtime.spending(),emergency,reach);
             if(plan.plan().isEmpty())return deny(Denial.PLAN,"Gaster cannot honor the current request: "+plan.denial());

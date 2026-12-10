@@ -32,6 +32,7 @@ public final class SansModule implements FamilyModule {
     }
     @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){
         com.huntersandgates.families.sans.ranged.RangedActorJournal.register(bus);
+        com.huntersandgates.monarch.input.MonarchInputHost.bootstrap(bus);
         SansNativeEvade.register(bus);
         SansNativeReactions.register(bus);
         SansSpatialReversal.register();

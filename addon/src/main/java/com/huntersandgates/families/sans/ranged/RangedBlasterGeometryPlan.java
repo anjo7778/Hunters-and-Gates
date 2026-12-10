@@ -72,6 +72,8 @@ public final class RangedBlasterGeometryPlan {
         public Optional<LivingEntity> originalTarget(int nodeIndex){
             return nodeIndex<0||nodeIndex>=nodes.size()?Optional.empty():sameBody(nodes.get(nodeIndex).originalTarget());
         }
+        public boolean originalFocus(LivingEntity body){return body!=null&&sameBody(body.getUUID()).filter(original->original==body).isPresent()
+                &&observation.targets().stream().anyMatch(t->t.id().equals(body.getUUID())&&t.focused());}
     }
     private RangedBlasterGeometryPlan(){}
     private static Result denied(Denial reason){return new Result(reason,Optional.empty());}
@@ -104,7 +106,7 @@ public final class RangedBlasterGeometryPlan {
                 ||settings.type()==RangedPreferences.BlasterType.MIXED&&!(standard&&titan))return denied(Denial.INVALID_BATCH);
         var targets=observation.targets();
         if(targets.isEmpty())return denied(Denial.NO_TARGET);
-        if(settings.targeting()!=RangedPreferences.Targeting.AUTO){
+        if(settings.targeting()!=RangedPreferences.Targeting.AUTO||targets.stream().anyMatch(RangedCombatObservation.Target::focused)){
             targets=targets.stream().filter(RangedCombatObservation.Target::focused).toList();
             if(targets.isEmpty())return denied(Denial.FOCUS_REQUIRED);
         }

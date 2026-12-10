@@ -1,0 +1,59 @@
+package com.huntersandgates.families.sans.ranged;
+
+import com.huntersandgates.monarch.input.MonarchInputArbiter;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEvolution;
+import com.huntersandgates.power.PowerCombat;
+import java.util.Comparator;
+import java.util.List;
+import java.util.WeakHashMap;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import net.solocraft.api.skill.*;
+
+/** Actual native player intent dispatch. Unsupported actions remain explicit
+ * refusals; they never fall back to a retired legacy shield/army/authority. */
+public final class RangedPlayerControls {
+    private record Notice(int tick,String reason){}
+    private static final WeakHashMap<ServerPlayer,Notice> NOTICES=new WeakHashMap<>();
+    private RangedPlayerControls(){}
+    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING;}
+    public static void feedback(ServerPlayer p,String reason){
+        if(p==null||!p.server.isSameThread()||reason==null||reason.isBlank())return;
+        int tick=p.server.getTickCount();var old=NOTICES.get(p);
+        if(old!=null&&tick>=old.tick()&&tick-old.tick()<20&&old.reason().equals(reason))return;
+        NOTICES.put(p,new Notice(tick,reason));p.displayClientMessage(Component.literal(reason),true);
+    }
+    public static void intent(ServerPlayer p,MonarchInputArbiter.Intent intent){
+        var runtime=RangedCombatRuntime.current(p).orElse(null);if(runtime==null)return;
+        switch(intent.action()){
+            case PRIMARY_CAST->{
+                if(intent.kind()!=MonarchInputArbiter.Kind.HOLD_BEGIN)return;
+                if(RangedNativeCooldownMigration.currentGroupRemaining(p,"gaster_blaster")>0)return;
+                var roots=new java.util.ArrayList<String>();roots.add("gaster_blaster");
+                RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals("gaster_blaster")
+                        &&RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.GASTER_DOMINION).sorted().forEach(roots::add);
+                var ability=roots.stream().map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
+                if(ability==null){feedback(p,"Learn an available native Gaster skill before casting.");return;}
+                HunterAbilityRegistry.cast(p,ability.name());
+            }
+            case FOCUS->focus(p,runtime);
+            default->feedback(p,"This redesigned Sans action is not available yet.");
+        }
+    }
+    private static void focus(ServerPlayer p,RangedCombatRuntime runtime){
+        if(runtime.focus().isPresent()){runtime.focus(null);feedback(p,"Gaster focus cleared.");return;}
+        var from=p.getEyePosition();var to=from.add(p.getLookAngle().scale(128));
+        var query=RangedNativeEntities.query(p,new AABB(from,to).inflate(.2),128);
+        if(query.denial()!=RangedNativeEntities.Denial.NONE){feedback(p,"A complete legal focus observation is unavailable.");return;}
+        var target=query.entities().stream().filter(e->e instanceof LivingEntity).map(e->(LivingEntity)e)
+                .filter(e->RangedHostility.allowed(p,e,true)&&PowerCombat.hasLoadedLineOfSight(p,e)
+                        &&p.serverLevel().getWorldBorder().isWithinBounds(e.getBoundingBox())
+                        &&RangedBeamGeometry.intersects(from,to,.35,e.getBoundingBox()))
+                .min(Comparator.comparingDouble(e->RangedBeamGeometry.firstContact(from,to,.35,e.getBoundingBox()).orElse(2))).orElse(null);
+        if(target==null){feedback(p,"Aim at a visible legal target to focus Gaster.");return;}
+        runtime.focus(target);feedback(p,"Gaster focus set.");
+    }
+}

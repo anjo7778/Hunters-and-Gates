@@ -1,0 +1,32 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.monarch.input.*;
+import com.huntersandgates.families.sans.ranged.RangedPreferences;
+import io.netty.buffer.Unpooled;
+import java.util.UUID;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Pinned native wire buffers; session data is not a cast or readiness grant. */
+@GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
+public final class RangedControlWireGameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void nativeControlWirePreservesExactNonceSequenceGestureAndManualRevision(GameTestHelper h){
+        var raw=Unpooled.buffer();var buffer=new RegistryFriendlyByteBuf(raw,h.getLevel().registryAccess());
+        try{
+            var nonce=UUID.randomUUID();var owner=UUID.randomUUID();
+            var input=new MonarchControlPacket.Input(nonce,41,1,MonarchInputArbiter.Kind.HOLD_BEGIN.ordinal(),19);
+            MonarchControlPacket.Input.CODEC.encode(buffer,input);h.assertTrue(MonarchControlPacket.Input.CODEC.decode(buffer).equals(input),"Exact native input wire round trip");
+            buffer.clear();var choice=new MonarchControlPacket.Choice(nonce,42,2,20,17,0,7);
+            MonarchControlPacket.Choice.CODEC.encode(buffer,choice);h.assertTrue(MonarchControlPacket.Choice.CODEC.decode(buffer).equals(choice),"Exact native wheel CAS revision round trip");
+            buffer.clear();var state=new MonarchControlStatePacket.State(nonce,owner,"sans",MonarchControlStatePacket.Status.READY,3,RangedPreferences.DEFAULT.encode().toString(),"");
+            MonarchControlStatePacket.State.CODEC.encode(buffer,state);h.assertTrue(MonarchControlStatePacket.State.CODEC.decode(buffer).equals(state),"Owner-only native state wire round trip");
+            buffer.clear();buffer.writeUUID(nonce);buffer.writeVarLong(43);buffer.writeByte(0);buffer.writeByte(0);buffer.writeVarLong(21);
+            boolean refused=false;try{MonarchControlPacket.Input.CODEC.decode(buffer);}catch(IllegalArgumentException invalid){refused=true;}
+            h.assertTrue(refused,"Native wire position0 cannot alias a valid Monarch action");
+        }finally{raw.release();}
+        h.succeed();
+    }
+}

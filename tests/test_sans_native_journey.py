@@ -20,7 +20,9 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
             row={'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
                  'pid':i+1,'process_started':f'2026-12-10T20:00:0{i}Z','world':str(self.output/'native-world'),'learned':'original-native-skill',
                  'initial_ready_tick':12,'replacement_ready_tick':90,'archive_sha256':archive,'paid_native_mana':20,'paid_native_debit':20,
-                 'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8}
+                 'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8,
+                 'settings_only_native_wheel':True,'settings_revision_before':0,'settings_revision_after':1,
+                 'controls_session':str(__import__('uuid').UUID(int=i+1))}
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
@@ -42,6 +44,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_unpaid_or_early_effect_cannot_pass(self):
         self.rows['adopted']['earliest_damage_after_native_ticks']=7;self.rejected()
     def test_debit_must_equal_the_native_receipt(self):self.rows['adopted']['paid_native_debit']=19;self.rejected()
+    def test_settings_wheel_must_have_its_own_native_revision(self):self.rows['adopted']['settings_revision_after']=0;self.rejected()
+    def test_native_control_session_must_rotate_after_reopen(self):self.rows['reopened']['controls_session']=self.rows['adopted']['controls_session'];self.rejected()
     def test_native_learned_history_cannot_change(self):self.rows['reopened']['learned']='substituted-native-skill';self.rejected()
     def test_changed_native_player_file_cannot_pass(self):
         (self.output/'player-files/reopened'/(self.owner+'.dat')).write_bytes(b'changed');self.rejected()

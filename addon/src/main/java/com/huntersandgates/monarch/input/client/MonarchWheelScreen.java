@@ -52,6 +52,9 @@ public final class MonarchWheelScreen extends Screen {
      * true and separately suppresses it until real release after cancellation. */
     public boolean initiatingKeyHeld(){return held;}
     public boolean interactionOpen(){return !closed;}
+    /** Only the focused native client host calls this after reading the real
+     * initiating key up; KeyMapping.releaseAll is never accepted as that edge. */
+    void physicalReleased(){held=false;}
     @Override public void tick(){
         if(closed)return;
         if(minecraft==null||minecraft.screen!=this||minecraft.player==null||!minecraft.player.isAlive()

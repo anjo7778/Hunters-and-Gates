@@ -76,3 +76,35 @@ The three-process runner has not yet executed successfully. CI now retains this
 separate journey evidence and runs all Sans JVM tests, including legacy rules.
 All actual earned trials, native Job Change and remaining mechanics/UI/audio/
 render/performance acceptance remain required before completion/activation.
+
+
+The native controls host is now connected for actual adopted Sans players in
+the current Sans profile. It issues a per-connection/body session, binds the
+existing input leases and replay/flood checks, routes primary holds through the
+original learned native Gaster alias, and saves wheel selections through the
+existing preference revision CAS. Client mappings, physical release handling,
+wheel cancellation and optional owner-only session state are registered. Only
+operational Gaster formation/firing fields are editable; unfinished actions are
+explicitly unavailable. Stopping input never cancels/refunds an already paid
+charge. Native visible focus is original-body bound, not client-supplied. The
+planner and hit path honor that committed focus with native target protection.
+New ordinary control labels preserve every existing English translation.
+
+The three-process native fixture now requests settings and Gaster through the
+actual negotiated payload listener and server-issued nonce, checks a settings-
+only revision without casting, then proves native payment, charge and damage.
+It replays the ended sequence and requires exactly one native paid receipt.
+Wire round trips have a new prepared native component. These paths are not yet
+executed successfully or rendered-qualified. All other combat and genuine
+progression/trials remain required.
+
+Actor-custody source541 CI retained six plain-JVM disk failures caused by eager
+native registry initialization in the metadata owner. Registration now lives in
+its own native-only holder; immutable metadata decoding does not initialize it.
+The exact six failing controls passed a focused Windows JVM rerun without game
+bootstrap. Original Linux artifact16436745684 SHA256
+6dc1c774e9243a5cabe150f830a9f946110131af743c63ead73c2b206ae60596
+and native artifact16438155030 SHA256
+8cad3c449fb3bfe5ef5b659370e1b5967296ba33dc2099a71e2ac41ec49b69b5
+remain retained. The older native recovery failure is also preserved. Thirteen
+synthetic journey-evidence controls passed; none earns native gameplay proof.

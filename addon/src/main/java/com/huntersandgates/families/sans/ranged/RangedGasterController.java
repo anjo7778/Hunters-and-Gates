@@ -56,7 +56,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             if(found.denial()!=RangedNativeEntities.Denial.NONE)continue;
             // This is an offensive bounded subset, never proof that space is clear.
             for(var entity:found.entities())if(entity instanceof LivingEntity target
-                    &&RangedHostility.allowed(e.actor(),target,false)
+                    &&RangedHostility.allowed(e.actor(),target,plan.gaster().geometry().originalFocus(target))
                     &&e.level().getWorldBorder().isWithinBounds(target.getBoundingBox())
                     &&RangedBeamGeometry.intersects(ray.start(),ray.end(),ray.width(),target.getBoundingBox()))
                 amounts.merge(target,(double)plan.program().nativeDamage(shot),Double::sum);

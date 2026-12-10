@@ -18,9 +18,13 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * server session must still settle custody and verify the original disk save. */
 public final class RangedActorJournal {
     public static final String SERIALIZED_KEY="huntersgates:sans_ranged_actor_v1";
-    private static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
-    private static final Supplier<AttachmentType<CompoundTag>> STATE=TYPES.register("sans_ranged_actor_v1",
-            ()->AttachmentType.builder(()->new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
+    /** Disk workers decode immutable metadata without initializing a native
+     * registry. Only actual actor access/bootstrap loads this registration. */
+    private static final class NativeAttachment {
+        static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
+        static final Supplier<AttachmentType<CompoundTag>> STATE=TYPES.register("sans_ranged_actor_v1",
+                ()->AttachmentType.builder(()->new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
+    }
     enum Phase { PENDING,READY }
     record Saved(UUID owner,long revision,Phase phase,String archive,String catalogue){
         Saved{
@@ -38,7 +42,7 @@ public final class RangedActorJournal {
     }
     private static final Set<String> KEYS=Set.of("schema","owner","revision","phase","archive_sha256","catalogue");
     private RangedActorJournal(){}
-    public static void register(IEventBus bus){TYPES.register(bus);}
+    public static void register(IEventBus bus){NativeAttachment.TYPES.register(bus);}
     private static boolean hash(String s){return s!=null&&s.matches("[0-9a-f]{64}");}
     static Optional<Saved> decode(UUID owner,CompoundTag tag){
         if(tag==null||!tag.getAllKeys().equals(KEYS)||!tag.contains("schema",Tag.TAG_INT)||tag.getInt("schema")!=1
@@ -47,12 +51,12 @@ public final class RangedActorJournal {
         try{return Optional.of(new Saved(owner,tag.getLong("revision"),Phase.valueOf(tag.getString("phase")),tag.getString("archive_sha256"),tag.getString("catalogue")));}
         catch(IllegalArgumentException unknown){return Optional.empty();}
     }
-    static boolean exists(ServerPlayer p){return p.hasData(STATE);}
-    static Optional<Saved> read(ServerPlayer p){return exists(p)?decode(p.getUUID(),p.getData(STATE)):Optional.empty();}
+    static boolean exists(ServerPlayer p){return p.hasData(NativeAttachment.STATE);}
+    static Optional<Saved> read(ServerPlayer p){return exists(p)?decode(p.getUUID(),p.getData(NativeAttachment.STATE)):Optional.empty();}
     static boolean write(ServerPlayer p,Saved expected,Saved next){
         if(p==null||!p.server.isSameThread()||next==null||!p.getUUID().equals(next.owner()))return false;
         if(expected==null){if(exists(p))return false;}
         else if(!read(p).filter(expected::equals).isPresent())return false;
-        p.setData(STATE,next.encode());return true;
+        p.setData(NativeAttachment.STATE,next.encode());return true;
     }
 }

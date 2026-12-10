@@ -28,6 +28,7 @@ public final class RangedCombatRuntime {
     private final IdentityHashMap<LeasedFamilyController,PendingWork> sources=new IdentityHashMap<>();
     private RangedJudgmentBudget.Spending spending=RangedJudgmentBudget.Spending.BALANCED;
     private boolean closed;
+    private java.lang.ref.WeakReference<net.minecraft.world.entity.LivingEntity> focused=new java.lang.ref.WeakReference<>(null);
     private RangedCombatRuntime(ServerPlayer p,RangedPlayerSessions.Ready readiness){
         owner=p;this.readiness=readiness;capacity=new RangedCapacityLedger(p.getUUID(),PowerCombat.castSession(p));
     }
@@ -40,6 +41,16 @@ public final class RangedCombatRuntime {
     }
     public boolean live(){return !closed&&readiness.current(owner)&&capacity.matches(owner.getUUID(),PowerCombat.castSession(owner));}
     public RangedCapacityLedger capacity(){return capacity;}
+    public Optional<UUID> focus(){
+        var target=focused.get();
+        if(!live()||target==null||!target.isAlive()||target.isRemoved()||target.level()!=owner.level()||owner.serverLevel().getEntity(target.getUUID())!=target){focused.clear();return Optional.empty();}
+        return Optional.of(target.getUUID());
+    }
+    void focus(net.minecraft.world.entity.LivingEntity target){
+        if(target!=null&&(!live()||target.level()!=owner.level()||owner.serverLevel().getEntity(target.getUUID())!=target||!RangedHostility.allowed(owner,target,true)))
+            throw new IllegalArgumentException("Only a current original native target can receive focus");
+        focused=new java.lang.ref.WeakReference<>(target);
+    }
     public RangedJudgmentBudget.Spending spending(){return spending;}
     void spending(RangedJudgmentBudget.Spending chosen){spending=java.util.Objects.requireNonNull(chosen);}
     public void track(LeasedFamilyController source,PendingWork work){
@@ -63,7 +74,7 @@ public final class RangedCombatRuntime {
         return Map.copyOf(result);
     }
     private void close(){
-        if(closed)return;closed=true;
+        if(closed)return;closed=true;focused.clear();
         try{
             for(var source:List.copyOf(sources.keySet()))try{source.discard();}
             catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Sans source cleanup remains failed",failure);}

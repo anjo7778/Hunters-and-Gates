@@ -4,6 +4,7 @@ import com.google.gson.GsonBuilder;
 import com.huntersandgates.families.sans.ranged.*;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.extensions.*;
+import com.huntersandgates.monarch.input.*;
 import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.*;
 import com.mojang.authlib.GameProfile;
@@ -75,6 +76,7 @@ public final class NativeSansRangedJourneyServer {
     private static CompoundTag journal(ServerPlayer p){return p.saveWithoutId(new CompoundTag()).getCompound("neoforge:attachments").getCompound(RangedActorJournal.SERIALIZED_KEY);}
     private static final class Player implements AutoCloseable {
         ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;
+        MonarchControlStatePacket.State controls;
         Player(MinecraftServer server,UUID id){
             var profile=new GameProfile(id,"HG_Sans_Disk");var initial=CommonListenerCookie.createInitial(profile,false);
             cookie=new CommonListenerCookie(profile,0,initial.clientInformation(),false,ConnectionType.NEOFORGE);
@@ -87,6 +89,7 @@ public final class NativeSansRangedJourneyServer {
         void acknowledge(){
             channel.runPendingTasks();channel.checkException();Object next;
             while((next=channel.readOutbound())!=null){
+                if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchControlStatePacket.State s)controls=s;
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket keep)p.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(keep.getId()));
             }
@@ -100,7 +103,7 @@ public final class NativeSansRangedJourneyServer {
         FamilyDamageObservations.Subscription damageWatch;
         final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
-        Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick;float originalHealth;double beforeMana;
+        Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
         Scenario(MinecraftServer server)throws Exception{
             this.server=server;directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
@@ -156,8 +159,33 @@ public final class NativeSansRangedJourneyServer {
                 report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
                 if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
             }
-            if(castAt==0&&ticks>=readyAt+2&&AbilityCooldowns.remainingTicks(player.p,"huntersgates","gaster_blaster")==0){cast();return;}
-            if(castAt>0&&ticks-castAt<8)check(target.getHealth()==originalHealth,"A paid skull must finish its charge before hitting");
+            if(settingsAt==0&&requestedAt==0&&castAt==0&&ticks>=readyAt+2&&player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY
+                    &&AbilityCooldowns.remainingTicks(player.p,"huntersgates","gaster_blaster")==0){cast();return;}
+            if(settingsAt>0&&requestedAt==0){
+                check(ticks-settingsAt<10,"Actual settings wheel packet did not complete its native revision check");
+                var changed=RangedPreferencesStore.read(player.p).preferences().orElseThrow();
+                if(changed.revision()!=wheelRevision+1)return;
+                check(changed.gaster().formation()==RangedPreferences.Formation.WING&&HunterMana.current(player.p)==beforeMana&&receipts.isEmpty()&&FamilyConstructs.count(player.p)==0,
+                        "Releasing a native settings wheel must save exactly one revision without cast, source, cost or cooldown");
+                report.put("settings_only_native_wheel",true);report.put("settings_revision_before",wheelRevision);report.put("settings_revision_after",changed.revision());
+                var nonce=player.controls.session();requestedAt=ticks;
+                player.p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,3,1,MonarchInputArbiter.Kind.HOLD_BEGIN.ordinal(),2)));
+                player.p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,4,1,MonarchInputArbiter.Kind.HOLD_END.ordinal(),2)));
+                return;
+            }
+            if(requestedAt>0&&castAt==0){
+                check(ticks-requestedAt<10,"Actual native input packet did not produce its paid cast");
+                if(receipts.isEmpty())return;
+                var sources=server.overworld().getEntitiesOfClass(RangedGasterController.class,player.p.getBoundingBox().inflate(4),s->s.ownedBy(player.p));
+                check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one original paid ranged controller must be active");
+                check(HunterMana.current(player.p)<beforeMana&&target.getHealth()==originalHealth,"Native input/debit must precede charge and damage");
+                castAt=ticks;
+                // The earlier sequence has already ended. Replaying it through
+                // the actual native packet listener cannot re-open the hold.
+                player.p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(player.controls.session(),3,1,MonarchInputArbiter.Kind.HOLD_BEGIN.ordinal(),2)));
+            }
+            if(castAt>0&&server.getTickCount()-castServerTick<8)check(target.getHealth()==originalHealth,"A paid skull must finish its charge before hitting");
             if(castAt>0&&ticks-castAt>=40){
                 check(!facts.isEmpty()&&target.getHealth()<originalHealth,"The real paid native beam must produce attributable damage");
                 check(receipts.size()==1&&receipts.getFirst().paidAmount()>0&&beforeMana-HunterMana.current(player.p)==receipts.getFirst().paidAmount(),"Exactly one native debit must match its committed receipt");
@@ -181,13 +209,15 @@ public final class NativeSansRangedJourneyServer {
             p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
             target=new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(true);target.setNoGravity(true);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Actual native target joins world");originalHealth=target.getHealth();
-            castWatch=NativeCastCommits.observe(p,100,receipts::add).orElseThrow();damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target,facts::add).orElseThrow();
+            castWatch=NativeCastCommits.observe(p,100,receipt->{receipts.add(receipt);castServerTick=server.getTickCount();
+                int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");check(cooldown>0,"Actual native root cooldown must commit");report.put("native_cooldown_at_commit",cooldown);
+            }).orElseThrow();damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target,facts::add).orElseThrow();
             beforeMana=HunterMana.current(p);
-            check(HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Actual native registry must admit the prepared paid ranged source");
-            var sources=server.overworld().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p));
-            check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one original paid ranged controller must be active");
-            int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");check(cooldown>0,"Actual native root cooldown must commit");report.put("native_cooldown_at_commit",cooldown);
-            check(HunterMana.current(p)<beforeMana&&target.getHealth()==originalHealth,"Native debit precedes charging and damage");castAt=ticks;castServerTick=server.getTickCount();
+            check(player.controls!=null&&player.controls.owner().equals(p.getUUID()),"Actual server-issued owner controls snapshot required");
+            report.put("controls_session",player.controls.session().toString());
+            var nonce=player.controls.session();settingsAt=ticks;wheelRevision=RangedPreferencesStore.read(p).preferences().orElseThrow().revision();
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,1,2,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),1)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,2,2,1,wheelRevision,RangedWheelFields.FORMATION.ordinal(),RangedPreferences.Formation.WING.ordinal())));
         }
         void finish()throws Exception{
             custody();storage(server).save(player.p);player.close();server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();

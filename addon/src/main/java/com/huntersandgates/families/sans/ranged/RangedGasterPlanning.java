@@ -70,7 +70,7 @@ public final class RangedGasterPlanning {
         capacity.tick(owner.server.getTickCount());var occupied=capacity.occupied();
         int free=development.blasterPoints-occupied.blasters();if(free<1)return denied(Denial.CAPACITY);
         var g=choices.gaster();var targets=observation.targets();
-        if(g.targeting()!=RangedPreferences.Targeting.AUTO){
+        if(g.targeting()!=RangedPreferences.Targeting.AUTO||targets.stream().anyMatch(RangedCombatObservation.Target::focused)){
             targets=targets.stream().filter(RangedCombatObservation.Target::focused).toList();
             if(targets.isEmpty())return denied(Denial.FOCUS_REQUIRED);
         }
@@ -156,10 +156,9 @@ public final class RangedGasterPlanning {
             var selected=targets.getFirst();
             for(var candidate:targets)if(remaining.get(candidate.id())>remaining.get(selected.id()))selected=candidate;
             assignment.add(selected.id());
-            // Shared native PowerTargets still clamps each submitted magical
-            // hit to1024. This is an estimate only; do not count unapplied
-            // Titan damage above that native boundary as a committed outcome.
-            double damage=Math.min(1024,RangedJudgmentBudget.beamDamage(resource.numerical(),12,kind==RangedBlasterGeometryPlan.Kind.TITAN));
+            // The private paid path applies this selected-output curve once.
+            // This remains only a forecast; actual native events prove hits.
+            double damage=RangedJudgmentBudget.beamDamage(resource.numerical(),12,kind==RangedBlasterGeometryPlan.Kind.TITAN);
             remaining.compute(selected.id(),(id,value)->Math.max(0,value-damage));
         }
         if(g.firing()==RangedPreferences.Firing.AUTO&&new java.util.HashSet<>(assignment).size()<assignment.size())

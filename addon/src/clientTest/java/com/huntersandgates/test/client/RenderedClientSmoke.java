@@ -1325,6 +1325,9 @@ public final class RenderedClientSmoke {
         // occlusion or blue-sky tint determining the material color predicate.
         serverAction("prepare neutral gallery backdrop",p->{
             resetPosition(p);
+            // Earlier paid Weather effects can leave rain over the cosmetic
+            // gallery. Wait for its real clear-weather update before sampling.
+            p.serverLevel().setWeatherParameters(12000,0,false,false);
             for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
                 p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
         });
@@ -1335,6 +1338,7 @@ public final class RenderedClientSmoke {
             mc.gui.getChat().clearMessages(false);
         });
         waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
+                &&mc.level.getRainLevel(1)==0&&mc.level.getThunderLevel(1)==0
                 &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
                 &&mc.options.getCameraType()==CameraType.FIRST_PERSON&&mc.options.hideGui
                 &&galleryBasis().forward().z>.99);

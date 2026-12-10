@@ -149,7 +149,7 @@ public final class NativeSocietyGateLifecycleGameTests {
             public void testStructureLoaded(GameTestInfo info) {}
             public void testPassed(GameTestInfo info, GameTestRunner runner) { close.run(); }
             public void testFailed(GameTestInfo info, GameTestRunner runner) {
-                if (hidden && current[0] != null && !closed[0]) current[0].observeHiddenStall("failure");
+                if ((hidden || red) && current[0] != null && !closed[0]) current[0].observeHiddenStall("failure");
                 close.run();
             }
             public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { close.run(); }
@@ -169,13 +169,13 @@ public final class NativeSocietyGateLifecycleGameTests {
                     if (neighbors) current[0].addYoungGateNeighbors();
                     return;
                 }
-                if (hidden) current[0].observeHiddenProgress();
+                if (hidden || red) current[0].observeHiddenProgress();
                 if ((red || hidden) ? current[0].tickDungeon() : current[0].tickDeadline()) {
                     close.run();
                     helper.succeed();
                 }
             } catch (Throwable failure) {
-                if (hidden && current[0] != null && !closed[0]) current[0].observeHiddenStall("exception");
+                if ((hidden || red) && current[0] != null && !closed[0]) current[0].observeHiddenStall("exception");
                 try { close.run(); } catch (Throwable cleanupFailure) { failure.addSuppressed(cleanupFailure); }
                 if (failure instanceof RuntimeException runtime) throw runtime;
                 throw new IllegalStateException("Native gate lifecycle fixture failed", failure);

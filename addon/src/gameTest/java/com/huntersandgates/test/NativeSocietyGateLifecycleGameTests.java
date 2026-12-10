@@ -88,6 +88,14 @@ public final class NativeSocietyGateLifecycleGameTests {
     private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.parse("sololeveling:dungeon_dimension_d"));
 
+    // Closing a temporary dimension persists its physical loot and shrine
+    // blocks. Each journey needs a disjoint site, regardless of batch order.
+    enum DungeonSite {
+        RED_GATE, CLEAR_HANDOFF, HIDDEN_ANNEX, PREPARED_ENTRY, INVALIDATED_ENTRY;
+        int x() { return 24_000 + ordinal() * 2_048; }
+        AABB window() { return new AABB(x()-1_000, -64, 23_000, x()+1_000, 400, 25_000); }
+    }
+
     @BeforeBatch(batch = DEADLINE)
     public static void prepareDeadlineRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
     @AfterBatch(batch = DEADLINE)
@@ -290,7 +298,9 @@ public final class NativeSocietyGateLifecycleGameTests {
                     if (!capitalReady(helper.getLevel())) return;
                     current[0] = new Fixture(helper);
                     current[0].forceNativeConsumption = forceNativeConsumption;
-                    if (red || hidden) current[0].startDungeon(hidden); else current[0].startDeadline();
+                    if (red || hidden) current[0].startDungeon(hidden ? DungeonSite.HIDDEN_ANNEX
+                            : forceNativeConsumption ? DungeonSite.CLEAR_HANDOFF : DungeonSite.RED_GATE);
+                    else current[0].startDeadline();
                     if (neighbors) current[0].addYoungGateNeighbors();
                     return;
                 }
@@ -338,6 +348,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         long stableReturnAfter = -1;
         Portal1Entity activeGate;
         ServerLevel dungeon;
+        DungeonSite dungeonSite;
         UUID instanceId;
         DungeonInstanceSavedData.Instance observedInstance;
         CompoundTag decisionBefore;
@@ -563,8 +574,10 @@ public final class NativeSocietyGateLifecycleGameTests {
             return civic.data.operationHistory().stream().filter(record -> id.equals(record.gateId) && "GATE_BREAK".equals(record.type)).count();
         }
 
-        void startDungeon(boolean hidden) throws Exception {
-            this.hidden=hidden;selectedDungeon=hidden?ANNEX:DUNGEON;
+        void startDungeon(DungeonSite site) throws Exception {
+            dungeonSite = site;
+            hidden = site != DungeonSite.RED_GATE && site != DungeonSite.CLEAR_HANDOFF;
+            selectedDungeon=hidden?ANNEX:DUNGEON;
             player();
             if(hidden)hunter.state().Player=true; // Native System unlock is fixture setup only.
             hunter.state().golds = 1_000_000;
@@ -589,7 +602,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                     "The native owner validates and binds the actual selected D-rank dungeon");
             // Only choose a disposable fixture site; native entry owns planning,
             // structures, instance IDs, participants, encounters and the exit.
-            gate.getPersistentData().putDouble("tpx", 24_000);
+            gate.getPersistentData().putDouble("tpx", dungeonSite.x());
             gate.getPersistentData().putDouble("tpy", 80);
             gate.getPersistentData().putDouble("tpz", 24_000);
             helper.assertTrue(overworld.addFreshEntity(gate), "The native gate joins the actual capital entity lookup");
@@ -608,6 +621,16 @@ public final class NativeSocietyGateLifecycleGameTests {
             tickStarted = overworld.getGameTime();
         }
 
+        void verifySite(DungeonInstanceSavedData.Instance instance) {
+            var window = dungeonSite.window();
+            helper.assertTrue(!instance.rooms().isEmpty() && instance.rooms().stream().allMatch(room ->
+                            window.contains(Vec3.atCenterOf(room.bounds().min()))
+                                    && window.contains(Vec3.atCenterOf(room.bounds().max()))),
+                    "Native rooms stay within the isolated site for this journey: " + dungeonSite);
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_GATE_SITE site={} siteX={} instance={} rooms={}",
+                    dungeonSite, dungeonSite.x(), instance.id(), instance.rooms().size());
+        }
+
         boolean tickDungeon() throws Exception {
             if (stage == 0) {
                 if (hunter.player.serverLevel() != dungeon) return false;
@@ -616,6 +639,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                 instanceId = UUID.fromString(id);
                 var instance = DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).orElseThrow();
                 observedInstance = instance;
+                verifySite(instance);
                 helper.assertTrue(hunter.state().dungeoning && instance.participants().contains(hunter.player.getUUID())
                                 && id.equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
                                 && instance.dungeonId().equals(selectedDungeon) && !instance.completed(),
@@ -917,7 +941,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         }
 
         List<Portal12Entity> exits() {
-            return dungeon.getEntitiesOfClass(Portal12Entity.class, new AABB(23_000, -64, 23_000, 25_000, 400, 25_000),
+            return dungeon.getEntitiesOfClass(Portal12Entity.class, dungeonSite.window(),
                     portal -> instanceId.toString().equals(portal.getPersistentData().getString("slr_dungeon_instance")));
         }
 

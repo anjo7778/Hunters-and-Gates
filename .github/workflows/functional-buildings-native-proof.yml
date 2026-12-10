@@ -20,7 +20,7 @@ jobs:
     env:
       EXACT_SOURCE: ${{ github.sha }}
       PROOF_ROOT: work/evidence/functional-buildings-native-proof
-      EXPECTED_SOFTWARE_SHA: ef30cbfa42306ef6aee031f769fd8631ac4843aa318df417545e1f20dbcfef3d
+      EXPECTED_SOFTWARE_SHA: bec90114ab01420d184bf96a2e1a5c4aecc90681da06531f3bdc613af3294966
       CITY_NATIVE_SHA: 45b5f1b60671f2ca9b9b709860ca7c2275c41970b235d456f20d66aa69707748
     defaults:
       run:

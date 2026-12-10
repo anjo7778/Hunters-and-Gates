@@ -135,7 +135,7 @@ public final class NativeGeographicGradeProof {
             for(int i=0;i<256;i++){
                 int before=phase.before()[i],after=phase.shaped()[i];
                 require(before>=level.getMinBuildHeight()&&before<level.getMaxBuildHeight()&&after>=Math.min(before,target.grade())&&after<=Math.max(before,target.grade()),"Native shaping escaped the original raw-to-grade cut/fill envelope");
-                if(target.zone().equals("core"))require(after==target.grade(),"Original dry core failed to reach its actual native grade");
+                if(target.zone().equals("core"))require(after==target.grade(),"Original core failed to reach its actual native grade");
                 if(before!=after)changed++;
                 if(target.zone().equals("apron")&&after!=before&&after!=target.grade())transition++;
             }

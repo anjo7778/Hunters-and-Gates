@@ -509,7 +509,8 @@ furniture/inventory/seat components, not a finished geographic city or airport.
 
 A development-only four-chunk observer now records all 256 original noise-stage
 column tops immediately before and after the pinned native shapeCityGround call
-in two adjacent dry core chunks and two adjacent dry apron chunks. The original
+in two adjacent non-river core chunks and two adjacent non-river apron chunks.
+This phase observer does not certify dry-ground or fluid preservation. The original
 method runs exactly once with unchanged arguments. The probe cannot set terrain,
 grades, heights, clocks or readiness. A bounded preflight (16 native city
 scenarios, at most 32 original raw-column queries) chooses a useful scenario
@@ -557,3 +558,31 @@ cases pass, including four new decision/fingerprint/query-set/confinement cases
 and the existing road controls. Optional construction sources compile. Actual
 original-native serial/parallel city comparison in both projections and full
 startup acceptance are still pending; no speedup or full pass is claimed.
+
+
+## Original native input comparisons and CI provenance
+
+Exact source 705fc75d6046b6ec4be940fa312edd9d6ee03e7a passes the three
+original-native road/city input cases in BOTH mercator and legacy projections.
+Each fresh GameTest world records the actual underlying native projection,
+pinned mod versions, original/prepared survey hashes, exact coordinate/query
+counts and unchanged loaded-chunk count. The standalone source-bound reader
+passes on both real report/XML pairs. All six native cases pass with no skips;
+report/log/cache-input hashes are preserved under
+work/evidence/native-city-pairs-705fc75d. Four synthetic reader controls also
+pass and are not counted as Minecraft evidence. This is input API equivalence,
+not a speedup, physical construction or full startup result.
+
+The construction/startup CI route now requires this original-native comparison
+in both actual projection modes before its full construction/startup jobs.
+The original full geographic reader stays closed at schemas two/three; no
+geographic schema-four acceptance has been enabled. All original timing,
+physical construction, save/reopen, coastal and performance requirements remain.
+
+A municipal-owner fixture patch (SHA-256
+2f3db90fa136c438a20d491f62ea12f22c6e990319911cdf15958ae9bc421f2e)
+removes an invalid reflected singleton infrastructure manifest from the
+hidden-bus publication scenario. The fixture now retains the complete original
+canonical municipal plan and publishes only the requested physical endpoint
+chunks. No production traffic/admission owner changes. The original failing CI
+XML/log remains retained; receiving-source verification is recorded separately.

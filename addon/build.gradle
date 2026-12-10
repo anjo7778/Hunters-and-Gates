@@ -2523,6 +2523,21 @@ def regionalFoodInputs = {
     [schema: 2, source: providers.environmentVariable('GITHUB_SHA').getOrElse('local'),
      output_directories: nativeStockOutputDirectories(sets), sources: sources, compiled: compiled, runtime: runtime]
 }
+// JavaExec exit zero alone does not establish successful native gameplay.
+// Keep this process-result gate separate from the complete independent readers.
+def requireNativeProcessResult = { String kind, String phase ->
+    def prefix = kind == 'population' ? 'city-population-native' : 'city-regional-food-native'
+    def directory = layout.buildDirectory.dir(prefix + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+    def arguments = [providers.gradleProperty('cityPackPython').getOrElse('python'),
+            file('../tools/require_native_process_result.py').absolutePath,
+            '--directory', directory.absolutePath, '--kind', kind, '--phase', phase,
+            '--source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')]
+    if (kind == 'regional-food' && cityRegionalMetadataOnly) arguments += '--metadata-only'
+    def checked = providers.exec { commandLine arguments; ignoreExitValue = true }
+    logger.lifecycle(checked.standardOutput.asText.get().trim())
+    checked.result.get().assertNormalExitValue()
+}
+
 ['fresh','reopen'].each { phase ->
     def prepare = tasks.register(phase == 'fresh' ? 'prepareCityRegionalFoodNative' : 'prepareCityRegionalFoodNativeReopen') {
         dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityRegionalFoodTestClasses'), wukongRuntimeJar
@@ -2579,7 +2594,16 @@ def regionalFoodInputs = {
             }
         }
     }
-    tasks.named(phase == 'fresh' ? 'runCityRegionalFoodNative' : 'runCityRegionalFoodNativeReopen').configure { dependsOn prepare }
+    def runName = phase == 'fresh' ? 'runCityRegionalFoodNative' : 'runCityRegionalFoodNativeReopen'
+    tasks.named(runName).configure {
+        dependsOn prepare
+        doLast { requireNativeProcessResult('regional-food', phase) }
+    }
+    // Read-only replay of retained original results; never launches a server.
+    tasks.register(phase == 'fresh' ? 'verifyCityRegionalFoodNativeProcess' : 'verifyCityRegionalFoodNativeReopenProcess') {
+        mustRunAfter runName
+        doLast { requireNativeProcessResult('regional-food', phase) }
+    }
 }
 
 ['fresh','reopen'].each { phase ->
@@ -2628,7 +2652,16 @@ def regionalFoodInputs = {
             }
         }
     }
-    tasks.named(phase == 'fresh' ? 'runCityPopulationNative' : 'runCityPopulationNativeReopen').configure { dependsOn prepare }
+    def runName = phase == 'fresh' ? 'runCityPopulationNative' : 'runCityPopulationNativeReopen'
+    tasks.named(runName).configure {
+        dependsOn prepare
+        doLast { requireNativeProcessResult('population', phase) }
+    }
+    // Read-only replay of retained original results; never launches a server.
+    tasks.register(phase == 'fresh' ? 'verifyCityPopulationNativeProcess' : 'verifyCityPopulationNativeReopenProcess') {
+        mustRunAfter runName
+        doLast { requireNativeProcessResult('population', phase) }
+    }
 }
 
 // A rerun never removes a previously generated preview save or evidence.
@@ -2714,7 +2747,26 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
         if (cityFacilityProof) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_facility_native_trial')
     }
 }
-tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation }
+tasks.named('runCityProviderNative').configure {
+    dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation
+    doLast {
+        if (cityConstructionProof) {
+            def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+            def result = new File(directory, cityConstructionReopen ? 'city-construction-reopen-result.json' : 'city-construction-native-result.json')
+            def arguments = [providers.gradleProperty('cityPackPython').getOrElse('python'),
+                    file('../tools/verify_city_construction_native.py').absolutePath, result.absolutePath,
+                    '--world', new File(directory, 'world').absolutePath,
+                    '--source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')]
+            if (cityConstructionReopen) arguments += ['--reopen', '--original', new File(directory, 'city-construction-native-result.json').absolutePath]
+            if (providers.gradleProperty('cityConstructionTrafficProof').getOrElse('false').toBoolean()) arguments += '--traffic'
+            if (providers.gradleProperty('cityConstructionTrafficCorners').getOrElse('false').toBoolean()) arguments += '--traffic-corners'
+            def checked = providers.exec { commandLine arguments; ignoreExitValue = true }
+            logger.lifecycle(checked.standardOutput.asText.get().trim())
+            logger.lifecycle(checked.standardError.asText.get().trim())
+            checked.result.get().assertNormalExitValue()
+        }
+    }
+}
 
 // Separate dedicated JVMs exercise a real bound Overworld and its actual save.
 // Existing native, rendered and provider probes keep their original profiles.

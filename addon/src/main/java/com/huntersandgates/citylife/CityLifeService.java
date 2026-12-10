@@ -389,7 +389,8 @@ public final class CityLifeService {
             person.position=new Position(existing.getBlockX(),existing.getBlockY(),existing.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(traveler.getHealth()),1,20);
             if(existing.isPassenger()){active.add(person.id);return;}
-            if(state.density==0||!HunterCityTravel.nearPlayer(level,existing.position(),96)){discardView(server,person);return;}
+            if(state.density==0||!HunterCityTravel.nearPlayer(level,existing.position(),96)
+                    &&!municipalTransitDemand(level,person.id,person.trip)){discardView(server,person);return;}
             active.add(person.id);
             var ticket=com.huntersandgates.transport.service.TransportService.trip(server,person.trip);
             if(walkPhysical(level,traveler,person))return;

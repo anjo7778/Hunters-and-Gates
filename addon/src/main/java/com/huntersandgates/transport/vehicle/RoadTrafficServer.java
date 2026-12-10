@@ -502,6 +502,12 @@ public final class RoadTrafficServer {
     /** Reuses the authoritative visible civilian instead of creating a second passenger. */
     private static boolean materializeCivilian(ServerLevel level,Trip trip,AutomobileEntity auto){
         Entity existing=level.getEntity(trip.actor().id());
+        if(existing==null&&CityLifeService.municipalTransitDemand(level,trip.actor().id(),trip.id())){
+            // Original municipal custody keeps the person's actual saved
+            // position. Walk from that stance; never replace it at the car.
+            existing=CityLifeService.prepareTransitPassenger(level,trip.actor().id(),trip.id(),auto.blockPosition());
+            if(existing==null)return false;
+        }
         if(existing!=null){
             if(!(existing instanceof Villager civilian)||!civilian.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)||!civilian.isAlive())return false;
             if(civilian.getVehicle()==auto)return true;

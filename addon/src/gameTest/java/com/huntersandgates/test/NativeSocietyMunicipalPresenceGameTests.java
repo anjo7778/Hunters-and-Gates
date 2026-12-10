@@ -122,6 +122,11 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                 f.materialize(f.state,f.worker,f.plan);
                 helper.assertTrue(f.level.getEntity(f.worker.id())==body&&!body.isRemoved()&&body.isAlive(),
                         "Ordinary presence advancement retains the same distant paid duty passenger while it walks to board");
+                f.observer.player.setGameMode(GameType.SPECTATOR);f.materialize(f.state,f.worker,f.plan);
+                helper.assertTrue(body.isRemoved()&&f.level.getEntity(f.worker.id())==null&&f.job()==job&&job.count()==0
+                                &&supplierStock.getItem(0).is(Items.CHARCOAL)&&supplierStock.getItem(0).getCount()==1
+                                &&f.worker.trip().equals(purchase.tripId())&&f.state.totalGold()==total,
+                        "Real customer demand ending retires the unboarded view without cancelling custody, consuming stock or refunding the fare");
                 f.close();helper.succeed();
             } catch(ReflectiveOperationException failure) { throw new IllegalStateException(failure); }
         },f::close,f::diagnostic);

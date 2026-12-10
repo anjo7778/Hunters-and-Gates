@@ -11,6 +11,9 @@ EXPECTED = {
     'retiredskillsarearchivedbeforenativeslotsarecleared',
     'classchangesrevokeoldskillswithoutdrawingpowers',
     'healerskillpaysnativemanaonceandkeepsitscooldown',
+    'retiredskillarchivesurvivesactualsaveanddeathclone',
+    'unreadablemigrationarchivenevererasesoriginalnativeskills',
+    'managednpckitsfollownativeclassratherthanarchivedfamily',
 }
 
 def verify(report):
@@ -22,6 +25,10 @@ def verify(report):
         raise ValueError(f'Expected every exact native class case once; observed {names}')
     if any(root.findall('.//' + kind) for kind in ('failure', 'error', 'skipped')):
         raise ValueError('A class case failed, errored or was skipped')
+    for node in root.iter():
+        for key in ('failures', 'errors', 'skipped'):
+            if int(node.get(key, '0')) != 0:
+                raise ValueError('A native summary reports failed or skipped cases')
     return {'native_cases': sorted(names), 'raw_sha256': hashlib.sha256(raw).hexdigest()}
 
 def main():

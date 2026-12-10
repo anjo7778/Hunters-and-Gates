@@ -39,6 +39,13 @@ public final class HunterClassesGameTests {
             Set<String> names=HunterClassAccess.skills(player).stream().map(PowerCatalog.Ability::name).collect(Collectors.toSet());
             helper.assertTrue(HunterClassAccess.role(player).orElseThrow()==role,"Exact native registry id determines the role");
             helper.assertTrue(NativeHunterAccess.learned(player).containsAll(names),"Every class technique is learned through SLR");
+            for(var ability:HunterClassAccess.skills(player))
+                helper.assertTrue(HunterAbilityRegistry.byName(ability.name()).orElseThrow().owningClass().toString().equals(role.nativeId()),
+                        "The native registry itself owns the class skill");
+            helper.assertTrue(HunterAbilityRegistry.forClass(nativeClass.id()).stream()
+                            .filter(a->a.id().getNamespace().equals(HuntersGates.ID))
+                            .allMatch(a->role.permits(a.id().getPath())),
+                    "Native class menus never offer a retired superhero or another class's addon skill");
             for(var ability:PowerCatalog.get().abilities().values())
                 helper.assertTrue(PowerCombat.canUseAbility(player,ability.id())==role.permits(ability.id()),
                         "Class admission must match the curated kit: "+role+" / "+ability.id());
@@ -116,6 +123,90 @@ public final class HunterClassesGameTests {
             helper.assertTrue(AbilityCooldowns.isOnCooldown(player,HuntersGates.ID,ability.id()),"Native cooldown is committed");
             HunterAbilityRegistry.cast(player,ability.name());
             helper.assertTrue(NativeHunterAccess.mana(player)==paid,"An immediate repeat cannot debit mana again");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="hunter_classes",timeoutTicks=80)
+    public static void retiredSkillArchiveSurvivesActualSaveAndDeathClone(GameTestHelper helper){
+        try(var original=TestHunters.awakened(helper);var restored=TestHunters.unawakened(helper);var clone=TestHunters.unawakened(helper)){
+            var ability=PowerCatalog.get().abilities().get("bone_barrage");
+            original.player.setData(PowerProfiles.FAMILY,"1:future_family");
+            var legacy=new CompoundTag();legacy.putInt("future_schema",101);
+            original.player.setData(PowerProfiles.PROGRESSION,legacy.copy());
+            NativeHunterAccess.learn(original.player,ability.name());
+            NativeHunterAccess.equip(original.player,ability.name(),2);
+            PowerProfiles.ensureAwakening(original.player);
+            var archive=original.player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).copy();
+            helper.assertTrue(!archive.getCompound("skills").isEmpty(),"Real retired skills were archived");
+            restored.player.load(original.player.saveWithoutId(new CompoundTag()));
+            net.neoforged.neoforge.event.EventHooks.onPlayerClone(clone.player,original.player,true);
+            for(var player:java.util.List.of(restored.player,clone.player)){
+                helper.assertTrue(archive.equals(player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE))
+                                &&legacy.equals(player.getData(PowerProfiles.PROGRESSION))
+                                &&"1:future_family".equals(player.getData(PowerProfiles.FAMILY)),
+                        "Actual native save/load and NeoForge death clone preserve archive and unknown legacy attachments");
+                helper.assertTrue(!PowerCombat.canUseAbility(player,ability.id()),"Restoring archived data cannot reactivate a retired skill");
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="hunter_classes",timeoutTicks=80)
+    public static void unreadableMigrationArchiveNeverErasesOriginalNativeSkills(GameTestHelper helper){
+        for(boolean futureSchema:new boolean[]{true,false})try(var fixture=TestHunters.awakened(helper)){
+            var player=fixture.player;var ability=PowerCatalog.get().abilities().get("bone_barrage");
+            NativeHunterAccess.learn(player,ability.name());NativeHunterAccess.equip(player,ability.name(),3);
+            var archive=new CompoundTag();archive.putInt("schema",futureSchema?2:1);
+            if(!futureSchema){var entries=new CompoundTag();entries.put(ability.name(),new CompoundTag());archive.put("skills",entries);}
+            player.setData(PowerProfiles.CLASS_SKILL_ARCHIVE,archive.copy());
+            PowerProfiles.ensureAwakening(player);
+            helper.assertTrue(archive.equals(player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE))
+                            &&NativeHunterAccess.hasLearned(player,ability.name())&&ability.name().equals(NativeHunterAccess.equipped(player,3)),
+                    "Unknown or incomplete archives are preserved without deleting the original skill/slot");
+            helper.assertTrue(!PowerCombat.canUseAbility(player,ability.id())&&!PowerEngine.execute(player,ability),
+                    "Preserving unreadable migration data still cannot authorize a retired power");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="hunter_classes",timeoutTicks=100)
+    public static void managedNpcKitsFollowNativeClassRatherThanArchivedFamily(GameTestHelper helper){
+        var data=com.nexshey.huntersociety.data.HunterSocietySavedData.get(helper.getLevel().getServer().overworld());
+        for(var role:HunterRole.values()){
+            String name=switch(role){case FIGHTER->"Fighter";case TANKER->"Tanker";case MAGE->"Mage";
+                case ASSASSIN->"Assassin";case RANGER->"Ranger";case HEALER->"Healer";};
+            var profile=new com.nexshey.huntersociety.data.SocietyHunterProfile(java.util.UUID.randomUUID(),null,"HG disposable class hunter","E",name);
+            profile.status=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE;
+            profile.awakeningPower=100;profile.powerCeiling=200;profile.power=100;profile.potential=50;profile.level=41;
+            var carrier=(com.huntersandgates.society.NativeGrowthCarrier)(Object)profile;
+            carrier.hg$setGrowth(com.huntersandgates.society.NativeGrowthState.enroll(profile.hunterId,
+                    com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,100,200,50,0,0,0,0));
+            // Deliberate old-save fixture. The unrelated archived family must never grant abilities.
+            var legacy=new com.huntersandgates.society.NativePowerState(profile.hunterId,"sans",0,java.util.Map.of());
+            carrier.hg$setPowers(legacy);data.putHunterProfile(profile);
+            var hunter=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            helper.assertTrue(hunter!=null,"Actual native hunter type exists");
+            try{
+                var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
+                hunter.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);hunter.setNoGravity(true);
+                hunter.getPersistentData().putBoolean(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_MANAGED,true);
+                hunter.getPersistentData().putString(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_PROFILE_ID,profile.hunterId.toString());
+                com.nexshey.huntersociety.combat.HunterCombatAIManager.applyProfile(hunter,profile);
+                hunter.getEntityData().set(net.solocraft.entity.HunterEntity.DATA_Rank,"E");
+                hunter.getEntityData().set(net.solocraft.entity.HunterEntity.DATA_HunterClass,name);
+                profile.presenceEntityId=hunter.getUUID();helper.getLevel().addFreshEntity(hunter);
+                com.huntersandgates.society.NativePowerStorage.ensure(hunter);
+                helper.assertTrue(HunterClassAccess.role(hunter).orElseThrow()==role,"Trusted native NPC profile owns the class");
+                for(var ability:PowerCatalog.get().abilities().values())
+                    helper.assertTrue(PowerCombat.canUseAbility(hunter,ability.id())==role.permits(ability.id()),
+                            "Managed NPC admission uses its class, not the old saved family: "+role+" / "+ability.id());
+                helper.assertTrue("sans".equals(carrier.hg$getPowers().familyId())&&profile.hunterClass.equals(name),
+                        "Class reconciliation preserves archived family data and the actual native class");
+            }finally{
+                PowerCombat.clear(hunter);hunter.discard();
+                var current=data.getHunterProfile(profile.hunterId);if(current!=null)data.allHunterProfiles().remove(current);data.setDirty();
+            }
         }
         helper.succeed();
     }

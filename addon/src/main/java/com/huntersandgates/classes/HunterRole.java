@@ -37,6 +37,11 @@ public enum HunterRole {
     public List<String> skills() { return skills; }
     public boolean permits(String ability) { return skills.contains(ability); }
 
+    public static Optional<HunterRole> forSkill(String ability) {
+        for(var role:values())if(role.permits(ability))return Optional.of(role);
+        return Optional.empty();
+    }
+
     /** Only the exact registered SLR ids establish a player's native role. */
     public static Optional<HunterRole> fromNativeId(String id) {
         if (id == null) return Optional.empty();

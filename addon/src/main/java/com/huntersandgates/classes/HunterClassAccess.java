@@ -96,7 +96,16 @@ public final class HunterClassAccess {
         CompoundTag entries = saved.getCompound("skills").copy();
         if (entries.size()>512 || entries.getAllKeys().stream().anyMatch(key->!entries.contains(key,Tag.TAG_COMPOUND))) return false;
         for (String name : retired) {
-            if (entries.contains(name)) continue; // Preserve the first original record.
+            if (entries.contains(name)) {
+                var entry=entries.getCompound(name);
+                if(!entry.contains("learned",Tag.TAG_BYTE)||!entry.contains("slots",Tag.TAG_LIST)
+                        ||!entry.contains("native_class_at_migration",Tag.TAG_STRING)||!entry.contains("selected",Tag.TAG_BYTE))return false;
+                var seen=new java.util.HashSet<Integer>();
+                for(Tag slot:(ListTag)entry.get("slots"))
+                    if(!(slot instanceof IntTag value)||value.getAsInt()<1||value.getAsInt()>NativeHunterAccess.SKILL_SLOTS
+                            ||!seen.add(value.getAsInt()))return false;
+                continue; // Preserve the first complete original record.
+            }
             CompoundTag entry = new CompoundTag();
             entry.putBoolean("learned", NativeHunterAccess.hasLearned(player, name));
             ListTag slots = new ListTag();
@@ -107,6 +116,7 @@ public final class HunterClassAccess {
             entry.putBoolean("selected",name.equals(NativeHunterAccess.selectedSkill(player)));
             entries.put(name, entry);
         }
+        if(entries.size()>512)return false;
         saved.putInt("schema", 1);
         saved.put("skills", entries);
         player.setData(PowerProfiles.CLASS_SKILL_ARCHIVE, saved);

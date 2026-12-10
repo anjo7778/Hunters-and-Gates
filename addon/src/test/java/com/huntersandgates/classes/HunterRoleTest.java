@@ -6,7 +6,10 @@ import org.junit.jupiter.api.Test;
 class HunterRoleTest {
     @Test void curatedClassSkillsExistAndHaveNoIndependentMasteryRequirement() {
         var catalog=com.huntersandgates.platform.PowerCatalog.get();
+        var assigned=new java.util.HashSet<String>();
         for(var role:HunterRole.values())for(String id:role.skills()){
+            assertTrue(assigned.add(id),"A native class skill has exactly one owner: "+id);
+            assertEquals(role,HunterRole.forSkill(id).orElseThrow());
             var ability=catalog.abilities().get(id);
             assertNotNull(ability,id);
             assertEquals(com.huntersandgates.policy.PowerMastery.BEGINNER,ability.requiredMastery(),id);

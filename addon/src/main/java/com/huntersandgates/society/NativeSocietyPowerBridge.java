@@ -67,8 +67,9 @@ public final class NativeSocietyPowerBridge {
 
     /** Queries never assign a family or potential. Enrollment is an explicit mutation. */
     public static Optional<PowerFamily> family(HunterEntity hunter) {
-        return isManaged(hunter) ? NativePowerStorage.state(hunter)
-                .flatMap(state -> PowerFamily.fromId(state.familyId())) : Optional.empty();
+        return isManaged(hunter) ? com.huntersandgates.classes.HunterClassAccess.role(hunter)
+                .flatMap(com.huntersandgates.classes.HunterClassAccess::primaryFamily)
+                .flatMap(PowerFamily::fromId) : Optional.empty();
     }
 
     public static Optional<HumanPotential> potential(HunterEntity hunter) {
@@ -271,8 +272,7 @@ public final class NativeSocietyPowerBridge {
         // Only sample the loaded local cluster if an eligible area action exists.
         // The expensive threat/visibility predicate runs at most sixteen times
         // and at most three additional entities are retained.
-        boolean area=portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
-                .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream()).anyMatch(a->
+        boolean area=com.huntersandgates.classes.HunterClassAccess.skills(hunter).stream().anyMatch(a->
                 state.ready(a.id(),now)&&canUseAbility(hunter,a)&&a.steps().stream().anyMatch(step->
                     step.type()==PowerCatalog.Operator.AREA_ATTACK||step.type()==PowerCatalog.Operator.CHAIN
                     ||step.type()==PowerCatalog.Operator.DOMAIN));

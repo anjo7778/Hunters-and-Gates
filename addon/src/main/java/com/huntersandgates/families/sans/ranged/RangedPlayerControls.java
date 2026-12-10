@@ -71,6 +71,12 @@ public final class RangedPlayerControls {
                 var mode=intent.kind()==MonarchInputArbiter.Kind.COMMIT_PRECISION?RangedMobilityIntent.Mode.PRECISE:RangedMobilityIntent.Mode.QUICK;
                 RangedMobilityIntent.invoke(p,mode,()->HunterAbilityRegistry.cast(p,ability.name()));
             }
+            case EMERGENCY->{
+                if(intent.kind()!=MonarchInputArbiter.Kind.PRESS)return;
+                var ability=PowerCatalog.get().abilities().get("sans_emergency_shortcut");
+                if(ability!=null&&HunterSkills.hasLearned(p,ability.name())&&PowerEvolution.canUse(p,ability))HunterAbilityRegistry.cast(p,ability.name());
+                else feedback(p,"Learn an available native evasion skill before requesting an emergency dodge.");
+            }
             case FOCUS->focus(p,runtime);
             default->feedback(p,"This redesigned Sans action is not available yet.");
         }

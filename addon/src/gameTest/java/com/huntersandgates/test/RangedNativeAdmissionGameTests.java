@@ -45,6 +45,10 @@ public final class RangedNativeAdmissionGameTests {
             var beforePosition=f.player.position();
             h.assertTrue(!PowerEngine.execute(f.player,forgedShortcut)&&f.player.position().equals(beforePosition)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
                     "A private personal route cannot counterfeit actual native funding/commit or move an actor");
+            var evasion=PowerCatalog.get().abilities().get("sans_emergency_shortcut");
+            var forgedEvasion=new PowerCatalog.Ability(evasion.id(),evasion.family(),evasion.name(),evasion.summary(),evasion.detail(),evasion.color(),evasion.cost(),evasion.cooldown(),evasion.tier(),List.of(RangedExecutionDefinitions.EVASION),evasion.requiredMastery());
+            h.assertTrue(!PowerEngine.execute(f.player,forgedEvasion)&&f.player.position().equals(beforePosition)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
+                    "Private evasion geometry cannot counterfeit original learned native payment/source or issue movement");
             var core=new RangedPrisonCore(RangedBoneRegistration.CORE.get(),h.getLevel());float integrity=core.integrity();
             h.assertTrue(!core.hurt(f.player.damageSources().playerAttack(f.player),100)&&core.integrity()==integrity,
                     "An unbound core and copied summoner metadata cannot manufacture a paid prison");core.discard();

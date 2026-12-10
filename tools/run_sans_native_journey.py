@@ -109,6 +109,11 @@ def verify_results(output,host):
             require(row.get('evasion_preparation_only') is True and row['evasion_preparation_native_price']>0 and row['evasion_preparation_kind'] in ('STEP','SHORTCUT')
                     and row.get('evasion_retired_projectile_invalidates_snapshot') is True,
                     'Native evasion preparation must observe an original projectile, price a joint loaded route without effects and invalidate retired source snapshots')
+            require(row['evasion_paid_native_mana']>0 and row['evasion_paid_native_debit']==row['evasion_paid_native_mana'] and row['evasion_actual_displacement']>.5
+                    and row['evasion_native_recovery_ticks']>0 and row.get('evasion_observer_saw_pre_movement_position') is True
+                    and row.get('evasion_real_arrow_passed_old_body') is True and row.get('evasion_source_and_capacity_released') is True
+                    and row['evasion_disabled_real_arrow_health_lost']>0 and row.get('evasion_disabled_no_free_defense_or_payment') is True,
+                    'Actual automatic evasion needs native debit/recovery before real body movement, real projectile miss and an actual disabled negative hit without free movement/payment')
             if archive is None:archive=row['archive_sha256']
             require(row['archive_sha256']==archive,'Historical original archive must remain unchanged')
         require(row['development']==host['development'] and row.get('controlled_mastery_fixture') is (host['development']=='advanced'),'Development fixture must be explicit and consistent across actual JVMs')

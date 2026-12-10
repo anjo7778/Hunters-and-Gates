@@ -29,6 +29,9 @@ public final class RangedCombatRuntime {
     private RangedJudgmentBudget.Spending spending=RangedJudgmentBudget.Spending.BALANCED;
     private final java.util.ArrayDeque<RangedPreferences.BonePattern> recentBones=new java.util.ArrayDeque<>();
     private boolean closed;
+    private final RangedDodgeCadence evasion=new RangedDodgeCadence();
+    private int lastEvasionAttempt=-1;
+    private int lastPersonalMovement=-1;
     private java.lang.ref.WeakReference<net.minecraft.world.entity.LivingEntity> focused=new java.lang.ref.WeakReference<>(null);
     private RangedCombatRuntime(ServerPlayer p,RangedPlayerSessions.Ready readiness){
         owner=p;this.readiness=readiness;capacity=new RangedCapacityLedger(p.getUUID(),PowerCombat.castSession(p));
@@ -42,6 +45,34 @@ public final class RangedCombatRuntime {
     }
     public boolean live(){return !closed&&readiness.current(owner)&&capacity.matches(owner.getUUID(),PowerCombat.castSession(owner));}
     public RangedCapacityLedger capacity(){return capacity;}
+    boolean movementAvailable(){return live()&&owner.server.getTickCount()>lastPersonalMovement;}
+    boolean evasionAvailable(){return movementAvailable()&&evasion.available(owner.server.getTickCount());}
+    int evasionWeight(){return evasion.weightMultiplier(owner.server.getTickCount());}
+    void evaded(LeasedFamilyController source){
+        personallyMoved(source);
+        evasion.moved(owner.server.getTickCount());
+    }
+    void personallyMoved(LeasedFamilyController source){
+        if(!live()||source==null||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original paid evasion source required");
+        if(!movementAvailable())throw new IllegalStateException("Only one actual personal maneuver per native tick");
+        lastPersonalMovement=owner.server.getTickCount();
+    }
+    /** Explicit saved automatic-dodge preference authorizes only defensive
+     * native learned casts. No hurt-event hook and no offensive auto casts. */
+    private void automaticEvasion(){
+        int tick=owner.server.getTickCount();if(!live()||lastEvasionAttempt==tick||!evasionAvailable())return;
+        lastEvasionAttempt=tick;
+        var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
+        if(choices==null||!choices.automaticDodge()||!RangedShortcutPlanning.motionReady(owner)
+                ||RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_emergency_shortcut")>0)return;
+        var roots=new java.util.ArrayList<String>();roots.add("sans_emergency_shortcut");
+        RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals("sans_emergency_shortcut")&&RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION).sorted().forEach(roots::add);
+        var ability=roots.stream().map(id->com.huntersandgates.platform.PowerCatalog.get().abilities().get(id))
+                .filter(a->a!=null&&net.solocraft.api.skill.HunterSkills.hasLearned(owner,a.name())&&com.huntersandgates.platform.PowerEvolution.canUse(owner,a)).findFirst().orElse(null);
+        if(ability==null)return;
+        var observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
+        if(observed!=null&&observed.currentlyThreatened())net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());
+    }
     public List<RangedPreferences.BonePattern> recentBones(){return List.copyOf(recentBones);}
     void boneCommitted(RangedPreferences.BonePattern pattern){if(!live())throw new IllegalStateException("Current paid bone owner required");recentBones.addLast(pattern);while(recentBones.size()>4)recentBones.removeFirst();}
     public Optional<UUID> focus(){
@@ -86,7 +117,7 @@ public final class RangedCombatRuntime {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&!entry.getValue().live()){
             entry.getValue().close();ACTIVE.remove(entry.getKey(),entry.getValue());
-        }
+        }else if(entry.getKey().server==event.getServer())entry.getValue().automaticEvasion();
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()){

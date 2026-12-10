@@ -5,7 +5,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.*;
 
 /** Current perceived attack plus joint loaded route/resource preparation only.
- * No health/hurt hook, dodge, movement, cooldown, funding or debit is issued. */
+ * No health/hurt hook, movement, cooldown, funding or debit is issued here. */
 public final class RangedEvasionPlanning {
     public enum Kind { STEP,SHORTCUT }
     public enum Denial { NONE,CONTEXT,NO_PERCEIVED_THREAT,ACTION_LOCK,WORK_BUDGET,NO_JOINT_ROUTE,RESOURCE }
@@ -29,6 +29,7 @@ public final class RangedEvasionPlanning {
         if(owner==null||preferences==null||runtime==null||development==null||!runtime.live()||observed==null||!observed.current(owner))return deny(Denial.CONTEXT);
         if(!observed.currentlyThreatened())return deny(Denial.NO_PERCEIVED_THREAT);
         if(!RangedShortcutPlanning.motionReady(owner))return deny(Denial.ACTION_LOCK);
+        if(!runtime.evasionAvailable())return deny(Denial.ACTION_LOCK);
         var threats=observed.trajectories();int segments=threats.stream().mapToInt(t->t.segments().size()).sum();
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(8),32+3*segments))return deny(Denial.WORK_BUDGET);
         int horizon=threats.stream().flatMap(t->t.segments().stream()).mapToInt(RangedThreatTrajectory.Segment::afterTicks).max().orElse(1);
@@ -41,7 +42,12 @@ public final class RangedEvasionPlanning {
         for(double distance:new double[]{1.25,2.5,maximum}){
             if(distance>maximum)continue;
             for(var direction:directions)for(var kind:Kind.values()){
-                var delta=direction.scale(distance);var destination=owner.position().add(delta);var moved=body.move(delta);var envelopes=new ArrayList<AABB>(horizon);
+                var delta=direction.scale(distance);
+                // Respect current voluntary horizontal input. Defense may
+                // sidestep it, but must not reverse its actual direction.
+                var voluntary=new Vec3(owner.xxa,0,owner.zza).yRot((float)Math.toRadians(-owner.getYRot()));
+                if(voluntary.lengthSqr()>.01&&voluntary.normalize().dot(delta.normalize())<-.1)continue;
+                var destination=owner.position().add(delta);var moved=body.move(delta);var envelopes=new ArrayList<AABB>(horizon);
                 // A physical step must escape through its complete swept body.
                 // A genuine paid Shortcut relocates before the next attack tick.
                 for(int tick=0;tick<horizon;tick++)envelopes.add(tick==0&&kind==Kind.STEP?body.minmax(moved):moved);
@@ -57,7 +63,7 @@ public final class RangedEvasionPlanning {
             var mode=candidate.kind()==Kind.STEP?RangedMobilityRoute.Mode.GROUND_STEP:RangedMobilityRoute.Mode.SHORTCUT;
             var route=RangedMobilityRoute.prepare(owner,candidate.destination(),mode,maximum,box->owner.serverLevel().getWorldBorder().isWithinBounds(box)).plan().orElse(null);
             if(route==null)continue;clear=true;
-            var resource=RangedManaPlanner.motion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),candidate.work(),emergency,runtime.spending()).quote().orElse(null);
+            var resource=RangedManaPlanner.motion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),Math.multiplyExact(candidate.work(),runtime.evasionWeight()),emergency,runtime.spending()).quote().orElse(null);
             if(resource==null)continue;
             var prepared=new Prepared(owner,observed,route,resource,candidate.kind());
             if(prepared.currentObservation(owner)&&resource.current(owner,preferences))return new Result(Denial.NONE,Optional.of(prepared));

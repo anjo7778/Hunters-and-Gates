@@ -414,3 +414,42 @@ then requests Barrage through the real saved revision check before its offensive
 collision proof. Native Prison geometry, payment, no-guaranteed-hit behavior,
 separate positive root/core/counter-hit and negative terrain checks are unchanged.
 No production source or acceptance thresholds changed. Full Sans work continues.
+
+
+Native mana-funded player evasion is connected to the original learned registry,
+exact private paid/funded source and native commit-before-movement boundary.
+Perceived original arrow/paid-Gaster geometry is revalidated jointly with loaded
+routes, current native bank and actual action locks. Physical sidesteps use real
+Minecraft collision movement and original connection synchronization. A paid
+Shortcut is selected only when its more expensive joint destination is needed.
+No hurt cancellation, immunity, noclip, HP floor or resource reset is installed.
+Existing live legacy alias deadlines still veto new admission and are preserved;
+only the exact new private evasion commits its new development recovery duration
+through the original native cooldown setter. Other original action clocks retain
+their prior behavior. At most one personal movement per actual native tick.
+
+Saved automatic-dodge preference authorizes only defensive learned native casts;
+unlearned/unqualified owners and NPCs gain no availability. Emergency input uses
+the same native path. Session-local fatigue rises only after real paid movement,
+multiplies actual motion workload1..3 and decays with native time. It grants no
+energy, mana, payment, recovery reset or evasion rights. Voluntary horizontal
+input is respected by rejecting opposing candidate corrections.
+
+Actual native journey adds a controlled seed learned evasion skill (NOT earned
+learning), real approaching native arrow, native receipt/recovery before motion,
+actual body displacement and original arrow passing the old body without HP
+loss, then exact source/capacity release. After original recovery expires, the
+saved automatic preference is disabled and the same real incoming arrow must
+damage the body with no defense payment; native hit knockback remains allowed.
+Four fatigue controls, native counterfeit evasion rejection and37 synthetic
+verifier controls accompany this source. Focused API compile passed; actual
+current-source four-lane CI is required and is not yet claimed passed.
+
+6890f74 advanced CI separately failed its reopened initial Gaster activation
+assertion before Bone/evasion. All four original archives/worlds/logs were
+retained. This source records exact original/current HP/MP, original native
+target NBT, source age and paid facts at that unchanged assertion so the cause
+can be established without guessing or relaxing it. Its other three lanes
+passed. Full Sans, all incoming adapters, airborne/precision/client movement,
+persistent Gaster, earned Job Change/four trials and final comparisons remain
+unfinished; no full redesign acceptance, merge, release or activation is claimed.

@@ -344,7 +344,13 @@ public final class NativeCastCommits {
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cooldown boundary required");
         var frame=current();if(frame==null||frame.actor!=actor||frame.context!=context||!namespace.equals(HuntersGates.ID)
                 ||!path.equals(frame.ability.id()))return ticks;
-        if(frame.ranged!=null)return Math.max(Math.max(ticks,frame.ranged.nativeCooldown()),AbilityCooldowns.remainingTicks(actor,namespace,path));
+        if(frame.ranged!=null){
+            // Only the exact newly paid private evasion sets its new recovery
+            // duration. All previously live native alias deadlines are vetoed
+            // before payment and preserved; no clock is cleared or shortened.
+            if(frame.ranged.evasionAction())return Math.max(frame.ranged.nativeCooldown(),AbilityCooldowns.remainingTicks(actor,namespace,path));
+            return Math.max(Math.max(ticks,frame.ranged.nativeCooldown()),AbilityCooldowns.remainingTicks(actor,namespace,path));
+        }
         if(frame.refinement.minimumCooldownTicks()==0)return ticks;
         return Math.max(Math.max(ticks,frame.refinement.minimumCooldownTicks()),AbilityCooldowns.remainingTicks(actor,namespace,path));
     }
@@ -392,7 +398,7 @@ public final class NativeCastCommits {
         // Only the exact new paid personal Shortcut can stage its effect with
         // its pending scoped lease. Delivery still requires that SAME lease to
         // be genuinely funded/valid after original MP and cooldown commit.
-        boolean pendingShortcut=frame!=null&&frame.ranged!=null&&frame.ranged.shortcutAction()&&frame.funding!=null&&frame.funding.pending()
+        boolean pendingShortcut=frame!=null&&frame.ranged!=null&&frame.ranged.movementAction()&&frame.funding!=null&&frame.funding.pending()
                 &&lease!=null&&lease.planningValid(actor)&&frame.eventId.equals(lease.nativeCastIdentity());
         if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)&&!pendingShortcut
                 ||!frame.ability.id().equals(PowerEngine.currentAbility(actor))

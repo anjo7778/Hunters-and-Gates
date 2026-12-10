@@ -115,6 +115,19 @@ public final class FamilyExecution {
         target.setDeltaMovement(Vec3.ZERO);target.hurtMarked=true;
     }
     /** Intent is rechecked at the delayed movement boundary, not inferred from an old offensive slot. */
+    /** Exact original paid private evasion only. Native collision movement,
+     * followed by original connection synchronization; no velocity reset,
+     * noclip, damage cancellation or invulnerability is installed. */
+    public boolean rangedEvasionStep(Vec3 destination){
+        if(step()!=com.huntersandgates.families.sans.ranged.RangedExecutionDefinitions.EVASION||!paidSource()||!movementReady()
+                ||!(actor instanceof net.minecraft.server.level.ServerPlayer player)||destination==null||!Double.isFinite(destination.lengthSqr()))return false;
+        var delta=destination.subtract(actor.position());
+        if(delta.lengthSqr()<.0025||delta.lengthSqr()>64||Math.abs(delta.y)>.001)return false;
+        var origin=actor.position();actor.move(net.minecraft.world.entity.MoverType.SELF,delta);
+        if(actor.position().distanceToSqr(origin)<.0025)return false;
+        player.connection.teleport(actor.getX(),actor.getY(),actor.getZ(),actor.getYRot(),actor.getXRot());actor.hurtMarked=true;
+        return actor.position().distanceToSqr(destination)<.0001;
+    }
     public boolean teleport(Vec3 destination){
         return valid()&&!(actor instanceof net.minecraft.server.level.ServerPlayer player
                     &&com.huntersandgates.integration.ParCoolTraversalBridge.isActionLocked(player))

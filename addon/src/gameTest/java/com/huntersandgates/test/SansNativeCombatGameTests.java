@@ -32,8 +32,9 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 public final class SansNativeCombatGameTests {
     private static final class Fixture implements AutoCloseable {
         final GameTestHelper h;final TestHunters f;final LivingEntity attacker;boolean closed;
-        Fixture(GameTestHelper h,int level,PowerMastery mastery){
-            this.h=h;f=FormationGameTests.prepare(h,mastery);f.state().Level=level;f.state().prevLevel=level;
+        Fixture(GameTestHelper h,int level,PowerMastery mastery){this(h,level,mastery,false);}
+        Fixture(GameTestHelper h,int level,PowerMastery mastery,boolean ordinaryBaseline){
+            this.h=h;f=FormationGameTests.prepare(h,ordinaryBaseline?PowerMastery.BEGINNER:mastery);f.state().Level=level;f.state().prevLevel=level;
             PowerProfiles.ensureAwakening(f.player);net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
             for(int x=2;x<=14;x++)for(int z=2;z<=17;z++)h.setBlock(new BlockPos(x,1,z),Blocks.STONE);
             var pos=h.absolutePos(new BlockPos(8,2,8));f.player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
@@ -51,14 +52,14 @@ public final class SansNativeCombatGameTests {
         void check(boolean valid,String text){h.assertTrue(valid,text);}
         @Override public void close(){if(closed)return;closed=true;ReflectionProbe.closeFor(attacker);PowerCombat.clear(f.player);attacker.discard();f.close();}
     }
-    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=50)
+    @GameTest(template="formation_arena",batch="class_native_reaction_f19bd7ddf1e0",setupTicks=4,timeoutTicks=50)
     public static void manualReflexPaysNativeStaminaAndClosesItsExactThreeTickWindow(GameTestHelper h){
-        var t=new Fixture(h,25,PowerMastery.INTERMEDIATE);
+        var t=new Fixture(h,40,PowerMastery.INTERMEDIATE);
         try{
             var p=t.f.player;var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             var originalDodge=patch.getSkill(SkillSlots.DODGE).getSkill();float before=patch.getStamina(),price=patch.getMaxStamina()*.05f;
             double mana=HunterMana.current(p);float health=p.getHealth();
-            t.check(SansNativeEvade.requestReflex(p),"Level25 Intermediate can explicitly request Reflex without the legacy Expert stance");
+            t.check(SansNativeEvade.requestReflex(p),"An actual level40 Intermediate Soul Warden can explicitly request Reflex without the legacy Expert stance");
             t.check(Math.abs(patch.getStamina()-(before-price))<.0001&&HunterMana.current(p)==mana
                     &&patch.getSkill(SkillSlots.DODGE).getSkill()==originalDodge,"Real native stamina pays exactly5%; no native dodge skill is installed or replaced");
             t.check(AbilityCooldowns.remainingTicks(p,"huntersgates",SansNativeEvade.ROOT)==220
@@ -79,7 +80,7 @@ public final class SansNativeCombatGameTests {
             });
         }catch(RuntimeException|Error e){t.close();throw e;}
     }
-    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=50)
+    @GameTest(template="formation_arena",batch="class_native_reaction_79282ab81302",setupTicks=4,timeoutTicks=50)
     public static void onlyCompletedNewTranscendenceExtendsManualReflexToFiveTicks(GameTestHelper h){
         var t=new Fixture(h,100,PowerMastery.TRANSCENDENT);
         try{
@@ -94,7 +95,7 @@ public final class SansNativeCombatGameTests {
             });
         }catch(RuntimeException|Error e){t.close();throw e;}
     }
-    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",batch="class_native_reaction_afc16e38aa76",setupTicks=4,timeoutTicks=60)
     public static void phantomPaysBothNativeResourcesCommitsTellAndBoundsSafeBlink(GameTestHelper h){
         var t=new Fixture(h,65,PowerMastery.EXPERT);
         try{
@@ -123,7 +124,7 @@ public final class SansNativeCombatGameTests {
             });
         }catch(RuntimeException|Error e){t.close();throw e;}
     }
-    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",batch="class_native_reaction_dfad286f8be6",setupTicks=4,timeoutTicks=80)
     public static void spatialCounterWaitsForActualNativeGuardAndPaysOnlyForSafeMovement(GameTestHelper h){
         var t=new Fixture(h,50,PowerMastery.ADVANCED);
         try{
@@ -152,7 +153,7 @@ public final class SansNativeCombatGameTests {
             });
         }catch(RuntimeException|Error e){t.close();throw e;}
     }
-    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",batch="class_native_reaction_cc946fc844d2",setupTicks=4,timeoutTicks=80)
     public static void soulReversalUsesRealNativeDeflectionAndHalfAttributedFireballDamage(GameTestHelper h){
         var t=new Fixture(h,45,PowerMastery.ADVANCED);
         LargeFireball projectile=EntityType.FIREBALL.create(h.getLevel());
@@ -186,7 +187,7 @@ public final class SansNativeCombatGameTests {
             });
         }catch(RuntimeException|Error e){projectile.discard();t.close();throw e;}
     }
-    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",batch="class_native_reaction_2c60395f5d27",setupTicks=4,timeoutTicks=80)
     public static void reflectedNativeFireballCannotResumeDamageAfterPaidOwnerSessionEnds(GameTestHelper h){
         var t=new Fixture(h,45,PowerMastery.ADVANCED);
         LargeFireball projectile=EntityType.FIREBALL.create(h.getLevel());
@@ -225,7 +226,7 @@ public final class SansNativeCombatGameTests {
             });
         }catch(RuntimeException|Error e){projectile.discard();t.close();throw e;}
     }
-    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",batch="class_native_reaction_8c4c23751dde",setupTicks=4,timeoutTicks=80)
     public static void unmarkedNativeFireballKeepsItsOriginalImpactAndExplosion(GameTestHelper h){
         var t=new Fixture(h,45,PowerMastery.ADVANCED);
         LargeFireball projectile=EntityType.FIREBALL.create(h.getLevel());
@@ -248,9 +249,12 @@ public final class SansNativeCombatGameTests {
             });
         }catch(RuntimeException|Error e){observation.close();projectile.discard();t.close();throw e;}
     }
-    @GameTest(template="formation_arena",batch="sans_native_reactions",setupTicks=4,timeoutTicks=180)
+    @GameTest(template="formation_arena",batch="class_native_reaction_1aebcf0ca7d1",setupTicks=4,timeoutTicks=180)
     public static void unbreakableSoulShortensActualNativeStaggerButPreservesKnockdown(GameTestHelper h){
-        var baseline=new Fixture(h,77,PowerMastery.EXPERT);var qualified=new Fixture(h,78,PowerMastery.EXPERT);
+        var baseline=new Fixture(h,77,PowerMastery.EXPERT,true);var qualified=new Fixture(h,78,PowerMastery.EXPERT);
+        h.assertTrue(com.huntersandgates.classes.HunterAdvancements.definition(baseline.f.player).isEmpty()
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(qualified.f.player).filter(j->j.id().equals("judgment")).isPresent(),
+                "The unclaimed native class baseline and actual level78 job isolate the earned stagger passive without a duplicate exclusive claim");
         var base=EpicFightCapabilities.getServerPlayerPatch(baseline.f.player);
         var strong=EpicFightCapabilities.getServerPlayerPatch(qualified.f.player);
         final long[] start={h.getLevel().getGameTime()};final int[] ended={0,0},phase={0};final boolean[] done={false};

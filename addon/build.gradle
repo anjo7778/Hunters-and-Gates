@@ -428,7 +428,7 @@ sourceSets {
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
         output.resourcesDir = layout.buildDirectory.dir('resources/gameTest-' + gameTestProfile).get().asFile
         if (focusedEconomyTests) {
-            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java'
+            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/PvpBatchFixture.java', '**/monarch/MonarchQualificationFixture.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java'
             if (currencyTestsOnly) java.include '**/Credits*GameTests.java'
             // A separate output prevents a prior full-suite compile from
             // leaving discoverable non-food test classes on this runtime path.

@@ -66,7 +66,9 @@ public final class OsteoforgeWukongCustodyGameTests {
         void start(){
             try{
                 var p=fixture.player;var patch=patch();
-                fixture.state().Level=5;fixture.state().prevLevel=5;PowerProfiles.ensureAwakening(p);
+                fixture.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+                fixture.loadEmptyArchivedJobResearch(h);
+                fixture.state().Level=40;fixture.state().prevLevel=40;PowerProfiles.ensureAwakening(p);
                 net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
                 patch.toEpicFightMode(false);patch.getSkill(SkillSlots.DODGE).setSkill(EpicFightSkills.ROLL.get());
                 h.setBlock(new BlockPos(8,1,8),Blocks.STONE);p.setNoGravity(false);p.setOnGround(true);

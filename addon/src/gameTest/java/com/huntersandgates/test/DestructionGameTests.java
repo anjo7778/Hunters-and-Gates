@@ -270,7 +270,7 @@ public final class DestructionGameTests {
 
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch=BATCH)
     public static void paidNativeBlasterDamagesTerrainOnlyAtItsFireTransition(GameTestHelper h){
-        try(var f=new Fixture(h,DestructionPolicy.Mode.LIMITED);var hunter=FormationGameTests.prepare(h,PowerMastery.BEGINNER)){
+        try(var f=new Fixture(h,DestructionPolicy.Mode.LIMITED);var hunter=FormationGameTests.prepare(h,PowerMastery.INTERMEDIATE)){
             var player=hunter.player;BlockPos standing=f.pos(3,2,1);
             player.setPos(standing.getX()+.5,standing.getY(),standing.getZ()+.5);
             player.setYRot(0);player.setXRot(0);player.setNoGravity(true);

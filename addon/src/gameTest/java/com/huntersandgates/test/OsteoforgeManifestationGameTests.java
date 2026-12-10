@@ -23,7 +23,9 @@ public final class OsteoforgeManifestationGameTests {
         var f=FormationGameTests.prepare(h,PowerMastery.BEGINNER);
         var p=f.player;
         try{
-            f.state().Level=5;f.state().prevLevel=5;PowerProfiles.ensureAwakening(p);
+            f.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+                f.loadEmptyArchivedJobResearch(h);
+                f.state().Level=40;f.state().prevLevel=40;PowerProfiles.ensureAwakening(p);
             net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
             var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             h.assertTrue(patch!=null,"Native combat patch must exist");

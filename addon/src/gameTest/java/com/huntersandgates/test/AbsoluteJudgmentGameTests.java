@@ -27,10 +27,10 @@ public final class AbsoluteJudgmentGameTests {
     public static void weakThreatsGetSmallMixedAllocationsAndManualWallRemainsManual(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(30);target.setHealth(30);
-            fixture.state().Player=false;fixture.state().Level=1;fixture.state().prevLevel=1;
+            fixture.state().Level=40;fixture.state().prevLevel=40;PowerProfiles.ensureAwakening(actor);
             double mana=HunterMana.current(actor);var stance=cast(h,fixture);
-            h.assertTrue(!fixture.state().Player&&fixture.state().Level==1&&stance.isAutonomous()&&stance.nodeCount()==3,
-                    "Transcendence uses earned family mastery and a small threat-appropriate allocation, without System ownership or a high native level; nodes="+stance.nodeCount()+", system="+fixture.state().Player+", level="+fixture.state().Level);
+            h.assertTrue(fixture.state().Player&&fixture.state().Level==40&&stance.isAutonomous()&&stance.nodeCount()==3,
+                    "An actual earned level40 Soul Warden retains its System and claim while allocating only three nodes against a small threat; nodes="+stance.nodeCount()+", system="+fixture.state().Player+", level="+fixture.state().Level);
             double initial=HunterMana.current(actor);h.assertTrue(initial<mana,"The native skill registry pays the stance activation");
             for(int i=0;i<18;i++)stance.tick();
             h.assertTrue(target.getHealth()<30&&stance.autonomousVolleys()==1&&HunterMana.current(actor)==initial-HunterMana.cost(actor,AbilityCost.NOMINAL),
@@ -118,6 +118,7 @@ public final class AbsoluteJudgmentGameTests {
     public static void nativeHunterUpkeepUsesExistingFatigueAndExactCanonicalLease(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
         try(var fixture=new ManagedFamilyFixture(h,PowerFamily.SANS)){
+            fixture.qualifyMonarch(PowerCatalog.get().abilities().get(ID));fixture.reset();
             var actor=fixture.hunter;configure(actor,AutomationControls.DEFAULT.limits(16,4,0));
             h.assertTrue(PowerEngine.castNpc(actor,PowerCatalog.get().abilities().get(ID)),"The native policy-admitted Transcendent Hunter activates its own stance");
             var stance=FormationGameTests.only(h,actor);int fatigue=fixture.fatigue();for(int i=0;i<16;i++)stance.tick();

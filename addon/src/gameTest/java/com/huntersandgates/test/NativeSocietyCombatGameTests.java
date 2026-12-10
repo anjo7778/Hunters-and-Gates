@@ -11,6 +11,7 @@ import com.huntersandgates.society.NativePowerStorage;
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
 import com.huntersandgates.society.NativeSocietyPowerBridge;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterSkillLibrary;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -48,6 +49,7 @@ public final class NativeSocietyCombatGameTests {
             long xp = fixture.profile().xp;
             long skills = fixture.profile().combatSkillsUsed;
             long now = helper.getLevel().getGameTime();
+            var nativeSupportCooldowns = holdNativeSupportForOffensiveFixture(fixture, now + 40);
             hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, now - 20);
 
             // This invokes the real transformed native method, not our custom decision callback.
@@ -71,6 +73,9 @@ public final class NativeSocietyCombatGameTests {
                             && fixture.profile().combatSkillsUsed == skills + 1
                             && fixture.profile().xp == xp,
                     "A completed cast spends native fatigue once without granting mastery XP");
+            helper.assertTrue(nativeSupportCooldowns.entrySet().stream().allMatch(entry ->
+                            hunter.getPersistentData().getLong(entry.getKey()) == entry.getValue()),
+                    "The offensive cast preserves every declared native support cooldown");
             helper.assertTrue(!state.ready("fire_1", now)
                             && hunter.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY) > now,
                     "Custom and native decisions share global pacing and the character stores the ability deadline");
@@ -399,6 +404,28 @@ public final class NativeSocietyCombatGameTests {
             if(!choices.contains(ability.id()))ready.put(ability.id(),heldUntil);
         NativePowerStorage.setState(hunter,new NativePowerState(state.hunterId(),state.familyId(),state.globalReadyAt(),
                 ready,state.earnedMastery(),state.portfolio()));
+    }
+
+    /** Declare an offensive/unused native window, as in the original Kinetic fixture.
+     * A random native Mage specialization can legitimately choose Magical Eye (BUFF)
+     * before our offense. Its original owner must retain that priority in gameplay.
+     * Only this case's existing native support deadlines are held for its 40 ticks;
+     * the real decision method still chooses, casts and pays for the offensive action. */
+    private static Map<String, Long> holdNativeSupportForOffensiveFixture(Fixture fixture, long deadline) {
+        var held = new java.util.LinkedHashMap<String, Long>();
+        for (var skill : HunterSkillLibrary.skillsFor(fixture.profile())) {
+            switch (skill.kind()) {
+                case HEAL, GROUP_HEAL, DEFENSE, TAUNT, BUFF, STEALTH, ESCAPE -> {
+                    // Pinned HunterCombatAIManager.cooldownKey; native chooseAction reads this owner.
+                    String key = "hs_ai_cd_" + skill.name().toLowerCase(java.util.Locale.ROOT)
+                            .replaceAll("[^a-z0-9]+", "_");
+                    fixture.hunter().getPersistentData().putLong(key, deadline);
+                    held.put(key, deadline);
+                }
+                default -> { }
+            }
+        }
+        return Map.copyOf(held);
     }
 
     static Fixture fixture(GameTestHelper helper, PowerFamily family) {

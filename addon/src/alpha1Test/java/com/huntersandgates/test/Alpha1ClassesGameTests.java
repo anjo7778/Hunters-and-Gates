@@ -31,6 +31,7 @@ import net.solocraft.api.vessel.Vessel;
 import net.solocraft.api.vessel.VesselRegistry;
 import net.solocraft.init.SololevelingModGameRules;
 import net.solocraft.util.JobChangeQuestManager;
+import net.solocraft.util.ShadowMonarchManager;
 import net.solocraft.util.VesselClaimSavedData;
 import net.solocraft.util.VesselManager;
 import net.solocraft.util.VesselProgressionManager;
@@ -285,22 +286,25 @@ public final class Alpha1ClassesGameTests {
                         && NativeHunterAccess.equip(fixture.player, ordinarySkill, 16),
                 "Declared historical save carries a real learned and equipped ordinary Fighter skill");
         var learnedBefore = List.copyOf(NativeHunterAccess.learned(fixture.player));
-        var declared = Snapshot.capture(fixture);
         var player = fixture.player;
         int experienceLevel = player.experienceLevel, totalExperience = player.totalExperience;
         float experienceProgress = player.experienceProgress, health = player.getHealth();
         int food = player.getFoodData().getFoodLevel();
         float saturation = player.getFoodData().getSaturationLevel();
+        initializeHistoricalShadowRoster(helper, fixture, vessel);
+        var declared = Snapshot.capture(fixture);
 
         VesselProgressionManager.reconcileEntitlements(fixture.player);
         helper.assertTrue(NativeHunterAccess.learned(fixture.player).containsAll(learnedBefore)
                         && ordinarySkill.equals(NativeHunterAccess.equipped(fixture.player, 16)),
                 "Native entitlement initialization retains every prior learned skill and its occupied slot: " + vessel.id());
         if (vessel.id().equals(VesselRegistry.id("christopher_reed"))) {
+            var beforeObservation = Snapshot.capture(fixture);
             var earned = VesselProgressionManager.unlockedSkills(fixture.player, vessel.legacyJobId());
             helper.assertTrue(earned.equals(List.of("Fire Charge", "Meteor Rain", "Fireflies"))
                             && NativeHunterAccess.learned(fixture.player).containsAll(earned),
                     "The original native level-100 Christopher Reed kit is present before saving");
+            beforeObservation.assertUnchanged(helper, fixture, "Native Christopher Reed unlocked-skill observation");
         }
 
         // Only this explicit pre-save entitlement setup may populate the native skill list
@@ -320,6 +324,32 @@ public final class Alpha1ClassesGameTests {
         var canonical = Snapshot.capture(fixture);
         VesselProgressionManager.reconcileEntitlements(fixture.player);
         canonical.assertUnchanged(helper, fixture, "Repeated native historical entitlement reconciliation for " + vessel.id());
+    }
+
+    /** JobSkillManager checks Grand Marshal ownership for every server-side player.
+     * Its native owner lazily initializes this empty roster even for non-Shadow jobs.
+     * Initialize it before the entitlement baseline, without assigning any identity,
+     * roster entry or authority and without exempting the compound from comparison. */
+    private static void initializeHistoricalShadowRoster(GameTestHelper helper, TestHunters fixture, Vessel vessel) {
+        String key = "sololeveling_shadow_monarch";
+        var before = Snapshot.capture(fixture);
+        helper.assertTrue(!before.persistent.contains(key),
+                "This declared historical fixture starts without a Shadow roster to replace: " + vessel.id());
+        helper.assertTrue(ShadowMonarchManager.shadowLevelCap(fixture.player) == 40,
+                "The original native level-100 roster cap is derived without granting shadow progression");
+        helper.assertTrue(!ShadowMonarchManager.hasAssignedGrandMarshal(fixture.player),
+                "Native empty-roster initialization grants no Grand Marshal authority: " + vessel.id());
+
+        var expectedRoster = new CompoundTag();
+        expectedRoster.put("shadows", new ListTag());
+        expectedRoster.put("formations", new ListTag());
+        expectedRoster.putInt("rank_schema", 3);
+        expectedRoster.putInt("shadow_level_cap", 40);
+        var initializedPersistent = before.persistent.copy();
+        initializedPersistent.put(key, expectedRoster);
+        new Snapshot(before.nativeState, initializedPersistent, before.claims, before.inventory,
+                before.familyPresent, before.family, before.progressionPresent, before.progression)
+                .assertUnchanged(helper, fixture, "Native empty historical Shadow roster initialization for " + vessel.id());
     }
 
     private record Snapshot(CompoundTag nativeState, CompoundTag persistent, CompoundTag claims,

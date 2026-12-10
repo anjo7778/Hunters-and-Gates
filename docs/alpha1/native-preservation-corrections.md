@@ -96,6 +96,53 @@ with the original authenticated `GameProfile`; no post-load normalization is
 performed before the load-preservation assertion. This remains a declared
 historical compatibility fixture, not an acquisition or survival receipt.
 
+### Native empty Shadow roster initialization
+
+The later local source `49eb9fc7ef7081d512b29d633623981a327601b6`, run
+`2dd35844-b224-463b-8f25-a25d2a57c55e`, completed all 74 native components:
+73 passed and this historical-player case failed during its **pre-save
+entitlement setup** for Christopher Reed. The original diagnostic reports only
+`sololeveling_shadow_monarch` changing in persistent data; native capability,
+claims, inventory, family and legacy progression did not differ. Preparation
+completed all 65 columns in 278,698 ms with no retained tickets. This failed
+source remains historical evidence, not acceptance of the correction.
+
+The same pinned SLR archive establishes that the additional
+`VesselProgressionManager.unlockedSkills` observation is read-only: it reads
+the capability, computes the level-qualified list and returns an immutable
+copy. The initialization comes from the real entitlement path instead:
+
+`reconcileEntitlements` calls `JobSkillManager.syncJobSkills`, whose
+`skillsForEntityJob` checks `ShadowMonarchManager.hasAssignedGrandMarshal` for
+every server-side player, including non-Shadow jobs. That public native owner
+calls `ensureRoster` and `root`. With this fixture's zero legacy shadow counts,
+they create empty `shadows` and `formations` lists, set `rank_schema` to 3 and
+derive `shadow_level_cap` as 40 from native level 100. No Grand Marshal is
+assigned. This compound is the native roster container, not a Shadow Vessel
+identity, earned shadow, job claim or free skill.
+
+The fixture now calls that same public native owner before taking its
+entitlement baseline. It first requires the declared fixture to have no roster
+to replace, then checks that the owner returns false and creates **exactly**
+those four expected fields. A complete snapshot comparison permits only that
+specific initial compound; it does not copy an arbitrary observed compound
+into the expectation or write the fixture's persistent data directly. Every
+other native field, claim, inventory item and unknown legacy field must remain
+identical. The existing vanilla XP, health and food checks span this setup too.
+
+The subsequent entitlement, repeated-reconciliation, actual NBT load,
+login/respawn and same-identity recovery comparisons retain the **entire**
+initialized Shadow compound with no field exclusions or normalization. The
+Christopher unlocked-skill observation now has an additional full-state
+comparison of its own. All prior learned/equipped ordinary skills and resource
+checks remain required. No production owner, progression gate, inventory
+count, case deadline or acceptance scope changes.
+
+The corrected holder, the current exact-state diagnostic helper and the
+same-profile `TestHunters` helper compile with Java 21 against the actual
+202-entry mapped runtime classpath. No native runtime pass is claimed for this
+correction; the complete 74-case inventory still needs fresh execution.
+
 ## Historical NPC claim repair
 
 The NPC fixture manually supplied level, potential, awakening power and ceiling,

@@ -152,3 +152,36 @@ preparation. Bone funding/controller, simultaneous colored-contact safety,
 attackable prison and rendering remain required before enabling bone casts.
 Seven new pure controls and fourteen synthetic journey-evidence controls are
 prepared/passing at their stated scope; actual current-source CI remains needed.
+
+
+The preparation/pricing baseline at0a2ad42 passed all three Sans CI jobs,
+including the original paid Gaster/save/reopen journey and native read-only
+Bone preparation. Original ZIPs and logs remain retained with SHA256 receipts.
+
+Bone Dominion now has its private native execution definition, the same
+original native debit/cooldown/funding owner, complete weighted shared capacity
+and one finite grouped source. Every rod uses current loaded swept capsule
+collision, native target/PvP protection and a per-primitive/per-body attempt
+budget, then one aggregate native hit per target per source/tick. Blue/orange
+conditions use original physical-body positions sampled across native ticks;
+simultaneous opposing contacts across all paid Bone sources suppress both
+conditional submissions. No damage cancellation or invulnerability is added.
+
+Prisons have small attackable, source-owned destructible cores, original shared
+construct accounting and resistance-limited native control. Core break, source
+retirement and expiry release only that source's control. These are unsaved
+construct objects, not living mobs/hunters; no NPC enrollment, XP or loot is
+added. Rods/core render from bounded native frames in fixed gameplay colors.
+The native learned Bone root is dispatched by the secondary tap; its existing
+wheel saves pattern choices, and native planning denies locked manual choices.
+
+The exact-source CI journey now requires an actual paid Bone input/collision,
+readable native charge, attributed actual HP loss, one receipt/debit, replay
+rejection, finite expiry and exact capacity release in adopted/reopened JVMs.
+The focused API compile passed and18 synthetic verifier controls passed. Those
+are not actual current-source native or rendered acceptance. Colored collision,
+prison counterplay, wide/crowd performance and client rendering still require
+their genuine native/visual qualification. Existing conservative work guards
+remain unchanged; work-budget denial retires uncertain primitives rather than
+deferring a wall-crossing path. Other required mechanics and all earned trials
+remain unfinished; no complete redesign, merge, release or activation is claimed.

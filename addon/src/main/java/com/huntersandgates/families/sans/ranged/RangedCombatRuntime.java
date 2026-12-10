@@ -27,6 +27,7 @@ public final class RangedCombatRuntime {
     private final RangedCapacityLedger capacity;
     private final IdentityHashMap<LeasedFamilyController,PendingWork> sources=new IdentityHashMap<>();
     private RangedJudgmentBudget.Spending spending=RangedJudgmentBudget.Spending.BALANCED;
+    private final java.util.ArrayDeque<RangedPreferences.BonePattern> recentBones=new java.util.ArrayDeque<>();
     private boolean closed;
     private java.lang.ref.WeakReference<net.minecraft.world.entity.LivingEntity> focused=new java.lang.ref.WeakReference<>(null);
     private RangedCombatRuntime(ServerPlayer p,RangedPlayerSessions.Ready readiness){
@@ -41,6 +42,8 @@ public final class RangedCombatRuntime {
     }
     public boolean live(){return !closed&&readiness.current(owner)&&capacity.matches(owner.getUUID(),PowerCombat.castSession(owner));}
     public RangedCapacityLedger capacity(){return capacity;}
+    public List<RangedPreferences.BonePattern> recentBones(){return List.copyOf(recentBones);}
+    void boneCommitted(RangedPreferences.BonePattern pattern){if(!live())throw new IllegalStateException("Current paid bone owner required");recentBones.addLast(pattern);while(recentBones.size()>4)recentBones.removeFirst();}
     public Optional<UUID> focus(){
         var target=focused.get();
         if(!live()||target==null||!target.isAlive()||target.isRemoved()||target.level()!=owner.level()||owner.serverLevel().getEntity(target.getUUID())!=target){focused.clear();return Optional.empty();}

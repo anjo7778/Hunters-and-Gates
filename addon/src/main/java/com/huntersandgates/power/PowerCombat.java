@@ -176,7 +176,8 @@ public final class PowerCombat {
         int frost=(int)SHARED_CONSTRUCTS.stream().filter(e->!e.isRemoved()
                 &&e instanceof com.huntersandgates.entity.FrostConstructEntity body&&body.ownedBy(owner)).count();
         return constructs.size()+formations.size()+fields.size()+armaments.size()+decoys.size()
-                +com.huntersandgates.platform.extensions.FamilyConstructs.count(owner)+frost;
+                +com.huntersandgates.platform.extensions.FamilyConstructs.count(owner)+frost
+                +(int)SHARED_CONSTRUCTS.stream().filter(e->!e.isRemoved()&&e instanceof com.huntersandgates.families.sans.ranged.RangedPrisonCore core&&core.ownedBy(owner)).count();
     }
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {

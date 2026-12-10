@@ -27,11 +27,13 @@ public final class SansModule implements FamilyModule {
         SansStanceRegistration.register(registrar);
         SansGasterRegistration.register(registrar);
         com.huntersandgates.families.sans.ranged.RangedGasterRegistration.register(registrar);
+        com.huntersandgates.families.sans.ranged.RangedBoneRegistration.register(registrar);
         SansDimensionalShortcut.register(registrar);
         SansCorridorController.register(registrar);
     }
     @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){
         com.huntersandgates.families.sans.ranged.RangedActorJournal.register(bus);
+        com.huntersandgates.families.sans.ranged.RangedBoneRegistration.bootstrap(bus);
         com.huntersandgates.monarch.input.MonarchInputHost.bootstrap(bus);
         SansNativeEvade.register(bus);
         SansNativeReactions.register(bus);

@@ -103,6 +103,8 @@ public final class NativeSansRangedJourneyServer {
         FamilyDamageObservations.Subscription damageWatch;
         final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
+        final List<FamilyExecution.PaidDamage> boneFacts=new ArrayList<>();final List<NativeCastCommits.Receipt> boneReceipts=new ArrayList<>();
+        int boneAt,boneNativeTick;double boneBeforeMana;float boneBeforeHealth;boolean boneSourceObserved;
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
         Scenario(MinecraftServer server)throws Exception{
@@ -135,6 +137,7 @@ public final class NativeSansRangedJourneyServer {
                     check(!Files.exists(file),"Never seed an existing actor");check(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Controlled native class fixture");PowerProfiles.assignForTest(p,PowerFamily.SANS);
                     var s=state(p);s.Player=true;s.Level=10;s.prevLevel=10;s.Intelligence=100;s.Mana=1000;s.MP=800;s.SkillPoints=7;s.JOB=0;s.HunterRank=0;
                     HunterSkills.learn(p,PowerCatalog.get().abilities().get("gaster_blaster").name());
+                    HunterSkills.learn(p,PowerCatalog.get().abilities().get("bone_barrage").name());
                     var item=new ItemStack(Items.IRON_SWORD);item.setDamageValue(37);var marker=new CompoundTag();marker.putUUID("original",owner);item.set(DataComponents.CUSTOM_DATA,CustomData.of(marker));p.getInventory().setItem(0,item);
                     CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
                 }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");
@@ -159,6 +162,7 @@ public final class NativeSansRangedJourneyServer {
                 report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
                 if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
             }
+            if(boneAt>0){tickBones();return;}
             if(settingsAt==0&&requestedAt==0&&castAt==0&&ticks>=readyAt+2&&player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY
                     &&AbilityCooldowns.remainingTicks(player.p,"huntersgates","gaster_blaster")==0){cast();return;}
             if(settingsAt>0&&requestedAt==0){
@@ -194,14 +198,51 @@ public final class NativeSansRangedJourneyServer {
                 report.put("paid_native_mana",receipts.getFirst().paidAmount());report.put("paid_damage_facts",facts.size());report.put("actual_health_lost",originalHealth-target.getHealth());
                 report.put("paid_native_debit",beforeMana-HunterMana.current(player.p));
                 report.put("earliest_damage_after_native_ticks",facts.stream().mapToInt(f->f.nativeServerTick()-castServerTick).min().orElseThrow());
-                castWatch.close();damageWatch.close();target.discard();
-                if(stage.equals("adopted")){finish();return;}
-                priorBodyReady=ready;ready=null;var old=player.p;
-                old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Actual native death is required");
-                player.p=server.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);player.survival();player.acknowledge();
-                check(player.p!=old&&!priorBodyReady.current(player.p)&&RangedPlayerSessions.ready(player.p).isEmpty(),"Replacement body must repeat saved custody proof");
-                respawnAt=ticks;castAt=0;
+                castWatch.close();damageWatch.close();beginBones();return;
             }
+        }
+        void beginBones(){
+            var p=player.p;boneAt=ticks;boneBeforeMana=HunterMana.current(p);boneBeforeHealth=target.getHealth();
+            castWatch=NativeCastCommits.observe(p,100,receipt->{
+                check(receipt.ability()==PowerCatalog.get().abilities().get("bone_barrage"),"Actual original learned Bone root must own its receipt");
+                check(AbilityCooldowns.remainingTicks(p,"huntersgates","bone_barrage")>0,"Actual native Bone cooldown required");
+                boneReceipts.add(receipt);boneNativeTick=server.getTickCount();
+            }).orElseThrow();
+            damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target,boneFacts::add).orElseThrow();
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(player.controls.session(),5,7,MonarchInputArbiter.Kind.TAP.ordinal(),3)));
+        }
+        void tickBones()throws Exception{
+            var p=player.p;
+            if(boneReceipts.isEmpty()){check(ticks-boneAt<10,"Actual native Bone input must commit promptly");return;}
+            if(!boneSourceObserved){
+                var sources=server.overworld().getEntitiesOfClass(RangedBoneController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p));
+                check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one native funded Bone source required");
+                check(target.getHealth()==boneBeforeHealth&&HunterMana.current(p)<boneBeforeMana,"Actual Bone payment precedes its charge/damage");
+                boneSourceObserved=true;
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(player.controls.session(),5,7,MonarchInputArbiter.Kind.TAP.ordinal(),3)));
+            }
+            if(server.getTickCount()-boneNativeTick<8)check(target.getHealth()==boneBeforeHealth,"Actual bones must complete their native readable charge");
+            if(ticks-boneAt<120)return;
+            check(boneReceipts.size()==1&&boneReceipts.getFirst().paidAmount()>0&&boneBeforeMana-HunterMana.current(p)==boneReceipts.getFirst().paidAmount(),
+                    "One actual Bone debit/receipt; replay cannot fund another source");
+            check(!boneFacts.isEmpty()&&target.getHealth()<boneBeforeHealth,"Actual loaded bone collision must produce native attributable damage");
+            check(boneFacts.stream().allMatch(f->f.actor()==p&&f.originalTarget()==target&&f.nativeInvocation().equals(boneReceipts.getFirst().eventId())&&f.entryManaPaid()==boneReceipts.getFirst().paidAmount()),
+                    "Every actual Bone damage fact binds its real original native payment/source/body");
+            check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().bones()==0,
+                    "Finite Bone expiry releases its exact native source and shared bone capacity");
+            report.put("bone_paid_native_mana",boneReceipts.getFirst().paidAmount());report.put("bone_paid_native_debit",boneBeforeMana-HunterMana.current(p));
+            report.put("bone_paid_damage_facts",boneFacts.size());report.put("bone_actual_health_lost",boneBeforeHealth-target.getHealth());
+            report.put("bone_earliest_damage_after_native_ticks",boneFacts.stream().mapToInt(f->f.nativeServerTick()-boneNativeTick).min().orElseThrow());
+            report.put("bone_source_expired_and_capacity_released",true);report.put("bone_input_replay_rejected",true);
+            castWatch.close();damageWatch.close();target.discard();boneAt=0;
+            if(stage.equals("adopted")){finish();return;}
+            priorBodyReady=ready;ready=null;var old=p;
+            old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Actual native death is required");
+            player.p=server.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);player.survival();player.acknowledge();
+            check(player.p!=old&&!priorBodyReady.current(player.p)&&RangedPlayerSessions.ready(player.p).isEmpty(),"Replacement body must repeat saved custody proof");
+            respawnAt=ticks;castAt=0;
         }
         void cast(){
             var p=player.p;custody();

@@ -90,7 +90,7 @@ public final class RangedBonePlanning {
         if(priced.quote().isEmpty())return deny(Denial.RESOURCE);
         var resource=priced.quote().orElseThrow();var kinds=new ArrayList<RangedBoneProgram.Kind>(count);var colors=new ArrayList<RangedBoneProgram.Color>(count);var assigned=new ArrayList<RangedBoneProgram.Target>(count);
         for(int i=0;i<count;i++){
-            var target=targets.get((pattern==RangedPreferences.BonePattern.PRISON?i/8:i)%targets.size());kinds.add(kind);
+            var target=targets.get((pattern==RangedPreferences.BonePattern.PRISON?i/8:i)%(pattern==RangedPreferences.BonePattern.PRISON?Math.min(16,targets.size()):targets.size()));kinds.add(kind);
             colors.add(switch(b.color()){case WHITE->RangedBoneProgram.Color.WHITE;case BLUE->RangedBoneProgram.Color.BLUE;case ORANGE->RangedBoneProgram.Color.ORANGE;
                 case MIXED->RangedBoneProgram.Color.values()[i%3];case AUTO->!colored?RangedBoneProgram.Color.WHITE:target.observedVelocity().horizontalDistanceSqr()>.0025?RangedBoneProgram.Color.BLUE:RangedBoneProgram.Color.ORANGE;});
             assigned.add(new RangedBoneProgram.Target(target.id(),target.position(),target.eye(),target.observedVelocity()));

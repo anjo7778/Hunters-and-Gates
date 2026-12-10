@@ -98,12 +98,16 @@ def verify_results(output,host):
             nonce=row['controls_session'];require(str(uuid.UUID(nonce))==nonce and nonce not in controls,'Native connection control nonce must rotate across processes');controls.add(nonce)
             require(row.get('bone_preparation_only') is True and row['bone_preparation_native_price']>0 and 0<row['bone_preparation_points']<=384,
                     'Actual native bone preparation must remain bounded and priced; this is not proof of a bone attack')
+            require(row['bone_paid_native_mana']>0 and row['bone_paid_native_debit']==row['bone_paid_native_mana']
+                    and row['bone_paid_damage_facts']>0 and row['bone_actual_health_lost']>0 and row['bone_earliest_damage_after_native_ticks']>=8
+                    and row.get('bone_source_expired_and_capacity_released') is True and row.get('bone_input_replay_rejected') is True,
+                    'Actual native Bone payment, charge, damage, exact cleanup and replay rejection are required')
             if archive is None:archive=row['archive_sha256']
             require(row['archive_sha256']==archive,'Historical original archive must remain unchanged')
         if stage=='reopened':require(row['replacement_ready_tick']>row['initial_ready_tick'],'Actual native death/new-body custody proof required')
     require(digest(output/'native-world/data'/('huntersgates_sans_legacy_'+rows[0]['owner']+'.dat'))==archive,'Original historical archive bytes must match native saved proof')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,
-            'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
+            'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);args=parser.parse_args()

@@ -19,7 +19,7 @@ public final class RangedPlayerControls {
     private record Notice(int tick,String reason){}
     private static final WeakHashMap<ServerPlayer,Notice> NOTICES=new WeakHashMap<>();
     private RangedPlayerControls(){}
-    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING;}
+    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES;}
     public static void feedback(ServerPlayer p,String reason){
         if(p==null||!p.server.isSameThread()||reason==null||reason.isBlank())return;
         int tick=p.server.getTickCount();var old=NOTICES.get(p);
@@ -37,6 +37,16 @@ public final class RangedPlayerControls {
                         &&RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.GASTER_DOMINION).sorted().forEach(roots::add);
                 var ability=roots.stream().map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
                 if(ability==null){feedback(p,"Learn an available native Gaster skill before casting.");return;}
+                HunterAbilityRegistry.cast(p,ability.name());
+            }
+            case SECONDARY_CAST->{
+                if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
+                var destination=RangedLegacyRoutes.Destination.BONE_DOMINION;String root=destination.canonicalRoot;
+                if(RangedNativeCooldownMigration.currentGroupRemaining(p,root)>0)return;
+                var roots=new java.util.ArrayList<String>();roots.add(root);
+                RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals(root)&&RangedLegacyRoutes.route(id).orElseThrow().destination()==destination).sorted().forEach(roots::add);
+                var ability=roots.stream().map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
+                if(ability==null){feedback(p,"Learn an available native Bone Dominion skill before casting.");return;}
                 HunterAbilityRegistry.cast(p,ability.name());
             }
             case FOCUS->focus(p,runtime);

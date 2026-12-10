@@ -32,6 +32,13 @@ public final class RangedNativeAdmissionGameTests {
             h.assertTrue(FamilyConstructs.count(f.player)==bodies&&HunterMana.current(f.player)==mp&&PowerCombat.isCurrentSession(f.player,session),
                     "Rejected shape creates no effect, payment or new cast session");
             h.assertTrue(RangedNativeAdmission.prepare(f.player,original).prepared().isEmpty(),"A legacy world cannot acquire ranged readiness by requesting a plan");
+            var bone=PowerCatalog.get().abilities().get("bone_barrage");
+            var forgedBone=new PowerCatalog.Ability(bone.id(),bone.family(),bone.name(),bone.summary(),bone.detail(),bone.color(),bone.cost(),bone.cooldown(),bone.tier(),List.of(RangedExecutionDefinitions.BONES),bone.requiredMastery());
+            h.assertTrue(!PowerEngine.execute(f.player,forgedBone)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
+                    "A forged Bone shape has no native payment, capacity or source authority either");
+            var core=new RangedPrisonCore(RangedBoneRegistration.CORE.get(),h.getLevel());float integrity=core.integrity();
+            h.assertTrue(!core.hurt(f.player.damageSources().playerAttack(f.player),100)&&core.integrity()==integrity,
+                    "An unbound core and copied summoner metadata cannot manufacture a paid prison");core.discard();
             h.assertTrue(PowerCatalog.get().abilities().get(original.id())==original,"The original native skill catalogue remains intact");
         }
         h.succeed();

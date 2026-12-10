@@ -23,7 +23,9 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8,
                  'settings_only_native_wheel':True,'settings_revision_before':0,'settings_revision_after':1,
                  'controls_session':str(__import__('uuid').UUID(int=i+1)),
-                 'bone_preparation_only':True,'bone_preparation_native_price':10,'bone_preparation_points':4}
+                 'bone_preparation_only':True,'bone_preparation_native_price':10,'bone_preparation_points':4,
+                 'bone_paid_native_mana':12,'bone_paid_native_debit':12,'bone_paid_damage_facts':1,'bone_actual_health_lost':6,
+                 'bone_earliest_damage_after_native_ticks':18,'bone_source_expired_and_capacity_released':True,'bone_input_replay_rejected':True}
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
@@ -48,6 +50,10 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_settings_wheel_must_have_its_own_native_revision(self):self.rows['adopted']['settings_revision_after']=0;self.rejected()
     def test_native_control_session_must_rotate_after_reopen(self):self.rows['reopened']['controls_session']=self.rows['adopted']['controls_session'];self.rejected()
     def test_bone_preparation_without_actual_pricing_cannot_pass(self):self.rows['adopted']['bone_preparation_native_price']=0;self.rejected()
+    def test_bone_payment_cannot_be_inferred_from_preparation(self):self.rows['adopted']['bone_paid_native_mana']=0;self.rejected()
+    def test_bone_debit_must_match_its_actual_native_receipt(self):self.rows['reopened']['bone_paid_native_debit']=13;self.rejected()
+    def test_bone_geometry_alone_is_not_actual_native_damage(self):self.rows['adopted']['bone_paid_damage_facts']=0;self.rejected()
+    def test_bone_source_must_release_capacity_and_reject_replay(self):self.rows['adopted']['bone_input_replay_rejected']=False;self.rejected()
     def test_native_learned_history_cannot_change(self):self.rows['reopened']['learned']='substituted-native-skill';self.rejected()
     def test_changed_native_player_file_cannot_pass(self):
         (self.output/'player-files/reopened'/(self.owner+'.dat')).write_bytes(b'changed');self.rejected()

@@ -1,0 +1,201 @@
+name: PR339 exact-source packaging diagnostic
+
+on:
+  push:
+    branches: [diagnostic/pr339-package-bddcce3]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  inspect-package:
+    if: github.repository == 'anjo7778/Hunters-and-Gates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HG_PACKAGE_SOURCE: f5c54413328b9451599d86af75fae736d5e622eb
+      HG_PACKAGE_TREE: 26dbcfa4fe30ac7a0df59397b2da42c7177a5c4b
+      HG_NATIVE_HEAD: bddcce3f612d7bf0bdc1193be0d3b763fc7e9f4f
+      HG_NATIVE_RUN: '48624680055'
+      HG_NATIVE_ARTIFACT: '16446042673'
+      HG_NATIVE_BYTES: '6456476'
+      HG_NATIVE_SHA256: 6d3fcfd9b8ccf66a9db6188cc9f4893475c341d61afff16c80e025257b544478
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: f5c54413328b9451599d86af75fae736d5e622eb
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact source and reuse the original successful native evidence
+        id: original-evidence
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          from pathlib import Path, PurePosixPath
+          import hashlib, json, os, stat, subprocess, urllib.error, urllib.parse, urllib.request, zipfile
+          out = Path(os.environ['RUNNER_TEMP']) / 'pr339-package-diagnostic'
+          out.mkdir(parents=True, exist_ok=True)
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          assert git('rev-parse', 'HEAD') == os.environ['HG_PACKAGE_SOURCE']
+          assert git('rev-parse', 'HEAD^{tree}') == os.environ['HG_PACKAGE_TREE']
+          assert not git('status', '--porcelain=v1')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args): return None
+          opener = urllib.request.build_opener(NoRedirect)
+          endpoint = 'https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/' + os.environ['HG_NATIVE_ARTIFACT']
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          with opener.open(urllib.request.Request(endpoint, headers=headers), timeout=60) as response:
+              metadata = json.loads(response.read(1024 * 1024))
+          assert metadata['id'] == int(os.environ['HG_NATIVE_ARTIFACT']) and not metadata['expired']
+          assert metadata['size_in_bytes'] == int(os.environ['HG_NATIVE_BYTES'])
+          assert metadata['digest'] == 'sha256:' + os.environ['HG_NATIVE_SHA256']
+          assert metadata['workflow_run']['id'] == int(os.environ['HG_NATIVE_RUN'])
+          assert metadata['workflow_run']['head_sha'] == os.environ['HG_NATIVE_HEAD']
+          assert metadata['name'] == 'huntersgates-test-results-' + os.environ['HG_PACKAGE_SOURCE']
+          try:
+              response = opener.open(urllib.request.Request(endpoint + '/zip', headers=headers), timeout=60)
+          except urllib.error.HTTPError as error:
+              if error.code not in (301, 302, 303, 307, 308): raise
+              location = error.headers['Location']; parsed = urllib.parse.urlsplit(location)
+              assert parsed.scheme == 'https' and parsed.hostname and not parsed.username and not parsed.password
+              # The authenticated API redirect is followed with a fresh request:
+              # the GitHub token is never forwarded to the signed storage URL.
+              response = opener.open(urllib.request.Request(location), timeout=60)
+          archive = out / 'original-system-evidence.zip'
+          digest = hashlib.sha256(); size = 0
+          with response, archive.open('wb') as stream:
+              while chunk := response.read(1024 * 1024):
+                  size += len(chunk); assert size <= int(os.environ['HG_NATIVE_BYTES'])
+                  digest.update(chunk); stream.write(chunk)
+          assert size == int(os.environ['HG_NATIVE_BYTES']) and digest.hexdigest() == os.environ['HG_NATIVE_SHA256']
+          destination = Path('test-results/powers')
+          assert not destination.exists() or not any(destination.iterdir())
+          with zipfile.ZipFile(archive) as source:
+              entries = source.infolist(); assert len(entries) <= 5000
+              assert sum(e.file_size for e in entries) <= 128 * 1024 * 1024
+              names = set()
+              for entry in entries:
+                  name = entry.filename.rstrip('/'); path = PurePosixPath(name)
+                  assert entry.file_size <= 64 * 1024 * 1024
+                  assert name and not path.is_absolute() and '\\' not in name and ':' not in name
+                  assert not any(p in ('', '.', '..') for p in name.split('/'))
+                  kind = stat.S_IFMT(entry.external_attr >> 16)
+                  assert name.casefold() not in names and kind in (0, stat.S_IFREG, stat.S_IFDIR)
+                  names.add(name.casefold())
+              assert source.testzip() is None
+              source.extractall(destination)
+          fingerprints = {str(p.relative_to(destination)): hashlib.sha256(p.read_bytes()).hexdigest()
+                          for p in sorted(destination.rglob('*')) if p.is_file()}
+          receipt = {'scope': 'Packaging diagnosis only; original native evidence reused unchanged; no tests executed here.',
+                     'native_evidence_reused': True, 'new_native_acceptance_credit': False,
+                     'workflow_commit': os.environ['GITHUB_SHA'], 'tested_source': git('rev-parse', 'HEAD'),
+                     'tested_tree': git('rev-parse', 'HEAD^{tree}'), 'source_clean_before_build': True,
+                     'original_artifact': metadata, 'archive_bytes': size, 'archive_sha256': digest.hexdigest(),
+                     'original_file_sha256': fingerprints}
+          (out / 'reused-evidence.json').write_text(json.dumps(receipt, indent=2) + '\n')
+      - name: Fetch the original hash-verified full-pack dependencies
+        id: dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Assemble the actual first-party JAR without running tests
+        id: assemble
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon -PfullPackRuntime=true :assemble 2>&1 | tee "$RUNNER_TEMP/pr339-package-assemble.log"
+      - name: Reproduce the unmodified packaging guard with the original source binding
+        id: package
+        shell: bash
+        run: |
+          set -o pipefail
+          test "$(git rev-parse HEAD)" = "$HG_PACKAGE_SOURCE"
+          test -z "$(git status --porcelain=v1)"
+          python tools/publish_power_release.py package --source-sha "$HG_PACKAGE_SOURCE" 2>&1 | tee "$RUNNER_TEMP/pr339-package-guard.log"
+      - name: Retain bounded failure output and original diagnostic inputs
+        if: always()
+        shell: python
+        env:
+          HG_EVIDENCE_OUTCOME: ${{ steps.original-evidence.outcome }}
+          HG_DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          HG_ASSEMBLE_OUTCOME: ${{ steps.assemble.outcome }}
+          HG_PACKAGE_OUTCOME: ${{ steps.package.outcome }}
+        run: |
+          from pathlib import Path
+          import hashlib, json, os, re, shutil, subprocess, sys
+          out = Path(os.environ['RUNNER_TEMP']) / 'pr339-package-diagnostic'; out.mkdir(parents=True, exist_ok=True)
+          sys.path.insert(0, str(Path('tools').resolve()))
+          try:
+              from compatibility import scrub
+          except ImportError:
+              scrub = None
+          record = {'schema': 1, 'scope': 'Isolated packaging diagnosis, not a native acceptance rerun or release.',
+                    'workflow_commit': os.environ['GITHUB_SHA'], 'expected_source': os.environ['HG_PACKAGE_SOURCE'],
+                    'expected_tree': os.environ['HG_PACKAGE_TREE'], 'new_native_acceptance_credit': False,
+                    'outcomes': {n: os.environ['HG_' + n.upper() + '_OUTCOME'] for n in ('evidence', 'dependencies', 'assemble', 'package')},
+                    'logs': {}, 'files': {}}
+          for phase in ('assemble', 'guard'):
+              source = Path(os.environ['RUNNER_TEMP']) / ('pr339-package-' + phase + '.log')
+              if not source.is_file(): record['logs'][phase] = {'status': 'absent'}; continue
+              size = source.stat().st_size
+              if scrub is None: record['logs'][phase] = {'status': 'scrubber_unavailable', 'original_bytes': size}; continue
+              with source.open('rb') as stream: stream.seek(max(0, size - 262144)); text = stream.read(262144).decode('utf-8', errors='replace')
+              text = re.sub(r'(?i)(authorization\s*[=:]\s*)(?:bearer|basic)\s+\S+', r'\1[REDACTED]', text)
+              text = scrub(text)
+              text = re.sub(r'(?i)((?:--)?(?:access[_-]?token|refresh[_-]?token|github[_-]?token)[\s,=:]+)\S+', r'\1[REDACTED]', text)
+              text = re.sub(r'\b(?:gh[opusr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\b', '[REDACTED]', text)
+              text = re.sub(r'(https?://[^\s?]+)\?[^\s]+', r'\1?[REDACTED]', text)
+              encoded = text.encode('utf-8'); retained = encoded[-262144:]
+              (out / (phase + '.scrubbed.log')).write_bytes(retained)
+              record['logs'][phase] = {'status': 'retained', 'original_bytes': size, 'raw_prefix_omitted_bytes': max(0, size - 262144),
+                                       'scrubbed_prefix_omitted_bytes': max(0, len(encoded) - len(retained)), 'retained_bytes': len(retained)}
+          paths = list(Path('addon/build/libs').glob('huntersgates-0.6.0-alpha.3.jar'))
+          paths += list(Path('addon/build/release').glob('*'))
+          artifact_limit = 128 * 1024 * 1024
+          used = sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
+          record['retention'] = {'artifact_payload_limit_bytes': artifact_limit, 'metadata_reserve_bytes': 65536,
+                                 'original_archive_and_logs_bytes': used, 'omitted_files': 0}
+          for source in paths:
+              if not source.is_file() or source.is_symlink(): continue
+              relative = ('actual-input-jar/' if source.parent.name == 'libs' else 'package-output/') + source.name
+              size = source.stat().st_size
+              if size > artifact_limit - used - 65536:
+                  record['files'][relative] = {'original_path': str(source), 'bytes': size, 'status': 'omitted',
+                                               'reason': 'artifact_payload_limit', 'sha256': None}
+                  record['retention']['omitted_files'] += 1
+                  continue
+              target = out / relative; target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(source, target)
+              with target.open('rb') as stream: digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+              used += target.stat().st_size
+              record['files'][relative] = {'original_path': str(source), 'bytes': target.stat().st_size, 'sha256': digest, 'status': 'retained'}
+          record['retention']['retained_payload_bytes_before_final_metadata'] = used
+          receipt = out / 'reused-evidence.json'
+          if receipt.is_file():
+              before = json.loads(receipt.read_text())['original_file_sha256']; destination = Path('test-results/powers')
+              after = {str(p.relative_to(destination)): hashlib.sha256(p.read_bytes()).hexdigest()
+                       for p in sorted(destination.rglob('*')) if p.is_file()}
+              record['reused_evidence_bytes_unchanged'] = before == after
+          head = subprocess.run(['git', 'rev-parse', 'HEAD'], text=True, capture_output=True)
+          tree = subprocess.run(['git', 'rev-parse', 'HEAD^{tree}'], text=True, capture_output=True)
+          status = subprocess.run(['git', 'status', '--porcelain=v1'], text=True, capture_output=True)
+          record.update(actual_source=head.stdout.strip(), actual_tree=tree.stdout.strip(), source_clean_after=status.returncode == 0 and not status.stdout.strip())
+          (out / 'diagnostic.json').write_text(json.dumps(record, indent=2) + '\n')
+          if receipt.is_file():
+              assert record['reused_evidence_bytes_unchanged'] and record['source_clean_after']
+              assert record['actual_source'] == os.environ['HG_PACKAGE_SOURCE'] and record['actual_tree'] == os.environ['HG_PACKAGE_TREE']
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: pr339-package-bddcce3-diagnostic-${{ github.run_id }}
+          path: ${{ runner.temp }}/pr339-package-diagnostic/
+          if-no-files-found: error
+          retention-days: 7

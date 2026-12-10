@@ -165,7 +165,10 @@ public final class CityFreightService {
         if(!server.isSameThread()||state.reconstructionCommit||state.parcels.size()>=512)return;
         var level=server.overworld();var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return;
-        for(var to:plan.repairSuppliers())if(dispatchMunicipalSupply(server,state,cycle,plan,to))return;
+        var suppliers=plan.repairSuppliers();
+        int next=MunicipalFreightDispatchOrder.next(state.municipalFreightCursor,suppliers.size(),
+                index->dispatchMunicipalSupply(server,state,cycle,plan,suppliers.get(index)));
+        if(state.municipalFreightCursor!=next){state.municipalFreightCursor=next;state.changed();}
     }
     private static boolean dispatchMunicipalSupply(MinecraftServer server,CityLifeState state,long cycle,
                                                     InfrastructurePlan plan,InfrastructurePlan.Facility to){
@@ -209,7 +212,10 @@ public final class CityFreightService {
                     var held=barrel.getItem(slot);
                     if(!MunicipalRepairSupply.matches(held,type)||held.getCount()>held.getMaxStackSize())continue;
                     int count=MunicipalRegionalStoneSupply.constructionOffer(level,state,from,to,held,
-                            Math.min(request.count(),held.getCount()));if(count<1)continue;
+                            Math.min(request.count(),held.getCount()));
+                    count=MunicipalTimberSupply.constructionOffer(level,state,from,to,held,count);
+                    count=MunicipalRegionalCaneSupply.constructionOffer(level,state,from,to,held,count);
+                    count=MunicipalRegionalStoneSupply.constructionOreOffer(level,state,from,to,held,count);if(count<1)continue;
                     var item=new ItemStack(type,count);
                     if(MunicipalSupplyIntake.donationPlan(level,state,to.id(),item)!=null
                             &&bookPublicSupply(server,state,cycle,from,to,barrel,slot,item,false))return true;

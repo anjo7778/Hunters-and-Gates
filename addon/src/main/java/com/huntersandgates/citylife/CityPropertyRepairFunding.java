@@ -41,6 +41,7 @@ final class CityPropertyRepairFunding {
             if(job.funding!=null||property.country!=job.roadTarget.country()||property.city!=job.roadTarget.city()
                     ||property.locked||!property.owner.equals(owner))return false;
         }else if(!property.owner.equals(owner)||property.version!=job.funding.propertyVersion())return false;
+        if(job.upgradePolicy!=null&&!CityBuildingUpgrade.authorized(state,job))return false;
         if(owner.kind()==OwnerKind.PUBLIC)return owner.equals(Owner.publicOwner(property.country))&&state.publicFunds.containsKey(property.country);
         if(owner.kind()!=OwnerKind.CIVILIAN)return false;
         var person=state.civilian(owner.id());
@@ -67,7 +68,8 @@ final class CityPropertyRepairFunding {
         long due=invoice(item),material=materialPrice(item);
         return due>0&&authorized(state,job)&&seller(state,job,company)
                 &&company.cash<=CityLifeState.MAX_MONEY-due&&company.totalSales<=Long.MAX_VALUE-material
-                &&(job.repairEscrow==due&&job.repairCargo!=null||job.repairEscrow==0&&balance(state,job)>=due);
+                &&(job.repairEscrow==due&&job.repairCargo!=null||job.repairEscrow==0
+                        &&balance(state,job)>=due+(job.upgradePolicy==null?0:CityBuildingUpgrade.TREASURY_RESERVE));
     }
     /** Called immediately before the guarded native write, after attendance
      * and material identity have been checked. The original real cargo is

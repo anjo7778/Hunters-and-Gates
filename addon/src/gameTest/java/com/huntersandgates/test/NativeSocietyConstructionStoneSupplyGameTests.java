@@ -103,6 +103,161 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         h.succeed();
     }
 
+    /** Explicit native forestry admission, not proof of natural tree growth
+     * or a completed regional freight journey. Existing owner and stock
+     * checks must still reject blocked and foreign construction. */
+    @GameTest(template="empty",batch="huntersgates_construction_timber_controls",timeoutTicks=300)
+    public static void constructionTimberRetainsHardwareReserveAndRejectsStaleDemand(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,true)){
+            var stock=f.donorStock;var root=MunicipalTimberYard.root(f.donor);
+            stock.setItem(0,new ItemStack(Items.IRON_AXE));
+            stock.setItem(1,new ItemStack(Items.OAK_LOG,4));
+            stock.setItem(2,new ItemStack(Items.OAK_SAPLING));
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+            var demand=method("MunicipalTimberSupply","constructionDemand",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.class,InfrastructurePlan.Facility.class);
+            var task=method("MunicipalTimberSupply","constructionTask",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,BarrelBlockEntity.class,demandType());
+            var offer=method("MunicipalTimberSupply","constructionOffer",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,InfrastructurePlan.Facility.class,ItemStack.class,int.class);
+            var original=demand.invoke(null,f.level,f.state,f.plan,f.donor);
+            h.assertTrue(original!=null&&task.invoke(null,f.level,f.state,f.donor,stock,original)!=null
+                            &&f.state.repairs().isEmpty(),
+                    "A genuine funded current wood recipe admits the original regional forestry plot");
+            long money=f.state.totalGold(),escrow=f.project(0).escrow();
+            int cursor=f.project(0).cursor();
+            h.assertTrue((Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(1),4)==0,
+                    "Construction cannot freight the original four-log hardware reserve");
+            stock.setItem(1,new ItemStack(Items.OAK_LOG,20));
+            h.assertTrue(task.invoke(null,f.level,f.state,f.donor,stock,original)==null
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(1),16)==16
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(1,FacilityKind.WORKSHOP),stock.getItem(1),16)==0,
+                    "Existing real surplus stops harvest and cannot inherit a foreign workshop's freight authority");
+            // Declared depletion models an already consumed reserve surplus,
+            // not a physical shipment; it cannot grant a parcel or money.
+            stock.setItem(1,new ItemStack(Items.OAK_LOG,4));
+            h.assertTrue(task.invoke(null,f.level,f.state,f.donor,stock,original)!=null,
+                    "A continuing real shortage can request another native harvest after surplus depletion");
+            var next=DevelopmentBlueprint.steps(f.site(0,FacilityKind.SHOP)).get(cursor).position();
+            f.level.setBlock(next,Blocks.DIAMOND_BLOCK.defaultBlockState(),18);
+            h.assertTrue(demand.invoke(null,f.level,f.state,f.plan,f.donor)==null
+                            &&f.level.getBlockState(root).is(Blocks.OAK_LOG)&&count(stock,Items.OAK_LOG)==4
+                            &&stock.getItem(0).getDamageValue()==0&&f.project(0).cursor()==cursor
+                            &&f.project(0).escrow()==escrow&&f.state.totalGold()==money&&f.state.parcels().isEmpty(),
+                    "Foreign obstruction invalidates the current forestry demand without harvest, money or material grants");
+            f.level.setBlock(next,Blocks.AIR.defaultBlockState(),18);
+        }
+        h.succeed();
+    }
+
+    /** Explicit grown-stalk fixture. Native harvesting and seed custody
+     * are exercised without claiming naturally elapsed growth or delivery. */
+    @GameTest(template="empty",batch="huntersgates_construction_cane_controls",timeoutTicks=300)
+    public static void constructionCaneHarvestUsesRealStockAndRetainsSeedReserve(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,InfrastructurePlan.REGIONAL_CANE_TEMPLATE_POLICY,Items.LECTERN)){
+            var stock=f.donorStock;
+            f.stock(0).setItem(1,new ItemStack(Items.OAK_PLANKS,32));
+            f.stock(0).setItem(2,new ItemStack(Items.LEATHER,3));
+            var roots=MunicipalRegionalCaneYard.roots(f.donor);var root=roots.getFirst();var top=root.above();
+            stock.setItem(0,new ItemStack(Items.SUGAR_CANE,10));
+            f.level.setBlock(top,Blocks.SUGAR_CANE.defaultBlockState(),18);
+            var demand=method("MunicipalRegionalCaneSupply","constructionDemand",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.class,InfrastructurePlan.Facility.class);
+            var task=method("MunicipalRegionalCaneSupply","constructionTask",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,BarrelBlockEntity.class,demandType());
+            var taskType=Class.forName("com.huntersandgates.citylife.MunicipalRegionalCaneSupply$Task");
+            var work=method("MunicipalRegionalCaneSupply","constructionWork",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,Civilian.class,Villager.class,BarrelBlockEntity.class,demandType(),taskType);
+            var offer=method("MunicipalRegionalCaneSupply","constructionOffer",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,InfrastructurePlan.Facility.class,ItemStack.class,int.class);
+            var original=demand.invoke(null,f.level,f.state,f.plan,f.donor);
+            var planned=task.invoke(null,f.level,f.state,f.donor,stock,original);
+            h.assertTrue(original!=null&&planned!=null&&f.state.repairs().isEmpty(),
+                    "The funded native lectern recipe admits the original regional cane farm");
+            long money=f.state.totalGold(),escrow=f.project(0).escrow();int cursor=f.project(0).cursor();
+            h.assertTrue((Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(0),16)==0,
+                    "Construction cannot export the nine hardware inputs and one seed");
+            var stance=root.north(2);
+            f.level.setBlock(stance.below(),Blocks.SMOOTH_STONE.defaultBlockState(),18);
+            f.level.setBlock(stance,Blocks.AIR.defaultBlockState(),18);
+            f.level.setBlock(stance.above(),Blocks.AIR.defaultBlockState(),18);
+            f.publishBody(stance);
+            h.assertTrue((Boolean)work.invoke(null,f.level,f.state,f.donor,f.clerk,f.body,stock,original,planned)
+                            &&f.level.getBlockState(top).isAir()&&f.level.getBlockState(root).is(Blocks.SUGAR_CANE)
+                            &&count(stock,Items.SUGAR_CANE)==11,
+                    "The existing attending clerk removes exactly one actual upper stalk and retains its native base");
+            h.assertTrue(task.invoke(null,f.level,f.state,f.donor,stock,original)==null
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(0),16)==1
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(1,FacilityKind.WORKSHOP),stock.getItem(0),16)==0,
+                    "Living bases without upper growth produce nothing; only actual surplus can be offered to the original workshop");
+            // Explicit fixture damage removes the surviving stems; the
+            // original paid worker must use an actual held seed to replant.
+            for(var p:roots)f.level.setBlock(p,Blocks.AIR.defaultBlockState(),18);
+            var seed=task.invoke(null,f.level,f.state,f.donor,stock,original);
+            h.assertTrue(seed!=null&&(Boolean)work.invoke(null,f.level,f.state,f.donor,f.clerk,f.body,stock,original,seed)
+                            &&f.level.getBlockState(root).is(Blocks.SUGAR_CANE)
+                            &&count(stock,Items.SUGAR_CANE)==10&&task.invoke(null,f.level,f.state,f.donor,stock,original)==null,
+                    "Replanting consumes one held item and does not create mature growth");
+            f.level.setBlock(top,Blocks.SUGAR_CANE.defaultBlockState(),18);
+            var stale=task.invoke(null,f.level,f.state,f.donor,stock,original);
+            var next=DevelopmentBlueprint.steps(f.site(0,FacilityKind.SHOP)).get(cursor).position();
+            f.level.setBlock(next,Blocks.DIAMOND_BLOCK.defaultBlockState(),18);
+            h.assertTrue(stale!=null&&demand.invoke(null,f.level,f.state,f.plan,f.donor)==null
+                            &&!(Boolean)work.invoke(null,f.level,f.state,f.donor,f.clerk,f.body,stock,original,stale)
+                            &&f.level.getBlockState(top).is(Blocks.SUGAR_CANE)&&count(stock,Items.SUGAR_CANE)==10
+                            &&f.project(0).cursor()==cursor&&f.project(0).escrow()==escrow
+                            &&f.state.totalGold()==money&&f.state.parcels().isEmpty(),
+                    "Obstructed original construction invalidates stale harvesting without minting stock, money or freight");
+            f.level.setBlock(next,Blocks.AIR.defaultBlockState(),18);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_construction_ore_controls",timeoutTicks=300)
+    public static void constructionOreKeepsFiniteCellsToolsAndHardwareReserves(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,InfrastructurePlan.REGIONAL_ORE_TEMPLATE_POLICY,Items.IRON_BARS)){
+            var stock=f.donorStock;
+            f.stock(0).setItem(1,new ItemStack(Items.IRON_INGOT,5));
+            var rawCells=MunicipalRegionalOreYard.cells(f.donor,MunicipalRegionalOreYard.Resource.IRON);
+            var coalCells=MunicipalRegionalOreYard.cells(f.donor,MunicipalRegionalOreYard.Resource.COAL);
+            var planner=method("MunicipalRegionalStoneSupply","constructionOreTask",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.class,InfrastructurePlan.Facility.class,List.class);
+            var offer=method("MunicipalRegionalStoneSupply","constructionOreOffer",ServerLevel.class,CityLifeState.class,
+                    InfrastructurePlan.Facility.class,InfrastructurePlan.Facility.class,ItemStack.class,int.class);
+            var pickaxe=new ItemStack(Items.IRON_PICKAXE);
+            pickaxe.setDamageValue(pickaxe.getMaxDamage()-8);stock.setItem(0,pickaxe);
+            stock.setItem(1,new ItemStack(Items.RAW_IRON,3));stock.setItem(2,new ItemStack(Items.COAL));
+            h.assertTrue(planner.invoke(null,f.level,f.state,f.plan,f.donor,snapshot(stock))==null,
+                    "Eight remaining tool uses are held for original stone and furnace recovery");
+            pickaxe.setDamageValue(pickaxe.getMaxDamage()-9);stock.setItem(0,pickaxe);
+            var work=planner.invoke(null,f.level,f.state,f.plan,f.donor,snapshot(stock));
+            h.assertTrue(work!=null&&rawCells.stream().allMatch(p->f.level.getBlockState(p).is(Blocks.IRON_ORE))
+                            &&coalCells.stream().allMatch(p->f.level.getBlockState(p).is(Blocks.COAL_ORE)),
+                    "The actual one-ingot shortage admits finite regional iron with one surplus tool use");
+            var taskType=work.getClass();
+            var position=taskType.getDeclaredMethod("position");position.setAccessible(true);
+            var material=taskType.getDeclaredMethod("material");material.setAccessible(true);
+            h.assertTrue(rawCells.contains((BlockPos)position.invoke(work))&&material.invoke(work)==Items.RAW_IRON,
+                    "A local workshop with real held fuel requests iron rather than unnecessary coal");
+            h.assertTrue((Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(1),16)==0
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(2),16)==0,
+                    "The original raw iron and coal recovery reserves cannot be exported");
+            stock.setItem(1,new ItemStack(Items.RAW_IRON,4));
+            h.assertTrue(planner.invoke(null,f.level,f.state,f.plan,f.donor,snapshot(stock))==null
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(0,FacilityKind.WORKSHOP),stock.getItem(1),16)==1
+                            &&(Integer)offer.invoke(null,f.level,f.state,f.donor,f.site(1,FacilityKind.WORKSHOP),stock.getItem(1),16)==0,
+                    "Actual surplus satisfies the current shortage without borrowing another city's freight authority");
+            stock.setItem(1,new ItemStack(Items.RAW_IRON,3));
+            long money=f.state.totalGold(),escrow=f.project(0).escrow();int cursor=f.project(0).cursor();
+            for(var cell:rawCells)f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            h.assertTrue(planner.invoke(null,f.level,f.state,f.plan,f.donor,snapshot(stock))==null
+                            &&count(stock,Items.RAW_IRON)==3&&f.state.parcels().isEmpty()
+                            &&f.project(0).cursor()==cursor&&f.project(0).escrow()==escrow&&f.state.totalGold()==money,
+                    "Exhaustion holds demand without regenerating any cell, granting cargo or claiming paid construction");
+        }
+        h.succeed();
+    }
+
     private static final class Extraction implements AutoCloseable {
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;
@@ -181,7 +336,12 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         final CityLifeState state;final InfrastructurePlan plan;final InfrastructurePlan.Facility donor;
         final BarrelBlockEntity donorStock;final Civilian clerk;final boolean mobGriefing;
         Villager body;boolean closed;
-        Fixture(GameTestHelper h)throws Exception{
+        Fixture(GameTestHelper h)throws Exception{this(h,false);}
+        Fixture(GameTestHelper h,boolean forestry)throws Exception{
+            this(h,forestry?InfrastructurePlan.REGIONAL_FORESTRY_TEMPLATE_POLICY:InfrastructurePlan.REGIONAL_EXTRACTION_TEMPLATE_POLICY,
+                    forestry?Items.BARREL:Items.SMOOTH_STONE_SLAB);
+        }
+        Fixture(GameTestHelper h,String donorPolicy,Item currentMaterial)throws Exception{
             this.h=h;original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             mobGriefing=level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
             try{
@@ -198,7 +358,7 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                     facilities.add(facility(city,FacilityKind.APARTMENT,dx+208,z,InfrastructurePlan.TEMPLATE_POLICY));
                     facilities.add(facility(city,FacilityKind.HOUSE,dx+64,z+48,policy));
                 }
-                donor=facility(2,FacilityKind.GOVERNMENT,x,z+192,InfrastructurePlan.REGIONAL_EXTRACTION_TEMPLATE_POLICY);facilities.add(donor);
+                donor=facility(2,FacilityKind.GOVERNMENT,x,z+192,donorPolicy);facilities.add(donor);
                 var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
                 plan=((InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),facilities,List.of(),List.of())).withConstructionWorkshops();
                 var saved=InfrastructureSavedData.create(plan);original.active.put(level,saved);h.assertTrue(state.bind(plan.fingerprint()),"Original Society state binds the explicit finite native plan");
@@ -219,7 +379,7 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                     h.assertTrue(paid==16,"Real purchases create the existing city's funded current demand");
                 }
                 CityDevelopment.advance(level,state,3);
-                for(int city=0;city<2;city++){declareBefore(city,Items.SMOOTH_STONE_SLAB);stock(city).setItem(0,new ItemStack(Items.COAL));}
+                for(int city=0;city<2;city++){declareBefore(city,currentMaterial);stock(city).setItem(0,new ItemStack(Items.COAL));}
                 donorStock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(donor));
                 h.assertTrue(donorStock!=null&&donorStock.isEmpty()&&MunicipalRegionalStoneYard.cells(donor).size()==16,
                         "The original regional donor owns an initially empty native locker and only its sixteen existing source cells");

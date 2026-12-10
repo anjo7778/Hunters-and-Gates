@@ -40,6 +40,7 @@ final class MunicipalRegionalStoneSupply {
     /** An exact current project, never a synthetic repair or supply order. */
     record ConstructionDemand(DevelopmentProject project,String supplier,long openedCycle,int cursor,int repairIndex,
                               String product,int count) implements Demand{}
+    record ConstructionOreTask(ConstructionDemand demand,Item material,BlockPos position){}
     private record Attendance(CityLifeState state,Demand demand,Item product,String donor,UUID worker,BlockPos cell,
                               int slot,BlockState block,ItemStack tool,MunicipalOrePolicy.Work progress){}
     private record Extraction(BlockPos cell,int slot,Block block,Item drop){}
@@ -65,7 +66,7 @@ final class MunicipalRegionalStoneSupply {
     }
     /** Existing recovery and its incoming material keep priority even when
      * a completed recipe or a particular employee is not available yet. */
-    private static InfrastructurePlan.Facility constructionSource(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
+    static InfrastructurePlan.Facility constructionSource(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
         if(state==null||state.reconstructionCommit||!level.getServer().isSameThread()
                 ||level!=level.getServer().overworld()||!MunicipalPowerService.bound(state,plan))return null;
         var source=plan.repairSupplier().orElse(null);
@@ -81,12 +82,19 @@ final class MunicipalRegionalStoneSupply {
      * items and another city's source never activate this finite reserve. */
     static ConstructionDemand constructionDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
                                                   InfrastructurePlan.Facility donor){
+        if(donor==null||!donor.regionalExtraction())return null;
+        return constructionProjectDemand(level,state,plan,donor,"minecraft:cobblestone");
+    }
+    /** Shared exact funded-project demand; callers retain their individual
+     * original resource policy and native stock custody. */
+    static ConstructionDemand constructionProjectDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
+                                                         InfrastructurePlan.Facility donor,String material){
         var source=constructionSource(level,state,plan);
-        if(source==null||donor==null||!donor.regionalExtraction()
-                ||!plan.regionalRecoveryDonors().contains(donor)||!plan.municipalFreightOrigin(donor,source))return null;
+        if(source==null||donor==null||!plan.regionalRecoveryDonors().contains(donor)
+                ||!plan.municipalFreightOrigin(donor,source))return null;
         var barrel=MunicipalRepairSupply.storage(level,state,source);if(barrel==null)return null;
         int requested=CityConstructionSupply.requests(level,state,source).stream()
-                .filter(r->r.item().equals("minecraft:cobblestone")).mapToInt(CityConstructionSupply.Request::count).max().orElse(0);
+                .filter(r->r.item().equals(material)).mapToInt(CityConstructionSupply.Request::count).max().orElse(0);
         if(requested<1)return null;
         var stock=MunicipalRawSupply.snapshot(barrel);
         for(var project:state.developments()){
@@ -97,7 +105,7 @@ final class MunicipalRegionalStoneSupply {
                     ||!java.util.Objects.equals(project.reservationFingerprint,
                         plan.growthReservation(target.id()).map(InfrastructurePlan.GrowthReservation::fingerprint).orElse(null)))continue;
             String product=MunicipalRepairProduction.developmentProduct(level,state,project);if(product==null)continue;
-            int missing=MunicipalConstructionRecipes.ingredientNeeds(level,product,stock).getOrDefault("minecraft:cobblestone",0);
+            int missing=MunicipalConstructionRecipes.ingredientNeeds(level,product,stock).getOrDefault(material,0);
             if(missing>0)return new ConstructionDemand(project,source.id(),project.openedCycle,project.cursor,
                     project.repairIndex,product,Math.min(requested,missing));
         }
@@ -151,6 +159,68 @@ final class MunicipalRegionalStoneSupply {
             }
         }
         return null;
+    }
+    /** Keep an original finite hardware reserve and never export iron or
+     * coal owned by another cohort. No mining is authorized by this quote. */
+    static int constructionOreOffer(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,
+                                    InfrastructurePlan.Facility destination,ItemStack held,int wanted){
+        if(!donor.regionalOre()||!held.is(Items.RAW_IRON)&&!held.is(Items.COAL))return wanted;
+        var plan=InfrastructureServer.planFor(level).orElse(null);var source=constructionSource(level,state,plan);
+        if(source==null||!source.equals(destination)||!plan.regionalRecoveryDonors().contains(donor)
+                ||!plan.municipalFreightOrigin(donor,source)||!MunicipalRepairSupply.matches(held,held.getItem()))return 0;
+        var stock=MunicipalStorageRecovery.donorStock(level,state,donor);if(stock==null)return 0;
+        return MunicipalConstructionOrePolicy.offer(held.is(Items.COAL),
+                MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),held.getItem()),held.getCount(),wanted);
+    }
+
+    static ConstructionOreTask constructionOreTask(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
+                                                      InfrastructurePlan.Facility donor,List<ItemStack> stock){
+        if(donor==null||!donor.regionalOre())return null;
+        // Fuel can unlock both native smelting and other current recipes.
+        for(var material:List.of(Items.COAL,Items.RAW_IRON)){
+            var demand=constructionProjectDemand(level,state,plan,donor,
+                    material==Items.COAL?"minecraft:coal":"minecraft:raw_iron");
+            var extraction=constructionOreExtraction(level,donor,stock,demand,material);
+            if(extraction!=null)return new ConstructionOreTask(demand,material,extraction.cell());
+        }
+        return null;
+    }
+    private static Extraction constructionOreExtraction(ServerLevel level,InfrastructurePlan.Facility donor,
+            List<ItemStack> stock,ConstructionDemand demand,Item material){
+        if(demand==null||!level.getServer().isSameThread()||!donor.regionalOre()||stock.size()!=27
+                ||MunicipalRegionalProduction.workpoint(level,donor,Items.FURNACE)==null
+                ||material!=Items.COAL&&material!=Items.RAW_IRON)return null;
+        boolean coal=material==Items.COAL;
+        int held=MunicipalRawSupply.count(stock,material);
+        if(!MunicipalConstructionOrePolicy.needsExtraction(coal,held,demand.count()))return null;
+        var resource=coal?MunicipalRegionalOreYard.Resource.COAL:MunicipalRegionalOreYard.Resource.IRON;
+        // Require one additional use above the original stone, iron and coal
+        // reserves. An ordinary held ingot or furnace is not assumed here;
+        // the conservative guard can hold work rather than consume the tool.
+        int reservedUses=MunicipalConstructionOrePolicy.toolReserve(
+                MunicipalRawSupply.count(stock,Items.COBBLESTONE),
+                MunicipalRawSupply.count(stock,Items.RAW_IRON),
+                MunicipalRawSupply.count(stock,Items.COAL));
+        // Existing native cells and the actual tool are authoritative. Never
+        // restore ore, force chunks or create stock to satisfy the quote.
+        for(int slot=0;slot<stock.size();slot++){
+            var tool=stock.get(slot);
+            if(!MunicipalRawSupply.ordinaryPickaxe(tool)
+                    ||tool.getMaxDamage()-tool.getDamageValue()<=reservedUses)continue;
+            for(var cell:MunicipalRegionalOreYard.cells(donor,resource)){
+                if(!safe(level,donor,cell,resource.block)||!tool.isCorrectToolForDrops(level.getBlockState(cell)))continue;
+                var after=new ArrayList<>(stock);after.set(slot,worn(tool,1));
+                if(MunicipalRawSupply.insert(after,new ItemStack(material)))
+                    return new Extraction(cell,slot,resource.block,material);
+            }
+        }
+        return null;
+    }
+    static boolean workConstructionOre(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f,
+            Civilian person,Villager body,BarrelBlockEntity barrel,List<ItemStack> before,ConstructionOreTask task){
+        if(task==null)return false;
+        return perform(level,state,task.demand(),f,person,body,barrel,before,task.position(),task.material(),
+                constructionOreExtraction(level,f,before,task.demand(),task.material()));
     }
     /** Detached proof that the current entire furnace shortage can be met
      * with real remaining safe stone cells, tool durability and stock space.
@@ -250,8 +320,13 @@ final class MunicipalRegionalStoneSupply {
     }
     private static boolean current(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility donor,
                                    Demand demand,Item product){
-        if(demand instanceof ConstructionDemand construction)
-            return construction.equals(constructionDemand(level,state,plan,donor));
+        if(demand instanceof ConstructionDemand construction){
+            if(product==Items.COBBLESTONE)return construction.equals(constructionDemand(level,state,plan,donor));
+            if(donor.regionalOre()&&(product==Items.COAL||product==Items.RAW_IRON))
+                return construction.equals(constructionProjectDemand(level,state,plan,donor,
+                        product==Items.COAL?"minecraft:coal":"minecraft:raw_iron"));
+            return false;
+        }
         if(demand instanceof RepairDemand repair){
             var job=MunicipalRegionalProduction.currentDemand(level,state,plan,product);
             return job!=null&&repair.job().equals(job.id)&&repair.cursor()==job.cursor;

@@ -183,6 +183,7 @@ public final class MunicipalRegionalProduction {
         if(required.isEmpty()){
             MunicipalTimberSupply.stopRegional(level);advanceConstruction(level,state,plan);return;
         }
+        MunicipalTimberSupply.stopConstruction(level);
         for(var type:required)for(var f:plan.regionalRecoveryDonors()){
             var barrel=MunicipalStorageRecovery.donorStock(level,state,f);
             var point=workpoint(level,f,type);
@@ -247,25 +248,47 @@ public final class MunicipalRegionalProduction {
         MunicipalRegionalStoneSupply.stopped(level);
         MunicipalTimberSupply.stopRegional(level);
     }
-    /** The existing local clerk and finite stone owner are reused only
-     * after original hardware recovery yields. No new labor or stock owner. */
+    /** One original paid employee may serve the exact current funded
+     * construction shortage after hardware recovery yields. Stone retains
+     * its former priority; renewable oak and cane use the native work owners. */
     private static void advanceConstruction(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
         if(plan!=null)for(var f:plan.regionalRecoveryDonors()){
-            var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
-            if(demand==null)continue;
             var barrel=MunicipalStorageRecovery.donorStock(level,state,f);if(barrel==null)continue;
             var before=MunicipalRawSupply.snapshot(barrel);
-            var point=MunicipalRegionalStoneSupply.constructionTask(level,f,before,demand);if(point==null)continue;
+            var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
+            var point=MunicipalRegionalStoneSupply.constructionTask(level,f,before,demand);
+            var timberDemand=point==null?MunicipalTimberSupply.constructionDemand(level,state,plan,f):null;
+            var timber=point==null?MunicipalTimberSupply.constructionTask(level,state,f,barrel,timberDemand):null;
+            var caneDemand=point==null&&timber==null?MunicipalRegionalCaneSupply.constructionDemand(level,state,plan,f):null;
+            var cane=point==null&&timber==null?MunicipalRegionalCaneSupply.constructionTask(level,state,f,barrel,caneDemand):null;
+            var ore=point==null&&timber==null&&cane==null
+                    ?MunicipalRegionalStoneSupply.constructionOreTask(level,state,plan,f,before):null;
+            var target=point!=null?point:timber!=null?timber.position():cane!=null?cane.position():ore!=null?ore.position():null;
+            if(target==null)continue;
             var company=state.business(f.id());if(company==null)continue;
             for(var id:company.employees){
                 var person=state.civilian(id);if(!f.equals(donor(level,state,plan,person)))continue;
                 var body=CityLifeService.transitBody(level,id);
-                if(!CityRepairCrew.present(level,body,f,point)||body.isOnFire()||body.isInWater())continue;
-                MunicipalRegionalStoneSupply.workConstruction(level,state,demand,f,person,body,barrel,before,point);
+                if(!CityRepairCrew.present(level,body,f,target)||body.isOnFire()||body.isInWater())continue;
+                if(point!=null){
+                    MunicipalTimberSupply.stopConstruction(level);
+                    MunicipalRegionalStoneSupply.workConstruction(level,state,demand,f,person,body,barrel,before,point);
+                }else if(timber!=null){
+                    MunicipalRegionalStoneSupply.stopped(level);
+                    MunicipalTimberSupply.constructionWork(level,state,f,person,barrel,timberDemand);
+                }else if(cane!=null){
+                    MunicipalRegionalStoneSupply.stopped(level);
+                    MunicipalTimberSupply.stopConstruction(level);
+                    MunicipalRegionalCaneSupply.constructionWork(level,state,f,person,body,barrel,caneDemand,cane);
+                }else{
+                    MunicipalTimberSupply.stopConstruction(level);
+                    MunicipalRegionalStoneSupply.workConstructionOre(level,state,f,person,body,barrel,before,ore);
+                }
                 return;
             }
         }
         MunicipalRegionalStoneSupply.stopped(level);
+        MunicipalTimberSupply.stopConstruction(level);
     }
     /** Existing native worksite navigation, no teleport or forced loading. */
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian person,Villager body){
@@ -282,7 +305,15 @@ public final class MunicipalRegionalProduction {
         if(required.isEmpty()){
             var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
             var point=MunicipalRegionalStoneSupply.constructionTask(level,f,before,demand);
-            return point!=null&&CityRepairCrew.navigate(level,person,body,f,point);
+            if(point!=null)return CityRepairCrew.navigate(level,person,body,f,point);
+            var timberDemand=MunicipalTimberSupply.constructionDemand(level,state,plan,f);
+            var timber=MunicipalTimberSupply.constructionTask(level,state,f,barrel,timberDemand);
+            if(timber!=null)return CityRepairCrew.navigate(level,person,body,f,timber.position());
+            var caneDemand=MunicipalRegionalCaneSupply.constructionDemand(level,state,plan,f);
+            var cane=MunicipalRegionalCaneSupply.constructionTask(level,state,f,barrel,caneDemand);
+            if(cane!=null)return CityRepairCrew.navigate(level,person,body,f,cane.position());
+            var ore=MunicipalRegionalStoneSupply.constructionOreTask(level,state,plan,f,before);
+            return ore!=null&&CityRepairCrew.navigate(level,person,body,f,ore.position());
         }
         for(var type:required){
             var point=workpoint(level,f,type);

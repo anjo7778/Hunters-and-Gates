@@ -55,6 +55,12 @@ GROWTH_NATIVE = (
     "nativehunterroadtransferkeepsitsoriginalprofilejourneybodyandcarrieditems",
     "fundedconstructionminesoriginalstonewithnativeattendanceandcustody",
     "constructionstonepreservesrecoveryreserveandrejectschangedorforeigndemand",
+    "constructiontimberretainshardwarereserveandrejectsstaledemand",
+    "constructioncaneharvestusesrealstockandretainsseedreserve",
+    "constructionorekeepsfinitecellstoolsandhardwarereserves",
+    "simultaneousdistrictdamageretainsbothoriginalcustodiesandpaysonlyactualrepair",
+    "paidshoplightingusesoriginalworkermaterialandunchangeddeed",
+    "paidshopstorageremainsemptyandpreservesinstallationreceipt",
 )
 GROWTH_JOURNEY = (
     "originalengineerautomaticallyreservesbuildsandopensanadditionalshopfromnewsales",
@@ -68,6 +74,28 @@ NATIVE_GROUPS = {
     "growth_journey": GROWTH_JOURNEY,
 }
 JVM_REQUIRED = {
+    "CityBuildingUpgradeStateTest": (
+        "plannedLightingKeepsRetailOpenAndSettlesExistingInvoiceOnlyOnce",
+        "paidUpgradeReceiptsSurviveJobCleanupWithoutInventingExternalCredit",
+        "changedDeedAndMalformedOrDuplicateUpgradeNeverAuthorizeNewSpend",
+    ),
+    "MunicipalConstructionOrePolicyTest": (
+        "constructionOreCannotExportHardwareInputs",
+        "remainingToolUsesProtectExistingRecoveryWithoutGrantingOre",
+    ),
+    "MunicipalConstructionCanePolicyTest": (
+        "repeatedShortagesRetainNineHardwareInputsAndOneSeed",
+        "actualSlotStockAndDemandBoundEveryCaneOffer",
+    ),
+    "MunicipalConstructionTimberPolicyTest": (
+        "ongoingDemandCanHarvestAgainAfterEachActualShipment",
+        "demandAndRealStockBoundEveryOffer",
+    ),
+    "MunicipalFreightDispatchOrderTest": (
+        "continuouslyEligibleDestinationsRotateAcrossSaveReload",
+        "blockedDestinationsAreSkippedAndOnlyOneBookingCanSucceed",
+        "absentCursorPreservesLegacySaveAndInvalidValuesAreRejected",
+    ),
     "CityDevelopmentSitesStateTest": (
         "independentCitiesRetainBothEscrowsWorkersAndOriginalResidentsAcrossReload",
         "oneHeldOriginDoesNotPreventAnotherCitySettlingAndOccupyingItsOwnDeed",

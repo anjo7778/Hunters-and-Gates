@@ -2,7 +2,7 @@ name: Autonomous development completion focused checks
 
 on:
   push:
-    branches: [feature/autonomous-development-completion-20261208]
+    branches: [feature/autonomous-development-completion-20261208, fix/reconstruction-freight-fairness-20261209]
   workflow_dispatch:
 
 permissions:

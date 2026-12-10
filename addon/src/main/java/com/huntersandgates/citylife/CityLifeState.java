@@ -320,6 +320,8 @@ public final class CityLifeState {
         boolean bucketReturn;
         RepairFunding funding;
         RoadRepairTarget roadTarget;
+        // Optional versioned improvement, not an original damaged cell.
+        String upgradePolicy;
         long repairEscrow;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work){
@@ -338,6 +340,7 @@ public final class CityLifeState {
         public boolean bucketReturn(){return bucketReturn;}
         public RepairFunding funding(){return funding;}
         public RoadRepairTarget roadTarget(){return roadTarget;}
+        public String upgradePolicy(){return upgradePolicy;}
         public long repairEscrow(){return repairEscrow;}
         public RepairWork work(){return work;}
         public int supportIndex(){return supportIndex;}
@@ -526,6 +529,8 @@ public final class CityLifeState {
     final Map<UUID, TrainingReport> reports = new LinkedHashMap<>();
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
+    // Paid native installation history, not current block or inventory proof.
+    final Map<String,Integer> buildingUpgradeReceipts=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
@@ -554,6 +559,7 @@ public final class CityLifeState {
     int density = 24;
 
     int cityGrowthCursor;
+    int municipalFreightCursor;
     final LinkedHashMap<String,ConstructionWork> constructionWorks=new LinkedHashMap<>();
     public CityLifeState() {}
     public long changes() { return changes; }
@@ -570,6 +576,7 @@ public final class CityLifeState {
     public Collection<TrainingReport> reports() { return List.copyOf(reports.values()); }
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
+    public int buildingUpgradeReceipt(String facility){return buildingUpgradeReceipts.getOrDefault(facility,0);}
     public DevelopmentProject development(){return development;}
     /** Original shop access is stable; every project receipt remains visible
      * to custody, death recovery and strict persistence validation. */
@@ -719,7 +726,7 @@ public final class CityLifeState {
         Property p=properties.get(facility);
         return p!=null&&p.owner.kind()==OwnerKind.PUBLIC&&p.renter==null
                 &&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
-                &&repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete());
+                &&repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete()&&job.upgradePolicy==null);
     }
     public Collection<Parcel> parcels(){return List.copyOf(parcels.values());}
     public Parcel parcel(UUID id){return parcels.get(id);}

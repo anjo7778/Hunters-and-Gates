@@ -38,11 +38,29 @@ class DependencyTransferRetryTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 3)
         self.assertEqual(sleep.call_args_list, [call(1), call(2)])
 
+    def test_transient_gateway_status_retries_only_the_same_checked_url(self):
+        for code in (502, 503, 504):
+            error = wrapped(HTTPError(self.url, code, "Transient gateway", {}, io.BytesIO()))
+            with self.subTest(status=code), patch.object(p, "download", side_effect=[error, b"complete"]) as fetch, patch.object(dependencies.time, "sleep") as sleep:
+                self.assertEqual(dependencies.fetch_with_retries(self.url), b"complete")
+            self.assertEqual(fetch.call_args_list, [call(self.url), call(self.url)])
+            sleep.assert_called_once_with(1)
+
+    def test_persistent_gateway_failure_keeps_the_original_three_attempt_limit(self):
+        error = wrapped(HTTPError(self.url, 504, "Gateway timeout", {}, io.BytesIO()))
+        with patch.object(p, "download", side_effect=error) as fetch, patch.object(dependencies.time, "sleep") as sleep:
+            with self.assertRaises(p.PackError) as caught:
+                dependencies.fetch_with_retries(self.url)
+        self.assertIs(caught.exception, error)
+        self.assertEqual(fetch.call_count, 3)
+        self.assertEqual(sleep.call_args_list, [call(1), call(2)])
+
     def test_certificate_http_policy_and_unclassified_errors_fail_without_retry(self):
         failures = [
             wrapped(URLError(ssl.SSLCertVerificationError(1, "certificate verify failed"))),
             wrapped(HTTPError(self.url, 404, "Not found", {}, io.BytesIO())),
-            wrapped(HTTPError(self.url, 503, "Unavailable", {}, io.BytesIO())),
+            *[wrapped(HTTPError(self.url, code, "Non-retryable", {}, io.BytesIO()))
+              for code in (400, 401, 403, 429, 500, 501, 505)],
             p.PackError("Download host is not allowed."),
             wrapped(URLError("unclassified failure")),
         ]
@@ -60,7 +78,7 @@ class DependencyTransferRetryTests(unittest.TestCase):
             source = base / "definition"
             fixture(source)
             pin = p.read_json(source / "pack.lock.json")["mods"][0]
-            error = wrapped(URLError(ConnectionResetError(104, "reset")))
+            error = wrapped(HTTPError(self.url, 504, "Gateway timeout", {}, io.BytesIO()))
             cache = base / "cache"
             with patch.object(p, "download", side_effect=[error, b"wrong"]) as fetch, patch.object(dependencies.time, "sleep"):
                 with self.assertRaisesRegex(p.PackError, "SHA-256 / size / ZIP"):

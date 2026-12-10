@@ -5,7 +5,7 @@ import argparse
 import http.client
 import ssl
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 
 import packlib
@@ -45,7 +45,8 @@ def dependencies(root: Path, lock: dict) -> list[dict]:
 
 def _interrupted_transfer(error: BaseException) -> bool:
     # packlib wraps transport failures; inspect typed causes, never error text.
-    # Certificate, HTTP, redirect-policy and integrity failures are not retried.
+    # Only transient gateway HTTP statuses join the existing bounded retries.
+    # Certificate, other HTTP, redirect-policy and integrity failures still fail.
     seen = set()
     for _ in range(8):
         if id(error) in seen:
@@ -53,6 +54,8 @@ def _interrupted_transfer(error: BaseException) -> bool:
         seen.add(id(error))
         if isinstance(error, ssl.SSLCertVerificationError):
             return False
+        if isinstance(error, HTTPError):
+            return error.code in {502, 503, 504}
         if isinstance(error, (ConnectionResetError, ConnectionAbortedError, TimeoutError,
                               ssl.SSLEOFError, http.client.RemoteDisconnected, http.client.IncompleteRead)):
             return True
@@ -64,14 +67,14 @@ def _interrupted_transfer(error: BaseException) -> bool:
 
 
 def fetch_with_retries(url: str) -> bytes:
-    """At most three identical, policy-checked transfers for a connection interruption."""
+    """At most three identical, checked transfers for interruption or a transient gateway."""
     for attempt in range(3):
         try:
             return packlib.download(url)
         except packlib.PackError as error:
             if attempt == 2 or not _interrupted_transfer(error):
                 raise
-            print(f"Native dependency transfer interrupted; retry {attempt + 2}/3.")
+            print(f"Native dependency transfer temporarily unavailable; retry {attempt + 2}/3.")
             time.sleep(attempt + 1)
     raise AssertionError("Unreachable bounded dependency retry")
 

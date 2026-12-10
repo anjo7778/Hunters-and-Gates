@@ -1,0 +1,8 @@
+{
+  "parent_source": "582211317db39182f52bfed5c9477caacb5893c9",
+  "utc": "2026-12-10T16:04:02.856985+00:00",
+  "tests": 8,
+  "returncode": 0,
+  "seconds": 0.249,
+  "scope": "Small mocked transfer and real pin/integrity-boundary controls only, needed for the observed CI HTTP504. No remote download, Java build or native world executed."
+}

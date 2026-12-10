@@ -1,0 +1,25 @@
+test_certificate_http_policy_and_unclassified_errors_fail_without_retry (test_addon_dependency_retries.DependencyTransferRetryTests.test_certificate_http_policy_and_unclassified_errors_fail_without_retry) ... ok
+test_observed_tls_peer_reset_retries_the_same_checked_url (test_addon_dependency_retries.DependencyTransferRetryTests.test_observed_tls_peer_reset_retries_the_same_checked_url) ... ok
+test_persistent_gateway_failure_keeps_the_original_three_attempt_limit (test_addon_dependency_retries.DependencyTransferRetryTests.test_persistent_gateway_failure_keeps_the_original_three_attempt_limit) ... ok
+test_prepare_uses_bounded_transfer_without_changing_pins (test_addon_dependency_retries.DependencyTransferRetryTests.test_prepare_uses_bounded_transfer_without_changing_pins) ... ok
+test_repeated_interruptions_stop_after_three_attempts (test_addon_dependency_retries.DependencyTransferRetryTests.test_repeated_interruptions_stop_after_three_attempts) ... ok
+test_retry_cannot_accept_wrong_bytes_or_populate_verified_cache (test_addon_dependency_retries.DependencyTransferRetryTests.test_retry_cannot_accept_wrong_bytes_or_populate_verified_cache) ... ok
+test_retry_still_populates_only_verified_content_addressed_cache (test_addon_dependency_retries.DependencyTransferRetryTests.test_retry_still_populates_only_verified_content_addressed_cache) ... ok
+test_transient_gateway_status_retries_only_the_same_checked_url (test_addon_dependency_retries.DependencyTransferRetryTests.test_transient_gateway_status_retries_only_the_same_checked_url) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.249s
+
+OK
+Native dependency transfer temporarily unavailable; retry 2/3.
+Native dependency transfer temporarily unavailable; retry 2/3.
+Native dependency transfer temporarily unavailable; retry 3/3.
+Native dependency transfer temporarily unavailable; retry 2/3.
+Verified fixture.jar (c0d59dfabeb0a81f1aea4fdf1fd77bea560582fda8379b6735528f74b3ec7cd9)
+Native dependency transfer temporarily unavailable; retry 2/3.
+Native dependency transfer temporarily unavailable; retry 3/3.
+Native dependency transfer temporarily unavailable; retry 2/3.
+Native dependency transfer temporarily unavailable; retry 2/3.
+Native dependency transfer temporarily unavailable; retry 2/3.
+Native dependency transfer temporarily unavailable; retry 2/3.
+Native dependency transfer temporarily unavailable; retry 2/3.

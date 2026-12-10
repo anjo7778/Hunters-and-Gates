@@ -1,0 +1,12 @@
+{
+  "7dd-original-fetch-failed.log": {
+    "bytes": 257276,
+    "sha256": "e6b9d547408b77af0c6f0d22a9d9212b93a26b6c1cb43fb027ce102fd42ee3da",
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\7dd-metadata-fetch-failed\\original-job.log"
+  },
+  "focused-retry-controls-original.log": {
+    "bytes": 2458,
+    "sha256": "faacd57e6c1e9636823d4eae657e6934456392541d9892b58d6123cd6c1b0d29",
+    "original": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\gateway-retry-focused-original-01.log"
+  }
+}

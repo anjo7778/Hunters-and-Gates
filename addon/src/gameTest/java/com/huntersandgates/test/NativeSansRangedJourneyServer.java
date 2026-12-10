@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.families.sans.ranged.*;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerOperations;
 import com.huntersandgates.platform.extensions.*;
 import com.huntersandgates.monarch.input.*;
 import com.huntersandgates.policy.PowerPolicyServer;
@@ -114,6 +115,8 @@ public final class NativeSansRangedJourneyServer {
         int gravityAt,gravityNativeTick,firstGravityMotion,gravitySettlingAt;double gravityBeforeMana,settleMana;net.minecraft.world.phys.Vec3 gravityOrigin;
         final List<NativeCastCommits.Receipt> gravityReceipts=new ArrayList<>();boolean gravitySourceObserved,gravityBeforeNoAi,gravityBeforeNoGravity;
         RangedGravityController gravitySource;final List<Map<String,Object>> gravitySamples=new ArrayList<>();
+        int prisonAt;double prisonBeforeMana;RangedBoneController prisonSource;RangedPrisonCore prisonCore;
+        final List<NativeCastCommits.Receipt> prisonReceipts=new ArrayList<>();
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
         Scenario(MinecraftServer server)throws Exception{
@@ -193,6 +196,7 @@ public final class NativeSansRangedJourneyServer {
                 }
                 return;
             }
+            if(prisonAt>0){tickPrison();return;}
             if(gravityAt>0){tickGravity();return;}
             if(boneAt>0){tickBones();return;}
             if(settingsAt==0&&requestedAt==0&&castAt==0&&ticks>=readyAt+2&&player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY
@@ -320,7 +324,56 @@ public final class NativeSansRangedJourneyServer {
             report.put("gravity_paid_native_mana",gravityReceipts.getFirst().paidAmount());report.put("gravity_paid_native_debit",gravityBeforeMana-HunterMana.current(p));
             report.put("gravity_actual_body_displacement",target.position().distanceTo(gravityOrigin));report.put("gravity_first_motion_after_native_ticks",firstGravityMotion);
             report.put("gravity_source_and_control_released",true);report.put("gravity_input_replay_rejected",true);report.put("gravity_original_ai_and_flags_preserved",true);
-            castWatch.close();gravityAt=0;finishCombat();
+            castWatch.close();gravityAt=0;beginPrison();
+        }
+        void beginPrison(){
+            var p=player.p;var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();var b=preferences.bones();
+            var request=new RangedPreferences(preferences.revision(),preferences.gaster(),new RangedPreferences.Bones(RangedPreferences.BonePattern.PRISON,b.random(),RangedPreferences.BoneSize.STANDARD,RangedPreferences.BoneColor.WHITE,8,b.outputFraction()),
+                    preferences.gravity(),preferences.utility(),preferences.authority(),preferences.spending(),preferences.reserveMana(),preferences.automaticDodge());
+            check(RangedPreferencesStore.update(p,preferences.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Controlled native manual eight-bar prison selection");
+            prisonAt=ticks;prisonBeforeMana=HunterMana.current(p);
+            castWatch=NativeCastCommits.observe(p,60,receipt->{
+                check(receipt.ability()==PowerCatalog.get().abilities().get("bone_barrage")&&receipt.paidAmount()>0,"The actual learned Bone root must own prison payment");prisonReceipts.add(receipt);
+            }).orElseThrow();
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(player.controls.session(),7,7,MonarchInputArbiter.Kind.TAP.ordinal(),5)));
+        }
+        void tickPrison()throws Exception{
+            var p=player.p;
+            if(prisonReceipts.isEmpty()){check(ticks-prisonAt<10,"Actual prison input must commit promptly");return;}
+            if(prisonSource==null){
+                var sources=server.overworld().getEntitiesOfClass(RangedBoneController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p));
+                var cores=server.overworld().getEntitiesOfClass(RangedPrisonCore.class,p.getBoundingBox().inflate(64),c->c.ownedBy(p));
+                check(sources.size()==1&&sources.getFirst().fundedActive()&&cores.size()==1,"One genuinely paid prison group and original source-owned native-health core required");
+                prisonSource=sources.getFirst();prisonCore=cores.getFirst();
+                check(prisonCore.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString()),"Original temporary/summoner protections must exclude farm rewards");
+                check(RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().bones()==8&&PowerCombat.activeConstructs(p)==2,
+                        "Every prison bar and its native core/root remain accounted in the original shared budgets");
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(player.controls.session(),7,7,MonarchInputArbiter.Kind.TAP.ordinal(),5)));
+            }
+            check(ticks-prisonAt<30,"Native prison counterplay must complete before its finite expiry");
+            if(prisonSource.controllerAge()<9)return;
+            check(PowerOperations.controlled(target,"root"),"An actually admitted resistance-limited original prison control must exist before counterplay");
+            check(target.distanceToSqr(prisonCore)<9&&target.hasLineOfSight(prisonCore),"The controlled physical enemy attack must actually reach and see the core");
+            float before=prisonCore.integrity();int[] deaths={0};
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDeathEvent> death=event->{if(event.getEntity()==prisonCore)deaths[0]++;};
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(death);
+            var attack=target.getAttribute(Attributes.ATTACK_DAMAGE);double originalAttack=attack.getBaseValue();boolean hit;
+            try{
+                // One explicit controlled heavy native melee hit; not an AI
+                // availability/balance claim or repeated cooldown bypass.
+                attack.setBaseValue(60);hit=target.doHurtTarget(prisonCore);
+            }finally{attack.setBaseValue(originalAttack);net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(death);}
+            check(hit&&before>0&&prisonCore.integrity()<=0&&prisonCore.isRemoved(),"A real native enemy melee attack must destroy the native-health core");
+            check(!PowerOperations.controlled(target,"root")&&prisonSource.isRemoved()&&FamilyConstructs.count(p)==0
+                    &&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().bones()==0&&PowerCombat.activeConstructs(p)==0,
+                    "Core break immediately releases its exact native control/root/core and full weighted shared capacity");
+            check(deaths[0]==0,"Construct break is not a living mob death or an XP/loot farming event");
+            check(prisonReceipts.size()==1&&prisonBeforeMana-HunterMana.current(p)==prisonReceipts.getFirst().paidAmount(),"One original prison debit; replay/core break grant no extra source or refund");
+            report.put("prison_paid_native_mana",prisonReceipts.getFirst().paidAmount());report.put("prison_paid_native_debit",prisonBeforeMana-HunterMana.current(p));
+            report.put("prison_native_counter_hit",true);report.put("prison_source_control_capacity_released",true);report.put("prison_living_death_events",deaths[0]);report.put("prison_core_native_health_before",before);
+            castWatch.close();prisonAt=0;finishCombat();
         }
         void finishCombat()throws Exception{
             target.discard();

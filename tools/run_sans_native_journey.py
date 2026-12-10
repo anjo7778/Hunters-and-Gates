@@ -110,6 +110,9 @@ def verify_results(output,host):
                     and row['gravity_first_motion_after_native_ticks']>=6 and row.get('gravity_source_and_control_released') is True
                     and row.get('gravity_input_replay_rejected') is True and row.get('gravity_original_ai_and_flags_preserved') is True,
                     'Actual paid gravity must move the original native body after charge, preserve flags, reject replay and release its original source/control')
+            require(row['prison_paid_native_mana']>0 and row['prison_paid_native_debit']==row['prison_paid_native_mana'] and row.get('prison_native_counter_hit') is True
+                    and row.get('prison_source_control_capacity_released') is True and row['prison_living_death_events']==0 and row['prison_core_native_health_before']>0,
+                    'Actual paid native prison must admit a real enemy counter-hit and immediately release its own control/capacity without a mob death or refund')
         if stage=='reopened':require(row['replacement_ready_tick']>row['initial_ready_tick'],'Actual native death/new-body custody proof required')
     require(digest(output/'native-world/data'/('huntersgates_sans_legacy_'+rows[0]['owner']+'.dat'))==archive,'Original historical archive bytes must match native saved proof')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,

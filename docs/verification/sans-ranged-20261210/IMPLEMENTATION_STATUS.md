@@ -264,3 +264,37 @@ flag preservation, replay and exact cleanup checks remain unchanged. Bounded
 current position/velocity/source-age observations are now retained even on an
 early charge failure. Focused API compile passed; actual source CI remains needed.
 New read-only evasion/Gaster-windup observation WIP stays external to this fix.
+
+
+All four2f9b185 Sans CI jobs passed:162 JVM tests,31 native components,
+the original beginner three-process journey and the separate controlled advanced
+three-process journey. In both advanced adopted/reopened JVMs the real paid
+Well spent47 native MP, first moved its original body after7 ticks and displaced
+it1.2919939623711372 blocks; source/control/capacity expired, replay was rejected
+and original native flags/items/history survived. This qualifies that actual
+Well component only, not every gravity variant, rendered combat or earned trials.
+All four originals/worlds/logs/classes/resources and the two prior failed runs
+are retained. Full Sans remains unfinished.
+
+Prison counterplay now uses a native-health living construct hit target, making
+it visible to ordinary weaponless paid Gaster/bones as well as melee, rather
+than an object excluded by living-target geometry. It remains an unsaved,
+unsummonable source-owned construct with no AI/hunter enrollment or inventory.
+Its original temporary/summoner marker excludes mastery farming. Construct
+destruction retires the exact paid source without a mob-death/XP/loot event.
+The original owner-side native/PvP/ally/civilian protections now admit genuine
+ordinary enemy counter-hits; the previous reversed magic-caster-only check
+incorrectly rejected a normal enemy mob. Breaking all prison work immediately
+releases its original source/control/full weighted capacity, without a refund.
+The small core has a readable name and fixed gameplay-color visual.
+
+The advanced native journey now requires a real paid eight-bar prison, original
+root/core shared accounting, actually admitted resistance-limited root, one
+controlled heavy native enemy melee hit within real reach/LOS, native core HP
+loss/destruction, immediate exact control/capacity cleanup, zero LivingDeath
+events and an unchanged one-debit/no-refund receipt. The controlled attack
+magnitude is not an NPC skill/availability, balance or earned trial claim.
+Twenty-seven synthetic evidence controls and the focused API compile passed;
+actual current-source CI/core-counterplay and rendered acceptance remain needed.
+The original beginner/advanced gravity and600-tick deadlines remain unchanged.
+Evasion observation/Gaster-windup WIP remains external to this correction.

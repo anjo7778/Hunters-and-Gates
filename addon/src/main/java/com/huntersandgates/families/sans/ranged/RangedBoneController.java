@@ -126,9 +126,10 @@ public final class RangedBoneController extends LeasedFamilyController implement
     boolean coreActive(RangedPrisonCore core){return ownsCore(core)&&fundedActive()&&leaseValid()&&plan.capacityActive(getUUID());}
     LivingEntity sourceOwner(){return execution==null?null:execution.actor();}
     void coreBroken(RangedPrisonCore core){
-        if(!ownsCore(core))return;
+        if(!ownsCore(core)||!fundedActive()||!leaseValid())return;
         for(var bone:plan.bones().program().bones())if(bone.originalTarget().equals(core.targetId())){ended.set(bone.id());visible.remove(bone.id());}
         PowerOperations.releaseControl(execution.actor(),core.target(),execution.lease());
+        if(plan.bones().program().bones().stream().allMatch(b->ended.get(b.id())))discard();
     }
     @Override public Map<UUID,Double> committedDamage(){
         if(plan==null||!fundedActive()||!leaseValid())return Map.of();var result=new HashMap<UUID,Double>();

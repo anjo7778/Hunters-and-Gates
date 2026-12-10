@@ -60,6 +60,7 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
         Core(EntityRendererProvider.Context context){super(context);}
         @Override public void render(RangedPrisonCore core,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
             if(core.integrity()>0)rod(pose,buffers,new Vec3(0,.1,0),new Vec3(0,.7,0),.3,0xFFFFE8A8);
+            super.render(core,yaw,partial,pose,buffers,light);
         }
         @Override public ResourceLocation getTextureLocation(RangedPrisonCore source){return TextureAtlas.LOCATION_BLOCKS;}
     }

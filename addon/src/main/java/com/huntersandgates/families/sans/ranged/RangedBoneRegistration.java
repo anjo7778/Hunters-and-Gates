@@ -16,7 +16,8 @@ public final class RangedBoneRegistration {
             ()->EntityType.Builder.<RangedPrisonCore>of(RangedPrisonCore::new,MobCategory.MISC).sized(.6f,.8f).clientTrackingRange(10).updateInterval(1)
                     .noSave().noSummon().build(HuntersGates.ID+":families/sans/ranged_prison_core"));
     private RangedBoneRegistration(){}
-    public static void bootstrap(net.neoforged.bus.api.IEventBus bus){TYPES.register(bus);}
+    public static void bootstrap(net.neoforged.bus.api.IEventBus bus){TYPES.register(bus);bus.addListener(RangedBoneRegistration::attributes);}
+    private static void attributes(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event){event.put(CORE.get(),RangedPrisonCore.attributes().build());}
     public static void register(FamilyModule.Registrar registrar){
         TYPE=registrar.controller("ranged_bones",RangedBoneController::new,.1f,.1f);registrar.handler("ranged_bones",new Handler());
     }

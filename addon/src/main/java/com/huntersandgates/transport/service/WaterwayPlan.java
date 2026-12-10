@@ -145,6 +145,11 @@ public final class WaterwayPlan {
         };
         var plan=survey(facilities,sampler);saved=new Saved(plan,null);saved.setDirty();level.getDataStorage().set(Saved.NAME,saved);return plan;
     }
+    /** Existing primary validation only, never a new survey or saved owner. */
+    public static boolean compatibleCheckpoint(CompoundTag tag,String facilities){
+        if(!tag.contains("schema",Tag.TAG_INT))return false;
+        var saved=Saved.load(tag,null);return saved.preserved==null&&saved.plan.facilities.equals(facilities);
+    }
     private static final class Saved extends SavedData {
         static final String NAME="huntersgates_waterway_survey";
         final WaterwayPlan plan;final CompoundTag preserved;

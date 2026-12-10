@@ -93,7 +93,7 @@ public final class WorldCityServer {
         Optional<Boolean> request = owner != null && owner.getId() != null
                 ? NewWorldCityHandoff.consume(root, owner.getId()) : Optional.empty();
         if (owner == null) NewWorldCityHandoff.cancel();
-        if (CityProviderServer.usesReplacementGenerator(level)) {
+        if (CityProviderServer.usesReplacementGenerator(level)&&CityProviderServer.plannedProvider(level).isEmpty()) {
             NOTICES.put(level,"Native replacement generator owns this world. Legacy physical city construction is inactive.");
             return;
         }

@@ -51,7 +51,7 @@ public final class ModernWorldServer {
         var root=level.getServer().getWorldPath(LevelResource.ROOT);var owner=level.getServer().getSingleplayerProfile();
         if(SaveCheckpointGuard.mayExist(root.resolve("data").resolve(ModernGenerationQuarantine.FAILURE_MARKER)))throw new IllegalStateException("A recorded modern construction failure is preserved. Automatic generation cannot resume or fall back to an older policy.");
         Optional<Boolean> request=owner==null?Optional.empty():NewWorldInfrastructureHandoff.consume(root,owner.getId());if(owner==null)NewWorldInfrastructureHandoff.cancel();
-        if(CityProviderServer.usesReplacementGenerator(level)){
+        if(CityProviderServer.usesReplacementGenerator(level)&&CityProviderServer.plannedProvider(level).isEmpty()){
             NativeParkingCommissioning.restore(level);
             NativeStorefrontRegistration.restore(level);
             NOTICES.put(level,InfrastructureServer.planFor(level).isPresent()

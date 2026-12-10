@@ -66,6 +66,11 @@ public final class RailInfrastructureServer {
             passengerLinks=Map.copyOf(links);
         }
     }
+    /** Parse an existing original owner's frozen receipt without initialization. */
+    public static Optional<String> checkpointFingerprint(CompoundTag tag){
+        if(!tag.contains("operational",Tag.TAG_BYTE)||tag.getByte("operational")!=0&&tag.getByte("operational")!=1)return Optional.empty();
+        var saved=Checkpoint.load(tag,null);return saved.preserved==null?Optional.of(saved.fingerprint):Optional.empty();
+    }
     private RailInfrastructureServer(){}
     public static void initialize(ServerLevel level,boolean freshAuthorized){
         CountryServer.requireThread(level.getServer());ACTIVE.remove(level);

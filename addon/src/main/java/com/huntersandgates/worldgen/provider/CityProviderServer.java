@@ -80,7 +80,11 @@ public final class CityProviderServer {
         ACTIVE.put(level,admitted);return admitted;
     }
 
+    /** Only an already bound, explicitly selected native planning codec. */
+    public static Optional<CityPlanningIntegration> plannedProvider(ServerLevel level){return publishedProvider(level).flatMap(p->p.planning(level));}
     private static LegacyState legacyState(ServerLevel level,Path data,CityProviderBinding binding){
+        var provider=CityGenerationProviders.forWorld(level).orElse(null);
+        if(NativePlannedOwnership.compatible(level,data,binding,provider))return new LegacyState(true,false);
         var storage=level.getDataStorage();
         var city=storage.get(new SavedData.Factory<WorldCitySavedData>(WorldCitySavedData::unreadableFile,WorldCitySavedData::load,null),WorldCitySavedData.NAME);
         var modern=storage.get(new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null),ModernWorldSavedData.NAME);

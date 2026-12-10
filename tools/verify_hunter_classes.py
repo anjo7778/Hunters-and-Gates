@@ -7,6 +7,12 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'survivalcosmeticsareownedanddonotchangenativeprogress',
+    'appearancepersistsandunknownversionsarepreserved',
+    'editordraftisatomicandrejectsstalebaseline',
+    'sequentialnativejobownerskeepindependentcapturedpalettes',
+    'shortcutcosmeticusesvalidatedendpointsandcapturedcolor',
+    'eyepreferencesareownedandpersistwithoutchangingprogress',
     'authoredblasterlayoutsuseboundedsharedsimulationthroughsixtyfournodes',
     'blasterminationusesactualstaggeredmovingclippedrays',
     'counterrequiresrealhostileinterceptionandstopswithitslease',

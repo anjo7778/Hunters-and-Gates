@@ -115,6 +115,12 @@ public final class TestHunters implements AutoCloseable {
         });
     }
 
+    /** Close only this disposable fixture's scoped native job before another unique owner is tested. */
+    void releaseJob(){
+        var owned=job;job=null;
+        if(owned!=null)owned.close();
+    }
+
     /** Public vanilla login lifecycle supplies the observer required by native presence management. */
     void observeNativePresences(){
         if(observing)return;
@@ -163,7 +169,7 @@ public final class TestHunters implements AutoCloseable {
     @Override
     public void close() {
         if(closed)return;closed=true;
-        PvpBatchFixture.cleanupAll(()->{if(job!=null)job.close();},
+        PvpBatchFixture.cleanupAll(this::releaseJob,
                 ()->{if(observing){player.server.getPlayerList().remove(player);observing=false;}},
                 player::discard,channel::finishAndReleaseAll);
     }

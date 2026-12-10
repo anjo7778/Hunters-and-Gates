@@ -68,6 +68,19 @@ public final class CityConstructionSupply {
     static int intakeTarget(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,List<ItemStack> stock,String item){
         return targets(level,state,source,stock).getOrDefault(item,0);
     }
+    /** The same exact managed work destination authorizes both a standing
+     * supply quote and the original regional producer. No claim is made for
+     * a changed payer, a carried item, or an unrelated workshop. */
+    static CityRepairProcurement.Destination managedRepairDemand(ServerLevel level,CityLifeState state,
+            InfrastructurePlan.Facility source,CityLifeState.RepairJob job){
+        if(!CityOriginalRepair.managed(job)||job.complete()||job.repairCargo!=null||job.repairPayment!=null)return null;
+        var demand=CityRepairProcurement.destination(level,state,job);
+        if(demand==null||!source.site().equals(demand.facility().site())
+                ||!source.equals(CityRepairProcurement.supplier(level,state,job))
+                ||!CityRepairProcurement.payable(state,demand,state.business(source.id()))
+                ||!CityRepairProcurement.needsWork(level,demand))return null;
+        return demand;
+    }
     /** Inspect each local blueprint once per request read, rather than once
      * for every possible ingredient. Only the next real recipe may request
      * raw inputs; finished items retain the original bounded building demand. */
@@ -101,12 +114,9 @@ public final class CityConstructionSupply {
         // A recorded original-property or road repair has the same finite
         // supplier. Its current native need and its original payer must
         // still be valid; a changed deed cannot create purchasing demand.
-        var company=state.business(source.id());
         for(var job:state.repairs.values()){
-            if(!CityOriginalRepair.managed(job)||job.complete()||job.repairCargo!=null||job.repairPayment!=null)continue;
-            var demand=CityRepairProcurement.destination(level,state,job);
-            if(demand==null||!source.site().equals(demand.facility().site())
-                    ||!CityRepairProcurement.payable(state,demand,company)||!CityRepairProcurement.needsWork(level,demand))continue;
+            var demand=managedRepairDemand(level,state,source,job);
+            if(demand==null)continue;
             finished.merge(demand.item(),1,Integer::sum);
             if(MunicipalRawSupply.count(stock,demand.required().item())>0)continue;
             MunicipalConcreteSupply.ingredientNeeds(level,state,source,demand.item(),stock).forEach((item,missing)->{

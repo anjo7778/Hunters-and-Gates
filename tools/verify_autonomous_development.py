@@ -61,6 +61,7 @@ GROWTH_NATIVE = (
     "simultaneousdistrictdamageretainsbothoriginalcustodiesandpaysonlyactualrepair",
     "paidshoplightingusesoriginalworkermaterialandunchangeddeed",
     "paidshopstorageremainsemptyandpreservesinstallationreceipt",
+    "commissioneddamageadmitsregionalsupplyandinvalidatesstalework",
 )
 GROWTH_JOURNEY = (
     "originalengineerautomaticallyreservesbuildsandopensanadditionalshopfromnewsales",

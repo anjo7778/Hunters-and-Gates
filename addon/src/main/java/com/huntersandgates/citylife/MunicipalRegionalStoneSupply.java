@@ -37,9 +37,21 @@ final class MunicipalRegionalStoneSupply {
     private MunicipalRegionalStoneSupply(){}
     private sealed interface Demand permits RepairDemand,ConstructionDemand{}
     private record RepairDemand(UUID job,int cursor) implements Demand{}
-    /** An exact current project, never a synthetic repair or supply order. */
-    record ConstructionDemand(DevelopmentProject project,String supplier,long openedCycle,int cursor,int repairIndex,
-                              String product,int count) implements Demand{}
+    /** One exact current development OR existing managed repair/upgrade.
+     * Reference identity plus the immutable snapshot rejects stale work. */
+    record ConstructionDemand(DevelopmentProject project,RepairJob managedRepair,
+                              CityLifeState.RepairFunding funding,CityLifeState.RoadRepairTarget roadTarget,
+                              String upgradePolicy,String supplier,long openedCycle,int cursor,int repairIndex,
+                              String product,int count) implements Demand{
+        ConstructionDemand(DevelopmentProject project,String supplier,long openedCycle,int cursor,int repairIndex,
+                           String product,int count){
+            this(project,null,null,null,null,supplier,openedCycle,cursor,repairIndex,product,count);
+        }
+        static ConstructionDemand forRepair(RepairJob job,String supplier,String product,int count){
+            return new ConstructionDemand(null,job,job.funding,job.roadTarget,job.upgradePolicy,
+                    supplier,job.observedCycle,job.cursor,-1,product,count);
+        }
+    }
     record ConstructionOreTask(ConstructionDemand demand,Item material,BlockPos position){}
     private record Attendance(CityLifeState state,Demand demand,Item product,String donor,UUID worker,BlockPos cell,
                               int slot,BlockState block,ItemStack tool,MunicipalOrePolicy.Work progress){}
@@ -85,8 +97,10 @@ final class MunicipalRegionalStoneSupply {
         if(donor==null||!donor.regionalExtraction())return null;
         return constructionProjectDemand(level,state,plan,donor,"minecraft:cobblestone");
     }
-    /** Shared exact funded-project demand; callers retain their individual
-     * original resource policy and native stock custody. */
+    /** Shared exact funded consumer demand. Existing hardware recovery
+     * still wins before this lane. Within the requested material, ready
+     * disaster repairs precede new development, then optional upgrades.
+     * Callers retain their individual native resource and reserve policy. */
     static ConstructionDemand constructionProjectDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
                                                          InfrastructurePlan.Facility donor,String material){
         var source=constructionSource(level,state,plan);
@@ -97,6 +111,8 @@ final class MunicipalRegionalStoneSupply {
                 .filter(r->r.item().equals(material)).mapToInt(CityConstructionSupply.Request::count).max().orElse(0);
         if(requested<1)return null;
         var stock=MunicipalRawSupply.snapshot(barrel);
+        var recovery=managedRepairDemand(level,state,source,stock,material,requested,false);
+        if(recovery!=null)return recovery;
         for(var project:state.developments()){
             if(!source.id().equals(project.supplier)
                     ||project.escrow!=DevelopmentPolicy.commitment(project.steps,project.housing())-project.cursor)continue;
@@ -108,6 +124,20 @@ final class MunicipalRegionalStoneSupply {
             int missing=MunicipalConstructionRecipes.ingredientNeeds(level,product,stock).getOrDefault(material,0);
             if(missing>0)return new ConstructionDemand(project,source.id(),project.openedCycle,project.cursor,
                     project.repairIndex,product,Math.min(requested,missing));
+        }
+        return managedRepairDemand(level,state,source,stock,material,requested,true);
+    }
+    private static ConstructionDemand managedRepairDemand(ServerLevel level,CityLifeState state,
+            InfrastructurePlan.Facility source,List<ItemStack> stock,String material,int requested,boolean upgrade){
+        for(var job:state.repairs.values()){
+            if((job.upgradePolicy!=null)!=upgrade)continue;
+            var demand=CityConstructionSupply.managedRepairDemand(level,state,source,job);
+            if(demand==null||MunicipalRawSupply.count(stock,demand.required().item())>0)continue;
+            // Production of new inputs must be tied to a currently observed
+            // writable original unit, not an unloaded or obstructed claim.
+            if(CityOriginalRepair.inspect(level,CityOriginalRepair.at(level,state,job))!=CityOriginalRepair.Check.READY)continue;
+            int missing=MunicipalConstructionRecipes.ingredientNeeds(level,demand.item(),stock).getOrDefault(material,0);
+            if(missing>0)return ConstructionDemand.forRepair(job,source.id(),demand.item(),Math.min(requested,missing));
         }
         return null;
     }

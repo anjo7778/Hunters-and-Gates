@@ -573,13 +573,25 @@ public final class NativePopulationProof {
             require(commands.execute(command+" "+endpoint.chunkX()+" "+endpoint.chunkZ(),owner)==1,"Original premise replay failed");
         }
         require(before.equals(CityLifeCodec.encode(city()))&&receipt.equals(registry()),"Original premise replay refilled a household, account or stock");
-        var bed=((NativeBuildingUse.Home)home.use()).beds().getFirst().head().position();var bedState=level.getBlockState(bed);
+        var bedReceipt=((NativeBuildingUse.Home)home.use()).beds().getFirst();
+        var bed=bedReceipt.head().position();var foot=bedReceipt.foot().position();
+        var bedState=level.getBlockState(bed);var footState=level.getBlockState(foot);
         try{level.setBlock(bed,Blocks.AIR.defaultBlockState(),2);require(!InfrastructureServer.isReady(level,home.facilityId()),"Incomplete original bed retained native-home readiness");}
-        finally{level.setBlock(bed,bedState,2);}
+        finally{
+            // Vanilla propagates a removed head to its foot even without the
+            // neighbour notification flag. Restore the complete original pair
+            // atomically with respect to shape updates, then verify both bytes.
+            int flags=net.minecraft.world.level.block.Block.UPDATE_CLIENTS|net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE;
+            level.setBlock(bed,bedState,flags);level.setBlock(foot,footState,flags);
+        }
+        require(level.getBlockState(bed).equals(bedState)&&level.getBlockState(foot).equals(footState),
+                "Original complete bed was not exactly restored after the real missing-head control");
         var lectern=((NativeBuildingUse.Police)police.use()).lectern().position();var lecternState=level.getBlockState(lectern);
         try{level.setBlock(lectern,Blocks.AIR.defaultBlockState(),2);require(!InfrastructureServer.isReady(level,police.facilityId()),"Missing original civic equipment retained police readiness");}
         finally{level.setBlock(lectern,lecternState,2);}
-        require(before.equals(CityLifeCodec.encode(city()))&&receipt.equals(registry())&&List.of(home,police,workshop).stream().allMatch(e->InfrastructureServer.isReady(level,e.facilityId())),"Exact fixture restoration changed original owners or failed physical readiness");
+        require(before.equals(CityLifeCodec.encode(city()))&&receipt.equals(registry()),"Exact fixture restoration changed original economic owners or receipts");
+        for(var endpoint:List.of(home,police,workshop))require(InfrastructureServer.isReady(level,endpoint.facilityId()),
+                "Exact fixture restoration failed original physical readiness: "+endpoint.facilityKind()+" "+endpoint.facilityId());
         for(var person:city().civilians())walks.put(person.id(),new Walk(person.id()));
         checks.addAll(List.of("actual_permission_four_home_civic_and_workshop_commands","permission_two_denied","exactly_one_original_household_and_two_funded_adults",
                 "original_civic_and_workshop_accounts_without_assigned_employees","original_registration_replay_did_not_refill","missing_bed_or_civic_station_held_readiness","exact_restore_retained_original_owners"));

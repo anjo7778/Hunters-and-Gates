@@ -156,7 +156,7 @@ public final class RenderedClientSmoke {
     private static final Logger LOG = LogUtils.getLogger();
     private static final String WORLD = "hunters-gates-client-smoke";
     private static final String EMERGENCY_QUEST_RULE = "slrEmergencyQuests";
-    private static final int KINETIC_EFFECT_CAPTURE = -3;
+    private static final int NATIVE_TANK_EFFECT_CAPTURE = -3;
     private static final int NATIVE_LOOT_CAPTURE = -4;
     private static final double GALLERY_PROJECTILE_DISTANCE = 16;
     private static final int MAX_CAPTURE_DIAGNOSTICS = 1024;
@@ -396,7 +396,7 @@ public final class RenderedClientSmoke {
                     hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID())
                             && !NativeSocietyMonsterClientProbe.protectsResponder(hunter)
                             && !(ModList.get().isLoaded("hunter_society")
-                                    && (NativeSocietyClientProbe.isFixturePresence(hunter)||NativeKineticClientProbe.isFixturePresence(hunter))))
+                                    && (NativeSocietyClientProbe.isFixturePresence(hunter)||NativeTankGuardClientProbe.isFixturePresence(hunter))))
                     .forEach(net.minecraft.world.entity.Entity::discard);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post event)->{
@@ -694,6 +694,33 @@ public final class RenderedClientSmoke {
         });
         action("restore original native legacy HUD preference",()->SystemClientConfig.setLegacyOverlayEnabled(originalNativeLegacyHud));
 
+        serverAction("restore ordinary native class before original System window fixture",p->closeMonarchQualification());
+        waitFor("ordinary native class synchronizes original locked System",()->clientVars()!=null&&!clientVars().Player);
+        action("native System remains locked before fixture grant",()->check(!nativeSlsWindow.allowed(),"Ordinary class gameplay changed native System access"));
+        prepareClassTechniqueGroup(PowerFamily.SANS);
+        serverAction("prepare temporary native System window fixture",p->{
+            check(NativeHunterAccess.isSystemPlayer(p)&&com.huntersandgates.classes.HunterAdvancements.definition(p)
+                    .filter(job->job.id().equals("judgment")).isPresent(),"Original System artwork fixture requires its actual earned native class job and claim");
+            check(NativeHunterAccess.hasLearned(p,ability("bone_barrage")),"Sans skills missing before window test");
+            check(NativeHunterAccess.equip(p,ability("bone_barrage"),1),"Cannot equip fixture Bone Barrage");
+            check(NativeHunterAccess.equip(p,ability("shortcut"),2),"Cannot equip fixture Shortcut");
+            check(NativeHunterAccess.equip(p,ability("gaster_blaster"),3),"Cannot equip fixture Gaster Blaster");
+            vars(p).PskillPage=1;
+            vars(p).syncPlayerVariables(p);
+        });
+        waitFor("temporary native System access and slots synchronized",()->clientVars()!=null&&clientVars().Player
+                &&ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player,1))
+                &&ability("shortcut").equals(NativeHunterAccess.equipped(mc.player,2))
+                &&ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player,3))
+                &&nativeSlsWindow.allowed());
+        action("open actual native equipped skills window",nativeSlsWindow::open);
+        waitFor("native equipped skills window draws three original icons",nativeSlsWindow::ready);
+        screenshot("native_sls_skills", -1);
+        action("close actual native equipped skills window",nativeSlsWindow::close);
+        waitFor("native equipped skills window closed",nativeSlsWindow::closed);
+        serverAction("restore original native System access",p->{closeMonarchQualification();check(!NativeHunterAccess.isSystemPlayer(p),"Owned System fixture restores its exact original locked state");vars(p).syncPlayerVariables(p);});
+        waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
+
         prepareClassTechniqueGroup(PowerFamily.SANS);
         action("request actual appearance editor through client command",
                 () -> mc.player.connection.sendCommand("hunterappearance edit"));
@@ -988,12 +1015,13 @@ public final class RenderedClientSmoke {
             serverAwait("ordinary native Mage paid projectile damages actual target",NativeSocietyClientProbe::observeDamage);
             serverAction("native NPC growth saved with native profile",NativeSocietyClientProbe::beforeSave);
             prepareClassTechniqueGroup(PowerFamily.SANS);
-            serverFixture("prepare managed native Kinetic fixture", NativeKineticClientProbe::prepare);
-            action("arm native NPC Kinetic wave framebuffer capture", () -> beginCapture("npc_kinetic_release", KINETIC_EFFECT_CAPTURE));
-            serverAction("actual native NPC guard earns Kinetic energy", NativeKineticClientProbe::earnGuard);
-            serverAwait("native NPC Kinetic AI spends charge and native fatigue", NativeKineticClientProbe::observeRelease);
-            waitFor("native NPC Kinetic wave rendered screenshot", () -> screenshots.containsKey("npc_kinetic_release"));
-            serverAction("native Kinetic state saved without transient charge", NativeKineticClientProbe::beforeSave);
+            serverFixture("prepare managed native Tank class fixture", NativeTankGuardClientProbe::prepare);
+            action("arm native NPC Tank Bulwark framebuffer capture", () -> beginCapture("npc_tank_bulwark", NATIVE_TANK_EFFECT_CAPTURE));
+            serverAction("actual native NPC Tank guard cannot create retired charge", NativeTankGuardClientProbe::earnGuard);
+            serverAwait("native NPC Tank AI pays once for actual class Bulwark", NativeTankGuardClientProbe::observeBulwark);
+            waitFor("native NPC Tank Bulwark rendered screenshot", () -> screenshots.containsKey("npc_tank_bulwark"));
+            serverAction("native Tank class state saved without retired charge", NativeTankGuardClientProbe::beforeSave);
+            serverAction("release player native job before unique Healer advancement scene",p->closeMonarchQualification());
             serverFixture("prepare mixed native squad encounter", NativeSquadClientProbe::prepare);
             serverAction("start mixed native squad encounter", NativeSquadClientProbe::start);
             serverAwait("native squad heals ally before custom offense", NativeSquadClientProbe::observeHeal);
@@ -1023,6 +1051,7 @@ public final class RenderedClientSmoke {
                     && mc.player.position().distanceToSqr(lootViewPosition) < .01);
             screenshot("npc_squad_loot", NATIVE_LOOT_CAPTURE);
             serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
+            prepareClassTechniqueGroup(PowerFamily.SANS);
         }
         if (ModList.get().isLoaded("hunter_society")) {societyPlan();phonePlan();}
         action("prepare actual Green Slime render camera", () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
@@ -1343,7 +1372,7 @@ public final class RenderedClientSmoke {
         if (ModList.get().isLoaded("hunter_society")) {
             serverAction("native NPC growth survives actual reconnect", NativeSocietyClientProbe::afterReconnect);
             serverAction("native NPC family and cooldown survive actual reconnect", NativeSocietyClientProbe::afterPowerReconnect);
-            serverAction("native Kinetic family and cooldown survive actual reconnect", NativeKineticClientProbe::afterReconnect);
+            serverAction("native Tank class and cooldown survive actual reconnect", NativeTankGuardClientProbe::afterReconnect);
             serverAction("native tournament enrollment survives actual reconnect",NativeTournamentEnrollmentClientProbe::afterReconnect);
             serverAction("native guild administration survives actual reconnect",NativeGuildAdministrationClientProbe::afterReconnect);
             serverAction("registered native rank and skin survive actual reconnect", NativePresentationClientProbe::afterReconnect);
@@ -1742,32 +1771,6 @@ public final class RenderedClientSmoke {
         screenshot("system_skill_textures", -1);
         action("close isolated System icon atlas fixture",()->mc.screen.onClose());
         waitFor("System icon fixture returns to gameplay",()->mc.screen==null);
-        serverAction("restore ordinary native class before original System window fixture",p->closeMonarchQualification());
-        waitFor("ordinary native class synchronizes original locked System",()->clientVars()!=null&&!clientVars().Player);
-        action("native System remains locked before fixture grant",()->check(!nativeSlsWindow.allowed(),"Ordinary class gameplay changed native System access"));
-        prepareClassTechniqueGroup(PowerFamily.SANS);
-        serverAction("prepare temporary native System window fixture",p->{
-            check(NativeHunterAccess.isSystemPlayer(p)&&com.huntersandgates.classes.HunterAdvancements.definition(p)
-                    .filter(job->job.id().equals("judgment")).isPresent(),"Original System artwork fixture requires its actual earned native class job and claim");
-            check(NativeHunterAccess.hasLearned(p,ability("bone_barrage")),"Sans skills missing before window test");
-            check(NativeHunterAccess.equip(p,ability("bone_barrage"),1),"Cannot equip fixture Bone Barrage");
-            check(NativeHunterAccess.equip(p,ability("shortcut"),2),"Cannot equip fixture Shortcut");
-            check(NativeHunterAccess.equip(p,ability("gaster_blaster"),3),"Cannot equip fixture Gaster Blaster");
-            vars(p).PskillPage=1;
-            vars(p).syncPlayerVariables(p);
-        });
-        waitFor("temporary native System access and slots synchronized",()->clientVars()!=null&&clientVars().Player
-                &&ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player,1))
-                &&ability("shortcut").equals(NativeHunterAccess.equipped(mc.player,2))
-                &&ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player,3))
-                &&nativeSlsWindow.allowed());
-        action("open actual native equipped skills window",nativeSlsWindow::open);
-        waitFor("native equipped skills window draws three original icons",nativeSlsWindow::ready);
-        screenshot("native_sls_skills", -1);
-        action("close actual native equipped skills window",nativeSlsWindow::close);
-        waitFor("native equipped skills window closed",nativeSlsWindow::closed);
-        serverAction("restore original native System access",p->{closeMonarchQualification();check(!NativeHunterAccess.isSystemPlayer(p),"Owned System fixture restores its exact original locked state");vars(p).syncPlayerVariables(p);});
-        waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
         action("verify actual renderer environment at completion",()->shaderEnvironment.sample("completed"));
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,
@@ -1778,6 +1781,11 @@ public final class RenderedClientSmoke {
         if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
             action("verify exact SLR trial runtime at completion", () ->
                     slrAddonCompletion=com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed"));
+        // This exact whole-capability fixture cleanup belongs AFTER every real
+        // gameplay, economy, quest and saved-world observation in the disposable world.
+        serverAction("restore completed disposable native job scope after all gameplay and saved-world checks",p->{
+            closeMonarchQualification();check(!NativeHunterAccess.isSystemPlayer(p),"Final disposable fixture cleanup restores its original native System state");
+        });
         action("clean singleplayer shutdown", this::disconnectTestWorld);
     }
 
@@ -1895,6 +1903,7 @@ public final class RenderedClientSmoke {
                                 &&widget.getY()+widget.getHeight()<=mc.screen.height,"Class advancement widget leaves the native viewport");
             editWidget("NPC candidates per million").setValue("1002");
             unsaved[0]=classAdvancementsScreen().draft();revisions[0]=classAdvancementsScreen().revision();
+            evidence.put("base_revision",revisions[0]);
         });
         serverAction("unapplied class advancement draft preserves server rules",p->check(PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1001,
                 "Local class rules changed the server before Apply"));
@@ -1907,11 +1916,17 @@ public final class RenderedClientSmoke {
             }
             evidence.put("advancement_resize_preserved",true);
         });
+        if(!Boolean.getBoolean("huntersgates.hunterClassesOnly")){
+            screenCapture("class_advancement_draft");
+            action("show actual unsaved class controls at desktop scale",()->{mc.options.guiScale().set(1);mc.resizeDisplay();});
+            screenCapture("class_advancement_draft_wide");
+            action("restore ordinary class control scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
+        }
         serverAction("prepare real concurrent class advancement revision",p->{
             var snapshot=PowerPolicyServer.snapshot(p);
             var changed=snapshot.policy().withMonarchs(snapshot.policy().monarchs().withCandidateChance(1003));
             var reply=PowerPolicyServer.update(p.server,snapshot.revision(),changed);
-            check(reply.status().equals("applied"),"Concurrent class rule update failed");revisions[1]=reply.snapshot().revision();
+            check(reply.status().equals("applied"),"Concurrent class rule update failed");revisions[1]=reply.snapshot().revision();evidence.put("conflict_revision",revisions[1]);
         });
         action("submit stale class advancement draft through actual owner packet",()->clickWidget("Apply"));
         waitFor("class advancement conflict keeps the unsaved draft and base revision",()->{
@@ -1924,6 +1939,7 @@ public final class RenderedClientSmoke {
                     "Conflicting class rules remain submittable before explicit reload");
             evidence.put("advancement_stale_rejected",true);evidence.put("advancement_draft_preserved",true);return true;
         });
+        if(!Boolean.getBoolean("huntersgates.hunterClassesOnly"))screenCapture("class_advancement_conflict");
         serverAction("stale class advancement payload preserves concurrent server rules",p->{
             var snapshot=PowerPolicyServer.snapshot(p);
             check(snapshot.revision()==revisions[1]&&snapshot.policy().monarchs().candidateChancePerMillion()==1003,
@@ -1939,6 +1955,7 @@ public final class RenderedClientSmoke {
         waitFor("class advancement owner receives applied reply",()->classAdvancementsScreen().readyForEditing()
                 &&classAdvancementsScreen().resultStatus().equals("applied")&&classAdvancementsScreen().draft().monarchs().candidateChancePerMillion()==1002);
         action("retain actual class rule reload observation",()->evidence.put("advancement_explicit_reload",true));
+        if(!Boolean.getBoolean("huntersgates.hunterClassesOnly"))screenCapture("class_advancement_applied");
     }
 
     private void verifyClassBrowserBounds(){
@@ -2247,7 +2264,7 @@ public final class RenderedClientSmoke {
                     clearTargets(p);
                     var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("sololeveling:hunter"));
                     var opponent=(net.solocraft.entity.HunterEntity)type.create(p.serverLevel());opponent.setNoAi(true);opponent.setNoGravity(true);opponent.setPos(.5,81,7);
-                    opponent.getPersistentData().putString("huntersgates_family_v1","fire");NpcPowerProfiles.ensure(opponent);p.serverLevel().addFreshEntity(opponent);galleryOpponent=opponent.getUUID();
+                    opponent.getEntityData().set(net.solocraft.entity.HunterEntity.DATA_HunterClass,"Mage");NpcPowerProfiles.ensure(opponent);p.serverLevel().addFreshEntity(opponent);galleryOpponent=opponent.getUUID();
                     if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY&&s.text("mode","").equals("replay")))check(PowerEngine.execute(p,PowerCatalog.get().abilities().get(skill.family()+"_1")),"Cannot prepare captured echo");
                 }
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.KINETIC_RELEASE)){
@@ -4623,7 +4640,7 @@ public final class RenderedClientSmoke {
         captureMinimumAge = isNpcBeamCapture(name) ? 0
                 : kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
         captureAfterFrames = kind == -2 ? renderedFrames + 2
-                : worldFrames + (kind < 0 && kind != KINETIC_EFFECT_CAPTURE ? 4 : 0);
+                : worldFrames + (kind < 0 && kind != NATIVE_TANK_EFFECT_CAPTURE ? 4 : 0);
         captureViewApplied = false;
         frameSourceConstructAge=frameSourceVisualAge=frameVisibleSourceConstructAge=-1;
         check(captureDiagnostics.containsKey(name)||captureDiagnostics.size()<MAX_CAPTURE_DIAGNOSTICS,
@@ -4639,7 +4656,7 @@ public final class RenderedClientSmoke {
             event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
         }
         if (finished || captureName == null
-                || captureKind < 0 && captureSource == null && captureKind != KINETIC_EFFECT_CAPTURE && captureKind != NATIVE_LOOT_CAPTURE
+                || captureKind < 0 && captureSource == null && captureKind != NATIVE_TANK_EFFECT_CAPTURE && captureKind != NATIVE_LOOT_CAPTURE
                 || mc.level == null || mc.player == null) return;
         if (captureKind == NATIVE_LOOT_CAPTURE) {
             var item = clientEntity(NativeSquadClientProbe.observedLootId());
@@ -5048,7 +5065,10 @@ public final class RenderedClientSmoke {
                 // Correlate the native NPC capture with the exact construct
                 // observed on the server, not any player cast in the same scene.
                 if (isNpcBeamCapture(captureName) && !construct.getUUID().equals(npcBeamId(captureName))) continue;
-                if (isNpcBeamCapture(captureName)) {
+                boolean nativeMage="npc_class_mage".equals(captureName);
+                if(nativeMage&&(!construct.getUUID().equals(NativeSocietyClientProbe.observedConstructId())
+                        ||construct.kind()!=PowerConstructEntity.SPELL||!construct.sourceAbility().equals("fire_1")))continue;
+                if (isNpcBeamCapture(captureName)||nativeMage) {
                     frameNpcConstructAge = construct.visualAge();
                     frameNpcBeamLength = construct.beamLength();
                 }
@@ -5077,11 +5097,11 @@ public final class RenderedClientSmoke {
                     beamGeometry.put("length",construct.beamLength());beamGeometry.put("direction",List.of(construct.visualDirection().x,construct.visualDirection().y,construct.visualDirection().z));
                     beamGeometry.put("yaw",construct.getYRot());beamGeometry.put("pitch",construct.getXRot());
                 }
-            } else if (entity instanceof PowerEffectEntity effect && "npc_kinetic_release".equals(captureName)
-                    && effect.getUUID().equals(NativeKineticClientProbe.observedEffectId())
-                    && effect.style() == PowerEffectEntity.WAVE && event.getFrustum().isVisible(effect.getBoundingBoxForCulling())) {
+            } else if (entity instanceof PowerEffectEntity effect && "npc_tank_bulwark".equals(captureName)
+                    && effect.getUUID().equals(NativeTankGuardClientProbe.observedEffectId())
+                    && effect.style()==PowerEffectEntity.DOME&&event.getFrustum().isVisible(effect.getBoundingBoxForCulling())) {
                 check(mc.getEntityRenderDispatcher().getRenderer(effect) instanceof PowerEffectRenderer,
-                        "Synchronized Kinetic wave is missing its production renderer");
+                        "Actual native Tank Bulwark is missing its production renderer");
                 frameNpcWaveId = effect.getUUID();
                 frameNpcWaveAge = effect.age();
                 frameNpcWaveLifetime = effect.lifetime();
@@ -5413,7 +5433,8 @@ public final class RenderedClientSmoke {
         }
         if (isNpcBeamCapture(captureName)
                 && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) {captureRejected(CaptureBlocker.NPC_BEAM_NOT_FIRING);return;}
-        if (captureKind == KINETIC_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
+        if("npc_class_mage".equals(captureName)&&frameNpcConstructAge<4){captureRejected(CaptureBlocker.KIND_NOT_VISIBLE);return;}
+        if (captureKind == NATIVE_TANK_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
                 || frameNpcWaveAge < 2 || frameNpcWaveAge >= Math.min(9, frameNpcWaveLifetime))) {captureRejected(CaptureBlocker.NPC_WAVE_NOT_READY);return;}
         if (captureName.equals("gaster_blaster")&&(!observedCrimsonEyeCue||!NativeEyeLayerSmoke.crimsonBlasterSubmitted()))return;
         if (captureName.equals("gaster_beam")&&!frameFiringBlaster)return;
@@ -5755,7 +5776,7 @@ public final class RenderedClientSmoke {
                     capture.put("beam_length",frameGalleryBeamLength);
                     capture.put("render_component",frameFormationNodes>0?"formation_firing":PowerCatalog.get().abilities().get(captureSource).family().equals("sans")?"legacy_construct_2":"beam_firing");
                 }
-                capture.put("viewpoint", captureKind==NATIVE_LOOT_CAPTURE?"test-only close first-person item view; reward unchanged":guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == KINETIC_EFFECT_CAPTURE
+                capture.put("viewpoint", captureKind==NATIVE_LOOT_CAPTURE?"test-only close first-person item view; reward unchanged":guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == NATIVE_TANK_EFFECT_CAPTURE
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 if(name.startsWith("fx_")||name.startsWith("gate_gallery_")
                         ||name.startsWith("equipment_gallery_")||name.equals("equipment_uv_sweep"))
@@ -5792,10 +5813,16 @@ public final class RenderedClientSmoke {
                     capture.put("charge_ticks", npcBeamChargeTicks());
                     capture.put("beam_length", frameNpcBeamLength);
                 }
-                if (captureKind == KINETIC_EFFECT_CAPTURE) {
+                if(name.equals("npc_class_mage")){
+                    capture.put("actor","managed_native_class_npc");capture.put("native_class","sololeveling:combat_mage");
+                    capture.put("caster_entity_uuid",NativeSocietyClientProbe.casterEntityId().toString());
+                    capture.put("construct_uuid",NativeSocietyClientProbe.observedConstructId().toString());
+                    capture.put("source_ability","fire_1");capture.put("construct_age",frameNpcConstructAge);
+                }
+                if (captureKind == NATIVE_TANK_EFFECT_CAPTURE) {
                     capture.put("actor", "managed_native_npc");
                     capture.put("effect_uuid", frameNpcWaveId.toString());
-                    capture.put("effect_style", PowerEffectEntity.WAVE);
+                    capture.put("effect_style",PowerEffectEntity.DOME);
                     capture.put("effect_age", frameNpcWaveAge);
                     capture.put("effect_lifetime", frameNpcWaveLifetime);
                     capture.put("effect_radius", frameNpcWaveRadius);
@@ -5849,6 +5876,15 @@ public final class RenderedClientSmoke {
                         capture.put("creation_draft",screen.isCreationDraft());capture.put("widgets_in_bounds",true);
                         capture.put("native_class",mc.player==null?"creation":NativeHunterAccess.hunterClass(mc.player).toString());
                         capture.put("gui_width",screen.width);capture.put("gui_height",screen.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen screen){
+                        for(var widget:widgets(screen.children()))if(widget.visible)check(widget.getX()>=0&&widget.getY()>=0
+                                &&widget.getX()+widget.getWidth()<=screen.width&&widget.getY()+widget.getHeight()<=screen.height,
+                                "Actual class advancement capture leaves a widget outside the native viewport");
+                        capture.put("screen","class_advancements");capture.put("widgets_in_bounds",true);
+                        capture.put("result_status",screen.resultStatus());capture.put("base_revision",screen.revision());
+                        capture.put("candidate_chance",screen.draft().monarchs().candidateChancePerMillion());
+                        capture.put("monarch_mode",screen.draft().monarchs().mode().name());
+                        capture.put("gui_width",screen.width);capture.put("gui_height",screen.height);capture.put("gui_scale",mc.options.guiScale().get());
                     } else if (mc.screen instanceof PowerSettingsScreen screen) {
                         capture.put("screen", "huntersgates_settings");
                         capture.put("page", screen.page().name());
@@ -6542,7 +6578,9 @@ public final class RenderedClientSmoke {
         try {
             Files.createDirectories(output);
             Map<String, Object> evidence = new LinkedHashMap<>();
-            evidence.put("schema", 1);
+            boolean fullClassScope=!Boolean.getBoolean("huntersgates.hunterClassesOnly")&&!MonarchAuraClientProbe.requested()
+                    &&!SlrSystemRoutingProbe.requested()&&focusedGallery.isEmpty();
+            evidence.put("schema",fullClassScope?2:1);
             evidence.put("status", status);
             evidence.put("native_hunter_classes",Map.copyOf(hunterClassEvidence));
             evidence.put("verification_scope",Boolean.getBoolean("huntersgates.hunterClassesOnly")?"focused_hunter_classes":MonarchAuraClientProbe.requested()?"focused_monarch_aura":SlrSystemRoutingProbe.requested()?"focused_system_routing":focusedGallery.isEmpty()?"full":"focused_gallery");
@@ -6675,7 +6713,7 @@ public final class RenderedClientSmoke {
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
                 if(npcCasterProbe.armed())evidence.put("npc_caster_gesture_diagnostic",npcCasterProbe.evidence());
-                evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());
+                evidence.put("native_tank_guard",NativeTankGuardClientProbe.evidence());
                 evidence.put("npc_squad", NativeSquadClientProbe.evidence());
                 evidence.put("native_presentation", NativePresentationClientProbe.evidence());
             }

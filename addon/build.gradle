@@ -1435,6 +1435,14 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
+// Preserve crash-report filenames and line numbers without shipping local-variable
+// debug tables in production. The required native runtime and complete source
+// companion remain bundled, and the original 20 MiB package limit stays intact.
+tasks.named('compileJava', JavaCompile) {
+    options.debug = true
+    options.debugOptions.debugLevel = 'source,lines'
+}
+
 tasks.withType(ProcessResources).configureEach {
     dependsOn verifyFamilySources
     // Development loads the provider as localRuntime. Advertising a nested JAR

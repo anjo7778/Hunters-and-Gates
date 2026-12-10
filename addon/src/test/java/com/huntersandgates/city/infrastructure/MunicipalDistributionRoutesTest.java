@@ -169,6 +169,35 @@ final class MunicipalDistributionRoutesTest {
         assertEquals(global.fragments().stream().map(MunicipalConduitNetworkLayout.Fragment::key).collect(java.util.stream.Collectors.toSet()),all.keySet());
         assertThrows(IllegalArgumentException.class,()->MunicipalConduitNetworkLayout.forCountry(infrastructure,f.roads,f.graph,f.cities,32));
     }
+    @Test void roadMaintenancePermitCannotEscapeOriginalCountryCellOrConstructionOwners(){
+        var f=fixture(223,true,true);var infrastructure=f.infrastructure.withCountryMunicipalDistribution();
+        var network=new MunicipalConduitCountryNetwork(infrastructure,f.roads,f.graph,f.cities);
+        var country=network.country(1);MunicipalRoadWorkAuthority.Permit permit=null;
+        MunicipalConduitNetworkLayout.Fragment selected=null;MunicipalConduitNetworkLayout.Sample sample=null;
+        for(var fragment:country.layout().fragments())for(var cell:fragment.cells()){
+            var admitted=MunicipalRoadWorkAuthority.admit(infrastructure,f.roads,country,fragment,cell);
+            if(admitted.isPresent()&&permit==null){permit=admitted.get();selected=fragment;sample=cell;}
+            if((cell.authority()&MunicipalConduitNetworkLayout.FACILITY)!=0)
+                assertTrue(admitted.isEmpty(),"A road permit cannot reinterpret building authority");
+        }
+        assertNotNull(permit);assertTrue(permit.fragment()>=65536);
+        assertTrue(MunicipalRoadWorkAuthority.matches(permit,infrastructure,f.roads,country));
+        var rederived=new MunicipalConduitCountryNetwork(infrastructure,f.roads,f.graph,f.cities).country(1);
+        assertTrue(MunicipalRoadWorkAuthority.matches(permit,infrastructure,f.roads,rederived),"Exact reload survives different transient fragment objects");
+        assertFalse(MunicipalRoadWorkAuthority.matches(permit,infrastructure,f.roads,network.country(0)));
+        var other=fixture(224,true,true);
+        assertFalse(MunicipalRoadWorkAuthority.matches(permit,other.infrastructure.withCountryMunicipalDistribution(),f.roads,country));
+        assertFalse(MunicipalRoadWorkAuthority.matches(permit,infrastructure,other.roads,country));
+        var original=permit;var fragment=selected;var cell=sample;
+        var copied=new MunicipalConduitNetworkLayout.Fragment(fragment.index(),fragment.key(),fragment.facility(),fragment.chunk(),fragment.mask(),fragment.cells());
+        assertThrows(IllegalArgumentException.class,()->MunicipalRoadWorkAuthority.admit(infrastructure,f.roads,country,copied,cell));
+        var moved=new MunicipalRoadWorkAuthority.Permit(original.infrastructure(),original.roads(),original.geometry(),original.country(),original.fragment(),original.source(),original.position().above(),original.channel());
+        assertFalse(MunicipalRoadWorkAuthority.matches(moved,infrastructure,f.roads,country));
+        var wrongChannel=new MunicipalRoadWorkAuthority.Permit(original.infrastructure(),original.roads(),original.geometry(),original.country(),original.fragment(),original.source(),original.position(),
+                original.channel()==MunicipalConduitGeometry.Channel.WATER?MunicipalConduitGeometry.Channel.ELECTRICITY:MunicipalConduitGeometry.Channel.WATER);
+        assertFalse(MunicipalRoadWorkAuthority.matches(wrongChannel,infrastructure,f.roads,country));
+        assertThrows(IllegalArgumentException.class,()->new MunicipalRoadWorkAuthority.Permit(original.infrastructure(),original.roads(),original.geometry(),0,original.fragment(),original.source(),original.position(),original.channel()));
+    }
     @Test void foreignSavedGeometryCannotAuthorizeDistribution(){
         var first=fixture(223,true,true);var foreign=fixture(224,true,true);
         assertThrows(IllegalArgumentException.class,()->MunicipalDistributionRoutes.create(first.infrastructure,foreign.roads,first.graph,first.cities));

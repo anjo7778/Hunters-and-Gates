@@ -206,14 +206,22 @@ public final class CityLifeCodec {
             put(s.trainingSessions,reservation.actor(),reservation);
         }
         for(JsonElement raw:array(root,"repairs",256)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn"),"id","facility","blocks","observedCycle","cursor","restored");
+            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","conduitSite"),"id","facility","blocks","observedCycle","cursor","restored");
             java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
             for(JsonElement value:array(row,"blocks",128)){
                 JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
                 if(properties.size()>16)throw invalid();Map<String,String> states=new java.util.TreeMap<>();properties.entrySet().forEach(e->states.put(e.getKey(),primitiveString(e.getValue())));
                 blocks.add(new RepairBlock(position(object(block.get("position"))),text(block,"block",128,false),states));
             }
-            RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK);
+            ConduitRepairSite conduitSite=null;
+            if(row.has("conduitSite")){
+                if(schema!=5)throw invalid();var site=object(row.get("conduitSite"));
+                fields(site,"infrastructure","roads","geometry","country","fragment","source","position","channel");
+                conduitSite=new ConduitRepairSite(text(site,"infrastructure",64,false),text(site,"roads",64,false),text(site,"geometry",64,false),
+                        integer(site,"country",0,31),integer(site,"fragment",0,MunicipalConduitState.COUNTRY_ID_SLOTS-1),text(site,"source",128,false),
+                        position(object(site.get("position"))),text(site,"channel",16,false));
+            }
+            RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK,conduitSite);
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
             job.bucketReturn=row.has("bucketReturn")&&flag(row,"bucketReturn");
             if(job.bucketReturn&&(job.work!=RepairWork.WATER_REFILL||!job.complete()))throw invalid();
@@ -476,8 +484,18 @@ public final class CityLifeCodec {
                     ||s.municipalOreMask==0||!MunicipalOrePolicy.validMask(s.municipalOreMask))throw invalid();
         }
         Set<UUID> repairCrew=new HashSet<>();
+        Set<Position> roadRepairCells=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
             if(!s.properties.containsKey(job.facility))throw invalid();
+            if(job.conduitSite!=null){
+                var site=job.conduitSite;var property=s.property(job.facility);
+                var claim=s.conduitNetwork==null?null:s.conduitNetwork.countryClaims().get(site.country());
+                if(s.conduitNetwork==null||!s.conduitNetwork.countryIndexed()||claim==null
+                        ||!site.infrastructure().equals(s.infrastructureFingerprint)||!site.geometry().equals(claim.fingerprint())
+                        ||site.fragment()%MunicipalConduitState.MAX_FRAGMENTS>=claim.fragments()
+                        ||property.country!=site.country()||!property.kind.equals("GOVERNMENT")
+                        ||!job.complete()&&!roadRepairCells.add(site.position()))throw invalid();
+            }
             if(job.bucketReturn&&!s.property(job.facility).kind.equals("GOVERNMENT"))throw invalid();
             if(job.repairWorker!=null&&(job.complete()&&!job.bucketReturn||!s.civilians.containsKey(job.repairWorker)||!repairCrew.add(job.repairWorker)))throw invalid();
         }

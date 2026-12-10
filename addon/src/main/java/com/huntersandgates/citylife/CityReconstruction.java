@@ -112,6 +112,10 @@ public final class CityReconstruction {
             if(job.work==RepairWork.WATER_REFILL){
                 inspected++;written+=MunicipalWaterMaintenance.advance(level,state,job,cycle);continue;
             }
+            // A separate road worksite must never fall through the historical
+            // building bounds/cursor path. Native access and material-backed
+            // execution are admitted by their explicit work owner.
+            if(job.work==RepairWork.ROAD_CONDUIT_RESTORE){inspected++;continue;}
             var property=state.property(job.facility);var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
             int restoredBefore=job.restored;
             if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null){

@@ -57,4 +57,36 @@ final class MunicipalConduitCountryStateTest {
         assertThrows(IllegalArgumentException.class,()->new MunicipalConduitState("unknown_policy","",Map.of()));
         assertThrows(IllegalArgumentException.class,()->new MunicipalDistrict("f/0/0/workshop/0",true,false,true));
     }
+    @Test void roadWorksiteRoundTripsOnlyUnderItsExactOriginalCountryGeometryAndWorkType(){
+        var state=state();state.conduitNetwork.bind("b".repeat(64),MunicipalConduitState.COUNTRY_ID_SLOTS);
+        state.conduitNetwork.bindCountry(1,"d".repeat(64),20);
+        var position=new CityLifeState.Position(40,68,50);String government="f/1/0/government/0";
+        var site=new CityLifeState.ConduitRepairSite(state.infrastructureFingerprint(),"e".repeat(64),"d".repeat(64),1,65537,government,position,"WATER");
+        var job=new CityLifeState.RepairJob(UUID.randomUUID(),government,List.of(new CityLifeState.RepairBlock(position,"minecraft:iron_block",Map.of())),3,
+                CityLifeState.RepairWork.ROAD_CONDUIT_RESTORE,site);
+        state.repairs.put(job.id(),job);long gold=state.totalGold();String saved=CityLifeCodec.encode(state);
+        var restored=CityLifeCodec.decode(saved);assertEquals(saved,CityLifeCodec.encode(restored));assertEquals(gold,restored.totalGold());
+        assertEquals(site,restored.repairs().iterator().next().conduitSite());
+        for(int variant=0;variant<13;variant++){
+            var root=JsonParser.parseString(saved).getAsJsonObject();var repair=root.getAsJsonArray("repairs").get(0).getAsJsonObject();var claim=repair.getAsJsonObject("conduitSite");
+            switch(variant){
+                case 0->repair.remove("conduitSite");
+                case 1->repair.addProperty("work","RESTORE_BLOCK");
+                case 2->claim.addProperty("country",0);
+                case 3->claim.addProperty("fragment",65556);
+                case 4->claim.addProperty("geometry","f".repeat(64));
+                case 5->claim.addProperty("infrastructure","f".repeat(64));
+                case 6->claim.addProperty("roads","not_a_digest");
+                case 7->claim.addProperty("source","f/1/0/hospital/0");
+                case 8->claim.addProperty("channel","ELECTRICITY");
+                case 9->claim.getAsJsonObject("position").addProperty("y",69);
+                case 10->claim.addProperty("allowOutsideFacility",true);
+                case 11->{var duplicate=repair.deepCopy();duplicate.addProperty("id",UUID.randomUUID().toString());root.getAsJsonArray("repairs").add(duplicate);}
+                case 12->root.addProperty("schema",4);
+            }
+            assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()),"Invalid explicit road repair authority "+variant);
+        }
+        assertThrows(IllegalArgumentException.class,()->new CityLifeState.RepairJob(UUID.randomUUID(),government,job.blocks(),3,CityLifeState.RepairWork.RESTORE_BLOCK,site));
+        assertThrows(IllegalArgumentException.class,()->new CityLifeState.RepairJob(UUID.randomUUID(),government,job.blocks(),3,CityLifeState.RepairWork.ROAD_CONDUIT_RESTORE));
+    }
 }

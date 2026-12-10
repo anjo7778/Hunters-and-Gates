@@ -29,7 +29,7 @@ public final class CityLifeState {
     public enum Job { CLERK, TEACHER, DOCTOR, NURSE, ENGINEER, DRIVER, COOK, POLICE, FIREFIGHTER, RESEARCHER, INSTRUCTOR, STUDENT, RETIRED, SOLDIER, RESOURCE_CLERK }
     public enum IncidentKind { GATE_BREAK, ESCAPED_MONSTER, FIRE, ROAD_ACCIDENT }
     public enum IncidentStatus { REPORTED, EVACUATING, RESPONDING, RECOVERY, CLOSED }
-    public enum RepairWork { RESTORE_BLOCK, WATER_REFILL }
+    public enum RepairWork { RESTORE_BLOCK, WATER_REFILL, ROAD_CONDUIT_RESTORE }
     public enum WorkCargoKind { REPAIR, DEVELOPMENT }
     public enum ParcelStatus { IN_TRANSIT, READY, RETURNED, CLAIMED }
     public enum JourneyKind { GUILD_GATE, INDEPENDENT_GATE, EMERGENCY }
@@ -269,12 +269,30 @@ public final class CityLifeState {
                 throw new IllegalArgumentException("Invalid repair cargo");
         }
     }
+    /** A saved road worksite is tied to one exact country geometry and native
+     * source. It is never interpreted as a building-footprint repair. */
+    public record ConduitRepairSite(String infrastructure,String roads,String geometry,int country,int fragment,
+                                    String source,Position position,String channel){
+        public ConduitRepairSite{
+            if(infrastructure==null||!infrastructure.matches("[a-f0-9]{64}")||roads==null||!roads.matches("[a-f0-9]{64}")
+                    ||geometry==null||!geometry.matches("[a-f0-9]{64}")||country<0||country>31||fragment<0||fragment>=32*65536
+                    ||fragment/65536!=country||channel==null||!Set.of("ELECTRICITY","WATER").contains(channel))
+                throw new IllegalArgumentException("Invalid original conduit repair site");
+            source=key(source);Objects.requireNonNull(position);
+        }
+        boolean material(String block){
+            return channel.equals("WATER")?"minecraft:iron_block".equals(block):Set.of("minecraft:copper_block",
+                    "minecraft:exposed_copper","minecraft:weathered_copper","minecraft:oxidized_copper",
+                    "minecraft:waxed_copper_block","minecraft:waxed_exposed_copper","minecraft:waxed_weathered_copper","minecraft:waxed_oxidized_copper").contains(block);
+        }
+    }
     public static final class RepairJob {
         final UUID id;
         final String facility;
         final List<RepairBlock> blocks;
         final long observedCycle;
         final RepairWork work;
+        final ConduitRepairSite conduitSite;
         int cursor, restored;
         // The ordered prefix remains authoritative. A missing recorded door
         // may temporarily select its exact later recorded supporting floor.
@@ -291,9 +309,17 @@ public final class CityLifeState {
         boolean bucketReturn;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work){
+            this(id,facility,blocks,cycle,work,null);
+        }
+        RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work,ConduitRepairSite conduitSite){
             this.id=Objects.requireNonNull(id);this.facility=key(facility);this.blocks=List.copyOf(blocks);nonnegative(cycle);observedCycle=cycle;
             this.work=Objects.requireNonNull(work);
+            this.conduitSite=conduitSite;
             if(blocks.isEmpty()||blocks.size()>128||blocks.stream().map(RepairBlock::position).distinct().count()!=blocks.size())throw new IllegalArgumentException("Invalid reconstruction job");
+            if((work==RepairWork.ROAD_CONDUIT_RESTORE)!=(conduitSite!=null)
+                    ||conduitSite!=null&&(blocks.size()!=1||!facility.equals(conduitSite.source())
+                    ||!blocks.getFirst().position().equals(conduitSite.position())||!conduitSite.material(blocks.getFirst().block())))
+                throw new IllegalArgumentException("Road repair requires its exact original cell and authority");
             if(work==RepairWork.WATER_REFILL&&(blocks.size()!=1||!blocks.getFirst().block().equals("minecraft:water_cauldron")
                     ||!blocks.getFirst().properties().equals(Map.of("level","3"))))throw new IllegalArgumentException("Invalid cistern refill job");
         }
@@ -304,6 +330,7 @@ public final class CityLifeState {
         public RepairCargo repairCargo(){return repairCargo;}
         public boolean bucketReturn(){return bucketReturn;}
         public RepairWork work(){return work;}
+        public ConduitRepairSite conduitSite(){return conduitSite;}
         public int supportIndex(){return supportIndex;}
         public Set<Integer> paidAhead(){return Set.copyOf(paidAhead);}
         int workIndex(){return supportIndex>=0?supportIndex:cursor;}

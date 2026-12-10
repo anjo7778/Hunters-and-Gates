@@ -31,9 +31,11 @@ public final class MunicipalDistributionServer {
     }
     private static final class Active {
         final String infrastructure;final MunicipalConduitNetworkLayout legacy;final MunicipalConduitCountryNetwork countries;
+        final InfrastructurePlan plan;final RoadConstructionPlan roads;
         final Map<Integer,Integer> cursors=new HashMap<>();final Map<Integer,Boolean> validated=new HashMap<>();
         int partitionCursor;MunicipalConduitState boundOwner;
         Active(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities){
+            this.plan=infrastructure;this.roads=roads;
             this.infrastructure=infrastructure.fingerprint();
             boolean partitioned=infrastructure.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalCountryDistribution);
             if(partitioned&&infrastructure.powerFacilities().stream().anyMatch(f->f.municipalDistribution()&&!f.municipalCountryDistribution()))
@@ -75,6 +77,32 @@ public final class MunicipalDistributionServer {
     }
     public static Optional<MunicipalConduitNetworkLayout> layoutFor(ServerLevel level,String facility){
         var active=ACTIVE.get(level);return active==null?Optional.empty():Optional.ofNullable(active.facility(facility)).map(Resolved::layout);
+    }
+    /** Pre-damage authority for a genuine already loaded original road cell.
+     * A caller must still retain the exact original block and all reconstruction
+     * obligations. This does not authorize a facility-bounds exception. */
+    static Optional<MunicipalRoadWorkAuthority.Permit> roadWorkPermit(ServerLevel level,CityLifeState state,BlockPos position){
+        var active=bound(level,state);if(active==null||active.countries==null)return Optional.empty();
+        var chunk=level.getChunkSource().getChunkNow(position.getX()>>4,position.getZ()>>4);
+        if(chunk==null||!chunk.hasData(RoadConstructionServer.CHUNK_PROOF)
+                ||!active.roads.fingerprint().equals(chunk.getData(RoadConstructionServer.CHUNK_PROOF)))return Optional.empty();
+        long key=MunicipalConduitNetworkLayout.chunkKey(position.getX()>>4,position.getZ()>>4);
+        for(var resolved:active.chunk(position.getX()>>4,position.getZ()>>4)){
+            if(!active.validCountry(level,state,resolved))continue;
+            var country=active.countries.country(resolved.country());
+            for(var fragment:resolved.layout().chunks().getOrDefault(key,List.of()))for(var cell:fragment.cells()){
+                if(!cell.position().equals(position))continue;
+                var source=state.property(fragment.facility());
+                if(source==null||source.country()!=resolved.country()||!source.owner().equals(CityLifeState.Owner.publicOwner(source.country()))
+                        ||source.locked()||source.renter()!=null)continue;
+                var expected=cell.channel()==MunicipalConduitGeometry.Channel.ELECTRICITY
+                        ?net.minecraft.world.level.block.Blocks.COPPER_BLOCK:net.minecraft.world.level.block.Blocks.IRON_BLOCK;
+                if(!MunicipalPowerFixtures.intact(chunk.getBlockState(position),expected))continue;
+                var permit=MunicipalRoadWorkAuthority.admit(active.plan,active.roads,country,fragment,cell);
+                if(permit.isPresent())return permit;
+            }
+        }
+        return Optional.empty();
     }
     private static Active bound(ServerLevel level,CityLifeState state){
         var active=ACTIVE.get(level);

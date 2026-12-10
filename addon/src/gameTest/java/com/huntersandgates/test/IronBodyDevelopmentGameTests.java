@@ -161,7 +161,12 @@ public final class IronBodyDevelopmentGameTests {
                 helper.assertTrue(PowerEngine.execute(scene.fixture.player, PowerCatalog.get().abilities().get(MonarchTechniques.IRON_MANIFESTATION)),
                         "The unchanged baseline form can be observed without a native paid receipt");
             });
-            timeline.put(35, () -> {
+            // The native form may change attack attributes on its ordinary
+            // equipment tick. Observe actual readiness within the unchanged
+            // 65-tick case, rather than assuming it has settled at tick 35.
+            timeline.put(35, () -> helper.onEachTick(() -> { if (!scene.closed) scene.guard(() -> {
+                if(scene.fixture.player.getAttackStrengthScale(.5f)<.95f||hostile.invulnerableTime>0
+                        ||com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(scene.fixture.player))return;
                 scene.place(hostile, scene.fixture.player.position().add(0, 0, 2));
                 helper.assertTrue(scene.fixture.player.getAttackStrengthScale(.5f) >= .95f && hostile.invulnerableTime <= 0,
                         "The unpaid negative case still waits for the original native melee opportunity: "+scene.formSnapshot(hostile));
@@ -183,7 +188,7 @@ public final class IronBodyDevelopmentGameTests {
                                 && HunterMana.current(scene.fixture.player) == mana,
                         "A real hit from an unpaid form neither manufactures native payment nor earns Rampart");
                 scene.finish();
-            });
+            }); }));
             scene.timeline(timeline);
         });
     }

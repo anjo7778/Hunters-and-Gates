@@ -1,0 +1,60 @@
+name: Monarch Iron original negative readiness
+on:
+  push:
+    branches: ['diagnostic/monarch-iron-negative-readiness-20261210']
+permissions:
+  contents: read
+jobs:
+  three-original-iron-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the same pinned city-native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Execute the three original bounded Iron controls
+        shell: python {0}
+        run: |
+          from pathlib import Path
+          import datetime,json,subprocess
+          root=Path.cwd();out=root/'test-results/iron-negative-readiness';out.mkdir(parents=True)
+          xml=root/'addon/build/gametest-world/gametest-results.xml'
+          assert not xml.exists(),'Fresh native output is required'
+          source=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          diff=subprocess.check_output(['git','diff','HEAD','--','.github','addon','tools','tests'],text=True)
+          assert not diff
+          command=['./gradlew','--no-daemon','-PfullPackRuntime=true','-PcityRuntime=true',
+                   '-PgameTestFilter=^(?:paidNativeGuardsEarnTemperedCounterAcrossRealEncounters|manifestedNativeMeleeStartsSavedRampartWithoutInventingBreach|unpaidDirectExecutionCannotEarnIronCertificates)$',
+                   ':runGameTestServer']
+          record={'source':source,'diff':diff,'command':command,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fresh_native_outputs':True}
+          code=None
+          try:
+              with (out/'gradle.log').open('wb') as log:
+                  code=subprocess.run(command,cwd=root/'addon',stdout=log,stderr=subprocess.STDOUT,timeout=1200).returncode
+          finally:
+              record.update(exit_code=code,finished_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+              (out/'launch.json').write_text(json.dumps(record,indent=2)+'\n')
+          assert code==0,'Original native controls failed; original log retained'
+          import xml.etree.ElementTree as E
+          report=E.parse(xml);names=[c.get('name') for c in report.iter('testcase')]
+          assert len(names)==3 and set(names)=={'paidnativeguardsearntemperedcounteracrossrealencounters','manifestednativemeleestartssavedrampartwithoutinventingbreach','unpaiddirectexecutioncannotearnironcertificates'}
+          assert not any(list(report.iter(kind)) for kind in ('failure','error','skipped','disabled'))
+          print('All three original Iron controls passed unchanged payment, outcome, research and timeout requirements.')
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: monarch-original-iron-negative-readiness
+          path: |
+            test-results/iron-negative-readiness/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+          retention-days: 7

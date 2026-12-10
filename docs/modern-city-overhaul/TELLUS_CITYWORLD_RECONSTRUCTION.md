@@ -911,3 +911,15 @@ CI now requires each of twenty exact names once, with no failures or skips.
 Source-build safety controls pass 13/13. New native present/absent runs,
 full geographic construction, same-world reopen and matched startup remain
 pending at this checkpoint. Schema-four final acceptance remains closed.
+
+
+The first a5af7fc4 native API run finished 19/20: the actual original ridge
+reproduction/positive and reservation negative both pass, as do all seventeen
+previous controls. The all-style fixture incorrectly assumed original plain
+FLATTOP draws extra roof blocks. Original drawEdgedRoof(doEdge=false, PLAIN)
+intentionally does nothing after the generator's preceding ceiling phase.
+The test now requires zero extra blocks for that exact original style, positive
+blocks for the other fifteen styles, and final out-of-envelope rejection for
+all sixteen. Production/native API source is unchanged. The failed source/XML,
+logs and normal stop are preserved in
+work/evidence/government-roof-a5af7fc4-present-v1; no twenty-case pass claimed.

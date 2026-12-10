@@ -83,7 +83,12 @@ public final class NativeGovernmentRoofGameTests {
                 try{NativeProceduralAdmission.beforeWrite(new BlockPos(box.minX()-1,83,box.minZ()),Blocks.STONE.defaultBlockState());}
                 catch(IllegalStateException expected){rejected=true;}
             }
-            h.assertTrue(rejected&&f.structuralBlocks()>0,"The original native style draws and still rejects a final structural escape: "+style);styles++;
+            h.assertTrue(rejected,"Every original native style must retain final structural escape rejection: "+style);
+            // Original plain FLATTOP deliberately adds no roof block: the native
+            // generator draws its structural ceiling in the preceding phase.
+            int blocks=f.structuralBlocks();
+            h.assertTrue(style.equals("FLATTOP")?blocks==0:blocks>0,
+                    "Preserve original plain roof behavior: "+style+" actual blocks="+blocks);styles++;
         }
         h.assertTrue(styles==16,"Every original native roof style must execute");h.succeed();
     }

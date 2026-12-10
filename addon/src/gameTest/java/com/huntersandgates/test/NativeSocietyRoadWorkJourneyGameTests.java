@@ -37,7 +37,7 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
                 NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+WORK_TICKS+1,
                 ()->{try{run.step();}catch(Exception failure){throw new IllegalStateException(failure);}},run::close,run::diagnostic);
     }
-    private static final class Work implements AutoCloseable {
+    static final class Work implements AutoCloseable {
         final GameTestHelper h;final NativeSocietyMunicipalJourneyGameTests.Journey j;
         final List<Map<String,Object>> milestones=new ArrayList<>();final ArrayDeque<Map<String,Object>> tail=new ArrayDeque<>();
         final Set<UUID> tickets=new LinkedHashSet<>();

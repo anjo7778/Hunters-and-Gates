@@ -53,7 +53,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
     static final class Journey implements AutoCloseable {
         final boolean repairRestart,roadMaintenance;
         com.huntersandgates.city.infrastructure.MunicipalConduitNetworkLayout roadConduits;
-        RoadNetworkPlan workGraph;CitySitePlan workCities;
+        RoadNetworkPlan workGraph;CitySitePlan workCities;CityTerrainSurvey.Result workTerrain;java.util.List<Country> workCountries;
         final boolean bucketReturnJourney;
         final String receiptFilename;
         final GameTestHelper helper;
@@ -204,7 +204,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             var access = RoadAccessPlanner.create(graph, List.of(), plan, terrain.countries(), terrain);
             road = RoadConstructionPlan.create(graph, cities, terrain, access, List.of(), (px, pz) -> new CityTerrainSurvey.Heights(70, 70));
             if(roadMaintenance){
-                workGraph=graph;workCities=cities;
+                workGraph=graph;workCities=cities;workTerrain=terrain;workCountries=countries;
                 roadConduits=new com.huntersandgates.city.infrastructure.MunicipalConduitCountryNetwork(plan,road,graph,cities).country(0).layout();
             }
             source = plan.repairSupplier().orElseThrow();

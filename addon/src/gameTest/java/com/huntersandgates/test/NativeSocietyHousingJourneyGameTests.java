@@ -509,6 +509,12 @@ public final class NativeSocietyHousingJourneyGameTests {
                         &&residentInsideTick.getOrDefault(id,-1L)>=now-1&&residentTravelled.get(id)>16
                         &&residentTickets.get(id).stream().map(t->TransportService.trip(level.getServer(),t)).anyMatch(t->t!=null&&t.status()==Status.ARRIVED),
                         "Each same-UUID original resident completes a real original ticket and physically enters the completed house");
+                var nativeHome=resident.getBrain().getMemory(MemoryModuleType.HOME).orElse(null);
+                helper.assertTrue(!com.huntersandgates.integration.ManagedWorkforceBrain.managed(resident)
+                                &&resident.getBrain().getSchedule()==net.minecraft.world.entity.schedule.Schedule.VILLAGER_DEFAULT
+                                &&(nativeHome==null||!nativeHome.dimension().equals(level.dimension())
+                                    ||!apartment.usableBounds().contains(Vec3.atBottomCenterOf(nativeHome.pos()))),
+                        "After actual occupancy each original resident regains its ordinary native schedule without the departed apartment bed; the temporary move cannot suppress future sleep");
             }
             helper.assertTrue(MunicipalPowerService.reading(level.getServer(),target.id()).available()&&MunicipalWaterService.reading(level.getServer(),target.id()).available()
                     &&CityLifeCodec.decode(CityLifeCodec.encode(state)).housing().occupied(),

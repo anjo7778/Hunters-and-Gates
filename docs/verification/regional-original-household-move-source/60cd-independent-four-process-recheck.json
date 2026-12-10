@@ -1,0 +1,222 @@
+{
+  "source": "60cd29324b1a77d8cb0203e4a95a4984df9ae7c4",
+  "utc": "2026-12-10T15:30:55.737888+00:00",
+  "originals": {
+    "daily-source.sha256": {
+      "bytes": 86,
+      "sha256": "4df6a7f93b2ac5f3c99996523fcfa249f726b02809b7356abff23df77ccaf45c"
+    },
+    "daily-first-two-verified.json": {
+      "bytes": 1427,
+      "sha256": "55820471674a6f5bb003057e1875c3fd0913db12f41135e9f8f4d9a5deff811a"
+    },
+    "daily-four-process-verified.json": {
+      "bytes": 1326,
+      "sha256": "7b686c3655b77c8d9d7ccb087b5e9bc20f31ae95fa4c5e7fd317be5d083c38a8"
+    },
+    "population-fresh-stopped.json": {
+      "bytes": 5127,
+      "sha256": "35711427f3054c26e98acd0d2ea29c8ec13605677d8f12d8ddc049737dfa44c0"
+    },
+    "population-fresh.json": {
+      "bytes": 63933,
+      "sha256": "4a3c8a4c424b07c57c787985521b8dec31e1e2b484466c435fdcf8bf97f98bfc"
+    },
+    "population-home-stopped.json": {
+      "bytes": 4995,
+      "sha256": "f39276f7986ac2c4d65204678f8ab7fe4f1a741c05ae5548729747eb4d36d003"
+    },
+    "population-home.json": {
+      "bytes": 777387,
+      "sha256": "c8e498c76e96795717754541c3f7764cba73d3933f62715e45ad2bfdd0d565b0"
+    },
+    "population-nextwork-stopped.json": {
+      "bytes": 5005,
+      "sha256": "5279d917a99eb5153d1a098e9ecab4a53f115ba0527d42b5e1aec027ee9d1904"
+    },
+    "population-nextwork.json": {
+      "bytes": 585687,
+      "sha256": "7c9d323c1aae7c5a23fc8103d2af521e7451faada63155be299360ee004291b1"
+    },
+    "population-original-owners/fresh/hunter_society.dat": {
+      "bytes": 722252,
+      "sha256": "826852ac90ca6b2f8265803809f51105a7c4391a14cc9ec5a09e75e8eb590e82"
+    },
+    "population-original-owners/fresh/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "population-original-owners/fresh/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "population-original-owners/fresh/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "population-original-owners/fresh/level.dat": {
+      "bytes": 6278,
+      "sha256": "043b6776dc95c6446cee18320a03bac3eab0e0d44e693307ed0cbc8a6ba126bf"
+    },
+    "population-original-owners/home/hunter_society.dat": {
+      "bytes": 872392,
+      "sha256": "6f78dcc399097c62335b35eb6ac9aa67046ec97b22bfb98aa381ec16c2c56c23"
+    },
+    "population-original-owners/home/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "population-original-owners/home/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "population-original-owners/home/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "population-original-owners/home/level.dat": {
+      "bytes": 6271,
+      "sha256": "b95b46b0aa51493275500c56f8eb18dd47dde2e94808e3dafa31189b942e3635"
+    },
+    "population-original-owners/nextwork/hunter_society.dat": {
+      "bytes": 920233,
+      "sha256": "8d9ffaba81b6d6c7fe3811a1b7d17cb823c0ba93fc6c84e9f4ddd7edecf3bc74"
+    },
+    "population-original-owners/nextwork/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "population-original-owners/nextwork/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "population-original-owners/nextwork/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "population-original-owners/nextwork/level.dat": {
+      "bytes": 6276,
+      "sha256": "b108b2f99b869963dc82f5055ee2594e00b94105e5e9f03d0cc3dd337d426beb"
+    },
+    "population-original-owners/reopen/hunter_society.dat": {
+      "bytes": 867442,
+      "sha256": "ca85ca7353d54c2686b4a697da947875e859a2d1130def4d3aa96f5b626d278a"
+    },
+    "population-original-owners/reopen/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "population-original-owners/reopen/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "population-original-owners/reopen/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "population-original-owners/reopen/level.dat": {
+      "bytes": 6280,
+      "sha256": "d1b56f2dd5921676edd8e53d7168d547629de70a83643e10f43cc2d7834fc7e9"
+    },
+    "population-progress.json": {
+      "bytes": 2675,
+      "sha256": "602c98615088c79b1a7145c2c0cf6e285fa24946b6bef151c4b58faa3ae419bb"
+    },
+    "population-reopen-stopped.json": {
+      "bytes": 5003,
+      "sha256": "3bfc16b008cdea5077eca3c65d606cf109f43028f264af383116f06ca6d6dad2"
+    },
+    "population-reopen.json": {
+      "bytes": 186622,
+      "sha256": "0db941c5dc2c9debc4bf4af980ba1f64c2ccb60c6656b74b94a3ae87990e8a98"
+    },
+    "population-source.json": {
+      "bytes": 1271041,
+      "sha256": "ee7e7e2005b9644adff232a1e8c6e94c7eb1c929c53d6ae00909f8e379ee8e1b"
+    },
+    "world/data/hunter_society.dat": {
+      "bytes": 920233,
+      "sha256": "8d9ffaba81b6d6c7fe3811a1b7d17cb823c0ba93fc6c84e9f4ddd7edecf3bc74"
+    },
+    "world/data/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "world/data/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "world/data/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "world/level.dat": {
+      "bytes": 6276,
+      "sha256": "b108b2f99b869963dc82f5055ee2594e00b94105e5e9f03d0cc3dd337d426beb"
+    }
+  },
+  "processes": {
+    "fresh": {
+      "process_id": 4114,
+      "session": "8b938ae8-1665-4eed-8d87-73444f9b7f16"
+    },
+    "reopen": {
+      "process_id": 4438,
+      "session": "88797e12-98f3-4297-88f3-2f2c0bddc0a2"
+    },
+    "home": {
+      "process_id": 4723,
+      "session": "414f5c33-c45d-4ce3-983a-71704e5a5587"
+    },
+    "nextwork": {
+      "process_id": 5265,
+      "session": "4eb32310-c9df-458c-833c-9ec9cd7d3803"
+    }
+  },
+  "original_saved_clocks": {
+    "fresh": [
+      468,
+      1019
+    ],
+    "reopen": [
+      2251,
+      2802
+    ],
+    "home": [
+      18001,
+      18552
+    ],
+    "nextwork": [
+      24481,
+      25032
+    ]
+  },
+  "daily_legs": {
+    "home": {
+      "b20c0717-f700-39b3-b385-9a7999820d91": {
+        "distance": 127.65188579143582,
+        "payments": 0,
+        "last_day_time": 18552
+      },
+      "9c089d10-f227-35e3-82d0-db4b6e37fb1b": {
+        "distance": 73.07849953418669,
+        "payments": 0,
+        "last_day_time": 18551
+      }
+    },
+    "nextwork": {
+      "b20c0717-f700-39b3-b385-9a7999820d91": {
+        "distance": 109.01032508434041,
+        "payments": 1,
+        "last_day_time": 25032
+      },
+      "9c089d10-f227-35e3-82d0-db4b6e37fb1b": {
+        "distance": 72.19542910586868,
+        "payments": 1,
+        "last_day_time": 24951
+      }
+    }
+  },
+  "total_gold": 1000000,
+  "scope": "Read-only replay of the existing original report, clock, owner, household, body/walk, funded wage and conservation checks across four distinct normally stopped processes. The original full hosted compiled/runtime-input verification is retained separately and was not rerun locally. No freight, mining, current-source industrial/recovery or combined acceptance."
+}

@@ -1,0 +1,50 @@
+{
+  "archives": [
+    {
+      "path": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4b-focused-modern-controls-failed\\16417935253.zip",
+      "sha256": "fa3690e336ed8f541b9795c8e292bd2d9b1f03e544183fbd17f054f23f7c3a40",
+      "bytes": 79079843,
+      "source": "4b286fa207ea89d2e50d7332b92f8846e078d60a",
+      "run": 48541852075
+    },
+    {
+      "path": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\60cd-four-process-daily-passed\\16417209280.zip",
+      "sha256": "9fe5d8f3f77ebb589ec8f90aae9db37f615a20a9250f682f997162927ea9efc0",
+      "bytes": 86095155,
+      "source": "60cd29324b1a77d8cb0203e4a95a4984df9ae7c4",
+      "run": 48539650756
+    }
+  ],
+  "copied_originals_and_clearly_named_derived_subset": {
+    "4b-original-control-results.json": {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4b-focused-modern-controls-failed\\original-control-results.json",
+      "bytes": 2134,
+      "sha256": "3622ce21ee587a5e48ff8af221f316bb1da0f485866f5c3044ef77064605f094"
+    },
+    "4b-original-native-failure.log": {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4b-focused-modern-controls-failed\\reports\\modern-failure-controls-native.log",
+      "bytes": 367428,
+      "sha256": "606c95f6eaf6070c177abd3b22ce037cb5ff414cbd9d19c586a9a8d9c3e15f69"
+    },
+    "4b-original-native-results.xml": {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4b-focused-modern-controls-failed\\reports\\addon\\build\\gametest-world-ci-modern-failures-48541852075-1\\gametest-results.xml",
+      "bytes": 1819,
+      "sha256": "48e66cd37ed766b506015d84de07b1d8fdd30af582c266ac97e04193a9a17add"
+    },
+    "4b-derived-original-housing-header.json": {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4b-focused-modern-controls-failed\\derived-original-housing-header.json",
+      "bytes": 224663,
+      "sha256": "2e9e15ee2b31c89cf8d7ae3e56fa021a886487e6473e3307b4c31c5cd86db998"
+    },
+    "60cd-original-four-process-verified.json": {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\60cd-four-process-daily-passed\\reports\\daily-four-process-verified.json",
+      "bytes": 1326,
+      "sha256": "7b686c3655b77c8d9d7ccb087b5e9bc20f31ae95fa4c5e7fd317be5d083c38a8"
+    },
+    "60cd-independent-four-process-recheck.json": {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\60cd-four-process-daily-passed\\independent-four-process-owner-clock-walk-recheck.json",
+      "bytes": 8130,
+      "sha256": "b5c4247ed58cc217361a27c49e1fedd89391b837b0803555292578fe76d82eee"
+    }
+  }
+}

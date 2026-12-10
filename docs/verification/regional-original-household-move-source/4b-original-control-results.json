@@ -1,0 +1,45 @@
+{
+  "source": "4b286fa207ea89d2e50d7332b92f8846e078d60a",
+  "run": 48541852075,
+  "artifact": 16417935253,
+  "originals": {
+    "modern-failure-controls-native.log": {
+      "bytes": 367428,
+      "sha256": "606c95f6eaf6070c177abd3b22ce037cb5ff414cbd9d19c586a9a8d9c3e15f69"
+    },
+    "addon/build/gametest-world-ci-modern-failures-48541852075-1/gametest-results.xml": {
+      "bytes": 1819,
+      "sha256": "48e66cd37ed766b506015d84de07b1d8fdd30af582c266ac97e04193a9a17add"
+    }
+  },
+  "summaries": [
+    {
+      "file": "addon/build/gametest-world-ci-modern-failures-48541852075-1/gametest-results.xml",
+      "actual_cases": 9,
+      "case_names": [
+        "obstructedendpointcannotauthorizelecterndescent",
+        "unfinishednativepathcannotauthorizelecterndescent",
+        "nativerecallpreservesactualinjuryandhistoricalsettlement",
+        "nativesurvivorsbuildonenestandrealcoredeathallowsonenativeclear",
+        "judgmentneedsactualharmlosesescapeddebtandexhaustsfinitereturn",
+        "changedendpointcannotreuseoriginalnativepathcompletion",
+        "existinghouseholdfundsentirehouseandactuallymovesintoit",
+        "airbornebodycannotauthorizelecterndescent",
+        "nativecompletedendpointdescendslecternedgeandresumespaidwork"
+      ],
+      "failed": [
+        {
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "messages": [
+            {
+              "attributes": {
+                "message": "(2568129, -60, -8428760) Both original residents must physically arrive within the independent2,400-tick occupancy window: chunks=98/io=98/ticking=98/distance=98/wall_ms=70594/game_tick=43781/stage=waiting_for_real_household_arrivals/demand_cycle=1/build_cycle=2/native_cycle=2/last_simulation_tick=24098/cursor=391/pickups=82/target=null/body=(1466663.4658983771, 72.8125, 1441014.937636679)/lookup=true/on_ground=true/distance_squared=none/path_target=none/path_end=none/path_done=true/build_elapsed=19682/last_placement=41369/walked=6387.203123499261/occupancy_elapsed=2400"
+              },
+              "text": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

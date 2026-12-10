@@ -14,6 +14,9 @@ import net.minecraft.world.entity.npc.Villager;
  * This owner requests work from CityDevelopment and uses original travel; it
  * never manufactures residents, construction materials, routes or arrivals. */
 public final class CityHousingDemand {
+    // Only brains temporarily claimed by this unfinished move. No durable
+    // identity, trip, home or arrival is stored outside the original owners.
+    private static final java.util.Map<Villager,net.minecraft.world.entity.ai.Brain<?>> MOVE_BRAINS=new java.util.WeakHashMap<>();
     private CityHousingDemand(){}
     static void advance(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility target,long cycle){
         if(state.reconstructionCommit||!level.getServer().isSameThread()||!MunicipalPowerService.bound(state,plan)
@@ -49,7 +52,9 @@ public final class CityHousingDemand {
                             &&entity instanceof Villager body&&body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&body.onGround()
                             &&target.usableBounds().contains(body.position()))witnessed.add(id);
                 }
-                state.completeHousingOccupancy(target.id(),cycle,witnessed);
+                if(state.completeHousingOccupancy(target.id(),cycle,witnessed))
+                    for(var id:demand.members)if(level.getEntity(id) instanceof Villager body)
+                        releaseWalk(level,state,state.civilian(id),body);
             }
         }
         if(state.changes()!=before)SocietyServices.changed(level.getServer());
@@ -71,6 +76,67 @@ public final class CityHousingDemand {
             else{person.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,person,target.id());}
         }
         state.changed();return true;
+    }
+    /** After the original paid trip finishes, its ledger location is not a
+     * physical room entry. Give only this original applicant the remaining
+     * native walk; the original all-member occupancy predicate stays above. */
+    static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian person,Villager body){
+        var demand=state.housingFor(person.id);
+        if(state.reconstructionCommit)return demand!=null&&demand.purchased&&!demand.occupied;
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        var target=plan==null||demand==null?null:plan.facility(demand.facility).orElse(null);
+        var property=target==null?null:state.property(target.id());
+        if(demand==null||!demand.purchased||demand.occupied
+                ||person.health<16||person.recoveryUntil>=0||!CityRepairCrew.incidentFree(state,person)
+                ||person.trip!=null||!person.destination.isEmpty()||target==null||!person.location.equals(target.id())
+                ||!MunicipalPowerService.bound(state,plan)||!target.municipalHousingLot()
+                ||property==null||!property.mayEnter(person.id,CityLifeService.cycle(level.getServer()))
+                ||!InfrastructureServer.isReady(level,target.id())||!state.housingApplicantIntact(demand)
+                ||!body.isAlive()||body.isRemoved()||body.isPassenger()||level.getEntity(person.id)!=body
+                ||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)){
+            releaseWalk(level,state,person,body);return false;
+        }
+        person.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+        if(!com.huntersandgates.integration.ManagedWorkforceBrain.managed(body)){
+            com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,body);
+            MOVE_BRAINS.put(body,body.getBrain());
+        }
+        if(body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC))return true;
+        if(body.onGround()&&target.usableBounds().contains(body.position())){
+            body.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+            body.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH);
+            body.getNavigation().stop();return true;
+        }
+        var cell=CityLifeService.housingActivityPoint(level,target,person.id,body);
+        if(cell==null){
+            body.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+            body.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH);
+            body.getNavigation().stop();return true;
+        }
+        body.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,
+                new net.minecraft.world.entity.ai.memory.WalkTarget(cell,.65f,0));
+        HunterCityTravel.navigateTransit(level,body,cell,.25);
+        return true;
+    }
+    /** Restore ordinary native schedules only for the exact brain this move
+     * temporarily claimed. A pre-existing managed worker keeps its owner. */
+    private static void releaseWalk(ServerLevel level,CityLifeState state,Civilian person,Villager body){
+        var claimed=MOVE_BRAINS.remove(body);
+        if(claimed==null||body.getBrain()!=claimed||level.getEntity(body.getUUID())!=body)return;
+        var demand=person==null?null:state.housingFor(person.id);
+        if(demand!=null&&demand.occupied&&person.home.equals(demand.facility)){
+            var origin=InfrastructureServer.facility(level,demand.origin).orElse(null);
+            var home=body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).orElse(null);
+            if(origin!=null&&home!=null&&home.dimension().equals(level.dimension())
+                    &&origin.usableBounds().contains(net.minecraft.world.phys.Vec3.atBottomCenterOf(home.pos()))){
+                body.releasePoi(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME);
+                body.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME);
+            }
+        }
+        body.getNavigation().stop();
+        body.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+        body.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH);
+        body.refreshBrain(level);
     }
     static List<String> status(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){
         var plan=InfrastructureServer.planFor(level).orElse(null);if(!MunicipalPowerService.bound(state,plan))return List.of();

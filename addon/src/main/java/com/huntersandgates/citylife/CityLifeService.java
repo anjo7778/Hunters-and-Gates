@@ -683,7 +683,8 @@ public final class CityLifeService {
                 &&(CityDisasterService.physicalResponse(level,state,person,responder)
                     ||CityRepairCrew.physicalResponse(level,state,person,responder)
                     ||CityDevelopment.physicalResponse(level,state,person,responder)
-                    ||MunicipalRegionalProduction.physicalResponse(level,state,person,responder))){
+                    ||MunicipalRegionalProduction.physicalResponse(level,state,person,responder)
+                    ||CityHousingDemand.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
@@ -760,7 +761,8 @@ public final class CityLifeService {
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
                 ||CityRepairCrew.physicalResponse(level,state,person,villager)
                 ||CityDevelopment.physicalResponse(level,state,person,villager)
-                ||MunicipalRegionalProduction.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
+                ||MunicipalRegionalProduction.physicalResponse(level,state,person,villager)
+                    ||CityHousingDemand.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         var plan=person==null?null:InfrastructureServer.planFor(level).orElse(null);
         if(person!=null&&nativeLocalPending(person,plan)){
             nativeLocalWalk(level,state,person,plan,villager);state.changed();SocietyServices.changed(level.getServer());return;
@@ -819,6 +821,22 @@ public final class CityLifeService {
             if(eligible.test(candidate)&&safeSpawn(level,candidate,ignored))return candidate;
         }
         return eligible.test(facility.entrance())&&safeSpawn(level,facility.entrance(),ignored)?facility.entrance():null;
+    }
+    /** Reuse the original bounded room candidates. A housing move needs an
+     * interior cell and an exact actual native path, within the existing
+     * local walking bound. Missing terrain or a blocked room holds the move. */
+    static BlockPos housingActivityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Villager body){
+        return activityPoint(level,facility,identity,body,candidate->{
+            if(!facility.usableBounds().contains(Vec3.atBottomCenterOf(candidate))
+                    ||body.distanceToSqr(Vec3.atBottomCenterOf(candidate))>NATIVE_LOCAL_WALK*NATIVE_LOCAL_WALK)return false;
+            int minX=Math.min(body.getBlockX(),candidate.getX())-8,maxX=Math.max(body.getBlockX(),candidate.getX())+8;
+            int minZ=Math.min(body.getBlockZ(),candidate.getZ())-8,maxZ=Math.max(body.getBlockZ(),candidate.getZ())+8;
+            for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)
+                for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)if(!level.hasChunk(x,z))return false;
+            var path=body.getNavigation().createPath(candidate,0);
+            return path!=null&&path.canReach()&&path.getTarget().equals(candidate)&&path.getEndNode()!=null
+                    &&path.getEndNode().asBlockPos().equals(candidate);
+        });
     }
     static boolean safeSpawn(ServerLevel level, BlockPos pos,Entity ignored) {
         AABB body=new AABB(pos.getX()+.2,pos.getY(),pos.getZ()+.2,pos.getX()+.8,pos.getY()+1.95,pos.getZ()+.8);

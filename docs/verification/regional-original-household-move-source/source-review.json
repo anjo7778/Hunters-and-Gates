@@ -1,0 +1,9 @@
+{
+  "parent_source": "393708d68e34ff010ef0dc97c2f90db0bec6735b",
+  "utc": "2026-12-10T15:59:04.261981+00:00",
+  "status": "SOURCE_REVIEWED_NATIVE_NOT_EXECUTED",
+  "original_build_and_occupancy_limits_retained": true,
+  "actual_original_identity_paid_ticket_and_grounded_foot_entry_requirements_retained": true,
+  "workflow_yaml_and_embedded_python_parse": true,
+  "scope": "Static source review and retained historical evidence only. Current Java compilation, native housing and full combined acceptance await exact-source CI."
+}

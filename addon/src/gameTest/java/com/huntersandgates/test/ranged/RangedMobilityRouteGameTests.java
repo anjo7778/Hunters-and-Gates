@@ -33,6 +33,7 @@ public final class RangedMobilityRouteGameTests {
             h.assertTrue(clear.denial()==RangedMobilityRoute.Denial.NONE,"Actual loaded floor and entire swept route are clear");
             for(int y=3;y<=5;y++)h.setBlock(new BlockPos(5,y,3),Blocks.STONE);
             h.assertTrue(!clear.plan().orElseThrow().current(),"A newly blocked real route invalidates its old plan");
+            h.assertTrue(!RangedMobilityRoute.supportedForecast(body,body.getBoundingBox().minmax(body.getBoundingBox().move(4,0,0))),"The full current evasion forecast independently rejects the same actual intervening wall");
             for(int y=3;y<=5;y++)h.setBlock(new BlockPos(5,y,3),Blocks.AIR);
             for(int x=4;x<=6;x++)for(int z=2;z<=4;z++)h.setBlock(new BlockPos(x,2,z),Blocks.AIR);
             var gap=RangedMobilityRoute.prepare(body,end,RangedMobilityRoute.Mode.GROUND_STEP,8,b->true);

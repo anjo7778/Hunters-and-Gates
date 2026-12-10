@@ -41,11 +41,17 @@ public final class RangedMobilityRoute {
         /** Rechecks the same geometry immediately before native activation;
          * never accepts an old body/position/pose or a replacement UUID. */
         public boolean current(){
+            return observationCurrent()&&check(owner,destination,mode,reach,nativeBoundary)==Denial.NONE;
+        }
+        /** Pure original-body/session/tick bookkeeping. The evasion caller
+         * separately checks its full current swept route/forecast at the
+         * original real payment and immediate movement boundaries. */
+        boolean observationCurrent(){
             return validOwner(owner)&&owner.level()==world&&world.getServer().getTickCount()==tick
                     &&PowerCombat.isCurrentSession(owner,session)&&owner.position().equals(origin)
-                    &&owner.getBoundingBox().equals(originalBody)
-                    &&check(owner,destination,mode,reach,nativeBoundary)==Denial.NONE;
+                    &&owner.getBoundingBox().equals(originalBody);
         }
+        boolean boundaryCurrent(){return observationCurrent()&&nativeBoundary.test(originalBody.minmax(originalBody.move(destination.subtract(origin))));}
     }
     private RangedMobilityRoute(){}
     private static boolean validOwner(LivingEntity owner){

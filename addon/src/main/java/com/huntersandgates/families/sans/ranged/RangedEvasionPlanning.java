@@ -23,13 +23,14 @@ public final class RangedEvasionPlanning {
         public Kind kind(){return kind;}public Vec3 destination(){return route.destination();}
         public RangedManaPlanner.WorkQuote resource(){return resource;}
         public RangedThreatObservation.Snapshot observation(){return observed;}
-        public boolean currentObservation(ServerPlayer p){return p==owner&&RangedShortcutPlanning.motionReady(p)&&observed.current(p)&&route.current();}
+        public boolean currentObservation(ServerPlayer p){return p==owner&&RangedShortcutPlanning.motionReady(p)&&observed.current(p)&&route.observationCurrent()&&route.boundaryCurrent();}
         /** Full current-world forecast at the original final pre-debit boundary
          * and again after native commit observers, immediately before motion.
-         * Repeated bookkeeping checks retain original observation/route vetoes. */
+         * Bookkeeping retains original identity, action and boundary vetoes;
+         * the complete current first-leg geometry is inside this forecast. */
         public Activation activationStatus(ServerPlayer p){
             if(p!=owner||!RangedShortcutPlanning.motionReady(p)||!observed.current(p))return Activation.OBSERVATION;
-            if(!route.current())return Activation.ROUTE;
+            if(!route.observationCurrent()||!route.boundaryCurrent())return Activation.ROUTE;
             return futureClear(p,envelopes)?Activation.CURRENT:Activation.FORECAST;
         }
         public boolean currentActivation(ServerPlayer p){return activationStatus(p)==Activation.CURRENT;}

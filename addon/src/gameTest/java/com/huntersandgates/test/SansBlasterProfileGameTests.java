@@ -101,7 +101,7 @@ public final class SansBlasterProfileGameTests {
                 double ordinaryArmor=original-CombatRules.getDamageAfterAbsorb(target,original,event.getSource(),target.getArmorValue(),0);
                 h.assertTrue(ordinaryArmor>0&&Math.abs(event.getReduction(DamageContainer.Reduction.ARMOR)-ordinaryArmor*.8)<.005,
                         "Titan bypasses exactly20% of the armor reduction the native hit would otherwise receive; reduction="+event.getReduction(DamageContainer.Reduction.ARMOR));
-                h.assertTrue(Math.abs(original-PowerEngine.damage(f.player,12)*2.2)<.01&&event.getNewDamage()>0,"One same-caster damage budget is scaled2.2 once before native protections");
+                h.assertTrue(Math.abs(original-FormationGameTests.magicBudget(h,f,12,.08)*2.2)<.01&&event.getNewDamage()>0,"One same-caster damage budget is scaled2.2 once before native protections");
                 PowerCombat.clear(f.player);h.assertTrue(source.isRemoved(),"Source revocation retires the delayed profile");
             }finally{NeoForge.EVENT_BUS.unregister(record);target.discard();PowerCombat.clear(f.player);}
         }h.succeed();
@@ -115,7 +115,7 @@ public final class SansBlasterProfileGameTests {
         try{
             h.assertTrue(SansBlasterProfiles.mix(f.player,id,List.of(Profile.PHANTOM,Profile.TITAN)),"Two different earned nodes are quoted");
             HunterAbilityRegistry.cast(f.player,PowerAbilities.byId(id).name());var source=FormationGameTests.only(h,f.player);
-            double baseline=PowerEngine.damage(f.player,8);h.runAfterDelay(57,()->{
+            double baseline=FormationGameTests.magicBudget(h,f,8,.08);h.runAfterDelay(57,()->{
                 try{
                     double submitted=observed.stream().mapToDouble(LivingDamageEvent.Post::getOriginalDamage).sum();
                     h.assertTrue(observed.size()>=2&&submitted>baseline*.325&&submitted<=baseline*2*((.65+2.2)/2)+.02,

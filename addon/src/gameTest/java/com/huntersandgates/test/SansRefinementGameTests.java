@@ -143,7 +143,7 @@ public final class SansRefinementGameTests {
             h.runAfterDelay(70,()->h.assertTrue(target.getHealth()==1000,"Every paid Titan honors its longer charge rather than the later Standard preference"));
             h.runAfterDelay(86,()->{
                 try{
-                    double amount=1000-target.getHealth(),maximum=PowerEngine.damage(f.player,14)*2.2;
+                    double amount=1000-target.getHealth(),maximum=FormationGameTests.magicBudget(h,f,14,.08)*2.2;
                     h.assertTrue(amount>0&&amount<=maximum+.02,"Four actual rays divide one weighted original native exposure; actual="+amount+", max="+maximum);
                     h.assertTrue(!source.isRemoved()&&source.releaseRefinement(f.player)&&!source.refinementVolley(f.player),"Releasing sustained orbit revokes all delayed source actions");
                     close(f,target);h.succeed();

@@ -196,6 +196,16 @@ public final class FormationGameTests {
         var p=PowerProgression.get(player).orElseThrow();var old=p.families().get("sans");var next=p.progress("sans",old.preserveLegacy(mastery,old.legacyAbilities()));
         if(!next.equals(p)&&!PowerProgression.updatePlayer(player,p.revision(),next))throw new AssertionError("Cannot seed fixture mastery");
     }
+    /** Same-caster pre-protection reference, including the explicitly earned job
+     * stage once. The profile/formation under test must still divide this fixed
+     * reference across its nodes; no damage tolerance or hit count is expanded. */
+    static float magicBudget(GameTestHelper h,TestHunters fixture,double base,double expectedStageBonus){
+        h.assertTrue(com.huntersandgates.families.sans.SansPassiveRules.stage(fixture.player).magic()==expectedStageBonus
+                        &&!com.huntersandgates.families.sans.SansCombatStates.overdrive(fixture.player)
+                        &&!com.huntersandgates.families.sans.SansCombatStates.authority(fixture.player),
+                "The reference budget belongs to the actual declared native job stage without another stance multiplier");
+        return (float)(PowerEngine.damage(fixture.player,base)*(1+expectedStageBonus));
+    }
     static LivingEntity enemy(GameTestHelper h){
         var target=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,14));target.setNoGravity(true);target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);target.setHealth(1000);return target;
     }

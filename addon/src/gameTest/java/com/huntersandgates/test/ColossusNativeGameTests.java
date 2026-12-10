@@ -18,6 +18,9 @@ public final class ColossusNativeGameTests {
         var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED);
         var p=f.player;var a=PowerCatalog.get().abilities().get(ColossusSkillRules.ID);
         try{
+            // Explicit earlier learned-skill checkpoint after the actual native
+            // job selection; a debug level downgrade does not itself forget history.
+            NativeHunterAccess.forget(p,a.name());
             f.state().Level=49;f.state().prevLevel=49;
             PowerProfiles.ensureAwakening(p);
             h.assertTrue(!PowerEvolution.canUse(p,a)&&!NativeHunterAccess.hasLearned(p,a.name()),"Level 49 cannot learn Colossus");

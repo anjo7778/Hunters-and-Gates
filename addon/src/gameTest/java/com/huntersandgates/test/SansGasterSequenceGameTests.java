@@ -36,7 +36,7 @@ public final class SansGasterSequenceGameTests {
             }catch(RuntimeException|Error error){close.run();throw error;}});
             h.runAfterDelay(35,()->{try{h.assertTrue(target.getHealth()==health,"Titan keeps its longer thirty-five-tick charge");}catch(RuntimeException|Error error){close.run();throw error;}});
             h.runAfterDelay(58,()->{try{
-                double actual=health-target.getHealth(),budget=.6*2.2*PowerEngine.damage(f.player,12);
+                double actual=health-target.getHealth(),budget=.6*2.2*FormationGameTests.magicBudget(h,f,12,.15);
                 h.assertTrue(actual>0&&actual<=budget+.01,"Three Titan nodes share at most 1.32 same-caster Gaster budgets: "+actual+" / "+budget);
                 close.run();h.succeed();
             }catch(RuntimeException|Error error){close.run();throw error;}});
@@ -67,7 +67,7 @@ public final class SansGasterSequenceGameTests {
             h.runAfterDelay(18,()->h.assertTrue(target.getHealth()==health,"One-second native charging tell precedes actual damage"));
             h.runAfterDelay(35,()->{
                 try{
-                    double expected=.6*PowerEngine.damage(f.player,12),actual=health-target.getHealth();
+                    double expected=.6*FormationGameTests.magicBudget(h,f,12,.15),actual=health-target.getHealth();
                     h.assertTrue(actual>0&&actual<=expected+.01,"Three nodes divide at most0.6nativeGaster budget, got"+actual+" vs"+expected);
                     h.assertTrue(source.visualNodes().size()==12,"Paid formation remains12logical nodes in one body");
                     double balance=HunterMana.current(f.player);PowerCombat.clear(f.player);

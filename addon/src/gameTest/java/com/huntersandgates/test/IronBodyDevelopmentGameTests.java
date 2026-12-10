@@ -353,8 +353,9 @@ public final class IronBodyDevelopmentGameTests {
         int evidence(String id) { return progress().evidence().getOrDefault(id, ChallengeProgress.EMPTY).outcomes(); }
         void saved() {
             var portfolio = PowerProgression.get(fixture.player).orElseThrow();
-            helper.assertTrue(PowerPortfolioNbt.read(fixture.player.getData(PowerProfiles.PROGRESSION).copy()).equals(portfolio),
-                    "The original native player attachment round-trips the real refinement evidence and learned certificates");
+            helper.assertTrue(PowerPortfolioNbt.read(fixture.player.getData(PowerProfiles.CLASS_ADVANCEMENTS).getCompound("jobs").getCompound("huntersgates:iron_body").copy()).equals(portfolio)
+                            &&!fixture.player.hasData(PowerProfiles.PROGRESSION),
+                    "The actual class advancement attachment round-trips real refinement evidence and certificates without creating a legacy family archive");
         }
         void timeline(TreeMap<Integer, Runnable> work) {
             began = helper.getLevel().getGameTime();

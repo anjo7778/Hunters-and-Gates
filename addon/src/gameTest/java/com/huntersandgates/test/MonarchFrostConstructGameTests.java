@@ -158,8 +158,8 @@ public final class MonarchFrostConstructGameTests {
                         "The visible guardian uses real native health and can be damaged by a hostile");
             });
             scene.later(70, () -> {
-                var saved = player.getData(PowerProfiles.PROGRESSION).copy();
-                player.setData(PowerProfiles.PROGRESSION, saved.copy());
+                var saved = player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy();
+                player.setData(PowerProfiles.CLASS_ADVANCEMENTS, saved.copy());
                 helper.assertTrue(MonarchFrostDevelopment.has(player, MonarchFrostDevelopment.GUARDIANS)
                                 && scene.progress().evidence().containsKey(MonarchFrostDevelopment.BASTION),
                         "Original progression attachment bytes retain learned construction and observed guardian evidence");
@@ -167,8 +167,11 @@ public final class MonarchFrostConstructGameTests {
             });
             scene.later(74, () -> {
                 helper.assertTrue(guardian.isRemoved() && scene.bodies().isEmpty() && scene.payments.size() == 1
-                                && scene.progress().completed().contains(MonarchFrostDevelopment.GUARDIANS),
-                        "Lost native identity retires the paid body without another debit or deleting its earned record");
+                                &&com.huntersandgates.classes.HunterAdvancements.definition(player).isEmpty()
+                                &&com.huntersandgates.progression.PowerPortfolioNbt.read(player.getData(PowerProfiles.CLASS_ADVANCEMENTS)
+                                    .getCompound("jobs").getCompound("sololeveling:sillad")).families().get("ice")
+                                    .completed().contains(MonarchFrostDevelopment.GUARDIANS),
+                        "Lost native identity retires the paid body without another debit; its preserved class research grants no live job permission");
                 scene.finish();
             });
         });

@@ -228,9 +228,9 @@ public final class NativeSocietyMonarchCombatGameTests {
             var caster = fixture.hunter;
             var feet = caster.blockPosition();
             var body = caster.getBoundingBox();
-            helper.assertTrue("Fighter".equals(caster.getEntityData().get(net.solocraft.entity.HunterEntity.DATA_HunterClass))
-                            && "Fighter".equals(((SocietyHunterProfile) fixture.profile).hunterClass),
-                    "The original native Fighter role is retained for the isolated Winter source");
+            helper.assertTrue("Mage".equals(caster.getEntityData().get(net.solocraft.entity.HunterEntity.DATA_HunterClass))
+                            && "Mage".equals(((SocietyHunterProfile) fixture.profile).hunterClass),
+                    "The actual native Mage role is retained for the isolated earned Winter source");
             helper.assertTrue(body.minX >= feet.getX() && body.maxX <= feet.getX() + 1
                             && body.minZ >= feet.getZ() && body.maxZ <= feet.getZ() + 1
                             && body.minY >= feet.getY() && body.maxY <= feet.getY() + 2,

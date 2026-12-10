@@ -27,7 +27,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.item.Item;
@@ -59,6 +62,10 @@ public final class NativeSocietyHousingJourneyGameTests {
     }
 
     private static final class Journey implements AutoCloseable {
+        private static final int DAMAGE_EVENT_LIMIT=16, AUTOMOBILE_LIMIT=8, HITBOX_LIMIT=16, PASSENGER_LIMIT=8;
+        private static final double AUTOMOBILE_RADIUS=6;
+        private static final String AUTOMOBILE_CLASS="io.github.foundationgames.automobility.entity.AutomobileEntity",
+                HITBOX_CLASS="io.github.foundationgames.automobility.entity.HitboxEntity";
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture society;
         final ServerLevel level;
@@ -68,6 +75,9 @@ public final class NativeSocietyHousingJourneyGameTests {
         Map<String, Object> apartmentObserverAdmission = Map.of();
         final List<Map<String, Object>> trace = new ArrayList<>();
         final ArrayDeque<Map<String, Object>> movementTail = new ArrayDeque<>();
+        final ArrayDeque<Map<String,Object>> damageEvents=new ArrayDeque<>();
+        long observedDamageStamp=Long.MIN_VALUE,damageEventCount;
+        float observedDamageHealth=Float.NaN;
         final Map<String, Integer> initialMaterials = new TreeMap<>();
         int EXPECTED_STEPS, EXPECTED_CELLS, EXPECTED_PICKUPS;
         long EXPECTED_COMMITMENT;
@@ -829,6 +839,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             row.put("engineer_registered_body", residentBodyObservation(level.getEntity(worker.id())));
             row.put("engineer_native_ride", residentRideObservation(body,worker));
             row.put("native_activity", activityObservation());
+            var damage=damageObservation();row.put("native_last_damage",damage);
             row.put("yaw", body.getYRot()); row.put("pitch", body.getXRot()); row.put("head_yaw", body.getYHeadRot());
             row.put("body_box", box(body.getBoundingBox())); row.put("native_speed", body.getSpeed());
             row.put("jumping", diagnosticField(body, "jumping")); row.put("jump_control_requested", diagnosticField(body.getJumpControl(), "jump"));
@@ -885,7 +896,161 @@ public final class NativeSocietyHousingJourneyGameTests {
                                 "position", vector(e.position()), "delta", vector(e.getDeltaMovement()), "box", box(e.getBoundingBox()),
                                 "alive", e.isAlive(), "collidable", e.canBeCollidedWith(), "passenger", e.isPassenger())).toList());
             }
+            observeDamageBoundary(row,damage);
             movementTail.addLast(row); while (movementTail.size() > 256) movementTail.removeFirst();
+        }
+
+        private void observeDamageBoundary(Map<String,Object> movement,Map<String,Object> damage){
+            float health=body.getHealth();var stamp=damage.get("stamp");
+            boolean drop=Float.isFinite(observedDamageHealth)&&health<observedDamageHealth;
+            boolean newDamage=Boolean.TRUE.equals(damage.get("present"))&&stamp instanceof Number number&&number.longValue()!=observedDamageStamp;
+            boolean largeStep=commissionedTick<0&&previousPosition!=null&&body.position().distanceTo(previousPosition)>1.5;
+            if(drop||newDamage||largeStep){
+                var row=new LinkedHashMap<String,Object>();row.put("tick",level.getGameTime());row.put("entity_tick",body.tickCount);
+                row.put("health_drop",drop);row.put("new_retained_damage",newDamage);row.put("displacement_exceeds_original_guard",largeStep);
+                row.put("preceding_health",Float.isFinite(observedDamageHealth)?observedDamageHealth:"unobserved");
+                row.put("native_last_damage",damage);row.put("worker",collisionEntityObservation(body));
+                row.put("routine",worker.routine().name());row.put("cursor",project.cursor());row.put("stage",lastStage);
+                row.put("preceding_observed_position",movement.get("preceding_observed_position"));
+                row.put("observed_tick_displacement",movement.get("observed_tick_displacement"));
+                if(!movementTail.isEmpty()){
+                    var previous=movementTail.peekLast();row.put("preceding_sample_tick",previous.get("tick"));
+                    row.put("preceding_delta_movement",previous.get("delta_movement"));row.put("preceding_body_box",previous.get("body_box"));
+                }
+                row.put("nearby_native_automobiles",automobileObservations());
+                damageEventCount++;damageEvents.addLast(row);while(damageEvents.size()>DAMAGE_EVENT_LIMIT)damageEvents.removeFirst();
+            }
+            observedDamageHealth=health;if(stamp instanceof Number number)observedDamageStamp=number.longValue();
+        }
+
+        private void retainDamageOperands(){
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","diagnostic_only");
+                row.put("scope","Bounded pre-assert native damage/vehicle observations. No damage-event interception, collision attribution or acceptance claim.");
+                row.put("source",System.getProperty("huntersgates.roadHandlingSource","local"));row.put("fixture_passed",passed);
+                row.put("tick",level.getGameTime());row.put("stage",lastStage);row.put("events_observed",damageEventCount);
+                row.put("events_omitted",Math.max(0,damageEventCount-damageEvents.size()));row.put("events",List.copyOf(damageEvents));
+                row.put("limits",Map.of("events",DAMAGE_EVENT_LIMIT,"automobile_radius",AUTOMOBILE_RADIUS,"automobiles",AUTOMOBILE_LIMIT,
+                        "hitboxes_per_automobile",HITBOX_LIMIT,"passengers_per_automobile",PASSENGER_LIMIT));
+                var folder=Path.of("housing-journey-evidence");Files.createDirectories(folder);
+                Files.writeString(folder.resolve("house-damage-observations.json"),new GsonBuilder().setPrettyPrinting().create().toJson(row));
+            }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve bounded house damage operands",failure);}
+        }
+
+        /** The native getLastDamageSource getter expires its retained field.
+         * Read the original fields instead, including their age, so this
+         * observation cannot clear or extend the native damage record. */
+        private Map<String,Object> damageObservation(){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("scope","Raw native retained damage fields, not a new damage event or an inferred attacker.");
+            var raw=diagnosticField(body,"lastDamageSource");var stamp=diagnosticField(body,"lastDamageStamp");
+            row.put("stamp",stamp);row.put("last_hurt",diagnosticField(body,"lastHurt"));
+            row.put("hurt_time",diagnosticField(body,"hurtTime"));row.put("health",body.getHealth());
+            if(stamp instanceof Number number){long age=level.getGameTime()-number.longValue();
+                row.put("age_ticks",age);row.put("past_native_40_tick_getter_expiry",age>40);}
+            row.put("present",raw instanceof DamageSource);
+            if(!(raw instanceof DamageSource damage)){row.put("read_status",String.valueOf(raw));return row;}
+            try{
+                row.put("type",damage.typeHolder().unwrapKey().map(key->key.location().toString()).orElse("unregistered"));
+                row.put("message_id",damage.getMsgId());row.put("is_direct",damage.isDirect());
+                row.put("direct_entity",collisionEntityObservation(damage.getDirectEntity()));
+                row.put("causing_entity",collisionEntityObservation(damage.getEntity()));
+                var point=damage.getSourcePosition();row.put("source_position_now",point==null?List.of():vector(point));
+            }catch(RuntimeException failure){row.put("observation_error",failure.toString());}
+            return row;
+        }
+
+        /** Spatial reads of already-loaded entities only. Optional provider
+         * types stay out of this holder's linkage; its public hitbox list and
+         * original scalar fields are inspected without ticking any vehicle.
+         * Derived boxes describe this snapshot, not an intercepted collision. */
+        private Map<String,Object> automobileObservations(){
+            var result=new LinkedHashMap<String,Object>();
+            result.put("scope","Current native automobile/hitbox snapshot; proximity or derived intersection alone does not identify a damage event.");
+            result.put("radius",AUTOMOBILE_RADIUS);result.put("vehicle_limit",AUTOMOBILE_LIMIT);result.put("hitbox_limit",HITBOX_LIMIT);
+            var area=body.getBoundingBox().inflate(AUTOMOBILE_RADIUS);result.put("query_box",box(area));
+            boolean loaded=true;
+            for(int x=Math.floorDiv((int)Math.floor(area.minX),16);loaded&&x<=Math.floorDiv((int)Math.floor(area.maxX),16);x++)
+                for(int z=Math.floorDiv((int)Math.floor(area.minZ),16);z<=Math.floorDiv((int)Math.floor(area.maxZ),16);z++)
+                    if(level.getChunkSource().getChunkNow(x,z)==null){loaded=false;break;}
+            result.put("loaded",loaded);if(!loaded)return result;
+            try{
+                var candidates=level.getEntities(body,area,entity->nativeClass(entity,AUTOMOBILE_CLASS)||nativeClass(entity,HITBOX_CLASS));
+                result.put("matching_entities",candidates.size());var vehicles=new TreeMap<UUID,Entity>();
+                var errors=new ArrayList<String>();int missingParents=0;
+                for(var entity:candidates){
+                    Object parent=nativeClass(entity,AUTOMOBILE_CLASS)?entity:diagnosticMethod(entity,"automobile");
+                    if(parent instanceof Entity vehicle&&nativeClass(vehicle,AUTOMOBILE_CLASS))vehicles.putIfAbsent(vehicle.getUUID(),vehicle);
+                    else{missingParents++;if(errors.size()<AUTOMOBILE_LIMIT)errors.add(String.valueOf(parent));}
+                }
+                result.put("unresolved_hitbox_parents",missingParents);result.put("parent_read_errors",errors);
+                result.put("vehicle_count",vehicles.size());result.put("vehicles_omitted",Math.max(0,vehicles.size()-AUTOMOBILE_LIMIT));
+                var rows=new ArrayList<Map<String,Object>>();
+                for(var vehicle:vehicles.values().stream().limit(AUTOMOBILE_LIMIT).toList()){
+                    var row=collisionEntityObservation(vehicle);
+                    row.put("horizontal_speed",diagnosticField(vehicle,"hSpeed"));row.put("vertical_speed",diagnosticField(vehicle,"vSpeed"));
+                    var velocity=diagnosticField(vehicle,"lastVelocity");row.put("native_last_velocity",velocity instanceof Vec3 point?vector(point):String.valueOf(velocity));
+                    var input=diagnosticField(vehicle,"input");var inputRow=new LinkedHashMap<String,Object>();
+                    if(input instanceof String)inputRow.put("read_status",input);
+                    else for(var field:List.of("accelerating","braking","steering"))inputRow.put(field,diagnosticField(input,field));
+                    row.put("native_input",inputRow);
+                    var attachment=diagnosticField(vehicle,"frontAttachment");var attachmentRow=new LinkedHashMap<String,Object>();
+                    if(attachment instanceof String)attachmentRow.put("read_status",attachment);
+                    else{
+                        attachmentRow.put("type",attachment.getClass().getName());
+                        if(attachment.getClass().getName().equals("com.huntersandgates.transport.vehicle.CityAutopilotAttachment"))
+                            for(var field:List.of("stopReason","blockingVehicle","target","commandUntil","stop","commandedTargetSpeed")){
+                                var value=diagnosticField(attachment,field);attachmentRow.put(field,value instanceof Vec3 point?vector(point):value);
+                            }
+                    }
+                    row.put("front_attachment",attachmentRow);
+                    row.put("driver",collisionEntityObservation(vehicle.getControllingPassenger()));
+                    var passengers=vehicle.getPassengers();row.put("passenger_count",passengers.size());
+                    row.put("passengers_omitted",Math.max(0,passengers.size()-PASSENGER_LIMIT));
+                    row.put("passengers",passengers.stream().limit(PASSENGER_LIMIT).map(this::collisionEntityObservation).toList());
+                    var hitboxes=diagnosticField(vehicle,"hitboxes");
+                    if(hitboxes instanceof List<?> boxes){
+                        row.put("hitbox_count",boxes.size());row.put("hitboxes_omitted",Math.max(0,boxes.size()-HITBOX_LIMIT));
+                        var samples=new ArrayList<Map<String,Object>>();
+                        for(int i=0;i<Math.min(HITBOX_LIMIT,boxes.size());i++){
+                            var sample=new LinkedHashMap<String,Object>();sample.put("index",i);var hitbox=boxes.get(i);
+                            if(hitbox instanceof Entity entity){
+                                sample.put("native_body",collisionEntityObservation(entity));
+                                if(velocity instanceof Vec3 point){
+                                    var shifted=entity.getBoundingBox().move(point.scale(.5));
+                                    sample.put("query_box_from_current_snapshot",box(shifted));
+                                    sample.put("intersects_current_worker",shifted.intersects(body.getBoundingBox()));
+                                    if(previousPosition!=null)sample.put("intersects_previous_worker_pose",shifted.intersects(
+                                            body.getBoundingBox().move(previousPosition.subtract(body.position()))));
+                                }
+                            }else sample.put("unreadable",String.valueOf(hitbox));
+                            samples.add(sample);
+                        }
+                        row.put("hitboxes",samples);
+                    }else row.put("hitbox_read_error",String.valueOf(hitboxes));
+                    rows.add(row);
+                }
+                result.put("vehicles",rows);
+            }catch(RuntimeException|LinkageError failure){result.put("observation_error",failure.toString());}
+            return result;
+        }
+        private Map<String,Object> collisionEntityObservation(Entity entity){
+            var row=new LinkedHashMap<String,Object>();row.put("present",entity!=null);if(entity==null)return row;
+            row.put("uuid",entity.getUUID());row.put("object_identity",System.identityHashCode(entity));row.put("entity_tick",entity.tickCount);
+            row.put("type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());row.put("position",vector(entity.position()));
+            row.put("delta_movement",vector(entity.getDeltaMovement()));row.put("box",box(entity.getBoundingBox()));
+            row.put("alive",entity.isAlive());row.put("removed",entity.isRemoved());row.put("registered",level.getEntity(entity.getUUID())==entity);
+            row.put("passenger",entity.isPassenger());row.put("on_ground",entity.onGround());
+            if(entity instanceof LivingEntity living)row.put("health",living.getHealth());
+            return row;
+        }
+        private static boolean nativeClass(Entity entity,String name){
+            for(Class<?> type=entity.getClass();type!=null;type=type.getSuperclass())if(type.getName().equals(name))return true;
+            return false;
+        }
+        private static Object diagnosticMethod(Object target,String name){
+            try{return target.getClass().getMethod(name).invoke(target);}
+            catch(ReflectiveOperationException|RuntimeException|LinkageError failure){return "unreadable: "+failure;}
         }
 
         private Map<String, Object> blockObservation(BlockPos at) {
@@ -1293,6 +1458,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             if (closed) return; closed = true;
             RuntimeException receiptFailure = null; var cleanupFailures = new ArrayList<Throwable>();
             retainResidentEntryOperands();
+            retainDamageOperands();
             try {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");
                 var evidence = new LinkedHashMap<String, Object>();
@@ -1329,6 +1495,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 evidence.put("diagnostic", diagnostics()); evidence.put("trace", trace);
                 evidence.put("last_native_movement_ticks", List.copyOf(movementTail));
                 evidence.put("movement_diagnostic_limits", Map.of("ticks", 256, "nodes_per_path", 512, "edge_columns", 25, "nearby_entities", 16));
+                evidence.put("damage_observation_file","house-damage-observations.json");
                 var folder = Path.of("housing-journey-evidence"); Files.createDirectories(folder);
                 Files.writeString(folder.resolve("full-house-occupancy.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
             } catch (Exception failure) {

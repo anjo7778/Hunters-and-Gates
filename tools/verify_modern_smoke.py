@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -63,6 +64,102 @@ def identities(value, context):
     value = mapping(value, context)
     require(set(value) == IDENTITIES, context + " must bind all five physical plans.")
     return {key: digest(item, context + "." + key) for key, item in value.items()}
+
+
+def validate_scene(capture, scan):
+    """Require native scene readiness from the same unmodified framebuffer frame."""
+    scene = mapping(capture.get("scene_readiness"), "Native gallery scene readiness")
+    require(scene.get("ready") is True and scene.get("facility") == capture.get("facility")
+            and scene.get("scan_sha256") == scan.get("sha256"),
+            "Gallery scene is not ready or belongs to another actual facility scan.")
+    frame = integer(capture.get("world_frame"), 1, 1_000_000_000, "Gallery framebuffer frame")
+    require(type(scene.get("world_frame")) is int and scene["world_frame"] == frame,
+            "Gallery readiness does not belong to its actual framebuffer frame.")
+    require(scene.get("camera_type") == "FIRST_PERSON"
+            and type(scene.get("render_distance")) is int and scene["render_distance"] == 5,
+            "Gallery camera or native view distance changed from the fixture.")
+    integer(scene.get("observer_raise_requests"), 0, 3, "Bounded gallery observer adjustments")
+    camera = finite_vector(scene.get("camera_position"), 3, "Actual gallery camera")
+    look = finite_vector(scene.get("camera_look"), 3, "Actual gallery camera direction")
+    require(abs(sum(v * v for v in look) - 1) < .0001, "Gallery camera direction is not a native unit vector.")
+    target = mapping(scene.get("target"), "Actual gallery target")
+    require(target == mapping(scan.get("scene_target"), "Scanned architectural target"),
+            "Gallery target differs from the original complete facility scan.")
+    position = finite_vector(target.get("position"), 3, "Scanned architectural block")
+    bounds = scan["bounds"]
+    require(all(type(v) is int for v in position)
+            and all(bounds[i] <= position[i] <= bounds[i + 3] for i in range(3))
+            and bounds[0] + 2 <= position[0] <= bounds[3] - 2
+            and bounds[2] + 2 <= position[2] <= bounds[5] - 2
+            and position[1] >= scan["entrance"][1] - (1 if scan["kind"] == "PARKING" else 0),
+            "Gallery target is not an above-ground architectural block in its scanned facility.")
+    block, state = target.get("block"), target.get("state")
+    require(type(block) is str and scan["palette"].get(block, 0) > 0
+            and type(state) is str and 1 <= len(state) <= 512 and state.startswith("Block{" + block + "}"),
+            "Gallery target lacks its actual scanned native block state.")
+    aim = finite_vector(target.get("aim"), 3, "Actual native target shape centre")
+    require(all(position[i] <= aim[i] <= position[i] + 1 for i in range(3)),
+            "Gallery aim is outside its actual target block.")
+    delta = [aim[i] - camera[i] for i in range(3)]
+    length = math.sqrt(sum(v * v for v in delta))
+    require(1 <= length <= 256, "Gallery target is outside the bounded native sightline.")
+    dot = sum(look[i] * delta[i] for i in range(3)) / length
+    require(type(scene.get("aim_dot")) in (int, float) and math.isfinite(scene["aim_dot"])
+            and abs(scene["aim_dot"] - dot) < .00001 and .98 < dot <= 1.00001,
+            "Gallery camera does not actually face its architectural target.")
+    require(all(scene.get(key) is True for key in ("target_matches", "target_compiled", "target_in_frustum")),
+            "Gallery architectural target is absent, uncompiled or outside the native frustum.")
+    sightline = mapping(scene.get("line_of_sight"), "Native gallery sightline")
+    require(sightline.get("type") == "BLOCK" and sightline.get("position") == position,
+            "Actual native geometry occludes the gallery architectural target.")
+
+    camera_x, camera_z = math.floor(camera[0] / 16), math.floor(camera[2] / 16)
+    target_x, target_z = position[0] // 16, position[2] // 16
+    expected_columns = {(x, z) for z in range(min(camera_z, target_z), max(camera_z, target_z) + 1)
+                        for x in range(min(camera_x, target_x), max(camera_x, target_x) + 1)}
+    columns = scene.get("ray_chunks")
+    require(type(columns) is list and 1 <= len(columns) <= 64 and len(columns) == len(expected_columns),
+            "Gallery sightline FULL chunk observations are missing or unbounded.")
+    seen = set()
+    for column in columns:
+        column = mapping(column, "Gallery sightline chunk")
+        chunk = finite_vector(column.get("chunk"), 2, "Gallery chunk coordinates")
+        require(all(type(v) is int for v in chunk) and tuple(chunk) in expected_columns
+                and tuple(chunk) not in seen and column.get("full") is True,
+                "Gallery sightline has an unloaded, duplicated or unrelated client FULL chunk.")
+        seen.add(tuple(chunk))
+
+    expected_sections = {(x, y, z) for y in range(bounds[1] // 16, bounds[4] // 16 + 1)
+                         for z in range(bounds[2] // 16, bounds[5] // 16 + 1)
+                         for x in range(bounds[0] // 16, bounds[3] // 16 + 1)}
+    sections = scene.get("sections")
+    require(type(sections) is list and 1 <= len(sections) <= 512 and len(sections) == len(expected_sections),
+            "Gallery does not account for every bounded facility section.")
+    seen = set()
+    target_section = tuple(v // 16 for v in position)
+    for section in sections:
+        section = mapping(section, "Native gallery section")
+        coordinate = finite_vector(section.get("section"), 3, "Gallery section coordinates")
+        require(all(type(v) is int for v in coordinate) and tuple(coordinate) in expected_sections
+                and tuple(coordinate) not in seen, "Gallery section inventory is incomplete or duplicated.")
+        seen.add(tuple(coordinate))
+        require(all(type(section.get(key)) is bool for key in
+                    ("in_view_distance", "in_frustum", "full", "empty", "compiled")),
+                "Gallery section observations require actual native boolean operands.")
+        # Exact ChunkTrackingView.isInViewDistance predicate in the pinned native runtime.
+        in_range = (max(abs(coordinate[0] - camera_x) - 1, 0) ** 2
+                    + max(abs(coordinate[2] - camera_z) - 1, 0) ** 2 < 5 ** 2)
+        require(section["in_view_distance"] == in_range,
+                "Gallery section was excluded from its actual native view distance.")
+        require(not (section["empty"] or section["compiled"]) or section["full"],
+                "Gallery section data was read without actual client FULL residency.")
+        if in_range and section["in_frustum"]:
+            require(section["full"] and (section["empty"] or section["compiled"]),
+                    "A visible native gallery section is unloaded or uncompiled.")
+        if tuple(coordinate) == target_section:
+            require(in_range and section["in_frustum"] and section["full"]
+                    and not section["empty"] and section["compiled"],
+                    "The architectural target has no visible compiled native section.")
 
 
 def validate(result, expected_source, expected_seed, expected_country_size=1024):
@@ -218,6 +315,7 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=24, expected_c
                     and capture.get("facility") in result["facilities"], "Facility image is not bound to its actual scan.")
             require(result["facilities"][capture["facility"]]["kind"] == name.upper(),
                     "Facility image label does not match its actual scanned kind.")
+            validate_scene(capture, result["facilities"][capture["facility"]])
         elif name != "creation":
             require(capture.get("view") == "CityTerminalScreen", "Service capture does not show the real terminal UI.")
     facts["screenshots"] = len(screenshots)

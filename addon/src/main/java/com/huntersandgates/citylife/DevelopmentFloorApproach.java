@@ -28,16 +28,21 @@ final class DevelopmentFloorApproach {
     private static final Map<Villager,Intent> INTENTS=new WeakHashMap<>();
     private DevelopmentFloorApproach(){}
 
-    static void clear(Villager body){INTENTS.remove(body);}
+    static void clear(Villager body){
+        var intent=INTENTS.remove(body);
+        if(intent!=null&&intent.nativePath!=null&&body.getNavigation().getPath()==intent.nativePath)
+            body.getNavigation().stop();
+    }
+    static Intent existing(Villager body){return INTENTS.get(body);}
     static Intent current(Villager body,Object project,InfrastructurePlan.Facility facility,BlockPos work){
         var intent=INTENTS.get(body);
         if(intent!=null&&(intent.project!=project||!intent.facility.equals(facility)||!intent.work.equals(work))){
-            INTENTS.remove(body);return null;
+            clear(body);return null;
         }
         return intent;
     }
     static Intent create(Villager body,Object project,InfrastructurePlan.Facility facility,BlockPos work,double arrivalRadius){
-        var intent=new Intent(project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
+        clear(body);var intent=new Intent(project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
     }
 
     static final class Intent {
@@ -49,6 +54,17 @@ final class DevelopmentFloorApproach {
         List<BlockPos> route=List.of();
         int retired,selected=-1;
         BlockPos finalDestination;
+        // The construction owner records this only after its original native
+        // exact/support admission. Brain.PATH is not an ownership token: a
+        // vanilla movement sink can adopt a different owner's active path.
+        CityLifeState nativeState;
+        InfrastructurePlan nativePlan;
+        Path nativePath;
+        BlockPos nativeDestination;
+        int nativeCursor,nativeRepairIndex,nativeCargoCount;
+        long nativeEscrow;
+        String nativeCargoItem;
+        boolean nativeCargoReturn;
         boolean rebuild=true;
         Intent(Object project,InfrastructurePlan.Facility facility,BlockPos work,double radius){
             this.project=project;this.facility=facility;this.work=work.immutable();arrivalSquared=radius*radius;

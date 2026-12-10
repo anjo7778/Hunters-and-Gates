@@ -20,6 +20,7 @@ GROUPS = (
     ("world/growth-journey-evidence", "*.json"),
     ("native-arrival-evidence", "*.json"),
     ("world/development-custody-evidence", "*.json"),
+    ("world/colossus-mastery-evidence", "*.json"),
 )
 FILE_BYTES = 64 * 1024 * 1024
 TOTAL_BYTES = 128 * 1024 * 1024

@@ -169,11 +169,17 @@ public final class CityLifeEvents {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void leaving(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event){
-        if(available()&&event.getLevel() instanceof ServerLevel level)CityLifeService.leaving(level,event.getEntity());
+        if(available()&&event.getLevel() instanceof ServerLevel level){
+            CityDevelopment.releaseNativeMovement(event.getEntity());
+            CityLifeService.leaving(level,event.getEntity());
+        }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void beforeEntityTick(EntityTickEvent.Pre event){
-        if(available())CityWorksiteSleep.beforeTick(event.getEntity());
+        if(available()){
+            CityDevelopment.beforeNativeTick(event.getEntity());
+            CityWorksiteSleep.beforeTick(event.getEntity());
+        }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void entityTick(EntityTickEvent.Post event){

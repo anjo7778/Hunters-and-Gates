@@ -6,20 +6,31 @@ import com.huntersandgates.society.SocietyServices;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.behavior.MoveToTargetSink;
+import net.minecraft.world.entity.ai.behavior.VillagerPanicTrigger;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockCollisions;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
 
 /** Each enrolled city develops its own reserved shop and household-funded home.
  * Society owns demand, funding, workforce and custody;
@@ -27,6 +38,9 @@ import net.minecraft.world.phys.Vec3;
 public final class CityDevelopment {
     private static final double WORK_ARRIVAL_RADIUS=.25;
     private static final int PROJECT_VISITS=8;
+    // At most one transient claim per actually registered work body. Values
+    // never retain the weak body key; invalidation and entity leave remove it.
+    private static final Map<Villager,NativeMovementOwner> NATIVE_MOVEMENT=new WeakHashMap<>();
     private CityDevelopment(){}
     public static boolean serviceReady(ServerLevel level,String id){
         var f=InfrastructureServer.facility(level,id).orElse(null);
@@ -52,6 +66,123 @@ public final class CityDevelopment {
     static boolean sourceReady(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
         if(source==null||!source.municipalRepairSupplier()||!InfrastructureServer.isReady(level,source.id()))return false;
         var p=state.property(source.id());return p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null&&state.business(p.id)!=null;
+    }
+    private record NativeMovementOwner(CityLifeState state,InfrastructurePlan plan,Civilian worker,
+                                       DevelopmentProject project,InfrastructurePlan.Facility target,
+                                       InfrastructurePlan.Facility source,List<DevelopmentBlueprint.Step> steps){}
+    /** Native Brain locomotion yields only to this original local work duty.
+     * Ordinary HOME/POI admission, AI, navigation and physics remain native. */
+    public static boolean ownsNativeMovement(ServerLevel level,Mob entity){
+        return nativeMovementOwner(level,entity)!=null;
+    }
+    private static NativeMovementOwner nativeMovementOwner(ServerLevel level,Mob entity){
+        if(level==null||entity==null||entity.level()!=level||!level.getServer().isSameThread()
+                ||!net.neoforged.fml.ModList.get().isLoaded("hunter_society")||!(entity instanceof Villager body))return null;
+        var owner=NATIVE_MOVEMENT.get(body);
+        if(owner==null)return null;
+        if(!validNativeOwner(level,body,owner)){releaseNativeMovement(body);return null;}
+        return owner;
+    }
+    private static boolean nativeEmergency(Villager body){
+        var brain=body.getBrain();
+        return VillagerPanicTrigger.isHurt(body)||VillagerPanicTrigger.hasHostile(body)
+                ||brain.isActive(Activity.PANIC)||brain.isActive(Activity.PRE_RAID)
+                ||brain.isActive(Activity.RAID)||brain.isActive(Activity.HIDE);
+    }
+    private static boolean validNativeOwner(ServerLevel level,Villager body,NativeMovementOwner owner){
+        if(level==null||!level.getServer().isSameThread()||level!=level.getServer().overworld()
+                ||body.level()!=level||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                ||level.getEntity(body.getUUID())!=body||!body.isAlive()||body.isRemoved()||body.isPassenger()
+                ||body.isSleeping()||body.isNoAi()||body.isNoGravity()||body.getHealth()<16||nativeEmergency(body)
+                ||!level.hasChunkAt(body.blockPosition()))return false;
+        var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(state!=owner.state||plan!=owner.plan||!MunicipalPowerService.bound(state,plan)||state.reconstructionCommit)return false;
+        var worker=owner.worker;var project=owner.project;
+        if(state.civilian(body.getUUID())!=worker||project.commissioned||!worker.id.equals(project.worker)
+                ||project.cursor==project.steps&&project.repairIndex<0&&project.cargoCount==0
+                ||worker.routine!=Routine.WORKING||worker.trip!=null||!worker.destination.isEmpty()
+                ||CityMedicalResponse.reserved(level.getServer(),state,worker)
+                ||!eligible(state,worker,state.business(project.supplier))
+                ||state.development(project.facility)!=project
+                ||state.developments().stream().filter(p->!p.commissioned&&worker.id.equals(p.worker)).count()!=1)return false;
+        var target=plan.facility(project.facility).orElse(null);var source=plan.facility(project.supplier).orElse(null);
+        if(target==null||!target.equals(owner.target)||!java.util.Objects.equals(source,owner.source)
+                ||!target.municipalDevelopmentLot()||!loaded(level,target)||!sourceReady(level,state,source)
+                ||!worker.location.equals(project.anchor)&&!worker.location.equals(project.supplier)
+                ||project.housing()!=target.municipalHousingLot()
+                ||!java.util.Objects.equals(project.reservationFingerprint,plan.growthReservation(target.id())
+                    .map(InfrastructurePlan.GrowthReservation::fingerprint).orElse(null)))return false;
+        if(project.steps!=owner.steps.size()||project.cursor<0||project.cursor>project.steps
+                ||project.repairIndex<-1||project.repairIndex>=project.cursor
+                ||project.escrow<project.steps-project.cursor||project.cargoCount<0||project.cargoCount>DevelopmentPolicy.MAX_CARGO
+                ||project.cargoCount==0&&!project.cargoItem.isEmpty()||project.cargoCount>0&&project.cargoItem.isEmpty())return false;
+        return true;
+    }
+    private static void claimNativeMovement(ServerLevel level,CityLifeState state,Civilian worker,Villager body,
+                                            DevelopmentProject project,InfrastructurePlan plan,InfrastructurePlan.Facility target,
+                                            InfrastructurePlan.Facility source,List<DevelopmentBlueprint.Step> steps){
+        if(level==null||body.level()!=level||!level.getServer().isSameThread())return;
+        var owner=NATIVE_MOVEMENT.get(body);
+        if(owner==null||owner.state!=state||owner.plan!=plan||owner.worker!=worker||owner.project!=project
+                ||!owner.target.equals(target)||!owner.source.equals(source)){
+            releaseNativeMovement(body);
+            owner=new NativeMovementOwner(state,plan,worker,project,target,source,steps);
+            NATIVE_MOVEMENT.put(body,owner);
+        }
+        if(!validNativeOwner(level,body,owner))releaseNativeMovement(body);
+    }
+    /** Retain only the exact independently admitted construction path during
+     * vanilla sink retirement. Its ordinary memory/private-field cleanup runs. */
+    public static boolean preservesNativePath(ServerLevel level,Mob entity,PathNavigation navigation){
+        if(!(entity instanceof Villager body)||body.getNavigation()!=navigation)return false;
+        var owner=nativeMovementOwner(level,body);
+        return owner!=null&&validNativePath(level,body,owner,DevelopmentFloorApproach.existing(body),true);
+    }
+    private static boolean validNativePath(ServerLevel level,Villager body,NativeMovementOwner owner,
+                                          DevelopmentFloorApproach.Intent intent,boolean inspectSpace){
+        if(intent==null||intent.nativePath==null||body.getNavigation().getPath()!=intent.nativePath
+                ||intent.project!=owner.project||intent.nativeState!=owner.state||intent.nativePlan!=owner.plan
+                ||!intent.facility.equals(owner.target)||intent.nativeDestination==null
+                ||!intent.nativeDestination.equals(intent.destination()))return false;
+        var project=owner.project;
+        return intent.nativeCursor==project.cursor&&intent.nativeRepairIndex==project.repairIndex
+                &&intent.nativeEscrow==project.escrow&&intent.nativeCargoCount==project.cargoCount
+                &&java.util.Objects.equals(intent.nativeCargoItem,project.cargoItem)&&intent.nativeCargoReturn==project.cargoReturn
+                &&loadedApproach(level,body,intent.nativeDestination)
+                &&exactPath(intent.nativePath,intent.nativeDestination)
+                &&(!inspectSpace||CityLifeService.safeSpawn(level,intent.nativeDestination,body)
+                    &&supportedPath(level,body,intent.nativePath));
+    }
+    private static void rememberNativePath(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
+        var owner=nativeMovementOwner(level,body);if(owner==null)return;
+        var intent=DevelopmentFloorApproach.existing(body);
+        if(body.getNavigation().getPath()!=path||intent==null||intent.project!=owner.project||!intent.facility.equals(owner.target)
+                ||intent.destination()==null||!exactPath(path,intent.destination()))return;
+        var project=owner.project;
+        intent.nativeState=owner.state;intent.nativePlan=owner.plan;intent.nativePath=path;
+        intent.nativeDestination=intent.destination().immutable();intent.nativeCursor=project.cursor;
+        intent.nativeRepairIndex=project.repairIndex;intent.nativeEscrow=project.escrow;
+        intent.nativeCargoCount=project.cargoCount;intent.nativeCargoItem=project.cargoItem;intent.nativeCargoReturn=project.cargoReturn;
+    }
+    /** A sink may already be stopped when construction loses authority. Retire
+     * only our exact recorded route; never stop a foreign replacement path. */
+    static void beforeNativeTick(Entity entity){
+        if(!(entity instanceof Villager body)||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        var intent=DevelopmentFloorApproach.existing(body);
+        var owner=nativeMovementOwner(level,body);
+        if(intent!=null&&intent.nativePath!=null&&(owner==null||!validNativePath(level,body,owner,intent,false)))
+            DevelopmentFloorApproach.clear(body);
+        if(owner==null)return;
+        // Mob navigation runs before Brain. Retire an already-running sink
+        // here, before it can queue another foreign movement or jump request.
+        for(var behavior:body.getBrain().getRunningBehaviors())if(behavior instanceof MoveToTargetSink movement)
+            movement.doStop(level,body,level.getGameTime());
+    }
+    static void releaseNativeMovement(Entity entity){
+        if(!(entity instanceof Villager body)||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        NATIVE_MOVEMENT.remove(body);
+        var intent=DevelopmentFloorApproach.existing(body);
+        if(intent!=null&&intent.nativePath!=null)DevelopmentFloorApproach.clear(body);
     }
     static boolean loaded(ServerLevel level,InfrastructurePlan.Facility f){
         var b=f.footprint();
@@ -263,6 +394,7 @@ public final class CityDevelopment {
     }
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
         if(state.reconstructionCommit)return assigned(state,worker);
+        if(nativeEmergency(body)){releaseNativeMovement(body);return false;}
         if(!assigned(state,worker)||worker.trip!=null||body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body){DevelopmentFloorApproach.clear(body);return false;}
         var p=assignedProject(state,worker);var plan=InfrastructureServer.planFor(level).orElse(null);
         if(plan==null||!eligible(state,worker,state.business(p.supplier))){DevelopmentFloorApproach.clear(body);return false;}
@@ -270,6 +402,7 @@ public final class CityDevelopment {
         var target=plan.facility(p.facility).orElse(null);var source=plan.facility(p.supplier).orElse(null);
         if(target==null||!sourceReady(level,state,source)){DevelopmentFloorApproach.clear(body);return true;}
         var steps=DevelopmentBlueprint.steps(target);refreshDamage(level,state,p,steps);
+        claimNativeMovement(level,state,worker,body,p,plan,target,source,steps);
         if(returnCargo(p,steps)){
             if(!worker.location.equals(source.id())){DevelopmentFloorApproach.clear(body);return true;}
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
@@ -544,7 +677,7 @@ public final class CityDevelopment {
         var installed=body.getNavigation().getPath();
         if(installed!=null&&exactPath(installed,installed.getTarget())&&supportedPath(level,body,installed)){
             if(approach==null)approach=DevelopmentFloorApproach.create(body,project,site,point,WORK_ARRIVAL_RADIUS);
-            approach.finishAt(installed.getTarget());return true;
+            approach.finishAt(installed.getTarget());rememberNativePath(level,body,installed);return true;
         }
         body.getNavigation().stop();
         if(approach==null)approach=DevelopmentFloorApproach.create(body,project,site,point,WORK_ARRIVAL_RADIUS);
@@ -608,7 +741,9 @@ public final class CityDevelopment {
         HunterCityTravel.navigateTransit(level,body,destination,WORK_ARRIVAL_RADIUS);
         var installed=body.getNavigation().getPath();
         if(installed!=null){
-            if(exactPath(installed,destination)&&supportedPath(level,body,installed))return true;
+            if(exactPath(installed,destination)&&supportedPath(level,body,installed)){
+                rememberNativePath(level,body,installed);return true;
+            }
             body.getNavigation().stop();return false;
         }
         if(body.distanceToSqr(Vec3.atBottomCenterOf(destination))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS)return true;
@@ -792,10 +927,50 @@ public final class CityDevelopment {
         for(int x=Math.floorDiv((int)Math.floor(area.minX),16);x<=Math.floorDiv((int)Math.floor(area.maxX),16);x++)
             for(int z=Math.floorDiv((int)Math.floor(area.minZ),16);z<=Math.floorDiv((int)Math.floor(area.maxZ),16);z++)
                 if(!level.hasChunk(x,z))return false;
+        // A native stair origin can be rounded above the body's actual lower
+        // tread. Its nominal centered body belongs at the native node height,
+        // not inside the stair's upper half at the current fractional height.
+        // Admit only contact with that same stair within the native step height;
+        // the actual body and its horizontal/downward sweeps stay unchanged.
+        if(!level.noCollision(body,centered)){
+            if(!roundedStairOrigin(level,body,first,next,actual))return false;
+            centered=centered.move(0,first.getY()-feet,0);
+        }
         for(var space:List.of(actual,centered,horizontal,descent))
             if(!level.noCollision(body,space)||level.containsAnyLiquid(space)
                     ||!level.getEntities(body,space,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
         return actualFootContact(level,body);
+    }
+    private static boolean roundedStairOrigin(ServerLevel level,Villager body,BlockPos first,BlockPos next,AABB actual){
+        double rise=first.getY()-body.getY();
+        if(first.getY()!=(int)Math.ceil(body.getY())||rise<=0||rise>body.maxUpStep())return false;
+        var support=first.below();
+        if(!level.hasChunkAt(support))return false;
+        var state=level.getBlockState(support);
+        if(!(state.getBlock() instanceof net.minecraft.world.level.block.StairBlock))return false;
+        var shape=state.getCollisionShape(level,support,net.minecraft.world.phys.shapes.CollisionContext.of(body));
+        boolean touching=false;
+        for(var local:shape.toAabbs()){
+            var contact=local.move(support);
+            if(Math.abs(contact.maxY-body.getY())<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
+                    &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ){touching=true;break;}
+        }
+        if(!touching)return false;
+        // Native following can approach the first waypoint before retiring it.
+        // Keep the entire lower turn toward the next node clear of hazards,
+        // including the corner between the first and second approaches.
+        // The caller's loaded union already covers this horizontal envelope;
+        // only this exact occupied stair may explain any block collision in it.
+        var approach=actual.expandTowards(first.getX()+.5-body.getX(),0,first.getZ()+.5-body.getZ());
+        approach=approach.minmax(actual.expandTowards(next.getX()+.5-body.getX(),0,next.getZ()+.5-body.getZ()));
+        if(level.containsAnyLiquid(approach)||!level.getEntityCollisions(body,approach).isEmpty()
+                ||!level.getEntities(body,approach,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
+        var border=level.getWorldBorder();
+        if(border.isInsideCloseToBorder(body,approach)
+                &&Shapes.joinIsNotEmpty(border.getCollisionShape(),Shapes.create(approach),BooleanOp.AND))return false;
+        var collisions=new BlockCollisions<Boolean>(level,body,approach,false,(pos,collision)->pos.equals(support));
+        while(collisions.hasNext())if(!collisions.next())return false;
+        return true;
     }
     /** Read only the loaded collision tops beneath this actual small body.
      * A stale native grounding flag cannot replace the missing surface. */

@@ -78,6 +78,7 @@ public final class NativeSocietyGrowthJourneyGameTests {
         boolean cycleObserverInstalled;
         final Map<String,Object> prerequisite=new LinkedHashMap<>(), demand=new LinkedHashMap<>(), reservation=new LinkedHashMap<>(),
                 opening=new LinkedHashMap<>(), completion=new LinkedHashMap<>(), firstUse=new LinkedHashMap<>(), residentReceipt=new LinkedHashMap<>(), capacityHold=new LinkedHashMap<>();
+        final Map<String,Object> reservationObservation=new LinkedHashMap<>(), reservationGates=new LinkedHashMap<>();
         InfrastructurePlan.Facility originalShop;
         InfrastructurePlan.GrowthReservation secondProposal;
         CityLifeState.Civilian resident;
@@ -357,13 +358,84 @@ public final class NativeSocietyGrowthJourneyGameTests {
         }
         private void observeReservation() throws ReflectiveOperationException {
             var actual=infrastructure.plan().growthReservations();
-            helper.assertTrue(actual.equals(List.of(fixture.proposal))&&project==null&&InfrastructureGeneration.developmentClear(level,target,steps,0)
-                    &&steps.stream().flatMap(s->s.cells().stream()).allMatch(c->level.getBlockState(c.position()).isAir())&&state.property(target.id())==null&&state.business(target.id())==null,
+            // Retain the rejected proposal and read-only physical operands
+            // before the original assertion can end this journey. The gate
+            // wrappers preserve its order and original short-circuit calls.
+            reservationObservation.put("tick",level.getGameTime());reservationObservation.put("evaluated_gates",reservationGates);
+            try{observeReservationInputs(actual);}catch(RuntimeException diagnosticFailure){reservationObservation.put("diagnostic_error",diagnosticFailure.toString());}
+            helper.assertTrue(reservationGate("exact_declared_reservation",actual.equals(List.of(fixture.proposal)))
+                    &&reservationGate("project_absent",project==null)
+                    &&reservationGate("original_development_clear",InfrastructureGeneration.developmentClear(level,target,steps,0))
+                    &&reservationGate("all_paid_cells_air",steps.stream().flatMap(s->s.cells().stream()).allMatch(c->level.getBlockState(c.position()).isAir()))
+                    &&reservationGate("property_absent",state.property(target.id())==null)&&reservationGate("business_absent",state.business(target.id())==null),
                     "The ordinary scheduler alone reserves exact supported land with every annex cell still unpaid and absent");
             reservation.put("tick",level.getGameTime());reservation.put("facility",target.id());reservation.put("supplier",source.id());reservation.put("anchor",fixture.proposal.anchor());
             reservation.put("fingerprint",fixture.proposal.fingerprint());reservation.put("road_fingerprint",fixture.proposal.roadFingerprint());reservation.put("growth_fingerprint",infrastructure.plan().growthFingerprint());
             reservation.put("count",actual.size());reservation.put("cursor",0);reservation.put("cargo",0);reservation.put("installed_cells",0);
             reservation.put("property",false);reservation.put("business",false);reservation.put("ready",false);capture("automatic_empty_land_reservation");
+        }
+        private boolean reservationGate(String name,boolean result){reservationGates.put(name,result);return result;}
+        /** Observe immutable plans and already-loaded native maps only. This
+         * never repeats a search/admission owner, loads a chunk or promotes a
+         * pending block entity. Unreached original gates remain absent above. */
+        private void observeReservationInputs(List<InfrastructurePlan.GrowthReservation> actual){
+            reservationObservation.put("declared",reservationDescription(fixture.proposal));
+            reservationObservation.put("actual_count",actual.size());reservationObservation.put("actual_omitted",Math.max(0,actual.size()-8));
+            reservationObservation.put("actual",actual.stream().limit(8).map(this::reservationDescription).toList());
+            reservationObservation.put("same_saved_owner",InfrastructureServer.checkpointFor(level).orElse(null)==infrastructure);
+            reservationObservation.put("same_city_state",CityLifeService.state(level.getServer())==state);
+            reservationObservation.put("generation_fingerprint",infrastructure.plan().generationPlan().fingerprint());
+            reservationObservation.put("growth_fingerprint",infrastructure.plan().growthFingerprint());
+            reservationObservation.put("declared_facility_matches",InfrastructureServer.facility(level,target.id()).filter(target::equals).isPresent());
+            reservationObservation.put("declared_land_ready",infrastructure.landReady(target.id()));
+            reservationObservation.put("declared_project_present",state.development(target.id())!=null);
+            reservationObservation.put("declared_property_present",state.property(target.id())!=null);
+            reservationObservation.put("declared_business_present",state.business(target.id())!=null);
+            reservationObservation.put("retail_search_cursor",infrastructure.growthSearchCursor(source.site(),FacilityKind.SHOP));
+            reservationObservation.put("housing_search_cursor",infrastructure.growthSearchCursor(source.site(),FacilityKind.HOUSE));
+            reservationObservation.put("declared_loaded_land",loadedReservationLand(target));
+        }
+        private Map<String,Object> reservationDescription(InfrastructurePlan.GrowthReservation proposal){
+            var f=proposal.facility();var bounds=f.footprint();var row=new LinkedHashMap<String,Object>();
+            row.put("fingerprint",proposal.fingerprint());row.put("equals_declared",proposal.equals(fixture.proposal));
+            row.put("facility",f.id());row.put("kind",f.kind().name());row.put("supplier",proposal.supplier());row.put("anchor",proposal.anchor());
+            row.put("footprint",List.of(bounds.minX(),bounds.minZ(),bounds.maxX(),bounds.maxZ()));row.put("ground_y",f.groundY());
+            row.put("vertical_bounds",List.of(f.minimumY(),f.maximumY()));row.put("facing",f.facing().name());row.put("template",f.templateId());
+            row.put("frontage",position(proposal.frontage()));row.put("entrance",position(f.entrance()));row.put("road_fingerprint",proposal.roadFingerprint());return row;
+        }
+        private Map<String,Object> loadedReservationLand(InfrastructurePlan.Facility f){
+            var bounds=f.footprint();var row=new LinkedHashMap<String,Object>();
+            if(bounds.width()>32||bounds.depth()>32||f.maximumY()-f.minimumY()>64){row.put("omitted_unexpected_bounds",true);return row;}
+            var volume=new net.minecraft.world.phys.AABB(bounds.minX(),f.minimumY(),bounds.minZ(),bounds.maxX()+1,f.maximumY()+1,bounds.maxZ()+1);
+            var occupants=level.getEntities((net.minecraft.world.entity.Entity)null,volume,
+                    entity->entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith());
+            row.put("occupant_count",occupants.size());row.put("occupants_omitted",Math.max(0,occupants.size()-16));
+            row.put("occupants",occupants.stream().limit(16).map(entity->Map.of("uuid",entity.getUUID(),
+                    "type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString(),"position",vector(entity.position()),
+                    "box",box(entity.getBoundingBox()),"alive",entity.isAlive(),"registered_civilian",state.civilian(entity.getUUID())!=null)).toList());
+            int unloadedColumns=0,invalidSupports=0,nonAir=0,blockEntities=0,pendingEntities=0;
+            var supports=new ArrayList<Map<String,Object>>();var cells=new ArrayList<Map<String,Object>>();
+            for(int z=bounds.minZ();z<=bounds.maxZ();z++)for(int x=bounds.minX();x<=bounds.maxX();x++){
+                var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);
+                if(chunk==null){unloadedColumns++;continue;}
+                var support=new BlockPos(x,f.groundY()-1,z);var ground=chunk.getBlockState(support);
+                boolean entity=chunk.getBlockEntities().containsKey(support),pending=chunk.getBlockEntityNbt(support)!=null;
+                boolean soil=(ground.is(Blocks.GRASS_BLOCK)||ground.is(Blocks.DIRT)||ground.is(Blocks.COARSE_DIRT)||ground.is(Blocks.ROOTED_DIRT)
+                        ||ground.is(Blocks.PODZOL)||ground.is(Blocks.MYCELIUM))&&ground.isFaceSturdy(level,support,Direction.UP)&&ground.getFluidState().isEmpty();
+                if(!soil||entity||pending||!level.getWorldBorder().isWithinBounds(support)){
+                    invalidSupports++;if(supports.size()<16)supports.add(Map.of("position",position(support),"state",ground.toString(),
+                            "block_entity",entity,"pending_block_entity",pending,"inside_border",level.getWorldBorder().isWithinBounds(support)));
+                }
+                for(int y=f.minimumY();y<=f.maximumY();y++){
+                    var p=new BlockPos(x,y,z);var block=chunk.getBlockState(p);entity=chunk.getBlockEntities().containsKey(p);pending=chunk.getBlockEntityNbt(p)!=null;
+                    if(!block.isAir())nonAir++;if(entity)blockEntities++;if(pending)pendingEntities++;
+                    if((!block.isAir()||entity||pending)&&cells.size()<16)cells.add(Map.of("position",position(p),"state",block.toString(),
+                            "block_entity",entity,"pending_block_entity",pending));
+                }
+            }
+            row.put("unloaded_columns",unloadedColumns);row.put("invalid_support_count",invalidSupports);row.put("invalid_support_samples",supports);
+            row.put("non_air_cells",nonAir);row.put("block_entities",blockEntities);row.put("pending_block_entities",pendingEntities);row.put("obstruction_samples",cells);
+            return row;
         }
         private void observeOpening() throws ReflectiveOperationException {
             helper.assertTrue(!reservation.isEmpty()&&project.facility().equals(target.id())&&project.supplier().equals(source.id())&&project.anchor().equals(source.id())
@@ -1102,7 +1174,7 @@ public final class NativeSocietyGrowthJourneyGameTests {
                 evidence.put("native_cycles",nativeCycles);evidence.put("native_cycle_money_delta",nativeCycleMoneyDelta);evidence.put("native_cycle_observation_failure",nativeObservationFailure);
                 if(nativeCycleBefore!=null)evidence.put("incomplete_native_cycle_before",nativeCycleBefore);if(nativeCycleAfter!=null)evidence.put("incomplete_native_cycle_after",nativeCycleAfter);
                 evidence.put("wage_receipts",wageReceipts);evidence.put("paid_work_cycles",List.copyOf(paidWorkCycles));evidence.put("placement_cycles",List.copyOf(placementCycles));
-                evidence.put("prerequisite",prerequisite);evidence.put("demand",demand);evidence.put("reservation",reservation);evidence.put("opening",opening);evidence.put("completion",completion);
+                evidence.put("prerequisite",prerequisite);evidence.put("demand",demand);evidence.put("reservation",reservation);evidence.put("reservation_observation",reservationObservation);evidence.put("opening",opening);evidence.put("completion",completion);
                 evidence.put("first_use",firstUse);evidence.put("resident",residentReceipt);evidence.put("capacity_hold",capacityHold);evidence.put("purchases",purchases);evidence.put("events",events);evidence.put("resident_movement",residentMovement);
                 evidence.put("baseline_money",baselineMoney);evidence.put("last_observed_money",observedMoney);evidence.put("actual_workshop_shipments",workshopReceipts);evidence.put("original_accounts_before_cleanup",allAccounts());
                 try{evidence.put("city_checkpoint_before_cleanup",com.google.gson.JsonParser.parseString(CityLifeCodec.encode(state)));}

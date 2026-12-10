@@ -103,14 +103,18 @@ public final class ColossusMasteryNativeGameTests {
     private static final class Encounter implements AutoCloseable {
         final GameTestHelper h;
         final TestHunters fixture;
+        final ColossusMasteryNativeObservations observations;
         final List<Mob> targets=new ArrayList<>();
         Mob target;
         double maximum;
         boolean closed;
-        Encounter(GameTestHelper h,TestHunters fixture){this.h=h;this.fixture=fixture;}
+        Encounter(GameTestHelper h,TestHunters fixture){this.h=h;this.fixture=fixture;
+            observations=new ColossusMasteryNativeObservations(h,fixture.player,()->target,()->maximum);
+            h.onEachTick(()->{if(!closed)observations.tick();});
+        }
         void later(int ticks,Runnable action){
-            h.runAfterDelay(ticks,()->{if(closed)return;try{action.run();}
-                catch(RuntimeException|Error failure){close();throw failure;}});
+            h.runAfterDelay(ticks,()->{if(closed)return;observations.capture("before_original_action_"+ticks);try{action.run();observations.capture("after_original_action_"+ticks);}
+                catch(RuntimeException|Error failure){observations.finish("original_action_failure_"+ticks);close();throw failure;}});
         }
         List<ColossusLeaseAnchor> anchors(){return h.getLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,
                 fixture.player.getBoundingBox().inflate(40),a->a.ownedBy(fixture.player)&&!a.isRemoved());}
@@ -148,7 +152,7 @@ public final class ColossusMasteryNativeGameTests {
             return String.join("\n",messages.values);
         }
         @Override public void close(){
-            if(closed)return;closed=true;PowerCombat.clear(fixture.player);
+            if(closed)return;closed=true;observations.finish("before_original_cleanup");PowerCombat.clear(fixture.player);
             for(var mob:targets)if(!mob.isRemoved())mob.discard();fixture.close();
         }
     }

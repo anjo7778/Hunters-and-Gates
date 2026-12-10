@@ -49,6 +49,7 @@ class NativeFixtureRetentionTest(unittest.TestCase):
         originals = [
             self.original("world/growth-journey-evidence/stair-edge-work-descent.json", b'{"passed":false}\n'),
             self.original("world/development-journey-evidence/occupied-start-movement.json", b'{"actual_contact":true}\n'),
+            self.original("world/colossus-mastery-evidence/first-certificate.json", b'{"status":"diagnostic_only","paid_seconds":46}\n'),
         ]
         report = evidence.retain(self.source, self.output)
         rows = {row["path"]: row for row in report["files"]}
@@ -57,7 +58,7 @@ class NativeFixtureRetentionTest(unittest.TestCase):
             self.assertEqual((self.output / relative).read_bytes(), original.read_bytes())
             self.assertEqual(rows[relative.as_posix()]["sha256"], hashlib.sha256(original.read_bytes()).hexdigest())
             self.assertEqual(rows[relative.as_posix()]["status"], "retained")
-        self.assertEqual(report["retained_files"], 2)
+        self.assertEqual(report["retained_files"], 3)
 
     def test_total_bound_records_every_omitted_original(self):
         for name in ["a", "b", "c"]:

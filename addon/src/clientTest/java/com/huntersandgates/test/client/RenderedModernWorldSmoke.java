@@ -44,15 +44,23 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ChunkTrackingView;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
@@ -98,6 +106,7 @@ public final class RenderedModernWorldSmoke {
     private long memorySampleAt;
     private volatile Map<String,Object> worldEvidence=Map.of(),facilityEvidence=Map.of(),serviceEvidence=Map.of(),reloadEvidence=Map.of();
     private final Map<String,Object> facilityScans=new LinkedHashMap<>();
+    private final Map<String,SceneTarget> sceneTargets=new HashMap<>();
     private final Map<String,String> identities=new TreeMap<>();
     private final Map<FacilityKind,InfrastructurePlan.Facility> selected=new EnumMap<>(FacilityKind.class);
     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
@@ -114,7 +123,12 @@ public final class RenderedModernWorldSmoke {
     private InfrastructurePlan.Facility shopUtilitySource;
     private int shopUtilityChunkStart;
     private volatile Map<String,Object> shopUtilityEvidence=Map.of();
+    private Map<String,Object> shopUtilitySourceEvidence=Map.of();
     private volatile Vec3 viewpoint;
+    private volatile SceneTarget sceneTarget;
+    private Map<String,Object> gallerySceneEvidence=Map.of();
+    private CompletableFuture<Boolean> galleryRelocation;
+    private int galleryRaiseRequests;
     private long walletBefore,walletSaved,betaWarningSeen;
     private long savedGameTime,savedNativeClock;
     private Set<Long> savedFleet=Set.of();
@@ -241,7 +255,7 @@ public final class RenderedModernWorldSmoke {
             serverAwait("explore reserved chunks for "+kind,this::explore);
             serverAwait("verify actual completed "+kind,player->verifyFacility(player,kind));
             serverAction("position observer for "+kind,player->observe(player,kind));
-            waitFor(kind+" client scene synchronized",this::viewReady);waitTicks(kind+" rendered scene settles",40);capture(kind.name().toLowerCase(Locale.ROOT),false);
+            waitFor(kind+" client scene synchronized",this::galleryReady);waitTicks(kind+" rendered scene settles",40);capture(kind.name().toLowerCase(Locale.ROOT),false);
         }
         openTerminal(FacilityKind.PENTHOUSE);
         action("open native property page",()->click("Property"));
@@ -260,8 +274,13 @@ public final class RenderedModernWorldSmoke {
 
         serverAction("select the existing same-site civic source for shop utilities",this::prepareShopUtilities);
         serverAwait("explore the original civic source within the shared chunk budget",this::explore);
-        serverAwait("observe commissioned native shop power and water",this::shopUtilitiesReady);
+        // Completion survives unloading. Visit the source so ordinary player
+        // tracking exposes its real cells before returning to the shop.
+        serverAction("visit the original civic utility source",p->{if(shopUtilitySource!=null)observe(p,FacilityKind.GOVERNMENT);});
+        waitFor("original civic utility source scene synchronized",()->shopUtilitySource==null||viewReady());
+        serverAwait("observe commissioned native civic power and water",this::shopUtilitySourceReady);
         openTerminal(FacilityKind.SUPERMARKET);
+        serverAwait("observe commissioned native shop power and water",this::shopUtilitiesReady);
         action("open actual shop services",()->click("Services"));waitFor("shop offers received",()->section(CityTerminalNetwork.Section.SERVICES));
         serverAction("record original customer inventory and wallet",p->{walletBefore=PlayerGuildFunds.balance(p);breadBefore=p.getInventory().countItem(Items.BREAD);});
         roadJourneys.uiAction("buy one actual grocery item",a->a.verb().equals("shop_buy")&&a.target().equals("bread")&&a.value().equals("1"));
@@ -447,6 +466,7 @@ public final class RenderedModernWorldSmoke {
     }
     private void prepareShopUtilities(ServerPlayer p){
         var shop=selected.get(FacilityKind.SUPERMARKET);exploration.clear();shopUtilitySource=null;shopUtilityChunkStart=chunkRequests;
+        shopUtilitySourceEvidence=Map.of();shopUtilityEvidence=Map.of();
         if(!shop.municipalPowerPilot()&&!shop.municipalWaterPilot())return;
         shopUtilitySource=infrastructure.powerFacilities(shop.site()).stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst()
                 .orElseThrow(()->new IllegalStateException("The enrolled shop has no original same-site civic utility source"));
@@ -455,18 +475,47 @@ public final class RenderedModernWorldSmoke {
         // commission a property, seed stock, or write any utility observation.
         select(p,FacilityKind.GOVERNMENT);
     }
-    private boolean shopUtilitiesReady(ServerPlayer p){
+    private boolean shopUtilitySourceReady(ServerPlayer p){
+        return shopUtilitySource==null||shopUtilitiesReady(p,true);
+    }
+    private boolean shopUtilitiesReady(ServerPlayer p){return shopUtilitiesReady(p,false);}
+    private boolean shopUtilitiesReady(ServerPlayer p,boolean sourcePhase){
         var shop=selected.get(FacilityKind.SUPERMARKET);var state=CityLifeService.state(p.server);
+        var target=sourcePhase?shopUtilitySource:shop;
         boolean sourceReady=shopUtilitySource==null||InfrastructureServer.isReady(p.serverLevel(),shopUtilitySource.id());
         boolean sourceRegistered=shopUtilitySource==null||state!=null&&state.property(shopUtilitySource.id())!=null;
-        var power=MunicipalPowerService.reading(p.server,shop.id());var water=MunicipalWaterService.reading(p.server,shop.id());
-        shopUtilityEvidence=Map.of("facility",shop.id(),"source",shopUtilitySource==null?"":shopUtilitySource.id(),
+        var power=MunicipalPowerService.reading(p.server,target.id());var water=MunicipalWaterService.reading(p.server,target.id());
+        var values=new LinkedHashMap<String,Object>(Map.of("facility",target.id(),"source",shopUtilitySource==null?"":shopUtilitySource.id(),
                 "source_template",shopUtilitySource==null?"":shopUtilitySource.templateId(),
                 "source_ready",sourceReady,"source_registered",sourceRegistered,
                 "explicit_chunk_requests",chunkRequests-shopUtilityChunkStart,
                 "power",Map.of("status",power.status().name(),"capacity",power.capacity(),"allocated",power.allocated(),"demand",power.demand()),
-                "water",Map.of("status",water.status().name(),"capacity",water.capacity(),"allocated",water.allocated(),"demand",water.demand()));
-        return sourceReady&&sourceRegistered&&power.available()&&water.available();
+                "water",Map.of("status",water.status().name(),"capacity",water.capacity(),"allocated",water.allocated(),"demand",water.demand())));
+        values.put("phase",sourcePhase?"source":"consumer");values.put("shop",shop.id());
+        values.put("observer_position",List.of(p.getX(),p.getY(),p.getZ()));values.put("game_tick",p.serverLevel().getGameTime());
+        values.put("cells",utilityCells(p,target));
+        values.put("retained_power_observation",state==null?-1:state.municipalPowerObservation(target.id()));
+        values.put("retained_water_observation",state==null?-1:state.municipalWaterObservation(target.id()));
+        if(sourcePhase)shopUtilitySourceEvidence=Map.copyOf(values);
+        else if(!shopUtilitySourceEvidence.isEmpty())values.put("source_observation",shopUtilitySourceEvidence);
+        shopUtilityEvidence=Map.copyOf(values);
+        boolean powerReady=shop.municipalPowerPilot()?power.status()==(sourcePhase?MunicipalPowerService.Status.SOURCE_ONLINE:MunicipalPowerService.Status.SUPPLIED):power.available();
+        boolean waterReady=shop.municipalWaterPilot()?water.status()==(sourcePhase?MunicipalWaterService.Status.SOURCE_ONLINE:MunicipalWaterService.Status.SUPPLIED):water.available();
+        return sourceReady&&sourceRegistered&&powerReady&&waterReady;
+    }
+    private static Map<String,Object> utilityCells(ServerPlayer p,InfrastructurePlan.Facility facility){
+        var power=MunicipalPowerFixtures.cells(facility);var water=MunicipalWaterFixtures.cells(facility);
+        var values=new ArrayList<Map<String,Object>>();int limit=10;
+        for(var cell:power)if(values.size()<limit)values.add(utilityCell(p,"power",cell.position(),cell.block()));
+        for(var cell:water)if(values.size()<limit)values.add(utilityCell(p,"water",cell.position(),cell.block()));
+        return Map.of("observations",List.copyOf(values),"omitted",power.size()+water.size()-values.size(),"limit",limit);
+    }
+    private static Map<String,Object> utilityCell(ServerPlayer p,String utility,BlockPos pos,Block expected){
+        boolean loaded=p.serverLevel().hasChunkAt(pos);
+        return Map.of("utility",utility,"position",List.of(pos.getX(),pos.getY(),pos.getZ()),
+                "chunk",List.of(Math.floorDiv(pos.getX(),16),Math.floorDiv(pos.getZ(),16)),"loaded",loaded,
+                "expected",BuiltInRegistries.BLOCK.getKey(expected).toString(),
+                "actual",loaded?p.serverLevel().getBlockState(pos).toString():"unloaded");
     }
     private boolean explore(ServerPlayer p){
         ChunkPos next=exploration.poll();if(next==null)return true;
@@ -480,28 +529,88 @@ public final class RenderedModernWorldSmoke {
         Map<String,Integer> palette=new TreeMap<>();var pos=new BlockPos.MutableBlockPos();var b=f.footprint();
         MessageDigest hash;try{hash=MessageDigest.getInstance("SHA-256");}catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
         Map<net.minecraft.world.level.block.state.BlockState,byte[]> encoded=new HashMap<>();int blocks=0;
+        SceneTarget target=null;double targetScore=Double.POSITIVE_INFINITY,cx=(b.minX()+b.maxX())/2.0;
         hash.update((f.id()+"|"+b+"|"+f.minimumY()+"|"+f.maximumY()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
         for(int y=f.minimumY();y<=f.maximumY();y++)for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
             pos.set(x,y,z);var state=level.getBlockState(pos);if(!state.isAir())palette.merge(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),1,Integer::sum);
             hash.update(encoded.computeIfAbsent(state,value->(value.toString()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8)));blocks++;
+            // Select a real architectural surface from this same complete scan.
+            // The station canopy may be a slab; aim inside its actual native shape.
+            if(x>=b.minX()+2&&x<=b.maxX()-2&&z>=b.minZ()+2&&z<=b.maxZ()-2
+                    &&y>=f.groundY()+(kind.outdoor()?0:1)&&state.getRenderShape()==RenderShape.MODEL){
+                double score=Math.pow(x-cx,2)+4*Math.pow(y-f.groundY()-kind.floors()*5,2)+4*Math.pow(z-b.minZ()-2,2);
+                if(score<targetScore){var shape=state.getCollisionShape(level,pos);if(!shape.isEmpty()){
+                    target=new SceneTarget(f.id(),pos.immutable(),state,shape.bounds().getCenter().add(x,y,z));targetScore=score;
+                }}
+            }
         }
         check(palette.size()>=4,"Generated facility lacks its physical palette");
         if(kind==FacilityKind.PENTHOUSE)check(palette.containsKey("minecraft:light_blue_bed")&&palette.containsKey("minecraft:barrel")&&palette.containsKey("minecraft:furnace"),"Residence is not furnished with working native blocks");
         if(kind==FacilityKind.TRAINING_CENTER)check(palette.containsKey("minecraft:reinforced_deepslate")&&palette.containsKey("minecraft:lodestone"),"Training facility lacks containment or installed equipment");
         String digest=HexFormat.of().formatHex(hash.digest());var previous=facilityScans.get(f.id());
         if(previous instanceof Map<?,?> scan)check(digest.equals(scan.get("sha256")),"Saved facility blocks changed on actual reopen: "+f.id());
-        facilityScans.put(f.id(),Map.of("kind",kind.name(),"entrance",List.of(f.entrance().getX(),f.entrance().getY(),f.entrance().getZ()),"bounds",List.of(b.minX(),f.minimumY(),b.minZ(),b.maxX(),f.maximumY(),b.maxZ()),"block_count",blocks,"sha256",digest,"chunks",b.chunks(),"palette",palette,"complete",true,"entrance_clear",true));facilityEvidence=Map.copyOf(facilityScans);return true;
+        check(target!=null,"Actual scan has no visible architectural target: "+f.id());sceneTargets.put(f.id(),target);
+        facilityScans.put(f.id(),Map.of("kind",kind.name(),"entrance",List.of(f.entrance().getX(),f.entrance().getY(),f.entrance().getZ()),"bounds",List.of(b.minX(),f.minimumY(),b.minZ(),b.maxX(),f.maximumY(),b.maxZ()),"block_count",blocks,"sha256",digest,"chunks",b.chunks(),"palette",palette,"complete",true,"entrance_clear",true,"scene_target",target.receipt()));facilityEvidence=Map.copyOf(facilityScans);return true;
     }
     private void observe(ServerPlayer p,FacilityKind kind){
-        observed=selected.get(kind);var b=observed.footprint();double cx=(b.minX()+b.maxX())/2.0,cz=(b.minZ()+b.maxZ())/2.0;
-        viewpoint=new Vec3(cx,observed.groundY()+Math.max(24,observed.kind().floors()*5+12),b.minZ()-26);
-        p.setGameMode(GameType.SPECTATOR);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,28);
+        observed=selected.get(kind);sceneTarget=sceneTargets.get(observed.id());galleryRaiseRequests=0;galleryRelocation=null;
+        var b=observed.footprint();double cx=(b.minX()+b.maxX())/2.0;
+        positionObserver(p,new Vec3(cx,observed.groundY()+Math.max(24,observed.kind().floors()*5+12),b.minZ()-26));
+    }
+    private void positionObserver(ServerPlayer p,Vec3 position){
+        var target=sceneTarget;float yaw=0,pitch=28;
+        if(target!=null){var delta=target.aim().subtract(position.add(0,p.getEyeHeight(),0));
+            yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));pitch=(float)-Math.toDegrees(Math.atan2(delta.y,Math.hypot(delta.x,delta.z)));}
+        p.setGameMode(GameType.SPECTATOR);p.teleportTo(p.serverLevel(),position.x,position.y,position.z,yaw,pitch);viewpoint=position;
     }
     private void openTerminal(FacilityKind kind){
         action("select the physical "+kind+" counter",()->observed=selected.get(kind));
         roadJourneys.openTerminal(()->selected.get(kind),kind.name());
     }
-    private boolean viewReady(){return joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
+    private boolean viewReady(){return joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4
+            &&mc.level.getChunkSource().hasChunk(Math.floorDiv(observed.entrance().getX(),16),Math.floorDiv(observed.entrance().getZ(),16));}
+    private boolean galleryReady(){
+        if(galleryRelocation!=null){if(!galleryRelocation.isDone())return false;galleryRelocation.join();galleryRelocation=null;}
+        var target=sceneTarget;if(!viewReady()||target==null||!target.facility().equals(observed.id()))return false;
+        var camera=mc.gameRenderer.getMainCamera();var from=camera.getPosition();var look=camera.getLookVector();
+        if(from.distanceToSqr(mc.player.getEyePosition())>=4)return false;
+        var frustum=mc.levelRenderer.getFrustum();if(frustum==null)return false;
+        int cameraX=Math.floorDiv(BlockPos.containing(from).getX(),16),cameraZ=Math.floorDiv(BlockPos.containing(from).getZ(),16),distance=mc.options.renderDistance().get();
+        int targetX=Math.floorDiv(target.position().getX(),16),targetZ=Math.floorDiv(target.position().getZ(),16);
+        var columns=new ArrayList<Map<String,Object>>();boolean resident=true;
+        for(int z=Math.min(cameraZ,targetZ);z<=Math.max(cameraZ,targetZ);z++)for(int x=Math.min(cameraX,targetX);x<=Math.max(cameraX,targetX);x++){
+            check(columns.size()<64,"Gallery sightline exceeds its finite native chunk bound");
+            boolean full=mc.level.getChunkSource().hasChunk(x,z);resident&=full;columns.add(Map.of("chunk",List.of(x,z),"full",full));
+        }
+        var sections=new ArrayList<Map<String,Object>>();boolean sectionsReady=true;var b=observed.footprint();
+        for(int sy=Math.floorDiv(observed.minimumY(),16);sy<=Math.floorDiv(observed.maximumY(),16);sy++)for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++){
+            check(sections.size()<512,"Gallery facility exceeds its finite native section bound");var origin=new BlockPos(x*16,sy*16,z*16);
+            boolean inRange=ChunkTrackingView.isInViewDistance(cameraX,cameraZ,distance,x,z);
+            boolean visible=frustum.isVisible(new AABB(origin.getX(),origin.getY(),origin.getZ(),origin.getX()+16,origin.getY()+16,origin.getZ()+16));
+            var chunk=inRange&&visible?mc.level.getChunkSource().getChunk(x,z,ChunkStatus.FULL,false):null;
+            boolean full=chunk!=null,empty=full&&chunk.getSection(mc.level.getSectionIndex(sy*16)).hasOnlyAir();
+            boolean compiled=full&&mc.levelRenderer.isSectionCompiled(origin);
+            if(inRange&&visible)sectionsReady&=full&&(empty||compiled);
+            sections.add(Map.of("section",List.of(x,sy,z),"in_view_distance",inRange,"in_frustum",visible,"full",full,"empty",empty,"compiled",compiled));
+        }
+        boolean matches=resident&&mc.level.getBlockState(target.position()).equals(target.state());
+        boolean compiled=resident&&mc.levelRenderer.isSectionCompiled(target.position()),visible=frustum.isVisible(new AABB(target.position()));
+        double aimDot=new Vec3(look.x(),look.y(),look.z()).dot(target.aim().subtract(from).normalize());
+        BlockHitResult hit=resident?mc.level.clip(new ClipContext(from,target.aim(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mc.player)):null;
+        boolean clear=hit!=null&&hit.getType()==HitResult.Type.BLOCK&&hit.getBlockPos().equals(target.position());
+        boolean ready=resident&&sectionsReady&&matches&&compiled&&visible&&aimDot>.98&&clear;
+        var receipt=new LinkedHashMap<String,Object>();receipt.put("facility",target.facility());receipt.put("scan_sha256",((Map<?,?>)facilityEvidence.get(target.facility())).get("sha256"));
+        receipt.put("world_frame",worldFrames);receipt.put("camera_position",List.of(from.x,from.y,from.z));receipt.put("camera_look",List.of(look.x(),look.y(),look.z()));receipt.put("camera_type",mc.options.getCameraType().name());
+        receipt.put("render_distance",distance);receipt.put("observer_raise_requests",galleryRaiseRequests);receipt.put("target",target.receipt());receipt.put("target_matches",matches);receipt.put("target_compiled",compiled);receipt.put("target_in_frustum",visible);receipt.put("aim_dot",aimDot);
+        receipt.put("ray_chunks",List.copyOf(columns));receipt.put("sections",List.copyOf(sections));receipt.put("line_of_sight",Map.of("type",hit==null?"UNLOADED":hit.getType().name(),"position",hit==null?List.of():List.of(hit.getBlockPos().getX(),hit.getBlockPos().getY(),hit.getBlockPos().getZ())));receipt.put("ready",ready);gallerySceneEvidence=Map.copyOf(receipt);
+        // Move only the disposable observer when actual loaded geometry occludes
+        // its target. All three attempts share the current step and total clocks.
+        if(resident&&matches&&visible&&aimDot>.98&&hit!=null&&hit.getType()==HitResult.Type.BLOCK&&!clear&&galleryRaiseRequests<3){
+            galleryRaiseRequests++;var higher=viewpoint.add(0,16,0);var server=mc.getSingleplayerServer();
+            galleryRelocation=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null,"Gallery observer disappeared");positionObserver(player,higher);return true;});
+        }
+        return ready;
+    }
     private boolean section(CityTerminalNetwork.Section wanted){return mc.screen instanceof CityTerminalScreen s&&s.snapshot().section()==wanted;}
     private String terminalMessage(){return mc.screen instanceof CityTerminalScreen s?s.snapshot().message():"";}
     private void clickAction(String verb){
@@ -527,7 +636,7 @@ public final class RenderedModernWorldSmoke {
                 if(!pending.isDone())return false;boolean done=pending.join();pending=null;return done;}}
         steps.add(new Step(name,()->{},new Poll()));
     }
-    private void capture(String name,boolean gui){capture(name,gui,gui?()->mc.screen!=null:this::viewReady,true);}
+    private void capture(String name,boolean gui){capture(name,gui,gui?()->mc.screen!=null:this::galleryReady,true);}
     private void capture(String name,boolean gui,BooleanSupplier ready){capture(name,gui,ready,false);}
     private void capture(String name,boolean gui,BooleanSupplier ready,boolean facility){
         action("request "+name+" screenshot",()->{captureName=name;captureGui=gui;captureReady=ready;captureFacility=facility;captureAfter=(gui?frames:worldFrames)+(gui?3:20);mc.options.hideGui=!gui;});
@@ -551,6 +660,7 @@ public final class RenderedModernWorldSmoke {
             image.writeToFile(file);
             Map<String,Object> record=new LinkedHashMap<>();record.put("filename",file.getFileName().toString());record.put("width",image.getWidth());record.put("height",image.getHeight());record.put("sampled_colors",colors.size());record.put("world_frame",worldFrames);record.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
             record.put("view",captureGui?mc.screen.getClass().getSimpleName():captureFacility?"unmodified generated facility":"native gameplay");if(captureFacility&&observed!=null)record.put("facility",observed.id());if(mc.screen instanceof CityTerminalScreen s){record.put("section",s.snapshot().section().name());record.put("message",s.snapshot().message());record.put("gold",s.snapshot().gold());}
+            if(captureFacility&&!captureGui)record.put("scene_readiness",gallerySceneEvidence);
             if(name.equals("creation")&&mc.screen instanceof CountryScreen s){
                 record.put("screen","huntersgates_countries");record.put("page","CREATION");
                 record.put("creation",s.isCreationDraft());record.put("physical_cities",s.physicalCitiesDraft());record.put("result_status",s.resultStatus());
@@ -624,6 +734,7 @@ public final class RenderedModernWorldSmoke {
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(roadJourneys!=null&&!roadJourneys.terminalSearchEvidence().isEmpty())evidence.put("terminal_search",roadJourneys.terminalSearchEvidence());
         if(!shopUtilityEvidence.isEmpty())evidence.put("shop_utilities",shopUtilityEvidence);
+        if(!gallerySceneEvidence.isEmpty())evidence.put("gallery_scene",gallerySceneEvidence);
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
         evidence.put("fixture",TAXI_DIAGNOSTIC?(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation")?"modern_taxi_after_bus_diagnostic":"modern_taxi_diagnostic"):FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
@@ -638,6 +749,9 @@ public final class RenderedModernWorldSmoke {
         Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));
     }catch(Exception failure){LOG.error("Could not publish modern acceptance evidence",failure);}}
     private static void check(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+    private record SceneTarget(String facility,BlockPos position,BlockState state,Vec3 aim){
+        Map<String,Object> receipt(){return Map.of("position",List.of(position.getX(),position.getY(),position.getZ()),"block",BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),"state",state.toString(),"aim",List.of(aim.x,aim.y,aim.z));}
+    }
     private record Step(String name,Runnable start,BooleanSupplier done,boolean nativeClock){
         Step(String name,Runnable start,BooleanSupplier done){this(name,start,done,false);}
     }

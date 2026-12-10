@@ -1,0 +1,9 @@
+name: Monarch Iron native guard observation
+on:
+  push:
+    branches: ['diagnostic/monarch-iron-guard-observation-20261210']
+permissions:
+  contents: read
+jobs:
+  original-campaigns:
+    uses: ./.github/workflows/monarch-npc-prefix-diagnostic.yml

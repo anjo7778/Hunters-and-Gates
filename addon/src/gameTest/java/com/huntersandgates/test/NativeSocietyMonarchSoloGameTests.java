@@ -363,6 +363,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 NativeSocietyMonarchFixtures.qualify(helper,actor,monarch);prepareEarlierKit();actor.setNoGravity(false);actor.setHealth(actor.getMaxHealth());
                 helper.getLevel().setBlock(actor.blockPosition().below(),Blocks.STONE.defaultBlockState(),3);
                 MonarchAuthorityRuntimeFixture.attuned(helper,actor);fixture.target.discard();actor.setTarget(null);fixture.allowNativeDecisions();
+                if(monarch.equals("iron_body"))IronGuardObservation.open(actor);
                 String result=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
                 var realm=server.getLevel(MonarchSoloTrials.DIMENSION);
                 if(realm!=null&&realm.getEntity(body) instanceof HunterEntity moved)actor=moved;
@@ -540,6 +541,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                         ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.status()==AuthorityLedger.AttemptStatus.ACTIVE)
                             .map(a->a.facts().values().stream().map(AuthorityLedger.Fact::objective).toList()).toList());
                 observePayments();
+                if(monarch.equals("iron_body")&&MonarchSoloTrials.active(actor))IronGuardObservation.frame(actor);
                 if(monarch.equals("creation")&&MonarchSoloTrials.active(actor))
                     helper.assertTrue(profile().combatFatigue==actor.getPersistentData().getInt(
                                     com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE),
@@ -635,6 +637,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 if(!receipt.holder().equals(holder)||!receipt.actorId().equals(body)||receipt.borrowed()||receipt.paidAmount()<=0
                         ||receipt.paymentKind()!=com.huntersandgates.power.NativeCastCommits.PaymentKind.MANAGED_FATIGUE)return;
                 payments.putIfAbsent(receipt.eventId(),receipt);
+                if(monarch.equals("iron_body"))IronGuardObservation.payment(actor,receipt);
                 com.mojang.logging.LogUtils.getLogger().info("HG_SOLO_NATIVE_PAYMENT holder={} body={} event={} ability={} paid={} tick={} world={} session={} fingerprint={}",
                         holder.key(),body,receipt.eventId(),receipt.abilityId(),receipt.paidAmount(),receipt.tick(),receipt.world().location(),receipt.castSession(),receipt.catalogueFingerprint());
             }).orElseThrow();refreshWatch=now+100;
@@ -667,7 +670,7 @@ public final class NativeSocietyMonarchSoloGameTests {
             }
         }
         void close(){
-            if(closed)return;closed=true;if(watch!=null)watch.close();
+            if(closed)return;closed=true;if(watch!=null)watch.close();IronGuardObservation.close(body);
             try{MonarchAuthorityTrials.abandon(actor);for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity returned){NativeSocietyMonarchFixtures.release(returned);returned.discard();}}
             finally{try{
                 for(var supplied:stock)supplied.close();

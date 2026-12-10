@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:stone_bricks",
+    "minecraft:polished_andesite"
+  ]
+}

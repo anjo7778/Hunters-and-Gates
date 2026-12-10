@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-12-08",
+  "timezone": "America/Toronto",
+  "status": "selected_native_fixture_pass_complete_matrix_pending",
+  "scope": "Draft checkpoint; a single local component case passes after fixture correction. The independent 51-world matrix remains pending.",
+  "local_native": {
+    "negative": {
+      "source": "0ebeb7107eb847877701a44ad481d1dec83e4d51",
+      "tree": "fba88c589de08773e4b2711527342e37305f8b91",
+      "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+      "exit_code": 1,
+      "native_case_count": 1,
+      "expected_failure": "(6068504, -60, 14398773) Restored full stock permits a new real collection",
+      "passed": false,
+      "expected_failure_observed": true,
+      "fresh_world": true,
+      "normal_save_and_shutdown": true,
+      "native_timeout_ticks": 240,
+      "log_sha256": "fa8e0b51c3b3c1190e1bb2a0aec6b09c665ea08ee42f10a429f6401487463e3a",
+      "xml_sha256": "b74d25a2558632cab37dead55b53e84d2d4dca01e2895ca10d18a3dd6921dac7",
+      "evidence": {
+        "log": {
+          "file": "local/negative/native.log.gz",
+          "bytes": 14344,
+          "sha256": "e9bf4edc1dc20be6bcc149724a0c6ac02c887b58fcd9e3062e015c090830c083",
+          "encoding": "gzip",
+          "original_bytes": 101218,
+          "original_sha256": "fa8e0b51c3b3c1190e1bb2a0aec6b09c665ea08ee42f10a429f6401487463e3a"
+        },
+        "xml": {
+          "file": "local/negative/gametest-results.xml.gz",
+          "bytes": 286,
+          "sha256": "48c5b8df7c2fd72bf4517fc1b43b4ca9471259ff6e154899ad1451590120ebeb",
+          "encoding": "gzip",
+          "original_bytes": 384,
+          "original_sha256": "b74d25a2558632cab37dead55b53e84d2d4dca01e2895ca10d18a3dd6921dac7"
+        },
+        "result": {
+          "file": "local/negative/result.json",
+          "bytes": 644,
+          "sha256": "804241afee7b3ade0abbdfe602794665ba11e819c5ec5cabee59e2a33116c44c"
+        }
+      },
+      "independent_checks": {
+        "hashes_match_record": true,
+        "git_tree_matches_source": true,
+        "single_exact_xml_case": true,
+        "all_dimensions_saved": true,
+        "normal_shutdown": true,
+        "unchanged_240_tick_bound": true
+      },
+      "execution_kind": "direct original Gradle invocation; batch CI guard not used or spoofed"
+    },
+    "positive": {
+      "source": "6de314d04d3943ce4fc6ea19895cdae5f323b1a4",
+      "tree": "9ac848da83a227bbaca11607917be745c4f853fa",
+      "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+      "exit_code": 0,
+      "native_case_count": 1,
+      "passed": true,
+      "fresh_world": true,
+      "normal_save_and_shutdown": true,
+      "native_timeout_ticks": 240,
+      "log_sha256": "b1ed6e584e1c30bb37c2684076f9e4f75ed9caa1d517d4a5c2a890df020d470d",
+      "xml_sha256": "b000253088ecd69f64480e62163df2662e185e81907e8b63b9545206f3a7acc7",
+      "evidence": {
+        "log": {
+          "file": "local/positive/native.log.gz",
+          "bytes": 11704,
+          "sha256": "00d51a62f9e7fee9d5bae555d076fd9901a121249c71feb497e3cfe6e52c7439",
+          "encoding": "gzip",
+          "original_bytes": 69251,
+          "original_sha256": "b1ed6e584e1c30bb37c2684076f9e4f75ed9caa1d517d4a5c2a890df020d470d"
+        },
+        "xml": {
+          "file": "local/positive/gametest-results.xml.gz",
+          "bytes": 216,
+          "sha256": "802eb9e136866e60266fb71179c0005094cba78ccef0a3e24263caac69c56fdb",
+          "encoding": "gzip",
+          "original_bytes": 279,
+          "original_sha256": "b000253088ecd69f64480e62163df2662e185e81907e8b63b9545206f3a7acc7"
+        },
+        "result": {
+          "file": "local/positive/result.json",
+          "bytes": 506,
+          "sha256": "4503fe6f3f47a016f3de62e5d289258ebf394e2fb692fac982198409ec159c44"
+        }
+      },
+      "independent_checks": {
+        "hashes_match_record": true,
+        "git_tree_matches_source": true,
+        "single_exact_xml_case": true,
+        "all_dimensions_saved": true,
+        "normal_shutdown": true,
+        "unchanged_240_tick_bound": true
+      },
+      "execution_kind": "direct original Gradle invocation; batch CI guard not used or spoofed"
+    }
+  },
+  "ci": {
+    "audit": "ci/audit.json",
+    "heads": [
+      {
+        "run_id": 48077016801,
+        "head": "002883a8219ea61906225d3d3a9fe86b51be1801",
+        "merge": "9c32cee1e01835efd15a7f8fc3048ccd45253925",
+        "head_and_merge_tree": "646b1ef85b874516d5e1244b7c49e9a6b3d81996",
+        "conclusion": "failure"
+      },
+      {
+        "run_id": 47975649199,
+        "head": "afa7b9a7d60d7101d3e2b1ed01824bb0745f8d74",
+        "merge": "7a3e1353a075a1a0b8b84922cda60d78cd2ca686",
+        "head_and_merge_tree": "89905eed4103740ea201036b63909c3b78908863",
+        "conclusion": "failure"
+      }
+    ],
+    "junit": {
+      "latest-system": {
+        "totals": {
+          "tests": 1065,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "suites": 253
+        },
+        "archive": {
+          "file": "ci/latest-system/junit-xml.tar.gz",
+          "bytes": 61444,
+          "sha256": "3d11230abcd3cda60a8e8cf847b983b28135f9948dc9e04332ccea61b64f99e9",
+          "encoding": "tar+gzip",
+          "original_bytes": 542720,
+          "original_sha256": "849d6f631c04403da12a060c63464b66a16fd315be031eaa3f9c650e44e6936b"
+        },
+        "original_member_count": 253
+      },
+      "base-system": {
+        "totals": {
+          "tests": 1065,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "suites": 253
+        },
+        "archive": {
+          "file": "ci/base-system/junit-xml.tar.gz",
+          "bytes": 61403,
+          "sha256": "866c6c182efc12de77cc28abc3e8959f83a997229a88121881ca7d6b95adcbb5",
+          "encoding": "tar+gzip",
+          "original_bytes": 542720,
+          "original_sha256": "50109ed9b65930455b5b233bb3b589ffad7878b821896be152a3fce1461a46cd"
+        },
+        "original_member_count": 253
+      }
+    },
+    "required_recovery_results": {
+      "latest_required": 51,
+      "latest_passing": 50,
+      "latest_failed": 1,
+      "failure": "combinedtimbershortagerequirescompleterealseedandironsupply",
+      "prior_required": 50,
+      "prior_passing": 49,
+      "prior_failed": 1,
+      "separate_world_matrix_completed": false
+    },
+    "overall_workflow_status": "failure on both audited runs",
+    "causal_attribution_of_additional_broader_failures": "unproven"
+  },
+  "evidence_files": [
+    {
+      "file": "local/negative/native.log.gz",
+      "bytes": 14344,
+      "sha256": "e9bf4edc1dc20be6bcc149724a0c6ac02c887b58fcd9e3062e015c090830c083",
+      "encoding": "gzip",
+      "original_bytes": 101218,
+      "original_sha256": "fa8e0b51c3b3c1190e1bb2a0aec6b09c665ea08ee42f10a429f6401487463e3a"
+    },
+    {
+      "file": "local/negative/gametest-results.xml.gz",
+      "bytes": 286,
+      "sha256": "48c5b8df7c2fd72bf4517fc1b43b4ca9471259ff6e154899ad1451590120ebeb",
+      "encoding": "gzip",
+      "original_bytes": 384,
+      "original_sha256": "b74d25a2558632cab37dead55b53e84d2d4dca01e2895ca10d18a3dd6921dac7"
+    },
+    {
+      "file": "local/negative/result.json",
+      "bytes": 644,
+      "sha256": "804241afee7b3ade0abbdfe602794665ba11e819c5ec5cabee59e2a33116c44c"
+    },
+    {
+      "file": "local/positive/native.log.gz",
+      "bytes": 11704,
+      "sha256": "00d51a62f9e7fee9d5bae555d076fd9901a121249c71feb497e3cfe6e52c7439",
+      "encoding": "gzip",
+      "original_bytes": 69251,
+      "original_sha256": "b1ed6e584e1c30bb37c2684076f9e4f75ed9caa1d517d4a5c2a890df020d470d"
+    },
+    {
+      "file": "local/positive/gametest-results.xml.gz",
+      "bytes": 216,
+      "sha256": "802eb9e136866e60266fb71179c0005094cba78ccef0a3e24263caac69c56fdb",
+      "encoding": "gzip",
+      "original_bytes": 279,
+      "original_sha256": "b000253088ecd69f64480e62163df2662e185e81907e8b63b9545206f3a7acc7"
+    },
+    {
+      "file": "local/positive/result.json",
+      "bytes": 506,
+      "sha256": "4503fe6f3f47a016f3de62e5d289258ebf394e2fb692fac982198409ec159c44"
+    },
+    {
+      "file": "ci/latest-system/native.xml.gz",
+      "bytes": 31370,
+      "sha256": "60cb494bf922fe860918f2bc7ed0df86ce84f30af7ad4b5d6b1dc5cb7b38fdfc",
+      "encoding": "gzip",
+      "original_bytes": 151736,
+      "original_sha256": "cdaae26d88c49a5da922f8461ece2487ea7aa38fc414ede839d26398b59d677f"
+    },
+    {
+      "file": "ci/latest-system/result.json.gz",
+      "bytes": 4707,
+      "sha256": "033e28a0edf367c4f36cc30dd80a78bb06f3c3199650e6d8f1d7d73b16b32fb8",
+      "encoding": "gzip",
+      "original_bytes": 17958,
+      "original_sha256": "1fe97480174110d670f86fa3b95269c32c85ca3ddfd846f2adfaca5c3c2d161f"
+    },
+    {
+      "file": "ci/latest-system/junit-xml.tar.gz",
+      "bytes": 61444,
+      "sha256": "3d11230abcd3cda60a8e8cf847b983b28135f9948dc9e04332ccea61b64f99e9",
+      "encoding": "tar+gzip",
+      "original_bytes": 542720,
+      "original_sha256": "849d6f631c04403da12a060c63464b66a16fd315be031eaa3f9c650e44e6936b"
+    },
+    {
+      "file": "ci/base-system/native.xml.gz",
+      "bytes": 30908,
+      "sha256": "be4f8c8c53c59e38f80ea515a500010de0e07a396608da7c7b468465df18df54",
+      "encoding": "gzip",
+      "original_bytes": 150826,
+      "original_sha256": "91168271ed2bd1acad1fede9793c6afd45f04847ebc304048744c7b840b53554"
+    },
+    {
+      "file": "ci/base-system/result.json.gz",
+      "bytes": 4708,
+      "sha256": "a40d1e8f952574fe06a4428475c121f0e86fe1fb32c5093f098d191c01646a97",
+      "encoding": "gzip",
+      "original_bytes": 17958,
+      "original_sha256": "882f5c897749591fc4a4c4536b54527ab976d5a838c74c60b61567de29e62abe"
+    },
+    {
+      "file": "ci/base-system/junit-xml.tar.gz",
+      "bytes": 61403,
+      "sha256": "866c6c182efc12de77cc28abc3e8959f83a997229a88121881ca7d6b95adcbb5",
+      "encoding": "tar+gzip",
+      "original_bytes": 542720,
+      "original_sha256": "50109ed9b65930455b5b233bb3b589ffad7878b821896be152a3fce1461a46cd"
+    },
+    {
+      "file": "ci/latest-modern/native.xml.gz",
+      "bytes": 34845,
+      "sha256": "a68ce473a7b8f9973a2aa17fb2a7e9e19d1ee97686cce216dee1bc018d8cf3f2",
+      "encoding": "gzip",
+      "original_bytes": 164438,
+      "original_sha256": "3d6c7e459c83026b579467213e54723599271f96838295db66d9c339c1e6d2bb"
+    },
+    {
+      "file": "ci/base-modern/native.xml.gz",
+      "bytes": 33963,
+      "sha256": "8f3d926d6d4f31b299302a173379410b0d0b51557516f7139f0d523060dbbc3e",
+      "encoding": "gzip",
+      "original_bytes": 162784,
+      "original_sha256": "0fecd0162b07bfa6d4f8271a72beb231399412278cc06a5fe8d39120fae27b07"
+    },
+    {
+      "file": "ci/latest-city/native.xml.gz",
+      "bytes": 32866,
+      "sha256": "0474b653398feabedc1ed1b18ca6fef5487a9e8030b91332bdb1efbb9afbf449",
+      "encoding": "gzip",
+      "original_bytes": 157775,
+      "original_sha256": "07a95d48f66b34abbb24b3f8771b32193b117768eb2a479f61bf8b16cf983a49"
+    },
+    {
+      "file": "ci/base-city/native.xml.gz",
+      "bytes": 32104,
+      "sha256": "f20af3eff4ce819ae7d8c9f7fb5603fc7aadb5dc8c860051e4bf7add6a3f7f73",
+      "encoding": "gzip",
+      "original_bytes": 156200,
+      "original_sha256": "bb41499a5b9518532c18dc20613b9f17548da4a08d7b08fed83fade48332f79e"
+    }
+  ],
+  "command_manifest": {
+    "file": "local/command.json",
+    "bytes": 1095,
+    "sha256": "80335398998d83afb6fe4972bc916256ee99dd971ed36d8ea39c0410e500a1f1"
+  },
+  "matrix": {
+    "status": "pending",
+    "required_cases": 51,
+    "shards": 13,
+    "case_process_bound_seconds": 2100,
+    "job_bound_minutes": 150,
+    "fresh_world_per_case": true,
+    "source_and_ci_guard_unchanged": true,
+    "native_physics_clock_or_assertion_bounds_changed": false,
+    "inventory": "required-cases.json"
+  },
+  "source_change_scope": {
+    "prior_published_head": "002883a8219ea61906225d3d3a9fe86b51be1801",
+    "native_tested_source": "6de314d04d3943ce4fc6ea19895cdae5f323b1a4",
+    "native_tested_tree": "9ac848da83a227bbaca11607917be745c4f853fa",
+    "production_source_unchanged_from_prior_published_head": true,
+    "runner_and_contract_tests_unchanged_from_prior_published_head": true,
+    "changed_paths_before_this_evidence": [
+      ".github/workflows/city-recovery-batched-validation.yml",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopAssetRepairGameTests.java"
+    ],
+    "documentation_commit_scope": "This subsequent commit adds evidence only; native result source remains the recorded parent code/test checkpoint."
+  },
+  "remaining_qualification": [
+    "Complete51-case matrix with separate fresh worlds on exact new published head",
+    "Physical intercity freight and actual return travel",
+    "Independent restart/crash and persistence-failure qualification",
+    "Sustained finite replenishment",
+    "Generated-city/disaster recovery",
+    "Combined food/native locker integration"
+  ],
+  "publication_equivalents": [
+    {
+      "native_executed_source": "0ebeb7107eb847877701a44ad481d1dec83e4d51",
+      "publication_commit": "80ec3c82e6c111bbcb1302a1c531c001bd136104",
+      "exact_tree": "fba88c589de08773e4b2711527342e37305f8b91"
+    },
+    {
+      "native_executed_source": "6de314d04d3943ce4fc6ea19895cdae5f323b1a4",
+      "publication_commit": "bab6bf787c55a9a0de77433543aabd65a9fa063f",
+      "exact_tree": "9ac848da83a227bbaca11607917be745c4f853fa"
+    }
+  ]
+}

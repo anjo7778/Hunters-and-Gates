@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "policy": "contemporary_neutral_2_native_rooms",
+  "binary_sha256": "819fda8059b210e9de8b9275c8b8e0d931054af5a5ad47771c72d9fd4ab85e88",
+  "pools": {
+    "chair": [
+      "mcwfurnitures:oak_stool_chair",
+      "mcwfurnitures:dark_oak_stool_chair",
+      "mcwfurnitures:oak_modern_chair",
+      "mcwfurnitures:dark_oak_modern_chair"
+    ],
+    "table": [
+      "mcwfurnitures:oak_table",
+      "mcwfurnitures:dark_oak_table"
+    ],
+    "sofa": [
+      "mcwfurnitures:black_couch",
+      "mcwfurnitures:gray_couch",
+      "mcwfurnitures:light_gray_couch",
+      "mcwfurnitures:white_couch",
+      "mcwfurnitures:gray_chaise",
+      "mcwfurnitures:light_gray_chaise"
+    ],
+    "wardrobe": [
+      "mcwfurnitures:oak_wardrobe",
+      "mcwfurnitures:dark_oak_wardrobe",
+      "mcwfurnitures:oak_modern_wardrobe",
+      "mcwfurnitures:dark_oak_modern_wardrobe"
+    ],
+    "cabinet": [
+      "mcwfurnitures:oak_kitchen_cabinet",
+      "mcwfurnitures:dark_oak_kitchen_cabinet",
+      "mcwfurnitures:oak_double_kitchen_cabinet",
+      "mcwfurnitures:dark_oak_double_kitchen_cabinet"
+    ],
+    "counter": [
+      "mcwfurnitures:oak_counter",
+      "mcwfurnitures:dark_oak_counter",
+      "mcwfurnitures:oak_cupboard_counter",
+      "mcwfurnitures:dark_oak_cupboard_counter"
+    ],
+    "drawer": [
+      "mcwfurnitures:oak_drawer",
+      "mcwfurnitures:dark_oak_drawer",
+      "mcwfurnitures:oak_double_drawer",
+      "mcwfurnitures:dark_oak_double_drawer",
+      "mcwfurnitures:oak_large_drawer",
+      "mcwfurnitures:dark_oak_large_drawer"
+    ],
+    "sink": [
+      "mcwfurnitures:oak_kitchen_sink",
+      "mcwfurnitures:dark_oak_kitchen_sink"
+    ],
+    "bookshelf": [
+      "mcwfurnitures:oak_bookshelf",
+      "mcwfurnitures:dark_oak_bookshelf"
+    ],
+    "desk": [
+      "mcwfurnitures:oak_desk",
+      "mcwfurnitures:dark_oak_desk",
+      "mcwfurnitures:oak_modern_desk",
+      "mcwfurnitures:dark_oak_modern_desk"
+    ],
+    "lamp": [
+      "minecraft:lantern"
+    ]
+  },
+  "original_reference_source": "412e1b57be718a80ea48816e8c1029b8e7a57c81",
+  "original_pool_counts": {
+    "bookshelf": 20,
+    "cabinet": 80,
+    "chair": 80,
+    "counter": 80,
+    "desk": 60,
+    "drawer": 140,
+    "sink": 20,
+    "sofa": 32,
+    "table": 80,
+    "wardrobe": 60
+  },
+  "role_policy": "native_room_tables_v2",
+  "native_roles": {
+    "living_table": [
+      "mcwfurnitures:oak_coffee_table",
+      "mcwfurnitures:dark_oak_coffee_table"
+    ],
+    "accent_table": [
+      "mcwfurnitures:oak_end_table",
+      "mcwfurnitures:dark_oak_end_table"
+    ]
+  }
+}

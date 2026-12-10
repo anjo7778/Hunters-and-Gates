@@ -66,9 +66,16 @@ public final class TransportService {
                 ||!NativeParkingAccess.ready(server.overworld(),from)||!NativeParkingAccess.ready(server.overworld(),to)))
             return unavailable("Native public parking supports taxi and road freight only while both original endpoints are loaded and usable.");
         if (!state.options().internationalTravel() && from.countryId() != to.countryId()) return unavailable("International public travel is currently closed by the world policy.");
-        ensureRoadServices(server.overworld(), state, from, to);
+        state.trimUnusedRoadServices();
+        var roadFrom=GrowthWalking.ensure(server.overworld(),state,facilities,from);
+        var roadTo=GrowthWalking.ensure(server.overworld(),state,facilities,to);
+        if(roadFrom==null||roadTo==null)return unavailable("The new lot's completed walking entrance is not available.");
+        ensureRoadServices(server.overworld(), state, roadFrom, roadTo);
         long cycle = clock(server);
-        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes);
+        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes,
+                r->!TransportState.growthWalk(r)||((from.municipalExpansionLot()&&(r.origin().equals(origin)||r.destination().equals(origin))
+                    ||to.municipalExpansionLot()&&(r.origin().equals(destination)||r.destination().equals(destination)))
+                    &&GrowthWalking.ready(server.overworld(),r)),TransportState.MAX_LEGS);
         if (routes.isEmpty()) return unavailable("No verified operational service connects those entrances yet.");
         if(facilities.nativePlan()&&routes.stream().anyMatch(r->!nativeRoadService(r)||!TransportReadiness.roadCommissioned(server.overworld(),r)))
             return unavailable("A native endpoint, permission or exact original road is unavailable; no fare is reserved.");
@@ -282,6 +289,66 @@ public final class TransportService {
                 cargoId.toString(),EnumSet.of(Mode.FREIGHT_ROAD));
     }
 
+    /** Internal municipal parcel owner books one exact READY road service
+     * against the existing country treasury, not an NPC or new wallet. */
+    public static TripResult requestMunicipalFreight(MinecraftServer server,int country,String origin,
+                                                      String destination,UUID cargoId,long maximumFare){
+        return requestMunicipalFreight(server,country,origin,destination,cargoId,maximumFare,false);
+    }
+    /** Trusted internal call for existing native public leather custody.
+     * The same fare ledger, direct READY route and reserve remain authoritative. */
+    public static TripResult requestMunicipalRegionalLeatherFreight(MinecraftServer server,int country,String origin,
+                                                                     String destination,UUID cargoId,long maximumFare){
+        return requestMunicipalFreight(server,country,origin,destination,cargoId,maximumFare,true);
+    }
+    /** Finished-hardware admission through the original route quote. The
+     * ordinary service reconciliation still applies, but this preference
+     * check cannot book a trip, debit material, or spend public funds. */
+    public static Quote quoteMunicipalFreight(MinecraftServer server,int country,String origin,
+                                                String destination,long maximumFare){
+        return municipalFreightQuote(server,country,origin,destination,maximumFare,false);
+    }
+    private static Quote municipalFreightQuote(MinecraftServer server,int country,String origin,
+                                                 String destination,long maximumFare,boolean leather){
+        if(server==null||!server.isSameThread()||country<0||country>31||maximumFare<=0||maximumFare>100)
+            return unavailable("Invalid municipal freight request.");
+        var city=CityLifeService.state(server);var plan=InfrastructureServer.planFor(server.overworld()).orElse(null);
+        var from=plan==null?null:plan.facility(origin).orElse(null);
+        var to=plan==null?null:plan.facility(destination).orElse(null);
+        var workshop=plan==null?null:leather?plan.repairSupplier().orElse(null):to;
+        if(city==null||from==null||to==null||workshop==null||from.equals(to)||!workshop.municipalWorkshopAssetRepair()
+                ||plan.repairSupplier(workshop.site()).filter(workshop::equals).isEmpty()
+                ||!(leather?to.regionalManufacturing()&&plan.municipalFreightOrigin(to,workshop):to.equals(workshop))
+                ||!plan.municipalFreightOrigin(from,workshop)||to.countryId()!=country
+                ||!java.util.Set.of("GOVERNMENT","SHOP","SUPERMARKET","RESTAURANT").contains(from.kind().name())
+                ||!InfrastructureServer.isReady(server.overworld(),origin)||!InfrastructureServer.isReady(server.overworld(),destination))
+            return unavailable("Original public municipal freight endpoints are unavailable.");
+        var a=city.property(origin);var b=city.property(destination);
+        var owner=com.huntersandgates.citylife.CityLifeState.Owner.publicOwner(country);
+        if(a==null||b==null||!a.owner().equals(owner)||!b.owner().equals(owner)||a.locked()||b.locked()
+                ||a.renter()!=null||b.renter()!=null)return unavailable("Both endpoints must be surviving public stock.");
+        Actor actor=new Actor(ActorKind.PUBLIC,new UUID(0,country+1L));
+        long budget=Math.min(maximumFare,Math.max(0,balance(server,actor)-100));
+        var quote=quote(server,origin,destination,budget,EnumSet.of(Mode.FREIGHT_ROAD));
+        var state=state(server);long cycle=clock(server);
+        if(state==null||!quote.available()||quote.fare()<=0||quote.fare()>budget||quote.legs().size()!=1
+                ||quote.legs().getFirst().status()!=ServiceStatus.READY||quote.legs().getFirst().country()!=country
+                ||!state.canBook(actor,quote.legs(),cycle))return unavailable("No affordable ready direct municipal freight service.");
+        return quote;
+    }
+    private static TripResult requestMunicipalFreight(MinecraftServer server,int country,String origin,
+                                                       String destination,UUID cargoId,long maximumFare,boolean leather){
+        if(cargoId==null)return fail("Invalid municipal freight request.");
+        var quote=municipalFreightQuote(server,country,origin,destination,maximumFare,leather);
+        if(!quote.available())return fail(quote.message());
+        Actor actor=new Actor(ActorKind.PUBLIC,new UUID(0,country+1L));
+        var state=state(server);long cycle=clock(server);
+        if(!spend(server,actor,quote.fare()))return fail("The original treasury cannot fund the fare.");
+        UUID id=UUID.randomUUID();state.book(id,actor,Purpose.FREIGHT,quote.legs(),cycle,cargoId.toString());
+        SocietyServices.changed(server);
+        return new TripResult(true,"Municipal freight reserved for "+quote.fare()+" gold.",id);
+    }
+
     public static TripResult requestPassengerTrip(ServerPlayer player,String origin,String destination,Set<Mode> modes,long maximumFare) {
         if(modes==null||modes.isEmpty())return fail("Choose at least one passenger transport mode.");
         Set<Mode> accepted=EnumSet.copyOf(modes);accepted.removeAll(EnumSet.of(Mode.WALK,Mode.CAR,Mode.FREIGHT_ROAD,Mode.FREIGHT_RAIL,Mode.FREIGHT_WATER,Mode.FREIGHT_AIR));
@@ -487,6 +554,7 @@ public final class TransportService {
         if(trip==null||!trip.actor().equals(actor)||route==null||route.mode()!=Mode.WALK)return false;
         var destination=InfrastructureServer.facility(server.overworld(),route.destination()).orElse(null);
         if(destination==null||!InfrastructureServer.isReady(server.overworld(),destination.id()))return false;
+        if(TransportState.growthWalk(route)&&!GrowthWalking.ready(server.overworld(),route))return false;
         net.minecraft.world.entity.Entity entity=null;
         if(actor.kind()==ActorKind.PLAYER)entity=server.getPlayerList().getPlayer(actor.id());
         else if(actor.kind()==ActorKind.CIVILIAN){var candidate=server.overworld().getEntity(actor.id());if(candidate!=null&&candidate.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))entity=candidate;}
@@ -588,6 +656,7 @@ public final class TransportService {
                     &&path.sample(0,0).y()==from.nativeEndpoint().berth().y()
                     &&path.sample(path.distance(),0).y()==to.nativeEndpoint().berth().y()?path:null;
         }
+        if(TransportState.growthWalk(route))return null;
         var geometry = geometry(level); if (geometry == null) return null;
         var existing = geometry.paths.get(route.id()); if (existing != null) return existing;
         var from = InfrastructureServer.facility(level, route.origin()).orElse(null);
@@ -619,9 +688,9 @@ public final class TransportService {
     }
 
     private static void ensureRoadServices(ServerLevel level, TransportState state, InfrastructurePlan.Facility from, InfrastructurePlan.Facility to) {
+        if(from.id().equals(to.id()))return;
         if(from.nativeParking()||to.nativeParking()){ensureNativeRoadServices(level,state,from,to);return;}
         var geometry = geometry(level); if (geometry == null) return;
-        state.trimUnusedRoadServices();
         var path = geometry.router.route(point(from), point(to), state.closedRoadEdges()).orElse(null);
         if (path == null || path.references().size() > 512) return;
         List<Mode> modes = new ArrayList<>(List.of(Mode.TAXI, Mode.FREIGHT_ROAD));

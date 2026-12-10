@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "status": "EXPERIMENTAL_NATIVE_FURNITURE_NOT_A_PUBLISHED_PACK",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "mods": [
+    {
+      "name": "Macaw's Furniture",
+      "projectID": 359540,
+      "fileID": 7255584,
+      "modId": "mcwfurnitures",
+      "version": "3.4.1",
+      "filename": "mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
+      "url": "https://edge.forgecdn.net/files/7255/584/mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
+      "size": 2080436,
+      "sha256": "819fda8059b210e9de8b9275c8b8e0d931054af5a5ad47771c72d9fd4ab85e88",
+      "side": "both",
+      "license": "All Rights Reserved; original modpack dependency permitted with credit and project reference",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/macaws-furniture/files/7255584",
+      "distribution": "Original CurseForge dependency only. Credit Sketch Macaw and link the project; no extracted or bundled artwork."
+    }
+  ]
+}

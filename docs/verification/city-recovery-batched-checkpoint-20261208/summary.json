@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "complete": false,
+  "observed_at_utc": "2026-12-08T17:24:26.245Z",
+  "run_id": 48111412719,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48111412719",
+  "tested_source": "81679334eaf1d4c98d56b022017c26df95b47470",
+  "tested_source_tree": "7ba63e7eb2156229bab58baa10f1435527772518",
+  "event": "push",
+  "workflow": ".github/workflows/city-recovery-batched-validation.yml",
+  "overall_workflow_status": "queued",
+  "overall_workflow_conclusion": null,
+  "shards": {
+    "required": 13,
+    "successful": 1,
+    "running": 1,
+    "queued": 11,
+    "failed": 0,
+    "audited": 1
+  },
+  "cases": {
+    "required": 51,
+    "passing_audited": 4,
+    "remaining_unverified": 47,
+    "passing_names": [
+      "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+      "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+      "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+      "destroyedworkshopreservoircraftsitsowndryreplacement"
+    ]
+  },
+  "original_artifact": {
+    "id": 16190079588,
+    "name": "city-recovery-batched-2-81679334eaf1d4c98d56b022017c26df95b47470",
+    "file": "original-zips/city-recovery-batched-2-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+    "bytes": 139883,
+    "sha256": "217eb9180ba5ca3e34ee87c25a95114dbd95224037559d42672a11dc7a97fa53",
+    "api_digest_verified": true,
+    "original_files_preserved": 21
+  },
+  "fresh_world_evidence_basis": "The exact-source job runs the unchanged CI-only runner: absent original world/evidence/archive checks precede each process, and that world is renamed into the unique shard/case archive before a passing result is recorded. Every case has separate retained startup/result/XML/logs. World region files are not included in these artifacts.",
+  "limitations": [
+    "Queued jobs have not failed. No reason or completion estimate is established by these responses.",
+    "Only shard 2 and its four required cases have been audited at this checkpoint.",
+    "Completion requires all 13 successful shards, all 51 distinct required cases passing the same checks, and overall workflow success.",
+    "No world region files were uploaded in this artifact.",
+    "The required component matrix only. This does not prove generated-city disaster recovery, all physical transport, sustained replenishment, independent crash/restart durability, or combined food/native-locker integration.",
+    "This documentation checkpoint is not an additional native run. All retained results are bound to tested_source."
+  ],
+  "running_shards": [
+    11
+  ]
+}

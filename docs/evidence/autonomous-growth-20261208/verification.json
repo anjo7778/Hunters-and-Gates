@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "local component qualification of the frozen uncommitted candidate",
+  "recorded_at": "2026-12-08T19:25:49-05:00",
+  "source": {
+    "base_commit": "a2fa55eaa2f412c76f5ec1fed5efe42e203a6fdd",
+    "base_commit_is_not_candidate": true,
+    "worktree_clean_during_execution": false,
+    "manifest": "runs/native-attempt-4/source.json",
+    "manifest_sha256": "2991f9cb7f8496388459202e87c1cf84201d7e40d245acddf7d42592b2f7ff8c",
+    "input_files": 3814,
+    "addon_source_files": 3644,
+    "all_inputs_unchanged_through_native_and_absence": true
+  },
+  "runtime": {
+    "java": "21.0.13.1+2",
+    "gradle": "9.2.1",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "cityProviderPreview": false,
+    "tacz": false,
+    "present_profile": "pack-cities-transport-society-legacy-city-provider-no-tacz",
+    "absent_profile": "pack-cities-transport-no-society-legacy-city-provider-no-tacz",
+    "present_holders_linked": 312,
+    "absent_holders_linked": 188
+  },
+  "jvm": {
+    "status": "passed",
+    "cases": 1098,
+    "xml_suites": 259,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actual_execution": "native-attempt-3",
+    "final_invocation": ":test UP-TO-DATE",
+    "reports_identical": true,
+    "only_subsequent_input_change": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGrowthTransferGameTests.java"
+  },
+  "native": {
+    "status": "passed",
+    "attempt": 4,
+    "cases": 33,
+    "earlier_multi_city": 8,
+    "growth_supply_repair_transfer": 19,
+    "original_regressions": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_manifest_unchanged": true
+  },
+  "optional_absence": {
+    "status": "passed",
+    "attempt": 1,
+    "cases": 6,
+    "withoutSociety": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_manifest_unchanged": true
+  },
+  "prior_failures": {
+    "initial_compilation_attempts": 2,
+    "first_jvm": {
+      "cases": 1098,
+      "failures": 5
+    },
+    "native": [
+      {
+        "attempt": 1,
+        "cases": 33,
+        "passed": 24,
+        "failed": 9
+      },
+      {
+        "attempt": 2,
+        "cases": 33,
+        "passed": 30,
+        "failed": 3
+      },
+      {
+        "attempt": 3,
+        "cases": 33,
+        "passed": 32,
+        "failed": 1
+      }
+    ],
+    "rewritten_as_passed": false
+  },
+  "failed_world_snapshots": [
+    {
+      "attempt": 1,
+      "filename": "native-attempt-1-world.tar.gz",
+      "bytes": 23896900,
+      "sha256": "4f8dbd83df5bf62638134727aa615c39185f3368483101fdf3bf75ad9bd72f06",
+      "included_in_compact_archive": false
+    },
+    {
+      "attempt": 2,
+      "filename": "native-attempt-2-world.tar.gz",
+      "bytes": 34549124,
+      "sha256": "96c53a2d83e2c96ea635d82f8e0ceb9b0065c819d4881051dd0ef77f17a8a85d",
+      "included_in_compact_archive": false
+    },
+    {
+      "attempt": 3,
+      "filename": "native-attempt-3-world.tar.gz",
+      "bytes": 45523512,
+      "sha256": "8db7feb87b980934b88c95eb676fb6ae10e26ea6bce855e3fd9522ef53eff0b4",
+      "included_in_compact_archive": false
+    }
+  ],
+  "separate_integration_heads": {
+    "PR322": "093da6c80716fc2844e249c7d5b52763ed69a16f",
+    "PR327": "a9b41339da42591559838b5c5c61fcaa7e64fbb9"
+  },
+  "limits": [
+    "Component fixtures explicitly declare initial native geometry, finite stock, original people, paid prefixes and arrival checkpoints.",
+    "Native growth walking and dismount occur after those checkpoints; preceding organic construction and vehicle journeys are not qualified.",
+    "The construction freight component uses the existing offscreen ledger arrival owner, not a native driven freight journey.",
+    "Physical municipal utility capacity remains six; PR327 operating utilities and PR322 regional producers are separate sources.",
+    "No complete raw-material autonomy, full generated district, separate-process restart/rejoin, measured multi-city performance or rendered acceptance is claimed.",
+    "No main merge, release, installed-pack activation or player-save modification is qualified."
+  ],
+  "artifacts": {
+    "archive-members.json": {
+      "bytes": 392965,
+      "sha256": "1654d4ce42aede150236b84414cd5f7011c4d06d5ee234ea6b2d6c59db201c2e"
+    },
+    "independent-audit.json": {
+      "bytes": 45115,
+      "sha256": "c8d8558efb0df752229362ee965363a76521de5430efc2d9e2422b3eeee60360"
+    },
+    "native-attempt-1.xml": {
+      "bytes": 5655,
+      "sha256": "77ae64d34d03394f25bca31ecaada325e2e44acb944b68c8b586ee3229261761"
+    },
+    "native-attempt-2.xml": {
+      "bytes": 4938,
+      "sha256": "b105a112bfeeebb98704801a0fa8a2c9e42a83de23c5efa03c829d8c3ea8be1a"
+    },
+    "native-attempt-3.xml": {
+      "bytes": 4589,
+      "sha256": "2038ebfed955e91dc9a00b48442c1674711ed16a3715da5de09bf820335a5171"
+    },
+    "native-final.xml": {
+      "bytes": 4340,
+      "sha256": "b6fa831668b48c22612c48abdbf7379150cdf8b29232df9d0d8d6e153760de75"
+    },
+    "optional-absence.xml": {
+      "bytes": 891,
+      "sha256": "9cf98cbb36dcd9ba61e1323bd0cdf5922865e16ce3fcc2d0ec5483f974f35954"
+    },
+    "raw-evidence.tar.gz": {
+      "bytes": 2984244,
+      "sha256": "508439de233938326c8f23e3bd496dbbeafa67eb3c09cffbf9ac04ecc8b2b3a4"
+    }
+  }
+}

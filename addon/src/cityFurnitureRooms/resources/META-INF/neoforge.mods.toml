@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="huntersgates_city_furniture_rooms"
+version="0.1.1"
+displayName="Hunters & Gates Native Room Furniture (development)"
+description="Opt-in native living/accent table roles; no service or world ownership."
+[[mixins]]
+config="huntersgates-city-furniture-rooms.mixins.json"
+[[dependencies.huntersgates_city_furniture_rooms]]
+modId="cityworld"
+type="required"
+versionRange="[7.3.1],[7.3.1+hg.civilization.2],[7.3.1+hg.terrain.1]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.huntersgates_city_furniture_rooms]]
+modId="mcwfurnitures"
+type="required"
+versionRange="[3.4.1]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.huntersgates_city_furniture_rooms]]
+modId="huntersgates"
+type="required"
+versionRange="[0.6.0-alpha.3,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.huntersgates_city_furniture_rooms]]
+modId="huntersgates_city_architecture"
+type="required"
+versionRange="[0.1.0,)"
+ordering="AFTER"
+side="BOTH"

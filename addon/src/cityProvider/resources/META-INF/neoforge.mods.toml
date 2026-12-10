@@ -15,7 +15,7 @@ side="BOTH"
 [[dependencies.huntersgates_city_provider]]
 modId="cityworld"
 type="required"
-versionRange="[7.3.1],[7.3.1+hg.terrain.1]"
+versionRange="[7.3.1],[7.3.1+hg.civilization.1],[7.3.1+hg.civilization.2],[7.3.1+hg.terrain.1]"
 ordering="AFTER"
 side="BOTH"
 
@@ -32,3 +32,5 @@ type="required"
 versionRange="[2.0.0]"
 ordering="AFTER"
 side="BOTH"
+
+# HG_NATIVE_CONSTRUCTION_MIXIN

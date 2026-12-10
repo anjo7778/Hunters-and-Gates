@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:light_blue_stained_glass",
+    "minecraft:gray_stained_glass"
+  ]
+}

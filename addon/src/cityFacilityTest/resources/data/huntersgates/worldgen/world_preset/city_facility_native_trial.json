@@ -1,0 +1,55 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "cityworld:city",
+        "made_with": 73,
+        "style": "modern",
+        "biome_source": {
+          "type": "cityworld:climate"
+        },
+        "settings": {
+          "world": {
+            "maxBuildingFloors": 16
+          },
+          "spawns": {
+            "spawnBeings": 0.0,
+            "spawnBaddies": 0.0,
+            "spawnVagrants": 0.0,
+            "spawnAnimals": 0.0,
+            "wildAnimals": false,
+            "cityAnimals": false
+          },
+          "shops": {
+            "enabled": false
+          },
+          "features": {
+            "includeSchematics": true
+          }
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        },
+        "settings": "minecraft:nether"
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        },
+        "settings": "minecraft:end"
+      }
+    }
+  }
+}

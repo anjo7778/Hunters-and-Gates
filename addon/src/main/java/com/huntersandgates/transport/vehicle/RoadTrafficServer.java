@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.NativeParkingAccess;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.integration.NativeEntityRegistration;
+import com.huntersandgates.citylife.CityGrowthRoadTransfer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.RoadVehicleRoute;
@@ -86,6 +87,9 @@ public final class RoadTrafficServer {
     private static final long PATIENT_REJOIN_GRACE=200;
     private static final String CANCEL_DISPATCH="huntersgates_cancel_medical_dispatch";
     private static final Set<UUID> REMOVING = new java.util.HashSet<>();
+    // A cancelable native dismount can re-enter this original owner. The
+    // current materialized tickets retain all durable retry authority.
+    private static final Set<UUID> ARRIVING = new java.util.HashSet<>();
     private RoadTrafficServer() {}
 
     public static TransportService.TripResult board(ServerPlayer player, TransportState state, Trip trip) {
@@ -299,26 +303,38 @@ public final class RoadTrafficServer {
             // Cargo custody additionally needs this same body within the
             // physical berth proof (4m). Slow native inputs close the final
             // gap before braking inside 3m; no pose or progress is credited.
-            if (approach&&(!cargoDock||terminalDistance<=3*3)) {
+            boolean finalTaxiApproach = approach && route.mode() == Mode.TAXI
+                    && state.passengers(registration.id()).stream().anyMatch(passenger ->
+                        passenger.actor().kind() == ActorKind.CIVILIAN && passenger.leg() + 1 == passenger.routes().size()
+                                ||CityGrowthRoadTransfer.follows(state,passenger));
+            if (approach&&!finalTaxiApproach&&(!cargoDock||terminalDistance<=3*3)) {
                 AutomobilityAdapter.halt(auto);
                 if (drive.path.nativeObserved() && (!pavementAhead(level, drive.path, progress,
                         Math.max(1.25, auto.getBbWidth()/2.0)) || !nativeSupportAtVehicle(level, drive.path, auto))) continue;
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
             }
-            var target = cargoDock&&approach?destination:lookAhead(drive.path, progress, auto);
+            var target = cargoDock&&approach?destination:finalTaxiApproach?drive.path.sample(Math.max(0,drive.path.distance()-2),2):lookAhead(drive.path, progress, auto);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
             if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !clearPath(level, drive.path,
-                    new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))) {
+                    new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))
+                    ||finalTaxiApproach&&!AutomobilityAdapter.clearTerminalApproach(level,RoadConstructionServer.planFor(level).orElse(null),auto,new Vec3(target.x(),target.y(),target.z()))) {
                 AutomobilityAdapter.halt(auto);
-                if (!player && stuck >= 200&&!TransportService.nativeRoadService(route)) retire(level, state, auto, trip, cycle);
+                if (!player && stuck >= 200&&!TransportService.nativeRoadService(route)&&!observedCivilianPassenger(level,state,auto,trip,registration)) retire(level, state, auto, trip, cycle);
+                continue;
+            }
+            if (finalTaxiApproach && auto.position().subtract(new Vec3(target.x(), target.y(), target.z()))
+                    .multiply(1, 0, 1).lengthSqr() <= .25) {
+                AutomobilityAdapter.halt(auto);
+                if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
             }
             // Stoplights at junctions alternate north/south and east/west, with an all-red clearance phase.
             if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStopActiveVehicle(level, auto, new Vec3(target.x(),target.y(),target.z()), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
             if(cargoDock&&approach)AutomobilityAdapter.approach(auto,new Vec3(target.x(),target.y()+.5,target.z()));
+            else if(finalTaxiApproach)AutomobilityAdapter.approachTerminal(auto,new Vec3(target.x(),target.y()+.5,target.z()));
             else AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
-            if (stuck >= 1000 && !player&&!TransportService.nativeRoadService(route)) retire(level, state, auto, trip, cycle);
+            if (stuck >= 1000 && !player&&!TransportService.nativeRoadService(route)&&!observedCivilianPassenger(level,state,auto,trip,registration)) retire(level, state, auto, trip, cycle);
         }
         if (level.getGameTime() % 20 == 0 && state.options().trafficDensity() > 0) {
             int budget = Math.min(4, state.options().trafficDensity() - active.size());
@@ -523,6 +539,37 @@ public final class RoadTrafficServer {
         return auto.getPassengers().isEmpty();
     }
 
+    /** A traffic hold is not authority to discard an observed civilian's
+     * original body and re-create its ride. The existing offscreen/density
+     * branch still owns view retirement; visible stalls retain the same native
+     * driver, seat and refundable ticket while the original road checks retry. */
+    private static boolean observedCivilianPassenger(ServerLevel level,TransportState state,AutomobileEntity auto,Trip primary,Vehicle vehicle){
+        var city=CityLifeService.state(level.getServer());
+        if(city==null||city.density()==0||vehicle.status()!=VehicleStatus.TRAVELLING
+                ||!primary.equals(state.trip(primary.id()))||primary.status()!=Status.TRAVELLING
+                ||primary.terminal()||!primary.materialized()||!vehicle.id().equals(primary.vehicle())
+                ||!vehicle.entityId().equals(auto.getUUID())
+                ||!auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                ||!vehicle.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                ||!auto.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                ||!primary.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG))
+                ||!TransportState.sharedRoad(vehicle)&&!primary.id().equals(vehicle.trip()))return false;
+        for(Trip ticket:state.passengers(vehicle.id())){
+            if(ticket.actor().kind()!=ActorKind.CIVILIAN||ticket.status()!=Status.TRAVELLING||ticket.terminal()
+                    ||!ticket.materialized()||!vehicle.id().equals(ticket.vehicle())
+                    ||!primary.currentRoute().equals(ticket.currentRoute())||primary.departureCycle()!=ticket.departureCycle())continue;
+            var person=city.civilian(ticket.actor().id());var entity=level.getEntity(ticket.actor().id());
+            if(person!=null&&person.health()>0&&ticket.id().equals(person.trip())
+                    &&entity instanceof Villager body&&body.isAlive()&&!body.isRemoved()
+                    &&body.getVehicle()==auto&&auto.getPassengers().contains(body)
+                    &&body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                    &&body.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    &&ticket.id().equals(body.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG))
+                    &&nearPlayer(level,body.position(),96))return true;
+        }
+        return false;
+    }
+
     /** Reuses the authoritative visible civilian instead of creating a second passenger. */
     private static boolean materializeCivilian(ServerLevel level,Trip trip,AutomobileEntity auto){
         Entity existing=level.getEntity(trip.actor().id());
@@ -624,6 +671,10 @@ public final class RoadTrafficServer {
         // A genuinely new original journey/generation cannot inherit a prior
         // incident's marker. Never clear it within an existing generation.
         auto.getPersistentData().remove(RegionalVehicleCheckpoint.KEY);
+        // This freshly restored body has not yet had a native driving tick.
+        // A prior generation's consecutive stall count cannot retire it before
+        // physics can make progress. Same-generation reloads retain their count.
+        auto.getPersistentData().putInt(STUCK,0);
         auto.getPersistentData().putLong(BOARD_UNTIL,level.getGameTime()+(route.mode()==Mode.BUS?80:0));
         auto.setCustomName(Component.literal(trip.purpose()==Purpose.EMERGENCY&&route.mode()==Mode.TAXI?"Medical ambulance":route.mode() == Mode.BUS ? "City shuttle" : route.mode() == Mode.FREIGHT_ROAD ? "Delivery vehicle" : "City taxi"));
         long cycle = TransportService.clock(level.getServer());
@@ -646,6 +697,11 @@ public final class RoadTrafficServer {
     }
 
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
+        if(!ARRIVING.add(auto.getUUID()))return;
+        try{arriveOnce(level,state,auto,trip,cycle);}
+        finally{ARRIVING.remove(auto.getUUID());}
+    }
+    private static void arriveOnce(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
         UUID vehicleId=trip.vehicle();var route=state.route(trip.currentRoute());
         if(route==null)return;
         var facility=InfrastructureServer.facility(level,route.destination()).orElse(null);
@@ -706,7 +762,38 @@ public final class RoadTrafficServer {
         if(trip.actor().kind()==ActorKind.BUSINESS
                 &&!com.huntersandgates.food.NativeRegionalFoodFreight.acceptArrivalHandoff(level,trip,vehicleId))return;
         if(owned)state.captureVehicle(vehicleId,AutomobilityAdapter.captureParked(auto).toString(),arriving.odometer(),arriving.condition(),arriving.status());
+        List<Entity> originalPassengers=List.copyOf(auto.getPassengers());
+        var civilianArrivals=new java.util.LinkedHashMap<Entity,CityLifeService.NativeRoadArrival>();
+        var growthTransfers=new java.util.LinkedHashMap<Entity,CityGrowthRoadTransfer>();
+        for(Entity passenger:originalPassengers){
+            Trip ticket=ticketForPassenger(level,tickets,passenger);
+            if(CityGrowthRoadTransfer.follows(state,ticket)){
+                var handoff=CityGrowthRoadTransfer.prepare(level,state,ticket,auto,passenger);
+                if(handoff==null)return;
+                growthTransfers.put(passenger,handoff);continue;
+            }
+            if(ticket==null||ticket.actor().kind()!=ActorKind.CIVILIAN||ticket.leg()+1!=ticket.routes().size())continue;
+            var handoff=CityLifeService.prepareRoadArrival(level,state,ticket,auto,passenger);
+            if(handoff==null)return;
+            civilianArrivals.put(passenger,handoff);
+        }
+        // Native dismount is cancellable. Finish every final civilian dismount
+        // before settling any fare. A refusal leaves all original tickets and
+        // the original active vehicle intact; materializeCivilian reboards any
+        // already-detached same bodies on the next ordinary tick.
+        for(var handoff:civilianArrivals.values())if(!handoff.dismount())return;
+        for(var handoff:growthTransfers.values())if(!handoff.dismount())return;
+        if((!civilianArrivals.isEmpty()||!growthTransfers.isEmpty())&&(!tickets.equals(state.passengers(vehicleId))||!state.canArriveTogether(vehicleId,cycle)
+                ||!originalPassengers.stream().filter(p->!civilianArrivals.containsKey(p)&&!growthTransfers.containsKey(p)).toList().equals(auto.getPassengers())
+                ||civilianArrivals.values().stream().anyMatch(h->!h.readyToComplete())
+                ||growthTransfers.values().stream().anyMatch(h->!h.readyToComplete())))return;
         for(Trip ticket:tickets)if(!state.arrivePhysical(ticket.id(),vehicleId,cycle))throw new IllegalStateException("Preflighted shared arrival changed on the server thread");
+        // The completion owner above is pure state mutation: no native callback
+        // intervenes between the final preflight and this exact receipt join.
+        for(var handoff:civilianArrivals.values())if(!handoff.complete(cycle))
+            throw new IllegalStateException("Preflighted native civilian arrival changed on the server thread");
+        for(var handoff:growthTransfers.values())if(!handoff.complete(cycle))
+            throw new IllegalStateException("Preflighted native growth transfer changed on the server thread");
         if(crew!=null){
             CityMedicalResponse.crewDismounted(level,trip,crew,crewExit);
             CityMedicalResponse.releaseDispatchCrew(level.getServer(),trip,true);

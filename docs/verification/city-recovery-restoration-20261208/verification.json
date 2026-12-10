@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-12-08",
+  "timezone": "America/Toronto",
+  "status": "draft_source_restored",
+  "base_commit": "afa7b9a7d60d7101d3e2b1ed01824bb0745f8d74",
+  "implementation_commit": "400d8bcd50b6c2b4bb6945f8cc3df6a1c8403969",
+  "implementation_tree": "aec3e5441102cf6ce9eb10476941883294fabe50",
+  "prior_implementation_commit": "fde2f54a50273247ac207cf28d391a70e1511a1e",
+  "prior_implementation_tree": "aec3e5441102cf6ce9eb10476941883294fabe50",
+  "exact_root_tree_match": true,
+  "regression_commit": "c4a435d8fc150257117f137cbd0a2f2da2e4431e",
+  "regression_tree": "ba12e3a926050a0e3a88e01e8e906bf0038da30d",
+  "prior_regression_commit": "931cdb6eb40f4caf72e0aa25dd13c835770e2b04",
+  "prior_regression_tree": "ba12e3a926050a0e3a88e01e8e906bf0038da30d",
+  "lost_evidence_commit": "c93ec3ebe8c661a5af437e06f7e433b9bc140d38",
+  "lost_evidence_recreated": false,
+  "fresh_checks": [
+    {
+      "command": "python -B -m unittest discover -s tools -p test_run_city_recovery_batched.py -v",
+      "exit_code": 0,
+      "tests": 7,
+      "result": "passed",
+      "log": "runner-contracts.log",
+      "sha256": "16810be87bb385957aeb0d602fca063160846d9a01e6c8734ea5594e724aef47",
+      "scope": "Python contract controls; no Minecraft execution"
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -p test_phase6_workshop_preflight.py -v",
+      "exit_code": 0,
+      "tests": 5,
+      "result": "passed",
+      "log": "preflight-contracts.log",
+      "sha256": "6b446ceff3ce30e579964ef9f25dffc42ba807cf4ef49ef119bdf3fa8aecc98d",
+      "scope": "Python contract controls; no Minecraft execution"
+    }
+  ],
+  "inventory": {
+    "required_cases": 51,
+    "original_cases": 50,
+    "original_order_preserved": true,
+    "shards": 13,
+    "shard_sizes": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "added_case": "regionalleatherfreightprefersonlydeliverablefinishedstock",
+    "file": "required-cases.json",
+    "sha256": "9531aa3ec0327c6c513c26af788c4b4b082cf948e15e64960268a0fabfe6d634"
+  },
+  "independent_review": "No blocking issue found; original admission/payment/custody preserved",
+  "fresh_java_or_native_execution": false,
+  "historical_execution": {
+    "source": "fde2f54a50273247ac207cf28d391a70e1511a1e",
+    "source_tree_exactly_restored": true,
+    "basis": "retained prior work record; original raw artifacts unavailable",
+    "raw_artifacts_available": false,
+    "compilation": "main/test/GameTest completed",
+    "game_test_holders_linked": 299,
+    "junit": {
+      "tests": 163,
+      "suites": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "native_selected_passes": [
+      "regionalleatherfreightprefersonlydeliverablefinishedstock",
+      "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+      "publicfreightfundsonefiniteworkshopreplacement",
+      "cancelledpublicfreightretainsoriginalmaterialandrefund"
+    ],
+    "native_positive_processes": "each reported exit 0, one matching passing XML, fresh world and normal save/shutdown",
+    "negative_control": {
+      "source": "931cdb6eb40f4caf72e0aa25dd13c835770e2b04",
+      "intended_assertion_failed": true,
+      "process_exit_code": 137,
+      "exit_phase": "saving",
+      "successful_persistence": false
+    }
+  },
+  "remaining_acceptance": [
+    "other 47 required native cases",
+    "complete 51-case matrix",
+    "physical intercity freight",
+    "independent restart/crash qualification",
+    "sustained finite replenishment",
+    "generated-city/disaster recovery",
+    "combined food/native locker integration"
+  ],
+  "changed_source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopAssetRepairGameTests.java": {
+      "git_blob": "57bf01de93b64e5065140e8ace9b384a5053c93b",
+      "sha256": "4e45ac5a53d0bb13a1f7861844756395cd4abb6fffd5d82518629a7257c8f03b",
+      "bytes": 223241
+    },
+    "addon/src/main/java/com/huntersandgates/citylife/CityFreightService.java": {
+      "git_blob": "a99df69fa0bc62648e090ec6e74fbee041c5e930",
+      "sha256": "68665ce6060b2f4a80b671a7c092bab049657808b933e4ce661e9ee127a31ca7",
+      "bytes": 36360
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java": {
+      "git_blob": "ff69c2618595e832b6b69154f6db360cb2657786",
+      "sha256": "4da02e87e22b6555aad5cc87fc977ce1f17efa282608aa31b1e4507f9fc9b685",
+      "bytes": 51635
+    },
+    "tools/run_city_recovery_batched.py": {
+      "git_blob": "f55346394da97763945033498001dcb1b4e3c579",
+      "sha256": "1e73f18f725a28cc4ce0f5c051966efc3c940653fa212bdee4ccead8f526c35e",
+      "bytes": 9827
+    },
+    "tools/test_run_city_recovery_batched.py": {
+      "git_blob": "094ca34629a136891e229b88a2d0062d2fe25707",
+      "sha256": "52666778b069340daff711eba033890bd4776d26dec556b0d8683b4a53d2fbc0",
+      "bytes": 6473
+    }
+  }
+}

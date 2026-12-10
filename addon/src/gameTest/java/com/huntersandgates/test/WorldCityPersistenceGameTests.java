@@ -112,6 +112,25 @@ public final class WorldCityPersistenceGameTests {
                 "A caller cannot mutate the quarantined record through the returned save tag");
     }
 
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void nativeProviderCheckpointKeepsItsDistinctPolicyWithoutCoordinatedUpgrade(GameTestHelper helper)throws Exception{
+        long seed=971;var countries=CountryModel.generate(seed,new CountryConfig(1,4096,1));
+        var terrain=com.huntersandgates.worldgen.CityTerrainSurvey.survey(seed,countries,(x,z)->new com.huntersandgates.worldgen.CityTerrainSurvey.Heights(72,72));
+        var plan=CitySitePlan.of(seed,terrain.countries());
+        String policy="huntersgates:country-aligned-cityworld/v1/native-7.3.1+hg.civilization.1";
+        var original=WorldCitySavedData.createProviderSurvey(plan,terrain,policy).save(new CompoundTag(),helper.getLevel().registryAccess());
+        var bytes=new ByteArrayOutputStream();NbtIo.writeCompressed(original,bytes);
+        var decoded=NbtIo.readCompressed(new ByteArrayInputStream(bytes.toByteArray()),NbtAccounter.unlimitedHeap());
+        var saved=WorldCitySavedData.load(decoded,helper.getLevel().registryAccess());
+        helper.assertTrue(saved.usesNativeProvider()&&saved.schema()==4&&saved.hasTerrainSurvey()&&!saved.usesCoordinatedGeneration()
+                &&saved.providerPolicy().equals(policy)&&saved.restoreSurvey(seed,terrain.countries()).fingerprint().equals(terrain.fingerprint())
+                &&original.equals(saved.save(new CompoundTag(),helper.getLevel().registryAccess())),"Native provider policy and exact original survey must survive compressed NBT without a legacy upgrade");
+        var missing=original.copy();missing.remove("provider_policy");assertQuarantine(helper,missing);
+        var mixed=original.copy();mixed.putString("generation_policy","legacy");assertQuarantine(helper,mixed);
+        var downgraded=original.copy();downgraded.putInt("schema",3);assertQuarantine(helper,downgraded);
+        helper.succeed();
+    }
+
     private static CitySitePlan plan() {
         return CitySitePlan.of(971, CountryModel.generate(971, new CountryConfig(4, 4096, 3)));
     }

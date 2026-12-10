@@ -16,7 +16,8 @@
     "TreasuryRainObservationMixin",
     "NpcNativeAbilitySpawnObservationMixin",
     "NativeWeaponFundsMarketObservationMixin",
-    "NativeEncounterRollbackSpawnObservationMixin"
+    "NativeEncounterRollbackSpawnObservationMixin",
+    "NativeStopEvidenceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

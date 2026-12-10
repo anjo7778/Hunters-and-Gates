@@ -133,9 +133,9 @@ public final class NativeTransportShrineGameTests {
             var rf = RoadConstructionServer.class.getDeclaredField("ACTIVE"); rf.setAccessible(true); roads = (Map<ServerLevel, Object>)rf.get(null);
             var ff = InfrastructureServer.class.getDeclaredField("ACTIVE"); ff.setAccessible(true); facilities = (Map<ServerLevel, InfrastructureSavedData>)ff.get(null);
             var type = Class.forName(RoadConstructionServer.class.getName() + "$Active");
-            var constructor = type.getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class);
+            var constructor = type.getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class, RoadSurfacePalette.class);
             constructor.setAccessible(true);
-            previousRoads = roads.put(level, constructor.newInstance(f.road(), RoadConstructionSavedData.create(f.road()), new RoadConstructionServer.Diagnostics(false, 0, 0)));
+            previousRoads = roads.put(level, constructor.newInstance(f.road(), RoadConstructionSavedData.create(f.road()), new RoadConstructionServer.Diagnostics(false, 0, 0), RoadSurfacePalette.legacy()));
             previousFacilities = facilities.put(level, InfrastructureSavedData.create(f.infrastructure()));
             ModernGenerationQuarantine.initialize(level);
             previousModern = modern.put(level, true);

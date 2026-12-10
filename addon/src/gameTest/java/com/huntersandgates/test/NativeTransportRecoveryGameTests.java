@@ -201,8 +201,8 @@ public final class NativeTransportRecoveryGameTests {
             society.active.put(level, infrastructure); society.state.bind(f.infrastructure().fingerprint());
             society.state.registerFacility(garage.id(), garage.kind().name(), garage.countryId(), garage.cityId(), garage.address());
             var field = RoadConstructionServer.class.getDeclaredField("ACTIVE"); field.setAccessible(true); roads = (Map<ServerLevel, Object>) field.get(null);
-            var active = Class.forName(RoadConstructionServer.class.getName() + "$Active").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class); active.setAccessible(true);
-            previousRoads = roads.put(level, active.newInstance(f.road(), roadData, new RoadConstructionServer.Diagnostics(true, 0, 0)));
+            var active = Class.forName(RoadConstructionServer.class.getName() + "$Active").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class, RoadSurfacePalette.class); active.setAccessible(true);
+            previousRoads = roads.put(level, active.newInstance(f.road(), roadData, new RoadConstructionServer.Diagnostics(true, 0, 0), RoadSurfacePalette.legacy()));
             pickup = new Vec3(junction.x() + .5, f.road().surface(junction.x(), junction.z()).orElseThrow().surfaceY(), junction.z() + .5);
             owner.player.setPos(pickup.add(4, 0, 0)); intruder.player.setPos(pickup.add(5, 0, 0));
             cargo = new ItemStack(Items.DIAMOND, 7); cargo.set(DataComponents.CUSTOM_NAME, Component.literal("Serialized recovery cargo"));

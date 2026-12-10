@@ -1,0 +1,110 @@
+{
+  "archive": "original-zips/city-recovery-batched-2-81679334eaf1d4c98d56b022017c26df95b47470.zip",
+  "members": [
+    {
+      "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/gametest-results.xml",
+      "bytes": 286,
+      "sha256": "0a7cbcfece3138f294f96cf337251e89538f46c44252d2feaace9c613f13abe9"
+    },
+    {
+      "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/logs/debug.log",
+      "bytes": 68349,
+      "sha256": "9e51174000dc7919e726c00828d32e26da113cfd03df6184144f85186706a2a1"
+    },
+    {
+      "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/logs/latest.log",
+      "bytes": 68349,
+      "sha256": "9e51174000dc7919e726c00828d32e26da113cfd03df6184144f85186706a2a1"
+    },
+    {
+      "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/native.log",
+      "bytes": 65035,
+      "sha256": "56a260309389547e37cdebf0b1b8f34325f21a857cef390fe5a570dced70ed24"
+    },
+    {
+      "name": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave/result.json",
+      "bytes": 198,
+      "sha256": "aa3322ae7878cfc624e665465485c6f8be04a647f6c824b65f73b03de2a35191"
+    },
+    {
+      "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/gametest-results.xml",
+      "bytes": 272,
+      "sha256": "31c55fa65e0b84749e7e67fb8534e4a0e4d1e0ac3c0317260ebac2b7405dc376"
+    },
+    {
+      "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/logs/debug.log",
+      "bytes": 68218,
+      "sha256": "d4e5329a961c69f50e0b4056f0f6a3d529eba3f20fcb788a3e971cf05c77c325"
+    },
+    {
+      "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/logs/latest.log",
+      "bytes": 68218,
+      "sha256": "d4e5329a961c69f50e0b4056f0f6a3d529eba3f20fcb788a3e971cf05c77c325"
+    },
+    {
+      "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/native.log",
+      "bytes": 64942,
+      "sha256": "2177ac389b3544ae2c4ecda5d111eb3aba04357636f0cf8a54c5dbf347890c85"
+    },
+    {
+      "name": "destroyedbenchcanbehandcraftedatsurvivingnativestock/result.json",
+      "bytes": 183,
+      "sha256": "93f21bcb4b952016bba4c9b579d8e7de27c48c19b2d7f08861e273f3093092bc"
+    },
+    {
+      "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/gametest-results.xml",
+      "bytes": 274,
+      "sha256": "a1e8c09dd7fdf09af15331808625f90659c665dbcbf4ad24bb09c27430bf0cbb"
+    },
+    {
+      "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/logs/debug.log",
+      "bytes": 68223,
+      "sha256": "81837f2dccbf308a1e0c66d60a16b4e3682fbd5cdbcd3e43b1c09bb352cec91a"
+    },
+    {
+      "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/logs/latest.log",
+      "bytes": 68223,
+      "sha256": "81837f2dccbf308a1e0c66d60a16b4e3682fbd5cdbcd3e43b1c09bb352cec91a"
+    },
+    {
+      "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/native.log",
+      "bytes": 129740,
+      "sha256": "9b4828eb1eb2cf74bdd46ee62884c706f5d6a31ff1ad33b42a744ab00879bf7e"
+    },
+    {
+      "name": "destroyedworkshopfurnaceiscraftedfromfinitenativestock/result.json",
+      "bytes": 185,
+      "sha256": "8c797e78fbc1943488becdb3ae49cdc52bfddf74d9b1c6b2c5d9a18884eedf8e"
+    },
+    {
+      "name": "destroyedworkshopreservoircraftsitsowndryreplacement/gametest-results.xml",
+      "bytes": 272,
+      "sha256": "cd6802fe5d4dc183977e4e8e8773a83fd67a5331ccfcbf9104e31c682e3f894a"
+    },
+    {
+      "name": "destroyedworkshopreservoircraftsitsowndryreplacement/logs/debug.log",
+      "bytes": 67822,
+      "sha256": "a5d554cb6e6d1bbe3775d664166771d1f70722c0905d96529d32502a34269b50"
+    },
+    {
+      "name": "destroyedworkshopreservoircraftsitsowndryreplacement/logs/latest.log",
+      "bytes": 67822,
+      "sha256": "a5d554cb6e6d1bbe3775d664166771d1f70722c0905d96529d32502a34269b50"
+    },
+    {
+      "name": "destroyedworkshopreservoircraftsitsowndryreplacement/native.log",
+      "bytes": 64532,
+      "sha256": "10587a6d8d7b96be665e606838e5e19113cdcefb42d2207ef83994fc85655e06"
+    },
+    {
+      "name": "destroyedworkshopreservoircraftsitsowndryreplacement/result.json",
+      "bytes": 183,
+      "sha256": "1587bc6e2b6c951481571984cf04c2f7db7d5a475fa4caed5c5c6df725ab36e4"
+    },
+    {
+      "name": "summary.json",
+      "bytes": 1234,
+      "sha256": "22be99dc88426c9afa668fe3dd417b57c40d31d6ce84ea46373a165c290cc6f0"
+    }
+  ]
+}

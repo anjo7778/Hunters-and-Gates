@@ -1,0 +1,10 @@
+test_callback_metadata_is_bounded_and_excludes_non_target_code (test_phase6_workshop_preflight.WorkshopPreflightTest.test_callback_metadata_is_bounded_and_excludes_non_target_code) ... ok
+test_callback_metadata_records_native_capability_writes (test_phase6_workshop_preflight.WorkshopPreflightTest.test_callback_metadata_records_native_capability_writes) ... ok
+test_complete_expected_report_only (test_phase6_workshop_preflight.WorkshopPreflightTest.test_complete_expected_report_only) ... ok
+test_exact_expanded_native_selection_fits_test_mod_and_keeps_every_case (test_phase6_workshop_preflight.WorkshopPreflightTest.test_exact_expanded_native_selection_fits_test_mod_and_keeps_every_case) ... ok
+test_required_source_method_discovery_is_strict (test_phase6_workshop_preflight.WorkshopPreflightTest.test_required_source_method_discovery_is_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK

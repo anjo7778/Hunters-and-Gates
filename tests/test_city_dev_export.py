@@ -60,6 +60,19 @@ class CityDevExportTests(unittest.TestCase):
             EXPORTER.export(self.game, self.output, 'source', 9)
         self.assertFalse(self.output.exists())
 
+    def test_only_verified_construction_gui_can_precede_a_native_player(self):
+        self.result.update(terrain_mode='tellus', civilization_mode='native_construction_2')
+        self.result['frames'].extend([dict(name='rural-terrain', player_position=[1,70,2], camera_position=[1,71.62,2]),
+                                      dict(name='creation-settings')])
+        result = EXPORTER.export(self.game, self.output, 'source', 9)
+        self.assertEqual('VERIFIED_GENERATOR_PREVIEW', result['status'])
+
+    def test_creation_name_cannot_hide_a_missing_world_camera_in_another_profile(self):
+        self.result['frames'][0] = dict(name='creation-settings')
+        with self.assertRaisesRegex(ValueError, 'pose'):
+            EXPORTER.export(self.game, self.output, 'source', 9)
+        self.assertFalse(self.output.exists())
+
     def test_escaped_world_names_and_missing_checkpoint_are_rejected(self):
         for name in ('../other', 'C:/world', 'a\\b', '..'):
             self.result['world'] = name

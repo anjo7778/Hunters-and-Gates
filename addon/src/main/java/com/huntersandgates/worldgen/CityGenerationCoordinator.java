@@ -137,8 +137,10 @@ public final class CityGenerationCoordinator {
      */
     public static void retainDrainingTickets(ServerLevel level) {
         com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.retainDrainingTickets(level);
-        if(com.huntersandgates.worldgen.provider.CityProviderServer.bindingFor(level)
-                .filter(binding->"huntersgates:cityworld".equals(binding.provider())).isPresent())
+        // Closing fairness follows the actual recognized generator, including secondary
+        // dimensions. This does not adopt a world, alter a binding or activate services.
+        if(com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level)
+                .filter(provider->CityGenerationHookPolicy.providerShutdown(provider.id().toString(),provider.version())).isPresent())
             PROVIDER_DRAINING.add(level);
         CityGenerationCoordinator coordinator = SESSIONS.get(level);
         if (coordinator == null || coordinator.stopped) return;

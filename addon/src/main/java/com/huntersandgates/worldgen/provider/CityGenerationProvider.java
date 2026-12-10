@@ -59,6 +59,21 @@ public interface CityGenerationProvider {
                 throw new IllegalArgumentException("Invalid native retail classification");
         }
     }
+    /** Actual selected generator intent, available before a server exists. No global preset-name cache. */
+    default Optional<CreationSelection> creation(net.minecraft.world.level.chunk.ChunkGenerator generator){return Optional.empty();}
+    record CreationSelection(String description,boolean infrastructure){
+        public CreationSelection{if(description==null||description.isBlank()||description.length()>120)throw new IllegalArgumentException("Invalid native city creation description");}
+    }
+
+    /** Default denial: metadata adapters cannot activate country-aligned native generation. */
+    default Optional<CityPlanningIntegration> planning(ServerLevel level){return Optional.empty();}
+
+    /** Pre-generation facility integration. Default denial preserves providers without a reviewed native reservation API. */
+    default FacilityAdmission reserveFacility(ServerLevel level,CityFacilityReservation reservation) {
+        return FacilityAdmission.UNSUPPORTED;
+    }
+    enum FacilityAdmission { RESERVED, ALREADY_RESERVED, UNSUPPORTED, NOT_FRESH, OVERLAP, UNSUPPORTED_GEOMETRY, NATIVE_VETO }
+
     record Lot(String id, String district, ChunkPos chunk, String nativeType, String interior,
                int streetLevel, boolean road, boolean subwayStation, Optional<String> schematic,Optional<Retail> retail) {
         public Lot(String id,String district,ChunkPos chunk,String nativeType,String interior,int streetLevel,

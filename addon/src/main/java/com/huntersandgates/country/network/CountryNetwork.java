@@ -32,7 +32,7 @@ public final class CountryNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("2");
+        var registrar = event.registrar("3");
         registrar.playToServer(Read.TYPE, Read.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player && allowed(player)) {
                 context.reply(new Reply(payload.requestId(), "loaded", "Countries loaded.", CountryServer.snapshot(player)));
@@ -159,6 +159,7 @@ public final class CountryNetwork {
         var config = state.config();
         buffer.writeVarInt(config.countryCount()); buffer.writeVarInt(config.countrySize()); buffer.writeVarInt(config.regionalCities());
         buffer.writeVarInt(config.originX()); buffer.writeVarInt(config.originZ());
+        buffer.writeEnum(config.settlementLayout());
         writeCount(buffer, state.countries().size(), 32);
         for (var country : state.countries()) {
             buffer.writeVarInt(country.id()); buffer.writeUtf(country.name(), 48);
@@ -195,7 +196,7 @@ public final class CountryNetwork {
         long revision = nonnegative(buffer.readVarLong(), "revision");
         boolean healthy = buffer.readBoolean(), editable = buffer.readBoolean();
         CountryConfig config;
-        try { config = new CountryConfig(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt()); }
+        try { config = new CountryConfig(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(),readSettlementLayout(buffer)); }
         catch (IllegalArgumentException invalid) { throw new DecoderException("Invalid country configuration", invalid); }
         int count = count(buffer, 32);
         var ids = new HashSet<Integer>();
@@ -244,6 +245,11 @@ public final class CountryNetwork {
         int pending = nonnegative(buffer.readVarInt(), "pending work");
         return new Snapshot(revision, healthy, editable, config, List.copyOf(countries), List.copyOf(relations), player,
                 completed, pending, buffer.readUtf(2048));
+    }
+
+    private static CountryConfig.SettlementLayout readSettlementLayout(RegistryFriendlyByteBuf buffer) {
+        var values=CountryConfig.SettlementLayout.values();
+        return values[bounded(buffer.readVarInt(),0,values.length-1,"settlement layout")];
     }
 
     private static <T> T enumValue(RegistryFriendlyByteBuf buffer, T[] values) {

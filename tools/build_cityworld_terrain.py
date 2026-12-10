@@ -5,9 +5,13 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
+import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
+import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,11 +22,12 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verified_inputs() -> dict:
-    metadata = json.loads((SOURCE / 'source.json').read_text(encoding='utf-8'))
+def verified_inputs(source: Path | None = None) -> dict:
+    source = SOURCE if source is None else source
+    metadata = json.loads((source / 'source.json').read_text(encoding='utf-8'))
     if metadata['revision'] != '96353dc12247ed15cefcc4385f59e9b03e29149c':
         raise ValueError('Unexpected CityWorld source revision')
-    if digest(SOURCE / 'terrain.patch') != metadata['patch_sha256']:
+    if digest(source / 'terrain.patch') != metadata['patch_sha256']:
         raise ValueError('CityWorld patch differs from its source manifest')
     return metadata
 
@@ -59,8 +64,8 @@ def extract_source(archive: Path, output: Path) -> None:
                 path.chmod(item.mode & 0o777)
 
 
-def prepare(checkout: Path, output: Path, tellus: Path) -> dict:
-    metadata = verified_inputs()
+def prepare(checkout: Path, output: Path, tellus: Path, source: Path = SOURCE) -> dict:
+    metadata = verified_inputs(source)
     output = output.resolve()
     work = (ROOT / 'work/vendor-build').resolve()
     if output == work or not output.is_relative_to(work):
@@ -93,11 +98,53 @@ def prepare(checkout: Path, output: Path, tellus: Path) -> dict:
             path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
     subprocess.run(['git', '-C', str(output), 'init', '--quiet'], check=True)
     for arguments in [['--check'], []]:
-        subprocess.run(['git', '-C', str(output), '-c', 'core.autocrlf=false', 'apply', '--whitespace=error', *arguments, str(SOURCE / 'terrain.patch')], check=True)
+        subprocess.run(['git', '-C', str(output), '-c', 'core.autocrlf=false', 'apply', '--whitespace=error', *arguments, str(source / 'terrain.patch')], check=True)
     for path, expected in metadata['modified_source_sha256'].items():
         if digest(output / path) != expected:
             raise ValueError('Patched source differs from the reviewed source manifest: ' + path)
     return {**metadata, 'upstream_epoch': epoch, 'output': str(output), 'tellus_sha256': pin['sha256'], 'status': 'SOURCE_PREPARED_ONLY'}
+
+
+def build_with_dependency_retry(command: list[str], output: Path, result: dict) -> None:
+    """Retry only explicit dependency-fetch throttling/unavailability, within the original 900 seconds.
+
+    This never invokes Minecraft, changes source, skips artifact verification or retries a compiler failure.
+    Every attempt remains immutable; the historical build-log path contains the latest attempt.
+    """
+    deadline = time.monotonic() + 900
+    attempts = result.setdefault('build_attempts', [])
+    for number in range(1, 4):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise subprocess.TimeoutExpired(command, 900)
+        path = output / f'hg-terrain-build-attempt-{number}.log'
+        started = time.monotonic()
+        completed = None
+        created = False
+        try:
+            with path.open('xb') as log:
+                created = True
+                completed = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=False, timeout=remaining)
+        finally:
+            if created:
+                shutil.copyfile(path, output / 'hg-terrain-build.log')
+                attempts.append({'number': number, 'log': path.name, 'sha256': digest(path),
+                                 'returncode': None if completed is None else completed.returncode,
+                                 'elapsed_seconds': round(time.monotonic() - started, 3)})
+        if completed.returncode == 0:
+            return
+        tail = path.read_text(encoding='utf-8', errors='replace')[-64_000:]
+        transient = (('Could not resolve' in tail or 'Could not get resource' in tail)
+                     and re.search(r'Received status code (429|503)\b', tail) is not None
+                     and 'Compilation failed' not in tail and not re.search(r'\berror:', tail))
+        if not transient or number == 3:
+            print(tail[-16_000:], file=sys.stderr)
+            raise subprocess.CalledProcessError(completed.returncode, command)
+        delay = 10 * number
+        if deadline - time.monotonic() <= delay:
+            raise subprocess.TimeoutExpired(command, 900)
+        print(f'Original dependency fetch returned HTTP 429/503; preserved attempt {number}; retry in {delay}s', flush=True)
+        time.sleep(delay)
 
 
 def main() -> None:
@@ -106,8 +153,10 @@ def main() -> None:
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--tellus', type=Path, required=True)
     parser.add_argument('--build', action='store_true')
+    parser.add_argument('--profile', choices=['terrain', 'civilization', 'construction'], default='terrain')
     args = parser.parse_args()
-    result = prepare(args.checkout.resolve(), args.output.resolve(), args.tellus.resolve())
+    source = SOURCE if args.profile == 'terrain' else SOURCE.parent / ('cityworld-construction' if args.profile == 'construction' else 'cityworld-civilization')
+    result = prepare(args.checkout.resolve(), args.output.resolve(), args.tellus.resolve(), source)
     receipt = args.output / 'hg-terrain-build.json'
     receipt.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     if args.build:
@@ -117,8 +166,7 @@ def main() -> None:
                    '-PhgTerrainPatchSha=' + result['patch_sha256'],
                    '-PhgTerrainBuildEpoch=' + result['upstream_epoch'], 'jar']
         try:
-            with (args.output / 'hg-terrain-build.log').open('wb') as log:
-                subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=900)
+            build_with_dependency_retry(command, args.output, result)
             jars = list((args.output / 'build/libs').glob('cityworld-*.jar'))
             if len(jars) != 1:
                 raise ValueError('Expected one source-built CityWorld artifact')

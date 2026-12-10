@@ -1,0 +1,16 @@
+{
+  "reason": "Preserve first physical run after exit0 and native assertions; XML contains zero testcase nodes, so not a qualified native report",
+  "source_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+  "from": "/workspace/scratch/9ea4160a4156/city-recovery/addon/build/gametest-world",
+  "to": "/workspace/scratch/9ea4160a4156/city-recovery/addon/build/recovery-preserved/physical-first-d6cdcb5-empty-xml",
+  "files": {
+    "gametest-results.xml": {
+      "bytes": 146,
+      "sha256": "0042b0df6d41478c18d8aca58d7bef3199d620a0044da1054c4c0e188a4c935f"
+    },
+    "world/level.dat": {
+      "bytes": 4088,
+      "sha256": "be71fac39658149c1e548bf84b0a298170f40c70c8c5144637cab505270ae84b"
+    }
+  }
+}

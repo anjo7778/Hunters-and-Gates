@@ -299,6 +299,133 @@ final class CityLifeStateTest {
         assertFalse(restored.purchaseNecessities(person.id(),shop,2));
         assertEquals(total,restored.totalGold());
     }
+    @Test void pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected(){
+        var state=populated();String shop="f/0/0/shop/0";
+        var person=state.civilians().iterator().next();
+        var job=new RepairJob(UUID.randomUUID(),shop,List.of(new RepairBlock(new Position(5,80,9),"minecraft:bricks",java.util.Map.of())),1);
+        state.repairs.put(job.id,job);
+        assertTrue(state.ordinaryRetailRepairPending(shop));
+        assertFalse(state.ordinaryRetailRepairPending("f/0/0/hospital/0"));
+        long gold=person.gold(),total=state.totalGold(),cash=state.business(shop).cash();
+        var stock=state.business(shop).stock();
+        assertFalse(state.purchaseNecessities(person.id(),shop,2));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(restored.ordinaryRetailRepairPending(shop));
+        assertFalse(restored.purchaseNecessities(person.id(),shop,2));
+        assertEquals(gold,restored.civilian(person.id()).gold());
+        assertEquals(cash,restored.business(shop).cash());
+        assertEquals(stock,restored.business(shop).stock());
+        assertEquals(total,restored.totalGold());
+        // Completion of inspection does not fabricate a restored block count.
+        restored.repairs.get(job.id).cursor=1;
+        assertFalse(restored.ordinaryRetailRepairPending(shop));
+        assertTrue(restored.purchaseNecessities(person.id(),shop,2));
+        assertFalse(restored.purchaseNecessities(person.id(),shop,2));
+        assertEquals(total,restored.totalGold());
+    }
+    @Test void municipalPowerObservationsAreBoundedAndRetainLegacySaveCompatibility(){
+        var state=populated();String shop="f/0/0/shop/0",source="f/0/0/government/0";
+        String original=CityLifeCodec.encode(state);
+        assertEquals(-1,state.municipalPowerObservation(shop));
+        assertEquals(original,CityLifeCodec.encode(CityLifeCodec.decode(original)));
+        state.registerFacility(source,"GOVERNMENT",0,0,"Civic service");
+        assertTrue(state.recordPowerObservation(source,7));
+        assertFalse(state.recordPowerObservation(source,7));
+        assertTrue(state.recordPowerObservation(shop,1));
+        assertEquals(6,MunicipalPowerService.capacity(7));
+        assertEquals(2,MunicipalPowerService.capacity(4));
+        assertEquals(0,MunicipalPowerService.capacity(0));
+        assertEquals(-1,MunicipalPowerService.capacity(-1));
+        assertThrows(IllegalArgumentException.class,()->state.recordPowerObservation(shop,2));
+        assertThrows(IllegalArgumentException.class,()->state.recordPowerObservation("missing",1));
+        String saved=CityLifeCodec.encode(state);
+        var restored=CityLifeCodec.decode(saved);
+        assertEquals(7,restored.municipalPowerObservation(source));
+        assertEquals(1,restored.municipalPowerObservation(shop));
+        assertEquals(saved,CityLifeCodec.encode(restored));
+        assertTrue(restored.forgetPowerObservation(source));
+        assertEquals(-1,CityLifeCodec.decode(CityLifeCodec.encode(restored)).municipalPowerObservation(source));
+        var invalid=JsonParser.parseString(saved).getAsJsonObject();
+        invalid.getAsJsonArray("powerObservations").get(1).getAsJsonObject().addProperty("mask",2);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(invalid.toString()));
+    }
+    @Test void municipalWaterObservationRoundTripAndStrictBounds(){
+        var state=populated();String shop="f/0/0/shop/0",source="f/0/0/government/0";
+        state.registerFacility(source,"GOVERNMENT",0,0,"Civic service");
+        assertEquals(-1,state.municipalWaterObservation(source));
+        state.recordPowerObservation(source,7);state.recordPowerObservation(shop,1);
+        assertTrue(state.recordWaterObservation(source,6));assertFalse(state.recordWaterObservation(source,6));
+        assertTrue(state.recordWaterObservation(shop,1));
+        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(source,7));
+        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(shop,2));
+        String saved=CityLifeCodec.encode(state);var restored=CityLifeCodec.decode(saved);
+        assertEquals(6,restored.municipalWaterObservation(source));assertEquals(1,restored.municipalWaterObservation(shop));
+        assertEquals(saved,CityLifeCodec.encode(restored));
+        var invalid=JsonParser.parseString(saved).getAsJsonObject();
+        invalid.getAsJsonArray("waterObservations").get(1).getAsJsonObject().addProperty("value",2);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(invalid.toString()));
+        assertTrue(restored.forgetWaterObservation(source));
+        assertEquals(-1,CityLifeCodec.decode(CityLifeCodec.encode(restored)).municipalWaterObservation(source));
+        assertEquals(7,restored.municipalPowerObservation(source),"Water loss cannot create electrical failure data");
+    }
+    @Test void repairCrewAssignmentsAreOptionalAndCannotBeDuplicatedAcrossJobs(){
+        var state=populated();String shop="f/0/0/shop/0";
+        var worker=state.civilians().iterator().next();
+        var block=new RepairBlock(new Position(5,80,9),"minecraft:redstone_block",java.util.Map.of());
+        var first=new RepairJob(UUID.randomUUID(),shop,List.of(block),1);
+        first.repairWorker=worker.id();state.repairs.put(first.id,first);
+        String saved=CityLifeCodec.encode(state);
+        var restored=CityLifeCodec.decode(saved);
+        assertEquals(worker.id(),restored.repairs.get(first.id).repairWorker());
+        var duplicate=new RepairJob(UUID.randomUUID(),shop,List.of(block),1);
+        duplicate.repairWorker=worker.id();state.repairs.put(duplicate.id,duplicate);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        state.repairs.remove(duplicate.id);
+        first.cursor=1;
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        first.repairWorker=null;
+        assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
+    }
+    @Test void unpaidRepairCargoSurvivesCompletionUntilReturnAndRejectsConflictingCustody(){
+        var state=populated();String shop="f/0/0/shop/0",source="f/0/0/workshop/0";
+        state.registerFacility(source,"WORKSHOP",0,0,"Workshop");
+        var worker=state.civilians().iterator().next();
+        var block=new RepairBlock(new Position(5,80,9),"minecraft:redstone_block",java.util.Map.of());
+        var job=new RepairJob(UUID.randomUUID(),shop,List.of(block),1);
+        job.repairWorker=worker.id();
+        job.repairCargo=new RepairCargo(source,worker.id(),"minecraft:redstone_block",0);
+        state.repairs.put(job.id,job);
+        String saved=CityLifeCodec.encode(state);var decoded=CityLifeCodec.decode(saved);
+        assertEquals(job.repairCargo,decoded.repairs.get(job.id).repairCargo());
+        job.cursor=1;job.repairWorker=null;
+        assertEquals(job.repairCargo,CityLifeCodec.decode(CityLifeCodec.encode(state)).repairs.get(job.id).repairCargo());
+        var other=new RepairJob(UUID.randomUUID(),shop,List.of(block),1);
+        other.repairWorker=worker.id();state.repairs.put(other.id,other);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        state.repairs.remove(other.id);
+        job.repairCargo=new RepairCargo(source,worker.id(),"minecraft:iron_block",0);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        assertThrows(IllegalArgumentException.class,()->new RepairCargo(source,worker.id(),"minecraft:diamond",0));
+    }
+    @Test void finiteOreReceiptRetainsSingleOriginalSourceAndRejectsReplay(){
+        var state=populated();String source="f/0/0/workshop/0",other="f/0/0/workshop/1";
+        state.registerFacility(source,"WORKSHOP",0,0,"Original public supplier");
+        state.registerFacility(other,"WORKSHOP",0,0,"Unrelated workshop");
+        assertTrue(state.recordMunicipalOre(source,0));assertTrue(state.recordMunicipalOre(source,47));
+        assertFalse(state.recordMunicipalOre(source,0));assertFalse(state.recordMunicipalOre(other,1));
+        String saved=CityLifeCodec.encode(state);var restored=CityLifeCodec.decode(saved);
+        assertEquals(1L|(1L<<47),restored.municipalOreMask(source));
+        assertFalse(restored.recordMunicipalOre(source,47));
+        assertEquals(saved,CityLifeCodec.encode(restored));
+        var invalid=JsonParser.parseString(saved).getAsJsonObject();
+        invalid.getAsJsonObject("municipalOre").addProperty("mask",1L<<48);
+        String invalidMask=invalid.toString();
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(invalidMask));
+        invalid=JsonParser.parseString(saved).getAsJsonObject();
+        invalid.getAsJsonObject("municipalOre").addProperty("source","missing");
+        String malformed=invalid.toString();
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(malformed));
+    }
     @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
         var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
         assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));

@@ -1,0 +1,2232 @@
+{
+  "schema": 1,
+  "scope": "Read-only comparison of actual GitHub Actions artifacts. Shared suite observations are not independent-world batched validation.",
+  "runs": [
+    {
+      "run_id": 48077016801,
+      "head": "002883a8219ea61906225d3d3a9fe86b51be1801",
+      "merge": "9c32cee1e01835efd15a7f8fc3048ccd45253925",
+      "head_and_merge_tree": "646b1ef85b874516d5e1244b7c49e9a6b3d81996",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 47975649199,
+      "head": "afa7b9a7d60d7101d3e2b1ed01824bb0745f8d74",
+      "merge": "7a3e1353a075a1a0b8b84922cda60d78cd2ca686",
+      "head_and_merge_tree": "89905eed4103740ea201036b63909c3b78908863",
+      "conclusion": "failure"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 16177814566,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48077016801/artifacts/16177814566",
+      "run_id": 48077016801,
+      "source_commit": "9c32cee1e01835efd15a7f8fc3048ccd45253925",
+      "original_zip_name": "city-recovery-new-system-results.zip",
+      "original_zip_bytes": 3310045,
+      "original_zip_sha256": "c2855636d39c49f4a0600aadb56c5a4b2317e08333fc0c395e75a1e379cd8edb",
+      "digest_verified_against_github_metadata": true,
+      "original_xml_member": "gametest-world/gametest-results.xml",
+      "native_xml": {
+        "file": "ci/latest-system/native.xml.gz",
+        "bytes": 31370,
+        "sha256": "60cb494bf922fe860918f2bc7ed0df86ce84f30af7ad4b5d6b1dc5cb7b38fdfc",
+        "encoding": "gzip",
+        "original_bytes": 151736,
+        "original_sha256": "cdaae26d88c49a5da922f8461ece2487ea7aa38fc414ede839d26398b59d677f"
+      },
+      "case_nodes": 1240,
+      "unique_names": 1231,
+      "duplicate_names": {
+        "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+        "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+      },
+      "failures": [
+        {
+          "name": "smallfirstnativeseatcannotauthorizealaterriderrelocation",
+          "message": "(-6098639, -60, -1416224) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "airbornebodycannotauthorizelecterndescent",
+          "message": "(-6098602, -60, -1416118) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_airborne/chunks=17/io=17/ticking=17/distance=17/wall_ms=2221/game_tick=40698/mode=AIRBORNE/phase=PATH/body=(1521988.1529062516, 81.0, 1645802.0438100283)/onGround=true/path=none/moveWanted=false/endpoint=BlockPos{x=1521989, y=81, z=1645802}/admitted=target=BlockPos{x=1521989, y=81, z=1645802}/end=Node{x=1521989, y=81, z=1645802}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1521989, y=81, z=1645802}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1521997, y=86, z=1645801}/walked=1.944920704257762/largestStep=0.15508524038667476/minimumY=81.0"
+        },
+        {
+          "name": "changedoriginalticketcannotborrowthefirstnativeseatwrite",
+          "message": "(-6098654, -60, -1416066) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalintermediatelegkeepsitsexistingtransferlifecycle",
+          "message": "(-6098626, -60, -1416014) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalnativearrivalkeepstheengineerforrealbucketdeposit",
+          "message": "(-6098678, -60, -1415972) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "nativedismountownerchangecannotcommitastalearrival",
+          "message": "(-6098639, -60, -1415972) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "message": "(-6098626, -60, -1415916) Restored full stock permits a new real collection"
+        },
+        {
+          "name": "visiblestalledpaidtaxiretainsitsoriginalpassengerfareandbucketthenresumes",
+          "message": "(-6098665, -60, -1415846) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "blockedpaidtaxiapproachretainsoriginalfareandbucketthenresumes",
+          "message": "(-6098704, -60, -1415704) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "paidnativeboardingseparatesonlyitsfirstactualseatwrite",
+          "message": "(-6098593, -60, -1415548) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "onecancelledshareddismountkeepseveryfareandretriesoriginalbodies",
+          "message": "(-6098639, -60, -1415284) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "firstnativeseatingcannothideanoriginalvehiclerelocation",
+          "message": "(-6098626, -60, -1415142) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "restorednativetaxicarriesitsoriginalhunterafteranexpiredpriorgenerationstall",
+          "message": "(-6098615, -60, -1412972) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "repeatedunownedmountscannotconsumenativeseatingauthority",
+          "message": "(-6098589, -60, -1412972) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalpaidtaxiapproachesbeyondbrakingmarginbeforenativearrival",
+          "message": "(-6098593, -60, -1412882) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "wrongbodyvehicleandterminalreceiptcannotmanufacturenativehandoff",
+          "message": "(-6098704, -60, -1412844) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "anunrelatedwritebeforefirstseatingremainsrejected",
+          "message": "(-6098691, -60, -1412816) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "changedpassengermarkercannotborrowthefirstnativeseatwrite",
+          "message": "(-6098615, -60, -1412764) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "cancellednativemountcannotauthorizearelocatedbody",
+          "message": "(-6098665, -60, -1412368) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "repeatedcancelledmountspreservethelateroriginalnativeseat",
+          "message": "(-6098678, -60, -1412208) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "message": "(-6098654, -60, -1412180) io/github/foundationgames/automobility/entity/AutomobileEntity"
+        }
+      ],
+      "required_recovery_cases": [
+        {
+          "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoircraftsitsowndryreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "freshtimbercourtyardpreservesoldnativepolicies",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserveplantsonerealseedandwaitsfornativegrowth",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserverequiresactualtoolcapandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreservemanufacturesoneactualreplacementaxe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicirontransfersunlockonefinitetimbertool",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberironreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finishedgovernmentreservewinsoverretailrecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminaliscraftedfromfinitemixednativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminalcanprocessfiniteupstreamingredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "soleengineeryieldsonlyforcompletefinitefurnaceproduction",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "emergencyintakebuysonlyfinalmissingrecipeingredient",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "ordinaryintakebuysonlymissingfurnacecobblestone",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "originalwaterdemandminesitsmissingironandwaitsfornativecooking",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserveironreceiptsurvivesunrelatednativenotification",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserverecoveryrejectsforeignnativecontainermetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "workshoprepairrejectsforeignnativesupplymetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicseeddeliveryunlocksonenativetimberplanting",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberseedreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "occurrences": 1,
+          "passed": false
+        },
+        {
+          "case": "seeddeliveryallowscompletelocalaxerecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "municipalfreightdonationunloadsonlymatchingarrivedparcel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicfreightfundsonefiniteworkshopreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "cancelledpublicfreightretainsoriginalmaterialandrefund",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpublicreservesuppliesonlyenrollednativeintercitystock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreservecraftsfinitecontributedbenchwithattendedclerk",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalfurnacereciperequiresversionedintactnativestation",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionallecternmanufacturerequirescompletefiniterecipepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalforestryplantsrealseedandreusesnativetoolandattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionaloreandcoalrequirecompletenativetoolbootstrap",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpaperandbooksuseactualfinitelecterningredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightprefersonlydeliverablefinishedstock",
+          "occurrences": 1,
+          "passed": true
+        }
+      ],
+      "result_report": {
+        "file": "ci/latest-system/result.json.gz",
+        "bytes": 4707,
+        "sha256": "033e28a0edf367c4f36cc30dd80a78bb06f3c3199650e6d8f1d7d73b16b32fb8",
+        "encoding": "gzip",
+        "original_bytes": 17958,
+        "original_sha256": "1fe97480174110d670f86fa3b95269c32c85ca3ddfd846f2adfaca5c3c2d161f"
+      },
+      "junit": {
+        "totals": {
+          "tests": 1065,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "suites": 253
+        },
+        "archive": {
+          "file": "ci/latest-system/junit-xml.tar.gz",
+          "bytes": 61444,
+          "sha256": "3d11230abcd3cda60a8e8cf847b983b28135f9948dc9e04332ccea61b64f99e9",
+          "encoding": "tar+gzip",
+          "original_bytes": 542720,
+          "original_sha256": "849d6f631c04403da12a060c63464b66a16fd315be031eaa3f9c650e44e6936b"
+        },
+        "original_member_count": 253
+      }
+    },
+    {
+      "artifact_id": 16149540908,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47975649199/artifacts/16149540908",
+      "run_id": 47975649199,
+      "source_commit": "7a3e1353a075a1a0b8b84922cda60d78cd2ca686",
+      "original_zip_name": "city-recovery-base-system-results.zip",
+      "original_zip_bytes": 3277243,
+      "original_zip_sha256": "174f3132b59d5e70cffe98b821aa73904ee58ce4634a03a95a5c1712a114cfe6",
+      "digest_verified_against_github_metadata": true,
+      "original_xml_member": "gametest-world/gametest-results.xml",
+      "native_xml": {
+        "file": "ci/base-system/native.xml.gz",
+        "bytes": 30908,
+        "sha256": "be4f8c8c53c59e38f80ea515a500010de0e07a396608da7c7b468465df18df54",
+        "encoding": "gzip",
+        "original_bytes": 150826,
+        "original_sha256": "91168271ed2bd1acad1fede9793c6afd45f04847ebc304048744c7b840b53554"
+      },
+      "case_nodes": 1239,
+      "unique_names": 1230,
+      "duplicate_names": {
+        "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+        "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+      },
+      "failures": [
+        {
+          "name": "smallfirstnativeseatcannotauthorizealaterriderrelocation",
+          "message": "(-5702371, -60, 8513854) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "changedoriginalticketcannotborrowthefirstnativeseatwrite",
+          "message": "(-5702386, -60, 8514012) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalintermediatelegkeepsitsexistingtransferlifecycle",
+          "message": "(-5702358, -60, 8514064) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalnativearrivalkeepstheengineerforrealbucketdeposit",
+          "message": "(-5702410, -60, 8514106) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "nativedismountownerchangecannotcommitastalearrival",
+          "message": "(-5702371, -60, 8514106) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "message": "(-5702358, -60, 8514162) Restored full stock permits a new real collection"
+        },
+        {
+          "name": "visiblestalledpaidtaxiretainsitsoriginalpassengerfareandbucketthenresumes",
+          "message": "(-5702410, -60, 8514232) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "blockedpaidtaxiapproachretainsoriginalfareandbucketthenresumes",
+          "message": "(-5702273, -60, 8514360) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "paidnativeboardingseparatesonlyitsfirstactualseatwrite",
+          "message": "(-5702362, -60, 8514554) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "onecancelledshareddismountkeepseveryfareandretriesoriginalbodies",
+          "message": "(-5702384, -60, 8514818) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "firstnativeseatingcannothideanoriginalvehiclerelocation",
+          "message": "(-5702371, -60, 8514960) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "restorednativetaxicarriesitsoriginalhunterafteranexpiredpriorgenerationstall",
+          "message": "(-5702360, -60, 8517130) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "repeatedunownedmountscannotconsumenativeseatingauthority",
+          "message": "(-5702334, -60, 8517130) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalpaidtaxiapproachesbeyondbrakingmarginbeforenativearrival",
+          "message": "(-5702362, -60, 8517220) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "wrongbodyvehicleandterminalreceiptcannotmanufacturenativehandoff",
+          "message": "(-5702297, -60, 8517220) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "anunrelatedwritebeforefirstseatingremainsrejected",
+          "message": "(-5702436, -60, 8517286) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "changedpassengermarkercannotborrowthefirstnativeseatwrite",
+          "message": "(-5702360, -60, 8517362) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "cancellednativemountcannotauthorizearelocatedbody",
+          "message": "(-5702410, -60, 8517734) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "repeatedcancelledmountspreservethelateroriginalnativeseat",
+          "message": "(-5702423, -60, 8517894) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "message": "(-5702423, -60, 8517946) io/github/foundationgames/automobility/entity/AutomobileEntity"
+        }
+      ],
+      "required_recovery_cases": [
+        {
+          "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoircraftsitsowndryreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "freshtimbercourtyardpreservesoldnativepolicies",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserveplantsonerealseedandwaitsfornativegrowth",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserverequiresactualtoolcapandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreservemanufacturesoneactualreplacementaxe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicirontransfersunlockonefinitetimbertool",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberironreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finishedgovernmentreservewinsoverretailrecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminaliscraftedfromfinitemixednativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminalcanprocessfiniteupstreamingredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "soleengineeryieldsonlyforcompletefinitefurnaceproduction",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "emergencyintakebuysonlyfinalmissingrecipeingredient",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "ordinaryintakebuysonlymissingfurnacecobblestone",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "originalwaterdemandminesitsmissingironandwaitsfornativecooking",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserveironreceiptsurvivesunrelatednativenotification",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserverecoveryrejectsforeignnativecontainermetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "workshoprepairrejectsforeignnativesupplymetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicseeddeliveryunlocksonenativetimberplanting",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberseedreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "occurrences": 1,
+          "passed": false
+        },
+        {
+          "case": "seeddeliveryallowscompletelocalaxerecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "municipalfreightdonationunloadsonlymatchingarrivedparcel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicfreightfundsonefiniteworkshopreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "cancelledpublicfreightretainsoriginalmaterialandrefund",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpublicreservesuppliesonlyenrollednativeintercitystock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreservecraftsfinitecontributedbenchwithattendedclerk",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalfurnacereciperequiresversionedintactnativestation",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionallecternmanufacturerequirescompletefiniterecipepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalforestryplantsrealseedandreusesnativetoolandattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionaloreandcoalrequirecompletenativetoolbootstrap",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpaperandbooksuseactualfinitelecterningredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightprefersonlydeliverablefinishedstock",
+          "occurrences": 0,
+          "passed": false
+        }
+      ],
+      "result_report": {
+        "file": "ci/base-system/result.json.gz",
+        "bytes": 4708,
+        "sha256": "a40d1e8f952574fe06a4428475c121f0e86fe1fb32c5093f098d191c01646a97",
+        "encoding": "gzip",
+        "original_bytes": 17958,
+        "original_sha256": "882f5c897749591fc4a4c4536b54527ab976d5a838c74c60b61567de29e62abe"
+      },
+      "junit": {
+        "totals": {
+          "tests": 1065,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "suites": 253
+        },
+        "archive": {
+          "file": "ci/base-system/junit-xml.tar.gz",
+          "bytes": 61403,
+          "sha256": "866c6c182efc12de77cc28abc3e8959f83a997229a88121881ca7d6b95adcbb5",
+          "encoding": "tar+gzip",
+          "original_bytes": 542720,
+          "original_sha256": "50109ed9b65930455b5b233bb3b589ffad7878b821896be152a3fce1461a46cd"
+        },
+        "original_member_count": 253
+      }
+    },
+    {
+      "artifact_id": 16180378057,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48077016801/artifacts/16180378057",
+      "run_id": 48077016801,
+      "source_commit": "9c32cee1e01835efd15a7f8fc3048ccd45253925",
+      "original_zip_name": "new-modern-native.zip",
+      "original_zip_bytes": 40459,
+      "original_zip_sha256": "2939fd6e3530134d0e2198a917e416d657108db4b497af57d6c74d63e6e9a6be",
+      "digest_verified_against_github_metadata": true,
+      "original_xml_member": "full-native.xml",
+      "native_xml": {
+        "file": "ci/latest-modern/native.xml.gz",
+        "bytes": 34845,
+        "sha256": "a68ce473a7b8f9973a2aa17fb2a7e9e19d1ee97686cce216dee1bc018d8cf3f2",
+        "encoding": "gzip",
+        "original_bytes": 164438,
+        "original_sha256": "3d6c7e459c83026b579467213e54723599271f96838295db66d9c339c1e6d2bb"
+      },
+      "case_nodes": 1350,
+      "unique_names": 1341,
+      "duplicate_names": {
+        "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+        "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+      },
+      "failures": [
+        {
+          "name": "airbornebodycannotauthorizelecterndescent",
+          "message": "(7503055, -60, -8746938) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_airborne/chunks=17/io=17/ticking=17/distance=17/wall_ms=1489/game_tick=86108/mode=AIRBORNE/phase=PATH/body=(1434179.7519613977, 81.0, 1435875.8122770106)/onGround=true/path=none/moveWanted=false/endpoint=BlockPos{x=1434181, y=81, z=1435882}/admitted=target=BlockPos{x=1434181, y=81, z=1435882}/end=Node{x=1434181, y=81, z=1435882}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1434181, y=81, z=1435882}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1434189, y=86, z=1435881}/walked=9.142205165299513/largestStep=0.42444263654224135/minimumY=81.0"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "message": "(7503018, -60, -8746722) Restored full stock permits a new real collection"
+        },
+        {
+          "name": "nativecompletedendpointdescendslecternedgeandresumespaidwork",
+          "message": "(7503005, -60, -8746666) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_work/chunks=17/io=17/ticking=17/distance=17/wall_ms=2021/game_tick=114376/mode=WORK/phase=PATH/body=(1421381.9275028568, 81.125, 1505514.121599719)/onGround=true/path=none/moveWanted=false/endpoint=BlockPos{x=1421381, y=81, z=1505514}/admitted=target=BlockPos{x=1421381, y=81, z=1505514}/end=Node{x=1421381, y=81, z=1505514}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1421381, y=81, z=1505514}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1421389, y=86, z=1505513}/walked=0.0/largestStep=0.0/minimumY=81.125"
+        },
+        {
+          "name": "deceasedbuilderreleasesfinitecargowithoutchangingconstructionescrow",
+          "message": "(7503120, -60, -8746562) net.minecraft.gametest.framework.GameTestAssertException: Actual builder death releases only its original carried door, unlocks staffing and preserves all paid prefix and committed labor"
+        },
+        {
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "message": "(7503005, -60, -8742650) Both original residents must physically arrive within the independent2,400-tick occupancy window: chunks=98/io=98/ticking=98/distance=98/wall_ms=76295/game_tick=556281/stage=waiting_for_real_household_arrivals/demand_cycle=25/build_cycle=26/native_cycle=26/last_simulation_tick=533941/cursor=391/pickups=82/target=null/body=(1429701.1826998396, 72.0, 1406151.2289404855)/lookup=true/on_ground=true/distance_squared=none/path_target=BlockPos{x=1429727, y=72, z=1406143}/path_end=Node{x=1429727, y=72, z=1406144}/path_done=false/build_elapsed=22339/last_placement=553868/walked=6413.0881736912925/occupancy_elapsed=2400"
+        }
+      ],
+      "required_recovery_cases": [
+        {
+          "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoircraftsitsowndryreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "freshtimbercourtyardpreservesoldnativepolicies",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserveplantsonerealseedandwaitsfornativegrowth",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserverequiresactualtoolcapandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreservemanufacturesoneactualreplacementaxe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicirontransfersunlockonefinitetimbertool",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberironreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finishedgovernmentreservewinsoverretailrecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminaliscraftedfromfinitemixednativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminalcanprocessfiniteupstreamingredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "soleengineeryieldsonlyforcompletefinitefurnaceproduction",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "emergencyintakebuysonlyfinalmissingrecipeingredient",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "ordinaryintakebuysonlymissingfurnacecobblestone",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "originalwaterdemandminesitsmissingironandwaitsfornativecooking",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserveironreceiptsurvivesunrelatednativenotification",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserverecoveryrejectsforeignnativecontainermetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "workshoprepairrejectsforeignnativesupplymetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicseeddeliveryunlocksonenativetimberplanting",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberseedreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "occurrences": 1,
+          "passed": false
+        },
+        {
+          "case": "seeddeliveryallowscompletelocalaxerecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "municipalfreightdonationunloadsonlymatchingarrivedparcel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicfreightfundsonefiniteworkshopreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "cancelledpublicfreightretainsoriginalmaterialandrefund",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpublicreservesuppliesonlyenrollednativeintercitystock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreservecraftsfinitecontributedbenchwithattendedclerk",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalfurnacereciperequiresversionedintactnativestation",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionallecternmanufacturerequirescompletefiniterecipepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalforestryplantsrealseedandreusesnativetoolandattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionaloreandcoalrequirecompletenativetoolbootstrap",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpaperandbooksuseactualfinitelecterningredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightprefersonlydeliverablefinishedstock",
+          "occurrences": 1,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "artifact_id": 16154258653,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47975649199/artifacts/16154258653",
+      "run_id": 47975649199,
+      "source_commit": "7a3e1353a075a1a0b8b84922cda60d78cd2ca686",
+      "original_zip_name": "old-modern-native.zip",
+      "original_zip_bytes": 39584,
+      "original_zip_sha256": "d7b58a2d7f539577d04f6d38cc63877b838b828fcc64437b279ef1274bf4666a",
+      "digest_verified_against_github_metadata": true,
+      "original_xml_member": "full-native.xml",
+      "native_xml": {
+        "file": "ci/base-modern/native.xml.gz",
+        "bytes": 33963,
+        "sha256": "8f3d926d6d4f31b299302a173379410b0d0b51557516f7139f0d523060dbbc3e",
+        "encoding": "gzip",
+        "original_bytes": 162784,
+        "original_sha256": "0fecd0162b07bfa6d4f8271a72beb231399412278cc06a5fe8d39120fae27b07"
+      },
+      "case_nodes": 1349,
+      "unique_names": 1340,
+      "duplicate_names": {
+        "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+        "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+      },
+      "failures": [
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "message": "(-8000810, -60, 5464508) Restored full stock permits a new real collection"
+        },
+        {
+          "name": "nativeburiedannexrevealsandcompletesprivateobjectivethroughrealbossdeaths",
+          "message": "(-8000823, -60, 5464998) Didn't succeed or fail within 30000 ticks"
+        },
+        {
+          "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+          "message": "(-8000771, -60, 5467900) Didn't succeed or fail within 30000 ticks"
+        },
+        {
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "message": "(-8000708, -60, 5468470) Both original residents must physically arrive within the independent2,400-tick occupancy window: chunks=98/io=98/ticking=98/distance=98/wall_ms=98033/game_tick=650141/stage=waiting_for_real_household_arrivals/demand_cycle=27/build_cycle=28/native_cycle=28/last_simulation_tick=629941/cursor=391/pickups=82/target=null/body=(1461458.011058559, 72.8125, 1455264.74031424)/lookup=true/on_ground=true/distance_squared=none/path_target=none/path_end=none/path_done=true/build_elapsed=20199/last_placement=647732/walked=6451.13338848524/occupancy_elapsed=2400"
+        }
+      ],
+      "required_recovery_cases": [
+        {
+          "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoircraftsitsowndryreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "freshtimbercourtyardpreservesoldnativepolicies",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserveplantsonerealseedandwaitsfornativegrowth",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserverequiresactualtoolcapandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreservemanufacturesoneactualreplacementaxe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicirontransfersunlockonefinitetimbertool",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberironreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finishedgovernmentreservewinsoverretailrecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminaliscraftedfromfinitemixednativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminalcanprocessfiniteupstreamingredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "soleengineeryieldsonlyforcompletefinitefurnaceproduction",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "emergencyintakebuysonlyfinalmissingrecipeingredient",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "ordinaryintakebuysonlymissingfurnacecobblestone",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "originalwaterdemandminesitsmissingironandwaitsfornativecooking",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserveironreceiptsurvivesunrelatednativenotification",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserverecoveryrejectsforeignnativecontainermetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "workshoprepairrejectsforeignnativesupplymetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicseeddeliveryunlocksonenativetimberplanting",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberseedreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "occurrences": 1,
+          "passed": false
+        },
+        {
+          "case": "seeddeliveryallowscompletelocalaxerecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "municipalfreightdonationunloadsonlymatchingarrivedparcel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicfreightfundsonefiniteworkshopreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "cancelledpublicfreightretainsoriginalmaterialandrefund",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpublicreservesuppliesonlyenrollednativeintercitystock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreservecraftsfinitecontributedbenchwithattendedclerk",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalfurnacereciperequiresversionedintactnativestation",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionallecternmanufacturerequirescompletefiniterecipepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalforestryplantsrealseedandreusesnativetoolandattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionaloreandcoalrequirecompletenativetoolbootstrap",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpaperandbooksuseactualfinitelecterningredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightprefersonlydeliverablefinishedstock",
+          "occurrences": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "artifact_id": 16182467676,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48077016801/artifacts/16182467676",
+      "run_id": 48077016801,
+      "source_commit": "9c32cee1e01835efd15a7f8fc3048ccd45253925",
+      "original_zip_name": "new-rendered-cities.zip",
+      "original_zip_bytes": 41997,
+      "original_zip_sha256": "c7160ff46d40b5ecc61248d06e183f620f9c10a81245b9ef703cc0358542571f",
+      "digest_verified_against_github_metadata": true,
+      "original_xml_member": "native-city-tests.xml",
+      "native_xml": {
+        "file": "ci/latest-city/native.xml.gz",
+        "bytes": 32866,
+        "sha256": "0474b653398feabedc1ed1b18ca6fef5487a9e8030b91332bdb1efbb9afbf449",
+        "encoding": "gzip",
+        "original_bytes": 157775,
+        "original_sha256": "07a95d48f66b34abbb24b3f8771b32193b117768eb2a479f61bf8b16cf983a49"
+      },
+      "case_nodes": 1281,
+      "unique_names": 1272,
+      "duplicate_names": {
+        "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+        "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+      },
+      "failures": [
+        {
+          "name": "smallfirstnativeseatcannotauthorizealaterriderrelocation",
+          "message": "(-8806010, -60, -6574908) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "airbornebodycannotauthorizelecterndescent",
+          "message": "(-8805973, -60, -6574802) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_airborne/chunks=17/io=17/ticking=17/distance=17/wall_ms=1484/game_tick=41852/mode=AIRBORNE/phase=PATH/body=(1427015.4246149056, 81.0, 1470698.460091962)/onGround=true/path=none/moveWanted=false/endpoint=BlockPos{x=1427013, y=81, z=1470698}/admitted=target=BlockPos{x=1427013, y=81, z=1470698}/end=Node{x=1427013, y=81, z=1470698}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1427013, y=81, z=1470698}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1427021, y=86, z=1470697}/walked=1.5745146756681772/largestStep=0.15250995735894787/minimumY=81.0"
+        },
+        {
+          "name": "changedoriginalticketcannotborrowthefirstnativeseatwrite",
+          "message": "(-8806025, -60, -6574750) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalintermediatelegkeepsitsexistingtransferlifecycle",
+          "message": "(-8805997, -60, -6574698) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalnativearrivalkeepstheengineerforrealbucketdeposit",
+          "message": "(-8806049, -60, -6574656) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "nativedismountownerchangecannotcommitastalearrival",
+          "message": "(-8806010, -60, -6574656) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "message": "(-8805997, -60, -6574600) Restored full stock permits a new real collection"
+        },
+        {
+          "name": "visiblestalledpaidtaxiretainsitsoriginalpassengerfareandbucketthenresumes",
+          "message": "(-8806036, -60, -6574530) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "blockedpaidtaxiapproachretainsoriginalfareandbucketthenresumes",
+          "message": "(-8806075, -60, -6574388) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "paidnativeboardingseparatesonlyitsfirstactualseatwrite",
+          "message": "(-8805964, -60, -6574232) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "couriercallbackcannotfilltheproviderslastcashcapacity",
+          "message": "(-8805984, -60, -6574138) java.lang.reflect.InvocationTargetException"
+        },
+        {
+          "name": "realdemandfundsattendedconstructionandcannotreplayoroverwrite",
+          "message": "(-8806075, -60, -6574124) Delayed component work retains actual native chunks and the original engineer body/chunks=15/io=15/ticking=15/distance=15/wall_ms=1189/game_tick=111848/tick=111848/lastBuild=111827/cursor=1/repair=0/cargo=minecraft:iron_bars:1/return=false/public=969991/escrow=5392/total=1000000/assigned=01ba16b2-c149-39d6-ad94-12eb4836d244/routine=WORKING/location=f/0/0/supermarket/0/destination=/trip=null/nativeBody=false/alive=false/removed=true/body=(1036899.5, 81.0, 1024257.5)/targetLoaded=true/targetState=Block{minecraft:air}/sourceLoaded=true/sourceReady=true/eligible=true/attended=true/clear=true/utilities=[f/0/0/government/0:7:6, f/0/0/shop/0:-1:-1, f/0/0/supermarket/0:1:1, f/0/0/restaurant/0:1:1]"
+        },
+        {
+          "name": "onecancelledshareddismountkeepseveryfareandretriesoriginalbodies",
+          "message": "(-8805984, -60, -6573912) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "firstnativeseatingcannothideanoriginalvehiclerelocation",
+          "message": "(-8806075, -60, -6573756) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "nativetankerusespaidwornhighkatanawithoutrankgrant",
+          "message": "(-8806038, -60, -6571652) The original funded transaction conserves actual native gold: seller=20.0 buyer=3446"
+        },
+        {
+          "name": "restorednativetaxicarriesitsoriginalhunterafteranexpiredpriorgenerationstall",
+          "message": "(-8805960, -60, -6571600) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "repeatedunownedmountscannotconsumenativeseatingauthority",
+          "message": "(-8806062, -60, -6571562) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalpaidtaxiapproachesbeyondbrakingmarginbeforenativearrival",
+          "message": "(-8805853, -60, -6571510) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "wrongbodyvehicleandterminalreceiptcannotmanufacturenativehandoff",
+          "message": "(-8806036, -60, -6571472) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "anunrelatedwritebeforefirstseatingremainsrejected",
+          "message": "(-8806023, -60, -6571444) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "changedpassengermarkercannotborrowthefirstnativeseatwrite",
+          "message": "(-8806012, -60, -6571354) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "cancellednativemountcannotauthorizearelocatedbody",
+          "message": "(-8806023, -60, -6570958) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "repeatedcancelledmountspreservethelateroriginalnativeseat",
+          "message": "(-8806012, -60, -6570798) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "message": "(-8806012, -60, -6570746) io/github/foundationgames/automobility/entity/AutomobileEntity"
+        }
+      ],
+      "required_recovery_cases": [
+        {
+          "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoircraftsitsowndryreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "freshtimbercourtyardpreservesoldnativepolicies",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserveplantsonerealseedandwaitsfornativegrowth",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserverequiresactualtoolcapandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreservemanufacturesoneactualreplacementaxe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicirontransfersunlockonefinitetimbertool",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberironreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finishedgovernmentreservewinsoverretailrecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminaliscraftedfromfinitemixednativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminalcanprocessfiniteupstreamingredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "soleengineeryieldsonlyforcompletefinitefurnaceproduction",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "emergencyintakebuysonlyfinalmissingrecipeingredient",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "ordinaryintakebuysonlymissingfurnacecobblestone",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "originalwaterdemandminesitsmissingironandwaitsfornativecooking",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserveironreceiptsurvivesunrelatednativenotification",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserverecoveryrejectsforeignnativecontainermetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "workshoprepairrejectsforeignnativesupplymetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicseeddeliveryunlocksonenativetimberplanting",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberseedreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "occurrences": 1,
+          "passed": false
+        },
+        {
+          "case": "seeddeliveryallowscompletelocalaxerecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "municipalfreightdonationunloadsonlymatchingarrivedparcel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicfreightfundsonefiniteworkshopreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "cancelledpublicfreightretainsoriginalmaterialandrefund",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpublicreservesuppliesonlyenrollednativeintercitystock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreservecraftsfinitecontributedbenchwithattendedclerk",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalfurnacereciperequiresversionedintactnativestation",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionallecternmanufacturerequirescompletefiniterecipepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalforestryplantsrealseedandreusesnativetoolandattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionaloreandcoalrequirecompletenativetoolbootstrap",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpaperandbooksuseactualfinitelecterningredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightprefersonlydeliverablefinishedstock",
+          "occurrences": 1,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "artifact_id": 16151423705,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47975649199/artifacts/16151423705",
+      "run_id": 47975649199,
+      "source_commit": "7a3e1353a075a1a0b8b84922cda60d78cd2ca686",
+      "original_zip_name": "old-rendered-cities.zip",
+      "original_zip_bytes": 41245,
+      "original_zip_sha256": "66c4502442ed26dc95490d7213065b9e2868a0d07112c0ddc6fc53e78ee7a7ec",
+      "digest_verified_against_github_metadata": true,
+      "original_xml_member": "native-city-tests.xml",
+      "native_xml": {
+        "file": "ci/base-city/native.xml.gz",
+        "bytes": 32104,
+        "sha256": "f20af3eff4ce819ae7d8c9f7fb5603fc7aadb5dc8c860051e4bf7add6a3f7f73",
+        "encoding": "gzip",
+        "original_bytes": 156200,
+        "original_sha256": "bb41499a5b9518532c18dc20613b9f17548da4a08d7b08fed83fade48332f79e"
+      },
+      "case_nodes": 1280,
+      "unique_names": 1271,
+      "duplicate_names": {
+        "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+        "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+      },
+      "failures": [
+        {
+          "name": "smallfirstnativeseatcannotauthorizealaterriderrelocation",
+          "message": "(7165820, -60, -4471387) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "changedoriginalticketcannotborrowthefirstnativeseatwrite",
+          "message": "(7165805, -60, -4471229) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalintermediatelegkeepsitsexistingtransferlifecycle",
+          "message": "(7165833, -60, -4471177) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalnativearrivalkeepstheengineerforrealbucketdeposit",
+          "message": "(7165781, -60, -4471135) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "nativedismountownerchangecannotcommitastalearrival",
+          "message": "(7165820, -60, -4471135) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "message": "(7165833, -60, -4471079) Restored full stock permits a new real collection"
+        },
+        {
+          "name": "visiblestalledpaidtaxiretainsitsoriginalpassengerfareandbucketthenresumes",
+          "message": "(7165781, -60, -4471009) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "blockedpaidtaxiapproachretainsoriginalfareandbucketthenresumes",
+          "message": "(7165918, -60, -4470881) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "paidnativeboardingseparatesonlyitsfirstactualseatwrite",
+          "message": "(7165829, -60, -4470687) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "onecancelledshareddismountkeepseveryfareandretriesoriginalbodies",
+          "message": "(7165833, -60, -4470367) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "firstnativeseatingcannothideanoriginalvehiclerelocation",
+          "message": "(7165846, -60, -4470201) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "restorednativetaxicarriesitsoriginalhunterafteranexpiredpriorgenerationstall",
+          "message": "(7165857, -60, -4468031) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "repeatedunownedmountscannotconsumenativeseatingauthority",
+          "message": "(7165755, -60, -4467993) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "originalpaidtaxiapproachesbeyondbrakingmarginbeforenativearrival",
+          "message": "(7165940, -60, -4467941) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "groundedbededgefollowsanactualnativepathtofullfloor",
+          "message": "(7165966, -60, -4467941) The actual body descends without jumping upward and keeps ordinary movement above the full floor"
+        },
+        {
+          "name": "wrongbodyvehicleandterminalreceiptcannotmanufacturenativehandoff",
+          "message": "(7165781, -60, -4467903) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "anunrelatedwritebeforefirstseatingremainsrejected",
+          "message": "(7165794, -60, -4467875) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+          "message": "(7165792, -60, -4467809) Native fire fixture did not obtain ticking entity sections"
+        },
+        {
+          "name": "changedpassengermarkercannotborrowthefirstnativeseatwrite",
+          "message": "(7165805, -60, -4467809) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "cancellednativemountcannotauthorizearelocatedbody",
+          "message": "(7165794, -60, -4467413) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "repeatedcancelledmountspreservethelateroriginalnativeseat",
+          "message": "(7165781, -60, -4467253) java.lang.NoClassDefFoundError: io/github/foundationgames/automobility/entity/AutomobileEntity"
+        },
+        {
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "message": "(7165805, -60, -4467225) io/github/foundationgames/automobility/entity/AutomobileEntity"
+        }
+      ],
+      "required_recovery_cases": [
+        {
+          "case": "destroyedoriginalterminalcanberebuiltthroughonerestrictednativesale",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "orderedworkshopdamagecanrecoverintakewithoutskippinganyrepair",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "donatednativebarrelrestartsintakewithoutreplayingdestroyedstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "overlappingdamageretainsonependingclaimandallowslaterdamage",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopfurnaceiscraftedfromfinitenativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "benchrepairrequiresexactstockattendanceandfundingacrossoriginalsave",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedbenchcanbehandcraftedatsurvivingnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoircraftsitsowndryreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedworkshopreservoirusesoriginalnativefurnaceformissingiron",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "civicreservebarrelrestoresoriginalworkshopstockwithoutreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finitepublicretailwoodproducesoneemergencyreservebarrel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "freshtimbercourtyardpreservesoldnativepolicies",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserveplantsonerealseedandwaitsfornativegrowth",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreserverequiresactualtoolcapandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "timberreservemanufacturesoneactualreplacementaxe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicirontransfersunlockonefinitetimbertool",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberironreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "finishedgovernmentreservewinsoverretailrecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "unusedcivicreservereturnstooriginaldonorafterexternalrestoration",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedsourcelockerhasnohardwarebootstraporinventoryreplay",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "onlyoriginalpublichardwarecanberecordedbythefreshpolicy",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminaliscraftedfromfinitemixednativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "destroyedterminalcanprocessfiniteupstreamingredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "soleengineeryieldsonlyforcompletefinitefurnaceproduction",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "emergencyintakebuysonlyfinalmissingrecipeingredient",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "ordinaryintakebuysonlymissingfurnacecobblestone",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "repeatedmunicipalfixtureoriginskeepindependentnativestock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "originalwaterdemandminesitsmissingironandwaitsfornativecooking",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserveironreceiptsurvivesunrelatednativenotification",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "reserverecoveryrejectsforeignnativecontainermetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "workshoprepairrejectsforeignnativesupplymetadata",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicseeddeliveryunlocksonenativetimberplanting",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "supersededtimberseedreturnstooriginalpublicstock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+          "occurrences": 1,
+          "passed": false
+        },
+        {
+          "case": "seeddeliveryallowscompletelocalaxerecipe",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "municipalfreightdonationunloadsonlymatchingarrivedparcel",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "publicfreightfundsonefiniteworkshopreplacement",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "cancelledpublicfreightretainsoriginalmaterialandrefund",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpublicreservesuppliesonlyenrollednativeintercitystock",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreservecraftsfinitecontributedbenchwithattendedclerk",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalfurnacereciperequiresversionedintactnativestation",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionallecternmanufacturerequirescompletefiniterecipepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalstonestockpilerequiresfinitesupplyandelapsedattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalforestryplantsrealseedandreusesnativetoolandattendance",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalreplacementpickaxerequirescompletefinitefurnacepath",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalironsmelterreservesactualrawandfuelwithoutinstantingots",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionaloreandcoalrequirecompletenativetoolbootstrap",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalpaperandbooksuseactualfinitelecterningredients",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalcaneusesnativerootsandharvestsonlygrownupperstalks",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightmovesonlyexactrealpublicbookinputs",
+          "occurrences": 1,
+          "passed": true
+        },
+        {
+          "case": "regionalleatherfreightprefersonlydeliverablefinishedstock",
+          "occurrences": 0,
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "classifications": {
+    "city_recovery_preexisting": {
+      "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+      "message": "Restored full stock permits a new real collection",
+      "observed_in_both_runs_and_all_three_profiles": true,
+      "source_diagnosis": "The original component fixture omitted original-employer re-entry after legitimate seed return/staff release. A fresh local negative reproduced the same assertion on0ebeb710; the fixture-only correction passed a separate fresh native run on6de314d0. CI failures remain unchanged historical observations."
+    },
+    "broader_preexisting": [
+      "Nineteen AutomobileEntity class/dependency failures in System and optional-city profiles",
+      "Household physical occupancy window failure in full-modern profile",
+      "Genuine God and NPC receipt-verification workflow steps fail on both; exact build log causes not retrieved"
+    ],
+    "new_observed_broader_causation_unknown": [
+      "Sans-eye cast_only_active render-window verifier failure",
+      "Metro first-leg passenger/native-vehicle position divergence",
+      "Airborne and working lectern descent gameplay-budget failures",
+      "Builder death cargo/escrow assertion",
+      "Courier callback InvocationTargetException",
+      "Removed native builder body construction assertion",
+      "Native weapon transaction gold conservation assertion"
+    ]
+  },
+  "junit": {
+    "latest-system": {
+      "totals": {
+        "tests": 1065,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 253
+      },
+      "archive": {
+        "file": "ci/latest-system/junit-xml.tar.gz",
+        "bytes": 61444,
+        "sha256": "3d11230abcd3cda60a8e8cf847b983b28135f9948dc9e04332ccea61b64f99e9",
+        "encoding": "tar+gzip",
+        "original_bytes": 542720,
+        "original_sha256": "849d6f631c04403da12a060c63464b66a16fd315be031eaa3f9c650e44e6936b"
+      },
+      "original_member_count": 253
+    },
+    "base-system": {
+      "totals": {
+        "tests": 1065,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 253
+      },
+      "archive": {
+        "file": "ci/base-system/junit-xml.tar.gz",
+        "bytes": 61403,
+        "sha256": "866c6c182efc12de77cc28abc3e8959f83a997229a88121881ca7d6b95adcbb5",
+        "encoding": "tar+gzip",
+        "original_bytes": 542720,
+        "original_sha256": "50109ed9b65930455b5b233bb3b589ffad7878b821896be152a3fce1461a46cd"
+      },
+      "original_member_count": 253
+    }
+  },
+  "shared_suite_recovery_contract": {
+    "latest_required": 51,
+    "latest_passing": 50,
+    "latest_failed": 1,
+    "failure": "combinedtimbershortagerequirescompleterealseedandironsupply",
+    "prior_required": 50,
+    "prior_passing": 49,
+    "prior_failed": 1,
+    "separate_world_matrix_completed": false
+  }
+}

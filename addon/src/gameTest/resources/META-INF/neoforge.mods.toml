@@ -30,6 +30,10 @@ config="huntersgates.game_test.workshop_restart.mixins.json"
 requiredMods=["hunter_society", "slrforge"]
 
 [[mixins]]
+config="huntersgates.game_test.growth_cycle.mixins.json"
+requiredMods=["hunter_society"]
+
+[[mixins]]
 config="huntersgates.judgment-tests.mixins.json"
 
 [[mixins]]

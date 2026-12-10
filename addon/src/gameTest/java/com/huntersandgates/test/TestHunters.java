@@ -48,6 +48,12 @@ public final class TestHunters implements AutoCloseable {
     }
 
     private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing) {
+        this(level,helper.absolutePos(new BlockPos(1,1,1)),opposing);
+        helper.assertTrue(NativeHunterAccess.isAvailable(player), "SLR must attach actual native state");
+        helper.assertTrue(!player.isCreative() && !player.isSpectator(), "Fixture must pay native mana");
+    }
+
+    private TestHunters(net.minecraft.server.level.ServerLevel level,BlockPos position,boolean opposing) {
         opposingLogin=opposing;
         var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
@@ -68,10 +74,20 @@ public final class TestHunters implements AutoCloseable {
         player.setGameMode(GameType.SURVIVAL);
         player.getAbilities().instabuild = false;
         player.getAbilities().invulnerable = false;
-        var position = helper.absolutePos(new BlockPos(1, 1, 1));
         player.setPos(position.getX() + 0.5, position.getY(), position.getZ() + 0.5);
-        helper.assertTrue(NativeHunterAccess.isAvailable(player), "SLR must attach actual native state");
-        helper.assertTrue(!player.isCreative() && !player.isSpectator(), "Fixture must pay native mana");
+    }
+
+    /** Normal dedicated-server geometry observer through the same genuine login/transport owner.
+     * No awakening, family, mastery, mana or native progression is assigned. */
+    static TestHunters observerInLevel(net.minecraft.server.level.ServerLevel level,BlockPos position){
+        var fixture=new TestHunters(level,position,false);
+        try{
+            if(!NativeHunterAccess.isAvailable(fixture.player))throw new AssertionError("Native observer state did not attach");
+            fixture.observeNativePresences();
+            fixture.player.setGameMode(GameType.CREATIVE);
+            fixture.player.teleportTo(level,position.getX()+.5,position.getY(),position.getZ()+.5,java.util.Set.of(),0,0);
+            return fixture;
+        }catch(RuntimeException|Error failure){fixture.close();throw failure;}
     }
 
     public static TestHunters unawakened(GameTestHelper helper) {

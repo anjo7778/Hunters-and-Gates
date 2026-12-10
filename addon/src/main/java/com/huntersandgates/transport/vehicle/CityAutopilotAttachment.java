@@ -27,6 +27,7 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     }
     /** The same native driver and collision sweeps at a bounded docking pace. */
     public void approach(Vec3 destination){command(destination,false,.16);}
+    void approachTerminal(Vec3 destination){command(destination,false,.12);}
     private void command(Vec3 destination,boolean stop,double speedLimit){
         if (!Double.isFinite(destination.x + destination.y + destination.z) || destination.distanceToSqr(automobile().position()) > 256*256) return;
         target = destination; this.stop = stop;this.speedLimit=speedLimit; commandUntil = world().getGameTime() + 20;
@@ -91,7 +92,7 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     }
     public String stopReason() { return stopReason; }
     public java.util.UUID blockingVehicle() { return blockingVehicle; }
-    public String commandDescription() { return "target="+target+"/stop="+stop+"/until="+commandUntil; }
+    public String commandDescription() { return "target="+target+"/stop="+stop+"/until="+commandUntil+"/target_speed="+speedLimit; }
     @Override public void tick() { super.tick(); updateTrackedAnimation(target == null || stop ? 2 : 1); }
     @Override public void writeNbt(CompoundTag tag, HolderLookup.Provider provider) {
         tag.putInt("city_driver_schema",1); // Do not persist a stale command; saved trips supply their next local heading.

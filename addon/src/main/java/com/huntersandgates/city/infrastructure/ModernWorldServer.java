@@ -33,7 +33,13 @@ public final class ModernWorldServer {
     private static final Map<ServerLevel,Boolean> CANONICAL_FEATURE_LIGHT=new ConcurrentHashMap<>();
     private static final Map<ServerLevel,String> NOTICES=new ConcurrentHashMap<>();
     private ModernWorldServer(){}
-    public static boolean available(){return LostCitiesIntegration.available()&&version("automobility","0.5.0.b")&&version("mtr","4.1.0-beta.2")&&ModList.get().isLoaded("hunter_society");}
+    private static boolean physicalRuntimeAvailable(){return version("automobility","0.5.0.b")&&version("mtr","4.1.0-beta.2")&&ModList.get().isLoaded("hunter_society");}
+    public static boolean available(){return LostCitiesIntegration.available()&&physicalRuntimeAvailable();}
+    public static boolean available(ServerLevel level){
+        boolean nativeConstruction=WorldCityServer.usesNativeProvider(level)&&com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level)
+                .flatMap(p->p.planning(level)).map(p->p.fullInfrastructure(level)).orElse(false);
+        return physicalRuntimeAvailable()&&(WorldCityServer.usesNativeProvider(level)?nativeConstruction:LostCitiesIntegration.available());
+    }
     private static boolean version(String id,String expected){return ModList.get().getModContainerById(id).map(c->c.getModInfo().getVersion().toString().equals(expected)).orElse(false);}
     public static boolean enabled(ServerLevel level){return Boolean.TRUE.equals(ACTIVE.get(level));}
     public static boolean usesCanonicalFeatures(ServerLevel level){return Boolean.TRUE.equals(CANONICAL_FEATURES.get(level));}
@@ -59,11 +65,19 @@ public final class ModernWorldServer {
         if(saved==null&&SaveCheckpointGuard.hasModernDependents(root.resolve("data")))
             throw new IllegalStateException("Modern activation is missing but dependent physical checkpoints remain. Preserve the world; explicit recovery is required.");
         if(saved!=null&&!saved.healthy())throw new IllegalStateException("Modern-world activation is unreadable. Its data is preserved; generation cannot fall back to a conflicting older policy.");
-        boolean fresh=saved==null&&!exists&&request.orElse(false)&&!((ServerLevelData)level.getLevelData()).isInitialized()
+        var nativePlanning=WorldCityServer.usesNativeProvider(level)
+                ? com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level))
+                : Optional.<com.huntersandgates.worldgen.provider.CityPlanningIntegration>empty();
+        boolean nativeConstruction=nativePlanning.map(p->p.fullInfrastructure(level)).orElse(false);
+        if(nativeConstruction&&request.isPresent()&&!request.orElseThrow())throw new IllegalStateException("Selected full civilization codec conflicts with the infrastructure-off creation setting");
+        boolean fresh=saved==null&&!exists&&request.orElse(nativeConstruction)&&!((ServerLevelData)level.getLevelData()).isInitialized()
                 &&WorldCityServer.terrainDiagnosticsFor(level).isPresent()&&RoadNetworkServer.diagnosticsFor(level).map(d->d.createdDuringLoad()&&d.newCityWorld()).orElse(false);
-        if(saved==null&&!fresh){if(request.isPresent())level.getDataStorage().set(ModernWorldSavedData.NAME,ModernWorldSavedData.disabled());return;}
+        if(saved==null&&!fresh){
+            if(nativeConstruction)throw new IllegalStateException("Existing native civilization cannot acquire a missing construction checkpoint");
+            if(request.isPresent())level.getDataStorage().set(ModernWorldSavedData.NAME,ModernWorldSavedData.disabled());return;
+        }
         if(saved!=null&&!saved.enabled())return;
-        if(!available())throw new IllegalStateException("This full modern world requires its pinned Lost Cities, Automobility, MTR and Hunter Society runtimes. Existing construction is preserved.");
+        if(!available(level))throw new IllegalStateException("This full modern world requires its saved reviewed city provider and pinned physical vehicle/NPC runtimes. Existing construction is preserved.");
         try{
             ModernGenerationQuarantine.initialize(level);
             ACTIVE.put(level,true);
@@ -72,6 +86,7 @@ public final class ModernWorldServer {
             InfrastructureServer.initialize(level,fresh);
             RoadConstructionServer.initialize(level,fresh);
             com.huntersandgates.transport.service.RailInfrastructureServer.initialize(level,fresh);
+            if(nativeConstruction)nativePlanning.orElseThrow().bindInfrastructure(level);
             String cities=WorldCityServer.planFor(level).orElseThrow().fingerprint(),roads=RoadNetworkServer.planFor(level).orElseThrow().fingerprint();
             String facilities=InfrastructureServer.planFor(level).orElseThrow().fingerprint(),construction=RoadConstructionServer.planFor(level).orElseThrow().fingerprint();
             String rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow().fingerprint();

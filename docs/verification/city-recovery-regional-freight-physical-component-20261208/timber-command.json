@@ -1,0 +1,32 @@
+{
+  "cwd": "/workspace/scratch/9ea4160a4156/city-recovery",
+  "environment": {
+    "JAVA_HOME": "/workspace/scratch/cityfood-cycle-20261208/jdk/jdk-21.0.13.1+2",
+    "GRADLE_USER_HOME": "/workspace/scratch/9ea4160a4156/gradle-recovery-acceptance",
+    "JAVA_TOOL_OPTIONS": "-Xmx2048m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem"
+  },
+  "argv": [
+    "./addon/gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "--no-parallel",
+    "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem",
+    "-p",
+    "addon",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PwithoutSociety=false",
+    "-PcityProviderPreview=false",
+    "-PwukongUpstream=/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/.wukong-upstream",
+    "-PgameTestFilter=combinedtimbershortagerequirescompleterealseedandironsupply$",
+    ":verifyGameTestRuntimeIsolation",
+    ":runGameTestServer"
+  ],
+  "applies_to": [
+    "timber-negative",
+    "timber-positive"
+  ],
+  "clock_speed_or_test_budget_changes": false
+}

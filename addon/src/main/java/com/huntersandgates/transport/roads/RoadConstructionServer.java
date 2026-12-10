@@ -17,10 +17,12 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -43,24 +45,26 @@ public final class RoadConstructionServer {
     public record Diagnostics(boolean created, int terrainCoordinates, long baseHeightCalls, long terrainNanos) {
         public Diagnostics(boolean created, int terrainCoordinates, long baseHeightCalls) { this(created, terrainCoordinates, baseHeightCalls, 0); }
     }
-    private record Active(RoadConstructionPlan plan, RoadConstructionSavedData data, Diagnostics diagnostics) {}
+    private record Active(RoadConstructionPlan plan, RoadConstructionSavedData data, Diagnostics diagnostics, RoadSurfacePalette palette) {}
     private static final Map<ServerLevel, Active> ACTIVE = new ConcurrentHashMap<>();
     private RoadConstructionServer() {}
 
     /** Only the full-world coordinator may authorize a missing checkpoint before spawn. */
     public static void initialize(ServerLevel level, boolean freshAuthorized) {
         CountryServer.requireThread(level.getServer()); ACTIVE.remove(level); RoadFurnitureServer.clear(level);
-        if (!Level.OVERWORLD.equals(level.dimension()) || !CityStreetProviders.available())
+        boolean providerConstruction=WorldCityServer.usesNativeProvider(level)&&com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level)
+                .flatMap(p->p.planning(level)).map(p->p.fullInfrastructure(level)).orElse(false);
+        if (!Level.OVERWORLD.equals(level.dimension()) || (WorldCityServer.usesNativeProvider(level)?!providerConstruction:!CityStreetProviders.available()))
             throw new IllegalStateException("Road construction requires the reviewed city runtime in the Overworld");
         var graph = RoadNetworkServer.planFor(level).orElseThrow(); var geometry = WorldCityServer.planFor(level).orElseThrow();
-        var terrain = WorldCityServer.terrainFor(level).orElseThrow(); var infrastructure = InfrastructureServer.planFor(level).orElseThrow();
+        var terrain = WorldCityServer.terrainFor(level).orElseThrow(); var infrastructure = InfrastructureServer.planFor(level).orElseThrow().generationPlan();
         var factory = new SavedData.Factory<RoadConstructionSavedData>(RoadConstructionSavedData::unreadableFile, RoadConstructionSavedData::load, null);
         var saved = level.getDataStorage().get(factory, RoadConstructionSavedData.NAME);
         boolean fileExists = SaveCheckpointGuard.mayHaveCheckpoint(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data"), RoadConstructionSavedData.NAME);
         if (saved == null && fileExists) saved = RoadConstructionSavedData.unreadableFile();
         if (saved == null && !freshAuthorized) throw new IllegalStateException("Existing worlds cannot acquire physical roads by loading a missing file");
         if (saved != null && !saved.healthy()) throw new IllegalStateException("Physical-road checkpoint is unreadable and preserved");
-        var streets = CityStreetProviders.selected(level).localStreets(level.getSeed(), geometry, terrain, graph);
+        var streets = CityStreetReservations.create(level,geometry,terrain,graph);
         var access = RoadAccessPlanner.create(graph, streets, infrastructure, terrain.countries(), terrain);
         RoadConstructionPlan plan; RoadFurniturePlan furniture; Diagnostics diagnostics;
         if (saved == null) {
@@ -74,10 +78,35 @@ public final class RoadConstructionServer {
             furniture = RoadFurniturePlan.restore(saved.furniture().orElseThrow(() -> new IllegalStateException("Frozen road signs and controls are missing")),
                     plan, infrastructure, graph, terrain.countries());
         }
-        ACTIVE.put(level, new Active(plan, saved, diagnostics));
+        var palette=providerConstruction?com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).orElseThrow()
+                .planning(level).orElseThrow().roadSurfacePalette(level):RoadSurfacePalette.legacy();
+        ACTIVE.put(level, new Active(plan, saved, diagnostics, java.util.Objects.requireNonNull(palette)));
         RoadFurnitureServer.initialize(level, plan, furniture);
     }
     public static Optional<RoadConstructionPlan> planFor(ServerLevel level) { return Optional.ofNullable(ACTIVE.get(level)).map(Active::plan); }
+    public record OriginalSurface(String fingerprint,String palette,int country,int city,BlockState state){}
+    /** Read-only original surface authority. A loaded generated chunk and its
+     * saved completion must both prove the frozen plan. This never surveys
+     * replacement terrain, builds a road or extends its original receipt. */
+    public static Optional<OriginalSurface> originalSurface(ServerLevel level,BlockPos position){
+        return originalSurface(level,position,null);
+    }
+    public static Optional<OriginalSurface> originalSurface(ServerLevel level,BlockPos position,String accessOwner){
+        CountryServer.requireThread(level.getServer());var active=ACTIVE.get(level);
+        if(active==null||!level.getWorldBorder().isWithinBounds(position)||level.isOutsideBuildHeight(position))return Optional.empty();
+        int x=position.getX(),z=position.getZ();var column=active.plan.surface(x,z).orElse(null);
+        if(column==null||column.floorY()!=position.getY()||!active.data.completed(x>>4,z>>4))return Optional.empty();
+        var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);
+        if(chunk==null||!chunk.hasData(CHUNK_PROOF)||!active.plan.fingerprint().equals(chunk.getData(CHUNK_PROOF)))return Optional.empty();
+        var site=WorldCityServer.planFor(level).flatMap(p->p.cityAtChunk(x>>4,z>>4)).orElse(null);
+        var furniture=RoadFurnitureServer.planFor(level).orElse(null);
+        if(furniture==null)return Optional.empty();
+        var access=accessOwner==null?null:active.plan.access(accessOwner).filter(a->active.plan.accessSurface(accessOwner,x,z)).orElse(null);
+        if(site==null&&access==null)return Optional.empty();
+        var original=RoadFurnitureGeneration.surface(active.plan,furniture,position,active.palette.surface(column,x,z));
+        return Optional.of(new OriginalSurface(active.plan.fingerprint(),active.palette.policy(),site!=null?site.countryId():access.city().countryId(),
+                site!=null?site.cityId():access.city().cityId(),original));
+    }
     public static Optional<RoadConstructionSavedData> checkpointFor(ServerLevel level) {
         CountryServer.requireThread(level.getServer()); return Optional.ofNullable(ACTIVE.get(level)).map(Active::data);
     }
@@ -96,7 +125,7 @@ public final class RoadConstructionServer {
         if (active == null || !chunk.getPos().equals(region.getCenter()) || !active.plan.reservesChunk(chunk.getPos().x, chunk.getPos().z))
             return new RoadConstruction.Result(0, 0, 0, 0, 0);
         if (chunk.hasData(CHUNK_PROOF)) throw new IllegalStateException("A partially generated road chunk must not be reconstructed from changed terrain");
-        var result = RoadConstruction.build(chunk, active.plan);
+        var result = RoadConstruction.build(chunk, active.plan, active.palette);
         var furniture = RoadFurnitureServer.planFor(region.getLevel()).orElseThrow(() -> new IllegalStateException("Physical road furniture was not initialized"));
         RoadFurnitureGeneration.build(chunk, active.plan, furniture, region.registryAccess());
         if (result.columns() > 0) chunk.setData(CHUNK_PROOF, active.plan.fingerprint());

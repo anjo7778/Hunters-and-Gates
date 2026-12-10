@@ -13,6 +13,7 @@ final class CityWalking {
     static Vec3 waypoint(ServerLevel level,Mob body,TransportState.Trip ticket,Vec3 destination){
         var state=TransportService.state(level.getServer());var route=state==null?null:state.route(ticket.currentRoute());
         if(route==null||route.mode()!=TransportState.Mode.WALK)return destination;
+        if(TransportState.growthWalk(route))return com.huntersandgates.transport.service.GrowthWalking.waypoint(level,body,ticket);
         var path=TransportService.roadPath(level,route);double along,distance;
         Vec3 next=destination;
         if(path!=null){

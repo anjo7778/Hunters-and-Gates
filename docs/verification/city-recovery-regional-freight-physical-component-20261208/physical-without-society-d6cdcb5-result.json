@@ -1,0 +1,40 @@
+{
+  "label": "physical-without-society-d6cdcb5",
+  "cwd": "/workspace/scratch/9ea4160a4156/city-recovery",
+  "argv": [
+    "./addon/gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "--no-parallel",
+    "-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem",
+    "-p",
+    "addon",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PwithoutSociety=true",
+    "-PcityProviderPreview=false",
+    "-PwukongUpstream=/workspace/scratch/cityfood-cycle-20261208/Hunters-and-Gates/.wukong-upstream",
+    "-PgameTestFilter=originalpublicleathertravelsbetweencitiesinthesamenativevan$",
+    ":verifyGameTestRuntimeIsolation"
+  ],
+  "environment": {
+    "JAVA_HOME": "/workspace/scratch/cityfood-cycle-20261208/jdk/jdk-21.0.13.1+2",
+    "GRADLE_USER_HOME": "/workspace/scratch/9ea4160a4156/gradle-recovery-acceptance",
+    "JAVA_TOOL_OPTIONS": "-Xmx2048m -XX:ActiveProcessorCount=2 -XX:+PerfDisableSharedMem"
+  },
+  "profile": "without-society",
+  "native": false,
+  "commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+  "tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8",
+  "worktree_clean": true,
+  "bound_seconds": 300,
+  "started_utc": "2026-12-08T18:05:22.411291+00:00",
+  "timed_out": false,
+  "pid": 18,
+  "exit_code": 0,
+  "elapsed_seconds": 19.01052382999842,
+  "completed_utc": "2026-12-08T18:05:41.421919+00:00",
+  "log_sha256": "f190d82ab6abab152b9c8b51768ac45969590f869e3a0454b7731b83c6b2f7dd"
+}

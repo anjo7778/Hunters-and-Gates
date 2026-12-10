@@ -1,29 +1,30 @@
 package com.huntersandgates.cityprovider.mixin;
 
 import com.huntersandgates.cityprovider.NativeProceduralAdmission;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import me.daddychurchill.CityWorld.CityWorldGenerator;
-import me.daddychurchill.CityWorld.Context.DataContext;
-import me.daddychurchill.CityWorld.Plats.PlatLot;
 import me.daddychurchill.CityWorld.Support.*;
 import me.daddychurchill.CityWorld.compat.BiomeGrid;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
 
-/** Original dispatch covers native subclasses too; every context is restored on success or exception. */
+/** Scope the entire original dispatch, including native post-lot fittings/spawns.
+ * A declined whole building invokes neither its original lot nor its post-pass. */
 @Mixin(value=PlatMap.class,remap=false)
 public abstract class NativeLotDispatchAdmissionMixin {
-    @WrapOperation(method="generateChunk",at=@At(value="INVOKE",target="Lme/daddychurchill/CityWorld/Plats/PlatLot;generateChunk(Lme/daddychurchill/CityWorld/CityWorldGenerator;Lme/daddychurchill/CityWorld/Support/PlatMap;Lme/daddychurchill/CityWorld/Support/InitialBlocks;Lme/daddychurchill/CityWorld/compat/BiomeGrid;Lme/daddychurchill/CityWorld/Context/DataContext;II)V"),require=1)
-    private void hg$nativeBuildingInitial(PlatLot lot,CityWorldGenerator generator,PlatMap map,InitialBlocks chunk,BiomeGrid biomes,DataContext context,int x,int z,Operation<Void> original){
-        try(var ignored=NativeProceduralAdmission.enter(lot,generator,map,chunk.chunkData.getMinBuildHeight(),chunk.chunkData.getMaxBuildHeight())){
-            original.call(lot,generator,map,chunk,biomes,context,x,z);
+    @WrapMethod(method="generateChunk",require=1)
+    private void hg$nativeBuildingInitial(InitialBlocks chunk,BiomeGrid biomes,Operation<Void> original){
+        var map=(PlatMap)(Object)this;var lot=map.getMapLot(chunk.sectionX,chunk.sectionZ);
+        if(lot==null){original.call(chunk,biomes);return;}
+        try(var admission=NativeProceduralAdmission.enter(lot,map.generator,map,chunk.chunkData.getMinBuildHeight(),chunk.chunkData.getMaxBuildHeight())){
+            admission.call(()->original.call(chunk,biomes));
         }
     }
-    @WrapOperation(method="generateBlocks",at=@At(value="INVOKE",target="Lme/daddychurchill/CityWorld/Plats/PlatLot;generateBlocks(Lme/daddychurchill/CityWorld/CityWorldGenerator;Lme/daddychurchill/CityWorld/Support/PlatMap;Lme/daddychurchill/CityWorld/Support/RealBlocks;Lme/daddychurchill/CityWorld/Context/DataContext;II)V"),require=1)
-    private void hg$nativeBuildingDecoration(PlatLot lot,CityWorldGenerator generator,PlatMap map,RealBlocks chunk,DataContext context,int x,int z,Operation<Void> original){
-        try(var ignored=NativeProceduralAdmission.enter(lot,generator,map,chunk.minY,chunk.maxY+1)){
-            original.call(lot,generator,map,chunk,context,x,z);
+    @WrapMethod(method="generateBlocks",require=1)
+    private void hg$nativeBuildingDecoration(RealBlocks chunk,Operation<Void> original){
+        var map=(PlatMap)(Object)this;var lot=map.getMapLot(chunk.sectionX,chunk.sectionZ);
+        if(lot==null){original.call(chunk);return;}
+        try(var admission=NativeProceduralAdmission.enter(lot,map.generator,map,chunk.minY,chunk.maxY+1)){
+            admission.call(()->original.call(chunk));
         }
     }
 }

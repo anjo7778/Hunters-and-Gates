@@ -100,4 +100,26 @@ public final class NativeBuildingAdmissionGameTests {
         com.huntersandgates.cityprovider.NativeProceduralAdmission.validateFinalBlock(box,-64,320,new BlockPos(1,320,1),Blocks.AIR.defaultBlockState());
         h.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void geographicBuildingDeclinedFootprintSkipsOriginalWritesAndPreservesOuterScope(GameTestHelper h){
+        var outer=new BoundingBox(0,-64,0,47,319,47);int[] writes={0};
+        try(var accepted=com.huntersandgates.cityprovider.NativeProceduralAdmission.enterFootprint(mask(100,100),outer,-64,320)){
+            try(var declined=com.huntersandgates.cityprovider.NativeProceduralAdmission.enterFootprint(mask(1,1),outer,-64,320)){
+                declined.call(()->{writes[0]++;throw new AssertionError("A declined native operation must never write");});
+                declined.close(); // Exact declined cleanup is idempotent and leaves the outer scope intact.
+            }
+            boolean escaped=false;
+            try{com.huntersandgates.cityprovider.NativeProceduralAdmission.beforeWrite(new BlockPos(48,70,0),Blocks.STONE.defaultBlockState());}
+            catch(IllegalStateException expected){escaped=true;}
+            h.assertTrue(escaped,"A declined inner building cannot retire its accepted caller's final-write guard");
+            accepted.call(()->writes[0]++);
+        }
+        h.assertTrue(writes[0]==1,"Reservation denial must return normally, invoke no original native writes, and preserve an independent admitted operation");
+        com.huntersandgates.cityprovider.NativeProceduralAdmission.beforeWrite(new BlockPos(48,70,0),Blocks.STONE.defaultBlockState());
+        h.assertTrue(!NativeClipboardAdmission.allowsFootprint(new AdjacentCities(),new BoundingBox(0,70,0,31,90,15),-64,320),
+                "A separate-city refusal follows the same nonwriting native admission result");
+        boolean corrupt=false;try{NativeClipboardAdmission.allowsFootprint(null,outer,-64,320);}catch(NullPointerException expected){corrupt=true;}
+        h.assertTrue(corrupt,"Expected geometry refusal must not swallow unrelated broken native call state");h.succeed();
+    }
+
 }

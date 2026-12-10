@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /** Exact-call native structure preflight. No writer, cache, completion receipt or world owner. */
 public final class NativeClipboardAdmission {
-    public static final String POLICY="complete_post_palette_rotated_shifted_single_city_v3";
+    public static final String POLICY="complete_post_palette_rotated_shifted_single_city_decline_v4";
     private static final ThreadLocal<Scope> CURRENT=new ThreadLocal<>();
     private record Scope(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,int shift){}
     private NativeClipboardAdmission(){}
@@ -31,7 +31,7 @@ public final class NativeClipboardAdmission {
         var size=template.getSize();if(size.getX()<1||size.getY()<1||size.getZ()<1)return original.getAsBoolean();
         int shift=me.daddychurchill.CityWorld.worldgen.ShiftedRegion.shiftOf(world);
         var bounds=translatedBounds(template.getBoundingBox(settings,origin),shift);
-        requireFootprint(mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight());
+        if(!allowsFootprint(mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight()))return false;
         var previous=CURRENT.get();CURRENT.set(new Scope(template,mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight(),shift));
         try{return original.getAsBoolean();}finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
     }
@@ -40,19 +40,27 @@ public final class NativeClipboardAdmission {
         return new BoundingBox(logical.minX(),Math.addExact(logical.minY(),nativeShift),logical.minZ(),
                 logical.maxX(),Math.addExact(logical.maxY(),nativeShift),logical.maxZ());
     }
+    /** A planning refusal is expected input, distinct from corrupt native call state. */
+    private static final class FootprintDeclined extends IllegalStateException {
+        private FootprintDeclined(String message){super(message);}
+    }
+    public static boolean allowsFootprint(ExternalConstructionMask mask,BoundingBox box,int minY,int maxY){
+        try{requireFootprint(mask,box,minY,maxY);return true;}
+        catch(FootprintDeclined declined){return false;}
+    }
     public static void requireFootprint(ExternalConstructionMask mask,BoundingBox box,int minY,int maxY){
         Objects.requireNonNull(mask);Objects.requireNonNull(box);
         // Native placement bounds are Minecraft bounds. Actual geographic admission
         // remains the original mask/country owner, whose projection has its own stricter bound.
         if(box.getXSpan()<1||box.getXSpan()>512||box.getZSpan()<1||box.getZSpan()>512||box.getYSpan()<1||box.getYSpan()>384
                 ||box.minY()<minY||box.maxY()>=maxY||Math.abs((long)box.minX())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE||Math.abs((long)box.maxX())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE
-                ||Math.abs((long)box.minZ())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE||Math.abs((long)box.maxZ())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE)throw new IllegalStateException("Native building exceeds its complete admitted envelope");
+                ||Math.abs((long)box.minZ())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE||Math.abs((long)box.maxZ())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE)throw new FootprintDeclined("Native building exceeds its complete admitted envelope");
         int sameSite=-1;
         for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++){
-            if(mask.blocksBuildings(x,z))throw new IllegalStateException("Complete native building footprint overlaps a road, rail, facility or unadmitted city chunk");
+            if(mask.blocksBuildings(x,z))throw new FootprintDeclined("Complete native building footprint overlaps a road, rail, facility or unadmitted city chunk");
             if(mask instanceof GeographicConstructionPolicy geographic&&geographic.geographic()){
                 int site=geographic.siteKey(x,z);
-                if(site<0||(sameSite>=0&&sameSite!=site))throw new IllegalStateException("Complete native building footprint must stay within its one original admitted city/country");
+                if(site<0||(sameSite>=0&&sameSite!=site))throw new FootprintDeclined("Complete native building footprint must stay within its one original admitted city/country");
                 sameSite=site;
             }
         }

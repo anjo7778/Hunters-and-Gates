@@ -50,7 +50,7 @@ All native results are pending until their actual runs and independent readers p
 ## Publication boundary
 
 Open a draft PR targeting `feature/modern-city-overhaul`. Do not merge main, publish
-a release or activate a managed player instance. Keep Dev003–Dev006 and all user
+a release or activate a managed player instance. Keep Dev003â€“Dev006 and all user
 saves intact. Prior source-specific results remain historical component evidence,
 not acceptance for this replacement. Full construction, same-world reopening,
 infrastructure compatibility and cold/warm startup checks must all pass before this
@@ -77,7 +77,7 @@ remain UNSURVEYED until the existing physical owners admit them.
 This component is opt-in through `-PcityGeographicCandidate=true` with the existing
 full construction profile. Unselected worlds retain their original rectangular
 geography and native context selection. Native floor/surface survey pairs use one
-original Tellus column, matching CityWorld’s original terrain bridge even while
+original Tellus column, matching CityWorldâ€™s original terrain bridge even while
 native early height queries would return a spawn placeholder. Per-platmap native low/mid/high-rise contexts respond to admitted radius
 and preserve their original park, lot and spacing behavior; the existing native
 mask controls admission, so opening a stock/legacy CityWorld is not sufficient to
@@ -119,7 +119,7 @@ policy guard. Source f5ab1d06 preserves that guard and legacy policy strings whi
 binding the full geographic policy through SHA-256. Its actual paired terrain
 column and policy regressions passed in both original projection modes (four native
 executions). The next fresh world completed real geographic sampling but failed
-at construction’s obsolete single-connected-network assumption. Both failed worlds,
+at constructionâ€™s obsolete single-connected-network assumption. Both failed worlds,
 logs, original saved owners and crash reports are retained. The corrected geographic
 construction allows separate components only when each contains an original road
 anchor for an admitted city, and retains orphan rejection and legacy connectivity.
@@ -131,7 +131,7 @@ identity. It rejects frozen water and solid waterlogged obstructions. The existi
 infrastructure owner persists strict schema-three proofs and rechecks them on
 reopen; legacy schemas and their fingerprint text remain unchanged. Coastal geometry
 rejects land hidden between sample corners and requires attachment to the source
-city’s exact polygon component. Geographic harbor grade preferences now use only
+cityâ€™s exact polygon component. Geographic harbor grade preferences now use only
 the same country and landmass. The broader normal JVM cohort and all four optional
 source compiles pass; actual native state/codec cases and a new full geographic world
 remain pending. These changes do not certify operational water routes or generated
@@ -280,3 +280,19 @@ parent directories once, retaining complete before/after source and destination
 byte hashes. Twelve copy/startup safety controls pass. This is not a native startup
 speedup claim. The normal JVM cohort and all four optional source compiles plus
 module isolation pass; actual native and full-world gates are still pending.
+
+
+## Reserved procedural footprint refusal
+
+The source-0b11 full diagnostic reached native startup in about twelve minutes,
+then failed while generating a connected native lot that intersects another
+owner's reservation. The complete-footprint preflight correctly refused the lot,
+but its expected refusal escaped as a chunk-generation exception. Exact failed
+world, native result, logs and thread observations are retained separately.
+
+Expected envelope/reservation/site refusals now produce a nonwriting admission
+result: both original procedural stages skip the complete refused operation, and
+clipboard placement returns false. Corrupt call identities and escaped final
+writes still fail explicitly. No reservation is relaxed, no replacement building
+is written, and nested accepted call scopes keep their own guards. The new native
+regression and fresh full-world retry remain pending; no pass is claimed.

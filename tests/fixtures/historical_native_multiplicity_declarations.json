@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "fixture_only": true,
+  "runtime_acceptance": false,
+  "historical_source_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+  "source_bytes_recovered_from_local_commit": "d04828d10aab5e4a276b5a76741b9e79bb94a7a2",
+  "all_source_bytes_match_both_original_profile_manifests": true,
+  "historical_native_source_manifest_sha256": "4f209a74bf2474f5434353a9d8c5cfb4e7ccb0912b40a923f42249dc8d101053",
+  "files": {
+    "addon/src/gameTest/java/com/huntersandgates/families/nature/gametest/NatureMasteryGameTests.java": {
+      "historical_full_source_sha256": "8a7d940ffb4e42b58006d03d04904154d9ac6cc8f5e61b355caa6cd77cbf0162",
+      "declaration_sha256": "bcfe5461bfbd1f26c423e8eba3ed1fc87560fa7cf25ee46b0b588ddda0faa067",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.nature.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class NatureMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_nature_journey\") public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/WaterMasteryGameTests.java": {
+      "historical_full_source_sha256": "7f2f5b18c9f42975647e6121a8011a9616aa38ebc09c508601c203aba3f1daf7",
+      "declaration_sha256": "0dc1800b455bd873acd6d68e9d31f73bac9cafc2c0df1cfdac7cf7adddd699c4",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.water.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class WaterMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_water_journey\") public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/weather/gametest/WeatherMasteryGameTests.java": {
+      "historical_full_source_sha256": "6d6a794d2d022345b37cefdc76708a031599914424c50ae7f5aaf06dc3665d47",
+      "declaration_sha256": "153e2afe2faba1d9591a7ed9f162949131fe68da0b6c8a38fe528d63c1345304",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.weather.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class WeatherMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_weather_journey\") public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/lightning/gametest/LightningMasteryGameTests.java": {
+      "historical_full_source_sha256": "9355d4f6de62a1be8f6335ee24a51a85afc1a029ab85ca13076050f65862da58",
+      "declaration_sha256": "0b07fa8174562cca1a22fae911fda8084ed804ba597c9b63df8012fa0c49fb26",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.lightning.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class LightningMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_lightning_journey\") public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/plasma/gametest/PlasmaMasteryGameTests.java": {
+      "historical_full_source_sha256": "9bdbd43aedef47f698c3c7f66487a432de8c853d451bf4d9787764d3487f0582",
+      "declaration_sha256": "671c99d0ae660ae6d948a079dd527d0d0dd33ce95ec01ccf2c14498bb6fc46fc",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.plasma.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class PlasmaMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_plasma_journey\") public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/wind/gametest/WindMasteryGameTests.java": {
+      "historical_full_source_sha256": "35bc28ed400b25357366f4d80c7d7ee5d2bb449fed133e07400fc15f0fca3870",
+      "declaration_sha256": "368f5caeeaa04a687e7ba4f295251657344baef980abf08d6765a65a27a8ae35",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.wind.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class WindMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_wind_journey\") public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/light/gametest/LightMasteryGameTests.java": {
+      "historical_full_source_sha256": "fc866f0f099a3ff7406f1489f4062d20fb4e86ef7f20062dd9fdff60d49dde50",
+      "declaration_sha256": "eaec6a05b966e0054749133a9cdd60df41e2f7a0dc76a5d04f28a8caa999b1e0",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.light.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class LightMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_light_journey\") public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/darkness/gametest/DarknessMasteryGameTests.java": {
+      "historical_full_source_sha256": "8fda7ccc7366b3a4c98ceae1071397ca13a71f05e565d90def691d76c95a9417",
+      "declaration_sha256": "4718c26de96d1f3c0621759e4a88bf36730a5e4f1e94e720486828f74c885a71",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.darkness.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class DarknessMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_darkness_journey\") public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/lava/gametest/LavaMasteryGameTests.java": {
+      "historical_full_source_sha256": "06394c0c82559b5e524923695b7617fe794e9be16d2dc615d83ec6ad1496fa8b",
+      "declaration_sha256": "0d5f499761486b5e753b6f30fcc337646fe7a28ea590e14f5ce1fe1fa5f337a0",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.lava.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class LavaMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=600) public static void nativeMoltenSpearHitsEarnControlWhileMissesAndTemporaryVictimsDoNot(GameTestHelper unused) {}\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_lava_journey\") public static void allSixStagesAreEarnedByNativeOutcomesAcrossRealEncounterWindows(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/fire/gametest/FireMasteryGameTests.java": {
+      "historical_full_source_sha256": "8c338d16a27d5570f9ebdfbdbd224479727000abd5f2b404cdaa374796f474ab",
+      "declaration_sha256": "f035f3f21e7c235b08db0cd0dc85bbed7a0ef02c61b7fb1eec8dc495c3b1a1e9",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.fire.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class FireMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=600) public static void nativeCinderHitsEarnControlWhileMissesAndTemporaryVictimsDoNot(GameTestHelper unused) {}\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_fire_journey\") public static void allSixStagesAreEarnedByNativeOutcomesAcrossRealEncounterWindows(GameTestHelper unused) {}\n}\n"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/families/ice/gametest/IceMasteryGameTests.java": {
+      "historical_full_source_sha256": "9f0fe19c9135a8494d82ea3d8857da65540cf5ac456a2187be047f3a2804e272",
+      "declaration_sha256": "7916a402a3e5f4fbb15c1bd77d6314cdeab846666894cbc5a8f52f0af4b39435",
+      "declaration_only_source": "// Declaration-only historical parser fixture; never compiled or executed.\npackage com.huntersandgates.families.ice.gametest;\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class IceMasteryGameTests {\n    @GameTest(template=\"empty\",timeoutTicks=600) public static void nativeFrostLanceHitsEarnControlWhileMissesAndTemporaryVictimsDoNot(GameTestHelper unused) {}\n    @GameTest(template=\"empty\",timeoutTicks=18000,batch=\"elemental_ice_journey\") public static void allSixStagesAreEarnedByNativeOutcomesAcrossRealEncounterWindows(GameTestHelper unused) {}\n}\n"
+    }
+  }
+}

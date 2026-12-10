@@ -65,7 +65,7 @@ public final class MonarchLineageFixture {
                 || PowerProgression.effective(actor, family).ordinal() < PowerMastery.MASTER.ordinal())
             throw new AssertionError("Lineage setup requires the existing earned/effective Master fixture");
         scope.original = portfolio;
-        if (actor instanceof ServerPlayer player) scope.playerOriginal = player.getData(PowerProfiles.PROGRESSION).copy();
+        if (actor instanceof ServerPlayer player) scope.playerOriginal = player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy();
         var completed = new HashSet<>(original.completed());
         completed.addAll(scope.certificates);
         var supplied = new FamilyProgress(original.earned(), completed, original.evidence(), original.legacyAbilities(), original.lastOutcomeTick());
@@ -124,7 +124,7 @@ public final class MonarchLineageFixture {
             if (closed) return;
             closed = true;
             if (original == null) return;
-            if (actor instanceof ServerPlayer player) player.setData(PowerProfiles.PROGRESSION, playerOriginal.copy());
+            if (actor instanceof ServerPlayer player) player.setData(PowerProfiles.CLASS_ADVANCEMENTS, playerOriginal.copy());
             else if (actor instanceof HunterEntity hunter) {
                 try {
                     Class.forName("com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture")

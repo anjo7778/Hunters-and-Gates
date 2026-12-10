@@ -44,8 +44,13 @@ final class ManagedFamilyFixture implements AutoCloseable {
         PowerCombat.clear(hunter);
         var old=NativePowerStorage.state(hunter).orElseThrow();
         var portfolio=old.portfolio();
-        var progress=portfolio.families().get(old.familyId());
-        portfolio=portfolio.progress(old.familyId(),progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+        if(!portfolio.families().isEmpty()){
+            var progress=portfolio.families().get(old.familyId());
+            if(progress==null)throw new AssertionError("Existing archived native portfolio lost its own primary key");
+            portfolio=portfolio.progress(old.familyId(),progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+        }
+        // An ordinary class intentionally has no portfolio. Reset only declared
+        // fixture cooldowns/resources; do not manufacture another power owner.
         NativePowerStorage.setState(hunter,new NativePowerState(old.hunterId(),old.familyId(),0,Map.of(),PowerMastery.TRANSCENDENT,portfolio));
         // Use the exact pinned native names through reflection, not guessed resource tags.
         nativeTag("TAG_FATIGUE",0);nativeTag("TAG_GLOBAL_READY",0L);

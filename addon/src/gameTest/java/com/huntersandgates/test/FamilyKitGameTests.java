@@ -146,7 +146,7 @@ public final class FamilyKitGameTests {
             }else{target=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(3,2,5));((Mob)target).setNoAi(true);target.setNoGravity(true);}
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);target.setHealth(500);target.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
             if(actor instanceof HunterEntity hunter)hunter.setTarget(target);
-            if(opposing)h.runAfterDelay(65,()->{if(!closed){h.assertTrue(NativeHunterAccess.isValidTarget(actor,target),family+" logged-in opponents must pass native PvP validation after real spawn grace");run(0);}});
+            if(opposing)later(65,()->{if(!closed){h.assertTrue(NativeHunterAccess.isValidTarget(actor,target),family+" logged-in opponents must pass native PvP validation after real spawn grace");run(0);}});
             else{h.assertTrue(NativeHunterAccess.isValidTarget(actor,target),family+" fixture must respect native target validation");run(0);}
         }
         void place(LivingEntity entity,double x,double z){var origin=h.absolutePos(BlockPos.ZERO);entity.setPos(origin.getX()+x,origin.getY()+2,origin.getZ()+z);entity.setYRot(0);entity.setXRot(0);}
@@ -204,7 +204,7 @@ public final class FamilyKitGameTests {
                     var preparation=PowerCatalog.get().abilities().get(warmTransfer?"fire_crown_of_embers":"arsenal_citadel");
                     if(npc)h.assertTrue(PowerEngine.castNpc((HunterEntity)actor,preparation),"A real paid native cast prepares an owned warm zone");
                     else{fixture.state().MP=HunterMana.maximum(actor);HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(preparation.id()).name());}
-                    preparedField=index;h.runAfterDelay(110,()->run(index));return;
+                    preparedField=index;later(110,()->run(index));return;
                 }
                 if(npc&&usesMovementLane(ability)){
                     int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
@@ -230,7 +230,7 @@ public final class FamilyKitGameTests {
                     place(target,3.5+distance,1.5);
                     h.assertTrue(Math.abs(actor.distanceTo(target)-distance)<.01,
                             "The native movement fixture preserves its authored approach distance");
-                    if(preparedTeleport!=index){preparedTeleport=index;h.runAfterDelay(2,()->run(index));return;}
+                    if(preparedTeleport!=index){preparedTeleport=index;later(2,()->run(index));return;}
                 }
                 if(ability.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))actor.addEffect(new MobEffectInstance(MobEffects.POISON,200),actor);
                 if(!npc){
@@ -285,7 +285,7 @@ public final class FamilyKitGameTests {
                             candidate->!npc||managed.prepareForAbility(candidate,target),
                             ()->castPrepared(index,ability,true),this::close);
                 }
-            }catch(Throwable error){close();throw error;}
+            }catch(Throwable error){failCase(error);}
         }
         com.huntersandgates.test.extensions.FamilyGameTestProbe.Context context(PowerCatalog.Ability ability){
             return new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc);
@@ -413,7 +413,7 @@ public final class FamilyKitGameTests {
                     h.assertTrue(++movementRetries<=(preservePrerequisites?20:10),"Native cast window must become available: "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
                     // Setup already ran. Retry the native window without resetting
                     // geometry/resources or repeating a family preparation hook.
-                    h.runAfterDelay(6,()->castPrepared(index,ability,preservePrerequisites));return;
+                    later(6,()->castPrepared(index,ability,preservePrerequisites));return;
                 }
                 movementRetries=0;
                 com.huntersandgates.test.extensions.FamilyGameTestProbes.beforeCast(context(ability));
@@ -460,7 +460,7 @@ public final class FamilyKitGameTests {
                 }
                 if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD&&s.text("bone_pattern","").equals("blue"))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+2).max().orElse(1);
-                    h.runAfterDelay(activation,()->{
+                    later(activation,()->{
                         if(target instanceof Mob mob)mob.getMoveControl().setWantedPosition(target.getX()+.65,target.getY(),target.getZ(),1);
                         target.move(MoverType.SELF,new Vec3(.65,0,0));
                     });
@@ -469,7 +469,7 @@ public final class FamilyKitGameTests {
                         ||s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("firebreak")
                         ||s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&java.util.Set.of("guard","parry","escort","citadel","dominion").contains(s.text("mode","")))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+1).max().orElse(1);
-                    h.runAfterDelay(activation,()->{
+                    later(activation,()->{
                         if(npc)actor.getPersistentData().putInt("slr_hunter_defense_cd",72000);
                         var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(target);arrow.setNoGravity(true);
                         Vec3 direction=target.getEyePosition().subtract(actor.getEyePosition()).normalize();arrow.setPos(actor.getEyePosition().add(direction.scale(3)));arrow.setDeltaMovement(direction.scale(-1));
@@ -482,8 +482,8 @@ public final class FamilyKitGameTests {
                 // this callback is being visited. Validate its original outcome
                 // once before advancing; a replay must not inspect reset state.
                 boolean[] verified={false};
-                h.runAfterDelay(observation,()->{if(closed||verified[0])return;try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);recordClassAdmission(ability);verified[0]=true;(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());cleanupAbility();run(index+1);}catch(Throwable error){close();throw error;}});
-            }catch(Throwable error){close();throw error;}
+                later(observation,()->{if(closed||verified[0])return;try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);recordClassAdmission(ability);verified[0]=true;(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());cleanupAbility();run(index+1);}catch(Throwable error){failCase(error);}});
+            }catch(Throwable error){failCase(error);}
         }
         void observePlague(String phase){
             org.slf4j.LoggerFactory.getLogger(FamilyKitGameTests.class).info("HG_PLAGUE_STATE phase={} tick={} npc={} hp={} before={} hurt={} fire={} poison={} affectable={} distance={} active={} domains={} actualIncoming={} actor={} target={}",
@@ -572,6 +572,18 @@ public final class FamilyKitGameTests {
             var materials=materialFixture;materialFixture=null;
             var routes=routeFixture;routeFixture=null;
             PvpBatchFixture.cleanupAll(()->{if(reconstruction!=null)reconstruction.close();},cleanup,()->{if(routes!=null)routes.close();},()->{if(materials!=null)materials.close();},()->{if(lineage!=null)lineage.close();},()->{if(qualification!=null)qualification.close();});
+        }
+        /** Preserve the original failure and every cleanup failure in this
+         * case's native result; an AssertionError must not kill the full server. */
+        void failCase(Throwable failure){
+            try{close();}catch(Throwable cleanup){if(cleanup!=failure)failure.addSuppressed(cleanup);}
+            h.testInfo.fail(failure);
+        }
+        void later(int ticks,Runnable action){
+            h.runAfterDelay(ticks,()->{
+                if(closed||h.testInfo.isDone())return;
+                try{action.run();}catch(Throwable failure){failCase(failure);}
+            });
         }
         void close(){
             if(closed)return;closed=true;

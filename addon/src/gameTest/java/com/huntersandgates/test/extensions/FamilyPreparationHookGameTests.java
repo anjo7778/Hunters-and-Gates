@@ -167,8 +167,12 @@ public final class FamilyPreparationHookGameTests {
         boolean[] closed={false};return ()->{if(!closed[0]){closed[0]=true;PowerCombat.clear(fixture.player);target.discard();fixture.close();}};
     }
     private static FamilyTestFixture prepare(GameTestHelper h){
-        var fixture=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT);var actor=fixture.player;
-        PowerProfiles.assignForTest(actor,PowerFamily.SPIRIT_ARSENAL);
+        var fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);var actor=fixture.player;
+        fixture.qualifyNativeJob(h,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
+        h.assertTrue(!actor.hasData(PowerProfiles.FAMILY)
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(actor).filter(job->job.id().equals("creation")).isPresent(),
+                "Preparation hook fixture owns its guarded native Creation job and claim");
+        // This explicitly seeded research tests original paid mechanics only.
         var portfolio=PowerProgression.get(actor).orElseThrow();var old=portfolio.families().get("spirit_arsenal");
         h.assertTrue(PowerProgression.updatePlayer(actor,portfolio.revision(),portfolio.progress("spirit_arsenal",old.preserveLegacy(PowerMastery.TRANSCENDENT,old.legacyAbilities()))),"Independent fixture admits existing Arsenal skills");
         PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);

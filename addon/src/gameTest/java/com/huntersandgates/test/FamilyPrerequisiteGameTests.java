@@ -63,8 +63,13 @@ public final class FamilyPrerequisiteGameTests {
         }h.succeed();
     }
     private static TestHunters prepare(GameTestHelper h){
-        var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var actor=fixture.player;
-        PowerProfiles.assignForTest(actor,PowerFamily.SPIRIT_ARSENAL);
+        var fixture=FormationGameTests.prepare(h,PowerMastery.BEGINNER);var actor=fixture.player;
+        fixture.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
+        h.assertTrue(!actor.hasData(PowerProfiles.FAMILY)
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(actor).filter(job->job.id().equals("creation")).isPresent(),
+                "Arsenal prerequisites require the actual earned Creation job and native claim");
+        // Explicit synthetic research for this mechanics fixture follows native
+        // job qualification. It is never a job grant or progression playthrough.
         var portfolio=PowerProgression.get(actor).orElseThrow();var progress=portfolio.families().get("spirit_arsenal");
         PowerProgression.updatePlayer(actor,portfolio.revision(),portfolio.progress("spirit_arsenal",progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities())));
         PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);

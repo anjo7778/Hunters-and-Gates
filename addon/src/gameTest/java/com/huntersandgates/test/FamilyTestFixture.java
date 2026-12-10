@@ -25,6 +25,8 @@ public final class FamilyTestFixture implements AutoCloseable {
     public static FamilyTestFixture formationArena(GameTestHelper helper,PowerMastery mastery){return new FamilyTestFixture(FormationGameTests.prepare(helper,mastery));}
     public static LivingEntity enemy(GameTestHelper helper){return FormationGameTests.enemy(helper);}
     public SololevelingModVariables.PlayerVariables state(){return fixture.state();}
+    /** Actual guarded selector/claim with test-only quest history; scope restores on close or failure. */
+    public void qualifyNativeJob(GameTestHelper helper,String signature){fixture.qualifyJob(helper,signature);}
     public void observeNativePresences(){fixture.observeNativePresences();}
     public void acknowledgeNativeTeleports(){fixture.acknowledgeNativeTeleports();}
     @Override public void close(){fixture.close();}

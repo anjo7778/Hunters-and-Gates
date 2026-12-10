@@ -7,6 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'freshnativeclassstoragenevercreatesindependentprogressionorclaims',
     'nativenpcsteplookupusesthewholeclassandrejectsretiredorcopiedsteps',
     'survivalcosmeticsareownedanddonotchangenativeprogress',
     'appearancepersistsandunknownversionsarepreserved',
@@ -64,6 +65,14 @@ EXPECTED = {
     'subscriptionsarefiniteandanexpiredobservercannotwitness',
     'truenoeffectreturnisnotapaiduseandcannotleavependingstate',
     'zeromanaandunlearnedrefusalscannotpublish',
+    'dependentactionwithoutanownedprerequisitedoesnotpay',
+    'failedcontrolledcastsetupcleanspaidstatewithoutrefundoraction',
+    'failedsetupcleansupbeforeanynativepayment',
+    'noprerequisitesetupalsorunsonceacrossfinalreadinessretries',
+    'plansarecanonicalsamefamilynonrecursiveandbounded',
+    'realpaidpreparationsurvivesuntildependentnativerecall',
+    'reviewedmovementmetadataisscopedwithoutgrantingruntimenpcintent',
+    'setuprunsoncebeforepaidprerequisiteandsurvivesreadinessretries',
 }
 
 def verify(report):

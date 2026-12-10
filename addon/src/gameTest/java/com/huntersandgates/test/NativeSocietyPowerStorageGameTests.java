@@ -29,6 +29,30 @@ import static com.huntersandgates.society.NpcGrowthProfile.HumanRank.A;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyPowerStorageGameTests {
+    @GameTest(template="empty",batch="class_storage_fresh_native",timeoutTicks=40)
+    public static void freshNativeClassStorageNeverCreatesIndependentProgressionOrClaims(GameTestHelper helper){
+        try(var fixture=fixture(helper)){
+            fixture.profile().level=85;
+            var holder=com.huntersandgates.policy.PowerHolder.nativeHunter(fixture.profile().hunterId);
+            var before=com.huntersandgates.policy.PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),holder);
+            var hunter=hunter(helper,fixture.profile());
+            NativePowerStorage.ensure(hunter);
+            var initial=carrier(fixture.profile()).hg$getPowers();
+            helper.assertTrue(initial!=null&&initial.familyId().equals("reinforcement")
+                            &&initial.earnedMastery()==PowerMastery.MASTER&&initial.portfolio().families().isEmpty(),
+                    "Fresh class storage mirrors native progress without an independent family portfolio");
+            NativeSocietyPowerBridge.portfolio(hunter);NativePowerStorage.ensure(hunter);
+            NativePowerStorage.observeExistingHoldings(helper.getLevel().getServer());
+            helper.assertTrue(initial.equals(carrier(fixture.profile()).hg$getPowers())
+                            &&before.equals(com.huntersandgates.policy.PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),holder)),
+                    "Repeated reads, ensure and bootstrap do not start family mastery or claims");
+            var restored=SocietyHunterProfile.load(fixture.profile().save());
+            helper.assertTrue(initial.equals(carrier(restored).hg$getPowers())&&restored.hunterClass.equals("Fighter")
+                            &&restored.level==85,"Actual native serializer preserves the class cache and native progress exactly");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void pendingMetadataWaitsForANativeClassRatherThanAnIndependentNpcDraw(GameTestHelper helper) {
         try (var policy = PowerAcquisitionGameTests.policyScope(helper); var fixture = fixture(helper)) {
@@ -72,6 +96,7 @@ public final class NativeSocietyPowerStorageGameTests {
             helper.assertTrue(bound.familyId().equals("reinforcement")
                             && bound.readyAt().get("gaster_blaster") == deadline
                             && bound.earnedMastery() == PowerMastery.fromNativeLevel(reloaded.level)
+                            && bound.portfolio().families().isEmpty()
                             && carrier(reloaded).hg$getPendingPowers() == null
                             && carrier(reloaded).hg$getGrowth().growth().potentialCeiling() == A
                             &&claims.equals(com.huntersandgates.policy.PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),

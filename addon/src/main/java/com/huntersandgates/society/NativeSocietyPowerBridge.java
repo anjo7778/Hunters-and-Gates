@@ -107,6 +107,10 @@ public final class NativeSocietyPowerBridge {
 
     public static Optional<com.huntersandgates.progression.PowerPortfolio> portfolio(HunterEntity hunter){
         var state=NativePowerStorage.state(hunter).orElse(null);if(state==null)return Optional.empty();
+        var advanced=com.huntersandgates.classes.HunterAdvancements.definition(hunter);
+        // Ordinary class queries preserve archived state and never manufacture
+        // a family portfolio or starter mastery from a compatibility cache key.
+        if(advanced.isEmpty())return Optional.of(state.portfolio());
         if(state.portfolio().families().isEmpty()){
             var value=com.huntersandgates.progression.PowerPortfolio.EMPTY.acquire(state.familyId());
             value=value.progress(state.familyId(),com.huntersandgates.progression.FamilyProgress.BEGINNER.preserveLegacy(
@@ -114,7 +118,6 @@ public final class NativeSocietyPowerBridge {
             NativePowerStorage.setState(hunter,state.withPortfolio(value));state=NativePowerStorage.state(hunter).orElseThrow();
         }
         var previous=state.portfolio();
-        var advanced=com.huntersandgates.classes.HunterAdvancements.definition(hunter);
         if(advanced.isPresent()){
             var next=com.huntersandgates.classes.HunterAdvancements.certify(previous,advanced.get());
             if(next!=previous){NativePowerStorage.setState(hunter,state.withPortfolio(next));return Optional.of(next);}

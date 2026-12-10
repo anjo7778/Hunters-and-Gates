@@ -129,7 +129,7 @@ public final class NativePowerStorage {
         var acquired = com.huntersandgates.classes.HunterRole.fromSocietyClass(profile.hunterClass)
                 .flatMap(com.huntersandgates.classes.HunterClassAccess::primaryFamily);
         if (acquired.isEmpty()) return;
-        owner.hg$setPowers(NativePowerState.fresh(profile.hunterId,acquired.get()));
+        owner.hg$setPowers(new NativePowerState(profile.hunterId,acquired.get(),0,java.util.Map.of()));
         NativeSocietyPowerBridge.observeMastery(profile);
         dirty(hunter);
     }

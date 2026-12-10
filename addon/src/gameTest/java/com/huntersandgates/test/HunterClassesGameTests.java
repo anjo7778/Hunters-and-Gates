@@ -27,6 +27,32 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class HunterClassesGameTests {
+    @GameTest(template="empty",batch="hunter_classes",timeoutTicks=100)
+    public static void nativeNpcStepLookupUsesTheWholeClassAndRejectsRetiredOrCopiedSteps(GameTestHelper helper){
+        try(var fixture=NativeSocietyCombatGameTests.fixture(helper,com.huntersandgates.power.PowerFamily.fromId("fire").orElseThrow())){
+            var hunter=fixture.hunter();
+            var before=com.huntersandgates.society.NativePowerStorage.state(hunter).orElseThrow();
+            for(String id:java.util.List.of("fire_1","ice_1","ice_2","wind_1","earth_1")){
+                var step=PowerCatalog.get().abilities().get(id).steps().getFirst();
+                helper.assertTrue(id.equals(PowerCombat.abilityForStep(hunter,step)),
+                        "Exact canonical Mage steps resolve independently of its first cooldown compatibility key: "+id);
+                var copy=new PowerCatalog.Step(step.type(),java.util.Map.copyOf(step.parameters()));
+                helper.assertTrue(copy.equals(step)&&copy!=step&&PowerCombat.abilityForStep(hunter,copy)==null,
+                        "Equal reconstructed step values cannot impersonate an exact registered operation");
+            }
+            helper.assertTrue(PowerCombat.abilityForStep(hunter,PowerCatalog.get().abilities().get("bone_barrage").steps().getFirst())==null
+                            &&PowerCombat.abilityForStep(hunter,PowerCatalog.get().abilities().get("healing_1").steps().getFirst())==null,
+                    "Retired and other-class steps cannot resolve through a Mage's operation helper");
+            helper.assertTrue(before.equals(com.huntersandgates.society.NativePowerStorage.state(hunter).orElseThrow())
+                            &&fixture.profile().combatFatigue==0&&fixture.profile().combatSkillsUsed==0,
+                    "Operation lookup spends no resources and creates no cast history or independent family");
+            fixture.profile().hunterClass="Fighter";
+            helper.assertTrue(PowerCombat.abilityForStep(hunter,PowerCatalog.get().abilities().get("ice_1").steps().getFirst())==null,
+                    "The current native class owner immediately revokes a former Mage step");
+        }
+        helper.succeed();
+    }
+
     /** Controlled eligibility setup; the real guarded native selection still owns assignment and claim. */
     @GameTest(template="empty",batch="hunter_classes_rare",timeoutTicks=100)
     public static void rareClassAdvancementRequiresEarnedNativeJobAndKeepsLegacyData(GameTestHelper helper){

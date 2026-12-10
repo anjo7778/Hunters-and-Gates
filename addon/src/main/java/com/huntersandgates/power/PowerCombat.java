@@ -193,10 +193,8 @@ public final class PowerCombat {
         String current=com.huntersandgates.platform.PowerEngine.currentAbility(actor);
         if(current!=null&&com.huntersandgates.platform.PowerEngine.definesStep(actor,current,step))return current;
         if (!(actor instanceof HunterEntity hunter)) return null;
-        var family = NpcPowerProfiles.family(hunter).orElse(null);
-        if (family == null) return null;
-        return PowerCatalog.get().abilities().values().stream()
-                .filter(ability -> ability.family().equals(family.id())
+        return com.huntersandgates.classes.HunterClassAccess.skills(hunter).stream()
+                .filter(ability -> canUseAbility(hunter,ability.id())
                         && ability.steps().stream().anyMatch(candidate -> candidate == step))
                 .map(PowerCatalog.Ability::id).findFirst().orElse(null);
     }

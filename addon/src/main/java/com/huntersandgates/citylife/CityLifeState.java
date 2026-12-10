@@ -294,6 +294,7 @@ public final class CityLifeState {
         final RepairWork work;
         final ConduitRepairSite conduitSite;
         RepairCargo roadHeldCargo;
+        MunicipalRoadAccessState roadAccess;
         int cursor, restored;
         // The ordered prefix remains authoritative. A missing recorded door
         // may temporarily select its exact later recorded supporting floor.

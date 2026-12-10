@@ -1,0 +1,76 @@
+package com.huntersandgates.citylife;
+
+import java.util.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+
+/** Work ownership on actual native excavation items. Counts remain in the
+ * original worker's native inventory; this class never creates stock or a
+ * second saved material inventory. Caller admission owns the real worksite. */
+public final class MunicipalRoadMaterial {
+    private static final String KEY="huntersgates_municipal_road_material";
+    public record Owner(UUID job,String infrastructure){
+        public Owner{if(job==null||infrastructure==null||!infrastructure.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Invalid original road material owner");}
+    }
+    private MunicipalRoadMaterial(){}
+    private static boolean ordinary(ItemStack actual){
+        return actual!=null&&!actual.isEmpty()&&actual.getItem() instanceof BlockItem&&actual.getCount()<=actual.getMaxStackSize()
+                &&ItemStack.isSameItemSameComponents(actual,new ItemStack(actual.getItem()));
+    }
+    public static void mark(ItemStack actual,Owner owner){
+        if(!ordinary(actual))throw new IllegalArgumentException("Only actual ordinary native cover loot can be retained");
+        var tag=new CompoundTag();tag.putInt("schema",1);tag.putUUID("job",owner.job());tag.putString("infrastructure",owner.infrastructure());
+        var outer=new CompoundTag();outer.put(KEY,tag);actual.set(DataComponents.CUSTOM_DATA,CustomData.of(outer));
+    }
+    public static Optional<Owner> ownership(ItemStack actual){
+        if(actual==null||actual.isEmpty())return Optional.empty();var custom=actual.get(DataComponents.CUSTOM_DATA);if(custom==null)return Optional.empty();
+        var outer=custom.copyTag();if(!outer.getAllKeys().equals(Set.of(KEY))||!outer.contains(KEY,Tag.TAG_COMPOUND))return Optional.empty();
+        var tag=outer.getCompound(KEY);
+        if(!tag.getAllKeys().equals(Set.of("schema","job","infrastructure"))||!tag.contains("schema",Tag.TAG_INT)||tag.getInt("schema")!=1
+                ||!tag.hasUUID("job")||!tag.contains("infrastructure",Tag.TAG_STRING))return Optional.empty();
+        var plain=actual.copy();plain.remove(DataComponents.CUSTOM_DATA);if(!ordinary(plain))return Optional.empty();
+        try{return Optional.of(new Owner(tag.getUUID("job"),tag.getString("infrastructure")));}catch(IllegalArgumentException invalid){return Optional.empty();}
+    }
+    public static int count(SimpleContainer inventory,Owner owner,Item item){
+        int total=0;for(int slot=0;slot<inventory.getContainerSize();slot++){
+            var stack=inventory.getItem(slot);if(stack.is(item)&&ownership(stack).filter(owner::equals).isPresent())total+=stack.getCount();
+        }return total;
+    }
+    /** Preflight all native capacity. Success consumes the supplied actual
+     * loot stack into native slots, including ordinary same-job stack merges. */
+    public static boolean put(SimpleContainer inventory,ItemStack actual,Owner owner){
+        if(ownership(actual).filter(owner::equals).isEmpty())return false;int space=0;
+        for(int slot=0;slot<inventory.getContainerSize();slot++){
+            var stack=inventory.getItem(slot);
+            if(stack.isEmpty())space+=actual.getMaxStackSize();
+            else if(ItemStack.isSameItemSameComponents(stack,actual))space+=Math.max(0,stack.getMaxStackSize()-stack.getCount());
+        }
+        if(space<actual.getCount())return false;
+        for(int slot=0;slot<inventory.getContainerSize()&&!actual.isEmpty();slot++){
+            var stack=inventory.getItem(slot);if(stack.isEmpty()||!ItemStack.isSameItemSameComponents(stack,actual))continue;
+            int moved=Math.min(actual.getCount(),stack.getMaxStackSize()-stack.getCount());stack.grow(moved);actual.shrink(moved);
+        }
+        for(int slot=0;slot<inventory.getContainerSize()&&!actual.isEmpty();slot++)if(inventory.getItem(slot).isEmpty())
+            inventory.setItem(slot,actual.split(Math.min(actual.getCount(),actual.getMaxStackSize())));
+        inventory.setChanged();return actual.isEmpty();
+    }
+    /** Reserve only the exact job's native material before a world write.
+     * An unavailable quantity leaves every slot unchanged. The caller owns
+     * successful output until actual placement or an actual native return. */
+    public static Optional<ItemStack> take(SimpleContainer inventory,Owner owner,Item item,int quantity){
+        if(quantity<1||quantity>64||count(inventory,owner,item)<quantity)return Optional.empty();
+        ItemStack result=ItemStack.EMPTY;int remaining=quantity;
+        for(int slot=0;slot<inventory.getContainerSize()&&remaining>0;slot++){
+            var stack=inventory.getItem(slot);if(!stack.is(item)||ownership(stack).filter(owner::equals).isEmpty())continue;
+            var part=stack.split(Math.min(remaining,stack.getCount()));remaining-=part.getCount();
+            if(result.isEmpty())result=part;else{result.grow(part.getCount());part.setCount(0);}
+        }
+        inventory.setChanged();return Optional.of(result);
+    }
+}

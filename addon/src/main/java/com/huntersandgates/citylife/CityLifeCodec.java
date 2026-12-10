@@ -22,6 +22,15 @@ public final class CityLifeCodec {
     public static final int MAX_BYTES = 32 * 1024 * 1024;
     private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().create();
     private CityLifeCodec() {}
+    private static RepairBlock accessBlock(JsonObject block){
+        fields(block,"position","block","properties");var properties=object(block.get("properties"));if(properties.size()>16)throw invalid();
+        Map<String,String> states=new java.util.TreeMap<>();properties.entrySet().forEach(e->states.put(e.getKey(),primitiveString(e.getValue())));
+        return new RepairBlock(position(object(block.get("position"))),text(block,"block",128,false),states);
+    }
+    private static RepairCargo accessCargo(JsonObject cargo){
+        fields(cargo,"supplier","carrier","item","cursor");
+        return new RepairCargo(text(cargo,"supplier",128,false),uuid(cargo,"carrier"),text(cargo,"item",128,false),integer(cargo,"cursor",0,0));
+    }
 
     public static String encode(CityLifeState s) {
         JsonObject root = new JsonObject(); root.addProperty("schema", s.municipalDistricts.isEmpty()?1:s.municipalDistricts.values().stream().anyMatch(d->d.partitioned)?5:s.municipalDistricts.values().stream().anyMatch(d->d.distribution)?4:s.municipalDistricts.values().stream().anyMatch(d->d.services)?3:2);
@@ -46,6 +55,11 @@ public final class CityLifeCodec {
                     .forEach(entry->ordered.add(entry.getKey(),entry.getValue()));
             block.add("properties",ordered);
         }
+        for(var repair:repairs)if(repair.getAsJsonObject().has("roadAccess"))
+            for(var raw:repair.getAsJsonObject().getAsJsonObject("roadAccess").getAsJsonArray("parts"))for(String key:List.of("before","after")){
+                var block=raw.getAsJsonObject().getAsJsonObject(key);var ordered=new JsonObject();
+                block.getAsJsonObject("properties").entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e->ordered.add(e.getKey(),e.getValue()));block.add("properties",ordered);
+            }
         root.add("repairs",repairs);
         if(s.development!=null)root.add("development",JSON.toJsonTree(s.development));
         if(s.housingDevelopment!=null)root.add("housingDevelopment",JSON.toJsonTree(s.housingDevelopment));
@@ -206,7 +220,7 @@ public final class CityLifeCodec {
             put(s.trainingSessions,reservation.actor(),reservation);
         }
         for(JsonElement raw:array(root,"repairs",256)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","conduitSite","roadHeldCargo"),"id","facility","blocks","observedCycle","cursor","restored");
+            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","conduitSite","roadHeldCargo","roadAccess"),"id","facility","blocks","observedCycle","cursor","restored");
             java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
             for(JsonElement value:array(row,"blocks",128)){
                 JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
@@ -222,6 +236,25 @@ public final class CityLifeCodec {
                         position(object(site.get("position"))),text(site,"channel",16,false));
             }
             RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK,conduitSite);
+            if(row.has("roadAccess")){
+                if(conduitSite==null)throw invalid();var access=object(row.get("roadAccess"));
+                optionalFields(access,Set.of("carrier","tool","settledMaterial"),"plan","direction","parts","excavation","harvested","backfill","placed","supplyIndex","pendingPart","pendingCount");
+                var parts=new ArrayList<MunicipalRoadAccessState.Part>();
+                for(var value:array(access,"parts",MunicipalRoadAccessState.MAX_PARTS)){
+                    var part=object(value);fields(part,"before","after","item","count");
+                    parts.add(new MunicipalRoadAccessState.Part(accessBlock(object(part.get("before"))),accessBlock(object(part.get("after"))),text(part,"item",128,true),integer(part,"count",0,64)));
+                }
+                var saved=new MunicipalRoadAccessState(text(access,"plan",64,false),text(access,"direction",5,false),parts);
+                saved.excavation=integer(access,"excavation",0,parts.size());saved.harvested=number(access,"harvested",0,(1L<<parts.size())-1);
+                saved.backfill=integer(access,"backfill",0,parts.size());saved.placed=flag(access,"placed");saved.supplyIndex=integer(access,"supplyIndex",-1,parts.size()-1);
+                saved.pendingPart=integer(access,"pendingPart",-1,parts.size()-1);saved.pendingCount=integer(access,"pendingCount",0,64);saved.carrier=optionalUuid(access,"carrier");
+                if(access.has("tool")){
+                    var tool=object(access.get("tool"));fields(tool,"infrastructure","supplier","propertyVersion","id","dropChanceBits");
+                    saved.tool=new MunicipalRoadTool.Lease(text(tool,"infrastructure",64,false),text(tool,"supplier",128,false),number(tool,"propertyVersion",0,Long.MAX_VALUE),uuid(tool,"id"),integer(tool,"dropChanceBits",Integer.MIN_VALUE,Integer.MAX_VALUE));
+                }
+                if(access.has("settledMaterial"))saved.settledMaterial=accessCargo(object(access.get("settledMaterial")));
+                saved.validate();job.roadAccess=saved;
+            }
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
             job.bucketReturn=row.has("bucketReturn")&&flag(row,"bucketReturn");
             if(row.has("roadHeldCargo")){
@@ -491,6 +524,22 @@ public final class CityLifeCodec {
         Set<Position> roadRepairCells=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
             if(!s.properties.containsKey(job.facility))throw invalid();
+            if(job.roadAccess!=null){
+                var access=job.roadAccess;access.validate();var site=s.property(job.facility);
+                if(job.conduitSite==null||access.parts.stream().anyMatch(p->p.before().position().equals(job.conduitSite.position()))
+                        ||access.carrier!=null&&!s.civilians.containsKey(access.carrier)
+                        ||job.complete()&&(!access.backfilled()||access.tool!=null))throw invalid();
+                if(access.tool!=null){
+                    var source=s.property(access.tool.supplier());
+                    if(!access.tool.infrastructure().equals(s.infrastructureFingerprint)||source==null||!source.kind.equals("WORKSHOP")
+                            ||s.business(source.id)==null||source.country!=site.country||source.city!=site.city)throw invalid();
+                }
+                if(access.settledMaterial!=null){
+                    var receipt=access.settledMaterial;var source=s.property(receipt.supplier());
+                    if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null||source.country!=site.country||source.city!=site.city
+                            ||!s.civilians.containsKey(receipt.carrier())||receipt.cursor()!=0||!receipt.item().equals(RepairMaterialPolicy.itemFor(job.blocks.getFirst().block())))throw invalid();
+                }
+            }
             if(job.roadHeldCargo!=null){
                 var cargo=job.roadHeldCargo;var source=s.property(cargo.supplier());var destination=s.property(job.facility);
                 if(job.conduitSite==null||job.complete()||job.repairCargo!=null||source==null||!source.kind.equals("WORKSHOP")

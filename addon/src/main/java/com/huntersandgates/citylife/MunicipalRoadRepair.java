@@ -81,6 +81,7 @@ final class MunicipalRoadRepair {
     }
     static int advance(ServerLevel level,CityLifeState state,RepairJob job){
         if(!valid(level,state,job))return 0;
+        if(job.roadAccess!=null)return 0; // The explicit persisted access owner must finish its native custody protocol.
         var pos=point(job);if(!level.hasChunkAt(pos))return 0;
         var original=CityReconstruction.restore(job.blocks.getFirst());if(original==null)return 0;
         if(level.getBlockState(pos).equals(original)&&level.getBlockEntity(pos)==null){

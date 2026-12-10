@@ -96,4 +96,47 @@ final class MunicipalConduitCountryStateTest {
         var broken=JsonParser.parseString(held).getAsJsonObject();broken.getAsJsonArray("repairs").get(0).getAsJsonObject().getAsJsonObject("roadHeldCargo").addProperty("supplier","f/0/0/workshop/0");
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(broken.toString()));
     }
+    @Test void roadAccessKeepsOneBoundedNativeOutputAndToolReferenceWithoutInventingInventoryOnLoad(){
+        var state=state();state.conduitNetwork.bind("b".repeat(64),MunicipalConduitState.COUNTRY_ID_SLOTS);state.conduitNetwork.bindCountry(1,"d".repeat(64),20);
+        state.registerFacility("f/1/0/apartment/0","APARTMENT",1,0,"Original fixture apartments");
+        var carrier=state.civilians().stream().filter(c->c.country()==1).findFirst().orElseThrow();
+        String government="f/1/0/government/0";var target=new CityLifeState.Position(40,68,50);var position=new CityLifeState.Position(40,69,50);
+        var site=new CityLifeState.ConduitRepairSite(state.infrastructureFingerprint(),"e".repeat(64),"d".repeat(64),1,65537,government,target,"WATER");
+        var job=new CityLifeState.RepairJob(UUID.randomUUID(),government,List.of(new CityLifeState.RepairBlock(target,"minecraft:iron_block",Map.of())),3,CityLifeState.RepairWork.ROAD_CONDUIT_RESTORE,site);
+        var before=new CityLifeState.RepairBlock(position,"minecraft:stone",Map.of());var after=new CityLifeState.RepairBlock(position,"minecraft:cobblestone",Map.of());
+        var access=new MunicipalRoadAccessState("e".repeat(64),"NORTH",List.of(new MunicipalRoadAccessState.Part(before,after,"minecraft:cobblestone",1)));
+        access.carrier=carrier.id();access.tool=new MunicipalRoadTool.Lease(state.infrastructureFingerprint(),"f/1/0/workshop/0",2,UUID.randomUUID(),Float.floatToRawIntBits(.085F));
+        access.excavation=1;access.harvested=1;access.pendingPart=0;access.pendingCount=1;job.roadAccess=access;state.repairs.put(job.id(),job);
+        long gold=state.totalGold();String saved=CityLifeCodec.encode(state);var restored=CityLifeCodec.decode(saved);
+        assertEquals(saved,CityLifeCodec.encode(restored));assertEquals(gold,restored.totalGold());var retained=restored.repairs().iterator().next().roadAccess;
+        assertEquals(access.tool,retained.tool);assertEquals(1,retained.pendingCount);assertEquals(access.parts,retained.parts);
+        assertNull(restored.repairs().iterator().next().repairCargo(),"A native recovered output is not an unpaid supplier sale");
+        for(int variant=0;variant<21;variant++){
+            var root=JsonParser.parseString(saved).getAsJsonObject();var repair=root.getAsJsonArray("repairs").get(0).getAsJsonObject();var value=repair.getAsJsonObject("roadAccess");var part=value.getAsJsonArray("parts").get(0).getAsJsonObject();
+            switch(variant){
+                case 0->value.addProperty("forceChunks",true);
+                case 1->value.addProperty("plan","not_a_digest");
+                case 2->value.addProperty("direction","UP");
+                case 3->value.addProperty("pendingCount",2);
+                case 4->value.addProperty("pendingPart",-1);
+                case 5->value.remove("carrier");
+                case 6->value.addProperty("harvested",0);
+                case 7->value.addProperty("excavation",0);
+                case 8->value.addProperty("backfill",1);
+                case 9->value.addProperty("placed",true);
+                case 10->value.addProperty("supplyIndex",0);
+                case 11->value.getAsJsonArray("parts").add(part.deepCopy());
+                case 12->part.getAsJsonObject("after").addProperty("block","minecraft:stone");
+                case 13->part.addProperty("item","minecraft:diamond");
+                case 14->part.getAsJsonObject("before").addProperty("block","minecraft:diamond_ore");
+                case 15->value.getAsJsonObject("tool").addProperty("infrastructure","f".repeat(64));
+                case 16->value.getAsJsonObject("tool").addProperty("supplier","f/0/0/workshop/0");
+                case 17->repair.remove("conduitSite");
+                case 18->{part.getAsJsonObject("before").getAsJsonObject("position").addProperty("y",68);part.getAsJsonObject("after").getAsJsonObject("position").addProperty("y",68);}
+                case 19->part.addProperty("count",0);
+                case 20->value.getAsJsonObject("tool").addProperty("damage",0);
+            }
+            assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()),"Invalid native access receipt "+variant);
+        }
+    }
 }

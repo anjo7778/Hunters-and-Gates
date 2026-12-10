@@ -10,7 +10,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** A call-local validator around original native lot dispatch. No writer, world cache or completion state. */
 public final class NativeProceduralAdmission {
-    public static final String POLICY="complete_native_procedural_post_palette_decline_v2";
+    public static final String POLICY="complete_native_procedural_native_roof_envelope_decline_v3";
     private record Scope(BoundingBox bounds,int minY,int maxY){}
     private static final ThreadLocal<Scope> CURRENT=new ThreadLocal<>();
     private NativeProceduralAdmission(){}
@@ -36,15 +36,24 @@ public final class NativeProceduralAdmission {
             return new CallScope(null,null,true);
         if(map.generator!=generator||map.getMapLot(lot.getChunkX(),lot.getChunkZ())!=lot)
             throw new IllegalStateException("Native building dispatch lost its original plan/context identity");
-        int minX=lot.getChunkX(),maxX=minX,minZ=lot.getChunkZ(),maxZ=minZ;
+        return enterFootprint(mask,completeBounds(lot,map,minY,maxY),minY,maxY);
+    }
+    /** Pure original native plan extent, including the native OUTSET_BOX trim.
+     * Nothing here writes a block, alters the lot/dice or publishes admission. */
+    public static BoundingBox completeBounds(PlatLot lot,PlatMap map,int minY,int maxY){
+        java.util.Objects.requireNonNull(lot);java.util.Objects.requireNonNull(map);
+        int minX=lot.getChunkX()*16-overhangX(lot),maxX=lot.getChunkX()*16+15+overhangX(lot);
+        int minZ=lot.getChunkZ()*16-overhangZ(lot),maxZ=lot.getChunkZ()*16+15+overhangZ(lot);
         for(int z=0;z<PlatMap.Width;z++)for(int x=0;x<PlatMap.Width;x++){
             var peer=map.getLot(x,z);if(peer==null||(peer!=lot&&!lot.isConnected(peer)))continue;
-            minX=Math.min(minX,map.originX+x);maxX=Math.max(maxX,map.originX+x);
-            minZ=Math.min(minZ,map.originZ+z);maxZ=Math.max(maxZ,map.originZ+z);
+            int px=(map.originX+x)*16,pz=(map.originZ+z)*16;
+            minX=Math.min(minX,px-overhangX(peer));maxX=Math.max(maxX,px+15+overhangX(peer));
+            minZ=Math.min(minZ,pz-overhangZ(peer));maxZ=Math.max(maxZ,pz+15+overhangZ(peer));
         }
-        var bounds=new BoundingBox(minX*16,minY,minZ*16,maxX*16+15,maxY-1,maxZ*16+15);
-        return enterFootprint(mask,bounds,minY,maxY);
+        return new BoundingBox(minX,minY,minZ,maxX,maxY-1,maxZ);
     }
+    private static int overhangX(PlatLot lot){return lot instanceof me.daddychurchill.CityWorld.Plats.FinishedBuildingLot finished?finished.hgProceduralOverhangX():0;}
+    private static int overhangZ(PlatLot lot){return lot instanceof me.daddychurchill.CityWorld.Plats.FinishedBuildingLot finished?finished.hgProceduralOverhangZ():0;}
     /** The ordinary dispatch and directed controls share this exact admission boundary. */
     public static CallScope enterFootprint(me.daddychurchill.CityWorld.worldgen.ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY){
         if(!NativeClipboardAdmission.allowsFootprint(mask,bounds,minY,maxY))return new CallScope(null,null,false);

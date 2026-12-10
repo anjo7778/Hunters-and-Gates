@@ -2992,3 +2992,24 @@ diff --git a/src/main/templates/META-INF/neoforge.mods.toml b/src/main/templates
 +versionRange="[0.8.4]"
 +ordering="AFTER"
 +side="BOTH"
+diff --git a/src/main/java/me/daddychurchill/CityWorld/Plats/FinishedBuildingLot.java b/src/main/java/me/daddychurchill/CityWorld/Plats/FinishedBuildingLot.java
+--- a/src/main/java/me/daddychurchill/CityWorld/Plats/FinishedBuildingLot.java
++++ b/src/main/java/me/daddychurchill/CityWorld/Plats/FinishedBuildingLot.java
+@@ -73,6 +73,17 @@
+ 
+ 	protected RoofStyle roofStyle;
+ 	protected RoofFeature roofFeature;
++
++    /** Read-only native construction envelope: OUTSET_BOX draws at inset - 1,
++     * then its original wall trim extends one more cell. Floor inset styles
++     * never reduce below the constructor's wall inset. No dice are advanced. */
++    public int hgProceduralOverhangX() {
++        return roofStyle == RoofStyle.OUTSET_BOX ? Math.max(0, 2 - insetWallWE) : 0;
++    }
++
++    public int hgProceduralOverhangZ() {
++        return roofStyle == RoofStyle.OUTSET_BOX ? Math.max(0, 2 - insetWallNS) : 0;
++    }
+ 
+ 	/**
+ 	 * A building opened up round an atrium (Ed's "TODO Atrium in the middle of 2x2", done the way the mall does it):

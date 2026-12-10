@@ -9,3 +9,5 @@ python -B tools/build_cityworld_terrain.py --profile construction --checkout wor
 ```
 
 Choose a fresh output. Keep Windows caches/temp/builds on E:. Existing native terrain and civilization v1 recipes remain intact. Native compilation alone does not certify integration, physical construction, native transport, quality or performance. Full original-plus-patch corresponding source and notices must accompany any later binary distribution.
+
+The construction source also exposes two read-only FinishedBuildingLot roof-overhang queries. They describe its original OUTSET_BOX inset/trim geometry without changing generation, palettes, dice or writes. HG uses those exact native inputs to validate the complete envelope before dispatch. This remains the unreleased construction-v2 recipe; the exact full patch/source hashes, rather than the profile name alone, identify this candidate.

@@ -647,3 +647,50 @@ full geographic schema-four reader remains unchanged and closed.
 The same be9b0be5 combined-terrain artifact independently passes its four
 original native component checks. All artifact digests, source-matched reports
 and original archive bytes are retained. No newer-source/full pass is inferred.
+
+
+## Actual original roof-envelope failure and candidate preflight fix
+
+Older be9b0be5 CI reaches actual ServerStarted after990679ms of level load,
+then fails during original NOISE building generation near the hospital. The
+first cause is NativeProceduralAdmission rejecting an escaped structural
+block, through original BuildingLot.drawCornerBit/drawWallParts and original
+FinishedBuildingLot.drawRoof's OUTSET_BOX branch (line2463). Later parent-
+chunk/drain errors are retained without assuming a separate root cause. The
+failed cold world, logs/result and all saved bytes are preserved in the
+published-digest-verified artifact under
+work/evidence/ci-be9b0be5-startup-failure. No warm/startup pass follows this.
+
+A source-frozen focused native API diagnostic at f90d1568 reproduces the same
+original zero-inset trim escaping horizontally, below the ceiling: actual
+(475743,80,-145105), admitted minimumX475744. The test calls the original
+BuildingLot method on a detached ProtoChunk. Its passing diagnostic means
+rejection was REPRODUCED, not that construction or safety was fixed. The first
+scratch invocation failed before Minecraft on an init-script hook error and
+is preserved independently. No final-write guard was relaxed.
+
+The construction GPL patch now exposes the native FinishedBuildingLot's two
+read-only original OUTSET_BOX overhang values. They read its own style/insets;
+they do not change original roof code, floor progression, dice, palettes,
+models or writes. Whole connected-building preflight includes those native
+extra cells before asking the existing city/country/reservation owner. An
+unsafe complete envelope declines the entire original call before any block.
+The original final post-palette/world-position check remains strict. The
+opt-in geographic procedural policy changes tov3 so earlier candidate saves
+cannot silently change their frozen policy. Native terrain/civilization-v1
+recipes and ordinary legacy admission are unchanged.
+
+The representative whole-building observer still measures only complete
+original lot chunks. It now rejects a selection whose extra native envelope
+would extend outside that measured set, instead of certifying partial
+geometry. Separate native API cases declare the original OUTSET_BOX geometry
+and exercise its unchanged original roof method, reservation denial before
+any write, ordinary edged roofs and late escape rejection. They cannot serve
+as the separate original-class/full-world proof. These new cases and full
+construction still require execution; no fix acceptance is claimed yet.
+
+The new native source reproduces at exact patch SHA256
+24d567c218e824c3918c188833dc09702e53308877192636d82a002440464251;
+source compilation succeeds with native JAR SHA256
+098370bec0e0d6ab25624388e0fe8cec3e3ad13966f0982823ee41dcfdf057fe.
+All13 source-build controls pass. Compilation is not gameplay acceptance.

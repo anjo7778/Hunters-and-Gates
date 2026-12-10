@@ -57,8 +57,12 @@ final class NativeOriginalBuildingProof {
                 connected.sort(Comparator.comparingInt((ChunkPos c)->c.z).thenComparingInt(c->c.x));
                 int minX=connected.stream().mapToInt(c->c.x).min().orElseThrow(),maxX=connected.stream().mapToInt(c->c.x).max().orElseThrow();
                 int minZ=connected.stream().mapToInt(c->c.z).min().orElseThrow(),maxZ=connected.stream().mapToInt(c->c.z).max().orElseThrow();
-                try{NativeClipboardAdmission.requireFootprint(mask,new BoundingBox(minX*16,level.getMinBuildHeight(),minZ*16,
-                        maxX*16+15,level.getMaxBuildHeight()-1,maxZ*16+15),level.getMinBuildHeight(),level.getMaxBuildHeight());}
+                var complete=com.huntersandgates.cityprovider.NativeProceduralAdmission.completeBounds(lot,map,level.getMinBuildHeight(),level.getMaxBuildHeight());
+                // This representative whole-building observer collects native lot
+                // chunks only. Never certify a partial extra roof envelope;
+                // separate native eave controls cover that original geometry.
+                if(complete.minX()!=minX*16||complete.maxX()!=maxX*16+15||complete.minZ()!=minZ*16||complete.maxZ()!=maxZ*16+15)continue;
+                try{NativeClipboardAdmission.requireFootprint(mask,complete,level.getMinBuildHeight(),level.getMaxBuildHeight());}
                 catch(IllegalStateException reserved){continue;}
                 return new Selection(lot.getClass().getName(),connected,nativeSite.level(),site.countryId(),site.cityId());
             }

@@ -97,6 +97,7 @@ public final class RenderedModernRoadJourneys {
     private Set<UUID> purchasesBefore=Set.of();
     private int explicitRequests,routeSelections;
     private long nextUiClick;
+    private Map<String,Object> terminalSearchEvidence=Map.of();
     private Ride riding;
 
     private static final class NavigationProof {
@@ -557,6 +558,7 @@ public final class RenderedModernRoadJourneys {
         }
     }
     void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted){uiAction(description,wanted,ignored->{});}
+    Map<String,Object> terminalSearchEvidence(){return terminalSearchEvidence;}
     void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
         h.waitFor(description,new NativeActionSearch(description,wanted,received));
     }
@@ -565,9 +567,11 @@ public final class RenderedModernRoadJourneys {
         final String description;final Predicate<CityTerminalNetwork.Action> wanted;
         final Consumer<CityTerminalNetwork.Snapshot> received;
         CityTerminalNetwork.Snapshot pending;
+        CityTerminalNetwork.Snapshot observed;
         CityTerminalNetwork.Action clickedAction;
         boolean reset=true,clicked;
-        int pages;
+        int pages,observations;
+        final List<Map<String,Object>> observedPages=new ArrayList<>();
         NativeActionSearch(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
             this.description=description;this.wanted=wanted;this.received=received;
         }
@@ -575,6 +579,7 @@ public final class RenderedModernRoadJourneys {
             require(mc.screen instanceof CityTerminalScreen,"Native terminal closed during "+description);var screen=(CityTerminalScreen)mc.screen;
             var snapshot=screen.snapshot();if(pending!=null){if(snapshot==pending)return false;pending=null;}
             if(!terminalReady())return false;
+            observe(screen,snapshot);
             if(clicked){
                 LOG.info("HG_MODERN_TERMINAL_ACTION name={} verb={} target={} value={} reply={} gold={}",description,clickedAction.verb(),clickedAction.target(),clickedAction.value(),snapshot.message(),snapshot.gold());
                 received.accept(snapshot);return true;
@@ -591,6 +596,19 @@ public final class RenderedModernRoadJourneys {
             }
             var next=button(screen,"Next");require(next.active,"No visible native action for "+description+"; server message: "+snapshot.message());
             require(++pages<=256,"Native terminal action search exceeded its page budget");pending=snapshot;clickButton(next);return false;
+        }
+        private void observe(CityTerminalScreen screen,CityTerminalNetwork.Snapshot snapshot){
+            if(snapshot==observed)return;observed=snapshot;observations++;
+            // Preserve the first eight and last eight actual replies, including
+            // inactive/clipped widgets. Diagnostics never select or enable them.
+            if(observedPages.size()==16)observedPages.remove(8);
+            var all=buttons(screen);
+            observedPages.add(Map.of("snapshot",snapshot,"screen_width",screen.width,"screen_height",screen.height,
+                    "page_requests",pages,"action_widget_count",all.size()-CityTerminalNetwork.Section.values().length-4,
+                    "widgets",all.stream().map(b->Map.of("label",b.getMessage().getString(),"x",b.getX(),"y",b.getY(),
+                            "width",b.getWidth(),"height",b.getHeight(),"active",b.active,"visible",b.visible)).toList()));
+            terminalSearchEvidence=Map.of("action",description,"observations_total",observations,"retained_limit",16,
+                    "omitted_observations",observations-observedPages.size(),"observations",List.copyOf(observedPages));
         }
     }
     private void clickButton(Button button){

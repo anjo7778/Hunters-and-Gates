@@ -1,6 +1,7 @@
 """Collect bounded, scrubbed addon test evidence without worlds or dependency JARs."""
 from __future__ import annotations
 
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
+from retain_native_fixture_evidence import retain as retain_native_fixture_evidence
 
 
 SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
@@ -23,6 +25,114 @@ SOCIETY_TESTS = {
 }
 _JAVA_COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
 _GAME_METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
+
+# Original NativeSocietyGateLifecycleGameTests observations, never inferred
+# success. Each named batch contains one case; reset attribution at every batch
+# and unscanned gap so a later fixture cannot borrow an earlier case's markers.
+GATE_CASES = {
+    "huntersgates_native_gate_deadline": "savednativedeadlineexpiresonnativeticksandspawnsonerealbreak",
+    "huntersgates_native_gate_neighbors": "nativeexpiryexcludesadjacentyounggateandreturnportalbodies",
+    "huntersgates_native_red_gate_journey": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+    "huntersgates_native_gate_clear_handoff": "nativecompletionsignalsurvivescleanupuntilthereturningraidsettles",
+    "huntersgates_native_hidden_annex_journey": "nativeburiedannexrevealsandcompletesprivateobjectivethroughrealbossdeaths",
+}
+GATE_MARKERS = (
+    "HG_NATIVE_GATE_DEADLINE", "HG_NATIVE_GATE_NEIGHBORS", "HG_NATIVE_RED_ENTRY_SNAPSHOT",
+    "HG_NATIVE_RED_BLOCKED_ESCAPE_SNAPSHOT", "HG_NATIVE_RED_RETURN_BEFORE", "HG_NATIVE_RED_RETURN_AFTER",
+    "HG_NATIVE_HIDDEN_GATE_JOURNEY", "HG_NATIVE_RED_GATE_JOURNEY",
+    "HG_NATIVE_GATE_PUBLICATION", "HG_NATIVE_GATE_CONSUMPTION",
+    "HG_NATIVE_GATE_LIFECYCLE_OBSERVATION_UNAVAILABLE",
+)
+GATE_SCAN_BYTES = 64 * 1024 * 1024
+GATE_READ_LINE_BYTES = 8 * 1024
+GATE_TEXT_BYTES = 1024
+GATE_OUTPUT_BYTES = 1024 * 1024
+_GATE_MARKER = re.compile(rb"\b(" + b"|".join(p.encode("ascii") for p in GATE_MARKERS) + rb")(?= )")
+_GATE_BATCH = re.compile(rb"Running test batch '([^'\r\n]{1,160}):[0-9]+' \(1 tests\)")
+
+
+def gate_lifecycle_observations(source: Path) -> dict:
+    """Keep first/last scrubbed original lines per case and marker, with omissions.
+
+    Head/tail scans are disjoint and bounded even for an oversized native log.
+    A boundary fragment or overlong original line is never emitted as raw text.
+    """
+    result = {"schema": 1, "status": "diagnostic_only", "source_status": "missing",
+              "scope": "Original scrubbed gate log observations; native XML remains authoritative.",
+              "source_bytes": 0, "scanned_bytes": 0, "unscanned_bytes": 0, "scan_ranges": [],
+              "scan_limit_bytes": GATE_SCAN_BYTES, "read_line_limit_bytes": GATE_READ_LINE_BYTES,
+              "text_limit_bytes": GATE_TEXT_BYTES, "output_limit_bytes": GATE_OUTPUT_BYTES,
+              "boundary_fragment_bytes_omitted": 0, "oversized_lines": 0,
+              "marker_lines_observed": 0, "non_marker_lines_ignored": 0, "case_batches": {}, "groups": []}
+    groups = {}
+    if not source.is_file():
+        return result
+    try:
+        with source.open("rb") as stream:
+            size = os.fstat(stream.fileno()).st_size
+            result["source_bytes"] = size
+            ranges = [(0, size)] if size <= GATE_SCAN_BYTES else [
+                (0, GATE_SCAN_BYTES // 2), (size - GATE_SCAN_BYTES // 2, size)]
+            for start, end in ranges:
+                stream.seek(start)
+                data = stream.read(end - start)
+                result["scanned_bytes"] += len(data)
+                result["scan_ranges"].append({"start": start, "end": start + len(data)})
+                window = io.BytesIO(data)
+                case = "unattributed"
+                first_line = True
+                while window.tell() < len(data):
+                    offset = window.tell()
+                    line = window.readline(GATE_READ_LINE_BYTES + 1)
+                    first_fragment = line
+                    oversized = len(line) > GATE_READ_LINE_BYTES
+                    while not line.endswith(b"\n") and window.tell() < len(data):
+                        line = window.readline(GATE_READ_LINE_BYTES + 1)
+                        oversized = True
+                    length = window.tell() - offset
+                    if (start > 0 and first_line) or (end < size and not line.endswith(b"\n")):
+                        result["boundary_fragment_bytes_omitted"] += length
+                        first_line = False
+                        continue
+                    first_line = False
+                    if b"Running test batch '" in first_fragment:
+                        batch = _GATE_BATCH.search(first_fragment) if not oversized else None
+                        case = GATE_CASES.get(batch.group(1).decode("ascii", errors="replace"), "unattributed") if batch else "unattributed"
+                        if case != "unattributed":
+                            seen = result["case_batches"].setdefault(case, {"observed_batches": 0,
+                                                                         "first_byte_offset": start + offset, "last_byte_offset": start + offset})
+                            seen["observed_batches"] += 1
+                            seen["last_byte_offset"] = start + offset
+                    result["oversized_lines"] += int(oversized)
+                    marker = _GATE_MARKER.search(first_fragment)
+                    if marker is None:
+                        result["non_marker_lines_ignored"] += 1
+                        continue
+                    prefix = marker.group(1).decode("ascii")
+                    record = {"byte_offset": start + offset, "source_line_bytes": length,
+                              "text": None, "text_truncated": False, "text_omission": "oversized original line" if oversized else None}
+                    if not oversized:
+                        text = first_fragment.decode("utf-8", errors="replace").rstrip("\r\n")
+                        text = re.sub(r"(?i)(authorization\s*[=:]\s*)(?:bearer|basic)\s+\S+", r"\1[REDACTED]", text)
+                        text = scrub(text)
+                        text = re.sub(r"(?i)((?:--)?(?:access[_-]?token|refresh[_-]?token)(?:[\s,=:]+))[^\s,]+", r"\1[REDACTED]", text)
+                        encoded = text.encode("utf-8")
+                        record["text_truncated"] = len(encoded) > GATE_TEXT_BYTES
+                        record["scrubbed_line_bytes"] = len(encoded)
+                        record["text"] = encoded[:GATE_TEXT_BYTES].decode("utf-8", errors="ignore")
+                    group = groups.setdefault((case, prefix), {"case": case, "prefix": prefix, "observed_lines": 0,
+                                                              "omitted_middle_lines": 0, "first": record, "last": record})
+                    group["observed_lines"] += 1
+                    group["omitted_middle_lines"] = max(0, group["observed_lines"] - 2)
+                    group["last"] = record
+                    result["marker_lines_observed"] += 1
+            result["source_status"] = "read"
+    except OSError as error:
+        result["source_status"] = "unreadable"
+        result["error_class"] = type(error).__name__
+    result["unscanned_bytes"] = max(0, result["source_bytes"] - result["scanned_bytes"])
+    result["groups"] = [groups[key] for key in sorted(groups)]
+    return result
 
 
 def society_methods(root: Path) -> dict[str, list[str]]:
@@ -161,6 +271,7 @@ def collect(root: Path) -> dict:
         ("native-arrival-evidence", "*.json"),
         ("municipal-journey-evidence", "*.json"),
         ("housing-journey-evidence", "*.json"),
+        ("growth-journey-evidence", "*.json"),
         ("world/development-write-evidence", "*.json"),
         ("world/development-custody-evidence", "*.json"),
         ("world/development-inventory-evidence", "*.json"),
@@ -175,6 +286,33 @@ def collect(root: Path) -> dict:
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    result["native_fixture_diagnostics"] = {}
+    for profile in ("gametest-world", "gametest-without-society"):
+        retained = retain_native_fixture_evidence(build / profile, output / profile / "original-fixtures")
+        result["native_fixture_diagnostics"][profile] = {
+            "status": "diagnostic_only", "retained_files": retained["retained_files"],
+            "retained_bytes": retained["retained_bytes"],
+            "omitted_files": sum(row["status"] != "retained" for row in retained["files"]),
+            "undiscovered_files_unknown": retained["undiscovered_files_unknown"],
+            "manifest": profile + "/original-fixtures/retention.json",
+        }
+    result["gate_lifecycle_diagnostics"] = {}
+    for profile in ("gametest-world", "gametest-without-society"):
+        observations = gate_lifecycle_observations(build / profile / "logs/latest.log")
+        observations.update({"commit": result["commit"], "source_log": profile + "/logs/latest.log"})
+        encoded = (json.dumps(observations, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        # Six possible case groups times ten exact markers, with first/last
+        # 1KiB texts, stays below this bound even after JSON control escaping.
+        if len(encoded) > GATE_OUTPUT_BYTES:
+            raise ValueError("Gate diagnostic exceeded its fixed output bound")
+        target = output / profile / "gate-lifecycle-observations.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(encoded)
+        result["gate_lifecycle_diagnostics"][profile] = {
+            "status": "diagnostic_only", "source_status": observations["source_status"],
+            "marker_lines_observed": observations["marker_lines_observed"],
+            "unscanned_bytes": observations["unscanned_bytes"],
+            "path": str(target.relative_to(output)), "bytes": len(encoded)}
     # Preserve the actual bounded population measurement as a small standalone
     # artifact as well as in its scrubbed native log. Never infer it from counts.
     native_log = build / "gametest-world" / "logs" / "latest.log"

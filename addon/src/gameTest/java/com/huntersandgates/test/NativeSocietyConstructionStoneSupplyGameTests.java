@@ -258,13 +258,64 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         h.succeed();
     }
 
+    /** The regional reserve previously ignored the real raw-input shortage
+     * once a paid original building was commissioned. Authored completion and
+     * damage are component prerequisites; no freight arrival is asserted. */
+    @GameTest(template="empty",batch="huntersgates_construction_repair_supply",timeoutTicks=300)
+    public static void commissionedDamageAdmitsRegionalSupplyAndInvalidatesStaleWork(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h)){
+            var project=f.project(0);var shop=f.site(0,FacilityKind.SHOP);
+            var steps=DevelopmentBlueprint.steps(shop);
+            var damaged=steps.stream().filter(step->step.item()==Items.SMOOTH_STONE_SLAB).findFirst().orElseThrow().position();
+            long money=f.state.totalGold();
+            while(project.cursor()<project.steps())f.declareOne(0);
+            CityDevelopment.advance(f.level,f.state,3);
+            h.assertTrue(project.commissioned()&&f.state.property(shop.id())!=null
+                    &&InfrastructureServer.isReady(f.level,shop.id())&&f.state.totalGold()==money,
+                    "The declared paid native prefix commissions the original existing shop without changing money");
+            h.assertTrue(f.demand()==null,"A completed shop and another city's continuing work cannot consume this original regional reserve");
+            var original=f.level.getBlockState(damaged);
+            CityReconstruction.observe(f.level,List.of(damaged));
+            f.level.setBlock(damaged,Blocks.AIR.defaultBlockState(),18);
+            var job=f.state.repairs().stream().filter(r->r.facility().equals(shop.id())).findFirst().orElseThrow();
+            var demand=f.demand();
+            var repair=demandType().getDeclaredMethod("managedRepair");repair.setAccessible(true);
+            h.assertTrue(demand!=null&&repair.invoke(demand)==job,
+                    "The original paid damaged slab, rather than a synthetic building project, owns the regional raw shortage");
+            var tool=new ItemStack(Items.IRON_PICKAXE);f.donorStock.setItem(0,tool);
+            var point=f.task(demand);
+            h.assertTrue(point!=null,"The actual repair admits one finite regional stone extraction task");
+            f.publishBody(point.north(2));
+            h.assertTrue(!f.work(demand,point)&&f.attendance()!=null,
+                    "The existing worker observes the first native work tick under the real repair demand");
+            // Actual finished workshop stock supersedes the raw request.
+            f.stock(0).setItem(1,new ItemStack(Items.SMOOTH_STONE_SLAB));
+            h.assertTrue(f.demand()==null&&!f.work(demand,point)&&f.attendance()==null
+                            &&f.level.getBlockState(point).is(Blocks.STONE)&&f.donorStock.getItem(0).getDamageValue()==0,
+                    "An already held finished item invalidates the stale extraction without consuming the cell or tool");
+            f.stock(0).setItem(1,ItemStack.EMPTY);
+            var resumed=f.demand();
+            h.assertTrue(resumed!=null,"Removing declared finished stock exposes the same original current repair shortage");
+            f.level.setBlock(damaged,original,18);
+            h.assertTrue(f.demand()==null&&!f.work(resumed,point)&&f.attendance()==null
+                            &&f.level.getBlockState(point).is(Blocks.STONE)&&f.state.totalGold()==money
+                            &&f.state.parcels().isEmpty()&&job.restored()==0,
+                    "Externally restored original work immediately invalidates raw mining without inventing payment or freight");
+        }
+        h.succeed();
+    }
+
     private static final class Extraction implements AutoCloseable {
+        private static final int GAMEPLAY_TICKS=90;
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;
         TestHunters observer;long started=-1;boolean closed;
         Extraction(GameTestHelper h)throws Exception{
             this.h=h;f=new Fixture(h);
             try{
+                // Readiness may cross routine slots before native attendance begins.
+                // Hold only this fixture's declared employee during that setup.
+                field(f.clerk,"routine",Routine.SHELTERED);
                 var cells=MunicipalRegionalStoneYard.cells(f.donor);cell=cells.getFirst();
                 // Seven cells were already exhausted in this declared source;
                 // the next extraction reaches the actual eight-cell reserve.
@@ -284,11 +335,17 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
             }catch(Exception|Error failure){close();throw failure;}
         }
         void start(){NativeFixtureReadiness.run(h,"funded_regional_construction_stone",
-                ()->NativeFixtureReadiness.ready(f.level,chunks,81),90,
+                ()->NativeFixtureReadiness.ready(f.level,chunks,81)
+                        &&6_000-Math.floorMod(f.level.getGameTime(),6_000)>GAMEPLAY_TICKS,GAMEPLAY_TICKS,
                 ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);}
         void step()throws Exception{
             if(closed)return;
-            if(started<0){f.publishBody(cell.north(2));f.body.setPersistenceRequired();f.state.density(1);started=f.level.getGameTime();}
+            if(started<0){
+                long now=f.level.getGameTime();
+                field(f.clerk,"location",f.donor.id());field(f.clerk,"routine",Routine.WORKING);
+                field(f.clerk,"lastRoutineSlot",now/6_000);
+                f.publishBody(cell.north(2));f.body.setPersistenceRequired();f.state.density(1);started=now;
+            }
             long elapsed=f.level.getGameTime()-started;
             h.assertTrue(CityLifeService.transitBody(f.level,f.clerk.id())==f.body&&f.body.isAlive()&&!f.body.isRemoved(),
                     "The original paid clerk retains the same real observed native body throughout work");

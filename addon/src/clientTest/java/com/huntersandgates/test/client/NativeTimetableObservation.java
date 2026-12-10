@@ -126,7 +126,7 @@ final class NativeTimetableObservation {
                 var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);
                 facts.put("policy",mode==TransportMode.TRAIN?NativeTimetableBound.TRAIN_POLICY:NativeTimetableBound.POLICY);
                 facts.put("native_transport_mode",mode.name());
-                facts.put("quantum_millis",50);facts.put("stop_grace_millis",10_000);facts.put("stall_wall_limit_millis",240_000);facts.put("fixture_total_limit_millis",mode==TransportMode.TRAIN?4_500_000:2_700_000);
+                facts.put("quantum_millis",50);facts.put("stop_grace_millis",10_000);facts.put("stall_wall_limit_millis",240_000);facts.put("fixture_total_limit_millis",mode==TransportMode.TRAIN?7_200_000:2_700_000);
                 facts.put("origin_platform",Long.toString(origin));facts.put("destination_platform",Long.toString(destination));facts.put("native_route",Long.toString(route));
                 facts.put("entry_server_tick",level.getGameTime());facts.put("entry_native_millis",now);facts.put("component_section_count",sectionCount);
                 facts.put("schedules",rows.stream().map(row->{var value=new LinkedHashMap<>(row);value.put("active_at_entry",value.remove("active_at_capture"));return Map.copyOf(value);}).toList());

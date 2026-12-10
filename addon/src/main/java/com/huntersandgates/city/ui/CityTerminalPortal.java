@@ -310,8 +310,8 @@ public final class CityTerminalPortal {
     }
     private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
-        var development=com.huntersandgates.citylife.CityDevelopment.status(player.serverLevel(),state,f);
-        if(!development.isEmpty())rows.add(row("Local development",development));
+        var development=developmentRows(com.huntersandgates.citylife.CityDevelopment.status(player.serverLevel(),state,f));
+        if(!development.isEmpty())rows.add(development.get(0));
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         if(f.municipalPowerPilot()){
             var power=com.huntersandgates.citylife.MunicipalPowerService.reading(player.server,f.id());
@@ -348,6 +348,9 @@ public final class CityTerminalPortal {
         if(f.kind()==FacilityKind.SHOP)for(var print:com.huntersandgates.society.commerce.CityPressService.offers(player,f.id()))
             rows.add(new Row(print.title(),List.of(print.price()+" gold · one original consigned print","Historical collectible; no power or membership bonus"),
                     List.of(new Action("Buy print","press_buy",print.id().toString(),""))));
+        // Keep the original summary position, but let the ordinary paid service actions
+        // precede additional construction details on later rows.
+        if(development.size()>1)rows.addAll(development.subList(1,development.size()));
         business.ifPresent(b->rows.add(row("Business services",List.of("Staff "+b.employees().size()+" · "+label(b.job().name()),"Recorded sales "+b.totalSales()+" gold · wages paid "+b.totalWages()))));
         for(var report:state.reports())if(report.actor().equals(player.getUUID())&&report.facility().equals(f.id()))rows.add(row("Practice report · "+label(report.scenario().name()),List.of("Hits "+report.hits()+" · measured damage "+String.format(Locale.ROOT,"%.1f",report.damage()),report.reason())));
         for(var incident:state.incidents())if(incident.country()==f.countryId()&&incident.city()==f.cityId())rows.add(row(label(incident.kind().name()),List.of("Response "+label(incident.status().name()),"Affected residents "+incident.affected().size())));
@@ -423,6 +426,13 @@ public final class CityTerminalPortal {
         return rows;
     }
     private static String coordinates(net.minecraft.core.BlockPos p){return p.getX()+", "+p.getY()+", "+p.getZ();}
+    /** Preserve every development observation without exceeding the network row budget. */
+    static List<Row> developmentRows(List<String> lines){
+        List<Row> rows=new ArrayList<>();
+        for(int first=0;first<lines.size();first+=3)
+            rows.add(row(first==0?"Local development":"Local development (continued)",lines.subList(first,Math.min(first+3,lines.size()))));
+        return List.copyOf(rows);
+    }
     private static Row row(String title,List<String> lines){return new Row(title,lines,List.of());}
     private static String label(String name){String s=name.toLowerCase(Locale.ROOT).replace('_',' ');return Character.toUpperCase(s.charAt(0))+s.substring(1);}
     private static String description(Equipment e){return switch(e){case DUMMY->"Adjustable rank and resistance against a contained physical target.";case BARRIER->"Containment checks for bounded attacks.";case GRAVITY->"Controlled movement resistance with emergency cleanup.";case REFLEX->"Reaction and defensive practice.";case ENDURANCE->"Measured effort and recovery.";case PRECISION->"Ranged accuracy inside the arena.";case LABORATORY->"Native experiment workstations and safe testing.";case SIMULATION->"Discovered scenarios without gate loot or raid rewards.";case RECOVERY->"Bounded recovery between practice sessions.";case MEASUREMENT->"Recorded hits, output and completed objectives.";case POWER_TEST->"Native ability evaluation within the facility's safe limits.";};}

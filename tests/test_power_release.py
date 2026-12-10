@@ -201,6 +201,20 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
                 release.inspect_jar(make_jar({name: CLASS}), VERSION)
 
+    def test_reviewed_addon_size_envelope_accepts_exact_boundary_and_rejects_one_byte_more(self):
+        name = "assets/huntersgates/size-boundary.bin"
+        overhead = len(make_jar({name: b""}))
+        self.assertEqual(release.MAX_JAR, 24 * 1024 * 1024)
+        for size in (20 * 1024 * 1024 + 1, release.MAX_JAR, release.MAX_JAR + 1):
+            archive = make_jar({name: b"\0" * (size - overhead)})
+            self.assertEqual(len(archive), size)
+            with self.subTest(size=size):
+                if size <= release.MAX_JAR:
+                    release.inspect_jar(archive, VERSION)
+                else:
+                    with self.assertRaisesRegex(release.ReleaseError, "Unexpected addon JAR size"):
+                        release.inspect_jar(archive, VERSION)
+
     def test_archive_accepts_only_explicit_phase6_external_paths(self):
         root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
         allowed = ("META-INF/licenses/Polyy-CC0.txt", "META-INF/licenses/MedievalItems-CC0.txt",

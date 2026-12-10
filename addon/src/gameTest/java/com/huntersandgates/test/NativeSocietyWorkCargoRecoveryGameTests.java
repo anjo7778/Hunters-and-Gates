@@ -120,31 +120,55 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
         var level=(ServerLevel)read(fixture,"level");var state=(CityLifeState)read(fixture,"state");var project=state.development();
         var body=(Villager)read(fixture,"body");
         var stock=(BarrelBlockEntity)read(fixture,"stock");var company=(CityLifeState.Business)read(fixture,"company");
-        var area=body.getBoundingBox().inflate(4);
+        var area=body.getBoundingBox().inflate(4);var originalPose=body.position();
+        var candidates=new java.util.LinkedHashMap<java.util.UUID,ItemEntity>();int[] publications={0};boolean[] exactPose={true},reserved={true};
+        Consumer<EntityJoinLevelEvent> publication=event->{
+            if(event.getLevel()!=level||!(event.getEntity() instanceof ItemEntity drop)
+                    ||!drop.getItem().is(Items.IRON_DOOR)||!area.contains(drop.position()))return;
+            publications[0]++;candidates.put(drop.getUUID(),drop);exactPose[0]&=drop.position().equals(originalPose);
+            try{reserved[0]&=(boolean)read(state,"reconstructionCommit")&&state.civilian(body.getUUID()).workCargoDeath()==null
+                    &&((Number)read(project,"cargoCount")).intValue()==0&&read(project,"cargoItem").equals("");}
+            catch(Exception failure){throw new IllegalStateException(failure);}
+        };
+        // Observe the actual publication identity: native item motion can carry
+        // the original door off this boundary stance and below the old count box.
+        java.util.function.Supplier<List<ItemEntity>> accepted=()->candidates.entrySet().stream()
+                .filter(entry->level.getEntity(entry.getKey())==entry.getValue()&&!entry.getValue().isRemoved())
+                .map(java.util.Map.Entry::getValue).toList();
         observe("development","before_readiness",level,state,body,stock,area,Items.IRON_DOOR,-1);
         var retained=RetainedDeathArea.retain("development",level,state,body,area,Items.IRON_DOOR,()->{
-            level.getEntitiesOfClass(ItemEntity.class,area).forEach(ItemEntity::discard);
+            NeoForge.EVENT_BUS.unregister(publication);candidates.values().forEach(ItemEntity::discard);
             try{fixture.close();}catch(Exception failure){throw new RuntimeException(failure);}
         });
         retained.whenReady(h,()->{
         long money=state.totalGold(),escrow=project.escrow(),cash=company.cash(),wages=company.totalWages();int cursor=project.cursor();
         observe("development","before_input_assertion",level,state,body,stock,area,Items.IRON_DOOR,-1);
-        h.assertTrue(((Number)read(project,"cargoCount")).intValue()==1,"Original controlled builder actually carries one finite door");
+        h.assertTrue(((Number)read(project,"cargoCount")).intValue()==1&&body.position().equals(originalPose)
+                &&drops(level,area,Items.IRON_DOOR)==0,"Original controlled builder actually carries one finite door at its unchanged pose, with no existing native door drop");
         // The original endpoint fixture publishes this same body untagged.
         // Admit its city lifecycle only now, after actual native prerequisites;
         // materialize/physical hooks cannot build away its finite input earlier.
         body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+        NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class,publication);
         observe("development","before_kill",level,state,body,stock,area,Items.IRON_DOOR,-1);body.kill();
         h.runAfterDelay(30,()->{
             try{
                 observe("development","before_death_assertion",level,state,body,stock,area,Items.IRON_DOOR,-1);
+                var published=accepted.get();
                 h.assertTrue(((Number)read(project,"cargoCount")).intValue()==0&&read(project,"cargoItem").equals("")&&project.worker()==null
                         &&project.cursor()==cursor&&project.escrow()==escrow&&!project.commissioned()&&stock.isEmpty()
                         &&state.totalGold()==money&&company.cash()==cash&&company.totalWages()==wages
-                        &&drops(level,area,Items.IRON_DOOR)==1,"Actual builder death releases only its original carried door, unlocks staffing and preserves all paid prefix and committed labor");
+                        &&publications[0]==1&&candidates.size()==1&&exactPose[0]&&reserved[0]
+                        &&published.size()==1&&published.getFirst().getItem().getCount()==1
+                        &&ItemStack.isSameItemSameComponents(published.getFirst().getItem(),new ItemStack(Items.IRON_DOOR)),
+                        "Actual builder death releases only its original carried door at the original pose, unlocks staffing and preserves all paid prefix and committed labor");
+                var originalDrop=published.getFirst();
                 CityLifeService.leaving(level,body);
                 observe("development","before_replay_assertion",level,state,body,stock,area,Items.IRON_DOOR,-1);
-                h.assertTrue(drops(level,area,Items.IRON_DOOR)==1,"Repeated builder retirement cannot repeat its finite drop");
+                var afterReplay=accepted.get();
+                h.assertTrue(publications[0]==1&&afterReplay.size()==1&&afterReplay.getFirst()==originalDrop
+                        &&originalDrop.getItem().getCount()==1&&ItemStack.isSameItemSameComponents(originalDrop.getItem(),new ItemStack(Items.IRON_DOOR)),
+                        "Repeated builder retirement retains the same live original door and cannot repeat its finite drop");
                 CityLifeCodec.decode(CityLifeCodec.encode(state));h.succeed();
             }catch(Exception failure){throw new RuntimeException(failure);}finally{retained.close();}
         });
@@ -159,6 +183,7 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
         final java.util.List<java.util.Map<String,Object>> readiness=new java.util.ArrayList<>();
         long readinessStartedTick;int readinessPolls;
         final java.util.Set<Long> chunks=new java.util.LinkedHashSet<>(),acquired=new java.util.LinkedHashSet<>();
+        java.util.Set<Long> readinessChunks=chunks;
         final long started=System.nanoTime();boolean closed;
         private RetainedDeathArea(String caseName,ServerLevel level,CityLifeState state,Villager body,AABB dropArea,Item material,Runnable cleanup){
             this.caseName=caseName;this.level=level;this.state=state;this.body=body;this.dropArea=dropArea;this.material=material;this.cleanup=cleanup;originalDensity=state.density();
@@ -180,8 +205,28 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
                 return result;
             }catch(RuntimeException|Error failure){result.closeAfter(failure);throw failure;}
         }
+        /** Only these fixed GameTest endpoints opt into readiness of their
+         * original observation area and source. Keep the nine retained margin
+         * tickets and the default all-nine dedicated-server route unchanged. */
+        void requireOriginalArea(BarrelBlockEntity source){
+            try{
+                if(!(level.getServer() instanceof net.minecraft.gametest.framework.GameTestServer)
+                        ||level.getBlockEntity(source.getBlockPos())!=source||!dropArea.contains(body.position()))
+                    throw new IllegalStateException("Original-area readiness requires the same GameTest body and native source barrel");
+                var required=new java.util.LinkedHashSet<Long>();
+                int minX=net.minecraft.util.Mth.floor(dropArea.minX)>>4,maxX=net.minecraft.util.Mth.floor(Math.nextDown(dropArea.maxX))>>4;
+                int minZ=net.minecraft.util.Mth.floor(dropArea.minZ)>>4,maxZ=net.minecraft.util.Mth.floor(Math.nextDown(dropArea.maxZ))>>4;
+                for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)required.add(net.minecraft.world.level.ChunkPos.asLong(x,z));
+                required.add(net.minecraft.world.level.ChunkPos.asLong(body.blockPosition()));
+                required.add(net.minecraft.world.level.ChunkPos.asLong(source.getBlockPos()));
+                if(!chunks.containsAll(required))throw new IllegalStateException("Original body/drop/source readiness extends outside the retained native chunks");
+                readinessChunks=java.util.Set.copyOf(required);
+            }catch(RuntimeException|Error failure){closeAfter(failure);throw failure;}
+        }
         void whenReady(GameTestHelper h,CheckedAction action){
             readinessStartedTick=h.getTick();
+            try{awaitOriginalEntityTickingFutures(h);}
+            catch(RuntimeException|Error failure){captureReadiness(h,"native_preparation_failure",0);closeAfter(failure);throw failure;}
             new Runnable(){
                 int waited;
                 @Override public void run(){
@@ -189,13 +234,13 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
                     try{
                         if(waited<3||waited%20==0)captureReadiness(h,"poll",waited);
                         checkObserver(h);
-                        if(NativeFixtureReadiness.ready(level,chunks,body.getBlockY())&&level.getEntity(body.getUUID())==body&&body.isAlive()&&!body.isRemoved()&&stockSettled()){
+                        if(NativeFixtureReadiness.ready(level,readinessChunks,body.getBlockY())&&level.getEntity(body.getUUID())==body&&body.isAlive()&&!body.isRemoved()&&stockSettled()){
                             com.mojang.logging.LogUtils.getLogger().info("HG_WORK_CARGO_PREREQUISITE ready uuid={} native_ticks={} setup_ticks={} acquired={} stock_cycle={} observer={} {}",
-                                    body.getUUID(),body.tickCount,waited,acquired.size(),CityLifeService.cycle(level.getServer()),observer.player.position(),NativeFixtureReadiness.describe(level,chunks,body.getBlockY(),started));
+                                    body.getUUID(),body.tickCount,waited,acquired.size(),CityLifeService.cycle(level.getServer()),observer.player.position(),NativeFixtureReadiness.describe(level,readinessChunks,body.getBlockY(),started));
                             captureReadiness(h,"ready",waited);watchObserver(h);action.run();return;
                         }
                         h.assertTrue(waited++<120,"Original body/drop area must become native entity-ready inside the unchanged 160-tick test: "
-                                +NativeFixtureReadiness.describe(level,chunks,body.getBlockY(),started)
+                                +NativeFixtureReadiness.describe(level,readinessChunks,body.getBlockY(),started)
                                 +"/same_body="+(level.getEntity(body.getUUID())==body)+"/removed="+body.isRemoved()+"/stock_settled="+stockSettled());
                         // GameTestInfo removes the executing Runnable key after
                         // run(); a same-key reschedule is therefore erased.
@@ -206,13 +251,43 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
                 }
             }.run();
         }
+        /** Native setup only: finish the original already-owned chunk work, just
+         * as ServerChunkCache's synchronous getChunk polls its original executor.
+         * No level tick, new ticket, actor movement, future or clock is synthesized. */
+        private void awaitOriginalEntityTickingFutures(GameTestHelper h){
+            long worldTick=level.getGameTime(),testTick=h.getTick(),began=System.nanoTime();
+            int bodyTick=body.tickCount;var position=body.position();
+            long bound=java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(160L*50L);
+            for(long key:chunks)h.assertTrue(level.getForcedChunks().contains(key),"Only the originally retained chunk tickets may prepare this endpoint");
+            while(true){
+                boolean complete=true;
+                for(long key:chunks){
+                    var holder=level.getChunkSource().chunkMap.getVisibleChunkIfPresent(key);
+                    var future=holder==null?null:holder.getEntityTickingChunkFuture();
+                    var result=future==null||!future.isDone()||future.isCompletedExceptionally()?null:future.getNow(null);
+                    if(result==null||!result.isSuccess()){complete=false;break;}
+                }
+                if(complete)break;
+                h.assertTrue(System.nanoTime()-began<bound,"Original native entity-ticking futures did not prepare within160 ordinary20-TPS ticks; no readiness is invented");
+                if(!level.getChunkSource().pollTask())java.util.concurrent.locks.LockSupport.parkNanos(1_000_000);
+            }
+            // The last native task can finish after the deadline; successful
+            // futures do not waive the same original preparation bound.
+            h.assertTrue(System.nanoTime()-began<bound,"Original native entity-ticking futures did not prepare within160 ordinary20-TPS ticks; no readiness is invented");
+            h.assertTrue(level.getGameTime()==worldTick&&h.getTick()==testTick&&body.tickCount==bodyTick
+                    &&body.position().equals(position)&&level.getEntity(body.getUUID())==body&&!body.isRemoved(),
+                    "Native preparation cannot advance a clock, replace or move the original carrier");
+            com.mojang.logging.LogUtils.getLogger().info("HG_WORK_CARGO_NATIVE_FUTURES case={} retained={} wall_ms={} unchanged_world_tick={} unchanged_test_tick={}",
+                    caseName,chunks.size(),(System.nanoTime()-began)/1_000_000,worldTick,testTick);
+        }
         /** At most sixteen read-only samples, written before any failure cleanup. */
         private void captureReadiness(GameTestHelper h,String phase,int waited){
             try{
                 var row=new java.util.LinkedHashMap<String,Object>();
                 row.put("case",caseName);row.put("phase",phase);row.put("poll_count",readinessPolls);row.put("waited_counter",waited);
                 row.put("game_tick",level.getGameTime());row.put("test_tick",h.getTick());row.put("elapsed_setup_ticks",h.getTick()-readinessStartedTick);
-                row.put("native_ready",NativeFixtureReadiness.ready(level,chunks,body.getBlockY()));row.put("native_body",bodyObservation(level,body));
+                row.put("native_ready",NativeFixtureReadiness.ready(level,readinessChunks,body.getBlockY()));row.put("native_body",bodyObservation(level,body));
+                row.put("required_chunk_keys",new java.util.ArrayList<>(readinessChunks));
                 row.put("same_body",level.getEntity(body.getUUID())==body);row.put("body_alive",body.isAlive());row.put("stock_settled",stockSettled());
                 row.put("native_cycle",CityLifeService.cycle(level.getServer()));row.put("gold",state.totalGold());row.put("treasury",state.publicBalance(0));
                 var stock=new java.util.ArrayList<Object>();

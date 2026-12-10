@@ -50,6 +50,9 @@ jobs:
           if test -f addon/build/gametest-world/terrain-evidence/terrain-calibration.json; then
             cp addon/build/gametest-world/terrain-evidence/terrain-calibration.json addon/build/city-test-world/city-evidence/terrain-calibration.json
           fi
+      - name: Retain original native fixture observations and explicit omissions
+        if: always()
+        run: python tools/retain_native_fixture_evidence.py --source addon/build/gametest-world --destination addon/build/city-test-world/city-evidence/native-fixtures
       - name: Upload bounded client evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

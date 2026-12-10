@@ -383,7 +383,8 @@ public final class CityLifeService {
                 &&(CityDisasterService.physicalResponse(level,state,person,responder)
                     ||CityRepairCrew.physicalResponse(level,state,person,responder)
                     ||CityDevelopment.physicalResponse(level,state,person,responder)
-                    ||MunicipalRegionalProduction.physicalResponse(level,state,person,responder))){
+                    ||MunicipalRegionalProduction.physicalResponse(level,state,person,responder)
+                    ||CityHousingDemand.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
@@ -433,7 +434,8 @@ public final class CityLifeService {
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
                 ||CityRepairCrew.physicalResponse(level,state,person,villager)
                 ||CityDevelopment.physicalResponse(level,state,person,villager)
-                ||MunicipalRegionalProduction.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
+                ||MunicipalRegionalProduction.physicalResponse(level,state,person,villager)
+                ||CityHousingDemand.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
     }
@@ -449,6 +451,9 @@ public final class CityLifeService {
         if(destination==null||!InfrastructureServer.isReady(level,destination.id())||com.huntersandgates.transport.service.TransportService.clock(level.getServer())<ticket.departureCycle())return true;
         body.setNoAi(false);
         Vec3 point=Vec3.atBottomCenterOf(destination.entrance());
+        // An upstairs origin must reach its authored ground entrance before
+        // road projection can observe any physical progress on this ticket.
+        if(CityApartmentDeparture.approach(level,body,person,transport,ticket,route))return true;
         Vec3 waypoint=CityWalking.waypoint(level,body,ticket,point);
         if(body.distanceToSqr(point)<=16){
             body.getNavigation().stop();
@@ -459,7 +464,7 @@ public final class CityLifeService {
         }else HunterCityTravel.navigate(level,body,waypoint);
         return true;
     }
-    private static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
+    static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
         List<InfrastructurePlan.Room> rooms=facility.rooms().stream().filter(r->!r.kind().equals("combat_arena")&&!r.kind().equals("runway")).toList();
         int seed=Math.floorMod(identity.hashCode(),10_000);
         for(int attempt=0;attempt<32;attempt++){
@@ -1166,7 +1171,7 @@ public final class CityLifeService {
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
-    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld());MunicipalTimberSupply.stopped(server.overworld());MunicipalRegionalStoneSupply.stopped(server.overworld()); }
+    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityApartmentDeparture.stopped(server);CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld());MunicipalTimberSupply.stopped(server.overworld());MunicipalRegionalStoneSupply.stopped(server.overworld()); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }

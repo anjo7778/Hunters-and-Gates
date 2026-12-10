@@ -2,6 +2,7 @@
 from copy import deepcopy
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 import tempfile
@@ -21,6 +22,36 @@ def creation_context():
             "creation": True, "physical_cities": True, "result_status": "draft_applied", "world_frame": 0}
 
 
+def synthetic_scene(scan, facility, frame=100):
+    """Synthetic native operands for reader controls, never rendered evidence."""
+    target = scan["scene_target"]
+    camera = [target["aim"][0], target["aim"][1] + 24, -26.0]
+    delta = [target["aim"][i] - camera[i] for i in range(3)]
+    length = math.sqrt(sum(v * v for v in delta))
+    look = [v / length for v in delta]
+    cx, cz = math.floor(camera[0] / 16), math.floor(camera[2] / 16)
+    tx, tz = target["position"][0] // 16, target["position"][2] // 16
+    bounds = scan["bounds"]
+    sections = []
+    for y in range(bounds[1] // 16, bounds[4] // 16 + 1):
+        for z in range(bounds[2] // 16, bounds[5] // 16 + 1):
+            for x in range(bounds[0] // 16, bounds[3] // 16 + 1):
+                native_range = max(abs(x - cx) - 1, 0) ** 2 + max(abs(z - cz) - 1, 0) ** 2 < 25
+                sections.append({"section": [x, y, z], "in_view_distance": native_range,
+                                 "in_frustum": True, "full": native_range, "empty": False,
+                                 "compiled": native_range})
+    return {"facility": facility, "scan_sha256": scan["sha256"], "ready": True,
+            "world_frame": frame, "camera_position": camera, "camera_look": look,
+            "camera_type": "FIRST_PERSON", "render_distance": 5, "observer_raise_requests": 0,
+            "target": deepcopy(target), "target_matches": True, "target_compiled": True,
+            "target_in_frustum": True, "aim_dot": 1.0,
+            "line_of_sight": {"type": "BLOCK", "position": list(target["position"])},
+            "ray_chunks": [{"chunk": [x, z], "full": True}
+                           for z in range(min(cz, tz), max(cz, tz) + 1)
+                           for x in range(min(cx, tx), max(cx, tx) + 1)],
+            "sections": sections}
+
+
 def synthetic_report():
     identities = {key: str(index + 1) * 64 for index, key in enumerate(sorted(modern.IDENTITIES))}
     scans = {}
@@ -34,11 +65,14 @@ def synthetic_report():
             palette.update({"minecraft:light_blue_bed": 10, "minecraft:barrel": 5, "minecraft:furnace": 5})
         if kind == "TRAINING_CENTER":
             palette.update({"minecraft:reinforced_deepslate": 10, "minecraft:lodestone": 5})
+        target = [width // 2, 71 if kind == "PARKING" else 74, 2]
         scans["f/0/0/" + kind.lower() + "/0"] = {
             "kind": kind, "complete": True, "entrance_clear": True,
             "entrance": [width // 2, 72, 0], "bounds": [0, 71 + low, 0, width - 1, 71 + high, depth - 1],
             "block_count": width * depth * (high - low + 1), "sha256": str(index + 1) * 64,
             "chunks": width * depth // 256, "palette": palette,
+            "scene_target": {"position": target, "block": "minecraft:white_concrete",
+                             "state": "Block{minecraft:white_concrete}", "aim": [v + .5 for v in target]},
         }
     return {
         "schema": 1, "status": "passed", "error": None, "source_commit": SOURCE,
@@ -68,7 +102,7 @@ def synthetic_report():
 class ModernEvidenceTests(unittest.TestCase):
     def test_complete_journey_checks_have_a_finite_fixture_specific_envelope(self):
         report = synthetic_report()
-        report.update(fixture="modern_complete", fixture_total_limit_millis=4_500_000)
+        report.update(fixture="modern_complete", fixture_total_limit_millis=7_200_000)
         report["checks"].extend("bounded full fixture action " + str(i)
                                 for i in range(1376 - len(report["checks"])))
         self.assertEqual(modern.validate(report, SOURCE, 9)["facilities"], 8)
@@ -76,9 +110,9 @@ class ModernEvidenceTests(unittest.TestCase):
         oversized["checks"].extend("excess action " + str(i) for i in range(1537 - len(oversized["checks"])))
         with self.assertRaisesRegex(ValueError, "Completed checks must be bounded"):
             modern.validate(oversized, SOURCE, 9)
-        for budget in (None, True, 4_499_999, 4_500_001):
+        for budget in (None, True, 2_700_000, 4_499_999, 4_500_000, 4_500_001, 6_299_999, 6_300_000, 6_300_001, 7_199_999, 7_200_001):
             changed = deepcopy(report); changed["fixture_total_limit_millis"] = budget
-            with self.assertRaisesRegex(ValueError, "approved 75-minute"):
+            with self.assertRaisesRegex(ValueError, "120-minute"):
                 modern.validate(changed, SOURCE, 9)
         missing = deepcopy(report); missing["checks"].remove("fresh world joined")
         with self.assertRaisesRegex(ValueError, "missing or duplicated"):
@@ -98,9 +132,10 @@ class ModernEvidenceTests(unittest.TestCase):
         report["screenshots"] = {}
         for name in modern.IMAGES:
             capture = {"filename": name + ".png", "width": 1280, "height": 720,
-                       "view": "CityTerminalScreen"}
+                       "view": "CityTerminalScreen", "world_frame": 100}
             if name in {kind.lower() for kind in modern.KINDS}:
                 capture.update(view="unmodified generated facility", facility="f/0/0/" + name + "/0")
+                capture["scene_readiness"] = synthetic_scene(report["facilities"][capture["facility"]], capture["facility"])
             elif name == "creation":
                 capture.update(creation_context())
             report["screenshots"][name] = capture
@@ -113,6 +148,12 @@ class ModernEvidenceTests(unittest.TestCase):
             report["screenshots"]["bus_terminal"]["facility"] = "f/0/0/rail_station/0"
             (evidence / "result.json").write_text(json.dumps(report), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "label does not match its actual scanned kind"):
+                modern.verify(evidence, SOURCE, 9)
+            report["screenshots"]["rail_station"]["facility"] = "f/0/0/rail_station/0"
+            report["screenshots"]["bus_terminal"]["facility"] = "f/0/0/bus_terminal/0"
+            report["screenshots"]["supermarket"].pop("scene_readiness")
+            (evidence / "result.json").write_text(json.dumps(report), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Native gallery scene readiness must be an object"):
                 modern.verify(evidence, SOURCE, 9)
 
     def test_complete_synthetic_metadata_is_not_accepted_as_actual_image_evidence(self):
@@ -191,6 +232,128 @@ class ModernEvidenceTests(unittest.TestCase):
             with self.subTest(change=change):
                 report = synthetic_report(); change(report)
                 with self.assertRaises(ValueError): modern.validate(report, SOURCE, 9)
+
+
+class ModernGalleryReadinessTests(unittest.TestCase):
+    """Native receipt reader controls with explicitly synthetic operands."""
+
+    def setUp(self):
+        self.facility = "f/0/0/supermarket/0"
+        self.scan = synthetic_report()["facilities"][self.facility]
+        self.capture = {"facility": self.facility, "world_frame": 100,
+                        "scene_readiness": synthetic_scene(self.scan, self.facility)}
+
+    def test_complete_bounded_scene_and_original_view_distance_are_required(self):
+        modern.validate_scene(self.capture, self.scan)
+        for key, value in (("ready", False), ("facility", "f/0/0/parking/0"),
+                           ("scan_sha256", "a" * 64), ("world_frame", 99),
+                           ("world_frame", 100.0), ("camera_type", "THIRD_PERSON_BACK"),
+                           ("render_distance", 6), ("observer_raise_requests", 4)):
+            with self.subTest(key=key):
+                altered = deepcopy(self.capture); altered["scene_readiness"][key] = value
+                with self.assertRaises(ValueError): modern.validate_scene(altered, self.scan)
+
+    def test_target_requires_actual_matching_compiled_visible_architecture(self):
+        for key in ("target_matches", "target_compiled", "target_in_frustum"):
+            for value in (False, 1, None):
+                with self.subTest(key=key, value=value):
+                    altered = deepcopy(self.capture); altered["scene_readiness"][key] = value
+                    with self.assertRaises(ValueError): modern.validate_scene(altered, self.scan)
+        altered = deepcopy(self.capture); altered["scene_readiness"]["target"]["position"][0] += 1
+        with self.assertRaisesRegex(ValueError, "original complete facility scan"):
+            modern.validate_scene(altered, self.scan)
+        for key, value in (("type", "MISS"), ("position", [0, 70, -20])):
+            altered = deepcopy(self.capture); altered["scene_readiness"]["line_of_sight"][key] = value
+            with self.assertRaisesRegex(ValueError, "occludes"):
+                modern.validate_scene(altered, self.scan)
+
+    def test_camera_direction_is_checked_against_actual_target_coordinates(self):
+        for key, value in (("camera_look", [0, 1, 0]), ("aim_dot", .5),
+                           ("camera_position", [0, 1000, 0])):
+            with self.subTest(key=key):
+                altered = deepcopy(self.capture); altered["scene_readiness"][key] = value
+                with self.assertRaises(ValueError): modern.validate_scene(altered, self.scan)
+
+    def test_forecourt_kiosks_basement_and_unscanned_blocks_cannot_replace_architecture(self):
+        for key, value in (("position", [0, 74, 0]), ("position", [16, 69, 2]),
+                           ("block", "minecraft:bedrock"), ("state", "Block{minecraft:air}"),
+                           ("aim", [16.5, 74.5, -20])):
+            with self.subTest(key=key, value=value):
+                scan = deepcopy(self.scan); scan["scene_target"][key] = value
+                capture = deepcopy(self.capture); capture["scene_readiness"]["target"][key] = value
+                with self.assertRaises(ValueError): modern.validate_scene(capture, scan)
+
+    def test_sightline_cannot_skip_or_fabricate_unloaded_client_columns(self):
+        for mutate in (lambda s: s["ray_chunks"].pop(),
+                       lambda s: s["ray_chunks"][0].update(full=False),
+                       lambda s: s["ray_chunks"][0].update(full=1),
+                       lambda s: s["ray_chunks"][0].update(chunk=[99, 99]),
+                       lambda s: s["ray_chunks"].__setitem__(0, deepcopy(s["ray_chunks"][1]))):
+            altered = deepcopy(self.capture); mutate(altered["scene_readiness"])
+            with self.assertRaises(ValueError): modern.validate_scene(altered, self.scan)
+
+    def test_one_compiled_target_cannot_qualify_other_visible_missing_sections(self):
+        target = [v // 16 for v in self.scan["scene_target"]["position"]]
+        for key, value in (("full", False), ("compiled", False), ("in_view_distance", False),
+                           ("in_frustum", 1)):
+            with self.subTest(key=key):
+                altered = deepcopy(self.capture)
+                other = next(s for s in altered["scene_readiness"]["sections"] if s["section"] != target)
+                other[key] = value
+                with self.assertRaises(ValueError): modern.validate_scene(altered, self.scan)
+        for mutate in (lambda s: s["sections"].pop(),
+                       lambda s: s["sections"].__setitem__(0, deepcopy(s["sections"][1]))):
+            altered = deepcopy(self.capture); mutate(altered["scene_readiness"])
+            with self.assertRaises(ValueError): modern.validate_scene(altered, self.scan)
+
+    def test_actual_empty_sections_are_allowed_but_never_for_the_target(self):
+        target = [v // 16 for v in self.scan["scene_target"]["position"]]
+        altered = deepcopy(self.capture)
+        other = next(s for s in altered["scene_readiness"]["sections"] if s["section"] != target)
+        other.update(empty=True, compiled=False)
+        modern.validate_scene(altered, self.scan)
+        target_section = next(s for s in altered["scene_readiness"]["sections"] if s["section"] == target)
+        target_section.update(empty=True)
+        with self.assertRaisesRegex(ValueError, "visible compiled native section"):
+            modern.validate_scene(altered, self.scan)
+
+    def test_native_mesh_requests_cannot_substitute_for_actual_compilation(self):
+        target = [v // 16 for v in self.scan["scene_target"]["position"]]
+        for completion in (0, 99):
+            with self.subTest(observed_compiled_world_frame=completion):
+                altered = deepcopy(self.capture)
+                scene = altered["scene_readiness"]
+                other = next(s for s in scene["sections"] if s["section"] != target)
+                other["compiled"] = False
+                scene["native_mesh_preparation"] = {"api": "RenderSection.rebuildSectionAsync",
+                    "requests": [{"section": other["section"], "requested_world_frame": 90,
+                                  "observed_compiled_world_frame": completion}]}
+                with self.assertRaisesRegex(ValueError, "visible native gallery section is unloaded or uncompiled"):
+                    modern.validate_scene(altered, self.scan)
+
+    def test_native_mesh_requests_cannot_substitute_for_full_residency_or_visible_target(self):
+        for key, value in (("target_compiled", False), ("target_in_frustum", False),
+                           ("target_matches", False)):
+            altered = deepcopy(self.capture)
+            scene = altered["scene_readiness"]
+            scene["native_mesh_preparation"] = {"requests": [{"requested_world_frame": 90,
+                                                               "observed_compiled_world_frame": 99}]}
+            scene[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                modern.validate_scene(altered, self.scan)
+        altered = deepcopy(self.capture)
+        scene = altered["scene_readiness"]
+        scene["native_mesh_preparation"] = {"requests": [{"observed_compiled_world_frame": 99}]}
+        scene["ray_chunks"][0]["full"] = False
+        with self.assertRaisesRegex(ValueError, "unloaded, duplicated or unrelated client FULL chunk"):
+            modern.validate_scene(altered, self.scan)
+
+    def test_airport_sections_outside_original_native_view_are_accounted_for(self):
+        facility = "f/0/0/airport/0"
+        scan = synthetic_report()["facilities"][facility]
+        scene = synthetic_scene(scan, facility)
+        self.assertTrue(any(not item["in_view_distance"] for item in scene["sections"]))
+        modern.validate_scene({"facility": facility, "world_frame": 100, "scene_readiness": scene}, scan)
 
 
 class ModernCreationCaptureTests(unittest.TestCase):

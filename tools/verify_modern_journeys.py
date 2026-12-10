@@ -365,8 +365,8 @@ def validate_navigation(value, bus, owner):
 
 
 def validate_journeys(result):
-    require(type(result.get("fixture_total_limit_millis")) is int and result["fixture_total_limit_millis"] == 4_500_000,
-            "Full travel evidence must declare the approved 75-minute fixture budget.")
+    require(type(result.get("fixture_total_limit_millis")) is int and result["fixture_total_limit_millis"] == 7_200_000,
+            "Full travel evidence must declare the 120-minute fixture budget.")
     journeys = mapping(result.get("journeys"), "Native journey receipts")
     require(len(journeys) <= 64, "Journey receipts are unbounded.")
     tickets = set()

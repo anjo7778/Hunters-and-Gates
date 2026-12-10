@@ -61,6 +61,7 @@ GROWTH_NATIVE = (
     "simultaneousdistrictdamageretainsbothoriginalcustodiesandpaysonlyactualrepair",
     "paidshoplightingusesoriginalworkermaterialandunchangeddeed",
     "paidshopstorageremainsemptyandpreservesinstallationreceipt",
+    "commissioneddamageadmitsregionalsupplyandinvalidatesstalework",
 )
 GROWTH_JOURNEY = (
     "originalengineerautomaticallyreservesbuildsandopensanadditionalshopfromnewsales",
@@ -74,6 +75,10 @@ NATIVE_GROUPS = {
     "growth_journey": GROWTH_JOURNEY,
 }
 JVM_REQUIRED = {
+    "com.huntersandgates.city.ui.CityTerminalDevelopmentRowsTest": (
+        "developmentStatusRespectsRowBudgetAndRetainsEveryObservation",
+        "networkRowBudgetRemainsStrict",
+    ),
     "CityBuildingUpgradeStateTest": (
         "plannedLightingKeepsRetailOpenAndSettlesExistingInvoiceOnlyOnce",
         "paidUpgradeReceiptsSurviveJobCleanupWithoutInventingExternalCredit",

@@ -213,7 +213,12 @@ public final class NativeSocietyJudgmentAuthorityGameTests {
                     "The NPC's one actual original field is paid through native fatigue and its existing cooldown: "+fixture.diagnostic(ability.id()));
             var fields=helper.getLevel().getEntitiesOfClass(MonarchJudgmentDomain.class,fixture.hunter.getBoundingBox().inflate(8),f->f.ownedBy(fixture.hunter));
             helper.assertTrue(fields.size()==1&&fields.getFirst().leaseValid()&&MonarchJudgmentDomain.ownsPaidSource(fixture.hunter,null),
-                    "One original live controller owns the exact committed payment and the additional finite allowances");return fields.getFirst();
+                    "One original live controller owns the exact committed payment and the additional finite allowances");
+            // This case isolates the paid field's async accounting, rather than
+            // conflating it with a later unrelated native movement debit. The
+            // actual cast, owner, effects, deadlines and strict assertions stay.
+            cleanup.add(ControlledNativeDecisionScope.hold(fixture.hunter));
+            return fields.getFirst();
         }
         void harmAndPoison(LivingEntity enemy){
             float before=ally.getHealth();helper.assertTrue(ally.hurt(enemy.damageSources().mobAttack(enemy),8)&&ally.getHealth()<before,

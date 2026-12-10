@@ -130,11 +130,17 @@ public final class PowerRuntime {
     /** Attribution for a completed outcome, including the hit which just exhausted a paid reserve.
      * This does not authorize another effect: live effects must use ownsPaidMonarchLease. */
     public static boolean hasPaidMonarchOutcomeSource(LivingEntity actor,String abilityId){
+        return hasPaidMonarchOutcomeSource(actor,abilityId,null);
+    }
+    /** An independently paid follow-up cannot rely on its earlier used cast. */
+    public static boolean hasPaidMonarchOutcomeSource(LivingEntity actor,String abilityId,UUID excludedCast){
         if(actor==null||abilityId==null||!(actor.level() instanceof ServerLevel level)
                 ||!level.getServer().isSameThread()||!actor.isAlive()||actor.isRemoved())return false;
         return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.nativePaid
                 &&abilityId.equals(state.lease.abilityId())&&state.level==level
-                &&level.getGameTime()<state.until&&state.lease.valid(actor));
+                &&level.getGameTime()<state.until&&state.lease.valid(actor)
+                &&(excludedCast==null||NativeCastCommits.paidReceipt(actor,state.lease)
+                    .filter(receipt->!excludedCast.equals(receipt.eventId())).isPresent()));
     }
     /** Manifestation evidence belongs to the paid transformation itself, not an adjacent summon step. */
     public static boolean hasPaidMonarchManifestationSource(LivingEntity actor,String abilityId){

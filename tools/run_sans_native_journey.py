@@ -112,6 +112,7 @@ def verify_results(output,host):
             require(row['evasion_paid_native_mana']>0 and row['evasion_paid_native_debit']==row['evasion_paid_native_mana'] and row['evasion_actual_displacement']>.5
                     and row['evasion_native_recovery_ticks']>0 and row.get('evasion_observer_saw_pre_movement_position') is True
                     and row.get('evasion_real_arrow_passed_old_body') is True and row.get('evasion_source_and_capacity_released') is True
+                    and .19<row['evasion_native_walking_input_displacement']<.21 and row.get('evasion_native_walking_direction_preserved') is True
                     and row['evasion_disabled_real_arrow_health_lost']>0 and row.get('evasion_disabled_no_free_defense_or_payment') is True,
                     'Actual automatic evasion needs native debit/recovery before real body movement, real projectile miss and an actual disabled negative hit without free movement/payment')
             if archive is None:archive=row['archive_sha256']

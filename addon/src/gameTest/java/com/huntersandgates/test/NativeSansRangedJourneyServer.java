@@ -126,7 +126,7 @@ public final class NativeSansRangedJourneyServer {
         int prisonAt,prisonRequestedAt;double prisonBeforeMana;RangedBoneController prisonSource;RangedPrisonCore prisonCore;
         final List<NativeCastCommits.Receipt> prisonReceipts=new ArrayList<>();
         int evasionAt,unprotectedAt;double evasionBeforeMana,unprotectedMana;float evasionBeforeHealth,unprotectedHealth;boolean waitingUnprotected;
-        net.minecraft.world.phys.Vec3 evasionOrigin,unprotectedOrigin,evasionLook,evasionEye;
+        net.minecraft.world.phys.Vec3 evasionOrigin,unprotectedOrigin,evasionLook,evasionEye,evasionInputDelta;
         net.minecraft.world.entity.projectile.Arrow evasionArrow;boolean evasionSawOriginal;
         final List<NativeCastCommits.Receipt> evasionReceipts=new ArrayList<>();
         int shortcutAt;double shortcutBeforeMana;net.minecraft.world.phys.Vec3 shortcutOrigin;net.minecraft.server.level.ServerLevel shortcutWorld;
@@ -482,7 +482,14 @@ public final class NativeSansRangedJourneyServer {
             check(server.overworld().addFreshEntity(arrow),"Actual native approaching arrow joins the original world");return arrow;
         }
         void beginEvasion(){
-            var p=player.p;evasionAt=ticks;evasionBeforeMana=HunterMana.current(p);evasionBeforeHealth=p.getHealth();evasionOrigin=p.position();evasionEye=p.getEyePosition();evasionLook=p.getLookAngle();
+            var p=player.p;player.acknowledge();var beforeInput=p.position();double inputMana=HunterMana.current(p);
+            p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos(p.getX()+.2,p.getY(),p.getZ(),true));
+            evasionInputDelta=p.position().subtract(beforeInput);
+            check(evasionInputDelta.x>.19&&evasionInputDelta.x<.21&&Math.abs(evasionInputDelta.y)<.001&&Math.abs(evasionInputDelta.z)<.001,
+                    "Actual original native movement packet must accept the ordinary walking input before defensive planning");
+            check(HunterMana.current(p)==inputMana&&FamilyConstructs.count(p)==0,"Ordinary walking input has no evasion source or native mana cost");
+            report.put("evasion_native_walking_input_displacement",evasionInputDelta.length());
+            evasionAt=ticks;evasionBeforeMana=HunterMana.current(p);evasionBeforeHealth=p.getHealth();evasionOrigin=p.position();evasionEye=p.getEyePosition();evasionLook=p.getLookAngle();
             castWatch=NativeCastCommits.observe(p,60,receipt->{
                 check(receipt.ability()==PowerCatalog.get().abilities().get("sans_emergency_shortcut")&&receipt.paidAmount()>0,"Actual learned native evasion owns its payment");
                 check(p.position().equals(evasionOrigin),"Actual native payment/commit must precede automatic displacement");
@@ -509,10 +516,12 @@ public final class NativeSansRangedJourneyServer {
                 if(ticks-evasionAt<8)return;
                 check(evasionSawOriginal&&evasionReceipts.size()==1&&evasionBeforeMana-HunterMana.current(p)==evasionReceipts.getFirst().paidAmount(),"Exactly one native maneuver/debit and no prepayment motion");
                 check(p.position().distanceToSqr(evasionOrigin)>.25&&p.getHealth()==evasionBeforeHealth&&!p.isInvulnerable()&&!p.getAbilities().invulnerable&&!p.noPhysics,"Actual body must escape without immunity, noclip or HP protection");
+                check(p.position().subtract(evasionOrigin).dot(evasionInputDelta)>=-.001,"Actual paid correction must not reverse the accepted original native walking direction");
                 check(!evasionArrow.isRemoved()&&evasionArrow.position().subtract(evasionEye).dot(evasionLook)<-1,"Original real arrow must physically pass the old body while missing the actual displaced body");
                 check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Original paid evasion source/shared utility capacity must release exactly");
                 report.put("evasion_paid_native_mana",evasionReceipts.getFirst().paidAmount());report.put("evasion_paid_native_debit",evasionBeforeMana-HunterMana.current(p));
                 report.put("evasion_actual_displacement",p.position().distanceTo(evasionOrigin));report.put("evasion_observer_saw_pre_movement_position",true);report.put("evasion_real_arrow_passed_old_body",true);report.put("evasion_source_and_capacity_released",true);
+                report.put("evasion_native_walking_direction_preserved",true);
                 castWatch.close();evasionArrow.discard();automaticDodge(false);
                 waitingUnprotected=true;return;
             }

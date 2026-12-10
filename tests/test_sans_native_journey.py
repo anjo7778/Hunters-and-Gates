@@ -36,7 +36,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'evasion_preparation_only':True,'evasion_preparation_native_price':20,'evasion_preparation_kind':'STEP','evasion_retired_projectile_invalidates_snapshot':True,
                  'evasion_paid_native_mana':20,'evasion_paid_native_debit':20,'evasion_actual_displacement':1.25,'evasion_native_recovery_ticks':20,
                  'evasion_observer_saw_pre_movement_position':True,'evasion_real_arrow_passed_old_body':True,'evasion_source_and_capacity_released':True,
-                 'evasion_disabled_real_arrow_health_lost':2,'evasion_disabled_no_free_defense_or_payment':True}
+                 'evasion_disabled_real_arrow_health_lost':2,'evasion_disabled_no_free_defense_or_payment':True,
+                 'evasion_native_walking_input_displacement':.2,'evasion_native_walking_direction_preserved':True}
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
@@ -45,6 +46,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_predicted_route_is_not_actual_evasion(self):self.rows['adopted']['evasion_actual_displacement']=0;self.rejected()
     def test_actual_projectile_miss_and_negative_hit_are_required(self):self.rows['reopened']['evasion_disabled_real_arrow_health_lost']=0;self.rejected()
     def test_actual_native_evasion_source_must_release(self):self.rows['reopened']['evasion_source_and_capacity_released']=False;self.rejected()
+    def test_native_walking_packet_must_actually_move_the_original_body(self):self.rows['adopted']['evasion_native_walking_input_displacement']=0;self.rejected()
+    def test_paid_evasion_must_not_reverse_native_walking_input(self):self.rows['reopened']['evasion_native_walking_direction_preserved']=False;self.rejected()
     def rejected(self):
         self.save()
         with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)

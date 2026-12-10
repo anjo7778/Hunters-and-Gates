@@ -66,8 +66,28 @@ The `104a1d52` local complete absent attempt at the canonical 2-GiB profile fail
 its original outer 27-minute deadline from preparation start, with no final XML,
 1,353.234 native seconds and all 10,917 inputs unchanged. No OOM is established.
 Passive samples show active maximum-road terrain sampling, not a proven deadlock.
-The earlier 702-case 4-GiB diagnostic remains separately scoped. Hosted current
-absent and restart jobs have started; their pending outcomes are not passes.
+The earlier 702-case 4-GiB diagnostic remains separately scoped. The hosted
+`379544b2` absent gate now **passes all 702/702** at its canonical 2-GiB profile:
+exact multiplicities, zero failures/errors/skips, preparation/native exits zero,
+456.045 native seconds. Original artifact `16360140785` SHA-256:
+`03bc30f943bc559d096a68cf747ebe8d5c9b54f52b64e9e87d63b3d7ab13fed7`;
+XML `7d0ef97e002bc6d1c67c41dcfc94e036d64e8bed62fdbd4d7bb43390246c5dc0`.
+Local independent checking matches all 189 committed holder sources, the original
+source-derived inventory, input/launch hashes, raw receipts and both XML copies.
+This hosted pass does not erase the failed Windows deadline attempt.
+
+The [hosted ordinary restart](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48449692082/job/148832597051)
+also passes on `379544b2`: three JVMs, saved ticks 344 → 1728 → 1948, 24 stone,
+two charcoal, four clean settlements, one original cargo delivery and 45 wages.
+Original artifact `16359331346` SHA-256:
+`de086a2e6f3043a549f4246f7561316eba2f22a59a53442a92a6482d4c8dc599`.
+Its full native-host reader passes. A local Windows helper replay refuses the
+original Linux absolute receipt path; that replay is not called a pass and no
+receipt is rewritten. All 33 retained saved-owner hashes are separately checked.
+The complete local Windows restart remains its own independent passing proof.
+The later documentation/renderer-host-pin successor changes no gameplay or
+native-test bytes; its own new-source CI remains pending, not retrospectively
+qualified by these source-bound parent results.
 
 Broader hosted rendered failures remain separate. The `379544b2` push journey
 hits the original 240,000-ms first-extraction deadline; its watchdog catches

@@ -24,11 +24,12 @@ does not add Lost Cities to the managed pack.
 A published addon tag does not itself change the installed pack pin.
 
 Municipal operating services remain in draft PR #327. The December 9 Windows
-continuation verifies the complete 1,292-case Society-present native gate, an
-authored three-process restart and real generated delivery/furnace burning.
+continuation verifies complete 1,292-case Society-present and 702-case absent
+native gates, an authored three-process restart and real generated delivery/
+furnace burning on gameplay source `379544b2`.
 The full generated journey fails to native observer death before refill;
 complete generated operation, transportation journeys, autonomous recurring cycles,
-the complete native/rendered/hosted gates and a qualified combined baseline
+the remaining rendered/hosted gates and a qualified combined baseline
 remain required. See the source-specific [municipal acceptance record](modern-city-overhaul/MUNICIPAL_COMPLETION_STATUS.md).
 
 ## Project boundaries

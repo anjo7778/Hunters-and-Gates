@@ -73,6 +73,16 @@ EXPECTED = {
     'realpaidpreparationsurvivesuntildependentnativerecall',
     'reviewedmovementmetadataisscopedwithoutgrantingruntimenpcintent',
     'setuprunsoncebeforepaidprerequisiteandsurvivesreadinessretries',
+    'allepicoutcomesandarchivedfamilieskeepretiredguardenergyunavailable',
+    'confirmedepicguardpreservesnativeresultwithoutrevivingretiredenergy',
+    'nativeabsorptioncannotreviveretiredchargeorprogress',
+    'nativedodgerejectsexhaustedstaminaandexecuteswithrealcost',
+    'nativelatecancellationcannotreviveretiredchargeorprogress',
+    'nativerearhitresolutionbypassesfrontguardanddoesnotcreditkinetic',
+    'nativetankparryusesnativewindowandstaminawithoutretiredenergy',
+    'nativetankswordguardresolvesblockeddamagespendsstaminawithoutretiredenergy',
+    'nestednativehitcannotcreatearetiredchargereceipt',
+    'retiredchargedenialleavesordinarynativemeleeandprogressuntouched',
 }
 
 def verify(report):

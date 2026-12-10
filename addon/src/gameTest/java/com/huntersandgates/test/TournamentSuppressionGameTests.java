@@ -199,9 +199,9 @@ public final class TournamentSuppressionGameTests {
             var actor = fixture.player;
             fixture.state().Player = true;
             fixture.state().Level = 1000;
-            PowerProfiles.assignForTest(actor, PowerFamily.SANS);
+            PowerProfiles.ensureAwakening(actor);
             helper.assertTrue(TournamentSuppression.begin(actor, Rank.E, UUID.randomUUID()), "Suppression starts");
-            var starter = PowerCatalog.get().abilities().get("bone_barrage");
+            var starter = PowerCatalog.get().abilities().get("super_strength_1");
             var authority = PowerCatalog.get().abilities().values().stream().filter(a -> a.tier().equals("authority")).findFirst().orElseThrow();
             helper.assertTrue(TournamentSuppression.allowsAbility(actor, starter)
                             && !TournamentSuppression.allowsAbility(actor, authority)
@@ -394,9 +394,9 @@ public final class TournamentSuppressionGameTests {
                             && actor.hasEffect(MobEffects.DAMAGE_RESISTANCE),
                     "An unbounded preexisting potion is rejected rather than erased as if owned by the tournament");
             actor.removeEffect(MobEffects.DAMAGE_RESISTANCE);
-            PowerProfiles.assignForTest(actor, PowerFamily.LIGHTNING);
+            PowerProfiles.ensureAwakening(actor);
             helper.assertTrue(TournamentSuppression.begin(actor, Rank.S, UUID.randomUUID()), "Clean entrant can start");
-            var mantle = PowerCatalog.get().abilities().get("lightning_mantle");
+            var mantle = PowerCatalog.get().abilities().get("super_strength_2");
             actor.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.END_CRYSTAL));
             helper.assertTrue(!PowerEngine.execute(actor, mantle)
                             && !TournamentSuppression.allowsStep(actor, mantle.steps().getFirst())
@@ -406,8 +406,10 @@ public final class TournamentSuppressionGameTests {
             helper.assertTrue(PowerEngine.execute(actor, mantle), "Native starter buff can be cast inside its allowed division");
             helper.assertTrue(PowerCombat.castSession(actor) != null, "Cast created a tracked session");
             TournamentSuppression.end(actor);
-            helper.assertTrue(actor.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(
-                            ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle")) == null
+            helper.assertTrue(actor.getAttribute(Attributes.ATTACK_DAMAGE).getModifier(
+                            ResourceLocation.fromNamespaceAndPath("huntersgates", "super_strength_2")) == null
+                            && actor.getAttribute(Attributes.KNOCKBACK_RESISTANCE).getModifier(
+                            ResourceLocation.fromNamespaceAndPath("huntersgates", "super_strength_2")) == null
                             && PowerRuntime.activeCount(actor) == 0,
                     "Finishing removes the cast session's lingering power effects");
         }
@@ -563,7 +565,8 @@ public final class TournamentSuppressionGameTests {
             owner.setYRot(0);
             owner.setNoGravity(true);
             helper.getLevel().addNewPlayer(owner);
-            PowerProfiles.assignForTest(owner, PowerFamily.fromId("creation").orElseThrow());
+            fixture.qualifyJob(helper, com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
+            PowerProfiles.ensureAwakening(owner);
             UUID match = UUID.randomUUID();
             helper.assertTrue(TournamentSuppression.begin(owner, Rank.E, match), "Owner receives E limits");
             var spawn = owner.position().add(0, 0, 2);

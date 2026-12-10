@@ -28,7 +28,8 @@ public final class FamilySafetyGameTests {
     private static LivingEntity actor(GameTestHelper h){
         if(!cleanupRegistered){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.server.ServerStoppedEvent.class,e->{PLAYERS.forEach(TestHunters::close);PLAYERS.clear();});cleanupRegistered=true;}
         var fixture=TestHunters.awakened(h);PLAYERS.add(fixture);var actor=fixture.player;
-        com.huntersandgates.power.PowerProfiles.assignForTest(actor,com.huntersandgates.power.PowerFamily.fromId("vector_manipulation").orElseThrow());
+        h.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(actor).orElseThrow()==com.huntersandgates.classes.HunterRole.FIGHTER,
+                "Anonymous server-helper safety uses its actual native Fighter without independent acquisition");
         var pos=h.absolutePos(new BlockPos(3,2,2));actor.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);actor.setNoGravity(true);h.getLevel().addNewPlayer(actor);
         for(int i=0;i<61;i++)actor.tick();actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);actor.setHealth(20);return actor;
     }
@@ -50,6 +51,7 @@ public final class FamilySafetyGameTests {
         var pos=h.absolutePos(new BlockPos(3,2,2));
         actor.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
         actor.setNoAi(true);actor.setNoGravity(true);
+        actor.getEntityData().set(HunterEntity.DATA_HunterClass,"Tanker");
         actor.getPersistentData().putString("huntersgates_family_v1","vector_manipulation");
         NpcPowerProfiles.ensure(actor);h.getLevel().addFreshEntity(actor);
         actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);actor.setHealth(20);
@@ -66,7 +68,8 @@ public final class FamilySafetyGameTests {
         actor.setNoGravity(true);h.getLevel().addNewPlayer(actor);
         // Expire vanilla's actual spawn grace; never grant creative/invulnerable abilities.
         for(int i=0;i<61;i++)actor.tick();
-        com.huntersandgates.power.PowerProfiles.assignForTest(actor,com.huntersandgates.power.PowerFamily.fromId("vector_manipulation").orElseThrow());
+        h.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(actor).orElseThrow()==com.huntersandgates.classes.HunterRole.FIGHTER,
+                "Anonymous server-helper safety uses its actual native Fighter without independent acquisition");
         actor.removeAllEffects();actor.setAbsorptionAmount(0);actor.clearFire();
         actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);actor.setHealth(20);
         actor.invulnerableTime=0;actor.setDeltaMovement(Vec3.ZERO);
@@ -308,10 +311,14 @@ public final class FamilySafetyGameTests {
                         &&actor.getHealth()==health&&target.getHealth()==targetHealth&&actor.position().equals(position)
                         &&!actor.noPhysics&&!target.isNoAi()&&target.getAttributeValue(Attributes.MOVEMENT_SPEED)==speed,
                 "Rejected helpers allocate no state and change neither health, movement, collision nor target AI");
-        h.assertTrue(PowerOperations.reactive(actor,ability.id(),original)&&PowerOperations.activeCount(actor)==1,
-                "The same eligible NPC can use its genuine admitted catalog reaction");
+        h.assertTrue(!PowerOperations.reactive(actor,ability.id(),original),
+                "The archived Vector tag cannot reactivate its retired catalog reaction");
+        var barrier=PowerCatalog.get().abilities().get("barriers_1");
+        h.assertTrue(PowerRuntime.activate(actor,barrier.id(),barrier.steps().getFirst())&&PowerRuntime.activeCount(actor)==1,
+                "The same actual native Tank admits its canonical class barrier");
         PowerRuntime.clear(actor);
-        h.assertTrue(PowerOperations.activeCount(actor)==0,"Unified cleanup removes the admitted native reaction");
+        h.assertTrue(PowerOperations.activeCount(actor)==0&&PowerRuntime.activeCount(actor)==0,
+                "Unified cleanup removes the admitted native class barrier and all reaction state");
         h.succeed();
     }
     @GameTest(template="empty",timeoutTicks=100) public static void nativeNpcAutonomouslyCastsWithoutPlayerMana(GameTestHelper h){
@@ -328,7 +335,7 @@ public final class FamilySafetyGameTests {
     }
     @GameTest(template="empty") public static void defeatedSummonCannotFarmNativeProgression(GameTestHelper h){
         try(var fixture=TestHunters.awakened(h)){
-            com.huntersandgates.power.PowerProfiles.assignForTest(fixture.player,com.huntersandgates.power.PowerFamily.SANS);
+            h.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(fixture.player).isPresent(),"Temporary reward safety retains the actual native class");
             afterTest(h,()->PowerCombat.clear(fixture.player));
             fixture.state().Player=true;double xp=fixture.state().Xp,level=fixture.state().Level;int vanillaXp=fixture.player.totalExperience;
             var pos=h.absolutePos(new BlockPos(3,2,2));fixture.player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);

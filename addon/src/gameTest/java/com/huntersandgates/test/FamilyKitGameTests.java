@@ -345,6 +345,7 @@ public final class FamilyKitGameTests {
                 h.assertTrue(npc?managed.cooldown(ability.id()):AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id()),"Native cooldown missing: "+ability.id());
                 if(npc)h.assertTrue(managed.fatigue()>0,"Successful native NPC cast pays its existing fatigue: "+ability.id());
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
+                observePlague(ability,"after_cast");
                 trigger(ability);
                 if(extensionEvidence!=null)extensionEvidence.afterCast();
                 if(ability.id().equals(com.huntersandgates.families.sans.SkeletalCataclysmRules.ID)){
@@ -401,6 +402,23 @@ public final class FamilyKitGameTests {
                 }
             }
         }
+        void observePlague(PowerCatalog.Ability ability,String phase){
+            if(!ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN))return;
+            new NativeFailureObservation("family_plague_"+(npc?"npc_":"player_")+phase,line->com.mojang.logging.LogUtils.getLogger().info(line)).capture(()->{
+                var facts=new LinkedHashMap<String,Object>();var level=h.getLevel();
+                facts.put("world_tick",level.getGameTime());facts.put("actor",actor.getUUID().toString());facts.put("target",target.getUUID().toString());
+                facts.put("actor_ticks",actor.tickCount);facts.put("target_ticks",target.tickCount);facts.put("actor_lookup",level.getEntity(actor.getUUID())==actor);facts.put("target_lookup",level.getEntity(target.getUUID())==target);
+                facts.put("actor_ticking",level.isPositionEntityTicking(actor.blockPosition()));facts.put("target_ticking",level.isPositionEntityTicking(target.blockPosition()));
+                facts.put("target_health",target.getHealth());facts.put("before_target_health",beforeTarget);facts.put("target_invulnerability",target.invulnerableTime);
+                facts.put("target_poison",target.hasEffect(MobEffects.POISON));facts.put("target_infectable",com.huntersandgates.monarch.MonarchFields.infectable(target));
+                facts.put("active_domains",PowerRuntime.activeTechniques(actor,PowerCatalog.Operator.DOMAIN));
+                var step=ability.steps().stream().filter(v->v.type()==PowerCatalog.Operator.DOMAIN).findFirst().orElseThrow();
+                var nearby=PowerTargets.hostiles(actor,step.number("radius",7),8);facts.put("original_target_rank",nearby.indexOf(target));
+                int index=0;for(var body:nearby){var row=new LinkedHashMap<String,Object>();row.put("uuid",body.getUUID().toString());row.put("type",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).toString());
+                    row.put("position",body.position().toString());row.put("distance",actor.distanceTo(body));row.put("ticks",body.tickCount);row.put("health",body.getHealth());row.put("poison",body.hasEffect(MobEffects.POISON));row.put("infectable",com.huntersandgates.monarch.MonarchFields.infectable(body));row.put("fire",body.isOnFire());facts.put("hostile_"+index++,row);}
+                return facts;
+            });
+        }
         void verify(PowerCatalog.Ability ability,boolean familyProbeVerified){
             boolean evidence=false;
             for(var spec:ability.steps()){
@@ -449,7 +467,14 @@ public final class FamilyKitGameTests {
                     case EXTENSION -> familyProbeVerified;
                 };
             }
-            h.assertTrue(evidence,"No functional gameplay outcome for "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
+            if(!evidence)observePlague(ability,"failed_outcome");
+            String failure="No functional gameplay outcome for "+ability.id()+(npc?managed.diagnostic(ability.id()):"");
+            if(!evidence&&failure.length()>900){
+                try{Files.writeString(Path.of("family-failure-details.jsonl"),new GsonBuilder().create().toJson(Map.of("ability",ability.id(),"npc",npc,"actor",actor.getUUID().toString(),"target",target.getUUID().toString(),"diagnostic",failure))+"\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);}
+                catch(java.io.IOException ignored){com.mojang.logging.LogUtils.getLogger().warn("Could not retain full family failure detail");}
+                failure=failure.substring(0,850)+" (full original diagnostic: family-failure-details.jsonl)";
+            }
+            h.assertTrue(evidence,failure);
             if(!npc){h.assertTrue(fixture.state().Level==nativeLevel&&NativeHunterAccess.rank(actor).equals(nativeRank)&&NativeHunterAccess.hunterClass(actor).toString().equals(nativeClass),"Power changed native progression: "+ability.id());}
         }
         void cleanupAbility(){

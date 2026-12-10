@@ -153,7 +153,8 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
             minimumY=Math.min(minimumY,body.getY());
             helper.assertTrue(delta<=1.5,"Every position after initial setup comes from bounded ordinary native movement");
             helper.assertTrue(body.getY()>=target.groundY()+1-.001&&body.fallDistance<.1,
-                    "Actual ordinary motion remains above the original foundation without falling through its unsupported outer edge");
+                    "Actual ordinary motion remains above the original foundation without falling through its unsupported outer edge; "+diagnostics()
+                            +"/velocity="+body.getDeltaMovement()+"/fallDistance="+body.fallDistance+"/tick="+level.getGameTime());
             if(!walking){
                 if(!body.onGround())return;
                 Vec3 queryPosition=body.position();

@@ -81,6 +81,15 @@ public final class CityLifeCodec {
             JsonObject ore=new JsonObject();ore.addProperty("source",s.municipalOreSource);ore.addProperty("mask",s.municipalOreMask);
             root.add("municipalOre",ore);
         }
+        if(s.naturalDeposits.size()>0){
+            var deposits=new JsonObject();deposits.addProperty("schema",1);var chunks=new JsonArray();
+            for(var entry:s.naturalDeposits.chunks()){
+                var row=new JsonObject();row.addProperty("x",entry.x());row.addProperty("z",entry.z());
+                row.addProperty("census",entry.census());row.addProperty("cells",entry.cells());row.addProperty("retired",entry.retired());
+                chunks.add(row);
+            }
+            deposits.add("chunks",chunks);root.add("naturalDeposits",deposits);
+        }
         if(!s.additionalMunicipalOre.isEmpty()){
             var sources=new JsonArray();s.additionalMunicipalOre.forEach((source,mask)->{
                 var ore=new JsonObject();ore.addProperty("source",source);ore.addProperty("mask",mask);sources.add(ore);
@@ -103,7 +112,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","additionalMunicipalOre","development","housingDevelopment","housing","additionalDevelopments","additionalHousing","developmentCursor","constructionWorks","cityGrowthCursor"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("naturalDeposits","powerObservations","waterObservations","municipalOre","additionalMunicipalOre","development","housingDevelopment","housing","additionalDevelopments","additionalHousing","developmentCursor","constructionWorks","cityGrowthCursor"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -325,6 +334,20 @@ public final class CityLifeCodec {
             String id=text(row,"facility",128,false);int value=integer(row,"value",0,6);
             if(!CityLifeState.validWaterObservation(s.property(id),value))throw invalid();
             put(s.waterObservations,id,value);
+        }
+        if(root.has("naturalDeposits")){
+            var deposits=object(root.get("naturalDeposits"));fields(deposits,"schema","chunks");
+            if(number(deposits,"schema",1,1)!=1||s.infrastructureFingerprint.isEmpty())throw invalid();
+            var chunks=array(deposits,"chunks",MunicipalNaturalDepositLedger.MAX_CHUNKS);
+            if(chunks.size()==0)throw invalid();
+            for(var raw:chunks){
+                var row=object(raw);fields(row,"x","z","census","cells","retired");
+                s.naturalDeposits.restore(new MunicipalNaturalDepositLedger.Chunk(
+                        integer(row,"x",-MunicipalNaturalDepositLedger.MAX_CHUNK_COORDINATE,MunicipalNaturalDepositLedger.MAX_CHUNK_COORDINATE),
+                        integer(row,"z",-MunicipalNaturalDepositLedger.MAX_CHUNK_COORDINATE,MunicipalNaturalDepositLedger.MAX_CHUNK_COORDINATE),
+                        text(row,"census",64,false),integer(row,"cells",1,MunicipalNaturalDepositLedger.MAX_CELLS),
+                        number(row,"retired",1,(1L<<MunicipalNaturalDepositLedger.MAX_CELLS)-1)));
+            }
         }
         if(root.has("municipalOre")){
             var ore=object(root.get("municipalOre"));fields(ore,"source","mask");

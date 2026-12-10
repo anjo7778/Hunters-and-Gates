@@ -1,0 +1,256 @@
+Compiled from "StatInvestmentHelper.java"
+public final class net.solocraft.util.StatInvestmentHelper {
+  public static final int PERCEPTION_CAP;
+    descriptor: I
+
+  private net.solocraft.util.StatInvestmentHelper();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 23: 0
+      line 24: 4
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lnet/solocraft/util/StatInvestmentHelper;
+
+  public static void invest(net.minecraft.world.entity.Entity, net.solocraft.util.StatInvestmentHelper$Stat);
+    descriptor: (Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/StatInvestmentHelper$Stat;)V
+    Code:
+       0: aload_0
+       1: ifnull        8
+       4: aload_1
+       5: ifnonnull     9
+       8: return
+       9: aload_0
+      10: getstatic     #7                  // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      13: aconst_null
+      14: invokevirtual #13                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      17: checkcast     #19                 // class java/util/Optional
+      20: new           #21                 // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      23: dup
+      24: invokespecial #23                 // Method net/solocraft/network/SololevelingModVariables$PlayerVariables."<init>":()V
+      27: invokevirtual #24                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      30: checkcast     #21                 // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      33: astore_2
+      34: aload_0
+      35: aload_1
+      36: aload_2
+      37: getfield      #28                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.investvalue:D
+      40: invokestatic  #32                 // Method net/solocraft/util/SkillPointRules.investmentSize:(D)I
+      43: invokestatic  #38                 // Method invest:(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/StatInvestmentHelper$Stat;I)V
+      46: return
+    LineNumberTable:
+      line 30: 0
+      line 31: 8
+      line 32: 9
+      line 33: 14
+      line 34: 27
+      line 35: 34
+      line 36: 46
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      47     0 entity   Lnet/minecraft/world/entity/Entity;
+          0      47     1  stat   Lnet/solocraft/util/StatInvestmentHelper$Stat;
+         34      13     2 current   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+
+  public static void invest(net.minecraft.world.entity.Entity, net.solocraft.util.StatInvestmentHelper$Stat, int);
+    descriptor: (Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/StatInvestmentHelper$Stat;I)V
+    Code:
+       0: aload_0
+       1: ifnull        8
+       4: aload_1
+       5: ifnonnull     9
+       8: return
+       9: aload_0
+      10: getstatic     #7                  // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      13: aconst_null
+      14: invokevirtual #13                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      17: checkcast     #19                 // class java/util/Optional
+      20: new           #21                 // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      23: dup
+      24: invokespecial #23                 // Method net/solocraft/network/SololevelingModVariables$PlayerVariables."<init>":()V
+      27: invokevirtual #24                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      30: checkcast     #21                 // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      33: astore_3
+      34: iload_2
+      35: aload_3
+      36: getfield      #44                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.SkillPoints:D
+      39: invokestatic  #47                 // Method net/solocraft/util/SkillPointRules.spendable:(D)I
+      42: invokestatic  #50                 // Method net/solocraft/util/SkillPointRules.resolveInvestment:(II)Lnet/solocraft/util/SkillPointRules$Investment;
+      45: astore        4
+      47: aload         4
+      49: invokevirtual #54                 // Method net/solocraft/util/SkillPointRules$Investment.isEmpty:()Z
+      52: ifeq          56
+      55: return
+      56: aload         4
+      58: invokevirtual #60                 // Method net/solocraft/util/SkillPointRules$Investment.attributesGained:()I
+      61: istore        5
+      63: aload_1
+      64: getstatic     #64                 // Field net/solocraft/util/StatInvestmentHelper$Stat.PERCEPTION:Lnet/solocraft/util/StatInvestmentHelper$Stat;
+      67: if_acmpne     102
+      70: bipush        100
+      72: aload_3
+      73: getfield      #70                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.perception:D
+      76: invokestatic  #73                 // Method java/lang/Math.floor:(D)D
+      79: d2i
+      80: isub
+      81: istore        6
+      83: iload         5
+      85: iconst_0
+      86: iload         6
+      88: invokestatic  #79                 // Method java/lang/Math.max:(II)I
+      91: invokestatic  #83                 // Method java/lang/Math.min:(II)I
+      94: istore        5
+      96: iload         5
+      98: ifgt          102
+     101: return
+     102: iload         5
+     104: invokestatic  #86                 // Method net/solocraft/util/SkillPointRules.costFor:(I)I
+     107: aload         4
+     109: invokevirtual #90                 // Method net/solocraft/util/SkillPointRules$Investment.skillPointsSpent:()I
+     112: invokestatic  #83                 // Method java/lang/Math.min:(II)I
+     115: istore        6
+     117: iload         5
+     119: istore        7
+     121: aload_0
+     122: getstatic     #7                  // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+     125: aconst_null
+     126: invokevirtual #13                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+     129: checkcast     #19                 // class java/util/Optional
+     132: iload         6
+     134: aload_1
+     135: iload         7
+     137: aload_0
+     138: invokedynamic #93,  0             // InvokeDynamic #0:accept:(ILnet/solocraft/util/StatInvestmentHelper$Stat;ILnet/minecraft/world/entity/Entity;)Ljava/util/function/Consumer;
+     143: invokevirtual #97                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     146: return
+    LineNumberTable:
+      line 43: 0
+      line 44: 8
+      line 45: 9
+      line 46: 14
+      line 47: 27
+      line 48: 34
+      line 50: 39
+      line 48: 42
+      line 51: 47
+      line 52: 55
+      line 54: 56
+      line 55: 63
+      line 56: 70
+      line 57: 83
+      line 58: 96
+      line 59: 101
+      line 63: 102
+      line 64: 109
+      line 63: 112
+      line 65: 117
+      line 66: 121
+      line 67: 143
+      line 81: 146
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         83      19     6 headroom   I
+          0     147     0 entity   Lnet/minecraft/world/entity/Entity;
+          0     147     1  stat   Lnet/solocraft/util/StatInvestmentHelper$Stat;
+          0     147     2 requested   I
+         34     113     3 current   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+         47     100     4 investment   Lnet/solocraft/util/SkillPointRules$Investment;
+         63      84     5  gain   I
+        117      30     6  cost   I
+        121      26     7 granted   I
+
+  private static void lambda$invest$0(int, net.solocraft.util.StatInvestmentHelper$Stat, int, net.minecraft.world.entity.Entity, net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    descriptor: (ILnet/solocraft/util/StatInvestmentHelper$Stat;ILnet/minecraft/world/entity/Entity;Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V
+    Code:
+       0: aload         4
+       2: dconst_0
+       3: aload         4
+       5: getfield      #44                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.SkillPoints:D
+       8: invokestatic  #47                 // Method net/solocraft/util/SkillPointRules.spendable:(D)I
+      11: iload_0
+      12: isub
+      13: i2d
+      14: invokestatic  #101                // Method java/lang/Math.max:(DD)D
+      17: putfield      #44                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.SkillPoints:D
+      20: aload_1
+      21: invokevirtual #104                // Method net/solocraft/util/StatInvestmentHelper$Stat.ordinal:()I
+      24: tableswitch   { // 0 to 4
+
+                     0: 60
+
+                     1: 75
+
+                     2: 90
+
+                     3: 105
+
+                     4: 120
+               default: 132
+          }
+      60: aload         4
+      62: dup
+      63: getfield      #107                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Strength:D
+      66: iload_2
+      67: i2d
+      68: dadd
+      69: putfield      #107                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Strength:D
+      72: goto          132
+      75: aload         4
+      77: dup
+      78: getfield      #110                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Speed:D
+      81: iload_2
+      82: i2d
+      83: dadd
+      84: putfield      #110                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Speed:D
+      87: goto          132
+      90: aload         4
+      92: dup
+      93: getfield      #70                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.perception:D
+      96: iload_2
+      97: i2d
+      98: dadd
+      99: putfield      #70                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.perception:D
+     102: goto          132
+     105: aload         4
+     107: dup
+     108: getfield      #113                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Vitality:D
+     111: iload_2
+     112: i2d
+     113: dadd
+     114: putfield      #113                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Vitality:D
+     117: goto          132
+     120: aload         4
+     122: dup
+     123: getfield      #116                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Intelligence:D
+     126: iload_2
+     127: i2d
+     128: dadd
+     129: putfield      #116                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Intelligence:D
+     132: aload         4
+     134: aload_3
+     135: invokevirtual #119                // Method net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V
+     138: return
+    LineNumberTable:
+      line 70: 0
+      line 71: 8
+      line 70: 14
+      line 72: 20
+      line 73: 60
+      line 74: 75
+      line 75: 90
+      line 76: 105
+      line 77: 120
+      line 79: 132
+      line 80: 138
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0     139     0  cost   I
+          0     139     1  stat   Lnet/solocraft/util/StatInvestmentHelper$Stat;
+          0     139     2 granted   I
+          0     139     3 entity   Lnet/minecraft/world/entity/Entity;
+          0     139     4 capability   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+}

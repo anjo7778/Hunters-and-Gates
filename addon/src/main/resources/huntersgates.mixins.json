@@ -19,6 +19,7 @@
     "NativeUnlimitedLevelDefaultMixin",
     "NativeLevelBatchMixin",
     "NativeProjectedManaBasisMixin",
+    "NativeCheckedManaMixin",
     "NativeProjectedRegenMixin",
     "NativeProjectedStrengthMixin",
     "NativeProjectedVitalsMixin",

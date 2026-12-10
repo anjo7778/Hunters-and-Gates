@@ -1,0 +1,230 @@
+Compiled from "PlayerVitalSync.java"
+public final class net.solocraft.util.PlayerVitalSync {
+  private static final double CREATIVE_MANA;
+    descriptor: D
+
+  private static final double ARMOR_PER_VITALITY;
+    descriptor: D
+
+  private net.solocraft.util.PlayerVitalSync();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 17: 0
+      line 18: 4
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lnet/solocraft/util/PlayerVitalSync;
+
+  public static void applyDerivedAttributes(net.minecraft.world.entity.player.Player);
+    descriptor: (Lnet/minecraft/world/entity/player/Player;)V
+    Code:
+       0: aload_0
+       1: getstatic     #7                  // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+       4: aconst_null
+       5: invokevirtual #13                 // Method net/minecraft/world/entity/player/Player.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+       8: checkcast     #19                 // class java/util/Optional
+      11: aload_0
+      12: invokedynamic #21,  0             // InvokeDynamic #0:accept:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/function/Consumer;
+      17: invokevirtual #25                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      20: return
+    LineNumberTable:
+      line 21: 0
+      line 30: 20
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      21     0 player   Lnet/minecraft/world/entity/player/Player;
+
+  public static void restoreAfterRespawn(net.minecraft.server.level.ServerPlayer);
+    descriptor: (Lnet/minecraft/server/level/ServerPlayer;)V
+    Code:
+       0: aload_0
+       1: invokestatic  #29                 // Method applyDerivedAttributes:(Lnet/minecraft/world/entity/player/Player;)V
+       4: aload_0
+       5: getstatic     #7                  // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+       8: aconst_null
+       9: invokevirtual #35                 // Method net/minecraft/server/level/ServerPlayer.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #19                 // class java/util/Optional
+      15: aload_0
+      16: invokedynamic #38,  0             // InvokeDynamic #1:accept:(Lnet/minecraft/server/level/ServerPlayer;)Ljava/util/function/Consumer;
+      21: invokevirtual #25                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      24: aload_0
+      25: aload_0
+      26: invokevirtual #41                 // Method net/minecraft/server/level/ServerPlayer.getMaxHealth:()F
+      29: invokevirtual #45                 // Method net/minecraft/server/level/ServerPlayer.setHealth:(F)V
+      32: aload_0
+      33: invokestatic  #49                 // Method syncClientState:(Lnet/minecraft/server/level/ServerPlayer;)V
+      36: return
+    LineNumberTable:
+      line 33: 0
+      line 34: 4
+      line 41: 24
+      line 42: 32
+      line 43: 36
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      37     0 player   Lnet/minecraft/server/level/ServerPlayer;
+
+  public static void refreshClientState(net.minecraft.server.level.ServerPlayer);
+    descriptor: (Lnet/minecraft/server/level/ServerPlayer;)V
+    Code:
+       0: aload_0
+       1: invokestatic  #29                 // Method applyDerivedAttributes:(Lnet/minecraft/world/entity/player/Player;)V
+       4: aload_0
+       5: getstatic     #7                  // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+       8: aconst_null
+       9: invokevirtual #35                 // Method net/minecraft/server/level/ServerPlayer.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #19                 // class java/util/Optional
+      15: aload_0
+      16: invokedynamic #53,  0             // InvokeDynamic #2:accept:(Lnet/minecraft/server/level/ServerPlayer;)Ljava/util/function/Consumer;
+      21: invokevirtual #25                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      24: aload_0
+      25: invokestatic  #49                 // Method syncClientState:(Lnet/minecraft/server/level/ServerPlayer;)V
+      28: return
+    LineNumberTable:
+      line 46: 0
+      line 47: 4
+      line 48: 24
+      line 49: 28
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      29     0 player   Lnet/minecraft/server/level/ServerPlayer;
+
+  private static void syncClientState(net.minecraft.server.level.ServerPlayer);
+    descriptor: (Lnet/minecraft/server/level/ServerPlayer;)V
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field net/minecraft/server/level/ServerPlayer.connection:Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+       4: new           #58                 // class net/minecraft/network/protocol/game/ClientboundUpdateAttributesPacket
+       7: dup
+       8: aload_0
+       9: invokevirtual #60                 // Method net/minecraft/server/level/ServerPlayer.getId:()I
+      12: aload_0
+      13: invokevirtual #64                 // Method net/minecraft/server/level/ServerPlayer.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+      16: invokevirtual #68                 // Method net/minecraft/world/entity/ai/attributes/AttributeMap.getSyncableAttributes:()Ljava/util/Collection;
+      19: invokespecial #74                 // Method net/minecraft/network/protocol/game/ClientboundUpdateAttributesPacket."<init>":(ILjava/util/Collection;)V
+      22: invokevirtual #77                 // Method net/minecraft/server/network/ServerGamePacketListenerImpl.send:(Lnet/minecraft/network/protocol/Packet;)V
+      25: aload_0
+      26: getfield      #54                 // Field net/minecraft/server/level/ServerPlayer.connection:Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+      29: new           #83                 // class net/minecraft/network/protocol/game/ClientboundSetHealthPacket
+      32: dup
+      33: aload_0
+      34: invokevirtual #85                 // Method net/minecraft/server/level/ServerPlayer.getHealth:()F
+      37: aload_0
+      38: invokevirtual #88                 // Method net/minecraft/server/level/ServerPlayer.getFoodData:()Lnet/minecraft/world/food/FoodData;
+      41: invokevirtual #92                 // Method net/minecraft/world/food/FoodData.getFoodLevel:()I
+      44: aload_0
+      45: invokevirtual #88                 // Method net/minecraft/server/level/ServerPlayer.getFoodData:()Lnet/minecraft/world/food/FoodData;
+      48: invokevirtual #97                 // Method net/minecraft/world/food/FoodData.getSaturationLevel:()F
+      51: invokespecial #100                // Method net/minecraft/network/protocol/game/ClientboundSetHealthPacket."<init>":(FIF)V
+      54: invokevirtual #77                 // Method net/minecraft/server/network/ServerGamePacketListenerImpl.send:(Lnet/minecraft/network/protocol/Packet;)V
+      57: return
+    LineNumberTable:
+      line 52: 0
+      line 53: 25
+      line 54: 57
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      58     0 player   Lnet/minecraft/server/level/ServerPlayer;
+
+  private static void lambda$refreshClientState$2(net.minecraft.server.level.ServerPlayer, net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    descriptor: (Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #103                // Method net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V
+       5: return
+    LineNumberTable:
+      line 47: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       6     0 player   Lnet/minecraft/server/level/ServerPlayer;
+          0       6     1 variables   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+
+  private static void lambda$restoreAfterRespawn$1(net.minecraft.server.level.ServerPlayer, net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    descriptor: (Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #109                // Method net/minecraft/server/level/ServerPlayer.isCreative:()Z
+       5: ifeq          14
+       8: ldc2_w        #113                // double 1000000.0d
+      11: goto          26
+      14: ldc2_w        #115                // double 1000.0d
+      17: ldc2_w        #117                // double 100.0d
+      20: aload_0
+      21: invokestatic  #119                // Method net/solocraft/util/TemporaryStatBonusManager.effectiveIntelligence:(Lnet/minecraft/world/entity/Entity;)D
+      24: dmul
+      25: dadd
+      26: putfield      #125                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Mana:D
+      29: aload_1
+      30: aload_1
+      31: getfield      #125                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Mana:D
+      34: putfield      #129                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+      37: aload_1
+      38: dconst_0
+      39: putfield      #132                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Fatigue:D
+      42: aload_1
+      43: aload_0
+      44: invokevirtual #103                // Method net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V
+      47: return
+    LineNumberTable:
+      line 35: 0
+      line 36: 14
+      line 37: 29
+      line 38: 37
+      line 39: 42
+      line 40: 47
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      48     0 player   Lnet/minecraft/server/level/ServerPlayer;
+          0      48     1 variables   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+
+  private static void lambda$applyDerivedAttributes$0(net.minecraft.world.entity.player.Player, net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V
+    Code:
+       0: aload_0
+       1: getstatic     #135                // Field net/minecraft/world/entity/ai/attributes/Attributes.MAX_HEALTH:Lnet/minecraft/core/Holder;
+       4: invokevirtual #141                // Method net/minecraft/world/entity/player/Player.getAttribute:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+       7: astore_2
+       8: aload_2
+       9: ifnull        28
+      12: aload_2
+      13: ldc2_w        #145                // double 20.0d
+      16: ldc2_w        #147                // double 0.5d
+      19: aload_1
+      20: getfield      #149                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Vitality:D
+      23: dmul
+      24: dadd
+      25: invokevirtual #152                // Method net/minecraft/world/entity/ai/attributes/AttributeInstance.setBaseValue:(D)V
+      28: aload_0
+      29: getstatic     #158                // Field net/minecraft/world/entity/ai/attributes/Attributes.ARMOR:Lnet/minecraft/core/Holder;
+      32: invokevirtual #141                // Method net/minecraft/world/entity/player/Player.getAttribute:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+      35: astore_3
+      36: aload_3
+      37: ifnull        52
+      40: aload_3
+      41: ldc2_w        #161                // double 0.06d
+      44: aload_1
+      45: getfield      #149                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Vitality:D
+      48: dmul
+      49: invokevirtual #152                // Method net/minecraft/world/entity/ai/attributes/AttributeInstance.setBaseValue:(D)V
+      52: return
+    LineNumberTable:
+      line 22: 0
+      line 23: 8
+      line 24: 12
+      line 26: 28
+      line 27: 36
+      line 28: 40
+      line 29: 52
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      53     0 player   Lnet/minecraft/world/entity/player/Player;
+          0      53     1 variables   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+          8      45     2 maxHealth   Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+         36      17     3 armor   Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+}

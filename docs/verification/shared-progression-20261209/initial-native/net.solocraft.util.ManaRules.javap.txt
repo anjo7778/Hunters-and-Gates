@@ -1,0 +1,466 @@
+Compiled from "ManaRules.java"
+public final class net.solocraft.util.ManaRules {
+  public static final double BASE_MAXIMUM_MANA;
+    descriptor: D
+
+  public static final double MANA_PER_INTELLIGENCE;
+    descriptor: D
+
+  private static final double[] STAGE_LOAD;
+    descriptor: [D
+
+  private net.solocraft.util.ManaRules();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 30: 0
+      line 31: 4
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lnet/solocraft/util/ManaRules;
+
+  public static double costBasis(net.minecraft.world.entity.Entity);
+    descriptor: (Lnet/minecraft/world/entity/Entity;)D
+    Code:
+       0: aload_0
+       1: ifnonnull     8
+       4: ldc2_w        #9                  // double 1000.0d
+       7: dreturn
+       8: aload_0
+       9: invokestatic  #11                 // Method net/solocraft/util/TemporaryStatBonusManager.effectiveIntelligence:(Lnet/minecraft/world/entity/Entity;)D
+      12: invokestatic  #17                 // Method maximumManaFor:(D)D
+      15: dreturn
+    LineNumberTable:
+      line 78: 0
+      line 79: 4
+      line 80: 8
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      16     0 entity   Lnet/minecraft/world/entity/Entity;
+
+  public static double flatManaBonus(net.minecraft.world.entity.Entity);
+    descriptor: (Lnet/minecraft/world/entity/Entity;)D
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: dconst_0
+       5: dreturn
+       6: aload_0
+       7: getstatic     #21                 // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      10: aconst_null
+      11: invokevirtual #27                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      14: checkcast     #33                 // class java/util/Optional
+      17: invokedynamic #35,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      22: invokevirtual #39                 // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      25: dconst_0
+      26: invokestatic  #43                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      29: invokevirtual #49                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      32: checkcast     #44                 // class java/lang/Double
+      35: invokevirtual #53                 // Method java/lang/Double.doubleValue:()D
+      38: dreturn
+    LineNumberTable:
+      line 85: 0
+      line 86: 4
+      line 87: 6
+      line 88: 22
+      line 89: 26
+      line 87: 38
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      39     0 entity   Lnet/minecraft/world/entity/Entity;
+
+  public static double maximumMana(net.minecraft.world.entity.Entity);
+    descriptor: (Lnet/minecraft/world/entity/Entity;)D
+    Code:
+       0: aload_0
+       1: invokestatic  #57                 // Method costBasis:(Lnet/minecraft/world/entity/Entity;)D
+       4: aload_0
+       5: invokestatic  #60                 // Method flatManaBonus:(Lnet/minecraft/world/entity/Entity;)D
+       8: dadd
+       9: dreturn
+    LineNumberTable:
+      line 97: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0 entity   Lnet/minecraft/world/entity/Entity;
+
+  public static double maximumManaFor(double);
+    descriptor: (D)D
+    Code:
+       0: ldc2_w        #9                  // double 1000.0d
+       3: ldc2_w        #63                 // double 100.0d
+       6: dconst_0
+       7: dload_0
+       8: invokestatic  #65                 // Method java/lang/Math.max:(DD)D
+      11: dmul
+      12: dadd
+      13: dreturn
+    LineNumberTable:
+      line 106: 0
+      line 107: 8
+      line 106: 13
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      14     0 intelligence   D
+
+  public static double stageLoad(int);
+    descriptor: (I)D
+    Code:
+       0: getstatic     #71                 // Field STAGE_LOAD:[D
+       3: iconst_1
+       4: iconst_5
+       5: iload_0
+       6: invokestatic  #75                 // Method java/lang/Math.min:(II)I
+       9: invokestatic  #79                 // Method java/lang/Math.max:(II)I
+      12: daload
+      13: dreturn
+    LineNumberTable:
+      line 112: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      14     0 stage   I
+
+  public static double effectLoad(int);
+    descriptor: (I)D
+    Code:
+       0: dconst_1
+       1: ldc2_w        #81                 // double 0.15d
+       4: iconst_0
+       5: iload_0
+       6: iconst_1
+       7: isub
+       8: invokestatic  #79                 // Method java/lang/Math.max:(II)I
+      11: i2d
+      12: dmul
+      13: dadd
+      14: dreturn
+    LineNumberTable:
+      line 121: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      15     0 acceptedTargets   I
+
+  public static int cost(net.minecraft.world.entity.Entity, net.solocraft.util.ManaRules$Band);
+    descriptor: (Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_1
+       3: iconst_1
+       4: dconst_1
+       5: invokestatic  #83                 // Method cost:(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;IID)I
+       8: ireturn
+    LineNumberTable:
+      line 126: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       9     0 entity   Lnet/minecraft/world/entity/Entity;
+          0       9     1  band   Lnet/solocraft/util/ManaRules$Band;
+
+  public static int cost(net.minecraft.world.entity.Entity, net.solocraft.util.ManaRules$Band, int, int, double);
+    descriptor: (Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;IID)I
+    Code:
+       0: aload_0
+       1: invokestatic  #87                 // Method isFree:(Lnet/minecraft/world/entity/Entity;)Z
+       4: ifeq          9
+       7: iconst_0
+       8: ireturn
+       9: aload_0
+      10: ifnonnull     17
+      13: dconst_0
+      14: goto          21
+      17: aload_0
+      18: invokestatic  #11                 // Method net/solocraft/util/TemporaryStatBonusManager.effectiveIntelligence:(Lnet/minecraft/world/entity/Entity;)D
+      21: aload_1
+      22: iload_2
+      23: iload_3
+      24: dload         4
+      26: invokestatic  #91                 // Method costFor:(DLnet/solocraft/util/ManaRules$Band;IID)I
+      29: ireturn
+    LineNumberTable:
+      line 136: 0
+      line 137: 7
+      line 139: 9
+      line 140: 17
+      line 138: 26
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      30     0 entity   Lnet/minecraft/world/entity/Entity;
+          0      30     1  band   Lnet/solocraft/util/ManaRules$Band;
+          0      30     2 stage   I
+          0      30     3 acceptedTargets   I
+          0      30     4 executionModifier   D
+
+  public static int costFor(double, net.solocraft.util.ManaRules$Band, int, int, double);
+    descriptor: (DLnet/solocraft/util/ManaRules$Band;IID)I
+    Code:
+       0: aload_2
+       1: ifnonnull     6
+       4: iconst_0
+       5: ireturn
+       6: aload_2
+       7: invokevirtual #95                 // Method net/solocraft/util/ManaRules$Band.flatFloor:()I
+      10: i2d
+      11: dload_0
+      12: invokestatic  #17                 // Method maximumManaFor:(D)D
+      15: aload_2
+      16: invokevirtual #101                // Method net/solocraft/util/ManaRules$Band.fraction:()D
+      19: dmul
+      20: invokestatic  #65                 // Method java/lang/Math.max:(DD)D
+      23: dstore        7
+      25: dload         7
+      27: iload_3
+      28: invokestatic  #104                // Method stageLoad:(I)D
+      31: dmul
+      32: iload         4
+      34: invokestatic  #108                // Method effectLoad:(I)D
+      37: dmul
+      38: dconst_0
+      39: dload         5
+      41: invokestatic  #65                 // Method java/lang/Math.max:(DD)D
+      44: dmul
+      45: dstore        9
+      47: dconst_0
+      48: dload         9
+      50: invokestatic  #111                // Method java/lang/Math.ceil:(D)D
+      53: invokestatic  #65                 // Method java/lang/Math.max:(DD)D
+      56: d2i
+      57: ireturn
+    LineNumberTable:
+      line 150: 0
+      line 151: 4
+      line 152: 6
+      line 153: 12
+      line 152: 20
+      line 154: 25
+      line 155: 41
+      line 156: 47
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      58     0 intelligence   D
+          0      58     2  band   Lnet/solocraft/util/ManaRules$Band;
+          0      58     3 stage   I
+          0      58     4 acceptedTargets   I
+          0      58     5 executionModifier   D
+         25      33     7  base   D
+         47      11     9 total   D
+
+  public static int costFor(double, net.solocraft.util.ManaRules$Band);
+    descriptor: (DLnet/solocraft/util/ManaRules$Band;)I
+    Code:
+       0: dload_0
+       1: aload_2
+       2: iconst_1
+       3: iconst_1
+       4: dconst_1
+       5: invokestatic  #91                 // Method costFor:(DLnet/solocraft/util/ManaRules$Band;IID)I
+       8: ireturn
+    LineNumberTable:
+      line 161: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       9     0 intelligence   D
+          0       9     2  band   Lnet/solocraft/util/ManaRules$Band;
+
+  public static boolean isFree(net.minecraft.world.entity.Entity);
+    descriptor: (Lnet/minecraft/world/entity/Entity;)Z
+    Code:
+       0: aload_0
+       1: instanceof    #114                // class net/minecraft/world/entity/player/Player
+       4: ifeq          23
+       7: aload_0
+       8: checkcast     #114                // class net/minecraft/world/entity/player/Player
+      11: astore_1
+      12: aload_1
+      13: invokevirtual #116                // Method net/minecraft/world/entity/player/Player.isCreative:()Z
+      16: ifeq          23
+      19: iconst_1
+      20: goto          24
+      23: iconst_0
+      24: ireturn
+    LineNumberTable:
+      line 166: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         12      11     1 player   Lnet/minecraft/world/entity/player/Player;
+          0      25     0 entity   Lnet/minecraft/world/entity/Entity;
+
+  public static double currentMana(net.minecraft.world.entity.Entity);
+    descriptor: (Lnet/minecraft/world/entity/Entity;)D
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: dconst_0
+       5: dreturn
+       6: aload_0
+       7: getstatic     #21                 // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      10: aconst_null
+      11: invokevirtual #27                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      14: checkcast     #33                 // class java/util/Optional
+      17: new           #120                // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      20: dup
+      21: invokespecial #122                // Method net/solocraft/network/SololevelingModVariables$PlayerVariables."<init>":()V
+      24: invokevirtual #49                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      27: checkcast     #120                // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      30: getfield      #123                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+      33: dreturn
+    LineNumberTable:
+      line 171: 0
+      line 172: 4
+      line 173: 6
+      line 175: 24
+      line 173: 33
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      34     0 entity   Lnet/minecraft/world/entity/Entity;
+
+  public static boolean canAfford(net.minecraft.world.entity.Entity, int);
+    descriptor: (Lnet/minecraft/world/entity/Entity;I)Z
+    Code:
+       0: iload_1
+       1: ifle          21
+       4: aload_0
+       5: invokestatic  #87                 // Method isFree:(Lnet/minecraft/world/entity/Entity;)Z
+       8: ifne          21
+      11: aload_0
+      12: invokestatic  #127                // Method currentMana:(Lnet/minecraft/world/entity/Entity;)D
+      15: iload_1
+      16: i2d
+      17: dcmpl
+      18: iflt          25
+      21: iconst_1
+      22: goto          26
+      25: iconst_0
+      26: ireturn
+    LineNumberTable:
+      line 180: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      27     0 entity   Lnet/minecraft/world/entity/Entity;
+          0      27     1  cost   I
+
+  public static boolean spend(net.minecraft.world.entity.Entity, int);
+    descriptor: (Lnet/minecraft/world/entity/Entity;I)Z
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: iconst_0
+       5: ireturn
+       6: iload_1
+       7: ifle          17
+      10: aload_0
+      11: invokestatic  #87                 // Method isFree:(Lnet/minecraft/world/entity/Entity;)Z
+      14: ifeq          19
+      17: iconst_1
+      18: ireturn
+      19: aload_0
+      20: invokestatic  #127                // Method currentMana:(Lnet/minecraft/world/entity/Entity;)D
+      23: iload_1
+      24: i2d
+      25: dcmpg
+      26: ifge          31
+      29: iconst_0
+      30: ireturn
+      31: aload_0
+      32: getstatic     #21                 // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      35: aconst_null
+      36: invokevirtual #27                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      39: checkcast     #33                 // class java/util/Optional
+      42: iload_1
+      43: aload_0
+      44: invokedynamic #130,  0            // InvokeDynamic #1:accept:(ILnet/minecraft/world/entity/Entity;)Ljava/util/function/Consumer;
+      49: invokevirtual #134                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      52: iconst_1
+      53: ireturn
+    LineNumberTable:
+      line 188: 0
+      line 189: 4
+      line 190: 6
+      line 191: 17
+      line 192: 19
+      line 193: 29
+      line 194: 31
+      line 196: 49
+      line 200: 52
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      54     0 entity   Lnet/minecraft/world/entity/Entity;
+          0      54     1  cost   I
+
+  private static void lambda$spend$1(int, net.minecraft.world.entity.Entity, net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    descriptor: (ILnet/minecraft/world/entity/Entity;Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V
+    Code:
+       0: aload_2
+       1: dconst_0
+       2: aload_2
+       3: getfield      #123                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+       6: iload_0
+       7: i2d
+       8: dsub
+       9: invokestatic  #65                 // Method java/lang/Math.max:(DD)D
+      12: putfield      #123                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+      15: aload_2
+      16: aload_1
+      17: invokevirtual #138                // Method net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V
+      20: return
+    LineNumberTable:
+      line 197: 0
+      line 198: 15
+      line 199: 20
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      21     0  cost   I
+          0      21     1 entity   Lnet/minecraft/world/entity/Entity;
+          0      21     2 capability   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+
+  private static java.lang.Double lambda$flatManaBonus$0(net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    descriptor: (Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)Ljava/lang/Double;
+    Code:
+       0: aload_0
+       1: getfield      #142                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.trueMonarchHeart:Ljava/lang/String;
+       4: invokestatic  #146                // Method net/solocraft/util/TrueMonarchRules.flatManaBonus:(Ljava/lang/String;)D
+       7: invokestatic  #43                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      10: areturn
+    LineNumberTable:
+      line 88: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      11     0 variables   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: bipush        6
+       2: newarray       double
+       4: dup
+       5: iconst_0
+       6: dconst_0
+       7: dastore
+       8: dup
+       9: iconst_1
+      10: dconst_1
+      11: dastore
+      12: dup
+      13: iconst_2
+      14: ldc2_w        #151                // double 1.1d
+      17: dastore
+      18: dup
+      19: iconst_3
+      20: ldc2_w        #153                // double 1.2d
+      23: dastore
+      24: dup
+      25: iconst_4
+      26: ldc2_w        #155                // double 1.3d
+      29: dastore
+      30: dup
+      31: iconst_5
+      32: ldc2_w        #157                // double 1.4d
+      35: dastore
+      36: putstatic     #71                 // Field STAGE_LOAD:[D
+      39: return
+    LineNumberTable:
+      line 28: 0
+}

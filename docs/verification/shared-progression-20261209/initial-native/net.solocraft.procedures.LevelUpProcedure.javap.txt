@@ -1,0 +1,616 @@
+Compiled from "LevelUpProcedure.java"
+public class net.solocraft.procedures.LevelUpProcedure {
+  private static final java.lang.String PEAK_ANNOUNCED_TAG;
+    descriptor: Ljava/lang/String;
+
+  public net.solocraft.procedures.LevelUpProcedure();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 38: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lnet/solocraft/procedures/LevelUpProcedure;
+
+  public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent$Post);
+    descriptor: (Lnet/neoforged/neoforge/event/tick/PlayerTickEvent$Post;)V
+    Code:
+       0: aload_0
+       1: aload_0
+       2: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/PlayerTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       5: invokevirtual #13                 // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+       8: aload_0
+       9: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/PlayerTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/player/Player;
+      12: invokevirtual #19                 // Method net/minecraft/world/entity/player/Player.getX:()D
+      15: aload_0
+      16: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/PlayerTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/player/Player;
+      19: invokevirtual #23                 // Method net/minecraft/world/entity/player/Player.getY:()D
+      22: aload_0
+      23: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/PlayerTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/player/Player;
+      26: invokevirtual #26                 // Method net/minecraft/world/entity/player/Player.getZ:()D
+      29: aload_0
+      30: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/PlayerTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/player/Player;
+      33: invokestatic  #29                 // Method execute:(Lnet/neoforged/bus/api/Event;Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V
+      36: return
+    LineNumberTable:
+      line 42: 0
+      line 44: 36
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      37     0 event   Lnet/neoforged/neoforge/event/tick/PlayerTickEvent$Post;
+
+  public static void execute(net.minecraft.world.level.LevelAccessor, double, double, double, net.minecraft.world.entity.Entity);
+    descriptor: (Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: dload_1
+       3: dload_3
+       4: dload         5
+       6: aload         7
+       8: invokestatic  #29                 // Method execute:(Lnet/neoforged/bus/api/Event;Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V
+      11: return
+    LineNumberTable:
+      line 47: 0
+      line 48: 11
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      12     0 world   Lnet/minecraft/world/level/LevelAccessor;
+          0      12     1     x   D
+          0      12     3     y   D
+          0      12     5     z   D
+          0      12     7 entity   Lnet/minecraft/world/entity/Entity;
+
+  private static void execute(net.neoforged.bus.api.Event, net.minecraft.world.level.LevelAccessor, double, double, double, net.minecraft.world.entity.Entity);
+    descriptor: (Lnet/neoforged/bus/api/Event;Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V
+    Code:
+       0: aload         8
+       2: ifnull        13
+       5: aload         8
+       7: invokestatic  #35                 // Method net/solocraft/util/SystemPlayerAccess.hasSystem:(Lnet/minecraft/world/entity/Entity;)Z
+      10: ifne          14
+      13: return
+      14: aload         8
+      16: getstatic     #41                 // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      19: aconst_null
+      20: invokevirtual #47                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      23: checkcast     #53                 // class java/util/Optional
+      26: aload_1
+      27: aload         8
+      29: dload_2
+      30: dload         4
+      32: dload         6
+      34: invokedynamic #55,  0             // InvokeDynamic #0:accept:(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/entity/Entity;DDD)Ljava/util/function/Consumer;
+      39: invokevirtual #59                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      42: return
+    LineNumberTable:
+      line 51: 0
+      line 52: 13
+      line 53: 14
+      line 132: 42
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      43     0 event   Lnet/neoforged/bus/api/Event;
+          0      43     1 world   Lnet/minecraft/world/level/LevelAccessor;
+          0      43     2     x   D
+          0      43     4     y   D
+          0      43     6     z   D
+          0      43     8 entity   Lnet/minecraft/world/entity/Entity;
+
+  private static void announcePeak(net.minecraft.world.entity.Entity, net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    descriptor: (Lnet/minecraft/world/entity/Entity;Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V
+    Code:
+       0: aload_0
+       1: instanceof    #63                 // class net/minecraft/server/level/ServerPlayer
+       4: ifeq          24
+       7: aload_0
+       8: checkcast     #63                 // class net/minecraft/server/level/ServerPlayer
+      11: astore_2
+      12: aload_2
+      13: invokevirtual #65                 // Method net/minecraft/server/level/ServerPlayer.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      16: ldc           #69                 // String slr_level_peak_announced
+      18: invokevirtual #71                 // Method net/minecraft/nbt/CompoundTag.getBoolean:(Ljava/lang/String;)Z
+      21: ifeq          25
+      24: return
+      25: aload_2
+      26: invokevirtual #65                 // Method net/minecraft/server/level/ServerPlayer.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      29: ldc           #69                 // String slr_level_peak_announced
+      31: iconst_1
+      32: invokevirtual #77                 // Method net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V
+      35: aload_2
+      36: ldc           #81                 // int -6595329
+      38: sipush        140
+      41: ldc           #82                 // String THE PEAK
+      43: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      46: iconst_2
+      47: anewarray     #90                 // class net/minecraft/ChatFormatting
+      50: dup
+      51: iconst_0
+      52: getstatic     #92                 // Field net/minecraft/ChatFormatting.LIGHT_PURPLE:Lnet/minecraft/ChatFormatting;
+      55: aastore
+      56: dup
+      57: iconst_1
+      58: getstatic     #96                 // Field net/minecraft/ChatFormatting.BOLD:Lnet/minecraft/ChatFormatting;
+      61: aastore
+      62: invokevirtual #99                 // Method net/minecraft/network/chat/MutableComponent.withStyle:([Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      65: ldc           #105                // String There is nothing left to climb. Return to where it began.
+      67: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      70: getstatic     #107                // Field net/minecraft/ChatFormatting.WHITE:Lnet/minecraft/ChatFormatting;
+      73: invokevirtual #110                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      76: invokestatic  #113                // Method net/solocraft/util/SystemNotifications.showTitleUnder:(Lnet/minecraft/server/level/ServerPlayer;IILnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)V
+      79: return
+    LineNumberTable:
+      line 142: 0
+      line 143: 13
+      line 144: 24
+      line 145: 25
+      line 146: 35
+      line 147: 43
+      line 148: 67
+      line 149: 73
+      line 146: 76
+      line 150: 79
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         12      12     2 player   Lnet/minecraft/server/level/ServerPlayer;
+          0      80     0 entity   Lnet/minecraft/world/entity/Entity;
+          0      80     1 playerVars   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+         25      55     2 player   Lnet/minecraft/server/level/ServerPlayer;
+
+  private static void grantRankSkills(net.minecraft.world.entity.Entity, int, int);
+    descriptor: (Lnet/minecraft/world/entity/Entity;II)V
+    Code:
+       0: aload_0
+       1: ifnull        8
+       4: iload_2
+       5: ifgt          9
+       8: return
+       9: iload_1
+      10: bipush        6
+      12: if_icmpne     32
+      15: aload_0
+      16: instanceof    #63                 // class net/minecraft/server/level/ServerPlayer
+      19: ifeq          31
+      22: aload_0
+      23: checkcast     #63                 // class net/minecraft/server/level/ServerPlayer
+      26: astore_3
+      27: aload_3
+      28: invokestatic  #119                // Method net/solocraft/util/RangerCombatManager.reconcileRanger:(Lnet/minecraft/server/level/ServerPlayer;)V
+      31: return
+      32: iconst_0
+      33: istore_3
+      34: iload_3
+      35: iload_2
+      36: if_icmpge     118
+      39: iload_1
+      40: tableswitch   { // 1 to 5
+
+                     1: 76
+
+                     2: 83
+
+                     3: 90
+
+                     4: 97
+
+                     5: 104
+               default: 111
+          }
+      76: aload_0
+      77: invokestatic  #125                // Method net/solocraft/procedures/MasterylvlupassassinProcedure.execute:(Lnet/minecraft/world/entity/Entity;)V
+      80: goto          112
+      83: aload_0
+      84: invokestatic  #130                // Method net/solocraft/procedures/MasterylvlupMageProcedure.execute:(Lnet/minecraft/world/entity/Entity;)V
+      87: goto          112
+      90: aload_0
+      91: invokestatic  #133                // Method net/solocraft/procedures/MasterylvlupFighterProcedure.execute:(Lnet/minecraft/world/entity/Entity;)V
+      94: goto          112
+      97: aload_0
+      98: invokestatic  #136                // Method net/solocraft/procedures/MasterylvlupTankerProcedure.execute:(Lnet/minecraft/world/entity/Entity;)V
+     101: goto          112
+     104: aload_0
+     105: invokestatic  #139                // Method net/solocraft/procedures/MasterylvlupHealerProcedure.execute:(Lnet/minecraft/world/entity/Entity;)V
+     108: goto          112
+     111: return
+     112: iinc          3, 1
+     115: goto          34
+     118: return
+    LineNumberTable:
+      line 153: 0
+      line 154: 8
+      line 155: 9
+      line 156: 15
+      line 157: 27
+      line 158: 31
+      line 160: 32
+      line 161: 39
+      line 162: 76
+      line 163: 83
+      line 164: 90
+      line 165: 97
+      line 166: 104
+      line 168: 111
+      line 160: 112
+      line 172: 118
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         27       4     3 player   Lnet/minecraft/server/level/ServerPlayer;
+         34      84     3 promotion   I
+          0     119     0 entity   Lnet/minecraft/world/entity/Entity;
+          0     119     1 playerClass   I
+          0     119     2 promotions   I
+
+  private static void lambda$execute$0(net.minecraft.world.level.LevelAccessor, net.minecraft.world.entity.Entity, double, double, double, net.solocraft.network.SololevelingModVariables$PlayerVariables);
+    descriptor: (Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/entity/Entity;DDDLnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V
+    Code:
+       0: aload         8
+       2: getfield      #142                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Xp:D
+       5: dstore        9
+       7: aload         8
+       9: getfield      #148                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Level:D
+      12: d2i
+      13: istore        11
+      15: aload         8
+      17: getfield      #151                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.HunterRank:D
+      20: dstore        12
+      22: aload_0
+      23: invokeinterface #154,  1          // InterfaceMethod net/minecraft/world/level/LevelAccessor.getLevelData:()Lnet/minecraft/world/level/storage/LevelData;
+      28: invokeinterface #160,  1          // InterfaceMethod net/minecraft/world/level/storage/LevelData.getGameRules:()Lnet/minecraft/world/level/GameRules;
+      33: getstatic     #166                // Field net/solocraft/init/SololevelingModGameRules.SOLO_LEVELING_LEVEL_CAP:Lnet/minecraft/world/level/GameRules$Key;
+      36: invokevirtual #172                // Method net/minecraft/world/level/GameRules.getInt:(Lnet/minecraft/world/level/GameRules$Key;)I
+      39: invokestatic  #178                // Method net/solocraft/util/LevelCapRules.resolveCap:(I)I
+      42: istore        14
+      44: iload         11
+      46: istore        15
+      48: dload         9
+      50: dstore        16
+      52: iload         15
+      54: iload         14
+      56: invokestatic  #184                // Method net/solocraft/util/LevelCapRules.isCapped:(II)Z
+      59: ifeq          65
+      62: goto          107
+      65: iload         15
+      67: bipush        16
+      69: imul
+      70: bipush        8
+      72: iadd
+      73: i2d
+      74: dstore        18
+      76: dload         16
+      78: dload         18
+      80: dcmpg
+      81: iflt          107
+      84: iload         15
+      86: ldc           #190                // int 2147483646
+      88: if_icmplt     94
+      91: goto          107
+      94: dload         16
+      96: dload         18
+      98: dsub
+      99: dstore        16
+     101: iinc          15, 1
+     104: goto          52
+     107: iload         15
+     109: iload         11
+     111: isub
+     112: istore        20
+     114: iload         20
+     116: ifle          135
+     119: iload         15
+     121: iload         14
+     123: invokestatic  #184                // Method net/solocraft/util/LevelCapRules.isCapped:(II)Z
+     126: ifeq          135
+     129: aload_1
+     130: aload         8
+     132: invokestatic  #191                // Method announcePeak:(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V
+     135: iload         20
+     137: ifle          622
+     140: aload         8
+     142: iload         15
+     144: i2d
+     145: putfield      #148                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Level:D
+     148: aload         8
+     150: dload         16
+     152: putfield      #142                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Xp:D
+     155: aload         8
+     157: dconst_0
+     158: putfield      #195                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Fatigue:D
+     161: dload         12
+     163: dconst_0
+     164: dcmpl
+     165: ifle          194
+     168: iload         15
+     170: invokestatic  #198                // Method net/solocraft/util/HunterEvaluationRules.rankFloorForLevel:(I)I
+     173: istore        21
+     175: aload         8
+     177: ldc2_w        #203                // double 6.0d
+     180: dload         12
+     182: iload         21
+     184: i2d
+     185: invokestatic  #205                // Method java/lang/Math.max:(DD)D
+     188: invokestatic  #211                // Method java/lang/Math.min:(DD)D
+     191: putfield      #151                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.HunterRank:D
+     194: iconst_0
+     195: aload         8
+     197: getfield      #151                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.HunterRank:D
+     200: dload         12
+     202: dsub
+     203: invokestatic  #214                // Method java/lang/Math.round:(D)J
+     206: l2i
+     207: invokestatic  #218                // Method java/lang/Math.max:(II)I
+     210: istore        21
+     212: aload         8
+     214: dup
+     215: getfield      #221                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Vitality:D
+     218: iload         20
+     220: i2d
+     221: dadd
+     222: putfield      #221                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Vitality:D
+     225: aload         8
+     227: dup
+     228: getfield      #224                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Strength:D
+     231: iload         20
+     233: i2d
+     234: dadd
+     235: putfield      #224                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Strength:D
+     238: aload         8
+     240: dup
+     241: getfield      #227                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Intelligence:D
+     244: iload         20
+     246: i2d
+     247: dadd
+     248: putfield      #227                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Intelligence:D
+     251: aload         8
+     253: dup
+     254: getfield      #230                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.perception:D
+     257: iload         20
+     259: i2d
+     260: dadd
+     261: putfield      #230                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.perception:D
+     264: aload         8
+     266: dup
+     267: getfield      #233                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Speed:D
+     270: iload         20
+     272: i2d
+     273: dadd
+     274: putfield      #233                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Speed:D
+     277: aload         8
+     279: dup
+     280: getfield      #236                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Durability:D
+     283: iload         20
+     285: i2d
+     286: dadd
+     287: putfield      #236                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Durability:D
+     290: aload         8
+     292: dup
+     293: getfield      #239                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.SkillPoints:D
+     296: iload         20
+     298: invokestatic  #242                // Method net/solocraft/util/LevelRewardRules.skillPointsForLevels:(I)I
+     301: i2d
+     302: dadd
+     303: putfield      #239                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.SkillPoints:D
+     306: aload         8
+     308: aload_1
+     309: invokevirtual #247                // Method net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V
+     312: aload_0
+     313: invokeinterface #250,  1          // InterfaceMethod net/minecraft/world/level/LevelAccessor.isClientSide:()Z
+     318: ifne          531
+     321: iload         21
+     323: ifle          341
+     326: aload_1
+     327: aload         8
+     329: getfield      #254                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Classes:D
+     332: invokestatic  #214                // Method java/lang/Math.round:(D)J
+     335: l2i
+     336: iload         21
+     338: invokestatic  #257                // Method grantRankSkills:(Lnet/minecraft/world/entity/Entity;II)V
+     341: aload_1
+     342: instanceof    #63                 // class net/minecraft/server/level/ServerPlayer
+     345: ifeq          407
+     348: aload_1
+     349: checkcast     #63                 // class net/minecraft/server/level/ServerPlayer
+     352: astore        22
+     354: aload         22
+     356: ldc_w         #261                // int -12597505
+     359: bipush        80
+     361: ldc_w         #262                // String LEVEL UP
+     364: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     367: iconst_2
+     368: anewarray     #90                 // class net/minecraft/ChatFormatting
+     371: dup
+     372: iconst_0
+     373: getstatic     #264                // Field net/minecraft/ChatFormatting.YELLOW:Lnet/minecraft/ChatFormatting;
+     376: aastore
+     377: dup
+     378: iconst_1
+     379: getstatic     #96                 // Field net/minecraft/ChatFormatting.BOLD:Lnet/minecraft/ChatFormatting;
+     382: aastore
+     383: invokevirtual #99                 // Method net/minecraft/network/chat/MutableComponent.withStyle:([Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     386: iload         11
+     388: iload         15
+     390: invokedynamic #267,  0            // InvokeDynamic #1:makeConcatWithConstants:(II)Ljava/lang/String;
+     395: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     398: getstatic     #264                // Field net/minecraft/ChatFormatting.YELLOW:Lnet/minecraft/ChatFormatting;
+     401: invokevirtual #110                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     404: invokestatic  #113                // Method net/solocraft/util/SystemNotifications.showTitleUnder:(Lnet/minecraft/server/level/ServerPlayer;IILnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)V
+     407: aload_0
+     408: checkcast     #271                // class net/minecraft/world/level/Level
+     411: aconst_null
+     412: dload_2
+     413: dload         4
+     415: dload         6
+     417: invokestatic  #273                // Method net/minecraft/core/BlockPos.containing:(DDD)Lnet/minecraft/core/BlockPos;
+     420: getstatic     #279                // Field net/minecraft/core/registries/BuiltInRegistries.SOUND_EVENT:Lnet/minecraft/core/Registry;
+     423: ldc_w         #285                // String entity.experience_orb.pickup
+     426: invokestatic  #287                // Method net/minecraft/resources/ResourceLocation.parse:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+     429: invokeinterface #293,  2          // InterfaceMethod net/minecraft/core/Registry.get:(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/Object;
+     434: checkcast     #299                // class net/minecraft/sounds/SoundEvent
+     437: getstatic     #301                // Field net/minecraft/sounds/SoundSource.NEUTRAL:Lnet/minecraft/sounds/SoundSource;
+     440: fconst_2
+     441: fconst_1
+     442: invokevirtual #307                // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     445: aload         8
+     447: getfield      #151                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.HunterRank:D
+     450: dload         12
+     452: dcmpl
+     453: ifle          531
+     456: aload_1
+     457: instanceof    #63                 // class net/minecraft/server/level/ServerPlayer
+     460: ifeq          531
+     463: aload_1
+     464: checkcast     #63                 // class net/minecraft/server/level/ServerPlayer
+     467: astore        22
+     469: aload         22
+     471: sipush        -18371
+     474: bipush        80
+     476: ldc_w         #311                // String RANK UP
+     479: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     482: iconst_2
+     483: anewarray     #90                 // class net/minecraft/ChatFormatting
+     486: dup
+     487: iconst_0
+     488: getstatic     #313                // Field net/minecraft/ChatFormatting.GOLD:Lnet/minecraft/ChatFormatting;
+     491: aastore
+     492: dup
+     493: iconst_1
+     494: getstatic     #96                 // Field net/minecraft/ChatFormatting.BOLD:Lnet/minecraft/ChatFormatting;
+     497: aastore
+     498: invokevirtual #99                 // Method net/minecraft/network/chat/MutableComponent.withStyle:([Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     501: dload         12
+     503: invokestatic  #214                // Method java/lang/Math.round:(D)J
+     506: aload         8
+     508: getfield      #151                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.HunterRank:D
+     511: invokestatic  #214                // Method java/lang/Math.round:(D)J
+     514: invokedynamic #316,  0            // InvokeDynamic #2:makeConcatWithConstants:(JJ)Ljava/lang/String;
+     519: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     522: getstatic     #313                // Field net/minecraft/ChatFormatting.GOLD:Lnet/minecraft/ChatFormatting;
+     525: invokevirtual #110                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     528: invokestatic  #113                // Method net/solocraft/util/SystemNotifications.showTitleUnder:(Lnet/minecraft/server/level/ServerPlayer;IILnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)V
+     531: aload_1
+     532: instanceof    #319                // class net/minecraft/world/entity/LivingEntity
+     535: ifeq          622
+     538: aload_1
+     539: checkcast     #319                // class net/minecraft/world/entity/LivingEntity
+     542: astore        22
+     544: aload         22
+     546: invokevirtual #321                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+     549: invokevirtual #322                // Method net/minecraft/world/level/Level.isClientSide:()Z
+     552: ifne          622
+     555: aload         22
+     557: new           #323                // class net/minecraft/world/effect/MobEffectInstance
+     560: dup
+     561: getstatic     #325                // Field net/minecraft/world/effect/MobEffects.REGENERATION:Lnet/minecraft/core/Holder;
+     564: bipush        40
+     566: sipush        255
+     569: iconst_0
+     570: iconst_0
+     571: invokespecial #331                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     574: invokevirtual #334                // Method net/minecraft/world/entity/LivingEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     577: pop
+     578: aload         22
+     580: new           #323                // class net/minecraft/world/effect/MobEffectInstance
+     583: dup
+     584: getstatic     #338                // Field net/minecraft/world/effect/MobEffects.SATURATION:Lnet/minecraft/core/Holder;
+     587: bipush        40
+     589: bipush        10
+     591: iconst_0
+     592: iconst_0
+     593: invokespecial #331                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     596: invokevirtual #334                // Method net/minecraft/world/entity/LivingEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     599: pop
+     600: aload         22
+     602: new           #323                // class net/minecraft/world/effect/MobEffectInstance
+     605: dup
+     606: getstatic     #341                // Field net/minecraft/world/effect/MobEffects.ABSORPTION:Lnet/minecraft/core/Holder;
+     609: sipush        300
+     612: iconst_3
+     613: iconst_0
+     614: iconst_0
+     615: invokespecial #331                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZ)V
+     618: invokevirtual #334                // Method net/minecraft/world/entity/LivingEntity.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+     621: pop
+     622: return
+    LineNumberTable:
+      line 55: 0
+      line 56: 7
+      line 57: 15
+      line 59: 22
+      line 60: 36
+      line 59: 39
+      line 61: 44
+      line 62: 48
+      line 68: 52
+      line 69: 62
+      line 70: 65
+      line 71: 76
+      line 72: 91
+      line 73: 94
+      line 74: 101
+      line 76: 107
+      line 77: 114
+      line 78: 129
+      line 79: 135
+      line 81: 140
+      line 82: 148
+      line 83: 155
+      line 87: 161
+      line 88: 168
+      line 89: 175
+      line 90: 185
+      line 89: 188
+      line 92: 194
+      line 93: 203
+      line 92: 207
+      line 95: 212
+      line 96: 225
+      line 97: 238
+      line 98: 251
+      line 99: 264
+      line 100: 277
+      line 101: 290
+      line 103: 306
+      line 105: 312
+      line 106: 321
+      line 107: 326
+      line 108: 341
+      line 109: 354
+      line 110: 364
+      line 111: 395
+      line 109: 404
+      line 114: 407
+      line 116: 445
+      line 117: 456
+      line 118: 469
+      line 119: 479
+      line 120: 503
+      line 118: 528
+      line 125: 531
+      line 126: 555
+      line 127: 578
+      line 128: 600
+      line 131: 622
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         76      31    18 requiredXP   D
+        175      19    21 levelFloor   I
+        354      53    22 player   Lnet/minecraft/server/level/ServerPlayer;
+        469      62    22 player   Lnet/minecraft/server/level/ServerPlayer;
+        544      78    22 livingEntity   Lnet/minecraft/world/entity/LivingEntity;
+        212     410    21 rankPromotions   I
+          0     623     0 world   Lnet/minecraft/world/level/LevelAccessor;
+          0     623     1 entity   Lnet/minecraft/world/entity/Entity;
+          0     623     2     x   D
+          0     623     4     y   D
+          0     623     6     z   D
+          0     623     8 playerVars   Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;
+          7     616     9 initialXp   D
+         15     608    11 initialLevel   I
+         22     601    12 initialRank   D
+         44     579    14 levelCap   I
+         48     575    15 newLevel   I
+         52     571    16 remainingXp   D
+        114     509    20 levelsGained   I
+}

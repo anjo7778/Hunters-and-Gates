@@ -45,6 +45,9 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
         if(BODY_TRACE.size()==12)BODY_TRACE.removeFirst();
         BODY_TRACE.addLast(phase+" time="+body.level().getGameTime()+" world="+body.level().dimension().location()
                 +" reason="+body.getRemovalReason()+" alive="+body.isAlive()+" position="+body.position());
+        if(phase.equals("leave")&&body.getRemovalReason()==net.minecraft.world.entity.Entity.RemovalReason.DISCARDED)
+            com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_RESTART_ORIGINAL_DISCARD body={} stack={}",body.getUUID(),
+                    StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
     }
     private static void isolated(GameTestHelper helper){
         var server=helper.getLevel().getServer();

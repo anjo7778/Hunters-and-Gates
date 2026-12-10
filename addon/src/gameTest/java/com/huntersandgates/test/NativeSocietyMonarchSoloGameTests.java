@@ -169,16 +169,19 @@ public final class NativeSocietyMonarchSoloGameTests {
                 if(enemies.isEmpty()){if(helper.getTick()-started>40)helper.fail("A living original native trial opponent must join the loaded UUID index");return;}
                 enemies.forEach(e->e.setNoAi(true));
                 long now=realm.getGameTime();if(now<nextHit[0])return;nextHit[0]=now+20;
-                int before=slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum();float health=actor.getHealth();
+                int before=slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum();
+                float health=actor.getHealth(),absorption=actor.getAbsorptionAmount();
                 boolean accepted=actor.hurt(actor.damageSources().mobAttack(enemies.getFirst()),40);
-                if(actor.getHealth()>=health){if(helper.getTick()-started>300)helper.fail("An original guardian must actually wound the controlled native candidate"
+                // Native Tanker defenses may absorb real harm before health falls.
+                // Observe that actual resource loss without changing the defenses.
+                if(actor.getHealth()+actor.getAbsorptionAmount()>=health+absorption){if(helper.getTick()-started>300)helper.fail("An original guardian must actually harm the controlled native candidate"
                         + " accepted="+accepted+" health="+actor.getHealth()+" absorption="+actor.getAbsorptionAmount()
                         +" immunity="+actor.invulnerableTime+" effects="+actor.getActiveEffects()
                         +" removed="+actor.isRemoved()+" indexed="+(realm.getEntity(actor.getUUID())==actor));return;}
                 helper.assertTrue(slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum()>before,
                         "Real guardian harm creates actual owned armor wear rather than a supplied repair target");
-                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_ARMOR_WEAR_CONTROL instance={} opponent={} original_vanguard={} actual_health_damage={} before_wear={} after_wear={}",
-                        instance,enemies.getFirst().getUUID(),originals.size(),health-actor.getHealth(),before,
+                com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_ARMOR_WEAR_CONTROL instance={} opponent={} original_vanguard={} actual_health_damage={} actual_absorption_damage={} before_wear={} after_wear={}",
+                        instance,enemies.getFirst().getUUID(),originals.size(),health-actor.getHealth(),absorption-actor.getAbsorptionAmount(),before,
                         slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum());
                 var worn=new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack>(net.minecraft.world.entity.EquipmentSlot.class);
                 for(var slot:slots)worn.put(slot,actor.getItemBySlot(slot).copy());

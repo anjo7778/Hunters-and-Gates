@@ -805,8 +805,12 @@ public final class NativePopulationProof {
                 boolean goal=phase.equals("home")?at(body,home.facilityId())&&person.location().equals(home.facilityId())
                         &&person.destination().isEmpty()&&person.routine()==CityLifeState.Routine.HOME&&Math.floorMod(solar,24000)>=18000
                         :atWork&&Math.floorDiv(solar,24000)>referenceDay&&Math.floorMod(solar,24000)<12000&&paid>record.firstPaid;
+                boolean newlyArrived=goal&&!record.arrived;
                 if(goal)record.arrived=true;
-                if(record.frames.isEmpty()||movement>0||payment||now%100==0||goal){
+                // Keep every actual move/payment and first arrival, plus the
+                // existing stable100-tick clock samples. Waiting for another
+                // person cannot consume the fixed cap with identical goals.
+                if(record.frames.isEmpty()||movement>0||payment||now%100==0||newlyArrived){
                     require(record.frames.size()<12000,"Daily actual movement observations exceeded the original per-walk bound");
                     var frame=new LinkedHashMap<String,Object>();frame.put("tick",now);frame.put("day_time",solar);frame.put("position",point(body.position()));
                     frame.put("location",person.location());frame.put("destination",person.destination());frame.put("routine",person.routine().name());

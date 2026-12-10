@@ -5,6 +5,19 @@ on:
     branches: ['feature/complete-regional-economy-20261208']
     paths: ['addon/**', 'tools/**', 'tests/**', 'pack.lock.json', 'overrides/**', '.github/workflows/native-regional-economy.yml']
   workflow_dispatch:
+    inputs:
+      scene_diagnostic:
+        description: 'Only inspect a new bounded Food metadata scene; never gameplay acceptance'
+        type: boolean
+        default: false
+      material_controls:
+        description: 'Run complete ordinary and fixed native material/regression controls'
+        type: boolean
+        default: false
+      discovery_anchor:
+        description: 'Declared X,Z discovery anchor; existing radius, budgets and scene gates apply'
+        type: string
+        default: '4096,0'
 
 permissions:
   contents: read
@@ -33,6 +46,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Reject conflicting diagnostic modes
+        env:
+          SCENE_DIAGNOSTIC: ${{ inputs.scene_diagnostic }}
+          MATERIAL_CONTROLS: ${{ inputs.material_controls }}
+        shell: python
+        run: |
+          import os
+          assert not (os.environ['SCENE_DIAGNOSTIC'] == 'true' and os.environ['MATERIAL_CONTROLS'] == 'true'), 'Choose one diagnostic mode'
       - name: Require the complete original Python regression suite
         shell: bash
         run: |
@@ -48,6 +69,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   native-regional:
+    if: ${{ !inputs.scene_diagnostic && !inputs.material_controls }}
     needs: regression-controls
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -158,7 +180,77 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  scene-diagnostic:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.scene_diagnostic && !inputs.material_controls }}
+    needs: regression-controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+      DISCOVERY_ANCHOR: ${{ inputs.discovery_anchor }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate the declared anchor and preserve exact source
+        shell: python
+        run: |
+          import os, re, subprocess
+          anchor = os.environ['DISCOVERY_ANCHOR']
+          assert re.fullmatch(r'-?[0-9]{1,7},-?[0-9]{1,7}', anchor), 'Invalid declared anchor'
+          assert all(abs(int(v)) <= 1_000_000 for v in anchor.split(',')), 'Anchor outside original coordinate bound'
+          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip() == os.environ['GITHUB_SHA']
+          subprocess.run(['git','bundle','create','regional-scene-source.bundle','HEAD','^78e620a0f6b7907be6c14c0a37614961fd9c08f4'],check=True)
+          subprocess.run(['git','bundle','verify','regional-scene-source.bundle'],check=True)
+          label = 'ci-scene-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+          with open(os.environ['GITHUB_ENV'],'a') as out:
+              out.write('FIXTURE_LABEL=' + label + '\n')
+              out.write('FIXTURE_DIRECTORY=addon/build/city-regional-food-native-' + label + '\n')
+      - name: Fetch original pinned runtime and provider
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Observe metadata once in an untouched native world
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          test ! -e "build/city-regional-food-native-$FIXTURE_LABEL"
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true \
+            -PcityProviderPreview=true -PtransportRuntime=true -PcurrencyBackend=builtin \
+            "-PcityPreviewRun=$FIXTURE_LABEL" "-PcityRegionalAnchor=$DISCOVERY_ANCHOR" \
+            -PcityRegionalMetadataOnly=true :runCityRegionalFoodNative 2>&1 | tee ../regional-scene-diagnostic.log
+      - name: Retain original diagnostic and failure evidence without qualifying gameplay
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: regional-scene-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            regional-scene-source.bundle
+            regional-scene-diagnostic.log
+            ${{ env.FIXTURE_DIRECTORY }}/regional-food-*.json
+            ${{ env.FIXTURE_DIRECTORY }}/logs/latest.log
+            ${{ env.FIXTURE_DIRECTORY }}/crash-reports/
+          if-no-files-found: error
+          retention-days: 14
+
+  material-controls:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.material_controls && !inputs.scene_diagnostic }}
+    needs: regression-controls
+    uses: ./.github/workflows/native-natural-materials.yml
+
   native-daily-population:
+    if: ${{ !inputs.scene_diagnostic && !inputs.material_controls }}
     needs: regression-controls
     runs-on: ubuntu-latest
     timeout-minutes: 75

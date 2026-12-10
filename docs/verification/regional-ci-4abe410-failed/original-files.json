@@ -1,0 +1,37 @@
+[
+  {
+    "path": "148945990291-original-job-02.log",
+    "bytes": 40153447,
+    "sha256": "7173c9445addc043ba3d1c9b6c32cea292d0b67e9c74d6e28ca8b13404b1b7fc"
+  },
+  {
+    "path": "148945990803-original-job-02.log",
+    "bytes": 1574252,
+    "sha256": "1bcb0b5e08e0500a85b3a585306cfa01a263b9348255df8dd38c954dd58cdf09"
+  },
+  {
+    "path": "artifacts-original.json",
+    "bytes": 5575,
+    "sha256": "783782a9b34b15782127daf85db71aa9af27930cdd5fa6aac8fdee9a392fd1ae"
+  },
+  {
+    "path": "jobs-original.json",
+    "bytes": 41542,
+    "sha256": "3f79060a36603c21040a31d7b1a0792213c7ba9b1b5e6ecb1558783fb354cfdc"
+  },
+  {
+    "path": "native/gametest-results.xml",
+    "bytes": 173589,
+    "sha256": "cc1a8ebeb9b01ab1b17c6199544d392bae37409463f8a9d813308da0a37f45ef"
+  },
+  {
+    "path": "rendered/result.json",
+    "bytes": 1849347,
+    "sha256": "a2ffe92707e8c393def58ce72beb9b344fcdeabbd0db5b239331fa6b726e6377"
+  },
+  {
+    "path": "retained-artifacts.json",
+    "bytes": 905,
+    "sha256": "0bc1ab14ae57325e6995f5f8c657c2d0b566123ed6b580059122f2e793947b0b"
+  }
+]

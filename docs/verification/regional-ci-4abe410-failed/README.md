@@ -1,0 +1,16 @@
+# Original hosted failures at4abe410
+
+Exact source `4abe4109b78b6211767913ca6279e0b3e59a91c1`, run [48486031477](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48486031477). The overall workflow is still unfinished. Its native System job failed four of1,426 actually executed native cases; a separately completed ordinary/native compatibility component remains [source-scoped](../regional-ci-4abe410/README.md).
+
+- `airborneBodyCannotAuthorizeLecternDescent`: original600-gameplay-tick budget expired in PATH; body ended atop the original lectern atY81.875 rather than its initial low-base pose, no current native path. Cause remains unproven.
+- `craftingTableWorkerReturnsForOriginalStockAfterPrefix378`: original600-gameplay-tick budget expired after12.047935 actual blocks, before original stock pickup; a37-node native supplier path remained in progress. Cause remains unproven.
+- `deniedConfirmedRepairCargoSurvivesNativeCheckpointWithoutBodyHydration`: original160-tick test refused readiness with9 declared chunks,8 IO/entity-ticking ready. No custody acceptance follows.
+- `deferredCivilianDeparturePreservesRoutineAndLedger`: settled shopping at its own workplace became work before the existing purchase. That original production defect already has a later604c7879f correction and focused native pass, included in the current continuation; this older4abe execution predates it.
+
+The native God acquisition step could not run after the failed prerequisite. Its always-run reader correctly rejected absent acquisition receipts; that is not an executed God acquisition failure. The independent NPC-first acquisition later ran in its separate original world; this note supplies no additional acceptance claim for it.
+
+The rendered client also failed: `java.lang.IllegalStateException: Timed out: actual native NPC caster gesture screenshot; screen=none`. This is a different capture checkpoint from the earlierBE8 Sans beam failure. Both originals remain retained. No regional rendering or visual acceptance is claimed.
+
+This folder's ZIP contains7 original files without rewriting their bytes: native XML, original rendered resultJSON, both raw failed-job logs, artifact metadata/inventory and original job metadata. Size1194842bytes; SHA-256 `6024bfd7ece1da05455a1e35d4c22b94d99da8a2e664bfe36f7b4bc0254e3e43`. Every member was read back and compared; `original-files.json` records each size/hash. The complete four original artifact ZIPs, including the103,017,086-byte rendered evidence and successful Credits/Windows legacy components, remain at E:/CodexWork/Regional-Economy-20261209/ci-originals/4abe-first-failed-jobs with their original metadata and hashes. An empty first raw-log retrieval was preserved separately after the CLI refused escape sequences; the02 logs contain the successfully retrieved original bytes.
+
+Fixed hosted reproductions of the four unchanged native cases use the original `-PfullPackRuntime=true` profile, original assertions and limits. They retain their entire original disposable worlds and logs. A focused pass will not establish the cause of a broad-suite failure or substitute for a complete current-source rerun. No failed test is disabled, broadened or reclassified as a pass.

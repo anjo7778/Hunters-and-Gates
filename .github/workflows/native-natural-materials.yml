@@ -109,3 +109,68 @@ jobs:
             addon/build/gametest-world-ci-natural-*/**
           if-no-files-found: error
           retention-days: 14
+
+  hosted-city-regression-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preserve exact regression source and original hosted runtime profile
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git bundle create regional-regressions-source.bundle HEAD ^78e620a0f6b7907be6c14c0a37614961fd9c08f4
+          git bundle verify regional-regressions-source.bundle
+          echo "REGRESSION_LABEL=ci-regional-regressions-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
+          python tools/fetch_addon_dependencies.py --full-pack
+      - name: Reproduce original failing cases without changing their assertions or limits
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          test ! -e "build/gametest-world-$REGRESSION_LABEL"
+          timeout --signal=TERM --kill-after=30s 25m ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true \
+            "-PgameTestRun=$REGRESSION_LABEL" \
+            '-PgameTestFilter=airborneBodyCannotAuthorizeLecternDescent|craftingTableWorkerReturnsForOriginalStockAfterPrefix378|deniedConfirmedRepairCargoSurvivesNativeCheckpointWithoutBodyHydration|deferredCivilianDeparturePreservesRoutineAndLedger' \
+            :runGameTestServer 2>&1 | tee ../regional-regressions-native.log
+      - name: Require every selected original native case to execute successfully
+        shell: python
+        run: |
+          import json, os, pathlib, xml.etree.ElementTree as ET
+          path = pathlib.Path('addon/build/gametest-world-' + os.environ['REGRESSION_LABEL']) / 'gametest-results.xml'
+          cases = list(ET.parse(path).getroot().iter('testcase'))
+          expected = {'airbornebodycannotauthorizelecterndescent',
+                      'craftingtableworkerreturnsfororiginalstockafterprefix378',
+                      'deniedconfirmedrepaircargosurvivesnativecheckpointwithoutbodyhydration',
+                      'deferredciviliandeparturepreservesroutineandledger'}
+          assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
+          assert all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases)
+          pathlib.Path('regional-regressions-executed.json').write_text(json.dumps({
+              'source': os.environ['GITHUB_SHA'], 'native_cases': len(cases),
+              'scope': 'Unchanged focused hosted native cases; complete broad-suite interaction, generated production and combined acceptance remain required.'},indent=2) + '\n')
+      - name: Retain every original native result and failed-world diagnostic
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: regional-regressions-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            regional-regressions-source.bundle
+            regional-regressions-native.log
+            regional-regressions-executed.json
+            addon/build/gametest-world-ci-regional-regressions-*/**
+          if-no-files-found: error
+          retention-days: 14

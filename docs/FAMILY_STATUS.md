@@ -1,5 +1,11 @@
 # All-family implementation status — 0.5 development
 
+This is a historical family-catalogue record. The current source uses
+[native hunter classes and earned jobs](HUNTER_CLASSES.md). Independent family
+draws, selection and ordinary family mastery described below are retired in
+that source. A retained identifier or historical kit entry does not authorize
+current gameplay or establish class-conversion acceptance.
+
 All 74 requested families retain their development kits (296 registered abilities). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.
 
 The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.

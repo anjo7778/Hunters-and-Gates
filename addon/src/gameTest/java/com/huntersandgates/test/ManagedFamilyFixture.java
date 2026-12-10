@@ -64,7 +64,9 @@ final class ManagedFamilyFixture implements AutoCloseable {
         try{
             boolean impact=ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH)
                     &&ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.AREA_ATTACK);
-            String role=impact?"Tanker":"Fighter";
+            String role=com.huntersandgates.classes.HunterRole.forSkill(ability.id())
+                    .map(r->r==com.huntersandgates.classes.HunterRole.TANKER?"Tanker":r.displayName())
+                    .orElse(impact?"Tanker":"Fighter");
             profile.getClass().getField("hunterClass").set(profile,role);profile.getClass().getField("combatPersonality").set(profile,"AGGRESSIVE");profile.getClass().getField("combatStrategy").set(profile,"PRESSURE");
             hunter.getEntityData().set(HunterEntity.DATA_HunterClass,role);hunter.setHealth(hunter.getMaxHealth());
             var movement=Class.forName("com.nexshey.huntersociety.combat.HunterCombatMovementManager");

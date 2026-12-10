@@ -1,6 +1,6 @@
 # Hunters & Gates
 
-The managed pack currently selects **0.6.0-alpha.1**. The system-integration
+The managed pack currently selects **0.6.0-alpha.4**. The system-integration
 continuation targets the unreleased **0.6.0-alpha.5** candidate. Its
 [scope and acceptance record](docs/SYSTEM_INTEGRATION_STABILITY.md) covers the
 shared system owners and optional native parking pilot, now reconciled with
@@ -10,6 +10,15 @@ immutable publication and pack activation remain separate gates. The
 [Phase 6 completion history](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) retains its
 original source and release-candidate identities.
 
+The current source replaces independent superhero-family selection with native
+**Fighter, Tank, Mage, Assassin, Ranger and Healer** classes. SLR owns assessment,
+class, rank, skills, mana and progression. The addon supplies 19 ordinary class
+techniques, 100 craftable technique runes and ten exceptional variants. Rare
+native jobs remain later class advancements with their original claims and
+qualification gates. Old family/progression data is retained for migration.
+See [the hunter class guide](docs/HUNTER_CLASSES.md). This conversion is under
+hosted validation; it has not been published or activated as Alpha.5.
+
 The published **0.5.0-alpha.1 society release** implements Phase 3.1–3.15
 around the native Hunter Society population: careers and academies, relationships
 and families, licensing and investigations, guild succession and regional
@@ -17,7 +26,7 @@ offices, markets and specialist services, public news and recorded achievements.
 Its [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md)
 and [verification record](docs/PHASE3_VERIFICATION.md) describe the delivered scope.
 
-The **0.6.0-alpha.1 release** integrates that published baseline with the
+The **historical 0.6.0-alpha.1 release** integrated that published baseline with the
 complete-family expansion. It preserves all 223 historical skills and native
 saved names while adding the verified power components and current Arsenal
 work, for 322 registered techniques, including 69 Sans cast and stance roots. Independent acquired-family mastery,
@@ -36,11 +45,11 @@ See the [accepted expansion](docs/COMPLETE_FAMILY_EXPANSION.md),
 [native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
 The [parallel handoff](docs/POWER_PARALLEL_HANDOFF.md) defines the lead's
 readiness gate; workers must wait for its verified READY commit.
-Natural awakenings temporarily retain the original four, subject to saved
-world availability and odds policies. Source development does not activate a
-different managed release.
+That historical design used a separate family draw and world availability
+policies. The current class source archives that selection instead of granting
+another family. Source development does not activate a different managed release.
 
-The repository's [manifest](manifest.json) and [lock](pack.lock.json) select the published **0.6.0-alpha.1** addon for managed installation, adding the Sans implementation and bundled original native staff provider while retaining physical tournaments, society systems and the redesigned Countries/Hunter Society/Hunter Tablet interfaces. See the [Sans playable guide](docs/SANS_PLAYABLE_GUIDE.md), [exact release and activation receipt](docs/verification/sans-0.6.0-alpha.1.json), and historical [alpha.3 civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the accepted definition from `main`.
+The repository's [manifest](manifest.json) and [lock](pack.lock.json) select the published **0.6.0-alpha.4** addon for managed installation. Studio installs that selected version after **Get latest build** synchronizes the accepted definition from `main`. Historical records include the [Sans playable guide](docs/SANS_PLAYABLE_GUIDE.md), [Alpha.1 release and activation receipt](docs/verification/sans-0.6.0-alpha.1.json), [civic redesign](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and [Phase 3 verification](docs/PHASE3_VERIFICATION.md).
 
 ## Phase 5 tournaments — historical alpha.5 release
 
@@ -82,12 +91,13 @@ is merged; the release uses its verified tree at
 `e5af6e83639a168f9cc7299a0aeb35e7fe5e845d`.
 [The handoff](WORK_CONTINUATION.md) records delivery and maintenance guidance.
 
-## Managed hunter powers alpha
+## Native hunter classes and retained skill engine
 
-The selected gameplay addon is **0.6.0-alpha.1** for the exact Minecraft /
-NeoForge / SLR versions below. Its 74-family catalogue contains 322 registered
-techniques while preserving all 223 historical skills and native saved names.
-The integrated source in [`addon/`](addon/) extends Sans and the family framework.
+The selected gameplay addon is **0.6.0-alpha.4** for the exact Minecraft /
+NeoForge / SLR versions below. The current source in [`addon/`](addon/) uses the
+native class and earned job to admit skills. Historical catalog identifiers and
+saved native names remain for compatibility; registration does not make a
+retired technique available to a class.
 Contributed skills use SLR's existing skill, mana and cooldown APIs and native
 character owners. It includes an optional Epic Fight guard adapter and keeps
 native weapon movesets.
@@ -101,8 +111,9 @@ WoM continues to provide the original Agony and Moonless forms and the reviewed
 Staff fallback when the exact native staff provider is unavailable.
 
 The [power platform](docs/POWER_PLATFORM.md) moves the existing skills into a
-bounded JSON engine with 29 effect operators, 74 enabled family kits,
-and room for 256 families. The [licensed asset library](asset-library/) adds
+bounded JSON engine. Its retained family identifiers describe internal effects
+and archived data; native classes and actual earned jobs own current access.
+The [licensed asset library](asset-library/) adds
 standalone animated FxUndertale Sans visuals, Quaternius Spirit Arsenal meshes,
 Kenney effects and licensed Wings art.
 [Research decisions](docs/ASSET_RESEARCH.md) record licenses and rejected sources.
@@ -112,8 +123,9 @@ careers, relationships, bounded family continuity, organizations and finite serv
 Existing native Society identities, AI, wallets and progression keep their original
 owners. Broader family move sets remain in the separate Phase 2.5 work.
 
-See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and
-the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)
+See [the hunter class guide](docs/HUNTER_CLASSES.md) for the current source
+contract, [the historical alpha guide](docs/POWERS_ALPHA.md) for the earlier
+family design, [native integration notes](docs/SLR_INTEGRATION.md)
 for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
 accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
 builds the addon, runs real Minecraft GameTests, and requires rendered

@@ -1,5 +1,11 @@
 # Hunter powers — 0.4.0-alpha.1 starter-kit alpha
 
+This is the historical family-system guide. The current source uses native
+hunter classes and earned job advancements; see [Hunter classes](HUNTER_CLASSES.md).
+Independent family assignment, draw weights and the old `assign` command below
+are retired in that source. These historical instructions are not current class
+setup or proof that the class conversion has been released.
+
 The source implements development kits for all 74 requested families.
 [Every kit, its current ability count and its evidence](FAMILY_STATUS.md) is listed
 in the implementation table. [The engine contract](POWER_PLATFORM.md) documents

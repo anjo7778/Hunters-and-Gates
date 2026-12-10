@@ -966,6 +966,7 @@ public final class RenderedClientSmoke {
             serverAction("restore fixture item after native tablet", NativePresentationClientProbe::closeTablet);
             serverAwait("national rankings observe registered native identities", NativePresentationClientProbe::observeCountryRankings);
             registeredCountryPlan();
+            serverAction("release finished player class fixture before the unique native NPC advancement",p->closeMonarchQualification());
             serverFixture("prepare managed native NPC combat fixture", NativeSocietyClientProbe::prepareCombat);
             action("arm actual native hunter caster motion",()->{
                 npcCasterProbe.arm(NativeSocietyClientProbe.casterEntityId());
@@ -979,7 +980,14 @@ public final class RenderedClientSmoke {
             waitFor("native NPC blaster rendered screenshot", () -> screenshots.containsKey("npc_gaster_blaster"));
             waitFor("actual native NPC caster gesture screenshot",()->screenshots.containsKey("probe_gaster_blaster_native_hunter_cast"));
             serverAwait("native NPC beam damages target with native fatigue cost", NativeSocietyClientProbe::observeDamage);
-            serverAction("native NPC growth saved with native profile", NativeSocietyClientProbe::beforeSave);
+            serverFixture("release completed native NPC advancement and prepare ordinary Mage persistence",NativeSocietyClientProbe::retireRareAndPrepareClassPersistence);
+            action("arm actual native Mage class projectile",()->beginCapture("npc_class_mage",PowerConstructEntity.SPELL));
+            serverAction("give ordinary native Mage its hostile target",NativeSocietyClientProbe::startCombat);
+            serverAwait("ordinary native Mage casts through its existing combat AI",NativeSocietyClientProbe::observeCast);
+            waitFor("ordinary native Mage class projectile screenshot",()->screenshots.containsKey("npc_class_mage"));
+            serverAwait("ordinary native Mage paid projectile damages actual target",NativeSocietyClientProbe::observeDamage);
+            serverAction("native NPC growth saved with native profile",NativeSocietyClientProbe::beforeSave);
+            prepareClassTechniqueGroup(PowerFamily.SANS);
             serverFixture("prepare managed native Kinetic fixture", NativeKineticClientProbe::prepare);
             action("arm native NPC Kinetic wave framebuffer capture", () -> beginCapture("npc_kinetic_release", KINETIC_EFFECT_CAPTURE));
             serverAction("actual native NPC guard earns Kinetic energy", NativeKineticClientProbe::earnGuard);
@@ -6615,6 +6623,7 @@ public final class RenderedClientSmoke {
             evidence.put("npc_only_capabilities",npcCapabilities);
             evidence.put("family_npc_native_casts",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.casts().stream().sorted().toList():List.of());
             evidence.put("family_npc_gameplay",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.gameplay():Map.of());
+            evidence.put("native_class_npc",ModList.get().isLoaded("hunter_society")?NativeSocietyClientProbe.classCombatEvidence():Map.of());
             evidence.put("family_npc_qualification_fixtures",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.qualifications():Map.of());
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("formation_performance",FormationPerformanceProbe.evidence());

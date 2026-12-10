@@ -198,15 +198,28 @@ class SansRemoteEvidenceTests(unittest.TestCase):
         self.reject(lambda value: self.phase(value)["native_volley_identity"].update(source_uuid="not-a-uuid"))
 
     def test_full_verifier_requires_remote_proof_and_never_accepts_focused_scope(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory)
-            base = {"schema": 1, "status": "passed", "source_commit": "current",
-                    "catalog_sha256": CATALOG_SHA, "verification_scope": "full", "world_frames": 100,
-                    "screenshots": {}}
-            (path / "result.json").write_text(json.dumps(base), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "Sans remote"):
-                verify(path, expected="current")
-            base.update(receipt(), verification_scope="focused_gallery")
-            (path / "result.json").write_text(json.dumps(base), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "Focused gallery evidence"):
-                verify(path, expected="current")
+        # Current full-class synthetic shape reaches the actual remote-proof
+        # gate. A schema1 stub would fail earlier at the version boundary and
+        # could no longer establish this integration regression.
+        from test_hunter_class_full_reader import FullClassReaderTests
+        fixture = FullClassReaderTests('test_complete_class_shape_reaches_all_original_full_reader_gates')
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        base = fixture.result
+        remote = {name: base["screenshots"].pop(name) for name in CAPTURES}
+        fixture.save()
+        with self.assertRaisesRegex(ValueError, "Sans remote"):
+            verify(fixture.evidence, expected="abc123")
+
+        # Restore every actual remote phase in the synthetic full fixture;
+        # narrowing the declared scope must still prevent full acceptance.
+        base["screenshots"].update(remote)
+        base["verification_scope"] = "focused_gallery"
+        fixture.save()
+        with self.assertRaisesRegex(ValueError, "Focused gallery evidence"):
+            verify(fixture.evidence, expected="abc123")
+
+        base.update(verification_scope="full", schema=1)
+        fixture.save()
+        with self.assertRaisesRegex(ValueError, "Rendered client did not pass"):
+            verify(fixture.evidence, expected="abc123")

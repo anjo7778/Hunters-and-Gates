@@ -35,3 +35,15 @@ and all unchanged production/native acceptance bounds documented explicitly.
 The independent reader controls passed; compilation, actual original quarry
 generation and real-worker repeated mining/production remain unqualified.
 Construction-only and axe/pickaxe bootstrap integration remain required.
+
+
+## Original support and return access
+
+[The schema3 stair-access candidate](verification/regional-original-stair-access-source/README.md)
+replaces new vertical-face capture with one bounded original descending cut.
+It retains immutable support floors and read-only roof caps, three-high
+clearance, the original32cells/256generation reads, and all existing owners.
+Old v1/v2 saved records keep their original bytes and authority. Fresh/reopen
+CI must qualify actual saved access in the same six chunks, and the material
+lane adds a same-body authored six-step descent/return control. Source and
+synthetic controls alone do not qualify generated mining or recurring supply.

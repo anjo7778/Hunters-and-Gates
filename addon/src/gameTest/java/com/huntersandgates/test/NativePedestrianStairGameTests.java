@@ -177,6 +177,47 @@ public final class NativePedestrianStairGameTests {
         },scene::close,()->scene.diagnostic()+" leg="+leg[0]+" ticks="+ticks[0]+" body="+(scene.body==null?"absent":scene.body.position()));
     }
 
+    /** Authored clearance/egress component, never a generated mining receipt. */
+    @GameTest(template="empty",batch="huntersgates_native_quarry_return",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+600)
+    public static void sameNativeVillagerReturnsThroughSixOriginalFullBlockQuarrySteps(GameTestHelper h){
+        var scene=new Scene(h,WALK_ORIGIN.offset(0,0,96));
+        for(int x=-1;x<=6;x++)for(int z=-1;z<=1;z++)for(int y=-1;y<=9;y++)
+            scene.set(scene.origin.offset(x,y,z),Blocks.STONE.defaultBlockState());
+        for(int x=0;x<6;x++)for(int rise=0;rise<3;rise++)scene.set(scene.origin.offset(x,5-x+rise,0),Blocks.AIR.defaultBlockState());
+        var mouth=Vec3.atBottomCenterOf(scene.origin.above(5));var bottom=Vec3.atBottomCenterOf(scene.origin.east(5));
+        int[] leg={0},ticks={0};boolean[] finished={false};Vec3[] previous={null};double[] distance={0},maximumStep={0};
+        var descending=new HashSet<Integer>();var ascending=new HashSet<Integer>();var positions=new ArrayList<Map<String,Object>>();
+        NativeFixtureReadiness.run(h,"native_original_quarry_return",scene::ready,600,()->{
+            if(finished[0])return;
+            if(scene.body==null){scene.publish(mouth);previous[0]=scene.body.position();return;}
+            var body=scene.body;var point=body.position();int x=body.getBlockX()-scene.origin.getX(),z=body.getBlockZ()-scene.origin.getZ();
+            h.assertTrue(scene.level.getEntity(body.getUUID())==body&&body.isAlive()&&!body.isNoAi()&&!body.isNoGravity()
+                    &&!body.noPhysics&&!body.isPassenger(),"One original native body retains identity, AI, gravity and collision in both directions");
+            h.assertTrue(x>=0&&x<6&&z==0,"The actual body cannot bypass the one-column original-block cut");
+            double moved=point.distanceTo(previous[0]);h.assertTrue(moved<1.5,"Native quarry walking cannot be replaced by relocation");
+            distance[0]+=moved;maximumStep[0]=Math.max(maximumStep[0],moved);previous[0]=point;
+            (leg[0]==0?descending:ascending).add(x);
+            for(int column=0;column<6;column++)h.assertTrue(scene.level.getBlockState(scene.origin.offset(column,4-column,0)).is(Blocks.STONE),
+                    "All six original full support floors remain physical and unmined");
+            if(ticks[0]++%10==0){
+                var target=leg[0]==0?bottom:mouth;body.getBrain().setActiveActivityIfPossible(Activity.IDLE);
+                body.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(target,.65f,0));
+                body.getNavigation().moveTo(target.x,target.y,target.z,.65);
+                positions.add(Map.of("tick",scene.level.getGameTime(),"leg",leg[0],"position",List.of(point.x,point.y,point.z),"navigation_done",body.getNavigation().isDone()));
+            }
+            if(leg[0]==0&&point.distanceTo(bottom)<.65&&body.onGround()){
+                h.assertTrue(descending.equals(Set.of(0,1,2,3,4,5)),"The original body physically visits every descending full-block step");
+                leg[0]=1;body.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);body.getNavigation().stop();
+            }else if(leg[0]==1&&point.distanceTo(mouth)<.65&&body.onGround()){
+                h.assertTrue(ascending.equals(Set.of(0,1,2,3,4,5))&&distance[0]>12,"The same native body returns through every retained full support step");
+                report(scene.level,"quarry-return",Map.of("body",body.getUUID().toString(),"ticks",ticks[0],"actual_distance",distance[0],
+                        "maximum_step",maximumStep[0],"descending_columns",descending,"ascending_columns",ascending,"positions",positions,
+                        "scope","Authored three-high original full-block cut and native return only; generated mining, employment, wages and freight remain unqualified"));
+                finished[0]=true;h.succeed();
+            }
+        },scene::close,()->scene.diagnostic()+" leg="+leg[0]+" ticks="+ticks[0]+" body="+(scene.body==null?"absent":scene.body.position()));
+    }
+
     /** Component only: the actual profession-bearing original villager
      * keeps vanilla locomotion while its ledger owns destination selection. */
     @GameTest(template="empty",batch="huntersgates_managed_workforce_walk",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+400)
@@ -372,9 +413,10 @@ public final class NativePedestrianStairGameTests {
         }
         Vec3 low(){return new Vec3(origin.getX()+6.5,origin.getY()+.5,origin.getZ()+.5);}
         Vec3 high(){return new Vec3(origin.getX()+.5,origin.getY()+3,origin.getZ()+.5);}
-        void publish(){
+        void publish(){publish(low());}
+        void publish(Vec3 initial){
             var actor=EntityType.VILLAGER.create(level);if(actor==null)throw new IllegalStateException("Original native villager unavailable");
-            actor.setPos(low());actor.finalizeSpawn(level,level.getCurrentDifficultyAt(actor.blockPosition()),MobSpawnType.COMMAND,null);actor.setPersistenceRequired();
+            actor.setPos(initial);actor.finalizeSpawn(level,level.getCurrentDifficultyAt(actor.blockPosition()),MobSpawnType.COMMAND,null);actor.setPersistenceRequired();
             if(!level.addFreshEntity(actor))throw new IllegalStateException("Original native walker could not join the prepared component course");body=actor;
         }
         void close(){

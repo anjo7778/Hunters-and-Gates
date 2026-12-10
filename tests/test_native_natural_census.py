@@ -115,4 +115,54 @@ class OriginalOreReaderControls(unittest.TestCase):
         values.pop()
         with self.assertRaises(ValueError):reader.saved_block(chunk,cell)
 
+class OriginalStairReaderControls(unittest.TestCase):
+    def stair(self):
+        value=json.loads(original(10,20));value.update(schema=3,policy=reader.STAIR_POLICY,
+            access=[dict(x=2,y=69,z=2),dict(x=3,y=68,z=2)],target=dict(x=4,y=68,z=2),
+            cells=[dict(x=3,y=67,z=2,block='minecraft:stone'),dict(x=2,y=68,z=2,block='minecraft:stone'),
+                   dict(x=3,y=68,z=2,block='minecraft:stone'),dict(x=4,y=68,z=2,block='minecraft:iron_ore'),
+                   dict(x=3,y=69,z=2,block='minecraft:dirt'),dict(x=4,y=69,z=2,block='minecraft:iron_ore'),
+                   dict(x=3,y=70,z=2,block='minecraft:dirt'),dict(x=3,y=71,z=2,block='minecraft:iron_ore')],live=255)
+        return value
+    def row(self,value):return dict(initial_census=json.dumps(value),final_census=json.dumps(value))
+    def chunk(self,value,changes=None):
+        actual={(c['x'],c['y'],c['z']):c['block'] for c in value['cells']}
+        actual.update({(p['x'],p['y']-1,p['z']):'minecraft:stone' for p in value['access']})
+        actual.update(changes or {});palette=['minecraft:air']+sorted(set(actual.values())-{'minecraft:air'})
+        data=[0]*256
+        for (x,y,z),block in actual.items():
+            self.assertEqual(4,y//16);index=((y&15)<<8)|(z<<4)|x
+            data[index//16]|=palette.index(block)<<((index%16)*4)
+        return {'sections':[{'Y':4,'block_states':{'palette':[{'Name':b} for b in palette],'data':data}}]}
+    def test_stair_retains_exact_original_route_and_read_only_caps(self):
+        value=self.stair();loaded,fingerprint=reader.census(json.dumps(value));retired=copy.deepcopy(value);retired['live']=62
+        self.assertEqual(fingerprint,reader.census(json.dumps(retired))[1])
+        self.assertEqual(4,sum(reader.mineable(loaded,c) for c in loaded['cells']))
+        self.assertEqual(1,reader.original_stair(self.row(value),self.chunk(value)))
+        self.assertEqual({'iron':1,'coal':0},reader.original_ores(self.row(value),self.chunk(value)))
+    def test_stair_cannot_expand_original_depth_direction_mouth_or_ore(self):
+        for defect in ('depth','jump','turn','target','mouth','outside','copper','policy','extra'):
+            value=self.stair()
+            if defect=='depth':value['access']*=4
+            if defect=='jump':value['access'][1]['y']-=1
+            if defect=='turn':value['access'][0]['z']+=1
+            if defect=='target':value['target']['x']+=1
+            if defect=='mouth':value['cells'][-1].update(x=2,y=70)
+            if defect=='outside':value['cells'][-1]['x']=8
+            if defect=='copper':value['cells'][-1]['block']='minecraft:copper_ore'
+            if defect=='policy':value['policy']=reader.QUARRY_POLICY
+            if defect=='extra':value['target']['renewable']=True
+            with self.subTest(defect=defect),self.assertRaises(ValueError):reader.census(json.dumps(value))
+    def test_stair_requires_actual_saved_support_roof_and_empty_clearance(self):
+        value=self.stair()
+        for position,block in [((3,67,2),'minecraft:air'),((3,71,2),'minecraft:stone'),((2,70,2),'minecraft:stone')]:
+            with self.subTest(position=position),self.assertRaises(ValueError):
+                reader.original_stair(self.row(value),self.chunk(value,{position:block}))
+    def test_retired_original_replacement_never_qualifies_a_renewed_stair_route(self):
+        value=self.stair();row=self.row(value);final=copy.deepcopy(value);final['live']&=~4;row['final_census']=json.dumps(final)
+        self.assertEqual(0,reader.original_stair(row,self.chunk(value)))
+        self.assertEqual(1,reader.original_stair(row,self.chunk(value,{(3,68,2):'minecraft:air'})))
+        final['live']&=~8;row['final_census']=json.dumps(final)
+        self.assertEqual(0,reader.original_stair(row,self.chunk(value,{(3,68,2):'minecraft:air',(4,68,2):'minecraft:air'})))
+
 if __name__=='__main__':unittest.main()

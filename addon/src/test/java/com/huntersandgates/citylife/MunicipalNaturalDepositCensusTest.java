@@ -81,4 +81,47 @@ final class MunicipalNaturalDepositCensusTest {
         assertThrows(IllegalArgumentException.class,()->new MunicipalNaturalDepositCensus.Cell(2,320,2,"minecraft:stone"));
         assertThrows(IllegalArgumentException.class,()->new MunicipalNaturalDepositCensus.Cell(2,70,2,null));
     }
+    private static MunicipalNaturalDepositCensus stair(){
+        var cells=new ArrayList<>(List.of(
+                new MunicipalNaturalDepositCensus.Cell(3,67,2,"minecraft:stone"),
+                new MunicipalNaturalDepositCensus.Cell(2,68,2,"minecraft:stone"),
+                new MunicipalNaturalDepositCensus.Cell(4,68,2,"minecraft:iron_ore"),
+                new MunicipalNaturalDepositCensus.Cell(4,69,2,"minecraft:stone"),
+                new MunicipalNaturalDepositCensus.Cell(3,68,2,"minecraft:stone"),
+                new MunicipalNaturalDepositCensus.Cell(3,69,2,"minecraft:dirt"),
+                new MunicipalNaturalDepositCensus.Cell(3,70,2,"minecraft:dirt"),
+                new MunicipalNaturalDepositCensus.Cell(3,71,2,"minecraft:stone")));
+        cells.sort(java.util.Comparator.comparingInt(MunicipalNaturalDepositCensus.Cell::key));
+        return MunicipalNaturalDepositCensus.stairQuarry(9,GEOMETRY,5,-7,cells,MunicipalNaturalDepositCensus.mask(cells.size()),
+                new MunicipalNaturalDepositCensus.Position(4,68,2),List.of(new MunicipalNaturalDepositCensus.Position(2,69,2),new MunicipalNaturalDepositCensus.Position(3,68,2)));
+    }
+    @Test void stairRoutePreservesReadOnlyRoofsAndImmutableRetirement(){
+        var original=stair();assertTrue(original.stairway());assertTrue(original.quarry());
+        int mineable=0,roofs=0;
+        for(var cell:original.cells()){if(original.mineable(cell))mineable++;else roofs++;}
+        assertEquals(4,mineable);assertEquals(4,roofs);
+        var retired=original.retire(0);assertEquals(original.fingerprint(),retired.fingerprint());
+        assertEquals(original.access(),retired.access());assertEquals(original.target(),retired.target());
+        assertEquals(retired.encode(),MunicipalNaturalDepositCensus.decode(retired.encode(),9,GEOMETRY,5,-7).orElseThrow().encode());
+        assertThrows(UnsupportedOperationException.class,()->original.access().clear());
+    }
+    @Test void stairCannotInventAnEntranceSkipADeepStepOrRelabelRoofAuthority(){
+        for(String defect:List.of("jump","direction","target","buried_mouth","outside","copper","width","depth","policy","extra")){
+            var root=JsonParser.parseString(stair().encode()).getAsJsonObject();var route=root.getAsJsonArray("access");var cells=root.getAsJsonArray("cells");
+            switch(defect){
+                case "jump"->route.get(1).getAsJsonObject().addProperty("y",67);
+                case "direction"->route.get(0).getAsJsonObject().addProperty("z",3);
+                case "target"->root.getAsJsonObject("target").addProperty("x",5);
+                case "buried_mouth"->{var cell=cells.get(cells.size()-1).getAsJsonObject();cell.addProperty("x",2);cell.addProperty("y",69);}
+                case "outside"->cells.get(cells.size()-1).getAsJsonObject().addProperty("x",8);
+                case "copper"->cells.get(cells.size()-1).getAsJsonObject().addProperty("block","minecraft:copper_ore");
+                case "width"->route.get(1).getAsJsonObject().addProperty("x",4);
+                case "depth"->{for(int i=0;i<5;i++)route.add(route.get(0).deepCopy());}
+                case "policy"->root.addProperty("policy",MunicipalNaturalDepositCensus.QUARRY_POLICY);
+                case "extra"->root.getAsJsonObject("target").addProperty("renewable",true);
+            }
+            assertTrue(MunicipalNaturalDepositCensus.decode(root.toString(),9,GEOMETRY,5,-7).isEmpty(),defect);
+        }
+    }
+
 }

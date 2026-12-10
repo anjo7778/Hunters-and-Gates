@@ -70,7 +70,8 @@ final class MunicipalNaturalSupply {
                 ||!level.getBlockState(at).getFluidState().isEmpty()
                 ||!level.getEntities((Entity)null,new AABB(at).inflate(0,1,0),e->e instanceof LivingEntity||e.canBeCollidedWith()).isEmpty())return false;
         var original=witness(level,state,at);
-        if(original==null||!original.census().cells().get(original.index()).block().equals(BuiltInRegistries.BLOCK.getKey(expected).toString()))return false;
+        if(original==null||!original.census().mineable(original.census().cells().get(original.index()))
+                ||!original.census().cells().get(original.index()).block().equals(BuiltInRegistries.BLOCK.getKey(expected).toString()))return false;
         // Do not cause fluid ingress, falling terrain, or undermine later
         // player-built support. Every neighboring access stays loaded.
         for(var direction:Direction.values()){
@@ -112,13 +113,13 @@ final class MunicipalNaturalSupply {
             var census=MunicipalNaturalDepositProvenance.original(level,chunk).orElse(null);
             if(census==null||census.cells().isEmpty())continue;
             boolean relevant=false;String expectedId=BuiltInRegistries.BLOCK.getKey(expected).toString();
-            for(int i=0;i<census.cells().size();i++)if(census.cells().get(i).block().equals(expectedId)&&census.live(i)
+            for(int i=0;i<census.cells().size();i++)if(census.mineable(census.cells().get(i))&&census.cells().get(i).block().equals(expectedId)&&census.live(i)
                     &&state.naturalDeposits.available(census.x(),census.z(),census.fingerprint(),census.cells().size(),i)){relevant=true;break;}
             if(!relevant)continue;
             if(inspectedCensuses++==MAX_CENSUSES)break;
             for(var cell:census.cells()){
                 var at=new BlockPos((census.x()<<4)+cell.x(),cell.y(),(census.z()<<4)+cell.z());
-                if(!cell.block().equals(expectedId))continue;
+                if(!census.mineable(cell)||!cell.block().equals(expectedId))continue;
                 if(prospective){
                     var prefix=census.quarry()?quarryPrefix(level,facility,at,expected):List.<MiningCell>of();
                     if(!prefix.isEmpty()&&readyMiningCell(level,facility,prefix.getFirst()))positions.add(at);
@@ -130,7 +131,7 @@ final class MunicipalNaturalSupply {
     }
     static boolean quarryCell(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos target){
         var state=owner(level,facility);var original=state==null?null:witness(level,state,target);
-        return original!=null&&original.census().quarry();
+        return original!=null&&original.census().quarry()&&original.census().mineable(original.census().cells().get(original.index()));
     }
     record MiningCell(BlockPos position,Block block,net.minecraft.world.item.Item drop){}
     /** Deterministic ordinary one-item loot only. Actual native loot and exact
@@ -154,7 +155,10 @@ final class MunicipalNaturalSupply {
                 ||!MunicipalNaturalDepositProvenance.wilderness(level,target.getX()>>4,target.getZ()>>4))return List.of();
         var original=witness(level,state,target);
         if(original==null||!original.census().quarry()||!level.getBlockState(target).is(expected))return List.of();
-        var census=original.census();var remaining=new ArrayList<MiningCell>();
+        var census=original.census();
+        if(!census.mineable(census.cells().get(original.index())))return List.of();
+        if(census.stairway())return stairPrefix(level,facility,state,census,target);
+        var remaining=new ArrayList<MiningCell>();
         for(int i=0;i<census.cells().size();i++){
             var cell=census.cells().get(i);var at=new BlockPos((census.x()<<4)+cell.x(),cell.y(),(census.z()<<4)+cell.z());
             if(at.getY()<target.getY()||at.getY()==target.getY()&&!at.equals(target))continue;
@@ -172,6 +176,57 @@ final class MunicipalNaturalSupply {
         remaining.sort(Comparator.comparingInt((MiningCell c)->c.position().getY()).reversed()
                 .thenComparingInt(c->c.position().getZ()).thenComparingInt(c->c.position().getX()));
         return List.copyOf(remaining);
+    }
+    private static BlockPos absolute(MunicipalNaturalDepositCensus census,MunicipalNaturalDepositCensus.Position point){
+        return new BlockPos((census.x()<<4)+point.x(),point.y(),(census.z()<<4)+point.z());
+    }
+    private static boolean allowedAccess(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos at){
+        return facility.terminal().distSqr(at)<=RANGE*RANGE&&sameCountry(level,facility,at)&&level.hasChunkAt(at)
+                &&!level.isOutsideBuildHeight(at)&&level.getWorldBorder().isWithinBounds(at)
+                &&!TrainingService.blocksAt(level,at)&&!TournamentService.protectedBlock(level,at)
+                &&level.getBlockEntity(at)==null&&level.getBlockState(at).getFluidState().isEmpty();
+    }
+    /** Three-block descending clearance retains every original full support
+     * floor. Each partial cut admits the reverse one-block ascent; roof caps
+     * confer no material authority. Restored retired cells refuse the route. */
+    private static List<MiningCell> stairPrefix(ServerLevel level,InfrastructurePlan.Facility facility,CityLifeState state,
+                                              MunicipalNaturalDepositCensus census,BlockPos target){
+        var originals=new java.util.HashMap<BlockPos,Integer>();
+        for(int i=0;i<census.cells().size();i++)originals.put(absolute(census,census.cells().get(i).position()),i);
+        var order=new java.util.LinkedHashSet<BlockPos>();
+        for(var point:census.access()){
+            var foot=absolute(census,point);var floor=foot.below();
+            var floorIndex=originals.get(floor);
+            if(!allowedAccess(level,facility,floor)||floorIndex==null||!census.live(floorIndex)
+                    ||!state.naturalDeposits.available(census.x(),census.z(),census.fingerprint(),census.cells().size(),floorIndex))return List.of();
+            var support=level.getBlockState(floor);var id=BuiltInRegistries.BLOCK.getKey(support.getBlock()).toString();
+            if(!id.equals(census.cells().get(floorIndex).block())||(!MunicipalNaturalDepositCensus.BLOCKS.contains(id)&&!MunicipalNaturalDepositCensus.SOILS.contains(id))
+                    ||!support.isCollisionShapeFullBlock(level,floor))return List.of();
+            order.add(foot.above(2));order.add(foot.above());order.add(foot);
+        }
+        order.add(absolute(census,census.target()));
+        // Validate empty original slots too: later player blocks are not a
+        // new excavation authority. No chunk loading or additional search.
+        var all=new java.util.LinkedHashSet<>(order);
+        for(var point:census.access())all.add(absolute(census,point).above(3));
+        all.add(absolute(census,census.target()).above());
+        for(var at:all){
+            if(!allowedAccess(level,facility,at))return List.of();
+            var current=level.getBlockState(at);var index=originals.get(at);
+            if(index==null){if(!current.isAir())return List.of();continue;}
+            boolean live=census.live(index)&&state.naturalDeposits.available(census.x(),census.z(),census.fingerprint(),census.cells().size(),index);
+            if(!live){if(!current.isAir())return List.of();continue;}
+            if(!BuiltInRegistries.BLOCK.getKey(current.getBlock()).toString().equals(census.cells().get(index).block()))return List.of();
+        }
+        var remaining=new ArrayList<MiningCell>();boolean found=false;
+        for(var at:order){
+            if(!level.getBlockState(at).isAir()){
+                var block=level.getBlockState(at).getBlock();var drop=ordinaryDrop(block);if(drop==null)return List.of();
+                remaining.add(new MiningCell(at,block,drop));
+            }
+            if(at.equals(target)){found=true;break;}
+        }
+        return found?List.copyOf(remaining):List.of();
     }
     static boolean readyMiningCell(ServerLevel level,InfrastructurePlan.Facility facility,MiningCell cell){
         return safe(level,facility,cell.position(),cell.block())&&!approaches(level,facility.terminal(),cell.position(),null).isEmpty();

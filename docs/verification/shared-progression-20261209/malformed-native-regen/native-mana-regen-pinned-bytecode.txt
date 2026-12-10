@@ -1,0 +1,173 @@
+Compiled from "ManaRegenProcedure.java"
+public class net.solocraft.procedures.ManaRegenProcedure {
+  public net.solocraft.procedures.ManaRegenProcedure();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent$Post);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: invokevirtual #7                  // Method net/neoforged/neoforge/event/tick/PlayerTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       5: invokestatic  #13                 // Method execute:(Lnet/neoforged/bus/api/Event;Lnet/minecraft/world/entity/Entity;)V
+       8: return
+
+  public static void execute(net.minecraft.world.entity.Entity);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: invokestatic  #13                 // Method execute:(Lnet/neoforged/bus/api/Event;Lnet/minecraft/world/entity/Entity;)V
+       5: return
+
+  private static void execute(net.neoforged.bus.api.Event, net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: ifnonnull     5
+       4: return
+       5: aload_1
+       6: getstatic     #19                 // Field net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+       9: aconst_null
+      10: invokevirtual #25                 // Method net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;
+      13: checkcast     #31                 // class java/util/Optional
+      16: aconst_null
+      17: invokevirtual #33                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      20: checkcast     #37                 // class net/solocraft/network/SololevelingModVariables$PlayerVariables
+      23: astore_2
+      24: aload_2
+      25: ifnonnull     29
+      28: return
+      29: aload_2
+      30: getfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+      33: dstore_3
+      34: iconst_0
+      35: istore        5
+      37: aload_1
+      38: instanceof    #43                 // class net/minecraft/world/entity/LivingEntity
+      41: ifeq          233
+      44: aload_1
+      45: checkcast     #43                 // class net/minecraft/world/entity/LivingEntity
+      48: astore        6
+      50: aload         6
+      52: getstatic     #45                 // Field net/minecraft/world/entity/EquipmentSlot.FEET:Lnet/minecraft/world/entity/EquipmentSlot;
+      55: invokevirtual #51                 // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+      58: astore        7
+      60: aload         6
+      62: getstatic     #55                 // Field net/minecraft/world/entity/EquipmentSlot.LEGS:Lnet/minecraft/world/entity/EquipmentSlot;
+      65: invokevirtual #51                 // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+      68: astore        8
+      70: aload         6
+      72: getstatic     #58                 // Field net/minecraft/world/entity/EquipmentSlot.CHEST:Lnet/minecraft/world/entity/EquipmentSlot;
+      75: invokevirtual #51                 // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+      78: astore        9
+      80: aload         6
+      82: getstatic     #61                 // Field net/minecraft/world/entity/EquipmentSlot.HEAD:Lnet/minecraft/world/entity/EquipmentSlot;
+      85: invokevirtual #51                 // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+      88: astore        10
+      90: aload         7
+      92: getstatic     #64                 // Field net/solocraft/init/SololevelingModItems.SHADOW_ARMOR_BOOTS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      95: invokevirtual #70                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      98: checkcast     #76                 // class net/minecraft/world/item/Item
+     101: invokevirtual #78                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     104: ifne          226
+     107: aload         8
+     109: getstatic     #84                 // Field net/solocraft/init/SololevelingModItems.SHADOW_ARMOR_LEGGINGS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     112: invokevirtual #70                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     115: checkcast     #76                 // class net/minecraft/world/item/Item
+     118: invokevirtual #78                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     121: ifne          226
+     124: aload         9
+     126: getstatic     #87                 // Field net/solocraft/init/SololevelingModItems.SHADOW_ARMOR_CHESTPLATE:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     129: invokevirtual #70                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     132: checkcast     #76                 // class net/minecraft/world/item/Item
+     135: invokevirtual #78                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     138: ifne          226
+     141: aload         10
+     143: getstatic     #90                 // Field net/solocraft/init/SololevelingModItems.SHADOW_ARMOR_HELMET:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     146: invokevirtual #70                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     149: checkcast     #76                 // class net/minecraft/world/item/Item
+     152: invokevirtual #78                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     155: ifne          226
+     158: aload         7
+     160: getstatic     #93                 // Field net/solocraft/init/SololevelingModItems.GOLIATH_ARMOR_BOOTS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     163: invokevirtual #70                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     166: checkcast     #76                 // class net/minecraft/world/item/Item
+     169: invokevirtual #78                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     172: ifne          226
+     175: aload         8
+     177: getstatic     #96                 // Field net/solocraft/init/SololevelingModItems.GOLIATH_ARMOR_LEGGINGS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     180: invokevirtual #70                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     183: checkcast     #76                 // class net/minecraft/world/item/Item
+     186: invokevirtual #78                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     189: ifne          226
+     192: aload         9
+     194: getstatic     #99                 // Field net/solocraft/init/SololevelingModItems.GOLIATH_ARMOR_CHESTPLATE:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     197: invokevirtual #70                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     200: checkcast     #76                 // class net/minecraft/world/item/Item
+     203: invokevirtual #78                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     206: ifne          226
+     209: aload         10
+     211: getstatic     #102                // Field net/solocraft/init/SololevelingModItems.GOLIATH_ARMOR_HELMET:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     214: invokevirtual #70                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     217: checkcast     #76                 // class net/minecraft/world/item/Item
+     220: invokevirtual #78                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     223: ifeq          230
+     226: iconst_1
+     227: goto          231
+     230: iconst_0
+     231: istore        5
+     233: aload_2
+     234: getfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+     237: aload_2
+     238: getfield      #105                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Mana:D
+     241: dcmpg
+     242: ifge          285
+     245: iload         5
+     247: ifne          285
+     250: aload_1
+     251: ldc           #108                // String mana_refresh
+     253: invokestatic  #110                // Method net/solocraft/util/CooldownManager.isOnCooldown:(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;)Z
+     256: ifne          285
+     259: aload_2
+     260: dup
+     261: getfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+     264: aload_2
+     265: getfield      #116                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.manaregen:D
+     268: aload_1
+     269: invokestatic  #119                // Method net/solocraft/util/TemporaryStatBonusManager.effectiveIntelligence:(Lnet/minecraft/world/entity/Entity;)D
+     272: ldc2_w        #125                // double 20.0d
+     275: ddiv
+     276: ldc2_w        #127                // double 2.0d
+     279: dmul
+     280: dadd
+     281: dadd
+     282: putfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+     285: aload_2
+     286: getfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+     289: aload_2
+     290: getfield      #105                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Mana:D
+     293: dcmpl
+     294: ifle          305
+     297: aload_2
+     298: aload_2
+     299: getfield      #105                // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.Mana:D
+     302: putfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+     305: aload_2
+     306: getfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+     309: dconst_0
+     310: dcmpg
+     311: ifge          319
+     314: aload_2
+     315: dconst_0
+     316: putfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+     319: aload_2
+     320: getfield      #39                 // Field net/solocraft/network/SololevelingModVariables$PlayerVariables.MP:D
+     323: dload_3
+     324: invokestatic  #129                // Method java/lang/Double.compare:(DD)I
+     327: ifeq          335
+     330: aload_2
+     331: aload_1
+     332: invokevirtual #135                // Method net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V
+     335: return
+}

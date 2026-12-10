@@ -1,0 +1,46 @@
+{
+  "source": "2673f8557d1ce8a4aacdd0c879c54f29eadb81a7",
+  "scope": "Focused native diagnosis of complete backup/metadata-only adoption and ZIP transfer after actual CI artifact loss. Three ordinary native processes/eight controlled numerical checkpoints; not broad acceptance or earned Sans combat.",
+  "steps": [
+    {
+      "command": [
+        "python",
+        "C:\\Users\\jonat\\.codex\\worktrees\\shared-progression-20261209\\Hunters-and-Gates\\tools\\run_shared_progression_journey.py",
+        "--source",
+        "2673f8557d1ce8a4aacdd0c879c54f29eadb81a7",
+        "--heap-mib",
+        "2048",
+        "--output",
+        "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\focused-native-backup-transfer-2673f8557"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python",
+        "C:\\Users\\jonat\\.codex\\worktrees\\shared-progression-20261209\\Hunters-and-Gates\\tools\\archive_progression_evidence.py",
+        "--directory",
+        "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\focused-native-backup-transfer-2673f8557",
+        "--output",
+        "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\focused-native-backup-transfer-2673f8557.zip"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python",
+        "C:\\Users\\jonat\\.codex\\worktrees\\shared-progression-20261209\\Hunters-and-Gates\\tools\\verify_shared_progression_journey.py",
+        "--source",
+        "2673f8557d1ce8a4aacdd0c879c54f29eadb81a7",
+        "--require-os",
+        "Windows",
+        "--report",
+        "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\focused-native-backup-transfer-2673f8557-extracted\\host-result.json"
+      ],
+      "exit": 0
+    }
+  ],
+  "archive_sha256": "3aa635dff4057be35851b7a75df905553c975008d411dadbabf09259f7219853",
+  "status": "passed",
+  "elapsed_seconds": 221.20300000000861
+}

@@ -1,0 +1,23 @@
+{
+  "source_head": "2673f8557d1ce8a4aacdd0c879c54f29eadb81a7",
+  "working_diff_sha256": "afa613e35b1efb663e15c10b4f48a660eb712c29290049ec829a4f2dd9767a03",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_uncapped_native_evidence.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.45300000000861473,
+  "summary": [
+    "Ran 7 tests in 0.251s",
+    "OK"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\malformed-regen-coverage-controls.log"
+}

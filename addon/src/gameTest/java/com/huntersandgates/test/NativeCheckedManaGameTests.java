@@ -233,4 +233,54 @@ public final class NativeCheckedManaGameTests {
         }finally{NativeStatProjectionConfig.ENABLED.set(prior);}
         h.succeed();
     }
+
+    private static void checkedRegenReady(GameTestHelper h,Runnable operation) {
+        NativeFixtureReadiness.run(h,"malformed-native-regeneration",()->NativeFixtureReadiness.generationQuiet(h.getLevel()),
+                100,operation,()->{},()->"native generation must be quiet before an immediate fixture exit");
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+100)
+    public static void checkedNativeRegenMalformedFlatCannotRefillMana(GameTestHelper h) {
+        checkedRegenReady(h,()->{
+            boolean prior=NativeStatProjectionConfig.ENABLED.get();
+            try(var f=TestHunters.awakened(h)) {
+                NativeStatProjectionConfig.ENABLED.set(true);
+                var s=f.state();s.Intelligence=10;s.Mana=HunterMana.maximum(f.player);
+                double base=NativeStatProjectionConfig.linear(net.solocraft.api.HunterStats.intelligence(f.player))/10;
+                for(double bad:new double[]{Double.NaN,Double.POSITIVE_INFINITY,Double.NEGATIVE_INFINITY}) {
+                    s.manaregen=bad;s.MP=123;net.solocraft.procedures.ManaRegenProcedure.execute(f.player);
+                    h.assertTrue(Math.abs(s.MP-(123+base))<1e-6,
+                            "Malformed flat regen must not refill or drain native MP: actual="+s.MP+" expected="+(123+base));
+                    h.assertTrue(Double.doubleToRawLongBits(s.manaregen)==Double.doubleToRawLongBits(bad),
+                            "Keep the malformed original saved modifier for quarantine");
+                }
+                s.manaregen=-2;s.MP=123;net.solocraft.procedures.ManaRegenProcedure.execute(f.player);
+                h.assertTrue(Math.abs(s.MP-(121+base))<1e-6,"Legitimate finite negative flat modifiers retain native behavior");
+                NativeStatProjectionConfig.ENABLED.set(false);s.manaregen=Double.NaN;s.MP=123;
+                net.solocraft.procedures.ManaRegenProcedure.execute(f.player);
+                h.assertTrue(Double.isNaN(s.MP),"Default legacy mode retains the original native NaN behavior");
+            } finally {NativeStatProjectionConfig.ENABLED.set(prior);}
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+100)
+    public static void checkedNativeRegenMalformedBankAndCapacityArePreserved(GameTestHelper h) {
+        checkedRegenReady(h,()->{
+            boolean prior=NativeStatProjectionConfig.ENABLED.get();
+            try(var f=TestHunters.awakened(h)) {
+                NativeStatProjectionConfig.ENABLED.set(true);
+                var s=f.state();s.Intelligence=10;s.manaregen=1;
+                for(double bad:new double[]{Double.NaN,Double.POSITIVE_INFINITY,-1}) {
+                    s.Mana=2000;s.MP=bad;net.solocraft.procedures.ManaRegenProcedure.execute(f.player);
+                    h.assertTrue(Double.doubleToRawLongBits(s.MP)==Double.doubleToRawLongBits(bad),
+                            "Invalid saved MP must not be silently converted into spendable mana: "+bad+" became "+s.MP);
+                    s.MP=123;s.Mana=bad;net.solocraft.procedures.ManaRegenProcedure.execute(f.player);
+                    h.assertTrue(s.MP==123&&Double.doubleToRawLongBits(s.Mana)==Double.doubleToRawLongBits(bad),
+                            "Invalid saved capacity must not refill/erase MP or rewrite the original maximum");
+                }
+            } finally {NativeStatProjectionConfig.ENABLED.set(prior);}
+            h.succeed();
+        });
+    }
 }

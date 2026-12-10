@@ -85,6 +85,7 @@ public final class RenderedModernTransitJourneys {
         volatile CityTerminalNetwork.Snapshot ticketReply;
         volatile long charterAircraft;
         CompletableFuture<PrivateAirService.Offer> charterOfferPending;
+        Map<String,Object> charterOfferDiagnostic=Map.of();
         List<Route> routes=List.of();
         List<Leg> legs=List.of();
         Set<UUID> ticketsBefore=Set.of();
@@ -800,6 +801,9 @@ public final class RenderedModernTransitJourneys {
         if(leg.nativeReading==null)return false;
         if(ride.charterOfferPending!=null&&ride.charterOfferPending.isDone()) {
             var offer=ride.charterOfferPending.join();ride.charterOfferPending=null;
+            ride.charterOfferDiagnostic=Map.of("available",offer.available(),"message",offer.message(),
+                    "fare",offer.fare(),"aircraft",Long.toString(offer.aircraft()),"route",offer.route(),
+                    "read_at_client_game_tick",mc.level==null?-1L:mc.level.getGameTime());
             if(offer.available()){ride.charterAircraft=offer.aircraft();return true;}
         }
         if(ride.charterOfferPending==null) {
@@ -850,6 +854,7 @@ public final class RenderedModernTransitJourneys {
             if(!reading.ridingVehicle().isEmpty()){
                 facts.put("boarded_native_vehicle",reading.ridingVehicle());facts.put("boarded_server_tick",reading.serverTick());facts.put("boarded_native_millis",reading.nativeMillis());
             }
+            if(ride.charter&&!ride.charterOfferDiagnostic.isEmpty())facts.put("latest_charter_offer",ride.charterOfferDiagnostic);
             leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);
             if(leg.nativeProgress.size()==1)LOG.info("Native passenger frozen timetable {}",new com.google.gson.Gson().toJson(leg.nativeWait));
             if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}

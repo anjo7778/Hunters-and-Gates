@@ -75,6 +75,7 @@ public final class NativeSocietyRoadBoardingGameTests {
         Vec3 initial,previous;long previousTick,started=-1,money,workerGold,inflow,outflow,revenue;
         int stage,cancelled,deniedUnassignedHunterMounts;boolean listening,passed,closed;
         Map<String,Object> unassignedHunterCheckpoint=Map.of();
+        Map<String,Object> nativeMarkerFault=Map.of();
 
         Boarding(GameTestHelper h,Case kind)throws Exception{
             this.h=h;this.kind=kind;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true);
@@ -213,7 +214,16 @@ public final class NativeSocietyRoadBoardingGameTests {
             }
             h.assertTrue(boarded&&body.getVehicle()==auto&&auto.getPassengers().contains(body),
                     "The real original RoadTraffic owner completed its delegated native mount and both passenger edges");
-            if(kind==Case.MARKER_CHANGED)body.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,UUID.randomUUID());
+            if(kind==Case.MARKER_CHANGED)body.beforeNextNativePassengerTick(()->{
+                // GameTest callbacks run after native entity ticks and before
+                // Society's original post-tick view owner. Place this explicit
+                // denial fault at the actual next passenger tick, immediately
+                // before its real seat write, so invalid-view retirement cannot
+                // consume the setup checkpoint before the event under test.
+                var wrong=UUID.randomUUID();body.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,wrong);
+                nativeMarkerFault=Map.of("tick",j.level.getGameTime(),"entity_tick",body.tickCount,
+                        "original_ticket",ticket.id(),"wrong_marker",wrong,"actual_passenger_tick",true);
+            });
             if(kind==Case.OWNER_CHANGED)h.assertTrue(transport.dematerialize(ticket.id(),registration.id(),cycle),
                     "The explicit ownership fault uses the real original dematerialization operation");
             if(kind==Case.VEHICLE_JUMP)auto.setPos(auto.position().add(8,0,0));
@@ -232,7 +242,7 @@ public final class NativeSocietyRoadBoardingGameTests {
                     h.assertTrue(frame.nativeBoardings()==0&&frame.nativeExitDistance()==0,"No seating boundary is invented before the actual native passenger tick");return;
                 }
                 if(kind!=Case.LARGE&&kind!=Case.UNASSIGNED_HUNTER&&kind!=Case.SMALL_THEN_JUMP&&!retries()){
-                    h.assertTrue(!frame.valid()&&frame.nativeBoardings()==0&&!body.observedBoarding(ticket.id())
+                    h.assertTrue((kind!=Case.MARKER_CHANGED||!nativeMarkerFault.isEmpty())&&!frame.valid()&&frame.nativeBoardings()==0&&!body.observedBoarding(ticket.id())
                             &&frame.nativeExits()==0&&!body.observedArrival(ticket.id()),
                             "Changed original identity or a pre-seating relocation cannot borrow a real native seating write: "+kind+"/"+frame);
                     finish();return;
@@ -285,6 +295,7 @@ public final class NativeSocietyRoadBoardingGameTests {
                 var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("case",kind);
                 report.put("scope","Declared original-road paid boarding checkpoint; actual native mount and passenger ticks, plus explicit denial faults. No full journey or arrival claim.");
                 if(!unassignedHunterCheckpoint.isEmpty())report.put("unassigned_native_hunter",unassignedHunterCheckpoint);
+                if(!nativeMarkerFault.isEmpty())report.put("explicit_native_marker_fault",nativeMarkerFault);
                 report.put("frames",frames);report.put("observation",body==null?Map.of():body.observation());report.put("diagnostic",diagnostic());
                 if(!deniedCheckpoint.isEmpty())report.put("denied_mount_checkpoint",deniedCheckpoint);
                 var folder=Path.of("native-arrival-evidence");Files.createDirectories(folder);

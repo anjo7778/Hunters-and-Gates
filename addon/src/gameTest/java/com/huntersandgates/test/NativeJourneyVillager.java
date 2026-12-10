@@ -44,9 +44,10 @@ final class NativeJourneyVillager extends Villager {
     private int omittedPositionWrites;
     private final List<Map<String,Object>> nativeRemovals=new ArrayList<>();
     private int omittedNativeRemovals;
+    private Runnable explicitNextPassengerTickFault;
 
     NativeJourneyVillager(ServerLevel level,CityLifeState city){super(EntityType.VILLAGER,level);this.serverLevel=level;this.city=city;}
-    void stopObserving(){observing=false;pendingBoarding=null;}
+    void stopObserving(){observing=false;pendingBoarding=null;explicitNextPassengerTickFault=null;}
 
     /** Read the real retirement/death callback without changing its reason,
      * native dispatch or owners. Test cleanup disables observation first. */
@@ -70,6 +71,18 @@ final class NativeJourneyVillager extends Villager {
                 row.put("registered_after",serverLevel.getEntity(getUUID())==this);
             }catch(RuntimeException failure){observationError+=" removal after: "+failure;}
         }
+    }
+
+    /** Explicit negative-control fault, issued only from the original native
+     * passenger tick. Never starts a tick, moves a body or grants authority. */
+    void beforeNextNativePassengerTick(Runnable fault){
+        if(fault==null||explicitNextPassengerTickFault!=null)throw new IllegalStateException("Exactly one explicit passenger-tick fault may be pending");
+        explicitNextPassengerTickFault=fault;
+    }
+    @Override public void rideTick(){
+        var fault=explicitNextPassengerTickFault;explicitNextPassengerTickFault=null;
+        if(fault!=null)fault.run();
+        super.rideTick();
     }
 
     /** Retain the actual caller of a large native position write. This is

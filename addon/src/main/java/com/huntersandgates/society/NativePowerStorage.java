@@ -47,18 +47,10 @@ public final class NativePowerStorage {
                 && data.hg$getPowers() != null && data.hg$getQuarantinedPowers() == null;
     }
 
-    /** Bootstrap import includes offscreen native characters, without enrolling or drawing powers. */
+    /** Compatibility entry point. The saved legacy index stays intact; class kits create no family claims. */
     public static void observeExistingHoldings(MinecraftServer server) {
-        if (server == null || !server.isSameThread()) return;
-        for (var profile : HunterSocietySavedData.get(server.overworld()).allHunterProfiles()) {
-            var owner = carrier(profile);
-            var state = owner.hg$getPowers();
-            if (state == null && owner.hg$getPendingPowers() != null) state = owner.hg$getPendingPowers().powers();
-            if(state!=null){
-                var families=state.portfolio().families().isEmpty()?java.util.Set.of(state.familyId()):state.portfolio().families().keySet();
-                for(var family:families)PowerPolicyServer.observeExisting(server,PowerHolder.nativeHunter(profile.hunterId),family);
-            }
-        }
+        // Never infer an independent entitlement from a class-derived cooldown compatibility key.
+        // Genuine staged legacy entity imports below still retain their archival owner history.
     }
 
     /** Preserve old entity data before native reconciliation can discard it, without enrolling growth. */
@@ -128,8 +120,6 @@ public final class NativePowerStorage {
         bindPending(profile);
         var owner = carrier(profile);
         if (owner.hg$getPowers() != null) {
-            PowerPolicyServer.observeExisting(hunter.getServer(), PowerHolder.nativeHunter(profile.hunterId),
-                    owner.hg$getPowers().familyId());
             NativeSocietyPowerBridge.observeMastery(profile);
             return;
         }
@@ -169,7 +159,8 @@ public final class NativePowerStorage {
                 owner.hg$setPendingPowers(pending);
                 changed = true;
             }
-            if (!pending.hasFamily()) {
+            boolean legacyFamily=pending.hasFamily();
+            if (!legacyFamily) {
                 var acquired = com.huntersandgates.classes.HunterRole.fromSocietyClass(profile.hunterClass)
                         .flatMap(com.huntersandgates.classes.HunterClassAccess::primaryFamily);
                 if (acquired.isEmpty()) {
@@ -178,7 +169,7 @@ public final class NativePowerStorage {
                 }
                 pending = pending.withFamily(acquired.get());
             }
-            PowerPolicyServer.observeExisting(server, PowerHolder.nativeHunter(profile.hunterId), pending.powers().familyId());
+            if(legacyFamily)PowerPolicyServer.observeExisting(server, PowerHolder.nativeHunter(profile.hunterId), pending.powers().familyId());
             owner.hg$setPowers(pending.powers());
             owner.hg$setPendingPowers(null);
             NativeSocietyPowerBridge.observeMastery(profile);

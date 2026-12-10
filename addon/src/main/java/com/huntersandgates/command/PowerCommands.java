@@ -53,6 +53,7 @@ public final class PowerCommands {
         success(source,"Hunter classes: Tank, Fighter, Mage, Assassin, Ranger and Healer.");
         success(source,"Complete SLR's Hunter Rank Evaluator assessment. Your class determines your skills; rank is separate.");
         success(source,"Use native hunter combat controls and skill pages. /hunterclasses status shows your class, rank and slots.");
+        success(source,"Rare class advancements keep the native Job Change quest and claim rules. Class advancement world rules are in Hunters & Gates Settings.");
         success(source,"/hunterclasses equip <1-16> <ability> changes a learned class-skill slot; /hunterclasses cast <ability> uses native payment and cooldowns.");
         return 1;
     }
@@ -62,6 +63,8 @@ public final class PowerCommands {
         success(source,"Native class: "+HunterClassAccess.role(player).map(r->r.displayName())
                 .orElseGet(()->NativeHunterAccess.hunterClass(player).toString())
                 +" | Rank: "+NativeHunterAccess.rank(player));
+        com.huntersandgates.classes.HunterAdvancements.definition(player)
+                .ifPresent(job->success(source,"Class advancement: "+job.name()));
         success(source,"Mana: "+Math.round(NativeHunterAccess.mana(player))+"/"+Math.round(NativeHunterAccess.maxMana(player))
                 +" | Skill page: "+NativeHunterAccess.skillPage(player));
         if(!NativeHunterAccess.isAwakened(player))

@@ -12,6 +12,9 @@ The addon contributes 19 ordinary class techniques, plus class-bound combat
 runestones and shared utility runestones. Casting uses native costs, cooldowns,
 target rules and action restrictions. There is no independent family draw or
 additional superhero-family acquisition.
+Class-derived NPC cooldown keys do not create independent family claims. Stored
+legacy ownership history remains archival; actual rare jobs use the native
+Vessel claim owner.
 
 Known retired addon skills and their native slots are copied to a persistent
 migration archive before native removal. Existing family/progression records,
@@ -42,7 +45,7 @@ new world. Existing worlds retain their saved rules until their owner applies a
 change. New singleplayer worlds default to Living world with 1,000 NPC
 candidates per million; candidacy grants no job or free combat entitlement.
 
-`/hunterclasses` provides help, status, native skill slot changes and native
+`/hunterclasses` provides help, class/rank/earned-job status, native skill slot changes and native
 casting. `/hunterpowers` remains a compatibility redirect. Existing serialized
 family names and internal effect identifiers do not authorize a class or job.
 

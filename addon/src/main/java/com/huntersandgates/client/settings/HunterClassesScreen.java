@@ -64,8 +64,10 @@ public final class HunterClassesScreen extends Screen {
                 :player==null?"No hunter connected."
                 :"Native class: "+HunterClassAccess.role(player).map(HunterRole::displayName)
                         .orElseGet(()->NativeHunterAccess.hunterClass(player).toString())
-                        +"  |  Rank: "+NativeHunterAccess.rank(player);
-        graphics.drawCenteredString(font,Component.literal(status),width/2,34,CivicTheme.MUTED);
+                        +"  |  Rank: "+NativeHunterAccess.rank(player)
+                        +com.huntersandgates.classes.HunterAdvancements.presentationDefinition(player)
+                            .map(job->"  |  "+job.name()).orElse("");
+        graphics.drawCenteredString(font,Component.literal(font.plainSubstrByWidth(status,width-24)),width/2,34,CivicTheme.MUTED);
         int span=Math.min(480,width-32),left=(width-span)/2,y=120;
         graphics.drawString(font,selected.displayName(),left,y,CivicTheme.TEXT,false);
         y+=14;

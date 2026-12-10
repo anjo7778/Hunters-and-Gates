@@ -268,6 +268,8 @@ public final class HunterClassesGameTests {
             // Deliberate old-save fixture. The unrelated archived family must never grant abilities.
             var legacy=new com.huntersandgates.society.NativePowerState(profile.hunterId,"sans",0,java.util.Map.of());
             carrier.hg$setPowers(legacy);data.putHunterProfile(profile);
+            var holder=PowerHolder.nativeHunter(profile.hunterId);
+            var oldClaims=PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),holder);
             var hunter=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             helper.assertTrue(hunter!=null,"Actual native hunter type exists");
             try{
@@ -280,6 +282,10 @@ public final class HunterClassesGameTests {
                 hunter.getEntityData().set(net.solocraft.entity.HunterEntity.DATA_HunterClass,name);
                 profile.presenceEntityId=hunter.getUUID();helper.getLevel().addFreshEntity(hunter);
                 com.huntersandgates.society.NativePowerStorage.ensure(hunter);
+                com.huntersandgates.society.NativePowerStorage.ensure(hunter);
+                com.huntersandgates.society.NativePowerStorage.observeExistingHoldings(helper.getLevel().getServer());
+                helper.assertTrue(oldClaims.equals(PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),holder)),
+                        "Repeated native class reconciliation and bootstrap cannot create independent family ownership claims");
                 helper.assertTrue(HunterClassAccess.role(hunter).orElseThrow()==role,"Trusted native NPC profile owns the class");
                 for(var ability:PowerCatalog.get().abilities().values())
                     helper.assertTrue(PowerCombat.canUseAbility(hunter,ability.id())==role.permits(ability.id()),

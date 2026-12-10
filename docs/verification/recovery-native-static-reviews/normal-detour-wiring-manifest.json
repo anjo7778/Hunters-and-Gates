@@ -1,0 +1,614 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-04 16:08:24 UTC",
+  "scope": "Review-only normal workflow composition for the approved NPC entrant detour. No refs, jobs, native execution, fixture edits, or focused workflow import.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_tree": "b9e93d26eed3ebfa381eb5646d625061b1707d68",
+  "proposed_tree": "3c53ad5f36c37c88c4c4fe163645437b0c160ebb",
+  "files": {
+    "powers": {
+      "path": ".github/workflows/powers.yml",
+      "base": {
+        "bytes": 19854,
+        "sha256": "78a7ad020e254b5e0b3c3cd5db8cee2f6636dd630bad94cfc59fd263ff2f9a7d",
+        "git_blob": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+        "sha1": "61d43eb33dfeec8fcef4b22de4dca595021fb583"
+      },
+      "proposed": {
+        "bytes": 20543,
+        "sha256": "363a234c70d62467511e25adec49847590703f598703be574937f226a6342474",
+        "git_blob": "e40f4a38327d0dad487e3b044618f6b6759911f9",
+        "sha1": "431c2b4247feecac6700e40ff31441aa6d8243f0"
+      },
+      "added": 12,
+      "removed": 1,
+      "exact_reversal": true
+    },
+    "workshop": {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "base": {
+        "bytes": 21831,
+        "sha256": "45dbf1c2253a127f632469140df02378c68b7c10644f4d12a56aeafd8bb6e5b3",
+        "git_blob": "15922419bb060d6b3be534fc341ea484b3cce1ad",
+        "sha1": "583c638150397003b4bfc9339786b2b0ad685688"
+      },
+      "proposed": {
+        "bytes": 23273,
+        "sha256": "b39a7c1d99bd09558c4584f199e6fe45b8770f59cba16d868204817f4b47a1c5",
+        "git_blob": "84fd8a1bfe79d323fe8639c55429dd4352488847",
+        "sha1": "9cd81594c93be19d379e6aaeff8a2df4c7850f21"
+      },
+      "added": 26,
+      "removed": 2,
+      "exact_reversal": true
+    }
+  },
+  "semantic_operations": {
+    "sha": "18c986d1e64272b0117887fef4fceac3ff923d4d",
+    "bytes": 10134,
+    "sha256": "a130bd41774d045da8c2fff5e77fac32143f7c6ae4b33e4eae272ad41d160f27",
+    "git_blob": "18c986d1e64272b0117887fef4fceac3ff923d4d",
+    "sha1": "ccf53c9dd4ef7afeb1757d9483af9fbbebf2a970"
+  },
+  "patch": {
+    "sha": "d9ded1702e47a35903abf994c635765c84431c59",
+    "bytes": 9087,
+    "sha256": "a07095eb623cea1e290853c44b6d5784100d37ea1cbd21b0840de591b01adf7d",
+    "git_blob": "d9ded1702e47a35903abf994c635765c84431c59",
+    "sha1": "aaff3e8d7c4a5c3f9f3b05285fbb08693bae9550"
+  },
+  "exact_count_operations": 13,
+  "required_composition": {
+    "fixture": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "reviewed_blob": "4ea10d1e30d2cb8c554fc6645f3f2154e85ee1ff",
+      "note": "Original's reviewed detour fixture must be composed separately by root with the already-approved three auxiliary EXACT_SOURCE metadata replacements. This workflow-only tree does not replace the fixture or implement the distinct Windows charge policy."
+    },
+    "reader": {
+      "path": "tools/verify_npc_entrant_detour.py",
+      "blob": "d1478d3ec695fc31e88e198464722f66a19ea8e1"
+    },
+    "tests": {
+      "path": "tests/test_npc_entrant_detour.py",
+      "blob": "56e6cb0c045b7500c559f540989ba0ad69977e62",
+      "declared_control_count": 8,
+      "executed_here": false
+    },
+    "independent_package_review": "bc40ba0da12b36ed182b28d05fcaafab085dd669"
+  },
+  "concrete_delta": [
+    "Each of the same three existing NPC jobs gains a separate eight-control unittest step after its unchanged six-control entrant-approach module.",
+    "Each gains an always-run detour diagnostic CLI with --expected-source and --require-complete, targeting the actual original acquisition run directory.",
+    "The exact reader independently binds the regular sibling fresh-world.marker, plus the existing original entrant-approach source/run/instance/player/finder and actual no-candidate count.",
+    "Each existing acquisition collector gains one fixed npc-entrant-detour-observation.json mapping and a 16 * 1024 byte limit using the unchanged bounded copy logic.",
+    "Both PR filters gain only the new reader path. Workshop additionally gains the new test path; Powers already covers tests/**."
+  ],
+  "source_bindings": [
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "build-and-test",
+      "expected_source": "${{ github.sha }}",
+      "meaning": "Actual default checkout SHA, including the PR merge SHA. Original checkout/native/custody source commands remain unchanged."
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "exact-workshop-preflight",
+      "expected_source": "$EXACT_SOURCE",
+      "meaning": "Original explicit pull-request head checkout, already verified against git rev-parse HEAD."
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "windows-workshop-qualification",
+      "expected_source": "$env:EXACT_SOURCE",
+      "meaning": "Original explicit pull-request head checkout, already verified against git rev-parse HEAD with the original Windows guard."
+    }
+  ],
+  "protected_contracts": [
+    "Original 20 custody-schema, 17 ground-route and 6 approach controls remain byte-identical; no original test command is replaced.",
+    "Original acquisition tasks, strict custody CLI, route-complete CLI, approach CLI, job identities, providers, permissions, original conditions, native flags, resource limits and deadlines remain unchanged.",
+    "Both late Powers collectors are byte-identical. No other job is edited and no aggregate evidence limit is raised.",
+    "Existing raw original receipts, marker, NBT custody files, source manifest and failure-log scrubber remain unchanged.",
+    "No gameplay success is inferred from a receipt-only diagnostic; all original native and strict acceptance gates remain required."
+  ],
+  "static_verification": {
+    "exact_reversal_recovers_each_base": true,
+    "protected_named_noncollector_steps": {
+      "powers": {
+        "named_original_count": 29,
+        "protected_steps": [
+          {
+            "job": "build-and-test",
+            "name": "Validate exact release branch and addon version",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "3867bc2893c88cb36713bccc6fc3db65dd65a160e051cc7054bd3d8c226b4e86"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Enforce family contribution ownership",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "9595e94b8a9f3f9ddb4c47867001fa6d47647803d1502e9285f499fdfbe660b0"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Assemble family PR outputs without requiring workers to commit aggregates",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "4bc7c48195fec7fef7ec2db5a82abc1c5082413c0cbaad90d68bf69bd9ed479a"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Require deterministic family source and generated catalogues",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "4a9afd4599bd9ee8fa178d67d480b87537fdca56352b85a8a26a84c5f1c69e37"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Validate pack definition",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "54e5fa82eb453e21157998fc86a76789cf6a13bc3b7f77013f3abc2a96193304"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Verify NPC acquisition evidence negative controls",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "c912179365766ee24c9e86df6091b5a81f7ee452c0b2178e9341964d79ea079a"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Verify supported NPC ground-route evidence controls",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "1cc1888bc4f66f8224a1518eaaa66994fe6daead81e72c01c08ac998da48648a"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Verify original NPC entrant-approach evidence controls",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "b1287445410328e1263ddbfb4559f04abdf219dbde053b1ef6065edc99daea6e"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Prepare verified native dependencies",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "198824dc61116a783596fbfb164f73e16083d2df02f4f304d2744dbb32a60459"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Audit exact native gate and Forgeworks resource contracts",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "8c5e275d01edd93e509612fd15369617e9c065bc45b115b160df90c273865388"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Verify asset permissions, source hashes and required notices",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "db964e84fa9103edb0e25711525bb241eefc055feb43fcafd62679cc2d0a0884"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Build addon and run unit tests",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "0530a2865687b7700984dcd010443d777bcb0a6588f84e3c68823163b30b7c44"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Test native System integration in a disposable game world",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "77c7799d4952cbd479bfe2e2e8f19443af319da9d6dd7ea263df10db7d95b7e3"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Earn the authentic God discovery in a separate always-fresh native world",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "6274c70b76652aae54d857e7b184565ab82ff9a5d1f3a21b852bd65fbaa344f9"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Require exactly one genuine God acquisition and original saved receipts",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "3897f2638cbc54b775d28f850cfccc7628d2e93955c2c66274cc37aec9f568f8"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "1fe13c55e005e485d66f3488bf5420b199d457f7aebef77d7f18cf5e40e29ff1"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "40372b0a47283c55372fd5cffab8d8f869ede9133d82534c147cf62b01dc168f"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Require complete original-world NPC ground-route evidence",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "bf0f32897f80d09d21cde8e04d481b67e0addb648e96aaf85f5cc8f8923add17"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Require original-world NPC entrant approach diagnostics",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "d58fedcbdc2b40b57888ffd505d0f31d545ef2f002d95b14e48a7d3be6aea9e7"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Verify player powers with optional Hunter Society absent",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "1d695d86b61d61e4a01d2f89c832631e1d438db5259e006447a7503f7006afff"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Collect scrubbed test evidence",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "094d8feb2f61a83cd01d1d17403ee70689baa237bdba7664a88ace5044efe871"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Retain bounded native observations from completed profiles",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "df67c42a7bd05306630efefecff2dc4c4e1510eba75fb8ea9a353f1d78b210a9"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Package verified first-party addon and checksums",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "8955a5b8bbbd5d202039c10f665f62c9e790dbae952deaf81e7557623021f3bc"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Retain bounded native Treasury receipts",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "48b1c0347a65639f0e073c970825621ed4376733a7f1ab0210b67e92fd0b62c5"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Upload addon",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "6290cd1153830964db4adaa66f83759dd2fc6160f6162d2ca1fea15a9def36e7"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Upload test results",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "274ee7188671ceddced87f4b5db1a1bbc0a5e7cd9cf7ffe9b6c572462852cb28"
+          },
+          {
+            "job": "publish-prerelease",
+            "name": "Download this successful build's exact addon artifact",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "d9d76f9bb4c8a6632f5a29655d764930f4f8b0aa14712b560d3f09ea9d076e25"
+          },
+          {
+            "job": "publish-prerelease",
+            "name": "Verify and publish a new first-party prerelease",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "0a4f4f62f3745acec1a54c5096128a31a6c6af9c00e5889e9c8112d405d657a8"
+          }
+        ],
+        "added_steps": [
+          {
+            "job": "build-and-test",
+            "name": "Verify supported NPC entrant-detour evidence controls",
+            "sha256": "5b780befc14a70b057f91e78fcd50cf7f8e0b0d6a1403be24cfb9f5206cc77e6"
+          },
+          {
+            "job": "build-and-test",
+            "name": "Require complete original-world NPC entrant detour diagnostics",
+            "sha256": "cc54fd1487cf70270829462ab688773cfb67510f9de14c1cc9f80b2d85268c4a"
+          }
+        ],
+        "counts": {
+          "unit": 1,
+          "cli": 1,
+          "mapping": 1,
+          "limit": 1
+        },
+        "job_and_action_budget_metadata_identical": true
+      },
+      "workshop": {
+        "named_original_count": 29,
+        "protected_steps": [
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Verify exact checkout and diagnostic test gate",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "c5140feb16ee9210026679a7b1bb59da65dd2f9015b8ede5781e0a4b9435e5e2"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Verify supported NPC ground-route evidence controls",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "1cc1888bc4f66f8224a1518eaaa66994fe6daead81e72c01c08ac998da48648a"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Verify original NPC entrant-approach evidence controls",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "b1287445410328e1263ddbfb4559f04abdf219dbde053b1ef6065edc99daea6e"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Prepare verified native dependencies",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "53cebd9654efd86ecaa168d729fb6751eb4e1ce280674e03300349bfa68fb4ae"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Compile exact combined source, unit and native fixture classes",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "9b84c3a7e0603c8fc95799fc11a5d0956fd7352ee5964149087a9d4472e8ea25"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Execute ordinary unit tests",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "0bf5f2fe32f9e7ce2dc44d7f3678ec89fbc03039918a57c13eaf6ff8f895bcef"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Acquire the original God boss discovery through its actual fresh native instance",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "8b56c157e25f373bfd6ae93b7b61efe8a60450cc5e387e16455fb40c961e64e7"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Independently require the single authentic acquisition and disk receipts",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "3074b664816b4bbc830487371b8b4733560f8803b9aa8d581bfba49ca4f29392"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Acquire the NPC-first Aegis in its own fresh native world",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "3a438c83892c5392fec43ce9c0f68b7782cd794636d7093ccace771764248221"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Independently require the single NPC acquisition and original custody receipts",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "86e8996d28d3ea6eba0bc7d0fc5a84ca19a090aa1248533f09648a0e34bc50ff"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Require complete original-world NPC ground-route evidence",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "e81acb767638e5dad7cadad5b1466fb30cad2324e17cca28fecd46ab5bef0f12"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Require original-world NPC entrant approach diagnostics",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "842e4666624180c2f4057b716d3b836f4162786608fec678d7729bf611c47f63"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Run required workshop and known failing native regressions in a disposable world",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "4729345ccd0d03959d7546a0e832df45c56058b8915449ea8c94a1b48873515d"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Independently require every diagnostic test exactly once",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "f4715a5e7908ed550afef804d8c206d2df19428f2dab7ecc56b819220f2e2442"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Audit pinned callback and machine control flow",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "b027c5c729274fe94f87a3ae6fd244576d53f6e3fd4f8978d3e1e5312b069c8a"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Require Windows and the exact candidate source",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "54377786ae05b9900e42ec1b8796c8739ba329faa2f11afea36e8620720bf4ca"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Verify supported NPC ground-route evidence controls",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "a860c0a7fb5d08821ea835f200947ff8d8d54158bcec9f1f694258fdac0681c6"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Verify original NPC entrant-approach evidence controls",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "6e015055c35946d5dd824db98c6cf73e4ef481f6d097b10751281f702249eda0"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Prepare hash-verified pinned native dependencies",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "faf4a9dc47f8c91e8a87935e4d41da694c5a9ee06304cc7ce18b1b19cbbb2f4d"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Compile exact combined production and fixture classes",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "669738936d9d4b0667a53bdf13969424a55c794bd3eded91fe702bb833940425"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Exercise real Windows file locks, failed saves and separate-JVM restart",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "4f9f7082e69404262765c48fc55865a278ae327f64095bd3bced8ed21dcf9126"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Acquire the NPC-first Aegis in its own fresh Windows native world",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "f713255a77cb35b8c559d565051eafd2345b7ece3dd8098ee98f9b839982ee2f"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Independently require the single Windows NPC acquisition and original custody receipts",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "7c2611923b55b1abe6ea7013d9623c0e300323a917bc2afa3a3411e7fcf2011d"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Require complete original-world NPC ground-route evidence",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "4a7f946046dd975de5d2627801b9040bd5915219a0129cab707be1b7046c9669"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Require original-world NPC entrant approach diagnostics",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "a4f6e6c63b1d1e4eefe6eadc9d132a30b8a87f64a3aacea097ebdec3be076cbf"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Execute every required native workshop case including ordinary scheduler ticks",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "57b5fbf7794f086e78f38827a4934e96e37c3dfa716a5b437f2948069e4ce90b"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Require complete exact-source Windows and native evidence without skips",
+            "ordinal": 1,
+            "identical": true,
+            "sha256": "5968be01ae53ff9e2c10bfc27635aaec2c8446da4385858bb7610d26fdce3874"
+          }
+        ],
+        "added_steps": [
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Verify supported NPC entrant-detour evidence controls",
+            "sha256": "5b780befc14a70b057f91e78fcd50cf7f8e0b0d6a1403be24cfb9f5206cc77e6"
+          },
+          {
+            "job": "exact-workshop-preflight",
+            "name": "Require complete original-world NPC entrant detour diagnostics",
+            "sha256": "c55a5a341b35ce7b4fbdcf88191191df1ee3197d4e294639b60b500f14f02087"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Verify supported NPC entrant-detour evidence controls",
+            "sha256": "5cb42274abe42e0fbc66e0bdb181793565dee2e61bf0fab4cb11656a3787f16c"
+          },
+          {
+            "job": "windows-workshop-qualification",
+            "name": "Require complete original-world NPC entrant detour diagnostics",
+            "sha256": "65f0d59d21bd8ba59a9d01b4c84e5a50e47e07354d53937d935d8c70191a9131"
+          }
+        ],
+        "counts": {
+          "unit": 2,
+          "cli": 2,
+          "mapping": 2,
+          "limit": 2
+        },
+        "job_and_action_budget_metadata_identical": true
+      }
+    },
+    "full_tree": {
+      "base_tree": "b9e93d26eed3ebfa381eb5646d625061b1707d68",
+      "proposed_tree": "3c53ad5f36c37c88c4c4fe163645437b0c160ebb",
+      "base_non_tree_entries": 5901,
+      "proposed_non_tree_entries": 5901,
+      "changed": [
+        {
+          "path": ".github/workflows/phase6-workshop-preflight.yml",
+          "old": {
+            "path": ".github/workflows/phase6-workshop-preflight.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "15922419bb060d6b3be534fc341ea484b3cce1ad",
+            "size": 21831,
+            "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/15922419bb060d6b3be534fc341ea484b3cce1ad"
+          },
+          "new": {
+            "path": ".github/workflows/phase6-workshop-preflight.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84fd8a1bfe79d323fe8639c55429dd4352488847",
+            "size": 23273,
+            "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/84fd8a1bfe79d323fe8639c55429dd4352488847"
+          }
+        },
+        {
+          "path": ".github/workflows/powers.yml",
+          "old": {
+            "path": ".github/workflows/powers.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+            "size": 19854,
+            "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/bd54254c35ade000feb7e3d0f1c7aa818b6f5de7"
+          },
+          "new": {
+            "path": ".github/workflows/powers.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e40f4a38327d0dad487e3b044618f6b6759911f9",
+            "size": 20543,
+            "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/e40f4a38327d0dad487e3b044618f6b6759911f9"
+          }
+        }
+      ],
+      "removed": [],
+      "added": [],
+      "all_other_paths_modes_types_and_hashes_identical": true
+    },
+    "yaml_or_python_execution": false,
+    "native_execution": false,
+    "compile": false,
+    "caveat": "Only exact JS string/count/hash/tree comparisons were performed. Hosted compilation, schema execution and native qualification remain pending."
+  }
+}

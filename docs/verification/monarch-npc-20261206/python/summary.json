@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "code_commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+  "source_digest": "641a03ed6d0b3230387974edb16575314995945f8c3cfbf500eec126952addeb",
+  "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "jdk": "21.0.13.1+2",
+  "exit_code": 0,
+  "tests": 1067,
+  "duration_seconds": 126.19,
+  "log": "unittest.log",
+  "log_sha256": "ed4ef9799f870462fb18eec9832802e1a1b212bdf34530fa2a7630dc9278e45c"
+}

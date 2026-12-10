@@ -17,6 +17,10 @@ public interface JudgmentSessionTestAccess {
     @Accessor("visitedSeals") Set<Integer> visitedSeals();
     @Accessor("hazard") Vec3 hazard();
     @Accessor("guards") int guards();
+    @Accessor("elapsed") int elapsed();
+    @Accessor("wave") int wave();
+    @Accessor("clearedWaves") int clearedWaves();
+    @Accessor("spawnedWave") boolean spawnedWave();
     @Accessor("phase") int phase();
     @Accessor("killed") Set<UUID> killed();
     @Accessor("bossAttacked") boolean bossAttacked();

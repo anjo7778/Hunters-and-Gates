@@ -16,7 +16,7 @@ import struct
 import uuid
 from verify_development_restart import ROOT, SHA, bounded, digest, exact_uuid, hashes, integer, require
 
-PROFILE = "pack-no-cities-no-transport-society-legacy-city-provider-no-tacz"
+PROFILE = "pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
 STAGES = ("burning", "exhausted", "reopen")
 OBSERVER_PROPERTIES = ["-Dhuntersgates.developmentRestart=false", "-Dhuntersgates.workshopRestart=false",
                        "-Dhuntersgates.repairRestart=false", "-Dhuntersgates.municipalRestart=true"]

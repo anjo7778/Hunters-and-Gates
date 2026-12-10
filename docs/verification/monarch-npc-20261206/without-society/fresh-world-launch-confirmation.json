@@ -1,0 +1,8 @@
+{
+  "observed_utc": "2026-12-06T23:12:09.081638+00:00",
+  "native_world_path": "/workspace/scratch/91228df107c9/hunters-monarchs/addon/build/gametest-without-society/world",
+  "world_absent_during_gradle_startup": true,
+  "original_setup_receipt": "/workspace/scratch/91228df107c9/monarch-build-cache/fresh-absence-world-20261206T230924.json",
+  "original_setup_sha256": "e0c4b0932927990f59d4fa35a8f6609c7c2a19d1e009585be86b9b0559f28949",
+  "intervening_attempt": "Attempt45 refused by filesystem preflight before any Gradle/native process; no intervening world creation."
+}

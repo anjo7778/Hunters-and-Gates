@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "kind": "exact_source_complete_legacy_diagnostic_terminal_status",
+  "observed_at": "2026-12-04 16:10:29 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": {
+    "head": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+    "tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+    "parent": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+    "branch": "diagnostic/food-credits-full-legacy-air-20261204",
+    "workflow_path": ".github/workflows/food-credits-full-legacy-air-diagnostic.yml",
+    "workflow_blob": "9f28aa2ff361366dfbddb48180d326089b389445"
+  },
+  "original_run": {
+    "id": 47369031619,
+    "attempt": 1,
+    "event": "push",
+    "job_id": 145166609257,
+    "job_name": "original-legacy-qualification",
+    "job_status": "completed",
+    "job_conclusion": "failure",
+    "started_at": "2026-12-04T15:54:31Z",
+    "completed_at": "2026-12-04T16:10:16Z",
+    "details_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47369031619/job/145166609257"
+  },
+  "original_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-04T15:54:31Z",
+      "completed_at": "2026-12-04T15:54:32Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-04T15:54:32Z",
+      "completed_at": "2026-12-04T15:54:36Z"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-04T15:54:36Z",
+      "completed_at": "2026-12-04T15:54:36Z"
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-04T15:54:36Z",
+      "completed_at": "2026-12-04T15:54:37Z"
+    },
+    {
+      "name": "Require the exact pushed source",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-04T15:54:37Z",
+      "completed_at": "2026-12-04T15:54:37Z"
+    },
+    {
+      "name": "Prepare the actual bank, all nine food mods and original Phase 4 dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-04T15:54:37Z",
+      "completed_at": "2026-12-04T15:54:45Z"
+    },
+    {
+      "name": "Record a fresh disposable profile before native launch",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-04T15:54:45Z",
+      "completed_at": "2026-12-04T15:54:45Z"
+    },
+    {
+      "name": "Observe the complete original legacy profile and concurrent original cases",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-04T15:54:45Z",
+      "completed_at": "2026-12-04T16:10:11Z"
+    },
+    {
+      "name": "Require all original 1122 native cases and exact Arsenal, Treasury and FirstTrial cases",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T16:10:11Z",
+      "completed_at": "2026-12-04T16:10:11Z"
+    },
+    {
+      "name": "Require the original wallet, fractions and independent bank with the exact food stack",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-04T16:10:11Z",
+      "completed_at": "2026-12-04T16:10:11Z"
+    },
+    {
+      "name": "Retain bounded original weapon-funds observations",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-04T16:10:11Z",
+      "completed_at": "2026-12-04T16:10:11Z"
+    },
+    {
+      "name": "Retain bounded original Rain, Arsenal cast and FirstTrial observations",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-04T16:10:11Z",
+      "completed_at": "2026-12-04T16:10:12Z"
+    },
+    {
+      "name": "Retain actual AIR preparation clocks and original native result",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-04T16:10:12Z",
+      "completed_at": "2026-12-04T16:10:12Z"
+    },
+    {
+      "name": "Require the actual bounded cast-admission observation",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 14,
+      "started_at": "2026-12-04T16:10:12Z",
+      "completed_at": "2026-12-04T16:10:12Z"
+    },
+    {
+      "name": "Require bounded actual Rain damage and controller-call observation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-04T16:10:12Z",
+      "completed_at": "2026-12-04T16:10:12Z"
+    },
+    {
+      "name": "Require the bounded original FirstTrial readiness and native-action observation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-04T16:10:12Z",
+      "completed_at": "2026-12-04T16:10:12Z"
+    },
+    {
+      "name": "Retain exact source, compiled bytes, cached pins and guarded upstream identity",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-04T16:10:12Z",
+      "completed_at": "2026-12-04T16:10:12Z"
+    },
+    {
+      "name": "Upload exact-source full legacy qualification evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-04T16:10:12Z",
+      "completed_at": "2026-12-04T16:10:14Z"
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 34,
+      "started_at": "2026-12-04T16:10:14Z",
+      "completed_at": "2026-12-04T16:10:14Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 35,
+      "started_at": "2026-12-04T16:10:14Z",
+      "completed_at": "2026-12-04T16:10:14Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 36,
+      "started_at": "2026-12-04T16:10:14Z",
+      "completed_at": "2026-12-04T16:10:14Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 37,
+      "started_at": "2026-12-04T16:10:14Z",
+      "completed_at": "2026-12-04T16:10:14Z"
+    }
+  ],
+  "official_artifacts": [
+    {
+      "id": 15857869678,
+      "name": "food-credits-native-full-legacy-air-deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "size_in_bytes": 432081,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857869678",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857869678/zip",
+      "expired": false,
+      "created_at": "2026-12-04T16:10:14Z",
+      "expires_at": "2026-12-18T16:10:12Z",
+      "updated_at": "2026-12-04T16:10:14Z",
+      "digest": "sha256:a8260617a85ba7c9d7cbbf899a7027c7ac35012279d6661e956f811ab45bb56a",
+      "workflow_run": {
+        "id": 47369031619,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/food-credits-full-legacy-air-20261204",
+        "head_sha": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b"
+      }
+    }
+  ],
+  "classification": {
+    "overall": "FAILURE",
+    "original_full_native_step": "SUCCESS",
+    "original_all_1122_case_gate": "SUCCESS",
+    "original_strict_legacy_wallet_fraction_and_independent_bank_gate": "SUCCESS",
+    "original_air_preparation_summary_step": "SUCCESS",
+    "original_arsenal_observation_step": "FAILURE",
+    "original_rain_observation_step": "SUCCESS",
+    "original_firsttrial_observation_step": "SUCCESS",
+    "original_source_manifest_and_upload_steps": "SUCCESS",
+    "source_acceptance_28": "NOT RUN by this diagnostic; no acceptance carryover"
+  },
+  "available_evidence": {
+    "run_job_step_identity": "Authenticated exact GitHub run/job/head and original step names/conclusions from terminal run-jobs API.",
+    "official_artifact_identity": "Authenticated metadata only: ID, name, exact run/head, size and official SHA256.",
+    "exact_source_gate_contracts": "Workflow identity and unchanged original 1122/native20m+30s/strict wallet35m-job contracts were independently reviewed before publication.",
+    "source_review_manifest_blob": "7afa794df3fd8fe690526b38f361f7a20e58bff6",
+    "source_full_tree_proof": {
+      "base_tree": "b9e93d26eed3ebfa381eb5646d625061b1707d68",
+      "proposal_tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+      "before_entries": 5901,
+      "after_entries": 5902,
+      "changes": [
+        {
+          "path": ".github/workflows/food-credits-full-legacy-air-diagnostic.yml",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9f28aa2ff361366dfbddb48180d326089b389445",
+            "size": 30137
+          }
+        }
+      ],
+      "removed": [],
+      "all_existing_sha_mode_type_preserved": true
+    }
+  },
+  "unavailable_evidence": {
+    "completed_job_log": "One connector fetch_workflow_job_logs call returned Transport closed. Root is attempting one independent read.",
+    "check_annotations": "Read-only fallback was refused because that endpoint is not connector-allowlisted.",
+    "exact_arsenal_rejection": "Unknown until original log or retained bytes can be authenticated; no false predicate inferred from source.",
+    "original_raw_zip_bytes": "Not downloaded or independently decoded in this environment.",
+    "actual_air_timing_rows": "Original hosted summary step succeeded, but its JSON has not yet been retrieved.",
+    "compiled_class_bytes": "Not independently replayed here."
+  },
+  "failed_step_exact_source": "    - name: Require the actual bounded cast-admission observation\n      if: always()\n      shell: python {0}\n      run: \"import json, os\\nfrom pathlib import Path\\np=Path(os.environ['DIAGNOSTIC_OUTPUT'])/'arsenal-cast-observation.json'\\n\\\n        if not p.is_file() or p.is_symlink() or p.stat().st_size>64*1024:\\n    raise SystemExit('Missing bounded\\\n        \\ original Arsenal cast observation.')\\nr=json.loads(p.read_bytes())\\nassert r['schema']==1 and r['kind']=='native_arsenal_cast_observation'\\n\\\n        assert r['source_commit']==os.environ['EXACT_SOURCE']\\nassert r['test']=='earnedWeaponRolesLeadToPaidReturningAutonomyWithoutRankOrSystemGrants'\\n\\\n        assert r['owner'] and r['original_timeout_ticks']==25000 and r['original_quiet_ticks']==590\\nassert r['cast_limit']==6\\\n        \\ and r['event_limit']==64 and r['observer_errors']==0\\nassert r['total_casts']>=r['completed_casts']>0\\\n        \\ and 0<len(r['casts'])<=6\\nassert any(c.get('actual_call_counts',{}).get('registry_enter',0)>0 for c in\\\n        \\ r['casts'])\\nfor c in r['casts']:\\n    assert c['ability'] and c['owner_before']['uuid']==r['owner'] and\\\n        \\ c['original_witness']['uuid']\\n    assert 0<=len(c['events'])<=64 and c['events_seen']>=len(c['events'])\\n\\\n        print('Bounded actual Arsenal cast calls retained; original XML/native assertions remain authoritative.')\\n\"\n",
+  "limits": "Terminal diagnostic failure is preserved. No native rerun, result mutation, relaxed original gate, complete-source acceptance, or user-PC observation is claimed."
+}

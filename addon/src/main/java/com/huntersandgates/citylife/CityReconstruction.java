@@ -88,7 +88,7 @@ public final class CityReconstruction {
             int restoredBefore=job.restored;
             if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null){
                 CityRepairCrew.release(level,state,job);job.abandonRemaining();state.changed();
-                CityHistoryRuntime.repair(level,property,job,cycle);
+                CityHistoryEvents.repair(level.getServer(),property,job,cycle);
                 continue;
             }
             // Match the existing sponsored path: temporarily unavailable construction
@@ -181,7 +181,7 @@ public final class CityReconstruction {
             }
             if(job.complete())CityRepairCrew.release(level,state,job);
             if(job.restored>restoredBefore||job.complete())
-                CityHistoryRuntime.repair(level,property,job,cycle);
+                CityHistoryEvents.repair(level.getServer(),property,job,cycle);
         }
         state.repairs.entrySet().removeIf(e->e.getValue().complete()&&!e.getValue().bucketReturnPending()&&e.getValue().repairCargo==null&&cycle-e.getValue().observedCycle>30);
         return written;

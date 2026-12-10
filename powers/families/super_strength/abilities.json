@@ -73,6 +73,51 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_iron_rebuke",
+      "family": "super_strength",
+      "name": "Hunter Iron Monarch Rebuke",
+      "summary": "Iron Body Monarch: absorb pressure and punish nearby attackers.",
+      "detail": "Requires Iron Body Monarch identity and earned Master Super Strength. Block up to 65% from a nonrenewing 36-point reserve; half retaliates within five visible blocks. Earned Tempered Counter banks impact for a native melee hit on that aggressor within three seconds. Living Rampart spends the same reserve when you stand between a direct attacker and a nearby ally; flanks, indirect shots, fire and explosions bypass it. Breach Counter splits up to six impact across two other visible hostiles. Expiry, escape or exhaustion loses stored impact. Native weapon movesets remain unchanged.",
+      "color": "GRAY",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "barrier",
+          "mode": "monarch_iron",
+          "capacity": 36,
+          "reflection": 0.5,
+          "range": 5,
+          "duration_ticks": 180
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_iron_manifestation",
+      "family": "super_strength",
+      "name": "Hunter Iron Body Manifestation",
+      "summary": "Iron Body Monarch: commit to an armored frontline form.",
+      "detail": "Requires the authenticated Iron Body Monarch identity and earned Master Super Strength. A temporary body manifestation strengthens native melee, armor and knockback resistance. Useful native weapon hits against distinct opponents across real encounters develop Living Rampart, which later enables positioned ally protection during a paid Rebuke. It uses the existing native weapon moveset and finite resource/cooldown rules. It cannot bypass damage, protected targets or effect cleanup.",
+      "color": "GRAY",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_iron",
+          "duration_ticks": 180,
+          "attack_damage": 0.65,
+          "armor": 12,
+          "knockback_resistance": 0.8,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

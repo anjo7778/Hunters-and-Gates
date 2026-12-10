@@ -190,6 +190,19 @@ class FullNativeInventoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown or missing generator"):
             gate.generated_inventory(Path("."), {"unknown": dict(class_name="fixture.NewGenerator", generators=["newCases"])}, "present")
 
+    def test_baseline_economy_exclusion_changes_fail_closed(self):
+        repo = Path(__file__).resolve().parents[1]
+        original = (repo / "addon/build.gradle").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); (root / "addon").mkdir()
+            for replacement in ("**/Food*GameTests.java", "**/NativeTransport*GameTests.java"):
+                changed = original.replace("'**/Food*GameTests.java', '**/Credits*GameTests.java'",
+                                           "'" + replacement + "'", 1)
+                self.assertNotEqual(original, changed)
+                (root / "addon/build.gradle").write_text(changed, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Changed baseline economy exclusions"):
+                    gate.profile_exclusions(root, "present")
+
     def test_current_source_generators_and_exclusions_are_reviewed(self):
         repo = Path(__file__).resolve().parents[1]
         rows = {row["class_name"]: row for root in gate.SOURCE_ROOTS for path in (repo / root).rglob("*.java")

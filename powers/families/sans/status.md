@@ -198,3 +198,13 @@ alpha.4 facing test JAR is separate and contains none of this new art.
 Osteoforge/native equipment, the conditional original Wukong port, true
 Authority/fusion and full-family acceptance remain unfinished. No installed
 instance, main branch or Test Studio/release pin is changed by these candidates.
+
+## Sovereign implementation, 2026-12-06
+
+The sovereign addition records actual hostile harm to the owner or native allies and discharges a bounded share through a finite Judgment field. Escaping or breaking visibility clears pending debt. The manifestation owns eight ordinary bone-guard nodes and native attributes. It does not unlock player-only Osteoforge, Colossus, six-chamber rewards or Authority.
+
+New source IDs: `monarch_judgment_domain`, `monarch_judgment_manifestation`.
+
+The full-pack Java and native fixture sources compile. Focused player and NPC effect matrices passed the new paid field and manifestation with explicitly synthetic completed-lineage prerequisites. The separate native Judgment case passed actual hostile harm to a native-recognized ally, debt loss on a brief exit between observed field pulses, a finite 24-unit base return budget, no refill after exhaustion, actual source expiry and original native profile persistence. Its assertions track the exact field's confirmed-hit discharges independently of unrelated native melee.
+
+Current combined acceptance and its limits are recorded in [the Monarch implementation record](../../../docs/MONARCH_NPC_OVERHAUL.md); existing family features retain their prior evidence status. Synthetic Master/lineage prerequisites in effect fixtures are explicitly reported and are not a natural progression playthrough. Rendered and final-profile acceptance must use the current combined record, not these focused native results alone. No protected player trial or Authority prerequisite was relaxed.

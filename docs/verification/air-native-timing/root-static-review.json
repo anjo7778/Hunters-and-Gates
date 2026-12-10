@@ -1,0 +1,24 @@
+{
+  "approved_static": true,
+  "original_blob": "21be4423b9467fa075ae76e59a9b7418e86d27a3",
+  "proposal_blob": "6526b368a431263c70acfcdd81408414da867c90",
+  "source_sha256": "b50376d7dcf3ddaae9d1f23900af5c82738a1665a77b7bbb9aedc915cc112dd2",
+  "reviewed_complete_diff": {
+    "added": 27,
+    "removed": 5
+  },
+  "preserved": [
+    "original native deployment request exactly once",
+    "original arrival queries and predicates",
+    "native actions and 6900/7000 tick deadlines",
+    "first4 and latest60 within64 samples and64KiB"
+  ],
+  "new_observations": [
+    "entry of existing path-ready branch",
+    "return of existing deploy request; not native acknowledgement",
+    "first original observed vehicle"
+  ],
+  "causal_conclusion": "Historical AIR return cause remains unknown",
+  "runtime_not_executed": true,
+  "independent_review_blob": "085ffecad936ec470d41b3be2fdb4797089c30db"
+}

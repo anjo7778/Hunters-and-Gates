@@ -1,11 +1,11 @@
 package com.huntersandgates.phone;
 
 import com.huntersandgates.country.CountryServer;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.OptionalLong;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Principal is stored on the same player save as the native wallet; it is never an accepted spending balance. */
+/** Principal retains its existing owner and player-save representation; it is never an accepted spending balance. */
 final class PhoneSavingsAccount {
     private PhoneSavingsAccount(){}
     static OptionalLong read(ServerPlayer player){
@@ -13,14 +13,14 @@ final class PhoneSavingsAccount {
     }
     static boolean move(ServerPlayer player,boolean deposit,long amount){
         CountryServer.requireThread(player.server);
-        if(!player.isAlive()||player.isRemoved()||player.isSpectator()||amount<=0)return false;
+        if(!player.isAlive()||player.isRemoved()||player.isSpectator()||amount<=0||!WorldCredits.available(player))return false;
         var saved=read(player);if(saved.isEmpty())return false;
-        long principal=saved.getAsLong(),wallet=PlayerGuildFunds.balance(player);
+        long principal=saved.getAsLong(),wallet=WorldCredits.balance(player);
         long limit=deposit?PhoneSavings.depositLimit(wallet,principal):PhoneSavings.withdrawLimit(wallet,principal);
         if(amount>limit)return false;
         String next=PhoneSavings.encode(player.getUUID(),deposit?principal+amount:principal-amount);
-        // Only the existing native wallet API moves gold. Preflight the entire reserved account before mutation.
-        if(!(deposit?PlayerGuildFunds.spend(player,amount):PlayerGuildFunds.add(player,amount)))return false;
+        // Only the saved public currency authority moves funds. Preflight the entire reserved account before mutation.
+        if(!(deposit?WorldCredits.spend(player,amount):WorldCredits.add(player,amount)))return false;
         player.setData(PhoneProfiles.SAVINGS,next);
         return true;
     }

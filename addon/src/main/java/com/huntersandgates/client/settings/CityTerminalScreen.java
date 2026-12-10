@@ -1,4 +1,5 @@
 package com.huntersandgates.client.settings;
+import com.huntersandgates.currency.client.CurrencyClientLabels;
 
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.city.ui.CityTerminalNetwork.*;
@@ -69,7 +70,7 @@ public final class CityTerminalScreen extends Screen {
         // as sharp as the buttons drawn by the same native screen.
         super.renderBackground(graphics,mouseX,mouseY,partialTick);CivicTheme.bezel(graphics,left,top,panelWidth,panelHeight);
         CivicTheme.line(graphics,font,snapshot.title(),left+16,top+14,panelWidth-190,CivicTheme.TEXT);
-        CivicTheme.line(graphics,font,snapshot.address().isBlank()?"Account unavailable":snapshot.gold()+" gold",left+panelWidth-175,top+14,155,CivicTheme.GOLD);
+        CivicTheme.line(graphics,font,snapshot.address().isBlank()?"Account unavailable":snapshot.gold()+" "+CurrencyClientLabels.unit(),left+panelWidth-175,top+14,155,CivicTheme.GOLD);
         CivicTheme.line(graphics,font,snapshot.address(),left+16,top+31,panelWidth-32,CivicTheme.MUTED);
         String message=requests.waiting()?"Updating services...":requests.refreshRequired()?"No reply received. Refresh to check the result before trying again.":snapshot.message().isBlank()?label(snapshot.section().name())+" · "+snapshot.total()+" entries":snapshot.message();
         CivicTheme.line(graphics,font,message,left+16,top+79,panelWidth-32,snapshot.message().isBlank()?CivicTheme.MUTED:CivicTheme.GREEN);

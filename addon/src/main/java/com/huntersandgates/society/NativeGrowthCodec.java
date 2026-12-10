@@ -10,13 +10,15 @@ import net.minecraft.nbt.Tag;
 /** Versioned inline persistence; callers quarantine invalid data, never reroll it. */
 public final class NativeGrowthCodec {
     public static final String TAG_KEY = "huntersgates_growth";
-    public static final int SCHEMA = 1;
+    public static final int SCHEMA = 2;
 
     private NativeGrowthCodec() {}
 
     public static CompoundTag write(NativeGrowthState state) {
         var tag = new CompoundTag();
-        tag.putInt("schema", SCHEMA);
+        // Legacy records retain their published encoding until explicit world
+        // adoption. Merely loading/saving never opts a character into new rules.
+        tag.putInt("schema", state.bounded() ? SCHEMA : 1);
         tag.putString("hunter_id", state.hunterId().toString());
         var growth = state.growth();
         tag.putString("awakening", growth.awakeningRank().name());
@@ -40,12 +42,22 @@ public final class NativeGrowthCodec {
         state.curve().thresholds().forEach((rank, value) -> thresholds.putLong(rank.name(), value));
         curve.put("thresholds", thresholds);
         tag.put("curve", curve);
+        if (state.bounded()) {
+            var bounded = new CompoundTag();
+            bounded.putString("raw_growth_target", state.boundedProgress().rawGrowthTarget().name());
+            var monarch = state.boundedProgress().monarch();
+            bounded.putString("monarch_identity", monarch.identity());
+            bounded.putLong("monarch_level", monarch.level());
+            bounded.putLong("monarch_progress", monarch.progress());
+            tag.put("bounded_progression", bounded);
+        }
         return tag;
     }
 
     public static NativeGrowthState read(CompoundTag tag) {
         require(tag, "schema", Tag.TAG_INT);
-        if (tag.getInt("schema") != SCHEMA) throw new IllegalArgumentException("Unknown native growth schema");
+        int schema = tag.getInt("schema");
+        if (schema != 1 && schema != SCHEMA) throw new IllegalArgumentException("Unknown native growth schema");
         String text = string(tag, "hunter_id");
         UUID id = UUID.fromString(text);
         if (!id.toString().equals(text)) throw new IllegalArgumentException("Noncanonical hunter identity");
@@ -56,17 +68,28 @@ public final class NativeGrowthCodec {
         String curveId = string(encodedCurve, "id");
         // Rules as well as the thresholds are versioned; unknown semantics must
         // not silently turn into the current balance policy.
-        if (!curveId.equals("native-society-v1")) throw new IllegalArgumentException("Unknown native growth rules");
+        String expectedRules = schema == 1 ? NativeGrowthState.LEGACY_RULES : NativeGrowthState.BOUNDED_RULES;
+        if (!curveId.equals(expectedRules)) throw new IllegalArgumentException("Unknown native growth rules");
+        if (schema == 1 && tag.contains("bounded_progression"))
+            throw new IllegalArgumentException("Bounded state cannot use legacy rules");
         require(encodedCurve, "thresholds", Tag.TAG_COMPOUND);
         var table = encodedCurve.getCompound("thresholds");
         var thresholds = new EnumMap<HumanRank, Long>(HumanRank.class);
         for (String key : table.getAllKeys()) thresholds.put(HumanRank.valueOf(key), number(table, key));
         var curve = new Curve(curveId, thresholds, number(encodedCurve, "max_award"));
         require(tag, "native_mastery_potential", Tag.TAG_INT);
+        BoundedNpcProgress bounded = null;
+        if (schema == SCHEMA) {
+            require(tag, "bounded_progression", Tag.TAG_COMPOUND);
+            var encoded = tag.getCompound("bounded_progression");
+            bounded = new BoundedNpcProgress(rank(encoded, "raw_growth_target"),
+                    new NpcMonarchProgress(string(encoded, "monarch_identity"),
+                            number(encoded, "monarch_level"), number(encoded, "monarch_progress")));
+        }
         return new NativeGrowthState(id, growth, curve, number(tag, "base_awakening_power"),
                 number(tag, "base_power_ceiling"), tag.getInt("native_mastery_potential"),
                 number(tag, "training_sessions"), number(tag, "raids"), number(tag, "wins"),
-                number(tag, "last_evaluation_cycle"), number(tag, "sequence"));
+                number(tag, "last_evaluation_cycle"), number(tag, "sequence"), bounded);
     }
 
     private static HumanRank rank(CompoundTag tag, String key) {

@@ -1,5 +1,6 @@
 package com.huntersandgates.city.infrastructure;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,8 +39,8 @@ public final class ModernGenerationQuarantine extends SavedData {
         var factory=new SavedData.Factory<ModernGenerationQuarantine>(ModernGenerationQuarantine::new,ModernGenerationQuarantine::load,null);
         var data=level.getDataStorage().get(factory,NAME);
         var directory=level.getServer().getWorldPath(LevelResource.ROOT).resolve("data");
-        if(Files.exists(directory.resolve(FAILURE_MARKER)))throw new IllegalStateException("A durable modern construction failure marker is present. The incomplete world is preserved and automatic generation is stopped.");
-        if(data==null&&(Files.exists(directory.resolve(NAME+".dat"))||Files.exists(directory.resolve(NAME+".dat_old"))))throw new IllegalStateException("Unreadable modern generation quarantine is preserved");
+        if(SaveCheckpointGuard.mayExist(directory.resolve(FAILURE_MARKER)))throw new IllegalStateException("A durable modern construction failure marker is present. The incomplete world is preserved and automatic generation is stopped.");
+        if(data==null&&SaveCheckpointGuard.mayHaveCheckpoint(directory,NAME))throw new IllegalStateException("Unreadable modern generation quarantine is preserved");
         if(data==null){data=new ModernGenerationQuarantine();level.getDataStorage().set(NAME,data);data.setDirty();}
         data.failureMarker=directory.resolve(FAILURE_MARKER);data.requireUsable();ACTIVE.put(level,data);
     }

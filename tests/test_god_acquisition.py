@@ -49,7 +49,7 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
             (data / (name + ".dat")).write_bytes(raw)
             self.row["saved_data_sha256"][name] = hashlib.sha256(raw).hexdigest()
         self.source_root = Path(self.temp.name) / "compiled-source"
-        profile = "pack-cities-transport-society-no-tacz"
+        profile = "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
         compiled_prefix = "addon/build/classes/java/gameTest-" + profile + "/com/huntersandgates/test/"
         self.manifest = {"schema": 1, "fresh_world_run": self.row["fresh_world_run"], "runtime_profile": profile,
                          "source_files": {}, "compiled_files": {}}
@@ -192,12 +192,12 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "another fresh"):
             verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
 
-    def test_legacy_runtime_profiles_keep_exact_source_and_class_hashes(self):
+    def test_current_runtime_profiles_keep_exact_source_and_class_hashes(self):
         original_profile = self.manifest["runtime_profile"]
         for cities in ("cities", "no-cities"):
             for transport in ("transport", "no-transport"):
-                for provider in ("", "-legacy-city-provider"):
-                    profile = f"pack-{cities}-{transport}-society{provider}-no-tacz"
+                for provider in ("-legacy-city-provider",):
+                    profile = f"pack-{cities}-{transport}-society{provider}-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
                     with self.subTest(profile=profile):
                         manifest = copy.deepcopy(self.manifest)
                         manifest["runtime_profile"] = profile
@@ -222,7 +222,7 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
                             path.write_bytes(original)
 
     def test_unpinned_profiles_remain_rejected_with_matching_class_paths(self):
-        profile = "pack-cities-transport-society-legacy-city-provider-no-tacz"
+        profile = "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
         rejected = (
             profile.replace("pack-", "minimal-", 1),
             profile.replace("-society-", "-no-society-"),
@@ -246,13 +246,57 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "wrong pinned runtime profile"):
                     verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
 
-    def test_legacy_profile_cannot_reuse_unsuffixed_compiled_classes(self):
+    def test_declared_profile_cannot_reuse_other_profile_compiled_classes(self):
         manifest = copy.deepcopy(self.manifest)
-        manifest["runtime_profile"] = manifest["runtime_profile"].replace("-no-tacz", "-legacy-city-provider-no-tacz")
+        manifest["compiled_files"] = {
+            path.replace(manifest["runtime_profile"], manifest["runtime_profile"].replace("-legacy-city-provider", "")): digest
+            for path, digest in manifest["compiled_files"].items()
+        }
         self.manifest_path.write_text(json.dumps(manifest))
         with self.assertRaisesRegex(ValueError, "mixes native runtime profiles"):
             verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
 
+    def test_manifest_requires_current_baseline_profile_dimensions(self):
+        baseline = self.manifest["runtime_profile"]
+        rejected = (
+            "pack-cities-transport-society-no-tacz",
+            baseline.replace("-no-food-mods", "-food-mods"),
+            baseline.replace("-no-currency-mod", "-currency-mod"),
+            baseline.replace("-preserve-", "-legacy-"),
+            baseline.replace("-preserve-", "-builtin-"),
+            baseline.replace("-preserve-", "-lightmanscurrency-"),
+            baseline.replace("-baseline-", "-food-tests-"),
+            baseline.replace("-baseline-", "-currency-tests-"),
+            baseline.replace("-society-", "-no-society-"),
+            baseline.replace("-no-tacz", "-tacz"),
+            baseline + "-extra",
+        )
+        for profile in rejected:
+            with self.subTest(profile=profile):
+                value = copy.deepcopy(self.manifest)
+                value["runtime_profile"] = profile
+                self.manifest_path.write_text(json.dumps(value))
+                with self.assertRaisesRegex(ValueError, "wrong pinned runtime profile"):
+                    verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
+
+    def test_current_baseline_retains_all_accepted_city_transport_variants(self):
+        baseline = self.manifest["runtime_profile"]
+        for cities in ("cities", "no-cities"):
+            for transport in ("transport", "no-transport"):
+                profile = (f"pack-{cities}-{transport}-society-legacy-city-provider-no-food-mods"
+                           "-no-currency-mod-preserve-baseline-no-tacz")
+                with self.subTest(profile=profile):
+                    value = copy.deepcopy(self.manifest)
+                    value["runtime_profile"] = profile
+                    value["compiled_files"] = {
+                        path.replace("gameTest-" + baseline + "/", "gameTest-" + profile + "/"): digest
+                        for path, digest in value["compiled_files"].items()
+                    }
+                    self.manifest_path.write_text(json.dumps(value))
+                    self.assertEqual(
+                        verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])["runtime_profile"],
+                        profile,
+                    )
     def test_missing_test_source_or_wrong_compiled_profile_cannot_pass(self):
         for mutation in (
             lambda value: value["source_files"].pop(MANIFEST_SOURCES[-2]),
@@ -265,6 +309,49 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
             self.manifest_path.write_text(json.dumps(value))
             with self.assertRaises(ValueError):
                 verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
+
+    def manifest_with_profile(self, profile):
+        value = copy.deepcopy(self.manifest)
+        old = value["runtime_profile"]
+        value["runtime_profile"] = profile
+        value["compiled_files"] = {path.replace("gameTest-" + old + "/", "gameTest-" + profile + "/"): digest
+                                   for path, digest in value["compiled_files"].items()}
+        return value
+
+    def test_only_current_explicit_legacy_profiles_qualify_acquisition_sources(self):
+        for city in ("cities", "no-cities"):
+            for transport in ("transport", "no-transport"):
+                profile = f"pack-{city}-{transport}-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
+                with self.subTest(profile=profile):
+                    self.manifest_path.write_text(json.dumps(self.manifest_with_profile(profile)))
+                    result = verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
+                    self.assertEqual(result["runtime_profile"], profile)
+
+    def test_old_or_optional_provider_profiles_cannot_substitute_for_legacy_acquisition(self):
+        baseline = self.manifest["runtime_profile"]
+        profiles = (
+            "pack-cities-transport-society-no-tacz",
+            "pack-cities-transport-society-legacy-city-provider-no-tacz",
+            "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+            "pack-cities-transport-society-city-provider-preview-no-tacz",
+            "pack-cities-transport-society-city-provider-preview-tellus-terrain-no-tacz",
+            "pack-cities-transport-society-legacy-city-provider-tellus-terrain-no-tacz",
+            "pack-cities-transport-society-legacy-city-provider-currency-candidate-no-tacz",
+            "pack-cities-transport-society-legacy-city-provider-tacz",
+            baseline.replace("-legacy-city-provider-", "-city-provider-preview-"),
+            baseline.replace("-legacy-city-provider-", "-city-provider-preview-tellus-terrain-"),
+            baseline.replace("-legacy-city-provider-", "-legacy-city-provider-tellus-terrain-"),
+            baseline.replace("-no-tacz", "-currency-candidate-no-tacz"),
+            baseline.replace("-society-", "-no-society-"),
+            baseline.replace("pack-", "minimal-", 1),
+        )
+        for profile in profiles:
+            with self.subTest(profile=profile):
+                # Move the compiled directory together with the label so this
+                # proves profile exclusion, not merely a mismatched path.
+                self.manifest_path.write_text(json.dumps(self.manifest_with_profile(profile)))
+                with self.assertRaisesRegex(ValueError, "wrong pinned runtime profile"):
+                    verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
 
     def test_exact_source_receipt_rejects_staged_unstaged_and_untracked_code(self):
         root = Path(self.temp.name) / "source"

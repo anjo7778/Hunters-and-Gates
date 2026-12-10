@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "scope": "Review-only centered-column actual-helper regression workflow additions",
+  "operations": [
+    {
+      "file": ".github/workflows/food-credits-native-diagnostic.yml",
+      "key": "focused",
+      "description": "Add one separate actual-helper JDK unittest step after the unchanged cadence controls.",
+      "before": "    - name: Verify actual native entrant-cadence evidence controls\n      run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py\n",
+      "after": "    - name: Verify actual native entrant-cadence evidence controls\n      run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py\n    - name: Verify actual centered-column helper geometry controls\n      run: python -B -m unittest discover -s tests -p test_npc_ground_columns.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": ".github/workflows/food-credits-native-diagnostic.yml",
+      "key": "focused",
+      "description": "Retain the actual test module in the existing diagnostic source inventory; helper is already covered by addon/src/gameTest/.",
+      "before": "        'tools/verify_npc_entrant_cadence.py', 'tests/test_npc_entrant_cadence.py',\\n",
+      "after": "        'tools/verify_npc_entrant_cadence.py', 'tests/test_npc_entrant_cadence.py',\\n        'tests/test_npc_ground_columns.py',\\n",
+      "expected_count": 1
+    },
+    {
+      "file": ".github/workflows/powers.yml",
+      "key": "powers",
+      "description": "Add one separate actual-helper JDK unittest step in the original Powers build job.",
+      "before": "      - name: Verify actual native entrant-cadence evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n",
+      "after": "      - name: Verify actual native entrant-cadence evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n      - name: Verify actual centered-column helper geometry controls\n        run: python -B -m unittest discover -s tests -p test_npc_ground_columns.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": ".github/workflows/phase6-workshop-preflight.yml",
+      "key": "workshop",
+      "description": "Trigger the existing workshop workflow for changes to the new test module.",
+      "before": "      - 'tests/test_npc_entrant_cadence.py'\n",
+      "after": "      - 'tests/test_npc_entrant_cadence.py'\n      - 'tests/test_npc_ground_columns.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": ".github/workflows/phase6-workshop-preflight.yml",
+      "key": "workshop",
+      "description": "Add the separate actual-helper JDK control step in Linux preflight.",
+      "before": "      - name: Verify actual native entrant-cadence evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n",
+      "after": "      - name: Verify actual native entrant-cadence evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n      - name: Verify actual centered-column helper geometry controls\n        run: python -B -m unittest discover -s tests -p test_npc_ground_columns.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": ".github/workflows/phase6-workshop-preflight.yml",
+      "key": "workshop",
+      "description": "Add the separate actual-helper JDK control step in Windows preflight, preserving explicit native-process exit propagation.",
+      "before": "      - name: Verify actual native entrant-cadence evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n",
+      "after": "      - name: Verify actual native entrant-cadence evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n      - name: Verify actual centered-column helper geometry controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_ground_columns.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n",
+      "expected_count": 1
+    }
+  ],
+  "bases": {
+    "focused": {
+      "bytes": 35822,
+      "sha256": "b089f24042b613b7f80c36fa8ff80df5ca4108daaf2b71e999b690169ad45bf2",
+      "git_blob": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "sha1": "8d42050971a9149998e5179fdb8e26db7654ab45"
+    },
+    "powers": {
+      "bytes": 23078,
+      "sha256": "54c43d515454d273b823ad86c79053c79fc88a4d6419efe1af4d4cbab062b0b8",
+      "git_blob": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+      "sha1": "567cca29b11b29cac02cd46f9155af7190b10be3"
+    },
+    "workshop": {
+      "bytes": 28411,
+      "sha256": "01a71ae9887df2ad7c3dd39e60cc4dfa84cde4b6fbc5ff0634761bf8fe81cf9c",
+      "git_blob": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+      "sha1": "866413c51d48c13e65a1ed306cb68364525dd14e"
+    }
+  },
+  "outputs": {
+    "focused": {
+      "bytes": 36018,
+      "sha256": "48649f660afbe23bea5e23401cad0ae9d1f11a96294ced66fe1e3ea48de640e2",
+      "git_blob": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+      "sha1": "f4c0090c2453c4b3ccc7c7dac85100cd1624e794"
+    },
+    "powers": {
+      "bytes": 23233,
+      "sha256": "3a1a8a4f06be169563c5bc04d9ed7301899b226aa1234469d615700ce3c19380",
+      "git_blob": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+      "sha1": "1ea4a72aa1d5d9c7a6cc500df68b19a2c12a6788"
+    },
+    "workshop": {
+      "bytes": 28834,
+      "sha256": "34f6239d08536f1aa763fef13d50cdb2e1f5eb85799e1e0839e1579134afd405",
+      "git_blob": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+      "sha1": "7777de862623db6b3bb5cbb2fb4f17a13847dcdd"
+    }
+  },
+  "new_file": {
+    "path": "tests/test_npc_ground_columns.py",
+    "bytes": 14481,
+    "sha256": "a216dc7aef544f65ddee30fd483b16f634ef0c55f59026d6e23b0d6f01123c6c",
+    "git_blob": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+    "sha1": "61e17c34b54e33e47735f829b025954781563d3c"
+  },
+  "execution": {
+    "python": false,
+    "jdk": false,
+    "minecraft": false,
+    "ref_mutations": false
+  },
+  "required_helper": "06caf975259cb992afe90432df4f5c830b2e01c6"
+}

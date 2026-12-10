@@ -1,0 +1,18 @@
+{
+  "from_commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+  "to_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+  "actual_head": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+  "to_tree": "aa617784e6cf919b80152d1af1034d83797cdab8",
+  "from_source_digest": "641a03ed6d0b3230387974edb16575314995945f8c3cfbf500eec126952addeb",
+  "to_source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+  "changed_files": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchCombatGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchLineageGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPlagueMonarchGameTests.java"
+  ],
+  "validation_digest_unchanged": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+  "unchanged_production_client_catalog_inputs": true,
+  "unchanged_tools_and_python_test_source_files": true,
+  "scope": "Separate content-delta binding only. Original receipt source tags are unchanged. The full 1,067-test Python execution remains at c9da05ef; this does not claim a new execution at the final qualification commit.",
+  "original_gallery_source_tag": "local"
+}

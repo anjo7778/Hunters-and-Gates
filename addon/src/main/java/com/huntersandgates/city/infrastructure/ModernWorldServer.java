@@ -1,10 +1,12 @@
 package com.huntersandgates.city.infrastructure;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.worldgen.WorldCityServer;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -47,11 +49,20 @@ public final class ModernWorldServer {
         if(!(event.getLevel() instanceof ServerLevel level)||!level.dimension().equals(Level.OVERWORLD))return;
         CountryServer.requireThread(level.getServer());ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);CANONICAL_FEATURE_LIGHT.remove(level);NOTICES.remove(level);
         var root=level.getServer().getWorldPath(LevelResource.ROOT);var owner=level.getServer().getSingleplayerProfile();
-        if(Files.exists(root.resolve("data").resolve(ModernGenerationQuarantine.FAILURE_MARKER)))throw new IllegalStateException("A recorded modern construction failure is preserved. Automatic generation cannot resume or fall back to an older policy.");
+        if(SaveCheckpointGuard.mayExist(root.resolve("data").resolve(ModernGenerationQuarantine.FAILURE_MARKER)))throw new IllegalStateException("A recorded modern construction failure is preserved. Automatic generation cannot resume or fall back to an older policy.");
         Optional<Boolean> request=owner==null?Optional.empty():NewWorldInfrastructureHandoff.consume(root,owner.getId());if(owner==null)NewWorldInfrastructureHandoff.cancel();
+        if(CityProviderServer.usesReplacementGenerator(level)){
+            NativeParkingCommissioning.restore(level);
+            NOTICES.put(level,InfrastructureServer.planFor(level).isPresent()
+                    ?"Native public parking endpoints are commissioned. Taxi and road freight require current loaded pedestrian and vehicle clearance."
+                    :"Native replacement generator owns this world. Public parking endpoints require explicit owner commissioning.");
+            return;
+        }
         var factory=new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null);
         ModernWorldSavedData saved=level.getDataStorage().get(factory,ModernWorldSavedData.NAME);
-        boolean exists=Files.exists(root.resolve("data").resolve(ModernWorldSavedData.NAME+".dat"))||Files.exists(root.resolve("data").resolve(ModernWorldSavedData.NAME+".dat_old"));if(saved==null&&exists)saved=ModernWorldSavedData.unreadableFile();
+        boolean exists=SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),ModernWorldSavedData.NAME);if(saved==null&&exists)saved=ModernWorldSavedData.unreadableFile();
+        if(saved==null&&SaveCheckpointGuard.hasModernDependents(root.resolve("data")))
+            throw new IllegalStateException("Modern activation is missing but dependent physical checkpoints remain. Preserve the world; explicit recovery is required.");
         if(saved!=null&&!saved.healthy())throw new IllegalStateException("Modern-world activation is unreadable. Its data is preserved; generation cannot fall back to a conflicting older policy.");
         var nativePlanning=WorldCityServer.usesNativeProvider(level)
                 ? com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level))

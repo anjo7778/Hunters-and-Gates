@@ -48,7 +48,16 @@ public final class NativeTransportOwnershipGameTests {
         helper.onEachTick(()->{
             if(done[0])return;
             try{
-                if(!f.ready()){helper.assertTrue(++ticks[0]<280,"Owned-vehicle fixture finishes native entity IO and enters ticking status");return;}
+                if(!f.ready()){
+                    if(++ticks[0]>=280)helper.assertTrue(false,"Owned-vehicle fixture finishes native entity IO and enters ticking status; "+f.readinessDiagnostics(ticks[0]));
+                    // Preserve the original false-poll and total native-tick bounds while
+                    // allowing asynchronous entity IO to finish through ordinary server work.
+                    long sliceEnd=System.nanoTime()+50_000_000L;
+                    f.city.level.getServer().managedBlock(()->f.ready()||System.nanoTime()>=sliceEnd);
+                    return;
+                }
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FIXTURE_READY name=native_vehicle_ownership setup_ticks={} {} ownedForced={}",
+                        ticks[0],NativeFixtureReadiness.describe(f.city.level,f.required.stream().map(ChunkPos::toLong).toList(),81,f.preparationStarted),f.forced.size());
                 transactions(helper,f);done[0]=true;f.close();helper.succeed();
             }catch(Exception|Error error){done[0]=true;f.close();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
         });
@@ -63,6 +72,45 @@ public final class NativeTransportOwnershipGameTests {
         Boolean previous=modern.put(f.city.level,true);
         try{transactionsActive(h,f);}
         finally{if(previous==null)modern.remove(f.city.level);else modern.put(f.city.level,previous);}
+    }
+    private static void hostilePickupControls(GameTestHelper h,Fixture f,UUID id,AutomobileEntity body){
+        var level=f.city.level;var server=level.getServer();var state=TransportService.state(server);
+        var before=state.vehicle(id);double gold=f.owner.state().golds;
+        var hostile=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                .get(net.minecraft.resources.ResourceLocation.parse("slrdungeons:kobold_shaman")).create(level);
+        h.assertTrue(hostile instanceof net.minecraft.world.entity.monster.Enemy,
+                "The regression uses the exact pinned hostile Kobold Shaman observed aboard the hosted city bus");
+        AutomobileEntity unmanaged=null;
+        try{
+            hostile.setPos(body.position().add(1,0,0));
+            h.assertTrue(level.addFreshEntity(hostile)&&before.locked(),"The original paid registration is locked and the real native hostile is loaded");
+            h.assertTrue(!hostile.startRiding(body,true)&&!hostile.isPassenger()&&body.getPassengers().isEmpty(),
+                    "An unkeyed native hostile cannot enter the locked original owned vehicle through the native mount boundary");
+            h.assertTrue(f.owner.player.startRiding(body,true),"The actual registered owner can still enter the same locked native body");
+            h.assertTrue(!RoadTrafficServer.store(f.owner.player,id).ok()&&state.vehicle(id).equals(before),
+                    "Original storage still refuses any actual occupant without changing the registration or native components");
+            f.owner.player.stopRiding();
+            h.assertTrue(VehicleOwnershipService.keys(f.owner.player,id,true,hostile.getUUID(),true).ok()
+                            &&hostile.startRiding(body,true),"An explicitly granted original named key authorizes that exact body");
+            h.assertTrue(!RoadTrafficServer.store(f.owner.player,id).ok(),"A keyed occupant must also leave before original native storage");
+            hostile.stopRiding();
+            h.assertTrue(VehicleOwnershipService.keys(f.owner.player,id,true,hostile.getUUID(),false).ok(),"The actual owner revokes the same named key");
+            h.assertTrue(VehicleOwnershipService.keys(f.owner.player,id,false,null,false).ok()
+                            &&hostile.startRiding(body,true),"An explicitly unlocked vehicle keeps ordinary native pickup behavior");
+            hostile.stopRiding();
+            h.assertTrue(VehicleOwnershipService.keys(f.owner.player,id,true,null,false).ok(),"The owner restores the original locked state");
+            unmanaged=AutomobilityAdapter.create(level,UUID.randomUUID(),"huntersgates:city_car",body.position().add(6,0,0),0,false);
+            h.assertTrue(level.addFreshEntity(unmanaged)&&hostile.startRiding(unmanaged,true),
+                    "An ordinary unregistered native automobile keeps its original mounting behavior");
+            hostile.stopRiding();
+            h.assertTrue(state.vehicle(id).equals(before)&&f.owner.state().golds==gold
+                            &&level.getEntity(body.getUUID())==body&&body.getPassengers().isEmpty(),
+                    "The same original paid owner/body, stored native components, wear, odometer and finite wallet survive every boarding control");
+        }finally{
+            f.owner.player.stopRiding();
+            if(hostile!=null){hostile.stopRiding();hostile.discard();}
+            if(unmanaged!=null){unmanaged.hitboxes.forEach(Entity::discard);unmanaged.discard();}
+        }
     }
     private static void transactionsActive(GameTestHelper h,Fixture f)throws Exception{
         var server=f.city.level.getServer();var state=TransportService.state(server);
@@ -95,6 +143,7 @@ public final class NativeTransportOwnershipGameTests {
         var itemData=new CompoundTag();itemData.putUUID("serial",serial);item.set(DataComponents.CUSTOM_DATA,CustomData.of(itemData));
         ((Container)body.getRearAttachment()).setItem(0,item.copy());
         state.captureVehicle(id,AutomobilityAdapter.capture(body).toString(),777,83,VehicleStatus.PARKED);
+        hostilePickupControls(h,f,id,body);
         h.assertTrue(RoadTrafficServer.store(f.owner.player,id).ok(),"Storage captures the real installed chest and exact item stack");
         var storedWithCargo=state.vehicle(id);double sellerMoney=f.owner.state().golds;long publicMoney=f.city.state.publicBalance(0);
         f.owner.player.setPos(Vec3.atBottomCenterOf(f.dealer.entrance()));
@@ -300,7 +349,7 @@ public final class NativeTransportOwnershipGameTests {
 
     private static final class Fixture implements AutoCloseable{
         final NativeSocietyCityLifeGameTests.Fixture city;final TestHunters owner,buyer;final InfrastructurePlan.Facility dealer,parking;
-        final AABB parkingBox;final List<ChunkPos> forced=new ArrayList<>();final List<GuildData> guilds=new ArrayList<>();final List<SocietyPlayerProfile> accounts=new ArrayList<>();boolean closed;
+        final AABB parkingBox;final List<ChunkPos> required=new ArrayList<>(),forced=new ArrayList<>();final List<GuildData> guilds=new ArrayList<>();final List<SocietyPlayerProfile> accounts=new ArrayList<>();final long preparationStarted;boolean closed;
         Fixture(GameTestHelper helper)throws Exception{
             city=new NativeSocietyCityLifeGameTests.Fixture(helper,true,FacilityKind.DEALERSHIP,FacilityKind.PARKING);city.state.density(0);
             owner=TestHunters.unawakened(helper);buyer=TestHunters.unawakened(helper);city.registerPlayer(owner.player);city.registerPlayer(buyer.player);
@@ -308,10 +357,20 @@ public final class NativeTransportOwnershipGameTests {
             BlockPos exit=parking.entrance().relative(parking.facing(),5);parkingBox=new AABB(exit).inflate(20);
             for(int x=-10;x<=10;x++)for(int z=-10;z<=10;z++){var at=exit.offset(x,0,z);city.level.setBlock(at.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);for(int y=0;y<5;y++)city.level.setBlock(at.above(y),Blocks.AIR.defaultBlockState(),3);}
             for(int x=Math.floorDiv(exit.getX()-16,16);x<=Math.floorDiv(exit.getX()+16,16);x++)for(int z=Math.floorDiv(exit.getZ()-16,16);z<=Math.floorDiv(exit.getZ()+16,16);z++){
-                var chunk=new ChunkPos(x,z);if(!city.level.getForcedChunks().contains(chunk.toLong())){city.level.setChunkForced(x,z,true);forced.add(chunk);}}
+                var chunk=new ChunkPos(x,z);required.add(chunk);if(!city.level.getForcedChunks().contains(chunk.toLong())){city.level.setChunkForced(x,z,true);forced.add(chunk);}}
             owner.player.setPos(Vec3.atBottomCenterOf(parking.entrance()));buyer.player.setPos(Vec3.atBottomCenterOf(dealer.entrance()));city.level.addNewPlayer(owner.player);city.level.addNewPlayer(buyer.player);
+            preparationStarted=System.nanoTime();
         }
-        boolean ready(){return forced.stream().allMatch(c->city.level.areEntitiesLoaded(c.toLong())&&city.level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),81,c.getMiddleBlockZ())));}
+        boolean ready(){return required.stream().allMatch(c->city.level.areEntitiesLoaded(c.toLong())&&city.level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),81,c.getMiddleBlockZ())));}
+        String readinessDiagnostics(int polls){
+            return "polls="+polls+", "+NativeFixtureReadiness.describe(city.level,required.stream().map(ChunkPos::toLong).toList(),81,preparationStarted)
+                    +", ownedForced="+forced.size()+", pending="+required.stream()
+                    .filter(c->!city.level.areEntitiesLoaded(c.toLong())||!city.level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),81,c.getMiddleBlockZ())))
+                    .limit(9).map(c->c+"/forced="+city.level.getForcedChunks().contains(c.toLong())
+                            +"/loaded="+city.level.areEntitiesLoaded(c.toLong())
+                            +"/ticking="+city.level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),81,c.getMiddleBlockZ()))
+                            +"/distance="+city.level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(c.toLong())).toList();
+        }
         GuildData guild(TestHunters player){
             var guild=GuildSavedData.get(city.level).createGuild("Native fleet "+UUID.randomUUID(),player.player.getUUID(),player.player.getGameProfile().getName());guilds.add(guild);
             var profile=new SocietyPlayerProfile(player.player.getUUID());profile.guildId=guild.id;profile.role=PlayerGuildRole.OWNER;city.data.putPlayerProfile(profile);accounts.add(profile);

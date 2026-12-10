@@ -1,12 +1,11 @@
 package com.huntersandgates.transport;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.worldgen.WorldCityServer;
-import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
-import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;
+import com.huntersandgates.worldgen.CityStreetProviders;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -70,7 +69,7 @@ public final class RoadNetworkServer {
                 ? com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level))
                 : Optional.<com.huntersandgates.worldgen.provider.CityPlanningIntegration>empty();
         if(WorldCityServer.usesNativeProvider(level)&&nativePlanning.filter(p->p.fullInfrastructure(level)).isEmpty())return;
-        if (geometry.isEmpty() || nativePlanning.isEmpty() && !LostCitiesIntegration.available()) return;
+        if (geometry.isEmpty() || nativePlanning.isEmpty() && !CityStreetProviders.available()) return;
         var countries = CountryServer.data(level.getServer());
         if (!countries.healthy()) {
             pause(level, "Saved country data could not be read. Road planning is paused.");
@@ -81,19 +80,18 @@ public final class RoadNetworkServer {
                 RoadNetworkSavedData::unreadableFile, RoadNetworkSavedData::load, null);
         RoadNetworkSavedData saved = storage.get(factory, RoadNetworkSavedData.NAME);
         var root = level.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        boolean fileExists = Files.exists(root.resolve("data").resolve(RoadNetworkSavedData.NAME + ".dat"));
+        boolean fileExists = SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"), RoadNetworkSavedData.NAME);
         if (saved == null && fileExists) saved = RoadNetworkSavedData.unreadableFile();
         if (saved != null && !saved.healthy()) {
             pause(level, "Saved road data could not be read. It is preserved and road planning is paused.");
             return;
         }
         try {
-            String dimension = level.dimension().location().toString();
-            String profile = nativePlanning.isPresent()?nativePlanning.orElseThrow().policy():LostCitiesIntegration.selectedProfile(level);
+            var provider=nativePlanning.isPresent()?null:CityStreetProviders.selected(level);
             var terrain = WorldCityServer.terrainFor(level).orElse(null);
             String nativeFingerprint = nativePlanning.isPresent()
-                    ? com.huntersandgates.transport.roads.ProviderStreetLayout.fingerprint(profile,geometry.orElseThrow(),terrain)
-                    : LostCitiesRoadCandidates.policyFingerprint(dimension, profile);
+                    ? com.huntersandgates.transport.roads.ProviderStreetLayout.fingerprint(nativePlanning.orElseThrow().policy(),geometry.orElseThrow(),terrain)
+                    : provider.policyFingerprint();
             RoadNetworkPlan plan;
             Diagnostics diagnostics;
             if (saved == null) {
@@ -103,10 +101,9 @@ public final class RoadNetworkServer {
                             com.huntersandgates.transport.roads.ProviderStreetLayout.anchors(geometry.orElseThrow(),terrain));
                     nativeSamples=0; // Requested HG streets are not fabricated observations of native lots.
                 }else{
-                    var hints = LostCitiesRoadCandidates.candidates(level.getSeed(), dimension, profile, geometry.get(), terrain);
-                    if (!nativeFingerprint.equals(hints.nativeStreetFingerprint()))
-                        throw new IllegalStateException("Native street policy changed during road initialization");
-                    plan = RoadNetworkPlan.create(level.getSeed(), countries.state().countries(), geometry.get(), terrain, hints.anchors());
+                    var hints=provider.anchorHints(level.getSeed(),geometry.orElseThrow(),terrain);
+                    hints.requirePolicy(nativeFingerprint);
+                    plan=RoadNetworkPlan.create(level.getSeed(),countries.state().countries(),geometry.orElseThrow(),terrain,hints.anchors());
                     nativeSamples=hints.samples();
                 }
                 // The actual fresh-city survey is one-shot provenance. An unset

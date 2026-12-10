@@ -100,7 +100,10 @@ public final class PowerCombat {
         var armaments=state(owner).armaments;armaments.removeIf(Entity::isRemoved);
         var decoys=state(owner).decoys;decoys.removeIf(Entity::isRemoved);
         // Tracked in-flight admissions reserve capacity until joined or discarded.
-        return constructs.size()+formations.size()+fields.size()+armaments.size()+decoys.size()+com.huntersandgates.platform.extensions.FamilyConstructs.count(owner);
+        int frost=(int)SHARED_CONSTRUCTS.stream().filter(e->!e.isRemoved()
+                &&e instanceof com.huntersandgates.entity.FrostConstructEntity body&&body.ownedBy(owner)).count();
+        return constructs.size()+formations.size()+fields.size()+armaments.size()+decoys.size()
+                +com.huntersandgates.platform.extensions.FamilyConstructs.count(owner)+frost;
     }
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
@@ -399,6 +402,18 @@ public final class PowerCombat {
     public static boolean isLoadedAndUnobstructed(ServerLevel level, Entity context, AABB box) {
         LoadedTerrain terrain = new LoadedTerrain(level);
         return terrain.areaAvailable(box) && terrain.noCollision(context, box);
+    }
+
+    /** Actual block contact immediately below the feet, without changing native ground or movement state. */
+    public static boolean hasLoadedBlockSupport(ServerLevel level, Entity context) {
+        AABB body = context.getBoundingBox();
+        AABB feet = new AABB(body.minX + 1.0e-4, body.minY - 1.0e-3, body.minZ + 1.0e-4,
+                body.maxX - 1.0e-4, body.minY + 1.0e-5, body.maxZ - 1.0e-4);
+        LoadedTerrain terrain = new LoadedTerrain(level);
+        // Refuse embedded placement so an intersecting side wall cannot supply apparent foot support.
+        return terrain.areaAvailable(body) && terrain.areaAvailable(feet)
+                && !terrain.getBlockCollisions(context, body).iterator().hasNext()
+                && terrain.getBlockCollisions(context, feet).iterator().hasNext();
     }
 
     /** Finds a loaded, supported, unobstructed destination; never generates chunks. */

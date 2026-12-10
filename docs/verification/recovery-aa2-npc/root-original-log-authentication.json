@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "kind": "root_source_bound_original_aa2_logs",
+  "source": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "run": 47365386916,
+  "records": [
+    {
+      "provider": "ubuntu",
+      "job": 145153684765,
+      "log": {
+        "sha256": "a8f536477026ea65fb9db662f174577158ed925d8ae9c82ae151aa1acb53c0c1",
+        "bytes": 663963
+      },
+      "actual_receipts": [
+        {
+          "name": "route",
+          "marker": "HG_NPC_ALTAR_GROUND_ROUTE_OBSERVATION",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "1d85c9434850d276067902e83cce6436a3c92476ee5634d7c016c6790b18c25c",
+            "bytes": 32451
+          },
+          "summary_json_digest_exact": true
+        },
+        {
+          "name": "approach",
+          "marker": "HG_NPC_ENTRANT_APPROACH_OBSERVATION",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "4af317afbb7a45124646565838c6f5de989e735097bef774097c9f9cf87cb4fa",
+            "bytes": 10463
+          },
+          "summary_json_digest_exact": true
+        },
+        {
+          "name": "nav",
+          "marker": "HG_NPC_ALTAR_NAVIGATION_OBSERVATION",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "bc7a136ad36d1a3aa795615f6f1bc2c01254bc57f62dce67cb9cd67307b9464b",
+            "bytes": 3860
+          },
+          "summary_json_digest_exact": true
+        },
+        {
+          "name": "companions",
+          "marker": "HG_NPC_ORIGINAL_COMPANIONS_RESUMED",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "c9a45ea31664fd85276190c0f8f8214ee81cc1087f0899d48e4acfe17d4bf60a",
+            "bytes": 4389
+          },
+          "summary_json_digest_exact": true
+        },
+        {
+          "name": "core",
+          "marker": "HG_NPC_CORE_COLLECTION_OBSERVATION",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "07b1ec9aad1feb4d8695693f44ba61e43abdd6abfe67f61a3bce6da7a5099c8a",
+            "bytes": 63506
+          },
+          "summary_json_digest_exact": true
+        }
+      ],
+      "original_counts_matched": true,
+      "artifact": {
+        "id": 15855129694,
+        "name": "food-credits-native-npc-ubuntu-latest-aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+        "size_in_bytes": 665164,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15855129694",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15855129694/zip",
+        "expired": false,
+        "created_at": "2026-12-04T15:34:05Z",
+        "expires_at": "2026-12-11T15:34:04Z",
+        "updated_at": "2026-12-04T15:34:05Z",
+        "digest": "sha256:3dc83fb08c094fffcef2994b8ef01be4d13862a6132235968489d3bdb88fb3e6",
+        "workflow_run": {
+          "id": 47365386916,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+          "head_sha": "aa2ecefc3029ef54132e794e324ac6ed4caa6558"
+        }
+      },
+      "summary_blob": "7c2bae8afe5886c3b33bbded4d5c650de17d8394",
+      "summary_digest_correction": {
+        "supersedes_git_blob": "42a9dfc3bd25e4a95f47c2aa5ec6fa221bc7cddc",
+        "reason": "The superseded record's locally computed SHA256 fields incorrectly passed text to a byte-oriented helper. This record explicitly hashes UTF8 bytes; observed JSON values, official ZIP metadata, original job/source identities and Git blob verification are unchanged.",
+        "sha256_known_vector_verified": "abc -> ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      "official_artifact_metadata_matched": true,
+      "upload_log_digest_matches": true
+    },
+    {
+      "provider": "windows",
+      "job": 145153684426,
+      "log": {
+        "sha256": "309742d7cd61de862794f6fd386431a4f1ddcae76db7767c6a57277e9e7cc373",
+        "bytes": 633141
+      },
+      "actual_receipts": [
+        {
+          "name": "route",
+          "marker": "HG_NPC_ALTAR_GROUND_ROUTE_OBSERVATION",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "db22aa1c4924e22c5f8254ba337bc98b05bd56c871141b5966ec0351b8334d18",
+            "bytes": 31419
+          },
+          "summary_json_digest_exact": true
+        },
+        {
+          "name": "approach",
+          "marker": "HG_NPC_ENTRANT_APPROACH_OBSERVATION",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "4185ea65526e226f4f954164062384de9009e1f0d152420331bf330fd684dce5",
+            "bytes": 1455
+          },
+          "summary_json_digest_exact": true
+        },
+        {
+          "name": "nav",
+          "marker": "HG_NPC_ALTAR_NAVIGATION_OBSERVATION",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "c26cb6f4dead5aea29fe0cb811cf9d2cf51f096d05cc4d6bd3959c65ba3ddacc",
+            "bytes": 4316
+          },
+          "summary_json_digest_exact": true
+        },
+        {
+          "name": "companions",
+          "marker": "HG_NPC_ORIGINAL_COMPANIONS_RESUMED",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "ad0c0f89dc00f1d2d1f4f28b9770a868f201de144cae22baa135bae212bb7edd",
+            "bytes": 4410
+          },
+          "summary_json_digest_exact": true
+        },
+        {
+          "name": "core",
+          "marker": "HG_NPC_CORE_COLLECTION_OBSERVATION",
+          "actual_values_match": true,
+          "actual_json": {
+            "sha256": "c732dc681374945a594f5a9a35aee2029c899ad5298e2ae2e2ab8e4e3710720a",
+            "bytes": 63602
+          },
+          "summary_json_digest_exact": true
+        }
+      ],
+      "original_counts_matched": true,
+      "artifact": {
+        "id": 15857630381,
+        "name": "food-credits-native-npc-windows-latest-aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+        "size_in_bytes": 663348,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857630381",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857630381/zip",
+        "expired": false,
+        "created_at": "2026-12-04T15:35:00Z",
+        "expires_at": "2026-12-11T15:34:59Z",
+        "updated_at": "2026-12-04T15:35:00Z",
+        "digest": "sha256:db1a8b31eb7048c5138d6a9db1eb83ca7b414487b0eccf766d4b1af7019b1e88",
+        "workflow_run": {
+          "id": 47365386916,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+          "head_sha": "aa2ecefc3029ef54132e794e324ac6ed4caa6558"
+        }
+      },
+      "summary_blob": "1f144a2ce12423192e5a316a0bfa791e193dee57",
+      "summary_digest_correction": {
+        "supersedes_git_blob": "2d0da677ed4663ad3e423c496ef47eec53d59ef1",
+        "reason": "The superseded record's locally computed SHA256 fields incorrectly passed text to a byte-oriented helper. This record explicitly hashes UTF8 bytes; observed JSON values, official ZIP metadata, original job/source identities and Git blob verification are unchanged.",
+        "sha256_known_vector_verified": "abc -> ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      "official_artifact_metadata_matched": true,
+      "upload_log_digest_matches": true
+    }
+  ],
+  "limits": [
+    "Original completed job logs and five actual JSON observation records per provider independently retrieved and compared.",
+    "Successful original route/approach/core/companion/spawn/entrant diagnostic verifiers remain separate from failed native and strict custody cases.",
+    "No independent artifact ZIP download, full strict CLI replay or compiled-byte rehash performed by root."
+  ]
+}

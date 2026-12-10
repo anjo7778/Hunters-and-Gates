@@ -33,6 +33,11 @@ import net.solocraft.dungeon.runtime.DungeonTemplatePlacer;
  * movement are test-controlled; this is not a combat-difficulty or portal test.
  */
 public final class NativeOreTrialLiveProbe {
+    private static final int MAX_SITE_CLAIMS=16;
+    // Existing Expansion rooms remain live after their independent admission
+    // proof. Their ranged residents can reach beyond the room's block bounds
+    // (the pinned Ashen Conjurer follows at 46 blocks and casts at 18).
+    private static final int SITE_ENCOUNTER_MARGIN=64;
     private static Fixture active;
     private static volatile Map<String,Object> evidence=Map.of();
     private static volatile List<Map<String,Object>> rankedEvidence=List.of();
@@ -44,7 +49,8 @@ public final class NativeOreTrialLiveProbe {
         final ServerLevel home,level;
         final Vec3 homePosition;
         final float yaw,pitch;
-        final UUID lease=UUID.randomUUID();
+        UUID lease;
+        boolean generationAttempted;
         final Map<BlockPos,BlockState> prior=new LinkedHashMap<>();
         final Set<UUID> mobs=new HashSet<>();
         final Map<Item,Integer> originalInventory=new HashMap<>();
@@ -113,19 +119,8 @@ public final class NativeOreTrialLiveProbe {
         check(level!=null&&NativeOreTrial.definitionMatches(trial),"Real "+rank+" dimension and loaded trial");
         var f=new Fixture(player,level,trial);active=f;
         try{
-            var site=DungeonSiteAllocator.claim(level,key,f.lease);
-            check(site!=null,"Native disposable site");
-            var size=trial.layout().size();
-            int cx=(site.getX()-2)>>4,cz=(site.getZ()-2)>>4;
-            int lastX=(site.getX()+size.getX()+1)>>4,lastZ=(site.getZ()+size.getZ()+1)>>4;
-            // Live combat fixture preparation only; independent cold-site proof
-            // remains in NativeOreTrialClientProbe.
-            for(int x=cx-1;x<=lastX+1;x++)for(int z=cz-1;z<=lastZ+1;z++)level.getChunk(x,z);
-            for(var mutable:BlockPos.betweenClosed(site.offset(-2,-2,-2),site.offset(size.getX()+1,size.getY()+1,size.getZ()+1))){
-                var pos=mutable.immutable();
-                check(level.getBlockEntity(pos)==null,"Fixture site contains no block entities");
-                f.prior.put(pos,level.getBlockState(pos));
-            }
+            var site=claimCleanSite(f,key);
+            f.generationAttempted=true;
             var result=DungeonRuntimeGenerator.generate(level,trial.dungeon(),site,721941L+trial.threat(),List.of(player),null);
             f.instanceId=result.instanceId();
             check(result.success()&&f.instanceId!=null,"Actual native live trial generation: "+result.message());
@@ -158,6 +153,86 @@ public final class NativeOreTrialLiveProbe {
             player.teleportTo(level,start.getX()+.5,start.getY(),start.getZ()+.5,0F,0F);
             f.deadline();
         }catch(RuntimeException|Error failure){cleanup(player);throw failure;}
+    }
+
+    /**
+     * Disposable fixture only. A free allocator lease does not prove that
+     * its template/shell is free of prior generated geometry. Retain rejected
+     * leases until selection completes so the lowest slot cannot repeat.
+     * Never write or restore any rejected site's blocks or block entities.
+     */
+    private static BlockPos claimCleanSite(Fixture f,ResourceKey<net.minecraft.world.level.Level> key){
+        var level=f.level;var size=f.trial.layout().size();
+        var registry=DungeonInstanceSavedData.get(level);
+        var leases=new ArrayList<UUID>();
+        try{
+            for(int attempt=0;attempt<MAX_SITE_CLAIMS;attempt++){
+                var lease=UUID.randomUUID();leases.add(lease);
+                var candidate=DungeonSiteAllocator.claim(level,key,lease);
+                check(candidate!=null,"Native disposable site within bounded allocator search");
+                var low=candidate.offset(-2,-2,-2);
+                var high=candidate.offset(size.getX()+1,size.getY()+1,size.getZ()+1);
+                boolean overlap=false;
+                for(var view:registry.views()){
+                    var instance=registry.getInstance(view.id()).orElseThrow();
+                    // Conservatively exclude other instance rooms even across dimensions,
+                    // as the existing upper-gallery fixture does.
+                    for(var room:instance.rooms()){
+                        var b=room.bounds();
+                        if(low.getX()<=b.max().getX()+SITE_ENCOUNTER_MARGIN&&high.getX()>=b.min().getX()-SITE_ENCOUNTER_MARGIN
+                                &&low.getY()<=b.max().getY()+SITE_ENCOUNTER_MARGIN&&high.getY()>=b.min().getY()-SITE_ENCOUNTER_MARGIN
+                                &&low.getZ()<=b.max().getZ()+SITE_ENCOUNTER_MARGIN&&high.getZ()>=b.min().getZ()-SITE_ENCOUNTER_MARGIN){
+                            com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_NEAR_ROOM rank={} origin={} instance={} dungeon={} bounds={}",
+                                f.trial.rank(),candidate,instance.id(),instance.dungeonId(),b);
+                            overlap=true;break;
+                        }
+                    }
+                    if(overlap)break;
+                }
+                if(overlap){
+                    com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_REJECT rank={} attempt={} origin={} reason=existing_native_room",f.trial.rank(),attempt+1,candidate);
+                    continue;
+                }
+                int cx=low.getX()>>4,cz=low.getZ()>>4,lastX=high.getX()>>4,lastZ=high.getZ()>>4;
+                // Live combat fixture preparation only; independent cold-site proof
+                // remains in NativeOreTrialClientProbe.
+                for(int x=cx-1;x<=lastX+1;x++)for(int z=cz-1;z<=lastZ+1;z++)level.getChunk(x,z);
+                // Reject an already occupied site without moving, disabling or
+                // removing anybody from another fixture's native encounter.
+                var nearby=new AABB(Vec3.atLowerCornerOf(low),Vec3.atLowerCornerOf(high.offset(1,1,1)))
+                    .inflate(SITE_ENCOUNTER_MARGIN);
+                var occupants=level.getEntitiesOfClass(Mob.class,nearby,Mob::isAlive);
+                if(!occupants.isEmpty()){
+                    var occupant=occupants.getFirst();
+                    com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_REJECT rank={} attempt={} origin={} reason=existing_native_mob count={} entity={} position={}",
+                        f.trial.rank(),attempt+1,candidate,occupants.size(),BuiltInRegistries.ENTITY_TYPE.getKey(occupant.getType()),occupant.position());
+                    continue;
+                }
+                var snapshot=new LinkedHashMap<BlockPos,BlockState>();
+                BlockPos occupied=null;
+                for(var mutable:BlockPos.betweenClosed(low,high)){
+                    var pos=mutable.immutable();var state=level.getBlockState(pos);
+                    // Block state also catches block entities pending native loading.
+                    if(state.hasBlockEntity()||level.getBlockEntity(pos)!=null){occupied=pos;break;}
+                    snapshot.put(pos,state);
+                }
+                if(occupied!=null){
+                    com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_REJECT rank={} attempt={} origin={} reason=existing_block_entity position={}",f.trial.rank(),attempt+1,candidate,occupied);
+                    continue;
+                }
+                // The original no-block-entities guard remains mandatory for every
+                // cell of the selected site's complete snapshot before generation.
+                for(var entry:snapshot.entrySet())
+                    check(!entry.getValue().hasBlockEntity()&&level.getBlockEntity(entry.getKey())==null,
+                        "Fixture site contains no block entities");
+                f.prior.putAll(snapshot);f.lease=lease;
+                com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_SELECTED rank={} attempt={} origin={} snapshot={}",f.trial.rank(),attempt+1,candidate,snapshot.size());
+                return candidate.immutable();
+            }
+            throw new IllegalStateException("No clean native disposable site within "+MAX_SITE_CLAIMS+" allocator claims for "+f.trial.rank());
+        }finally{
+            for(UUID lease:leases)if(!lease.equals(f.lease))DungeonSiteAllocator.releaseAll(level,lease);
+        }
     }
 
     public static boolean awaitSlimes(ServerPlayer player){return awaitNormals(player);}
@@ -294,6 +369,27 @@ public final class NativeOreTrialLiveProbe {
     }
 
     private static Fixture fixture(ServerPlayer player){
+        if(active!=null&&(player.serverLevel()!=active.level||!player.isAlive())){
+            try{
+                var damage=player.getLastDamageSource();
+                var attacker=damage==null?null:damage.getEntity();
+                var owners=new ArrayList<String>();
+                if(attacker!=null){
+                    var registry=DungeonInstanceSavedData.get(active.level);
+                    for(var view:registry.views()){
+                        var instance=registry.getInstance(view.id()).orElseThrow();
+                        if(instance.encounters().stream().anyMatch(e->e.trackedMobs().contains(attacker.getUUID())))
+                            owners.add(instance.id()+"/"+instance.dungeonId());
+                    }
+                }
+                com.mojang.logging.LogUtils.getLogger().warn("HG_PHASE6_LIVE_PLAYER_FAILURE rank={} instance={} alive={} playerDimension={} playerPosition={} attacker={} attackerDimension={} attackerPosition={} nativeOwners={}",
+                    active.trial.rank(),active.instanceId,player.isAlive(),player.level().dimension().location(),player.position(),
+                    attacker==null?"none":BuiltInRegistries.ENTITY_TYPE.getKey(attacker.getType()),
+                    attacker==null?"none":attacker.level().dimension().location(),attacker==null?"none":attacker.position(),owners);
+            }catch(RuntimeException observationFailure){
+                com.mojang.logging.LogUtils.getLogger().warn("HG_PHASE6_LIVE_PLAYER_FAILURE observation unavailable",observationFailure);
+            }
+        }
         check(active!=null&&player.serverLevel()==active.level&&player.isAlive(),"Live trial player remains inside native dimension");
         return active;
     }
@@ -312,8 +408,8 @@ public final class NativeOreTrialLiveProbe {
             }
             if(f.area!=null)for(var item:f.level.getEntitiesOfClass(ItemEntity.class,f.area))
                 if(!f.originalDrops.contains(item.getUUID()))item.discard();
-            f.prior.forEach((pos,state)->f.level.setBlock(pos,state,Block.UPDATE_CLIENTS));
-        }finally{DungeonSiteAllocator.releaseAll(f.level,f.lease);}
+            if(f.generationAttempted)f.prior.forEach((pos,state)->f.level.setBlock(pos,state,Block.UPDATE_CLIENTS));
+        }finally{if(f.lease!=null)DungeonSiteAllocator.releaseAll(f.level,f.lease);}
         // These mining fixtures teleport home instead of taking a return
         // portal. Release only our now-retired native dungeon binding using
         // Expansion's public API; never mutate the donor capability or NBT.

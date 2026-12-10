@@ -1,5 +1,7 @@
 package com.huntersandgates.client;
 
+import com.huntersandgates.currency.client.CurrencyClientLabels;
+
 import com.huntersandgates.phone.PhoneNetwork;
 import com.huntersandgates.client.settings.CivicTypography;
 import com.huntersandgates.client.settings.PhoneCivicTheme;
@@ -47,7 +49,7 @@ public final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen;
+    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen, hunterContacts;
     private int left, top, frameWidth, frameHeight;
     private PhoneCivicLayout layout;
     private final Button[] navigation=new Button[PhoneCivicLayout.TABS];
@@ -91,6 +93,9 @@ public final class PhoneScreen extends Screen {
         messages=control("Messages",ignored->{
             if(!busy())minecraft.setScreen(new PhoneChatScreen(this,chat));
         },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        hunterContacts=control("Hunter contacts",ignored->{
+            if(!busy()&&tab==Tab.CONTACTS)com.huntersandgates.client.integration.HunterLifePhoneLink.open();
+        },layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
         settings=control("Preferences",ignored->{
             if(!busy())minecraft.setScreen(new PhonePreferencesScreen(this,preferences));
         },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
@@ -130,7 +135,7 @@ public final class PhoneScreen extends Screen {
             var row=travel.rows().get(page);
             minecraft.setScreen(new PhoneTransactionScreen(this,action.scheduledBooking()?"Confirm travel fare":action==PhoneTravel.Action.BOOK_CHARTER?"Confirm private aircraft charter":action.guestAction()?"Confirm charter guest":action.aircraftAction()?"Confirm aircraft transaction":"Confirm vehicle transaction",
                     List.of(),v->row.title()+" · "+(action.scheduledBooking()
-                            ?row.fare()+" gold · Departure "+row.departure()+" · estimated arrival "+row.arrival()+" game seconds. ":"")
+                            ?row.fare()+CurrencyClientLabels.text(" Credits · Departure ")+row.departure()+" · estimated arrival "+row.arrival()+" game seconds. ":"")
                             +row.detail(),v->sendTravel(action)));
         }else sendTravel(action);
     }
@@ -185,12 +190,12 @@ public final class PhoneScreen extends Screen {
         if(action==PhoneEstate.Action.RENT_CUSTOM){
             minecraft.setScreen(new PhoneTransactionScreen(this,"Rent "+property.kind(),List.of(
                     new PhoneTransactionScreen.Field("Society days (1–30)",1,PhoneEstate.MAX_RENT_DAYS,PhoneEstate.RENT_DAYS)),
-                    v->"Total "+property.cost(action,(int)v[0])+" gold for "+v[0]+" days.",
+                    v->"Total "+property.cost(action,(int)v[0])+CurrencyClientLabels.text(" Credits for ")+v[0]+" days.",
                     v->sendEstate(action,(int)v[0])));
         }else{
             String review=action==PhoneEstate.Action.SELL
-                    ?"Receive "+property.resale()+" gold. The deed and ALL remaining contents transfer to the public estate service."
-                    :"Pay "+property.purchase()+" gold for "+property.address()+". Native ownership is rechecked.";
+                    ?"Receive "+property.resale()+CurrencyClientLabels.text(" Credits. The deed and ALL remaining contents transfer to the public estate service.")
+                    :"Pay "+property.purchase()+CurrencyClientLabels.text(" Credits for ")+property.address()+". Native ownership is rechecked.";
             minecraft.setScreen(new PhoneTransactionScreen(this,action==PhoneEstate.Action.SELL?"Confirm property resale":"Confirm property purchase",
                     List.of(),v->review,v->sendEstate(action,0)));
         }
@@ -212,26 +217,26 @@ public final class PhoneScreen extends Screen {
         if(action==PhoneMarket.Action.NONE)return;
         if(action==PhoneMarket.Action.BID_MINIMUM){
             minecraft.setScreen(new PhoneTransactionScreen(this,"Bid on "+row.title(),List.of(
-                    new PhoneTransactionScreen.Field("Bid gold (min "+row.nextBid()+")",row.nextBid(),PhoneMarket.MAX_PRICE,row.nextBid())),
-                    v->"Escrow bid: "+v[0]+" gold. Native wallet debit: "+PhoneMarket.bidDebit(row,v[0])+" gold.",
+                    new PhoneTransactionScreen.Field(CurrencyClientLabels.text("Bid Credits (min ")+row.nextBid()+")",row.nextBid(),PhoneMarket.MAX_PRICE,row.nextBid())),
+                    v->"Escrow bid: "+v[0]+CurrencyClientLabels.text(" Credits. Native wallet debit: ")+PhoneMarket.bidDebit(row,v[0])+CurrencyClientLabels.text(" Credits."),
                     v->sendMarket(originalIndex,token,PhoneMarket.Action.BID_CUSTOM,v[0],0)));
         }else if(action==PhoneMarket.Action.BUY_SHOP){
             var shop=row.shop();
             minecraft.setScreen(new PhoneTransactionScreen(this,"Buy "+row.title(),List.of(
                     new PhoneTransactionScreen.Field("Quantity",1,shop.maximum(),1)),
-                    v->shop.address()+" · "+v[0]+" item(s) for "+shop.cost(v[0])+" native gold. Actual stock and bank card rechecked.",
+                    v->shop.address()+" · "+v[0]+" item(s) for "+shop.cost(v[0])+CurrencyClientLabels.text(" Credits. Actual stock and bank card rechecked."),
                     v->sendMarket(originalIndex,token,action,v[0],0)));
         }else if(action==PhoneMarket.Action.OPEN_AUCTION||action==PhoneMarket.Action.OPEN_FIXED_PRICE){
             boolean fixed=action==PhoneMarket.Action.OPEN_FIXED_PRICE;
             minecraft.setScreen(new PhoneTransactionScreen(this,(fixed?"Fixed price · ":"Auction · ")+row.title()+" ×"+row.quantity(),List.of(
-                    new PhoneTransactionScreen.Field(fixed?"Total asking price (gold)":"Reserve price (gold)",1,PhoneMarket.MAX_PRICE,100),
+                    new PhoneTransactionScreen.Field(fixed?CurrencyClientLabels.text("Total asking price (Credits)"):CurrencyClientLabels.text("Reserve price (Credits)"),1,PhoneMarket.MAX_PRICE,100),
                     new PhoneTransactionScreen.Field("Society days (1–7)",1,7,2)),
-                    v->"List the entire held stack "+(fixed?"at a fixed total of ":"with reserve ")+v[0]+" gold for "+v[1]+" days. Original item moves to native escrow.",
+                    v->"List the entire held stack "+(fixed?"at a fixed total of ":"with reserve ")+v[0]+CurrencyClientLabels.text(" Credits for ")+v[1]+" days. Original item moves to native escrow.",
                     v->sendMarket(originalIndex,token,action,v[0],(int)v[1])));
         }else if(action==PhoneMarket.Action.BUY_FIXED_PRICE||action==PhoneMarket.Action.CANCEL_FIXED_PRICE){
             boolean buy=action==PhoneMarket.Action.BUY_FIXED_PRICE;
             minecraft.setScreen(new PhoneTransactionScreen(this,buy?"Confirm fixed-price purchase":"Cancel fixed-price listing",List.of(),
-                    v->row.title()+" ×"+row.quantity()+" · "+(buy?"Pay "+row.reserve()+" gold for the entire original stack. Claim it from Market.":"Return the original stack to your claimable warehouse; no fee."),
+                    v->row.title()+" ×"+row.quantity()+" · "+(buy?"Pay "+row.reserve()+CurrencyClientLabels.text(" Credits for the entire original stack. Claim it from Market."):"Return the original stack to your claimable warehouse; no fee."),
                     v->sendMarket(originalIndex,token,action,0,0)));
         }else sendMarket(originalIndex,token,action,0,0);
     }
@@ -291,6 +296,10 @@ public final class PhoneScreen extends Screen {
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
         payments.visible=tab==Tab.BANK;payments.active=payments.visible&&!busy();
         messages.visible=tab==Tab.CONTACTS||tab==Tab.INBOX;messages.active=messages.visible&&!busy();
+        hunterContacts.visible=tab==Tab.CONTACTS&&com.huntersandgates.client.integration.HunterLifePhoneLink.available();
+        hunterContacts.active=hunterContacts.visible&&!busy();
+        messages.setX(left+(hunterContacts.visible?layout.pairedActionX(0):layout.actionX()));
+        messages.setWidth(hunterContacts.visible?layout.pairedActionWidth():layout.actionWidth());
         settings.visible=tab==Tab.ALERTS&&preferences.available();settings.active=settings.visible&&!busy();
         historyOpen.visible = tab == Tab.NEWS;
         historyOpen.active = historyOpen.visible && !busy();
@@ -407,11 +416,11 @@ public final class PhoneScreen extends Screen {
                 add(content, c.advisory(), 0xffd2deed);
             }
             case BANK -> {
-                add(content, "Available: " + bank.wallet() + " gold", 0xff91dbb8);
-                if(finance.available())add(content,finance.savingsAvailable()?"Reserved savings: "+finance.savings()+" gold":"Savings record unavailable",0xffa8bdd5);
-                add(content, "Pending proceeds: " + bank.pending() + " gold (" + bank.count() + ")", 0xffffca85);
+                add(content, "Available: " + bank.wallet() + CurrencyClientLabels.text(" Credits"), 0xff91dbb8);
+                if(finance.available())add(content,finance.savingsAvailable()?"Reserved savings: "+finance.savings()+CurrencyClientLabels.text(" Credits"):"Savings record unavailable",0xffa8bdd5);
+                add(content, "Pending proceeds: " + bank.pending() + CurrencyClientLabels.text(" Credits (") + bank.count() + ")", 0xffffca85);
                 add(content, collecting ? "Collecting through native economy..." : bank.message(), 0xffafbed0);
-                for (var payment : bank.payments()) add(content, payment.amount() + " gold · " + payment.reason(), 0xffd2deed);
+                for (var payment : bank.payments()) add(content, payment.amount() + CurrencyClientLabels.text(" Credits · ") + payment.reason(), 0xffd2deed);
                 if (bank.count() > bank.payments().size())
                     add(content, "Showing " + bank.payments().size() + " of " + bank.count() + " payable records.", 0xffafbed0);
             }
@@ -426,20 +435,20 @@ public final class PhoneScreen extends Screen {
                 for(String detail:r.details())add(content,detail,0xffa8bdd5);
                 if(r.action()==PhoneMarket.Action.BUY_SHOP){
                     add(content,r.shop().address(),0xffa8bdd5);
-                    add(content,r.shop().unitPrice()+" gold each · "+r.quantity()+" in stock",0xffffca85);
+                    add(content,r.shop().unitPrice()+CurrencyClientLabels.text(" Credits each · ")+r.quantity()+" in stock",0xffffca85);
                     add(content,"Purchase up to "+r.shop().maximum()+" with your native bank card. Collect here.",0xffd2deed);
                 }else if(r.action()==PhoneMarket.Action.OPEN_AUCTION||r.action()==PhoneMarket.Action.OPEN_FIXED_PRICE){
                     add(content,r.action()==PhoneMarket.Action.OPEN_FIXED_PRICE
                             ?"Main-hand item. Set total asking price and 1–7 society day duration."
                             :"Main-hand item. Set reserve price and 1–7 society day duration.",0xffffca85);
                 }else if(r.status().startsWith("FIXED_PRICE")){
-                    add(content,"Fixed total price "+r.reserve()+" gold · entire stack",0xffffca85);
+                    add(content,"Fixed total price "+r.reserve()+CurrencyClientLabels.text(" Credits · entire stack"),0xffffca85);
                     add(content,"Ends society day "+r.endsCycle()+" · original item in native escrow.",0xffa8bdd5);
                 }else if(r.action()==PhoneMarket.Action.CLAIM){
                     add(content,"Claim your exact original item from the warehouse.",0xffd2deed);
                 }else{
-                    add(content,"Reserve "+r.reserve()+" · funded bid "+r.bid()+" gold",0xffd2deed);
-                    if(r.nextBid()>0)add(content,"Minimum bid "+r.nextBid()+" · debit "+r.debit()+" gold",0xffffca85);
+                    add(content,"Reserve "+r.reserve()+" · funded bid "+r.bid()+CurrencyClientLabels.text(" Credits"),0xffd2deed);
+                    if(r.nextBid()>0)add(content,"Minimum bid "+r.nextBid()+" · debit "+r.debit()+CurrencyClientLabels.text(" Credits"),0xffffca85);
                     add(content,"Ends society day "+r.endsCycle(),0xffa8bdd5);
                 }
                 add(content, marketPending ? "Requesting native settlement..." : market.message(), 0xffafbed0);
@@ -458,9 +467,9 @@ public final class PhoneScreen extends Screen {
                 add(content,r.kind()+" · "+r.address(),0xffe5f1ff);
                 add(content,r.region()+" · X "+r.x()+" / Z "+r.z(),0xffa8bdd5);
                 add(content,r.owned()?"Your deed":r.rented()?"Your rental until society day "+r.until():"Ready and available",0xff91dbb8);
-                if(r.buy())add(content,"Purchase: "+r.purchase()+" gold",0xffffca85);
-                if(r.rent())add(content,"Rent: "+r.nightly()+" gold/day · choose 1–30 days",0xffffca85);
-                if(r.resale()>0)add(content,"Resale: "+r.resale()+" gold · remaining contents transfer with the deed",0xffffca85);
+                if(r.buy())add(content,"Purchase: "+r.purchase()+CurrencyClientLabels.text(" Credits"),0xffffca85);
+                if(r.rent())add(content,"Rent: "+r.nightly()+CurrencyClientLabels.text(" Credits/day · choose 1–30 days"),0xffffca85);
+                if(r.resale()>0)add(content,"Resale: "+r.resale()+CurrencyClientLabels.text(" Credits · remaining contents transfer with the deed"),0xffffca85);
                 add(content,estatePending?"Submitting native property transaction...":estate.message(),0xffafbed0);
                 if(estate.total()>estate.rows().size())add(content,"Showing "+estate.rows().size()+" of "+estate.total()+" records.",0xffafbed0);
             }
@@ -481,7 +490,7 @@ public final class PhoneScreen extends Screen {
             case TRAVEL -> {
                 var r=travel.rows().get(page);add(content,r.title(),0xffe5f1ff);add(content,r.detail(),0xffd2deed);
                 if(r.action().scheduledBooking()){
-                    add(content,"Fare "+r.fare()+" gold",0xffffca85);
+                    add(content,"Fare "+r.fare()+CurrencyClientLabels.text(" Credits"),0xffffca85);
                     add(content,"Departs "+r.departure()+" · arrival "+r.arrival()+" game seconds",0xffa8bdd5);
                 }
                 add(content,travelPending?"Checking native travel service...":travel.message(),0xffafbed0);

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.TransportStateTest" tests="32" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:57.420Z" hostname="652b197e67a4" time="0.019">
+  <properties/>
+  <testcase name="cancellingTheWalkingApproachReleasesOnlyItsOwnedCar()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="interruptedPublicFreightKeepsExactTicketCargoAndBodyWithoutAnArrival()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.003"/>
+  <testcase name="ownedCarWaitsForActualApproachAndKeepsOneRegistrationAcrossNativeAndDistantHandoff()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="visibleWaitingTimeCannotBecomeTravelWhenTheObserverLeaves()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="savedRouteIdentityCannotChangeAnAlreadyPaidFareOrSchedule()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="escrowCapacityCannotDetachAPassengerBeforeArrivalCommit()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.003"/>
+  <testcase name="sharedCityBusHasFiniteNativeSeatsAndAtomicConservedArrival()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="domesticAndInternationalPassportPolicyAreIndependent()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="playerTravelNeverAdvancesOffscreenButEscrowedFreightDoes()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="incidentsCannotReopenEachOthersOrManualClosure()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="vehicleKeysOwnershipAndNativeIdentityCannotBeForged()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="crashedPublicBusRefundsAllUnfinishedFaresAndPreservesTheSameNativeVehicleExactlyOnce()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="oneAuthoritativeTravelerCannotBookTwoActiveTickets()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="privatelyOwnedNpcCrashStopsAtTheSceneWithoutMovingRegistrationOrAwardingArrival()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="multiLegFareEscrowIsConservedAcrossArrivalAndCancellation()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="privateRoadsidePickupNeverAppearsInOrdinaryItineraries()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="shortTransportClockCannotStarveTravelersBeyondTheFirstBudget()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="registeredPassengerPlannerExcludesPrivateSubsidiesAndHonorsExactTransferBounds()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="patientAmbulanceTicketCannotCompleteAbstractlyOrRefundTwice()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="aNativeTrainHasOneFleetIdentityAndMultipleIndependentTickets()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="staffedDispatchReservesExactlyOneClinicianAndKeepsLegacyTicketsReadable()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="medicalDispatchHasTwoPhysicalLegsAndOnlyCompletedFareIsEarned()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="farePlannerFindsAffordableTransfersAndRejectsClosedCorridors()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="workBudgetIsBoundedAndDoesNotReplayWithinSameCycle()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="walkingArrivalCannotCompleteAnotherActorOrAnotherMode()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="stationaryClockAndRepeatedCyclesCannotAdvanceTripsOrDuplicateRevenue()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="physicalAndOffscreenRepresentationsCannotBothAdvance()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <testcase name="medicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.001"/>
+  <testcase name="explicitTransferLimitRetainsSlowerPathWithEnoughRemainingLegs()" classname="com.huntersandgates.transport.service.TransportStateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

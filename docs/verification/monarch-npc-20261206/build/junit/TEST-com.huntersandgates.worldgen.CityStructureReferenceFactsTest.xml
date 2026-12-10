@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.worldgen.CityStructureReferenceFactsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:57.836Z" hostname="652b197e67a4" time="0.006">
+  <properties/>
+  <testcase name="flatteningAndBothIndependentAdjacentSwitchesRetainNativeMeaning()" classname="com.huntersandgates.worldgen.CityStructureReferenceFactsTest" time="0.001"/>
+  <testcase name="singleMarkerIsNotOffsetAndDisabledAvoidanceNeedsNoReferences()" classname="com.huntersandgates.worldgen.CityStructureReferenceFactsTest" time="0.001"/>
+  <testcase name="distantVillageRejectsAllNineMultiSectionsWhileDirectRemainsLocal()" classname="com.huntersandgates.worldgen.CityStructureReferenceFactsTest" time="0.0"/>
+  <testcase name="visibleDirectOrEmptyReferencesCannotAuthorizeAPartiallyPreparedFootprint()" classname="com.huntersandgates.worldgen.CityStructureReferenceFactsTest" time="0.0"/>
+  <testcase name="configurationFingerprintIncludesActualRegistryTagsAndAvoidanceSemantics()" classname="com.huntersandgates.worldgen.CityStructureReferenceFactsTest" time="0.003"/>
+  <testcase name="compactFactIdentityPreservesSignedCoordinatesOrderAndAllZeroCoverage()" classname="com.huntersandgates.worldgen.CityStructureReferenceFactsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

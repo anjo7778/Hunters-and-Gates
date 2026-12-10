@@ -314,6 +314,60 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void laboratoryCannotRecordOrdinaryCastWhenActualNativePaymentFails(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            fixture.buildArena();actor.state().golds=1_000;actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));fixture.level.addNewPlayer(actor.player);
+            com.huntersandgates.power.PowerProfiles.assignForTest(actor.player,com.huntersandgates.power.PowerFamily.SANS);
+            net.solocraft.util.CooldownManager.set(actor.player,"mana_refresh",12000);
+            actor.state().MP=net.solocraft.api.HunterMana.maximum(actor.player);
+            String id="bone_barrage";
+            var sources=new ArrayList<com.huntersandgates.entity.PowerConstructEntity>();
+            try{
+                helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"The ordinary native cast opens a real contained laboratory session");
+                fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
+                helper.assertTrue(TrainingService.active(actor.player)&&net.solocraft.api.HunterMana.current(actor.player)>0
+                        &&!net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id),"The original laboratory actor begins with native mana and no ability cooldown: mana="
+                        +net.solocraft.api.HunterMana.current(actor.player)+", cooldownTicks="+net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id));
+                int nativeCost=net.solocraft.api.HunterMana.cost(actor.player,com.huntersandgates.power.PowerAbilities.byId(id).cost());
+                helper.assertTrue(nativeCost>0,"The ordinary ability has a positive original native payment: cost="+nativeCost);
+                java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> listener=event->{
+                    if(event.getEntity() instanceof com.huntersandgates.entity.PowerConstructEntity source
+                            &&source.ownedBy(actor.player)&&id.equals(source.abilityId())){
+                        sources.add(source);
+                        if(sources.size()==1){
+                            int remaining=(int)net.solocraft.api.HunterMana.current(actor.player);
+                            helper.assertTrue(remaining>0&&net.solocraft.api.HunterMana.spend(actor.player,remaining),
+                                    "The actual construct join spends the real native reserve before the original ability payment: requested="+remaining
+                                    +", mana="+net.solocraft.api.HunterMana.current(actor.player)+", cooldownTicks="+net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id));
+                        }
+                    }
+                };
+                net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,listener);
+                try{
+                    net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,com.huntersandgates.power.PowerAbilities.byId(id).name());
+                }finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(listener);}
+                helper.assertTrue(!sources.isEmpty(),"The actual ordinary native cast reaches original construct admission");
+                double observedMana=net.solocraft.api.HunterMana.current(actor.player);
+                int observedCooldown=net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id);
+                // The pinned ordinary registry preserves its cooldown even when
+                // its post-admission spend fails; laboratory credit still requires payment.
+                helper.assertTrue(observedMana==0&&observedCooldown>0,
+                        "Failed original native payment retains the external spend and original ordinary cooldown: mana="+observedMana
+                        +", cooldownTicks="+observedCooldown+", nativeCost="+nativeCost);
+                // Ordinary effects can be admitted before payment. Their existing
+                // laboratory cleanup remains separate from the paid report gate.
+                helper.assertTrue(TrainingService.stop(actor.player,true,"Ordinary native payment failure observed").ok(),"The original laboratory session stops through its production cleanup");
+                var report=fixture.state.reports().stream().filter(r->r.actor().equals(actor.player.getUUID())&&r.scenario()==CityLifeState.Equipment.LABORATORY).findFirst().orElseThrow();
+                helper.assertTrue(!report.reason().contains(id),"An ordinary ability whose actual native payment failed cannot enter the laboratory report");
+                helper.assertTrue(sources.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),"Stopping the laboratory removes every original attempted construct");
+            }finally{
+                try{if(TrainingService.active(actor.player))TrainingService.stop(actor.player,false,"Ordinary native payment fixture cleanup");}
+                finally{sources.forEach(net.minecraft.world.entity.Entity::discard);}
+            }
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void laboratoryRecordsFundedSansOnlyAfterActualNativePayment(GameTestHelper helper)throws Exception{
         fundedLaboratoryExperiment(helper,false);helper.succeed();
     }
@@ -1574,7 +1628,8 @@ public final class NativeSocietyCityLifeGameTests {
     @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
     static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
-        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();var required=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};
+        var required=new ArrayList<net.minecraft.world.level.ChunkPos>();
+        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
         Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
         try{
@@ -1587,16 +1642,34 @@ public final class NativeSocietyCityLifeGameTests {
             var bounds=fixture.apartment.footprint();
             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
-                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);required.add(chunk);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);required.add(chunk);
+                    if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
                 }
             observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
-            long readinessStarted=System.nanoTime();
-            NativeFixtureReadiness.run(helper,"native_residence",()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
-                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))),20,()->{
+            long preparationStarted=System.nanoTime();
+            java.util.function.BooleanSupplier residenceReady=()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
+                    &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
+            // Preserve both setup contracts: the original 240 unready polls with
+            // at most 50 ms of native completion work per poll, and the shared
+            // 30-second preparation bound. The 20 gameplay ticks start only
+            // after the unchanged native entity-loading predicates are true.
+            NativeFixtureReadiness.run(helper,"native_residence",()->{
+                if(residenceReady.getAsBoolean())return true;
+                helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status; polls="+ticks[0]
+                        +", wallMillis="+(System.nanoTime()-preparationStarted)/1_000_000L+", pending="+required.stream()
+                        .filter(chunk->!fixture.level.areEntitiesLoaded(chunk.toLong())
+                                ||!fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())))
+                        .map(chunk->chunk+"/forced="+fixture.level.getForcedChunks().contains(chunk.toLong())
+                                +"/loaded="+fixture.level.areEntitiesLoaded(chunk.toLong())
+                                +"/ticking="+fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))).toList());
+                long sliceEnd=System.nanoTime()+50_000_000L;
+                fixture.level.getServer().managedBlock(()->residenceReady.getAsBoolean()||System.nanoTime()>=sliceEnd);
+                return false;
+            },20,()->{
                 if(done[0])return;
                 try{assertion.check(fixture,observer);cleanup.run();helper.succeed();}
                 catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
-            },cleanup,()->NativeFixtureReadiness.describe(fixture.level,required.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,readinessStarted));
+            },cleanup,()->NativeFixtureReadiness.describe(fixture.level,required.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,preparationStarted));
         }catch(Exception|Error error){cleanup.run();throw error;}
     }
 

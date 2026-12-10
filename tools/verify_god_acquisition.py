@@ -172,9 +172,7 @@ def verify_source_manifest(path: Path, run: str, source_root: Path | None = None
     require(type(manifest) is dict and type(manifest.get("schema")) is int and manifest["schema"] == 1
             and manifest.get("fresh_world_run") == run, "Compiled/source manifest belongs to another fresh native run")
     profile = manifest.get("runtime_profile")
-    # Current builds name the legacy provider explicitly; older retained runs
-    # omit that segment. Both still bind every class to its exact full profile.
-    require(type(profile) is str and re.fullmatch(r"pack-(?:cities|no-cities)-(?:transport|no-transport)-society(?:-legacy-city-provider)?-no-tacz", profile) is not None,
+    require(type(profile) is str and re.fullmatch(r"pack-(?:cities|no-cities)-(?:transport|no-transport)-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz", profile) is not None,
             "God acquisition source manifest has the wrong pinned runtime profile")
     source_files, compiled_files = manifest.get("source_files"), manifest.get("compiled_files")
     for name, files in (("source", source_files), ("compiled", compiled_files)):

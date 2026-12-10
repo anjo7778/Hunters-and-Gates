@@ -2,6 +2,9 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstruction;
+import com.huntersandgates.transport.roads.NativeProviderStreetObservation;
+import com.huntersandgates.transport.roads.NativeStreetStrip;
+import com.huntersandgates.transport.roads.NativeStreetCorridor;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.roads.RoadSurfacePalette;
@@ -73,17 +76,91 @@ public final class NativeTransportLayeredRoadsGameTests {
     @GameTest(template="empty",timeoutTicks=8000,batch="huntersgates_layered_roads_blocked_npc")
     public static void layeredRoadsNativeVillagerCannotCrossARealBlockedRoadThenResumes(GameTestHelper h)throws Exception{walk(h,945152,true);}
 
+    /** Physical kernel controls only; provider admission and original generated
+     * markings are exercised separately by NativeStreetNavigationProof. */
+    @GameTest(template="empty",timeoutTicks=100,batch="huntersgates_layered_roads_materials")
+    public static void selectedStreetMarkingsKeepTheOriginalPhysicalDenials(GameTestHelper h){
+        var level=h.getLevel();var floor=h.absolutePos(new BlockPos(1,2,1));
+        var chunk=level.getChunkSource().getChunkNow(floor.getX()>>4,floor.getZ()>>4);
+        h.assertTrue(chunk!=null,"Physical controls use the already loaded native test chunk");
+        Map<BlockPos,BlockState> original=new LinkedHashMap<>();
+        java.util.function.Predicate<BlockState> markings=state->state.is(Blocks.QUARTZ_BLOCK);
+        java.util.function.Supplier<NativeStreetStrip.Column> inspect=()->NativeProviderStreetObservation.inspectColumn(
+                chunk,floor.getX(),floor.getZ(),floor.getY(),markings);
+        try{
+            for(int dy=-5;dy<=4+RoadConstructionPlan.CLEARANCE;dy++){
+                var at=floor.offset(0,dy,0);original.put(at,level.getBlockState(at));level.setBlock(at,Blocks.AIR.defaultBlockState(),2);
+            }
+            level.setBlock(floor.below(),Blocks.STONE.defaultBlockState(),2);
+            level.setBlock(floor,Blocks.QUARTZ_BLOCK.defaultBlockState(),2);
+            h.assertTrue(inspect.get().reason()==NativeStreetStrip.Reason.CLEAR
+                    &&inspect.get().surface16()==(floor.getY()+1)*16,
+                    "An explicitly selected original full-block marking retains its actual collision height");
+            h.assertTrue(NativeProviderStreetObservation.inspectColumn(chunk,floor.getX(),floor.getZ(),floor.getY()).reason()
+                    !=NativeStreetStrip.Reason.CLEAR,"The legacy material API remains asphalt-only");
+            level.setBlock(floor,Blocks.STONE_SLAB.defaultBlockState(),2);
+            h.assertTrue(inspect.get().reason()==NativeStreetStrip.Reason.NO_PAVEMENT,
+                    "A nonselected native sidewalk slab cannot become pavement through the wider API");
+            level.setBlock(floor,Blocks.QUARTZ_BLOCK.defaultBlockState(),2);
+            level.setBlock(floor.above(),Blocks.CHEST.defaultBlockState(),2);
+            h.assertTrue(inspect.get().reason()==NativeStreetStrip.Reason.OBSTRUCTED
+                    &&level.getBlockState(floor.above()).is(Blocks.CHEST),"Selected markings still deny and preserve inventory headroom obstructions");
+            level.setBlock(floor.above(),Blocks.AIR.defaultBlockState(),2);
+            level.setBlock(floor.below(),Blocks.AIR.defaultBlockState(),2);
+            h.assertTrue(inspect.get().reason()==NativeStreetStrip.Reason.UNSUPPORTED,"Selected markings still require actual solid support");
+            level.setBlock(floor.below(),Blocks.STONE.defaultBlockState(),2);
+            var topSlab=Blocks.STONE_SLAB.defaultBlockState().setValue(
+                    net.minecraft.world.level.block.state.properties.BlockStateProperties.SLAB_TYPE,
+                    net.minecraft.world.level.block.state.properties.SlabType.TOP);
+            for(var state:List.of(topSlab,Blocks.CHEST.defaultBlockState(),Blocks.WATER.defaultBlockState())){
+                level.setBlock(floor,state,2);
+                h.assertTrue(NativeProviderStreetObservation.inspectColumn(chunk,floor.getX(),floor.getZ(),floor.getY(),
+                        candidate->candidate.is(state.getBlock())).reason()==NativeStreetStrip.Reason.UNSUPPORTED,
+                        "Even a selected material cannot bypass bottom-supported shape, inventory or fluid checks");
+            }
+        }finally{original.forEach((at,state)->level.setBlock(at,state,2));}
+        h.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=100,batch="huntersgates_layered_roads_damage")
     public static void layeredRoadsActualPavementDamageAndInventoryObstaclesStillBlockTraffic(GameTestHelper h)throws Exception{
         var scene=new Scene(h,946176,false);try{
             int x=scene.x+40,z=scene.z+2;var column=scene.plan.surface(x,z).orElseThrow();var point=new Vec3(x+.5,column.surfaceY(),z+.5);
             h.assertTrue(AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3),"Actual newly paved native asphalt has production drive clearance");
             var floor=new BlockPos(x,column.floorY(),z);var top=floor.above();var beforeTop=scene.level.getBlockState(top);var beforeFloor=scene.level.getBlockState(floor);
+            var loaded=scene.level.getChunkSource().getChunkNow(x>>4,z>>4);
+            h.assertTrue(loaded!=null,"Native observation uses an already loaded road chunk");
+            var measured=NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY());
+            h.assertTrue(measured.reason()==NativeStreetStrip.Reason.CLEAR
+                    && measured.surface16()==Math.round(column.surfaceY()*16),"Native street observation uses actual asphalt collision elevation");
+            var corners=List.of(new NativeStreetStrip.Point(x-4,z),new NativeStreetStrip.Point(x,z),new NativeStreetStrip.Point(x+4,z));
+            NativeStreetStrip.Reader reader=(xx,zz)->{
+                var c=scene.plan.surface(xx,zz).orElseThrow();
+                return NativeProviderStreetObservation.inspectColumn(scene.level.getChunkSource().getChunkNow(xx>>4,zz>>4),xx,zz,c.floorY());
+            };
+            var connected=NativeStreetCorridor.inspect(corners,1,reader);
+            h.assertTrue(connected.clear()&&connected.distance()==8&&connected.centerline().size()==9,
+                    "Both connected segments expose a continuous measured native asphalt profile");
             scene.set(top,Blocks.CHEST.defaultBlockState());
+            var interrupted=NativeStreetCorridor.inspect(corners,1,reader);
+            h.assertTrue(!interrupted.clear()&&interrupted.failure().reason()==NativeStreetStrip.Reason.OBSTRUCTED
+                    &&interrupted.centerline().isEmpty()&&interrupted.footprint().isEmpty(),
+                    "A real obstruction invalidates the whole corridor, not just a partial route");
+            h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).reason()==NativeStreetStrip.Reason.OBSTRUCTED,
+                    "Native provider street inspection does not accept an inventory obstruction");
             for(int n=0;n<3;n++)h.assertTrue(!AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3)&&scene.level.getBlockState(top).is(Blocks.CHEST),"Observing an actual inventory obstacle denies traffic without repairing/removing it");
             scene.set(top,beforeTop);scene.set(floor,Blocks.AIR.defaultBlockState());
             h.assertTrue(!AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3)&&scene.level.getBlockState(floor).isAir(),"Missing native asphalt denies traffic and remains missing");
-            scene.set(floor,beforeFloor);h.assertTrue(AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3),"Only restoring the exact native fixture block restores valid drive clearance");h.succeed();
+            h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).reason()==NativeStreetStrip.Reason.NO_PAVEMENT,
+                    "Native provider street inspection does not repair or accept missing pavement");
+            h.assertTrue(NativeStreetCorridor.inspect(corners,1,reader).failure().reason()==NativeStreetStrip.Reason.NO_PAVEMENT,
+                    "A missing original asphalt column also invalidates the connected corridor");
+            scene.set(floor,beforeFloor);
+            h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).equals(measured),
+                    "Only exact physical restoration restores the original observation");
+            h.assertTrue(NativeStreetCorridor.inspect(corners,1,reader).equals(connected),
+                    "The complete measured corridor returns only after exact physical restoration");
+            h.assertTrue(AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3),"Only restoring the exact native fixture block restores valid drive clearance");h.succeed();
         }finally{scene.close();}
     }
 

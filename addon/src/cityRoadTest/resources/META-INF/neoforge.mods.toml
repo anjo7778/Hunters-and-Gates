@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="huntersgates_city_road_test"
+version="${version}"
+displayName="Hunters and Gates Native Street Acceptance"
+description="Disposable dedicated-server road integration proof; excluded from production jars."
+[[dependencies.huntersgates_city_road_test]]
+modId="huntersgates_city_provider"
+type="required"
+versionRange="[0.1.0,)"
+ordering="AFTER"
+side="SERVER"
+[[dependencies.huntersgates_city_road_test]]
+modId="automobility"
+type="required"
+versionRange="[0.5.0.b]"
+ordering="AFTER"
+side="SERVER"

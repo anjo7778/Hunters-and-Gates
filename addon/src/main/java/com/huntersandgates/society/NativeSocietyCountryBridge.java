@@ -2,6 +2,7 @@ package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
+import com.huntersandgates.country.RegionalSimulationMetrics;
 import com.nexshey.huntersociety.data.GuildOperationRecord;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -42,11 +43,27 @@ public final class NativeSocietyCountryBridge {
     }
 
     public static void tick(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        long started = System.nanoTime();
         var nativeData = HunterSocietySavedData.get(server.overworld());
-        if (!NpcGuildBootstrap.isComplete(server) || !nativeData.isWorldAgeInitialized()) return;
-        var saved = CountryServer.data(server); if (!saved.healthy()) return;
+        if (!NpcGuildBootstrap.isComplete(server) || !nativeData.isWorldAgeInitialized()) {
+            CountryServer.recordRegionalTick(server, RegionalSimulationMetrics.TickSample.unavailable(
+                    server.overworld().getGameTime(), RegionalSimulationMetrics.Mode.NATIVE_SOCIETY,
+                    RegionalSimulationMetrics.Status.WAITING_FOR_NATIVE, Math.max(0, System.nanoTime() - started)));
+            return;
+        }
+        var saved = CountryServer.data(server);
+        if (!saved.healthy()) {
+            CountryServer.recordRegionalTick(server, RegionalSimulationMetrics.TickSample.unavailable(
+                    server.overworld().getGameTime(), RegionalSimulationMetrics.Mode.NATIVE_SOCIETY,
+                    RegionalSimulationMetrics.Status.COUNTRY_DATA_UNAVAILABLE, Math.max(0, System.nanoTime() - started)));
+            return;
+        }
         CountryState state = saved.state(); long before = state.changes(); long now = server.overworld().getGameTime();
-        if (cursor >= pending.size() && now >= nextSweep) {
+        boolean sweepStarted = cursor >= pending.size() && now >= nextSweep;
+        long sweepSetupNanos = 0;
+        if (sweepStarted) {
+            long sweepStartedAt = System.nanoTime();
             // Reconcile removed native identities too. Their retained regional records
             // are tombstones, never a second population that keeps migrating on its own.
             var identities = new LinkedHashSet<UUID>();
@@ -58,8 +75,10 @@ public final class NativeSocietyCountryBridge {
             cursor = 0; nextSweep = now + 200;
             for (GuildData guild : GuildSavedData.get(server.overworld()).allGuilds()) registerGuild(server, state, guild.id);
             replayResponses(nativeData, state);
+            sweepSetupNanos = Math.max(0, System.nanoTime() - sweepStartedAt);
         }
-        long deadline = System.nanoTime() + 1_000_000L;
+        long reconciliationStarted = System.nanoTime();
+        long deadline = System.nanoTime() + RegionalSimulationMetrics.SOFT_BUDGET_NANOS;
         int processed = 0;
         while (cursor < pending.size() && processed < PROFILES_PER_TICK && (processed == 0 || System.nanoTime() < deadline)) {
             UUID id = pending.get(cursor++);
@@ -72,8 +91,17 @@ public final class NativeSocietyCountryBridge {
                 }
             }
         }
-        state.advance(nativeData.getSimulationCycle(), PROFILES_PER_TICK, System.nanoTime() + 1_000_000L);
+        long reconciliationNanos = Math.max(0, System.nanoTime() - reconciliationStarted);
+        long advanceStarted = System.nanoTime();
+        int citizensProcessed = state.advance(nativeData.getSimulationCycle(), PROFILES_PER_TICK,
+                System.nanoTime() + RegionalSimulationMetrics.SOFT_BUDGET_NANOS);
+        long advanceNanos = Math.max(0, System.nanoTime() - advanceStarted);
         if (state.changes() != before) saved.setDirty();
+        CountryServer.recordRegionalTick(server, new RegionalSimulationMetrics.TickSample(now,
+                RegionalSimulationMetrics.Mode.NATIVE_SOCIETY, RegionalSimulationMetrics.Status.RUNNING, sweepStarted,
+                processed, pending.size() - cursor, citizensProcessed, state.pendingCount(), state.citizenCount(),
+                nativeData.getSimulationCycle(), state.completedCycle(), state.workCycle(),
+                sweepSetupNanos, reconciliationNanos, advanceNanos, Math.max(0, System.nanoTime() - started)));
     }
     public static void reconcile(MinecraftServer server, CountryState state, SocietyHunterProfile profile, long cycle) {
         // Native country is a legacy identity/population-balance field. Never rewrite it to a fictional name.
@@ -201,7 +229,8 @@ public final class NativeSocietyCountryBridge {
             if (registered.isEmpty()) continue;
             GuildData guild = profile.slrGuildId == null ? null : guilds.getGuild(profile.slrGuildId);
             var row = new CountryServer.RankView(bounded(profile.name, 256), registered.get().registeredRank().name(),
-                    Math.clamp(profile.level, 1, 100), guild == null ? "Independent" : bounded(guild.name, 128));
+                    Math.clamp(profile.level, 1, 100), guild == null ? "Independent" : bounded(guild.name, 128),
+                    bounded(NativeSocietyPresentationBridge.publicProgressionLabel(server, profile.hunterId), 128));
             var rows = result.computeIfAbsent(citizen.nationality(), ignored -> new ArrayList<>());
             rows.add(row); rows.sort(order); if (rows.size() > 10) rows.removeLast();
         }

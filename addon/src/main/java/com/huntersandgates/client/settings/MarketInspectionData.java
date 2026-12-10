@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 /** Read-only data from item previews in one authorized market directory response. */
 record MarketInspectionData(long day,Entry selected,List<Entry> alternatives){
-    private static final Pattern PRICE=Pattern.compile("Reserve (\\d+) gold · funded bid (\\d+)");
+    private static final Pattern PRICE=Pattern.compile("Reserve (\\d+) (?i:gold|credits) · funded bid (\\d+)");
     private static final Pattern CLOSE=Pattern.compile("Closes on society day (\\d+)( · your auction)?");
     record AuctionTerms(long reserve,long fundedBid,long closes,boolean ownAuction){}
     record Entry(String id,String title,String itemId,int count,int damage,int maxDamage,List<String> lines,boolean claimable,ItemMetadata metadata){

@@ -5,6 +5,7 @@ public final class GeneratedFamilyModules {
     private GeneratedFamilyModules() {}
     public static java.util.List<FamilyModule> create() {
         return java.util.List.of(
+                scoped("destruction", new com.huntersandgates.families.destruction.DestructionModule()),
                 scoped("earth", new com.huntersandgates.families.earth.EarthModule()),
                 scoped("gate_of_babylon", new com.huntersandgates.families.gate_of_babylon.TreasuryModule()),
                 scoped("sans", new com.huntersandgates.families.sans.SansModule())

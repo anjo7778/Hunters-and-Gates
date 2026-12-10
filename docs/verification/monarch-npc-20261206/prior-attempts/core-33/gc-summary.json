@@ -1,0 +1,8 @@
+{
+  "collections_with_heap_summary": 627,
+  "out_of_memory_logged": false,
+  "sha256": "52043ff9380703f5483f46b54b48909c5b96a56b8c6bd09ac197f694f949c0af",
+  "max_before_collection_mib": 2048.0,
+  "max_after_collection_mib": 2048.0,
+  "maximum_reported_heap_capacity_mib": 2048.0
+}

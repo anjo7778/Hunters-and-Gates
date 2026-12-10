@@ -262,6 +262,7 @@ public final class CityFreightService {
     }
     private static boolean near(ServerPlayer actor,String id){
         var facility=InfrastructureServer.facility(actor.serverLevel(),id).orElse(null);
-        return facility!=null&&InfrastructureServer.isReady(actor.serverLevel(),id)&&actor.distanceToSqr(Vec3.atCenterOf(facility.entrance()))<=24*24;
+        return facility!=null&&(facility.nativeParking()?com.huntersandgates.city.infrastructure.NativeParkingAccess.atService(actor,facility)
+                :InfrastructureServer.isReady(actor.serverLevel(),id)&&actor.distanceToSqr(Vec3.atCenterOf(facility.entrance()))<=24*24);
     }
 }

@@ -5,7 +5,7 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.civic.CivicState;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -29,11 +29,12 @@ public final class PhoneFinanceService {
         CountryServer.requireThread(player.server);invalidate(player);
         var services=SocietyServices.state(player.server);
         return services==null?PhoneFinance.unavailable("Native banking records unavailable."):snapshot(player,services,true,
-                "Savings reserve existing gold without interest. Transfers use native escrow. Shop checkout requires your bank card and a nearby actual shop.");
+                "Savings reserve the selected public currency without interest. Transfers use existing escrow. Shop checkout requires your bank card and a nearby actual shop.");
     }
     private static PhoneFinance.View snapshot(ServerPlayer player,SocietyServicesState services,boolean authorize,String message){
-        long wallet=PlayerGuildFunds.balance(player);
-        if(wallet<0||wallet>PhoneFinance.MAX_WALLET)return PhoneFinance.unavailable("Native wallet balance is outside the supported settlement range.");
+        if(!WorldCredits.available(player))return PhoneFinance.unavailable(WorldCredits.status(player));
+        long wallet=WorldCredits.balance(player);
+        if(wallet<0||wallet>PhoneFinance.MAX_WALLET)return PhoneFinance.unavailable("Selected public account balance is outside the supported settlement range.");
         var saved=PhoneSavingsAccount.read(player);
         var offers=offers(player,services,wallet,saved);
         UUID token=null;
@@ -52,8 +53,8 @@ public final class PhoneFinanceService {
         if(saved.isPresent()){
             long principal=saved.getAsLong();
             long deposit=PhoneSavings.depositLimit(wallet,principal),withdraw=PhoneSavings.withdrawLimit(wallet,principal);
-            if(deposit>0)result.add(row("savings","",PhoneFinance.Action.DEPOSIT,"Deposit savings","Move available native gold into non-spendable savings.",1,deposit));
-            if(withdraw>0)result.add(row("savings","",PhoneFinance.Action.WITHDRAW,"Withdraw savings","Release reserved principal into the same native gold wallet.",1,withdraw));
+            if(deposit>0)result.add(row("savings","",PhoneFinance.Action.DEPOSIT,"Deposit savings","Move available funds from the selected public account into non-spendable savings.",1,deposit));
+            if(withdraw>0)result.add(row("savings","",PhoneFinance.Action.WITHDRAW,"Withdraw savings","Release reserved principal into the same selected public account.",1,withdraw));
         }
         if(wallet>0){
             player.server.getPlayerList().getPlayers().stream()
@@ -72,7 +73,7 @@ public final class PhoneFinanceService {
             for(var quote:PhoneShopService.offers(player)){
                 var s=quote.stock();
                 var r=row(quote.facility(),s.id(),PhoneFinance.Action.BUY_GOODS,"Buy "+s.label(),
-                        quote.address()+" · "+s.price()+" gold each · stock "+s.available()+" · "+s.item(),
+                        quote.address()+" · "+s.price()+" "+WorldCredits.unitLabel(player)+" each · stock "+s.available()+" · "+s.item(),
                         s.price(),quote.maximum());
                 result.add(new Offer(r.target(),r.item(),r.row(),quote));
             }
@@ -87,11 +88,11 @@ public final class PhoneFinanceService {
         if(!countries.healthy())return null;
         var c=countries.state().citizen(target.getUUID());
         if(c==null||!c.player()||!c.active())return null;
-        String detail="Online registered player · same native gold currency · funded recipient escrow.";
+        String detail="Online registered player · same saved public currency · funded recipient escrow.";
         // A public civic registration may already disclose a country, but private residence is not exported.
         if(r!=null&&!r.concealed()&&r.status()!=com.huntersandgates.society.civic.CivicState.LicenseStatus.UNREGISTERED
                 &&r.country()<countries.state().countries().size())
-            detail="Public registration: "+countries.state().country(r.country()).name()+" · same gold currency; funded recipient escrow.";
+            detail="Public registration: "+countries.state().country(r.country()).name()+" · same saved public currency; funded recipient escrow.";
         return row(target.getUUID().toString(),"",PhoneFinance.Action.TRANSFER,"Send to "+target.getGameProfile().getName(),detail,1,
                 Math.min(wallet,PhoneFinance.MAX_TRANSFER));
     }
@@ -115,7 +116,9 @@ public final class PhoneFinanceService {
             return denied(request,"Hold your own phone and reopen the expired banking quote.");
         var services=SocietyServices.state(player.server);
         if(services==null)return denied(request,"Native payment records unavailable.");
-        long wallet=PlayerGuildFunds.balance(player);var saved=PhoneSavingsAccount.read(player);
+        if(!WorldCredits.available(player))return new PhoneNetwork.FinanceReply(request.token(),
+                PhoneFinance.unavailable(WorldCredits.status(player)),PhoneCredits.snapshot(player));
+        long wallet=WorldCredits.balance(player);var saved=PhoneSavingsAccount.read(player);
         var expected=lease.offers().get(request.index());
         String message;
         if(wallet!=lease.wallet()||!saved.equals(lease.savings())||expected.row().action()!=request.action()
@@ -124,8 +127,8 @@ public final class PhoneFinanceService {
         else{
             long amount=expected.row().cost(request.quantity());
             message=switch(request.action()){
-                case DEPOSIT->PhoneSavingsAccount.move(player,true,amount)?"Deposited "+amount+" native gold.":"Savings deposit refused.";
-                case WITHDRAW->PhoneSavingsAccount.move(player,false,amount)?"Withdrew "+amount+" native gold.":"Savings withdrawal refused.";
+                case DEPOSIT->PhoneSavingsAccount.move(player,true,amount)?"Deposited "+amount+" "+WorldCredits.unitLabel(player)+".":"Savings deposit refused.";
+                case WITHDRAW->PhoneSavingsAccount.move(player,false,amount)?"Withdrew "+amount+" "+WorldCredits.unitLabel(player)+".":"Savings withdrawal refused.";
                 case TRANSFER->{
                     UUID target=UUID.fromString(expected.target());
                     var online=player.server.getPlayerList().getPlayer(target);

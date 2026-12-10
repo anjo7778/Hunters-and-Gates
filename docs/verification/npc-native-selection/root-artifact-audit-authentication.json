@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "run": 47341477822,
+  "source": "8e4f2b0eea607adbbf2909fa839a9f5e9b5ec4f3",
+  "root_retrieved_original_job_logs": true,
+  "providers": {
+    "ubuntu": {
+      "job": 145070163912,
+      "log": {
+        "sha256": "631800f007340498e5138a30e84358f1e4798dfd584fb96f82b21364149744b7",
+        "bytes": 94778
+      },
+      "summary": {
+        "sha256": "689b983b7f9a11ad5bf4655ae7047f0c7859d023003cef0d745140ef6c9513c5",
+        "bytes": 19432
+      },
+      "authenticated": true,
+      "original_native": "failure",
+      "receipt_replay": "rejected"
+    },
+    "windows": {
+      "job": 145070163314,
+      "log": {
+        "sha256": "550e99d5ad4bc65da0b62dff5aeb9f91943ec0ba010850f455e5fc3d2c76d65a",
+        "bytes": 93742
+      },
+      "summary": {
+        "sha256": "76a07643571d35dc46aa7b98bd3e7fdddfc84c9cd22fdcd9ae19aa36b6911941",
+        "bytes": 18391
+      },
+      "authenticated": true,
+      "original_native": "failure",
+      "receipt_replay": "rejected"
+    }
+  },
+  "native_execution_performed": false,
+  "full_strict_cli_replayed": false,
+  "compiled_class_bytes_rehashed": false
+}

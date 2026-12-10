@@ -5,6 +5,7 @@ import com.huntersandgates.policy.network.PowerPolicyWire;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicy;
 import com.huntersandgates.policy.PowerPolicy.*;
+import com.huntersandgates.monarch.MonarchRules;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.DecoderException;
 import java.util.LinkedHashMap;
@@ -20,6 +21,41 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class PowerPolicyWireGameTests {
     private PowerPolicyWireGameTests() {}
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void monarchModesAndMaximumChanceRoundTripWithNoLostLegacyRules(GameTestHelper helper) {
+        var legacy = PowerPolicy.defaults();
+        for (var mode : MonarchRules.Mode.values()) {
+            var expected = legacy.withMonarchs(new MonarchRules(mode, true, 1_000_000));
+            var buffer = new FriendlyByteBuf(Unpooled.buffer());
+            try {
+                PowerPolicyWire.write(buffer, expected);
+                var restored = PowerPolicyWire.read(buffer);
+                helper.assertTrue(restored.equals(expected), "Monarch rules survive native transport for " + mode);
+                helper.assertTrue(restored.families().equals(legacy.families()), "Monarch selection never rewrites family rules");
+                helper.assertTrue(buffer.readableBytes() == 0, "Every Monarch field is consumed");
+            } finally { buffer.release(); }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void corruptMonarchWireRulesAreRejected(GameTestHelper helper) {
+        for (int invalidField = 0; invalidField < 3; invalidField++) {
+            var buffer = new FriendlyByteBuf(Unpooled.buffer());
+            try {
+                // Zero chance uses one byte, so the final mode/flag/chance are three bytes.
+                PowerPolicyWire.write(buffer, PowerPolicy.defaults().withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 0)));
+                buffer.setByte(buffer.writerIndex() - 3 + invalidField, invalidField == 1 ? 2 : 127);
+                if (invalidField == 2) {
+                    buffer.writerIndex(buffer.writerIndex() - 1);
+                    buffer.writeVarInt(-1);
+                }
+                expectDecoderFailure(helper, buffer, "Malformed Monarch mode, flag or chance is rejected");
+            } finally { buffer.release(); }
+        }
+        helper.succeed();
+    }
 
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void completePolicyRoundTripsWithoutSendingCatalogDefinitions(GameTestHelper helper) {

@@ -164,10 +164,10 @@ public final class GuildOrganizationService {
         if(org==null&&commerce.organizations.organizations.size()>=MAX_GUILDS)return failure("The regional organization registry is full.");
         if(!permitsDiscretionarySpending(server,data,guild,BRANCH_SETUP))
             return failure("The guild is preserving native payroll during financial recovery.");
-        if(!GuildTreasuryManager.spend(guild,BRANCH_SETUP,data,GuildTreasuryManager.FlowKind.OPERATIONS))return failure("The guild treasury needs "+BRANCH_SETUP+" gold; operating each funded day costs another "+BRANCH_DAILY+".");
+        if(!GuildTreasuryManager.spend(guild,BRANCH_SETUP,data,GuildTreasuryManager.FlowKind.OPERATIONS))return failure("The guild treasury needs "+BRANCH_SETUP+money(server, " Credits; operating each funded day costs another ")+BRANCH_DAILY+".");
         if(org==null){org=new Organization(guild.id);org.observedOwner=guild.ownerUUID;commerce.organizations.organizations.put(guild.id,org);}
         org.branches.put(country,new Branch(country,cycle));commerce.changed();data.setDirty();
-        return success("Regional recruitment office opened for 500 guild gold. Funded days cost 25; native signing bonuses and salaries are additional.",guild.id);
+        return success(money(server, "Regional recruitment office opened for 500 guild Credits. Funded days cost 25; native signing bonuses and salaries are additional."),guild.id);
     }
     public static CommerceService.Result closeBranch(ServerPlayer player,HunterSocietySavedData data,CommerceState commerce,UUID guildId,int country){
         thread(player.server);GuildData guild=GuildSavedData.get(player.server.overworld()).getGuild(guildId);
@@ -501,4 +501,10 @@ public final class GuildOrganizationService {
     private static CommerceService.Result failure(String message){return new CommerceService.Result(false,message,null);}
     private static CommerceService.Result success(String message,UUID id){return new CommerceService.Result(true,message,id);}
     private static void thread(MinecraftServer server){if(server==null||!server.isSameThread())throw new IllegalStateException("Guild organizations require the owning server thread");}
+    /** Format only payment-owned literal fragments before any name or identity is concatenated. */
+    private static String money(net.minecraft.server.MinecraftServer server, String template) {
+        return com.huntersandgates.society.WorldCurrencyLabels.forCurrency(template,
+                com.huntersandgates.currency.WorldCredits.displaysCredits(server));
+    }
+
 }

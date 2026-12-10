@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.worldgen.CityGenerationDomainsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:57.439Z" hostname="652b197e67a4" time="0.27">
+  <properties/>
+  <testcase name="importedOversizedCitiesFailBeforeAllocatingTheirGenerationFootprint()" classname="com.huntersandgates.worldgen.CityGenerationDomainsTest" time="0.001"/>
+  <testcase name="everyWriterAndEveryReadDependencyHasItsCompleteIsolationEnvelope()" classname="com.huntersandgates.worldgen.CityGenerationDomainsTest" time="0.005"/>
+  <testcase name="worldIdentityAndSavedAdmissionBindThePolicyWhileNamesAndInputOrderingDoNot()" classname="com.huntersandgates.worldgen.CityGenerationDomainsTest" time="0.027"/>
+  <testcase name="interactingCitiesMergeTransitivelyBeforeAnyGenerationCanWaitOnAnotherDomain()" classname="com.huntersandgates.worldgen.CityGenerationDomainsTest" time="0.004"/>
+  <testcase name="coordinatesRetainSignedPackingAndStrictCanonicalOrder()" classname="com.huntersandgates.worldgen.CityGenerationDomainsTest" time="0.0"/>
+  <testcase name="denseSupportedCountrySettingsRemainWithinTheProductionDependencyBudget()" classname="com.huntersandgates.worldgen.CityGenerationDomainsTest" time="0.232"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

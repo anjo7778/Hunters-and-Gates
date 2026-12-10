@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "recovery_status": "Summary reconstructed from the complete investigator response and retained command outputs; original local report bytes unavailable.",
+  "original_local_report": {
+    "name": "contract-boundary-review.json",
+    "bytes": 7213,
+    "recorded_sha256": "3d0b18c89d55845e21826526e3d189ef56e89f4d9ae67cc1d2e6a05f1ca27c19",
+    "not_this_reconstruction_hash": true
+  },
+  "source": {
+    "head": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+    "tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+    "run_id": 47325138205,
+    "run_attempt": 1
+  },
+  "scope": "Read-only contract review. No source/ref/world changes and no native execution.",
+  "native_jars": [
+    {
+      "name": "SLR1.3.3.jar",
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+    },
+    {
+      "name": "slrdungeons-0.34.1-beta.jar",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    }
+  ],
+  "tracking_boundary": {
+    "observed_first_target": {
+      "os": "windows",
+      "artifact_id": 15836394478,
+      "uuid": "69141b17-8111-4952-99f9-5d2f59047ad9",
+      "type": "entity.slrdungeons.unnamed_thing",
+      "tier": "NORMAL",
+      "native_instance": "24cba0f3-5122-4680-89a9-911f8d071de8",
+      "native_encounter": "r8:lair_adds:lair_adds_wave",
+      "native_marker": "lair_0_0",
+      "runtime_spawn": true,
+      "ability_add": false,
+      "encounter_present": true,
+      "current_tracked_membership": false,
+      "alive_exact_loaded_current_finder_target": true
+    },
+    "completion_log": {
+      "time": "2026-12-04 11:29:45.032",
+      "message": "Completed dungeon instance [UUID] (slrdungeons:the_absolute_being)",
+      "uuid_redacted_by_original_scrubber": true
+    },
+    "primary_facts": [
+      "DungeonEncounterRuntime.completeInstance first sets the instance completed, iterates every encounter, discards each currently loaded tracked entity, unconditionally clears the encounter tracked set, and marks it completed (bytecode275–411).",
+      "DungeonMobEntity.remove(DISCARDED) returns without removing a live server mob with slr_dungeon_encounter when SlrGameRules.KEEP_FLOOR is enabled (bytecode0–55).",
+      "SlrGameRules registers slrKeepFloorAfterBoss=true by default (bytecode1105–1118); KEEP_FLOOR is not in AUTOMATIC. No rule write was found in current addon production/gameTest source.",
+      "DungeonMobLevelAdapter.writeRuntimeMetadata writes runtime-spawn, instance, encounter and marker directly from original SpawnSpec; neither completion nor the removal refusal erases these fields.",
+      "DungeonInstanceSavedData.getInstance and Instance.encounter return actual map objects. No copy-on-read or routine stale-object replacement is needed to explain the cleared tracking."
+    ],
+    "conclusion": "Current trackedMobs membership is mutable encounter bookkeeping, not permanent original spawn identity after native completion. Original tagged floor mobs can validly remain alive and exactly loaded after that set is cleared.",
+    "limits": [
+      "The actual failed-run KEEP_FLOOR Boolean was not captured. Its pinned default and removal contract are verified; the observed surviving tagged mob is consistent with them.",
+      "The last first_draft target a0bd7f2d-20d2-4446-bd8a-f5893ac666cc has ability_add=true but no native instance/encounter/marker. Room position or type does not establish its origin.",
+      "Genuine once-only original Summon/Rally caster-to-child addFreshEntity observations could establish causal provenance for untagged children; no such witness exists in02934. No tags or live tracking may be manufactured."
+    ]
+  },
+  "altar_boundary": {
+    "original_snapshot": {
+      "elapsed_ticks": 2490,
+      "combat_elapsed_ticks": 2317,
+      "altar_position_and_eye": [
+        4115.5,
+        97,
+        4283.5
+      ],
+      "altar_bounds": [
+        4114.850000023842,
+        97,
+        4282.850000023842,
+        4116.149999976158,
+        99.20000004768372,
+        4284.149999976158
+      ],
+      "boss_bounds": [
+        4113.9263105246755,
+        97.375,
+        4281.984941005707,
+        4117.941369518969,
+        103.86086463928223,
+        4286
+      ],
+      "player_position": [
+        4113.529801056303,
+        98.125,
+        4280.72835553305
+      ],
+      "player_eye": [
+        4113.529801056303,
+        99.74500000476837,
+        4280.72835553305
+      ],
+      "original_altar": true,
+      "altar_loaded": true,
+      "altar_removed": false,
+      "boss_alive": true,
+      "boss_no_ai": false,
+      "altar_open": false,
+      "native_window_ticks_left": 0
+    },
+    "primary_facts": [
+      "EntityType.INTERACTION starts0x0. Entity caches its initial eye height; Interaction width/height updates its AABB without refreshDimensions. The observed eye at feet despite a2.2-high body matches this implementation.",
+      "Player.canInteractWithEntity(Entity,0) rejects removed entities and tests actual eye-to-AABB distance against entityInteractionRange.",
+      "Native client selection clips entity AABBs and compares the entity hit point with the original block hit. Server packet interaction uses actual AABB reach with its normal extra1. DivineAltars.countsFrom separately accepts a same-level nonspectator ServerPlayer within6m position distance.",
+      "Fixture altarApproach prefilter instead tests eye-to-altar-eye<=3m and block MISS to that foot point. Its final LivingEntity.hasLineOfSight repeats the same eye-to-eye block clip.",
+      "All27 reconstructed candidates satisfy native AABB reach;9upper candidates fail the stricter feet-distance test. The27-point grid omits other native-reachable positions, but none of those alternatives was collision/visibility tested in the original run.",
+      "All27 candidate eyes lie inside the recorded boss AABB. That is a separate native entity-selection concern; it cannot directly produce the12 block clip failures because ClipContext.Block.COLLIDER does not clip entity AABBs."
+    ],
+    "historical_cause": "Unresolved. Original block-hit positions, faces and inside flags were not retained. No alternate clear selectable body ray has been demonstrated.",
+    "next_observation_if_authorized": "Capture candidate eye/endpoint and original returned BlockHitResult type, block position, hit position, face and inside flag in the bounded first-failure snapshot. Reuse the existing return; no repeated rays or attacks.",
+    "future_correction_limits": "Preserve actual body reach/visibility, original altar identity, existing room/movement/clock limits and native entity selection. Do not rely solely on the permissive6m handler or change native protection."
+  },
+  "no_acceptance_claim": true
+}

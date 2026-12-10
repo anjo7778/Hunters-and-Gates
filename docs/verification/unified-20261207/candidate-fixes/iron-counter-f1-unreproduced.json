@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "status": "hosted_failure_not_reproduced_no_gameplay_fix",
+  "scope": "Current f1 core Iron failure and one unchanged selected-case diagnostic; no full acceptance claim",
+  "hosted": {
+    "pull_request": 275,
+    "run": 47917725329,
+    "attempt": 1,
+    "job": 146972126816,
+    "head": "f1da3c97f5654db0fe3d074263a22a08d420732b",
+    "checkout": "a02ad9f2d08c226729fe9a104ad409bc385e3271",
+    "tree": "e2063fb7f05b69accbfc84d0006022ccfe236a56",
+    "equivalent_local": "3981fe83919483638efc0406c1594667eaa3f97e",
+    "artifact": {
+      "id": 16107850319,
+      "bytes": 2648737,
+      "sha256": "dc63bba1789404f4e927267a04c3bfe7a71300660699736f07f3826548183e64"
+    },
+    "xml_sha256": "a3d98d5cc5f565de571a6111a2e8cec3f60b95a0cc8f86c4627c11570d511c84",
+    "native_cases": 1161,
+    "passed_cases": 1160,
+    "failed_cases": 1,
+    "case": "realnativemeleespendsoneaggressorsimpactonaboundedbreach",
+    "failure": "(-12081673, -60, 5895063) The original paid counter scene completes within its own finite source lifetime [tick=44757, fatigue=41, nativeHits=7, breachHits=0]",
+    "iron_failure_json_retained": false
+  },
+  "diagnostic_gap": {
+    "bounded_json_writer_exists": true,
+    "writer_limit_bytes": 524288,
+    "writer_limit_events": 256,
+    "whole_latest_log_bytes": 22589183,
+    "whole_latest_log_sha256": "60bc172cb654630be133d297baa17a39c63bcbaed52db681a1ab66fe9f24de19",
+    "unchanged_whole_log_limit_bytes": 16777216,
+    "native_allowlisted_transcript_lines_reported_by_root": 205,
+    "iron_console_prefix_allowlisted": false,
+    "core_copy_includes_original_failure_json": false,
+    "exact_bank_transition_available": false
+  },
+  "focused_diagnostic": {
+    "execution_record": "iron-counter-unmodified-f1-reproduction-execution.json",
+    "execution_record_sha256": "90ee5ba04928289a0e5ed56dfaaf22331ebf0dca19b9f3f35cb54e49d2ad7f5e",
+    "source": "2cf7b6c777b0e81e4f6e55aea6bd52ecc4cfe02e",
+    "tree": "f2e3370f5492a6a4428e00f50a17be6ed9cbc8d6",
+    "profile": "core",
+    "started_at": "2026-12-07T21:41:56.774006+00:00",
+    "finished_at": "2026-12-07T21:43:10.913303+00:00",
+    "source_clean_before_and_after": true,
+    "native_cases": 1,
+    "failures": 0,
+    "log_sha256": "515b5254b5aebda5fee7b5c3736b8451a48442fc2ea67daea86e3aa2f3893835",
+    "native_xml_sha256": "beef927c43dc719f0ccf5fda4e4e6ffdad07e457d4c68ed8cec2d44e111800ab",
+    "native_heap_mib": 1024,
+    "gradle_heap_mib": 384,
+    "outer_process_bound_seconds": 600,
+    "unchanged_game_test_timeout_ticks": 175,
+    "unchanged_internal_scene_limit_ticks": 155,
+    "result": "The original case passed; the hosted failure was not reproduced."
+  },
+  "identical_relevant_source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyIronDevelopmentGameTests.java",
+      "sha256": "5275b86236e27bf9adc6d52a77f5b53b9b31703c852a6eb3632c37c5e499dd8b",
+      "identical_hosted_to_focused": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/ManagedFamilyFixture.java",
+      "sha256": "9a18f8448c5c280e76b913ed100ac6c7451553d4bf2c2f51008dd040d46aaa14",
+      "identical_hosted_to_focused": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/monarch/IronDefense.java",
+      "sha256": "2784942870e1e301d0a7b2559080791c3e9c781c2522f71b61d3d4e98d491ec7",
+      "identical_hosted_to_focused": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/monarch/IronDefenseRules.java",
+      "sha256": "ce7fa0ecb74ab0713eb61892905bee6e136b2ce5fae83ee56f53bd05b4961e0e",
+      "identical_hosted_to_focused": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java",
+      "sha256": "6755ace86c151c1d499e77f9c581aa9fbb87b1ecc5fc89663d33315fdab73a39",
+      "identical_hosted_to_focused": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativeSocietyPowerBridge.java",
+      "sha256": "a606f901aeab207469b43f9d59f69691a06a111a151858ee4140c28cd776c146",
+      "identical_hosted_to_focused": true
+    }
+  ],
+  "contract": {
+    "paid_source_duration_ticks": 180,
+    "impact_bank_ticks": 60,
+    "counter_range_blocks": 5,
+    "breach_range_blocks": 3,
+    "secondary_targets": 2,
+    "reserve_capacity": 36,
+    "self_hit_attempts_max": 4,
+    "self_hit_times": "elapsed >=8+25*attempt; original four attempts",
+    "post_funding_wait_ticks": 22,
+    "funding_fatigue": "Original paid debit remains mandatory; final fatigue41 is not itself a lifecycle-invalid condition.",
+    "validity": "Bank can be consumed by any qualifying real melee, pruned on escape/hostility/loaded-LOS loss, or expired. Which occurred in this hosted failure is not established."
+  },
+  "next_evidence_change": {
+    "scope": "Retain the existing exact one-case bounded full-profile JSON within the current Powers artifact output; no log-cap, execution, assertion, payment or gameplay change.",
+    "scratch_patch": "iron-counter-retention-proposal.patch",
+    "sha256": "d5b6cf4678a32c826e431e4e8c7c90002d765deeda63a239ca3eeb8fd6e0dee9",
+    "applied_by_this_agent": false
+  },
+  "acceptance": {
+    "hosted_attempt_passed": false,
+    "focused_run_repairs_failure": false,
+    "complete_fresh_hosted_attempt_still_required": true
+  }
+}

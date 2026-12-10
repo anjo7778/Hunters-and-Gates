@@ -18,6 +18,34 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs/modern-city-overhaul/vendor/cityworld'
 
 
+def run_gradle(command: list[str], log_path: Path) -> None:
+    """Retry observed dependency throttling within the original 900-second budget."""
+    deadline = time.monotonic() + 900
+    with log_path.open('ab', buffering=0) as log:
+        for attempt in range(1, 4):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(command, 900)
+            log.write(f'CityWorld Gradle attempt {attempt}/3\n'.encode())
+            start = log.tell()
+            try:
+                subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                               check=True, timeout=remaining)
+                return
+            except subprocess.CalledProcessError:
+                # Read only this attempt, retaining every original diagnostic.
+                with log_path.open('rb') as recorded:
+                    recorded.seek(max(start, log_path.stat().st_size - 65536))
+                    tail = recorded.read().lower()
+                delay = 2 ** attempt
+                if (attempt == 3 or b'received status code 429' not in tail
+                        or b'error:' in tail or b'compilation failed' in tail
+                        or deadline - time.monotonic() <= delay):
+                    raise
+                log.write(f'Pinned dependency resolution was throttled; retry in {delay}s.\n'.encode())
+                time.sleep(delay)
+
+
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 

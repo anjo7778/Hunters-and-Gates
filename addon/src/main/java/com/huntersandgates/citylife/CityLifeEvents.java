@@ -1,6 +1,8 @@
 package com.huntersandgates.citylife;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.destruction.DestructionCityBridge;
+import com.huntersandgates.destruction.DestructionService;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -99,7 +101,8 @@ public final class CityLifeEvents {
             var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);var property=facility==null?null:state.property(facility.id());
             return property!=null&&(property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC||property.renter()!=null);
         });
-        CityReconstruction.observe(level,event.getAffectedBlocks());
+        CityReconstruction.observe(level,DestructionCityBridge.legacyObservationCandidates(
+                level,event.getAffectedBlocks(),pos->DestructionService.excludesLegacyRepair(level,pos)));
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void interact(PlayerInteractEvent.RightClickBlock event){

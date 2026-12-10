@@ -29,3 +29,9 @@ wukong-port-compile/build/
 
 # Local generator research, worlds and receipts stay outside commits.
 /work/
+addon/.food-test-libs/
+addon/.currency-test-libs/
+!addon/src/main/java/com/huntersandgates/food/world/
+!addon/src/main/java/com/huntersandgates/food/world/**
+/addon/build
+/addon/.runtime-libs

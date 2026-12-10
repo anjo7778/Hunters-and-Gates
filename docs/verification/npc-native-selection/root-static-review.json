@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "fixture": {
+    "schema": 1,
+    "reviewer": "root",
+    "kind": "independent_static_source_review",
+    "base_blob": "210e9d35b57aefc1ce97d4707bd5dcae3d073b0e",
+    "candidate_blob": "547910b545d964a7410767ad477232b1507254bc",
+    "added_lines": 304,
+    "removed_lines": 77,
+    "approved_for_focused_hosted_verification": true,
+    "findings": [
+      "Scope opens before native generation, binds the established instance, and closes before existing cleanup mutations.",
+      "Each candidate receives one provenance lookup; persistent native tags or actual successful native insertion chain must resolve to the original instance, encounter and unique marker in the original lair.",
+      "Current live tracking remains diagnostic; no native tags or membership records are rewritten.",
+      "The original live altars are scanned together. Only a completely unsuccessful scan increments the existing unavailable-observation count.",
+      "Actual body reach is capped at three metres. At most 392 prospective native block/entity ray pairs are followed by one decisive original player.pick and native entity selection after bounded player movement.",
+      "The original Player.attack executes only after exact original altar identity, native reach and block/entity selectability are rechecked.",
+      "Ordinary aiming and bounded stand-off navigation are explicit input-policy changes; the boss and altar are never relocated or granted health/AI privileges.",
+      "Both actor swept volumes are checked for stand-off movement. The original four-metre player cap remains; the finder’s actual separate displacement is reported without claiming that player cap applies to it.",
+      "Original acquisition/custody objectives, challenge attack methods, combat resource/stat setup and gameplay/wall deadlines are retained."
+    ],
+    "limits": [
+      "Required diagnostic evidence schema and negative tests are still under review.",
+      "No post-outage local Java compilation. New native APIs and Mixin application must compile and execute in hosted tests.",
+      "A static review or focused pass does not certify the future combined source."
+    ]
+  },
+  "final_schema": {
+    "approved_for_focused_hosted_execution": true,
+    "verifier": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+    "tests": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+    "methods": 20,
+    "reviewed": "All original-to-final test deltas and final coincident-ray validator change; original acquisition/custody verifier suffix preserved from previously reviewed candidate.",
+    "regressions": [
+      "All altar bucket sums close per original altar and across complete scan",
+      "Both original native aim returns retained; no selected or off-ray observation accepted",
+      "Coincident failed native pick preserves exact MISS and point, rejects fabricated displacement or success",
+      "Unready altar performs no invented ray work",
+      "Same original three-metre cap and disclosed finder movement"
+    ],
+    "executed_locally": false
+  },
+  "full_tree": {
+    "base_commit": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+    "base_tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+    "tree": "1947a876895d4555cd89f3130e8e175533cd9a1f",
+    "files": 5772,
+    "exact_changes": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcNativeSpawnProvenanceObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d975027cf9dc83bb16e678b0020fdd1cdecca75"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NpcNativeAbilitySpawnObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4b962ccf20ade0682370a07cb07bf7858788f66"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1c2188f51e95117ed257ac2cc2187efeb3a1a29d"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "547910b545d964a7410767ad477232b1507254bc"
+      },
+      {
+        "path": "tools/verify_npc_aegis_acquisition.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d0b8dc59646d8518608c9086b0b8d710f48b3517"
+      },
+      {
+        "path": "tests/test_npc_aegis_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "df3ce75128dcfce558dedc24c951c5eb40b04618"
+      },
+      {
+        "path": ".github/workflows/food-credits-native-diagnostic.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62419e02a316fd550bc45e60739531ab732e244f"
+      }
+    ],
+    "extra_or_missing": 0,
+    "verified": true
+  },
+  "focused_source": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+  "focused_run": 47339196601,
+  "scope": "Static reviews were completed before publication. Runtime outcomes are recorded separately in the source/run index."
+}

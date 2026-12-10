@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "source_commit": "7fd9ed6995c376dcc6cc98d55f9d09ceb6f154c4",
+  "source_blob": "06b03f1bec19d6f84777187cb88265aea1590ddf",
+  "keys": [
+    "block.huntersgates.coffee_crop",
+    "item.huntersgates.coffee",
+    "item.huntersgates.coffee_beans",
+    "item.huntersgates.dungeon_ration",
+    "item.huntersgates.dungeon_ration.benefit",
+    "item.huntersgates.edible_monster_cut",
+    "item.huntersgates.food.refresh",
+    "item.huntersgates.fries",
+    "item.huntersgates.high_protein_meal",
+    "item.huntersgates.high_protein_meal.benefit",
+    "item.huntersgates.hunter_breakfast",
+    "item.huntersgates.hunter_breakfast.benefit",
+    "item.huntersgates.mana_infused_meal",
+    "item.huntersgates.mana_infused_meal.benefit",
+    "item.huntersgates.monster_steak",
+    "item.huntersgates.monster_steak.benefit",
+    "item.huntersgates.pre_raid_feast",
+    "item.huntersgates.pre_raid_feast.benefit"
+  ]
+}

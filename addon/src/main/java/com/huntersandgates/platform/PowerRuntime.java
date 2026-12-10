@@ -5,9 +5,20 @@ import com.huntersandgates.families.sans.SansAdvancedTechniqueRules;
 import com.huntersandgates.power.NativeCastCommits;
 import net.solocraft.api.HunterMana;
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.monster.intelligence.OwnedSummonIntelligence;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.society.SocietyPowerAccess;
+import com.huntersandgates.monarch.MonarchCombatRules;
+import com.huntersandgates.monarch.MonarchTechniques;
+import com.huntersandgates.monarch.MonarchFields;
+import com.huntersandgates.monarch.MonarchLineages;
+import com.huntersandgates.monarch.MonarchMaterials;
+import com.huntersandgates.monarch.MonarchResearch;
+import com.huntersandgates.monarch.MonarchRetainers;
+import com.huntersandgates.monarch.MonarchFrostState;
+import com.huntersandgates.monarch.IronDefense;
+import com.huntersandgates.progression.PowerMasteryEvents;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,16 +58,30 @@ public final class PowerRuntime {
     // Retain bounded pending settlement even after the source leaves the level.
     private static final Map<LivingEntity,List<OwnedStatus>> STATUSES=new IdentityHashMap<>();
     private static final ThreadLocal<Boolean> REFLECTING=ThreadLocal.withInitial(()->false);
+    private static int protectiveSources;
     private static final String SUMMON_SESSION=UUID.randomUUID().toString();
     private static final class Active {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;
         final List<LivingEntity> summons;final PowerEffectEntity effect;final PowerEngine.StepLease lease;
+        final OwnedSummonIntelligence summonIntelligence;
         final List<DebuffLease> debuffs;
+        final MonarchFields monarchField;
+        final MonarchFrostState frostState;
+        final IronDefense ironDefense;
         String damageType="";int repeatedHits;
-        Active(String id,PowerCatalog.Step spec,long until,ServerLevel level,List<LivingEntity> summons,
+        final Map<UUID,Integer> frostExposure=new HashMap<>();
+        double ironReserve;
+        boolean nativePaid;
+        boolean protectiveIndexed;
+        Active(LivingEntity actor,String id,PowerCatalog.Step spec,long until,ServerLevel level,List<LivingEntity> summons,
                PowerEffectEntity effect,PowerEngine.StepLease lease,List<DebuffLease> debuffs){
             this.id=id;this.spec=spec;this.until=until;this.level=level;this.summons=summons;this.effect=effect;
             this.lease=lease;this.debuffs=new ArrayList<>(debuffs);
+            monarchField=MonarchFields.create(actor,lease);
+            frostState=MonarchFrostState.create(actor,lease);
+            ironDefense=IronDefense.create(actor,lease);
+            ironReserve=MonarchTechniques.IRON_REBUKE.equals(lease.abilityId())?spec.number("capacity",0):-1;
+            this.summonIntelligence=new OwnedSummonIntelligence(actor,summons);
         }
     }
     private static final class DebuffLease {
@@ -83,16 +108,49 @@ public final class PowerRuntime {
     }
     public static int activeCount(){return ACTIVE.values().stream().mapToInt(List::size).sum();}
     public static int activeCount(LivingEntity actor){return ACTIVE.getOrDefault(actor,List.of()).size();}
+    /** Read-only proof that this exact live Monarch source completed its original native payment. */
+    public static boolean ownsPaidMonarchLease(LivingEntity actor,PowerEngine.StepLease lease){
+        if(actor==null||lease==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease
+                &&state.nativePaid&&valid(actor,state,level.getGameTime()));
+    }
+    /** Attribution for a completed outcome, including the hit which just exhausted a paid reserve.
+     * This does not authorize another effect: live effects must use ownsPaidMonarchLease. */
+    public static boolean hasPaidMonarchOutcomeSource(LivingEntity actor,String abilityId){
+        if(actor==null||abilityId==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||!actor.isAlive()||actor.isRemoved())return false;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.nativePaid
+                &&abilityId.equals(state.lease.abilityId())&&state.level==level
+                &&level.getGameTime()<state.until&&state.lease.valid(actor));
+    }
+    /** A second helper around an observed lease cannot duplicate its paid constructs. */
+    public static boolean ownsFrostState(LivingEntity actor,PowerEngine.StepLease lease,MonarchFrostState source){
+        return source!=null&&ownsPaidMonarchLease(actor,lease)
+                &&ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease&&state.frostState==source);
+    }
+    /** Counter receipts belong to the original Rebuke state, never to a reconstructed helper. */
+    public static boolean ownsIronDefense(LivingEntity actor,PowerEngine.StepLease lease,IronDefense source){
+        return source!=null&&ownsPaidMonarchLease(actor,lease)
+                &&ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease&&state.ironDefense==source);
+    }
     /** Read-only view of real live owned summon leases; untrusted tags alone never establish ownership. */
     public static List<LivingEntity> liveOwnedSummons(LivingEntity actor){
         if(actor==null||!actor.isAlive()||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return List.of();
         return ACTIVE.getOrDefault(actor,List.of()).stream().filter(state->valid(actor,state,level.getGameTime()))
-            .flatMap(state->state.summons.stream())
+            .flatMap(state->java.util.stream.Stream.concat(state.summons.stream(),
+                    state.frostState==null?java.util.stream.Stream.empty():state.frostState.bodies().stream()))
             .filter(s->s.isAlive()&&!s.isRemoved()&&s.level()==level&&level.getEntity(s.getUUID())==s
                 &&s.getPersistentData().getBoolean("huntersgates_temporary_summon")
                 &&SUMMON_SESSION.equals(s.getPersistentData().getString("huntersgates_summon_session"))
                 &&actor.getUUID().toString().equals(s.getPersistentData().getString("huntersgates_summoner")))
             .distinct().toList();
+    }
+    /** Read-only diagnostics remain attached to the currently valid paid summon lease. */
+    public static Optional<OwnedSummonIntelligence.Snapshot> summonIntelligence(LivingEntity actor,UUID petId){
+        for(var state:ACTIVE.getOrDefault(actor,List.of()))if(valid(actor,state,actor.level().getGameTime())){
+            var snapshot=state.summonIntelligence.snapshot(petId);if(snapshot.isPresent())return snapshot;
+        }
+        return Optional.empty();
     }
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
     public static boolean applyStatus(LivingEntity actor,LivingEntity target,MobEffectInstance effect,PowerEngine.StepLease lease){
@@ -101,8 +159,10 @@ public final class PowerRuntime {
         var spec=lease.step();
         boolean extension=spec.type()==PowerCatalog.Operator.EXTENSION;
         if(extension&&!com.huntersandgates.platform.extensions.FamilyModules.permitsStatus(actor,target,effect,lease))return false;
-        boolean ownedDomain=spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("ash");
-        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain&&!extension
+        boolean ownedDomain=spec.type()==PowerCatalog.Operator.DOMAIN
+                &&(spec.text("mode","").equals("ash")||MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent());
+        boolean ownedMonarch=MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent();
+        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain&&!ownedMonarch&&!extension
                 &&!com.huntersandgates.tournament.TournamentSuppression.limited(actor))return target.addEffect(effect,actor);
         String effectId=BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString();
         boolean explicit=effectId.equals(spec.text("effect",""))&&effect.getAmplifier()<=spec.integer("amplifier",0);
@@ -140,6 +200,13 @@ public final class PowerRuntime {
         if(actor==null||lease==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return StatusRelease.NONE;
         return retireStatuses(actor,lease);
     }
+    /** Current contribution of this exact source; an unrelated same-type effect is never infection evidence. */
+    public static boolean ownsStatus(LivingEntity actor,LivingEntity target,
+            net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,PowerEngine.StepLease lease){
+        return actor!=null&&target!=null&&effect!=null&&lease!=null&&actor.getServer()!=null&&actor.getServer().isSameThread()
+                &&STATUSES.getOrDefault(actor,List.of()).stream().anyMatch(status->status.lease==lease&&status.effect.target==target
+                    &&status.effect.owned.getEffect().equals(effect)&&statusLive(actor,status));
+    }
     private static StatusRelease retireStatuses(LivingEntity actor,PowerEngine.StepLease exact){
         boolean found=false,pending=false;
         for(var status:List.copyOf(STATUSES.getOrDefault(actor,List.of())))if(exact==null||status.lease==exact){
@@ -176,6 +243,17 @@ public final class PowerRuntime {
     }
     public static boolean activate(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(!admitted(actor,id,spec))return false;
+        if(MonarchTechniques.PLAGUE_DOMAIN.equals(PowerEngine.authorizationId(actor,id,spec))
+                &&PowerTargets.hostiles(actor,spec.number("radius",7),8).stream().noneMatch(MonarchFields::infectable))return false;
+        if(MonarchTechniques.CREATION_WORKSHOP.equals(PowerEngine.authorizationId(actor,id,spec))){
+            var lease=PowerEngine.lease(actor,id,spec);var material=MonarchMaterials.quote(actor,1);
+            if(lease==null||material.isEmpty()||!material.get().ready()||!canStartTimed(actor,id)
+                    ||!MonarchFields.hasRepairTarget(actor,spec.number("radius",6)))return false;
+            return NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(paid(actor,lease,receipt)&&canStartTimed(actor,id)&&material.get().spend())
+                    timedWithLease(actor,id,spec,new ArrayList<>(),List.of(),lease);
+            });
+        }
         if(SansAdvancedTechniqueRules.DOMINION.equals(id)){
             if(!(actor instanceof ServerPlayer)||spec.type()!=PowerCatalog.Operator.DOMAIN||HunterMana.isFree(actor))return false;
             var lease=PowerEngine.lease(actor,id,spec);
@@ -230,17 +308,33 @@ public final class PowerRuntime {
         int duration=Math.max(1,Math.min(1200,spec.integer("duration_ticks",100)));
         var effect=spec.type()==PowerCatalog.Operator.DEBUFF?null:PowerEffectEntity.spawn(actor,lease.abilityId(),style,actor.position(),actor.position().add(0,2,0),(float)spec.number("radius",2),duration);
         if(effect!=null)effect.follow().mode(spec.text("mode",""));
-        states.add(new Active(id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs));
+        var state=new Active(actor,id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs);
+        states.add(state);
+        if(Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
+                MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION).contains(lease.abilityId())){
+            NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(paid(actor,lease,receipt)&&ACTIVE.get(actor)==states&&states.contains(state)
+                        &&valid(actor,state,actor.level().getGameTime())){
+                    state.nativePaid=true;
+                    if(!state.protectiveIndexed&&(state.ironDefense!=null
+                            ||state.frostState!=null&&MonarchTechniques.FROST_DOMAIN.equals(lease.abilityId()))){
+                        state.protectiveIndexed=true;protectiveSources++;
+                    }
+                    if(state.frostState!=null)state.frostState.paidCommit(receipt);
+                }
+            });
+        }
         return true;
     }
     public static boolean buff(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(spec==null||(spec.type()!=PowerCatalog.Operator.BUFF&&spec.type()!=PowerCatalog.Operator.TRANSFORMATION))return false;
         if(!timed(actor,id,spec,new ArrayList<>()))return false;
+        var lease=ACTIVE.get(actor).stream().filter(state->state.id.equals(id)).findFirst().orElseThrow().lease;
+        var traits=MonarchLineages.traits(actor,lease.abilityId());
         ResourceLocation key=ResourceLocation.fromNamespaceAndPath("huntersgates",id);
-        for(var entry:Map.of(Attributes.MOVEMENT_SPEED,spec.number("movement_speed",0),Attributes.ATTACK_DAMAGE,spec.number("attack_damage",0),Attributes.SCALE,spec.type()==PowerCatalog.Operator.TRANSFORMATION?spec.number("scale",spec.number("radius",1))-1:0,Attributes.ARMOR,spec.number("armor",0),Attributes.ATTACK_SPEED,spec.number("attack_speed",0),Attributes.KNOCKBACK_RESISTANCE,spec.number("knockback_resistance",0)).entrySet()){
+        for(var entry:Map.of(Attributes.MOVEMENT_SPEED,spec.number("movement_speed",0)+traits.movement(),Attributes.ATTACK_DAMAGE,spec.number("attack_damage",0)+traits.attack(),Attributes.SCALE,spec.type()==PowerCatalog.Operator.TRANSFORMATION?spec.number("scale",spec.number("radius",1))-1:0,Attributes.ARMOR,spec.number("armor",0)+traits.armor(),Attributes.ATTACK_SPEED,spec.number("attack_speed",0),Attributes.KNOCKBACK_RESISTANCE,Math.min(1,spec.number("knockback_resistance",0)+traits.knockback())).entrySet()){
             var attribute=actor.getAttribute(entry.getKey());if(attribute!=null){attribute.removeModifier(key);if(entry.getValue()!=0)attribute.addTransientModifier(new AttributeModifier(key,entry.getValue(),entry.getKey()==Attributes.ARMOR||entry.getKey()==Attributes.KNOCKBACK_RESISTANCE?AttributeModifier.Operation.ADD_VALUE:AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}
         }
-        var lease=ACTIVE.get(actor).stream().filter(state->state.id.equals(id)).findFirst().orElseThrow().lease;
         if(spec.integer("slow_falling",0)>0)applyStatus(actor,actor,new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING,spec.integer("duration_ticks",160)),lease);
         if(spec.integer("resistance",0)>0)applyStatus(actor,actor,new MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,spec.integer("duration_ticks",160),Math.min(3,spec.integer("resistance",1)-1)),lease);
         com.huntersandgates.tournament.TournamentSuppression.maintain(actor);
@@ -287,6 +381,38 @@ public final class PowerRuntime {
         }
         PowerEffectEntity.spawn(actor,lease.abilityId(),PowerEffectEntity.BURST,origin.add(0,.7,0),origin.add(PowerCombat.aim(actor)),(float)radius,18);
         return hits>0;
+    }
+    /** A winter field keeps only its own confirmed, currently exposed targets; heat and leaving break the sequence. */
+    private static void pruneWinterExposure(LivingEntity actor,Active state){
+        if(!MonarchTechniques.FROST_DOMAIN.equals(state.lease.abilityId()))return;
+        double radius=state.spec.number("radius",7);
+        // At most eight already-tracked UUIDs; this is not an extra area scan or scheduler.
+        state.frostExposure.keySet().removeIf(id->{
+            var entity=state.level.getEntity(id);
+            return !(entity instanceof LivingEntity target)||!target.isAlive()||target.isRemoved()||target.isOnFire()
+                    ||target.distanceToSqr(actor)>radius*radius||!NativeHunterAccess.isValidTarget(actor,target)
+                    ||!PowerCombat.hasLoadedLineOfSight(actor,target);
+        });
+    }
+    private static void winterPulse(LivingEntity actor,Active state){
+        if(!MonarchTechniques.FROST_DOMAIN.equals(state.lease.abilityId())||!valid(actor,state,actor.level().getGameTime()))return;
+        double radius=state.spec.number("radius",7);
+        var exposed=targets(actor,radius).stream().filter(target->target.distanceToSqr(actor)<=radius*radius)
+                .limit(Math.min(MonarchCombatRules.FROST_TARGET_LIMIT,state.spec.integer("target_limit",8))).toList();
+        var present=exposed.stream().map(Entity::getUUID).collect(java.util.stream.Collectors.toSet());
+        state.frostExposure.keySet().retainAll(present);
+        for(var target:exposed){
+            if(!valid(actor,state,actor.level().getGameTime()))break;
+            int previous=state.frostExposure.getOrDefault(target.getUUID(),0);
+            boolean burning=target.isOnFire(),shatter=MonarchCombatRules.shatters(previous,burning);
+            float before=target.getHealth()+target.getAbsorptionAmount();
+            double damage=state.spec.number("damage",2)+(shatter?state.spec.number("amount",8):0);
+            PowerTargets.hit(actor,target,PowerEngine.damage(actor,damage),state.spec,state.lease);
+            boolean confirmed=target.getHealth()+target.getAbsorptionAmount()<before;
+            state.frostExposure.put(target.getUUID(),MonarchCombatRules.afterFrostHit(previous,burning,confirmed));
+            if(shatter&&confirmed)PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.BURST,
+                    target.position().add(0,.7,0),target.getEyePosition(),1.1f,12);
+        }
     }
     public static boolean chain(LivingEntity actor,PowerCatalog.Step spec){
         return chain(actor,PowerCombat.abilityForStep(actor,spec),spec);
@@ -356,32 +482,77 @@ public final class PowerRuntime {
         return false;
     }
     private static boolean summon(LivingEntity actor,String id,PowerCatalog.Step spec){
+        var lease=PowerEngine.lease(actor,id,spec);if(lease==null||!lease.valid(actor))return false;
         if(!com.huntersandgates.tournament.TournamentSuppression.allowSummons(actor,Math.min(4,spec.integer("count",1))))return false;
-        // A reviewed bounded summon allowlist prevents data packs spawning destructive bosses.
-        String type=spec.text("entity","minecraft:wolf");if(!Set.of("minecraft:wolf","minecraft:iron_golem","minecraft:skeleton","minecraft:phantom","minecraft:allay","minecraft:armor_stand","huntersgates:power_summon").contains(type))return false;
-        if(ACTIVE.getOrDefault(actor,List.of()).size()+PowerOperations.activeCount(actor)>=4||activeCount()>=512||ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(s->s.id.equals(id)))return false;
-        ServerLevel level=(ServerLevel)actor.level();List<LivingEntity> created=new ArrayList<>();
-        for(int i=0;i<Math.min(4,spec.integer("count",1));i++){
+        if(!canStartTimed(actor,id))return false;
+        boolean roster=MonarchRetainers.source(lease.abilityId());
+        var deployments=roster?MonarchRetainers.plan(actor,lease,spec.integer("count",1)):List.<MonarchRetainers.Deployment>of();
+        if(roster&&deployments.isEmpty())return false;
+        var material=MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())?MonarchMaterials.quote(actor,2):Optional.<MonarchMaterials.Payment>empty();
+        if(MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())&&(material.isEmpty()||!material.get().ready()))return false;
+        ServerLevel level=(ServerLevel)actor.level();List<PreparedSummon> prepared=new ArrayList<>();
+        for(int i=0;i<Math.min(4,roster?deployments.size():spec.integer("count",1));i++){
+            var deployment=roster?deployments.get(i):null;
+            String type=deployment==null?spec.text("entity","minecraft:wolf"):deployment.entityType();
+            boolean safe=Set.of("minecraft:wolf","minecraft:iron_golem","minecraft:skeleton","minecraft:phantom","minecraft:allay","minecraft:armor_stand","huntersgates:power_summon").contains(type)
+                    ||deployment!=null&&Set.of("minecraft:polar_bear","huntersgates:young_dragon").contains(type)
+                    ||MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())&&type.equals("minecraft:cave_spider");
+            if(!safe)continue;
             Vec3 pos=actor.position().add(actor.getLookAngle().multiply(1,0,1).normalize().scale(2)).add(i,0,0);
-            if(!PowerCombat.isLoadedAndUnobstructed(level,actor,new AABB(pos.subtract(.7,0,.7),pos.add(.7,2.8,.7))))continue;
             EntityType<?> entityType=BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(type));Entity entity=entityType.create(level);
             if(!(entity instanceof LivingEntity living))continue;
             if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature&&!creature.bind(actor,id,spec)){creature.discard();continue;}
             if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.variant(i);
-            living.setPos(pos);if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
+            living.setPos(pos);living.setYRot(actor.getYRot());living.setYHeadRot(actor.getYHeadRot());if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
             if(living instanceof Mob mob){mob.setNoAi(true);mob.setPersistenceRequired();}
             if(type.equals("minecraft:phantom")||type.equals("minecraft:allay"))living.setNoGravity(true);
             if(living instanceof net.minecraft.world.entity.decoration.ArmorStand puppet)puppet.setShowArms(true);
+            if(MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent()&&living.getAttribute(Attributes.MAX_HEALTH)!=null){
+                double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())
+                        &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?16:0;
+                living.getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.clamp(spec.number("health",32)+refinement,1,64));living.setHealth(living.getMaxHealth());
+            }
+            if(!PowerCombat.isLoadedAndUnobstructed(level,living,living.getBoundingBox())){living.discard();continue;}
             if(!markTemporarySummon(actor,living)){living.discard();continue;}
             living.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE,1200),actor);
-            if(level.addFreshEntity(living)){
+            prepared.add(new PreparedSummon(living,deployment));
+        }
+        if(prepared.isEmpty())return false;
+        if(MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent()){
+            boolean staged=NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(!paid(actor,lease,receipt)||!canStartTimed(actor,id)||material.isPresent()&&!material.get().spend()){
+                    prepared.forEach(p->p.body().discard());return;
+                }
+                admitSummons(actor,id,spec,lease,prepared);
+            });
+            if(!staged)prepared.forEach(p->p.body().discard());
+            return staged;
+        }
+        return admitSummons(actor,id,spec,lease,prepared);
+    }
+    private record PreparedSummon(LivingEntity body,MonarchRetainers.Deployment deployment) {}
+    private static boolean paid(LivingEntity actor,PowerEngine.StepLease lease,NativeCastCommits.Receipt receipt){
+        return actor!=null&&lease!=null&&receipt!=null&&receipt.actorId().equals(actor.getUUID())
+                &&receipt.level()==actor.level()&&receipt.abilityId().equals(lease.abilityId())
+                &&receipt.eventId().equals(lease.nativeCastIdentity())&&receipt.paidAmount()>0&&!receipt.borrowed()
+                &&receipt.tick()==actor.level().getGameTime()&&lease.valid(actor);
+    }
+    private static boolean admitSummons(LivingEntity actor,String id,PowerCatalog.Step spec,PowerEngine.StepLease lease,List<PreparedSummon> prepared){
+        ServerLevel level=(ServerLevel)actor.level();List<LivingEntity> created=new ArrayList<>();
+        for(var candidate:prepared){
+            var living=candidate.body();
+            if(!lease.valid(actor)||!canStartTimed(actor,id)||living.isRemoved()||living.level()!=level
+                    ||!PowerCombat.isLoadedAndUnobstructed(level,living,living.getBoundingBox())
+                    ||candidate.deployment()!=null&&!MonarchRetainers.bind(actor,lease,living,candidate.deployment())){
+                living.discard();continue;
+            }
+            if(level.addFreshEntity(living)&&!living.isRemoved()){
                 com.huntersandgates.tournament.TournamentSuppression.inheritSummonLimit(actor,living);
                 created.add(living);
-            }
+            }else living.discard();
         }
-        if(created.isEmpty())return false;
-        if(timed(actor,id,spec,created))return true;
-        created.forEach(Entity::discard);return false;
+        if(!created.isEmpty()&&timedWithLease(actor,id,spec,created,List.of(),lease))return true;
+        prepared.forEach(p->p.body().discard());MonarchRetainers.release(actor,lease);return false;
     }
     @SubscribeEvent public static void join(EntityJoinLevelEvent event){
         // Vanilla mobs may be saved before server shutdown. They must never become permanent pets.
@@ -392,25 +563,81 @@ public final class PowerRuntime {
     }
     @SubscribeEvent public static void damage(LivingIncomingDamageEvent event){
         if(REFLECTING.get()||event.isCanceled()||!Float.isFinite(event.getAmount())||event.getAmount()<=0)return;
+        if(!IronDefense.countering())protectWithMonarchSource(event);
+        if(event.getAmount()<=0)return;
         var actor=event.getEntity();var states=ACTIVE.get(actor);if(states==null)return;
-        for(Active state:states)if(valid(actor,state,actor.level().getGameTime())
+        for(Active state:List.copyOf(states))if(valid(actor,state,actor.level().getGameTime())
                 &&(state.spec.type()==PowerCatalog.Operator.BARRIER||state.spec.type()==PowerCatalog.Operator.AUTOMATIC_DEFENSE)){
-            float blocked=(float)Math.min(event.getAmount(),state.spec.number("capacity",8));
+            boolean iron=MonarchTechniques.IRON_REBUKE.equals(state.lease.abilityId());
+            float blocked=iron?MonarchCombatRules.block(event.getAmount(),state.ironReserve)
+                    :(float)Math.min(event.getAmount(),state.spec.number("capacity",8));
+            if(iron){
+                if(blocked<=0)continue;
+                state.ironReserve=Math.max(0,state.ironReserve-blocked);
+            }
             if(state.spec.text("mode","").equals("adaptation")){
                 String type=event.getSource().getMsgId();state.repeatedHits=type.equals(state.damageType)?Math.min(5,state.repeatedHits+1):0;state.damageType=type;
                 blocked=(float)Math.min(event.getAmount(),blocked+event.getAmount()*Math.min(.6,state.repeatedHits*.1));
             }
             event.setAmount(Math.max(0,event.getAmount()-blocked));
-            if(event.getSource().getEntity() instanceof LivingEntity attacker)com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.lease,com.huntersandgates.progression.MasteryEvidence.Kind.GUARD,blocked);
+            if(event.getSource().getEntity() instanceof LivingEntity attacker){
+                com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.lease,com.huntersandgates.progression.MasteryEvidence.Kind.GUARD,blocked);
+                if(state.ironDefense!=null)state.ironDefense.defended(attacker,blocked,false);
+            }
             if(state.spec.text("mode","").equals("mana_absorption")&&event.getSource().getEntity() instanceof LivingEntity enemy&&NativeHunterAccess.isValidTarget(actor,enemy))PowerOperations.restoreMana(actor,blocked*.25);
             if(state.spec.text("mode","").equals("kinetic_guard")&&blocked>0
                     &&event.getSource().getEntity() instanceof LivingEntity attacker&&NativeHunterAccess.isValidTarget(actor,attacker))PowerCombat.recordGuard(actor,blocked);
-            if(event.getSource().getEntity() instanceof LivingEntity attacker&&state.spec.number("reflection",0)>0&&NativeHunterAccess.isValidTarget(actor,attacker)){
+            if(event.getSource().getEntity() instanceof LivingEntity attacker&&state.spec.number("reflection",0)>0&&NativeHunterAccess.isValidTarget(actor,attacker)
+                    &&(!iron||actor.distanceToSqr(attacker)<=Math.pow(state.spec.number("range",5),2)&&PowerCombat.hasLoadedLineOfSight(actor,attacker))){
                 try{REFLECTING.set(true);NativeHunterAccess.hurt(actor,attacker,(float)(blocked*Math.min(1,state.spec.number("reflection",0))));}finally{REFLECTING.set(false);}
                 PowerTargets.effects(actor,attacker,state.spec,state.lease);
             }
             break;
         }
+    }
+    /** At most eight nearby active owners and one external intercession per incoming hit. */
+    private static void protectWithMonarchSource(LivingIncomingDamageEvent event){
+        if(protectiveSources==0)return;
+        var patient=event.getEntity();
+        if(!(patient.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||!(event.getSource().getEntity() instanceof LivingEntity attacker))return;
+        var owners=new ArrayList<LivingEntity>();
+        if(hasProtectionSource(patient))owners.add(patient);
+        // Include a retained bastion's anchored seven-block area while its caster remains within the pillar leash.
+        level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LivingEntity.class),
+                patient.getBoundingBox().inflate(24),owner->owner!=patient&&owner.isAlive()
+                        &&patient.distanceToSqr(owner)<=576&&hasProtectionSource(owner),owners,8);
+        owners.sort(Comparator.comparingDouble(patient::distanceToSqr));
+        for(var owner:owners)for(var state:List.copyOf(ACTIVE.getOrDefault(owner,List.of()))){
+            if(!state.nativePaid||!valid(owner,state,level.getGameTime()))continue;
+            float blocked=state.frostState==null?0:state.frostState.intercept(patient,event.getSource(),event.getAmount());
+            if(Float.isFinite(blocked)&&blocked>0){
+                event.setAmount(Math.max(0,event.getAmount()-Math.min(blocked,event.getAmount())));
+                return;
+            }
+            if(owner==patient||state.ironDefense==null)continue;
+            blocked=state.ironDefense.protection(patient,event.getSource(),event.getAmount(),state.ironReserve);
+            if(!Float.isFinite(blocked)||blocked<=0)continue;
+            blocked=(float)Math.min(Math.min(blocked,event.getAmount()),state.ironReserve);
+            if(blocked<=0)continue;
+            state.ironReserve=Math.max(0,state.ironReserve-blocked);
+            event.setAmount(Math.max(0,event.getAmount()-blocked));
+            if(!patient.getPersistentData().getBoolean("huntersgates_temporary_summon"))
+                PowerMasteryEvents.defended(owner,attacker,state.lease,
+                        com.huntersandgates.progression.MasteryEvidence.Kind.ALLY_PROTECTION,blocked);
+            state.ironDefense.defended(attacker,blocked,true);
+            return;
+        }
+    }
+    private static boolean hasProtectionSource(LivingEntity actor){
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.protectiveIndexed);
+    }
+    @SubscribeEvent public static void nativeMeleeCounter(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event){
+        if(REFLECTING.get()||IronDefense.countering()||event.getNewDamage()<=0
+                ||!(event.getSource().getEntity() instanceof LivingEntity actor)
+                ||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        for(var state:List.copyOf(ACTIVE.getOrDefault(actor,List.of())))
+            if(state.ironDefense!=null&&state.nativePaid&&valid(actor,state,level.getGameTime()))state.ironDefense.melee(event);
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         refreshStatuses(null);
@@ -419,11 +646,20 @@ public final class PowerRuntime {
             for(var state:List.copyOf(states)){
                 if(ACTIVE.get(actor)!=states)break;
                 if(!valid(actor,state,now)){states.remove(state);cleanup(actor,state);continue;}
+                pruneWinterExposure(actor,state);
+                if(state.monarchField!=null)state.monarchField.tick();
+                if(state.frostState!=null)state.frostState.tick();
+                if(state.ironDefense!=null)state.ironDefense.tick();
                 int pulse=Math.max(10,state.spec.integer("pulse_ticks",20));
                 tickSummons(actor,state);
                 if(now%pulse==0&&valid(actor,state,now)){
-                    if(state.spec.type()==PowerCatalog.Operator.DOMAIN)area(actor,state.spec,actor.position(),state.lease);
+                    if(state.spec.type()==PowerCatalog.Operator.DOMAIN){
+                        if(MonarchTechniques.FROST_DOMAIN.equals(state.lease.abilityId()))winterPulse(actor,state);
+                        else if(state.monarchField!=null)state.monarchField.pulse();
+                        else area(actor,state.spec,actor.position(),state.lease);
+                    }
                     if(state.spec.type()==PowerCatalog.Operator.AURA){
+                        if(state.monarchField!=null){state.monarchField.pulse();continue;}
                         double heal=state.spec.number("heal",0);
                         for(var ally:PowerTargets.allies(actor,state.spec.number("radius",5))){
                             if(!state.lease.valid(actor))break;
@@ -437,29 +673,69 @@ public final class PowerRuntime {
         }
     }
     private static void tickSummons(LivingEntity actor,Active state){
+        if(state.summons.isEmpty())return;
+        String mode=state.spec.text("mode","");
         for(var pet:state.summons){
-            if(!pet.isAlive()||pet.isRemoved())continue;
+            if(!pet.isAlive()||pet.isRemoved()){state.summonIntelligence.retire(pet.getUUID());continue;}
             com.huntersandgates.tournament.TournamentSuppression.maintain(pet);
-            pet.clearFire();LivingEntity target=PowerTargets.hostiles(actor,12,8).stream().filter(t->t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t)).findFirst().orElse(null);
-            boolean healer=state.spec.text("mode","").equals("healer");
-            Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
-            Vec3 delta=goal.subtract(pet.position());
-            if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature){
-                creature.commanded(delta.lengthSqr()>3,false);
-                Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
+            pet.clearFire();
+            LivingEntity target;
+            boolean healer=mode.equals("healer");
+            if(state.summonIntelligence.supports(pet)){
+                String summonMode=healer?"healer":mode.equals("ranged")||MonarchRetainers.ranged(pet)?"ranged":mode;
+                var plan=state.summonIntelligence.plan(actor,pet,PowerTargets.hostiles(actor,12,8),summonMode);
+                target=plan.target();
+                Vec3 delta=plan.destination().subtract(pet.position());
+                if(delta.lengthSqr()>plan.stopDistanceSquared()){
+                    Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));
+                    if(!pet.isNoGravity())move=move.multiply(1,0,1);
+                    if(OwnedSummonIntelligence.safeStep(pet,move))pet.move(MoverType.SELF,move);
+                }
+                // NoAI summons have no ticking LookControl. The paid owner turns reviewed bodies gradually.
+                Vec3 look=plan.lookAt().subtract(pet.getEyePosition());
+                if(look.lengthSqr()>.001){
+                    float yaw=(float)Math.toDegrees(Math.atan2(-look.x,look.z));
+                    float pitch=(float)-Math.toDegrees(Math.atan2(look.y,Math.hypot(look.x,look.z)));
+                    pet.setYRot(net.minecraft.util.Mth.approachDegrees(pet.getYRot(),yaw,20));
+                    pet.setYHeadRot(pet.getYRot());
+                    pet.setXRot(net.minecraft.util.Mth.approachDegrees(pet.getXRot(),pitch,15));
+                }
+                if(pet instanceof Mob mob)mob.setAggressive(target!=null);
+            }else{
+                // Newer Monarch/model-specific bodies retain their existing paid controller until reviewed.
+                target=PowerTargets.hostiles(actor,12,8).stream().filter(t->t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t)).findFirst().orElse(null);
+                Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
+                Vec3 delta=goal.subtract(pet.position());
+                if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature){
+                    creature.commanded(delta.lengthSqr()>3,false);
+                    Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
+                }
+                if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
+                if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             }
-            if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
-            if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             if(actor.level().getGameTime()%20!=0)continue;
             if(healer){
                 var patient=PowerTargets.allies(actor,6).stream().filter(a->a.getHealth()<a.getMaxHealth()).min(Comparator.comparingDouble(a->a.getHealth()/Math.max(1,a.getMaxHealth()))).orElse(null);
                 if(patient!=null){float before=patient.getHealth();patient.heal((float)Math.min(2,state.spec.number("heal",1)));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,patient,state.lease,patient.getHealth()-before);PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,pet.getEyePosition(),patient.getEyePosition(),.08f,15);if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.commanded(false,true);}
             }
             else if(target!=null){
-                boolean ranged=state.spec.text("mode","").equals("ranged");
-                if(ranged||pet.distanceToSqr(target)<6){pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)),state.spec,state.lease);if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.commanded(false,true);PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);}
+                boolean ranged=state.spec.text("mode","").equals("ranged")||MonarchRetainers.ranged(pet);
+                if(ranged||pet.distanceToSqr(target)<6){
+                    pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);float before=target.getHealth()+target.getAbsorptionAmount();
+                    double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(state.lease.abilityId())
+                            &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?2:0;
+                    PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)+refinement),state.spec,state.lease);
+                    float actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
+                    if(actual>0&&state.lease.valid(actor)&&MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId())
+                            &&MonarchResearch.has(actor,MonarchResearch.PLAGUE_ORGANISMS)){
+                        float health=actor.getHealth();actor.heal(Math.min(1,actual*.1f));
+                        com.huntersandgates.progression.PowerMasteryEvents.healed(actor,actor,state.lease,actor.getHealth()-health);
+                    }
+                    if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.commanded(false,true);
+                    PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);
+                }
             }
-            if(state.spec.text("mode","").equals("puppet"))PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,actor.getEyePosition(),pet.getEyePosition(),.04f,25);
+            if(mode.equals("puppet"))PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,actor.getEyePosition(),pet.getEyePosition(),.04f,25);
         }
     }
     @SubscribeEvent public static void drops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setCanceled(true);}
@@ -468,6 +744,7 @@ public final class PowerRuntime {
         if(!event.getEntity().level().isClientSide&&event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon")){
             // Defeated constructs disappear before native/addon death rewards.
             // Cancelling only vanilla XP drops would leave custom progression payouts.
+            for(var states:ACTIVE.values())for(var state:states)state.summonIntelligence.retire(event.getEntity().getUUID());
             event.setCanceled(true);event.getEntity().discard();
         }
     }
@@ -484,15 +761,22 @@ public final class PowerRuntime {
         refreshStatuses(server);
     }
     private static boolean valid(LivingEntity actor,Active state,long now){
-        return actor.level()==state.level&&now<state.until&&state.lease.valid(actor);
+        return actor.level()==state.level&&now<state.until&&state.lease.valid(actor)
+                &&(!MonarchTechniques.IRON_REBUKE.equals(state.lease.abilityId())||state.ironReserve>0)
+                &&(state.monarchField==null||state.monarchField.available());
     }
     private static void cleanup(LivingEntity actor,Active state){
+        if(state.protectiveIndexed){state.protectiveIndexed=false;protectiveSources=Math.max(0,protectiveSources-1);}
+        if(state.frostState!=null)state.frostState.close();
+        if(state.ironDefense!=null)state.ironDefense.close();
         PowerOperations.releaseControls(actor,state.lease);
         retireStatuses(actor,state.lease);
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);
         for(var attribute:List.of(Attributes.MOVEMENT_SPEED,Attributes.ATTACK_DAMAGE,Attributes.SCALE,Attributes.ARMOR,Attributes.ATTACK_SPEED,Attributes.KNOCKBACK_RESISTANCE))if(actor.getAttribute(attribute)!=null)actor.getAttribute(attribute).removeModifier(id);
         if(state.effect!=null)state.effect.discard();
+        state.summonIntelligence.clear();
         state.summons.forEach(Entity::discard);
+        MonarchRetainers.release(actor,state.lease);
         state.debuffs.forEach(PowerRuntime::cleanupDebuff);
     }
 
@@ -622,6 +906,7 @@ public final class PowerRuntime {
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))for(var state:List.copyOf(entry.getValue()))cleanup(entry.getKey(),state);
         ACTIVE.clear();
+        protectiveSources=0;
         for(var actor:List.copyOf(STATUSES.keySet()))retireStatuses(actor,null);
         // A native veto cannot be force-removed or made durable by this transient owner.
         STATUSES.clear();

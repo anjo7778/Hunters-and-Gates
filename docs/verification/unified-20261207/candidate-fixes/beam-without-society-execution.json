@@ -1,0 +1,36 @@
+{
+  "source": "3dc1a7c31d076529ac51fa939c25a65aca4654e4",
+  "tree": "2a4c1a1fef37425328ff2fe7ae9dc4d2fa07a3e2",
+  "scope": "one exact beam navigation regression in original dodge-without-society runtime; not full acceptance",
+  "command": [
+    "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+    "-p",
+    "addon",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx768m",
+    "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+    "-I",
+    "/workspace/scratch/46b6d3246026/native-focus-runtime.gradle",
+    "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+    "-PfullPackRuntime=true",
+    "-PwithoutSociety=true",
+    "-PgameTestFilter=(?:^|[.:])(?:monsterintelligencedodgespaidbeamthroughordinarynavigation)$",
+    ":runGameTestServer"
+  ],
+  "expected_tests": [
+    "monsterintelligencedodgespaidbeamthroughordinarynavigation"
+  ],
+  "started_at": "2026-12-07T16:02:02.339502+00:00",
+  "status": "pass",
+  "exit_code": 0,
+  "finished_at": "2026-12-07T16:03:22.000227+00:00",
+  "source_after": "3dc1a7c31d076529ac51fa939c25a65aca4654e4",
+  "source_dirty": false,
+  "native_tests": 1,
+  "actual": [
+    "monsterintelligencedodgespaidbeamthroughordinarynavigation"
+  ],
+  "failures": []
+}

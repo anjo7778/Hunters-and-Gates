@@ -30,8 +30,8 @@ PREFIX = "Lnet/neoforged/neoforge/gametest/PrefixGameTestTemplate;"
 TEST = "Lnet/minecraft/gametest/framework/GameTest;"
 GENERATOR = "Lnet/minecraft/gametest/framework/GameTestGenerator;"
 SOURCE_ROOTS = ("addon/src/gameTest/java", "addon/src/testSupport/java", "addon/src/nativeTestSupport/java")
-PROFILES = {"present": "pack-cities-transport-society-legacy-city-provider-no-tacz",
-            "absent": "pack-cities-transport-no-society-legacy-city-provider-no-tacz"}
+PROFILES = {"present": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+            "absent": "pack-cities-transport-no-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"}
 DIRECTORIES = {"present": "gametest-world", "absent": "gametest-without-society"}
 # The earlier standalone launcher introduced a 2-GiB heap cap that the ordinary
 # Gradle native gate did not set. Its complete Society-present run exhausted
@@ -246,8 +246,13 @@ def compiled_inventory(classes, expected_holders):
 # read from this checkout, not a frozen expected-count list. A changed/unknown
 # generator fails closed until its discovery rule is reviewed. Whitespace and
 # comments are irrelevant to these token hashes; native budgets are never edited.
+# Accepted main serializes each monarch kit's genuine unique claims. This
+# changes batch selection, while retaining every enabled player/NPC name.
+# Its two new rollback generators each add one required native dungeon case.
 GENERATOR_SCHEMAS = {
-    ("FamilyKitGameTests", "kits"): "00d7e1d006197b7d8e28fed14fcc22d40992ecd571011343eff10f62121b4291",
+    ("NativeEncounterRollbackGameTests", "originalNativeRollback"): "b9f0520d585d7c56832142182df4da8a4232427f90fde8145adc4f077bc227c7",
+    ("NativeHiddenEncounterRollbackGameTests", "originalHiddenRollback"): "d0d7e8d59e5d6b3d9c4dcd41acef8a0b536de63144138bfbaacf3fc206fb1d1b",
+    ("FamilyKitGameTests", "kits"): "011c1b5c511c57eb2e2ab07874fc5846ed5e703c056c957419ed499e8423a0f6",
     ("NativeTransportShrineGameTests", "shrines"): "41dbcb2e80854a2062f30b8c9883eb8dd2129145199ae2da2fdf7ea567f252c7",
     ("NativeTransportLandmarkGameTests", "landmarks"): "5d47b1f3212e487a13be6d96ed56e9fc7a66b2503f8384b9daf7c657c675fc64",
     ("NativeSocietyGodAcquisitionGameTests", "actualGodAcquisition"): "d2bdd04ea9420b97d491269ccc518aec80254dadef5f6c34029692abc30da011",
@@ -294,7 +299,7 @@ def generated_inventory(repo, holders, profile):
             generated = [prefix + family for prefix in prefixes for family in family_ids
                          if profile == "present" or "family_npc_" not in prefix]
             condition = "enabled catalog families; NPC cases require hunter_society"
-        elif key[0].startswith("NativeTransport"):
+        elif key[0].startswith("NativeTransport") or key[0] in ("NativeEncounterRollbackGameTests", "NativeHiddenEncounterRollbackGameTests"):
             generated = re.findall(r'new TestFunction \( "[^"]+" , "([^"]+)"', body)
             require(generated and len(generated) == body.count("new TestFunction"), "Unknown transport generator name rule")
             condition = "slrdungeons present in the hash-pinned full runtime"
@@ -311,7 +316,29 @@ def profile_exclusions(repo, profile):
     # The two full profiles share cityRuntime/transportRuntime=true and the
     # original city provider. Read the active exclusion lists from build.gradle.
     build = (repo / "addon/build.gradle").read_text(encoding="utf-8")
-    patterns = []
+    # Restrict parsing to the GameTest source set, not preparation tasks.
+    sections = re.findall(r"(?m)^    gameTest \{([\s\S]*?)(?=^    cityArchitecture \{)", build)
+    require(len(sections) == 1, "Unknown GameTest source-set schema")
+    build = sections[0]
+    require(profile in PROFILES, "Unknown full native profile")
+    # These are the ordinary baseline's explicit economy source exclusions.
+    # Read their exact literals from Gradle; focused food/Credits runs have
+    # separate outputs and cannot substitute for this complete city gate.
+    economy = re.findall(r"if \(focusedEconomyTests\)\s*\{[\s\S]*?\} else \{([^{}]*)\}", build)
+    require(len(economy) == 1, "Unknown baseline economy exclusion schema")
+    patterns = re.findall(r"'([^']+\.java)'", economy[0])
+    require(patterns == ['**/Food*GameTests.java', '**/Credits*GameTests.java'],
+            "Changed baseline economy exclusions require review")
+    for condition, expected_pattern in [
+            ("!phase4CurrencyTests", "**/CreditsPhase4GameTests.java"),
+            ("!currencyRuntime || focusedEconomyTests || withoutSociety || !(currencyBackend in ['preserve', 'legacy'])", "**/LegacyCurrency*GameTests.java")]:
+        match = re.findall(r"if \(" + re.escape(condition) + r"\)\s*java\.exclude\s+'([^']+)'", build)
+        require(match == [expected_pattern], "Unknown baseline exclusion schema: " + condition)
+        patterns.extend(match)
+    if profile == "absent":
+        match = re.findall(r"if \(withoutSociety \|\| intelligenceOnly\)\s*java\.exclude\s+'([^']+)'", build)
+        require(match == ["**/NpcNativeMotionObservation.java"], "Unknown passive NPC exclusion schema")
+        patterns.extend(match)
     conditions = ["!cityProviderPreviewEnabled"] + (["withoutSociety"] if profile == "absent" else [])
     for condition in conditions:
         blocks = re.findall(r"if \(" + re.escape(condition) + r"\)\s*\{([^{}]*)\}", build)
@@ -388,7 +415,11 @@ def launch_inventory(repo, profile, source, java):
     expected = {"neoforge.enableGameTest": "true", "neoforge.gameTestServer": "true",
                 "neoforge.enabledGameTestNamespaces": "huntersgates", "huntersgates.gameTestFilter": "",
                 "huntersgates.roadHandlingSource": source, "huntersgates.cityTerrainExplore": "false",
-                "huntersgates.requireTacz": "false"}
+                "huntersgates.requireTacz": "false", "huntersgates.fullPackRuntime": "true",
+                "huntersgates.foodRuntime": "false", "huntersgates.foodTestsOnly": "false",
+                "huntersgates.currencyRuntime": "false", "huntersgates.currencyTestsOnly": "false",
+                "huntersgates.phase4CurrencyTests": "false", "huntersgates.slrAddonRuntimeProof": "",
+                "huntersgates.hunterLifeMcaPolicy": "off"}
     require(all(properties.get(k) == v for k, v in expected.items()), "Changed/filtered native launch properties")
     require(all(not key.startswith("huntersgates.") or key in expected for key in properties),
             "Unexpected native test/observer property")
@@ -420,7 +451,10 @@ def launch_inventory(repo, profile, source, java):
     require(lock.get("minecraft") == "1.21.1" and lock.get("neoforge") == "21.1.259" and extra.get("schema") == 1,
             "Unreviewed native dependency schema")
     pins = {m["projectID"]: m for m in lock["mods"] + lock.get("external_runtime", []) + extra["mods"]}
-    selected = {p: m for p, m in pins.items() if profile == "present" or p != 1686831}
+    require(all(m.get("runtimeGroup") in (None, "cities", "transport", "food", "currency") for m in pins.values()),
+            "Unreviewed runtime dependency group")
+    selected = {p: m for p, m in pins.items() if m.get("runtimeGroup") in (None, "cities", "transport")
+                and (profile == "present" or p != 1686831)}
     actual_mods = [p.name for p in paths if p.parent == repo / "addon/.runtime-libs"]
     require(Counter(actual_mods) == Counter(m["filename"] for m in selected.values()), "Wrong full native runtime dependencies")
     require(1679201 in selected and (1686831 in selected) == (profile == "present"), "Missing generator native dependency")

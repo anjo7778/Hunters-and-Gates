@@ -16,6 +16,25 @@ class AssetTests(unittest.TestCase):
     def test_real_library_permissions_hashes_and_notices(self):
         self.assertGreaterEqual(assets.verify(),23)
 
+    def test_destruction_geometry_requires_exact_provenance_and_source_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for folder in ("asset-library", "addon/src/main/resources", "visuals/resourcepack"):
+                shutil.copytree(ROOT / folder, root / folder)
+            self.assertGreaterEqual(assets.verify(root), 36)
+            relative = "models/block/disaster_rubble.json"
+            source = root / "visuals/resourcepack/assets/huntersgates" / relative
+            original = source.read_bytes()
+            source.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "First-party asset integrity"):
+                assets.verify(root)
+            source.write_bytes(original)
+            # Adding an unrelated model remains a failure, even with valid JSON.
+            unrecorded = root / assets.PREFIX / "assets/huntersgates/models/block/unreviewed.json"
+            unrecorded.write_bytes(original)
+            with self.assertRaisesRegex(ValueError, "Unrecorded asset"):
+                assets.verify(root)
+
     def test_original_art_cannot_authorize_an_unrelated_donor_asset(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
@@ -173,6 +192,7 @@ class AssetTests(unittest.TestCase):
             key_catalog = root / assets.PHASE6_LANGUAGE_KEYS
             key_catalog.parent.mkdir(parents=True)
             shutil.copyfile(ROOT / assets.PHASE6_LANGUAGE_KEYS, key_catalog)
+            shutil.copyfile(ROOT / assets.FOOD_LANGUAGE_KEYS, root / assets.FOOD_LANGUAGE_KEYS)
             source = ROOT / assets.OSTEOFORGE_LANG
             target = root / assets.OSTEOFORGE_LANG
             target.parent.mkdir(parents=True)
@@ -244,9 +264,11 @@ class AssetTests(unittest.TestCase):
             catalog = root / assets.PHASE6_LANGUAGE_KEYS
             catalog.parent.mkdir(parents=True)
             shutil.copyfile(ROOT / assets.PHASE6_LANGUAGE_KEYS, catalog)
+            shutil.copyfile(ROOT / assets.FOOD_LANGUAGE_KEYS, root / assets.FOOD_LANGUAGE_KEYS)
             target.write_bytes(original)
             self.assertEqual(assets.verify_osteoforge_language(root), original)
-            phase6_key = next(key for key in values if key not in assets.OSTEOFORGE_KEYS)
+            phase6_key = next(key for key in json.loads(catalog.read_text())["keys"]
+                              if key not in assets.OSTEOFORGE_KEYS)
             bounded = dict(values)
             bounded[phase6_key] = "x" * 256
             bounded_bytes = json.dumps(bounded).encode()
@@ -267,4 +289,52 @@ class AssetTests(unittest.TestCase):
             declared["keys"].append("item.huntersgates.unreviewed")
             catalog.write_text(json.dumps(declared))
             with self.assertRaisesRegex(ValueError, "key catalog integrity"):
+                assets.verify_osteoforge_language(root)
+
+
+    def test_food_localization_extension_keeps_exact_keys_and_original_bounds(self):
+        values = json.loads((ROOT / assets.OSTEOFORGE_LANG).read_bytes())
+        food = json.loads((ROOT / assets.FOOD_LANGUAGE_KEYS).read_bytes())
+        phase6 = json.loads((ROOT / assets.PHASE6_LANGUAGE_KEYS).read_bytes())
+        food_keys = set(food["keys"])
+        self.assertEqual(set(values), assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]))
+        self.assertEqual(len(values), 646)
+        self.assertTrue(food_keys.isdisjoint(assets.OSTEOFORGE_KEYS))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            target = root / assets.OSTEOFORGE_LANG
+            target.parent.mkdir(parents=True)
+            limited = {key: values[key] for key in assets.OSTEOFORGE_KEYS | food_keys}
+            original = json.dumps(limited).encode()
+            target.write_bytes(original)
+            with self.assertRaises(ValueError):
+                assets.verify_osteoforge_language(root)
+            catalog = root / assets.FOOD_LANGUAGE_KEYS
+            catalog.parent.mkdir(parents=True)
+            catalog.write_bytes((ROOT / assets.FOOD_LANGUAGE_KEYS).read_bytes())
+            self.assertEqual(assets.verify_osteoforge_language(root), original)
+            target.write_bytes(original + b" " * (4097 - len(original)))
+            with self.assertRaisesRegex(ValueError, "Oversized"):
+                assets.verify_osteoforge_language(root)
+            key = sorted(food_keys)[0]
+            valid = dict(limited, **{key: "x" * 128})
+            target.write_text(json.dumps(valid))
+            assets.verify_osteoforge_language(root)
+            for invalid in (dict(valid, **{key: "x" * 129}),
+                            {k: v for k, v in limited.items() if k != key},
+                            dict(limited, **{"item.huntersgates.unreviewed_food": "Unreviewed"})):
+                target.write_text(json.dumps(invalid))
+                with self.assertRaises(ValueError):
+                    assets.verify_osteoforge_language(root)
+            target.write_bytes(original)
+            forged = dict(food, keys=food["keys"] + ["item.huntersgates.unreviewed_food"])
+            catalog.write_text(json.dumps(forged))
+            with self.assertRaisesRegex(ValueError, "Food localization key catalog integrity"):
+                assets.verify_osteoforge_language(root)
+            catalog.unlink()
+            marker = root / assets.PREFIX / "assets/huntersgates/models/item/hunter_breakfast.json"
+            marker.parent.mkdir(parents=True)
+            marker.write_bytes((ROOT / assets.PREFIX / "assets/huntersgates/models/item/hunter_breakfast.json").read_bytes())
+            target.write_text(json.dumps({key: values[key] for key in assets.OSTEOFORGE_KEYS}))
+            with self.assertRaisesRegex(ValueError, "Missing, linked or oversized art"):
                 assets.verify_osteoforge_language(root)

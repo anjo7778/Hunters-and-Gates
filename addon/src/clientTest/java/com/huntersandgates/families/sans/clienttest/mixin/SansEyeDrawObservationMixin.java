@@ -20,11 +20,21 @@ public abstract class SansEyeDrawObservationMixin {
     private void huntersgates$beginEyeLayer(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,
             float swing,float amount,float partial,float age,float yaw,float pitch,CallbackInfo ci){
         SansEyeClientProbe.beginLayer(player,"native_humanoid");
+        SansEyeClientProbe.layerPartial(player,partial);
     }
     @Inject(method="render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V",at=@At("RETURN"))
     private void huntersgates$endEyeLayer(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,
             float swing,float amount,float partial,float age,float yaw,float pitch,CallbackInfo ci){
+        var layer=(SansPlayerEyeLayer)(Object)this;
+        SansEyeClientProbe.ordinaryLayerReturn(player,SansPlayerEyeLayer.canRender(player),
+                layer.getParentModel().head.visible,partial);
         SansEyeClientProbe.endLayer(player);
+    }
+    @Inject(method="renderEyeForPlayer",at=@At("RETURN"))
+    private static void huntersgates$observePlayerEyeReturn(AbstractClientPlayer player,PoseStack pose,
+            MultiBufferSource buffers,SansEyePulse.Cue cue,double partial,VisualQuality quality,
+            CallbackInfoReturnable<Integer> ci){
+        SansEyeClientProbe.actualPlayerRendererReturn(player,ci.getReturnValue());
     }
     @Inject(method="renderEye",at=@At("HEAD"))
     private static void huntersgates$observeEyePose(PoseStack pose,MultiBufferSource buffers,SansEyePulse.Cue cue,

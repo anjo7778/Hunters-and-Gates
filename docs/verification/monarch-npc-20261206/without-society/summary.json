@@ -1,0 +1,45 @@
+{
+  "profile": "absence",
+  "exit": 0,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203",
+  "source_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+  "source_files": 4166,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "passed": true,
+  "runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "3072",
+    "HG_GRADLE_HEAP_MIB": "512",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "1"
+  },
+  "native_gc_summary": {
+    "collections_with_heap_summary": 224,
+    "out_of_memory_in_gc_log": false,
+    "out_of_memory_in_process_log": false,
+    "sha256": "d1cfbd1a2ea1bee12502b51acdd571c77b9e17d8d7a15265b0bd8a8bac0e7b33",
+    "max_before_collection_mib": 1657.0,
+    "max_after_collection_mib": 1578.0,
+    "maximum_reported_heap_capacity_mib": 1746.0
+  },
+  "native_tests": 607,
+  "discovered_tests": 607,
+  "failures": [],
+  "duplicate_test_names": {
+    "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+    "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+  },
+  "family_validation": {
+    "status": "pass",
+    "families": 74,
+    "player_abilities": 336,
+    "player_native_qualification_denied": 5,
+    "npc_only_capabilities": 2,
+    "mode": "without_optional_society"
+  }
+}

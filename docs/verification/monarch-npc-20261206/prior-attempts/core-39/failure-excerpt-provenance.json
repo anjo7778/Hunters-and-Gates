@@ -1,0 +1,12 @@
+{
+  "original_filename": "latest-partial.log",
+  "original_sha256": "927c02fe5fbb66de1448ac676bb60ce46682c01e2782cc6c4785a4d0b049ec9a",
+  "excerpts": [
+    {
+      "test": "paidplagueneedsaneligibleseedandspreadsthroughlatergenerations",
+      "start_line": 13540,
+      "end_line": 13562
+    }
+  ],
+  "excerpt_sha256": "9780a9ace6aae03c821116e0d76e70588f66bcd00002ed32b45c5bbc6e2673c9"
+}

@@ -6,7 +6,7 @@ import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -25,7 +25,7 @@ public final class PhoneShopService {
     private PhoneShopService(){}
     private static Context context(ServerPlayer p){
         CountryServer.requireThread(p.server);
-        if(!p.isAlive()||p.isRemoved()||p.isSpectator()||p.serverLevel()!=p.server.overworld()
+        if(!p.isAlive()||p.isRemoved()||p.isSpectator()||!WorldCredits.available(p)||p.serverLevel()!=p.server.overworld()
                 ||!ModernWorldServer.enabled(p.serverLevel())||!PhoneCredentialService.carriesBankCard(p)
                 ||!p.serverLevel().hasChunkAt(p.blockPosition()))return null;
         var city=CityLifeService.state(p.server);
@@ -53,7 +53,7 @@ public final class PhoneShopService {
     }
     public static List<Quote> offers(ServerPlayer p){
         var c=context(p);if(c==null)return List.of();
-        long wallet=PlayerGuildFunds.balance(p);
+        long wallet=WorldCredits.balance(p);
         if(wallet<1)return List.of();
         var nearby=c.city().businesses().stream().map(b->c.plan().facility(b.facility()).orElse(null))
                 .filter(f->admitted(p,c,f))
@@ -72,7 +72,7 @@ public final class PhoneShopService {
         var c=context(p);
         if(c==null||expected==null||!p.getUUID().equals(expected.actor())||p.server.getPlayerList().getPlayer(p.getUUID())!=p
                 ||count<1||count>expected.maximum()
-                ||!expected.equals(quote(p,c,expected.facility(),expected.stock().id(),PlayerGuildFunds.balance(p))))
+                ||!expected.equals(quote(p,c,expected.facility(),expected.stock().id(),WorldCredits.balance(p))))
             return new CityLifeState.Outcome(false,"Shop stock, price, card, location or property authorization changed. Reopen your phone.",null);
         return CityLifeService.buyGoods(p,expected.facility(),expected.stock().id(),(int)count);
     }

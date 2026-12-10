@@ -73,6 +73,52 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "monarch_evolution_manifestation",
+      "family": "adaptation",
+      "name": "Hunter Evolving Sovereign Form",
+      "summary": "Evolution Monarch: develop the form through earned traits.",
+      "detail": "Requires the authentic Evolution Monarch and Master Adaptation. The finite paid base form retains native movement and weapon combat. Real manifested combat earns the predator trait; useful Adaptive Carapace defenses earn an armored lineage. Learned traits add their reviewed native attribute bonuses on the next manifestation; neither the player level nor nearby opponents determine this character's growth.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_evolution",
+          "duration_ticks": 200,
+          "movement_speed": 0.15,
+          "attack_damage": 0.3,
+          "armor": 4,
+          "knockback_resistance": 0.25,
+          "scale": 1.1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_evolution_pack",
+      "family": "adaptation",
+      "name": "Hunter Sovereign Beast Lineage",
+      "summary": "Evolution Monarch: deploy only the beast lineages actually learned.",
+      "detail": "Requires the authentic Evolution Monarch, Master Adaptation and at least one learned lineage. Confirmed manifested combat, useful carapace defense and paid summon assistance unlock predator wolves, an ironhide bear and a pack alpha in the existing family portfolio. At most three actual bodies deploy from those records; deployments are finite, protected by native targeting, and yield no loot or XP.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "mode": "monarch_evolution_pack",
+          "entity": "minecraft:wolf",
+          "count": 3,
+          "duration_ticks": 200,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

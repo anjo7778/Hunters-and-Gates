@@ -19,6 +19,33 @@ requiredMods=["hunter_society"]
 [[mixins]]
 config="huntersgates.client.mixins.json"
 
+[[mixins]]
+config="huntersgates.food.mixins.json"
+
+[[mixins]]
+config="huntersgates.korean_presser.mixins.json"
+requiredMods=["korean_food"]
+
+[[mixins]]
+config="huntersgates.npc-locomotion.mixins.json"
+requiredMods=["epicfight"]
+
+[[mixins]]
+config="huntersgates.mca_revive.mixins.json"
+requiredMods=["mcacrime", "playerrevive"]
+
+[[mixins]]
+config="huntersgates.mca_population.mixins.json"
+requiredMods=["mca", "hunter_society"]
+
+[[mixins]]
+config="huntersgates.hunterlife.mixins.json"
+requiredMods=["hunterbond", "hunter_society"]
+
+[[mixins]]
+config="huntersgates.slr_aura.mixins.json"
+requiredMods=["slr_aura", "sololeveling"]
+
 [[dependencies.huntersgates]]
 modId="hunter_society"
 type="optional"
@@ -32,6 +59,14 @@ modId="neoforge"
 type="required"
 versionRange="[21.1.259,21.2)"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies.huntersgates]]
+modId="lightmanscurrency"
+type="optional"
+# Only the isolated compatibility fixture loads this external backend.
+versionRange="[1.21-2.3.0.6]"
+ordering="AFTER"
 side="BOTH"
 
 [[dependencies.huntersgates]]

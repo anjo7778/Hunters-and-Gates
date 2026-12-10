@@ -1,0 +1,16 @@
+{
+  "native_exit": 1,
+  "wrapper_exit": 1,
+  "native_process_error": "java.io.IOException: No space left on device",
+  "wrapper_error": "OSError: [Errno 28] No space left on device while writing source-after.json",
+  "disk_observation": {
+    "volume_size": "20G",
+    "used": "19G",
+    "free": "104K",
+    "usage": "100%",
+    "command": "df -h /workspace/scratch/91228df107c9"
+  },
+  "source_after_partial_bytes": 0,
+  "after_recovered_separate_file": "source-after-recovered.json",
+  "scope": "Full gate incomplete. A genuine native assertion preceded the storage failure; neither is converted to a passing result."
+}

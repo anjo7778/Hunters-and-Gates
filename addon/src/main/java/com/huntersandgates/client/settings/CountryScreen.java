@@ -429,7 +429,7 @@ public final class CountryScreen extends Screen {
             if(yy+22>end||i>=5)break;i++;
             CivicTheme.line(g,font,"#"+i,rightX+7,yy+1,22,CountryPresentation.positionColor(i));
             CivicTheme.line(g,font,row.name(),rightX+30,yy+1,rightW-37,CivicTheme.TEXT);
-            CivicTheme.line(g,font,row.rank()+" • Lv "+row.level()+" • "+(row.guild().isBlank()?"Independent":row.guild()),rightX+30,yy+12,rightW-37,CivicTheme.MUTED);
+            CivicTheme.line(g,font,row.rank()+" • "+row.progression()+" • "+(row.guild().isBlank()?"Independent":row.guild()),rightX+30,yy+12,rightW-37,CivicTheme.MUTED);
             g.fill(rightX+7,yy+23,rightX+rightW-7,yy+24,0xff29465b);yy+=27;
         }
         if(c.rankings().isEmpty()&&yy+12<=end)CivicTheme.wrap(g,font,"No publicly registered hunters yet.",rightX+7,yy,rightW-14,Math.max(1,(end-yy)/11),CivicTheme.MUTED);
@@ -719,12 +719,12 @@ public final class CountryScreen extends Screen {
         }
     }
 
-    /** Ranked position, registered rank, guild and existing public level remain distinct fields. */
+    /** Public experience labels replace ordinary levels in adopted worlds; native mastery remains intact. */
     private final class RankingRow extends Row {
         private final int position;
         private final RankView hunter;
         RankingRow(int position,RankView hunter){super(hunter.name());this.position=position;this.hunter=hunter;}
-        @Override String detail(){return "Registered "+hunter.rank()+" • Level "+hunter.level()+" • "+CountryPresentation.guild(hunter.guild());}
+        @Override String detail(){return "Registered "+hunter.rank()+" • "+hunter.progression()+" • "+CountryPresentation.guild(hunter.guild());}
         @Override public void render(GuiGraphics g,int index,int top,int left,int rowWidth,int rowHeight,
                                      int mouseX,int mouseY,boolean hovered,float partialTick){
             CivicTheme.panel(g,left,top,rowWidth,rowHeight,hovered);
@@ -737,7 +737,7 @@ public final class CountryScreen extends Screen {
             CivicTheme.heading(g,font,hunter.name(),textX,top+7,textW,1f,CivicTheme.TEXT);
             CivicTheme.line(g,font,"REGISTERED RANK: "+hunter.rank(),textX,top+19,textW,CivicTheme.BLUE);
             g.fill(left+6,top+32,left+rowWidth-6,top+33,CivicStyle.EDGE);
-            CivicTheme.wrap(g,font,"Level "+hunter.level()+" • "+CountryPresentation.guild(hunter.guild()),left+7,top+37,rowWidth-14,2,CivicTheme.MUTED);
+            CivicTheme.wrap(g,font,hunter.progression()+" • "+CountryPresentation.guild(hunter.guild()),left+7,top+37,rowWidth-14,2,CivicTheme.MUTED);
             if(hovered&&(font.width(hunter.name())>textW||font.width(detail())>rowWidth-14))
                 g.renderTooltip(font,font.split(Component.literal(hunter.name()+" — "+detail()),Math.max(120,width-40)),mouseX,mouseY);
         }

@@ -1,0 +1,52 @@
+{
+  "profile": "core",
+  "exit": 1,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-core-36-20261206T221037",
+  "source_commit": "03026255268e0fdec0b1bb9075f37929b5df1998",
+  "source_digest": "6311745e33d8147ae1789c7af213245f7c9a289899143f3626e8f392249cc32d",
+  "source_files": 4166,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "passed": false,
+  "runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "3072",
+    "HG_GRADLE_HEAP_MIB": "768",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "2"
+  },
+  "native_gc_summary": {
+    "collections_with_heap_summary": 436,
+    "out_of_memory_in_gc_log": false,
+    "out_of_memory_in_process_log": false,
+    "sha256": "9f05bf5d1224510b2aedadb2221e83fc6926573b21375dec46a92fb1d7b87f56",
+    "max_before_collection_mib": 3071.0,
+    "max_after_collection_mib": 3071.0,
+    "maximum_reported_heap_capacity_mib": 3072.0
+  },
+  "native_tests": 1049,
+  "discovered_tests": 1049,
+  "failures": [
+    {
+      "name": "ruinlocksitsconeandcreditsonlyrealpostidentitycombat",
+      "kind": "failure",
+      "message": "(12082966, -60, 10558511) A real paid sovereign breath creates one filtered certificate outcome in the native portfolio"
+    }
+  ],
+  "duplicate_test_names": {
+    "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+    "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+  },
+  "family_validation": {
+    "status": "pass",
+    "families": 74,
+    "player_abilities": 336,
+    "player_native_qualification_denied": 5,
+    "npc_abilities": 294,
+    "npc_authority_denied": 16,
+    "npc_only_capabilities": 2
+  }
+}

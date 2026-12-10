@@ -15,7 +15,9 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                                 long baseAwakeningPower, long basePowerCeiling,
                                 int nativeMasteryPotential, long trainingSessions,
                                 long raids, long wins, long lastEvaluationCycle,
-                                long sequence) {
+                                long sequence, BoundedNpcProgress boundedProgress) {
+    public static final String LEGACY_RULES = "native-society-v1";
+    public static final String BOUNDED_RULES = "native-society-v2-bounded";
     private static final int OUTCOME_BUDGET = 64;
     private static final long EVALUATION_INTERVAL = 7;
     private static final Curve INITIAL_CURVE = initialCurve();
@@ -36,6 +38,24 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         // Reuse the ledger's saved-profile/curve invariant without creating a
         // second ledger or copying any native XP, ownership or identity state.
         new NpcGrowthLedger.Entry(hunterId, growth, curve, sequence);
+        if (curve.id().equals(BOUNDED_RULES)) {
+            Objects.requireNonNull(boundedProgress, "boundedProgress");
+            int current = growth.currentRank().ordinal();
+            int target = boundedProgress.rawGrowthTarget().ordinal();
+            if (target < current || target > current + 1 || target > growth.unlockedCeiling().ordinal())
+                throw new IllegalArgumentException("Invalid bounded growth target");
+        } else if (boundedProgress != null) {
+            throw new IllegalArgumentException("Bounded state requires explicitly adopted rules");
+        }
+    }
+
+    /** The published constructor retains the exact legacy policy until explicit adoption. */
+    public NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve curve,
+                             long baseAwakeningPower, long basePowerCeiling,
+                             int nativeMasteryPotential, long trainingSessions,
+                             long raids, long wins, long lastEvaluationCycle, long sequence) {
+        this(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling, nativeMasteryPotential,
+                trainingSessions, raids, wins, lastEvaluationCycle, sequence, null);
     }
 
     /**
@@ -68,8 +88,34 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         HumanRank start = growth.awakeningRank();
         HumanRank absolute = previous.ordinal() < start.ordinal() ? start : previous;
         HumanRank unlocked = HumanRank.values()[Math.min(start.ordinal() + 1, absolute.ordinal())];
+        // Explicit world adoption is not an earned event. A delayed first
+        // entity binding can still import its published ceiling at sequence 0;
+        // the bounded target remains the unchanged current raw rank.
         return with(NpcGrowthProfile.awaken(start, unlocked, absolute), trainingSessions,
                 raids, wins, lastEvaluationCycle, sequence);
+    }
+
+    public boolean bounded() { return boundedProgress != null; }
+
+    /**
+     * Explicit world-policy adoption. Preserve every earned band, private
+     * ceiling, partial award, exact threshold and numerical baseline. Consume
+     * already-existing native history once so it cannot earn new-policy rewards.
+     * Counter regression postpones adoption without rewriting either record.
+     */
+    public NativeGrowthState adoptBounded(long sessions, long observedRaids, long observedWins) {
+        validateCounters(sessions, observedRaids, observedWins);
+        if (bounded()) return this;
+        if (!curve.id().equals(LEGACY_RULES)) throw new IllegalArgumentException("Unknown adoption source");
+        if (sessions < trainingSessions || observedRaids < raids || observedWins < wins) return this;
+        if (observedWins - wins > observedRaids - raids)
+            throw new IllegalArgumentException("Native wins exceed new raid outcomes");
+        long consumed = saturatedAdd(sessions - trainingSessions, observedRaids - raids);
+        return new NativeGrowthState(hunterId, growth,
+                new Curve(BOUNDED_RULES, curve.thresholds(), curve.maxTrainingAward()),
+                baseAwakeningPower, basePowerCeiling, nativeMasteryPotential,
+                sessions, observedRaids, observedWins, lastEvaluationCycle,
+                saturatedAdd(sequence, consumed), BoundedNpcProgress.adopt(growth));
     }
 
     /**
@@ -99,6 +145,8 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
      */
     public NativeGrowthState observe(long sessions, long observedRaids, long observedWins,
                                      int gateRank, boolean mayGrow, boolean mayReawaken) {
+        if (bounded()) return observeBounded(sessions, observedRaids, observedWins,
+                gateRank, mayGrow, mayReawaken, null);
         validateCounters(sessions, observedRaids, observedWins);
         if (gateRank < 0 || gateRank > 9) throw new IllegalArgumentException("Invalid native gate rank");
         if (sessions < trainingSessions || observedRaids < raids || observedWins < wins) return this;
@@ -160,6 +208,79 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
     }
 
     /**
+     * New-policy outcomes. Ordinary training retains its native mastery award
+     * without routinely raising raw rank. An optional, evidenced exceptional
+     * winning raid can authorize one additional band; later outcomes must earn
+     * it. Monarch levels require a verified immutable identity on every call.
+     */
+    public NativeGrowthState observeBounded(long sessions, long observedRaids, long observedWins,
+                                            int gateRank, boolean mayGrow, boolean mayReawaken,
+                                            String verifiedMonarch) {
+        if (!bounded()) throw new IllegalStateException("Bounded rules have not been adopted");
+        validateCounters(sessions, observedRaids, observedWins);
+        if (gateRank < 0 || gateRank > 9) throw new IllegalArgumentException("Invalid native gate rank");
+        if (sessions < trainingSessions || observedRaids < raids || observedWins < wins) return this;
+        long newRaids = observedRaids - raids;
+        long newWins = observedWins - wins;
+        if (newWins > newRaids) throw new IllegalArgumentException("Native wins exceed new raid outcomes");
+        var monarch = boundedProgress.monarch();
+        if (mayGrow && verifiedMonarch != null && !verifiedMonarch.isEmpty() && !monarch.bound()) {
+            // Ascension establishes a new earned track, never a back-payment for
+            // previous human activity or the outcome that completed the trial.
+            return withBounded(growth, boundedProgress.withMonarch(NpcMonarchProgress.begin(verifiedMonarch)),
+                    trainingSessions, raids, wins, sequence).discard(sessions, observedRaids, observedWins);
+        }
+        if (!mayGrow || sequence == Long.MAX_VALUE
+                || monarch.bound() && !monarch.authenticates(verifiedMonarch))
+            return discard(sessions, observedRaids, observedWins);
+        if (sessions == trainingSessions && newRaids == 0) return this;
+
+        long consumedTraining = trainingSessions;
+        long consumedRaids = raids;
+        long consumedWins = wins;
+        long nextSequence = sequence;
+        NpcGrowthProfile nextGrowth = growth;
+        BoundedNpcProgress nextProgress = boundedProgress;
+        for (int remaining = OUTCOME_BUDGET; remaining > 0; remaining--) {
+            if (nextSequence == Long.MAX_VALUE)
+                return withBounded(nextGrowth, nextProgress, consumedTraining, consumedRaids,
+                        consumedWins, nextSequence).discard(sessions, observedRaids, observedWins);
+            boolean winningRaid = false;
+            long units;
+            if (consumedWins < observedWins) {
+                consumedWins++; consumedRaids++; winningRaid = true; units = 24;
+            } else if (consumedRaids < observedRaids) {
+                consumedRaids++; units = 16;
+            } else if (consumedTraining < sessions) {
+                consumedTraining++; units = 4;
+            } else break;
+            nextSequence++;
+            if (units > curve.maxTrainingAward())
+                throw new IllegalArgumentException("Native growth award exceeds the frozen curve limit");
+            if (monarch.bound()) {
+                nextProgress = nextProgress.withMonarch(nextProgress.monarch().earn(units));
+                continue;
+            }
+            if (nextGrowth.currentRank().ordinal() < nextProgress.rawGrowthTarget().ordinal()) {
+                // An earned breakthrough authorizes at most one band, even if
+                // an older save already had several unlocked bands available.
+                long needed = curve.threshold(nextGrowth.currentRank()) - nextGrowth.trainingProgress();
+                nextGrowth = nextGrowth.train(Math.min(units, needed), curve::threshold);
+                continue;
+            }
+            boolean evidenced = winningRaid && newWins == newRaids && consumedRaids == observedRaids
+                    && gateRank >= Math.min(nextGrowth.currentRank().ordinal() + 1, 6);
+            if (mayReawaken && evidenced && nextGrowth.currentRank() != nextGrowth.potentialCeiling()
+                    && awakens(nextSequence, true)) {
+                HumanRank target = HumanRank.values()[nextGrowth.currentRank().ordinal() + 1];
+                if (target.ordinal() > nextGrowth.unlockedCeiling().ordinal()) nextGrowth = nextGrowth.unlockCapacity();
+                nextProgress = nextProgress.withTarget(target);
+            }
+        }
+        return withBounded(nextGrowth, nextProgress, consumedTraining, consumedRaids, consumedWins, nextSequence);
+    }
+
+    /**
      * Routine evaluation respects an eligible low-profile Hunter's choice only
      * for a bounded interval. Explicit authoritative reassess() is unchanged.
      */
@@ -181,8 +302,20 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         return scale(baseAwakeningPower);
     }
 
+    public long projectedAwakeningPower(String verifiedMonarch) {
+        long human = projectedAwakeningPower();
+        return bounded() && boundedProgress.monarch().authenticates(verifiedMonarch)
+                ? boundedProgress.monarch().project(human) : human;
+    }
+
     public long projectedPowerCeiling() {
         return scale(basePowerCeiling);
+    }
+
+    public long projectedPowerCeiling(String verifiedMonarch) {
+        long human = projectedPowerCeiling();
+        return bounded() && boundedProgress.monarch().authenticates(verifiedMonarch)
+                ? boundedProgress.monarch().project(human) : human;
     }
 
     /** Native Hunter Society exposes E..S; our private extension retains higher ranks. */
@@ -192,6 +325,7 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
     }
 
     private NativeGrowthState discard(long sessions, long observedRaids, long observedWins) {
+        if (sessions == trainingSessions && observedRaids == raids && observedWins == wins) return this;
         long discarded = saturatedAdd(sessions - trainingSessions, observedRaids - raids);
         return with(growth, sessions, observedRaids, observedWins, lastEvaluationCycle,
                 saturatedAdd(sequence, discarded));
@@ -200,7 +334,14 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
     private NativeGrowthState with(NpcGrowthProfile next, long sessions, long raids,
                                     long wins, long cycle, long sequence) {
         return new NativeGrowthState(hunterId, next, curve, baseAwakeningPower,
-                basePowerCeiling, nativeMasteryPotential, sessions, raids, wins, cycle, sequence);
+                basePowerCeiling, nativeMasteryPotential, sessions, raids, wins, cycle, sequence, boundedProgress);
+    }
+
+    private NativeGrowthState withBounded(NpcGrowthProfile next, BoundedNpcProgress progress,
+                                          long sessions, long raids, long wins, long sequence) {
+        return new NativeGrowthState(hunterId, next, curve, baseAwakeningPower,
+                basePowerCeiling, nativeMasteryPotential, sessions, raids, wins,
+                lastEvaluationCycle, sequence, progress);
     }
 
     private long scale(long original) {
@@ -256,6 +397,6 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                 threshold *= 2;
             }
         }
-        return new Curve("native-society-v1", thresholds, 100_000);
+        return new Curve(LEGACY_RULES, thresholds, 100_000);
     }
 }

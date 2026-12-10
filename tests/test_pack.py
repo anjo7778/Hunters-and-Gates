@@ -39,26 +39,52 @@ class PackTests(unittest.TestCase):
     def sync(self,commit='a'*40):return p.sync(self.root,self.source,commit,lambda _:self.data)
     def test_real_definition_is_complete_and_does_not_bundle_mod_jars(self):
         source=Path(__file__).resolve().parents[1];m,lock=p.validate(source)
-        self.assertEqual(len(lock['mods']),{1:6,2:10,3:13}[lock['schema']])
-        if lock['schema']>=2:
-            # Phase 2 adds three reviewed runtime dependencies to the existing seven.
-            # Keep the exact dependency inventory and compare the new entries with
-            # the development lock rather than accepting arbitrary extra mods.
-            expected_projects={388172,1003429,1666256,1673957,1679201,1686831,405076,
-                               918614,482378,1259252}
-            if lock['schema']==3: expected_projects|={269024,266707,309927}
-            self.assertEqual({mod['projectID'] for mod in lock['mods']},expected_projects)
-            runtime=json.loads((source/'addon/dependencies.lock.json').read_text(encoding='utf-8'))
-            for project in (918614,482378,1259252):
-                with self.subTest(project=project):
-                    self.assertEqual([mod for mod in lock['mods'] if mod['projectID']==project],
-                                     [mod for mod in runtime['mods'] if mod['projectID']==project])
-        self.assertEqual(len([mod for mod in runtime['mods'] if mod['projectID']==309927]),1)
-        if lock['schema']>=2:
-            self.assertEqual(len(lock['first_party']),1)
-            self.assertEqual(lock['first_party'][0]['modId'],'huntersgates')
-        if lock['schema']==3:
-            self.assertEqual({m['projectID'] for m in lock['external_runtime']}, {658286,388908})
+        # The active alpha.4 definition must equal the reviewed candidate, with
+        # only the two formerly pending fields filled from the public release.
+        candidate=source/'docs/release-candidates/0.6.0-alpha.4'
+        expected=p.read_json(candidate/'pack.lock.template.json')
+        self.assertIsNone(expected['first_party'][0]['size'])
+        self.assertIsNone(expected['first_party'][0]['sha256'])
+        expected['first_party'][0].update(
+            size=21113920,
+            sha256='88e1718111705604110b4eb1cf1f9704211a5fcfdbd5dfcb72bcd82d85cf4815')
+        self.assertEqual(m,p.read_json(candidate/'manifest.candidate.json'))
+        self.assertEqual(m['version'],'0.6.0-alpha.4')
+        self.assertEqual(lock['schema'],3)
+        self.assertEqual(lock,expected)
+        self.assertEqual(len(lock['mods']),13)
+        self.assertEqual({(mod['projectID'],mod['fileID']) for mod in lock['mods']},
+                         {(388172,9843659),(1003429,8845406),(1666256,9085669),
+                          (1673957,9222309),(1679201,9144852),(1686831,9083180),
+                          (405076,8175609),(918614,8829395),(482378,7760593),
+                          (1259252,7490217),(269024,9730707),(266707,8371973),
+                          (309927,6529130)})
+        runtime=p.read_json(source/'addon/dependencies.lock.json')
+        for project in (918614,482378,1259252,309927):
+            with self.subTest(project=project):
+                self.assertEqual([mod for mod in lock['mods'] if mod['projectID']==project],
+                                 [mod for mod in runtime['mods'] if mod.get('projectID')==project])
+        self.assertEqual(len(lock['first_party']),1)
+        self.assertEqual(lock['first_party'][0]['modId'],'huntersgates')
+        self.assertEqual(lock['first_party'][0]['version'],'0.6.0-alpha.4')
+        external=lock['external_runtime']
+        self.assertEqual(len(external),12)
+        numeric=[mod for mod in external if 'projectID' in mod]
+        food=[mod for mod in external if 'projectID' not in mod]
+        self.assertEqual({mod['projectID'] for mod in numeric},{658286,388908,472521})
+        self.assertEqual({(mod['modrinthProjectID'],mod['modrinthVersionID']) for mod in food},
+                         {('R2OftAxM','XTVZDOol'),('7RX5NJsV','9L2bKSjm'),
+                          ('YttyNOFA','LYCtSz7r'),('Ohy0TgO2','wO1Dq6PM'),
+                          ('LBa22RMa','DvPAwojw'),('oNB5jhlA','DCBD28KS'),
+                          ('lhGA9TYQ','xGfBrBzj'),('HJetCzWo','MHwqmUI6'),
+                          ('fUmGbGfK','eJNr3phb')})
+        for mod in numeric:
+            self.assertEqual(mod,p.REVIEWED_EXTERNAL_RUNTIME[mod['projectID']])
+        for mod in food:
+            self.assertNotIn('fileID',mod)
+            self.assertEqual(mod,p.REVIEWED_FOOD_RUNTIME[mod['modrinthProjectID']])
+        self.assertEqual(len(p.all_mods(lock)),26)
+        self.assertEqual(len(lock['overrides']),9)
         # Build outputs and hash-verified runtime caches are not source artifacts.
         # Inspect the Git source set so a normal local build remains testable.
         if (source/'.git').exists():

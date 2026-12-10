@@ -31,8 +31,9 @@ public final class CityFixtureWatchdogChecks {
                 return;
             }
         }
-        if (mode.equals("completed")) {
-            var watchdog = new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.SMOKE, output, System.nanoTime(), 2_000_000_000L, 200_000_000L);
+        if (mode.equals("completed") || mode.equals("completed-modern")) {
+            var fixture = mode.equals("completed-modern") ? CityFixtureWatchdog.Fixture.MODERN : CityFixtureWatchdog.Fixture.SMOKE;
+            var watchdog = new CityFixtureWatchdog(fixture, output, System.nanoTime(), 2_000_000_000L, 200_000_000L);
             watchdog.publishReport("{\"schema\":1,\"status\":\"running\",\"checks\":[\"preserved check\"]}");
             long token = watchdog.beginStep("completed save", System.nanoTime());
             require(watchdog.completeStep(token), "Completed step did not close");
@@ -43,7 +44,8 @@ public final class CityFixtureWatchdogChecks {
             watchdog.close();
             Thread.sleep(2_050); // A closed daemon must not terminate the JVM later.
             require(Thread.getAllStackTraces().keySet().stream().noneMatch(thread -> thread.isAlive()
-                    && thread.getName().equals("HuntersGates-city-fixture-watchdog")), "Watchdog daemon survived completion");
+                    && (thread.getName().equals("HuntersGates-city-fixture-watchdog")
+                    || thread.getName().equals("HuntersGates-flight-slowdown-observer"))), "Watchdog daemon survived completion");
             require(!Files.exists(output.resolve("diagnostic-watchdog-city-smoke.txt")), "Completed fixture emitted a timeout dump");
             System.out.println("CITY_WATCHDOG_COMPLETION_CHECK_PASSED");
             return;
@@ -69,10 +71,11 @@ public final class CityFixtureWatchdogChecks {
         Path run = Files.createTempDirectory(output, "run-");
         String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
         List<Map<String, Object>> results = new ArrayList<>();
-        for (String mode : List.of("atomic", "disabled", "completed", "blocked-step", "blocked-total")) {
+        for (String mode : List.of("atomic", "disabled", "completed", "completed-modern", "blocked-step", "blocked-total")) {
             Path evidence = run.resolve(mode);
             var command = new ArrayList<>(List.of(java));
-            if (!mode.equals("atomic") && !mode.equals("disabled")) command.add("-Dhuntersgates.citySmoke=true");
+            if (mode.equals("completed-modern")) command.add("-Dhuntersgates.modernSmoke=true");
+            else if (!mode.equals("atomic") && !mode.equals("disabled")) command.add("-Dhuntersgates.citySmoke=true");
             command.addAll(List.of("-cp", System.getProperty("java.class.path"), CityFixtureWatchdogChecks.class.getName(), mode, evidence.toString()));
             Process child = new ProcessBuilder(command).redirectErrorStream(true).start();
             int exit;
@@ -97,7 +100,7 @@ public final class CityFixtureWatchdogChecks {
                 require(bytes <= 131_072, "Watchdog diagnostic exceeded its bound");
                 result.put("diagnostic_bytes", bytes); result.put("failed_result_preserves_evidence", true);
                 result.put("blocked_core_threads_captured", true); result.put("unrelated_thread_name_redacted", true);
-            } else if (mode.equals("completed")) {
+            } else if (mode.equals("completed") || mode.equals("completed-modern")) {
                 var report = JsonParser.parseString(Files.readString(evidence.resolve("result.json"))).getAsJsonObject();
                 require(report.get("status").getAsString().equals("passed"), "Closed watchdog overwrote successful evidence");
             }
@@ -133,6 +136,7 @@ public final class CityFixtureWatchdogChecks {
         long token = lateStep.beginStep("late step", 10);
         require(!lateStep.completeStep(token, 111), "Late step completion extended its deadline");
         nativeClockChecks();
+        FlightSlowdownObservationChecks.run();
         System.out.println("CITY_WATCHDOG_ATOMIC_CHECKS_PASSED");
     }
 

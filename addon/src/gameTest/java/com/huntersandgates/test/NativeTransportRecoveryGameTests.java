@@ -44,13 +44,18 @@ public final class NativeTransportRecoveryGameTests {
     @GameTest(template = "empty", timeoutTicks = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 2200, batch = "huntersgates_native_transport_recovery")
     public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {
         var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
+        Object[] suspendedRoad = {null}; long[] pausedClock = {-1};
         long readinessStarted = System.nanoTime();
         NativeFixtureReadiness.run(helper, "native_roadside_recovery", fixture::entityChunksReady, 2200, () -> {
             if (finished[0]) return;
             try {
                 if (!published[0]) {
                     if (!fixture.entityChunksReady()) {
-                        if (++readyTicks[0] >= 180) helper.fail("Native recovery fixture entity chunks did not become ready: " + NativeFixtureReadiness.describe(fixture.level, fixture.chunks, fixture.garage.groundY() + 1, readinessStarted));
+                        int wait = ++readyTicks[0];
+                        if (wait == 1 || wait == 60 || wait == 120 || wait == 180) {
+                            com.mojang.logging.LogUtils.getLogger().info("HG_ROADSIDE_RECOVERY_READINESS wait={} {}", wait, fixture.chunkReadinessObservation());
+                        }
+                        if (wait >= 180) helper.fail("Native recovery fixture entity chunks did not become ready: " + NativeFixtureReadiness.describe(fixture.level, fixture.chunks, fixture.garage.groundY() + 1, readinessStarted));
                         return;
                     }
                     fixture.publish(helper); published[0] = true;
@@ -108,6 +113,19 @@ public final class NativeTransportRecoveryGameTests {
                     fixture.society.carrier.hg$setServices(replay.hg$getServices());
                     state = TransportService.state(fixture.level.getServer()); state.closeRoad(fixture.closedCell, true);
                     acceptedAt[0] = ticks[0];
+                    pausedClock[0] = TagParser.parseTag(state.vehicle(fixture.vehicle).nativeData()).getCompound("HuntersGatesRecovery").getLong("last");
+                    // Temporarily withhold the plan from the real readiness owner,
+                    // inside the original closure wait. Do not change game time,
+                    // physical blocks, the saved plan or the paid recovery duration.
+                    suspendedRoad[0] = fixture.roads.remove(fixture.level);
+                    helper.assertTrue(suspendedRoad[0] != null, "The native road plan was present at pickup");
+                }
+                if (acceptedAt[0] >= 0 && ticks[0] == acceptedAt[0] + 40) {
+                    var job = TagParser.parseTag(state.vehicle(fixture.vehicle).nativeData()).getCompound("HuntersGatesRecovery");
+                    helper.assertTrue(state.vehicle(fixture.vehicle).status() == VehicleStatus.RECOVERING
+                                    && job.getLong("elapsed") == 0 && job.getLong("last") > pausedClock[0],
+                            "Withheld road readiness advances only the saved observation clock, not tow progress");
+                    fixture.roads.put(fixture.level, suspendedRoad[0]); suspendedRoad[0] = null;
                 }
                 if (acceptedAt[0] >= 0 && ticks[0] == acceptedAt[0] + 80) {
                     helper.assertTrue(VehicleRecoveryService.status(fixture.owner.player, fixture.vehicle).elapsed() == 0
@@ -193,6 +211,27 @@ public final class NativeTransportRecoveryGameTests {
         boolean entityChunksReady() {
             return chunks.stream().allMatch(key -> level.areEntitiesLoaded(key)
                     && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8)));
+        }
+        // Observe both native predicates independently, without obtaining chunks,
+        // requesting tickets, processing pending tasks or changing readiness.
+        String chunkReadinessObservation() {
+            int loaded = 0, ticking = 0, both = 0, forced = 0;
+            var unavailable = new ArrayList<String>();
+            for (long key : chunks) {
+                var position = new ChunkPos(key);
+                boolean l = level.areEntitiesLoaded(key);
+                boolean t = level.isPositionEntityTicking(new BlockPos(position.getMiddleBlockX(), garage.groundY() + 1, position.getMiddleBlockZ()));
+                boolean f = level.getForcedChunks().contains(key);
+                if (l) loaded++;
+                if (t) ticking++;
+                if (l && t) both++;
+                if (f) forced++;
+                if ((!l || !t || !f) && unavailable.size() < 16)
+                    unavailable.add(position + ":loaded=" + l + ",ticking=" + t + ",forced=" + f);
+            }
+            return "dimension=" + level.dimension().location() + " gameTime=" + level.getGameTime()
+                    + " required=" + chunks.size() + " loaded=" + loaded + " ticking=" + ticking + " both=" + both
+                    + " forced=" + forced + " unavailableSample=" + unavailable;
         }
         void publish(GameTestHelper helper) {
             publish(helper, "huntersgates:delivery_van", new Actor(ActorKind.PLAYER, owner.player.getUUID()));

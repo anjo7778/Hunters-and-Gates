@@ -18,6 +18,13 @@ from test_pack import fixture, release_entry, released_jar, p
 import fetch_addon_dependencies as dependencies
 import patch_automobility
 
+def add_currency_defaults(root, lock):
+    base = Path(__file__).resolve().parents[1] / 'addon/currency-config'
+    for name in p.CURRENCY_TEXT_SETTINGS.keys() | {p.CURRENCY_COIN_CONFIG}:
+        data = (base / name).read_bytes()
+        p.atomic(root / 'overrides' / name, data)
+        lock['overrides']['overrides/' + name] = p.digest(data)
+
 
 def native_archive():
     output = io.BytesIO()
@@ -51,11 +58,15 @@ class RuntimeDeliveryTests(unittest.TestCase):
         self.plane_bytes = released_jar('simpleplanes', '5.3.9')
         self.reviewed = deepcopy(p.REVIEWED_EXTERNAL_RUNTIME)
         auto, plane = self.reviewed[658286], self.reviewed[388908]
+        currency = self.reviewed[472521]
+        self.currency_bytes = released_jar('lightmanscurrency', '1.21-2.3.0.6')
+        currency.update(sha256=p.digest(self.currency_bytes), size=len(self.currency_bytes))
         auto.update(sha256=p.digest(self.transformed), size=len(self.transformed))
         auto['sourceArtifact'].update(sha256=self.source_hash, size=len(self.source_bytes))
         plane.update(sha256=p.digest(self.plane_bytes), size=len(self.plane_bytes))
-        patch.object(p, 'REVIEWED_EXTERNAL_RUNTIME', self.reviewed).start()
+        patch.object(p, 'REVIEWED_EXTERNAL_RUNTIME', {**deepcopy(p.REVIEWED_EXTERNAL_RUNTIME), **self.reviewed}).start()
         self.blobs[auto['url']], self.blobs[plane['url']] = self.source_bytes, self.plane_bytes
+        self.blobs[currency['url']] = self.currency_bytes
 
     def sync(self, commit='a' * 40, fetch=None):
         return p.sync(self.root, self.source, commit, fetch or self.blobs.__getitem__, instance=self.instance)
@@ -68,6 +79,7 @@ class RuntimeDeliveryTests(unittest.TestCase):
             entry = release_entry(data, version='0.6.0-alpha.1')
             lock['first_party'] = [entry]
             self.blobs[entry['url']] = data
+        add_currency_defaults(self.source, lock)
         p.write_json(self.source / 'pack.lock.json', lock)
         return lock
 
@@ -77,13 +89,14 @@ class RuntimeDeliveryTests(unittest.TestCase):
         record = self.sync('b' * 40)
         _, lock = p.validate(self.source)
         self.assertEqual(len(p.read_json(self.source / 'manifest.json')['files']), 1)
-        self.assertEqual(len(p.all_mods(lock)), 4)
+        self.assertEqual(len(p.all_mods(lock)), 5)
         self.assertEqual(record['external_runtime'], candidate['external_runtime'])
         self.assertEqual(record['first_party'], candidate['first_party'])
         self.assertEqual(p.verify_installed(self.root, instance=self.instance), record)
         auto, plane = self.reviewed[658286], self.reviewed[388908]
         self.assertEqual((self.game / 'mods' / auto['filename']).read_bytes(), self.transformed)
         self.assertEqual((self.game / 'mods' / plane['filename']).read_bytes(), self.plane_bytes)
+        self.assertEqual((self.game / 'mods' / self.reviewed[472521]['filename']).read_bytes(), self.currency_bytes)
         self.assertFalse((self.game / 'mods' / auto['sourceArtifact']['filename']).exists())
         self.assertEqual((self.root / 'cache' / (self.source_hash + '.jar')).read_bytes(), self.source_bytes)
         self.assertEqual((self.root / 'cache' / (auto['sha256'] + '.jar')).read_bytes(), self.transformed)
@@ -204,12 +217,12 @@ class RuntimeDeliveryTests(unittest.TestCase):
         p.write_json(self.source / 'addon/dependencies.lock.json',
                      {'schema': 1, 'minecraft': '1.21.1', 'mods': list(self.reviewed.values())})
         combined = dependencies.dependencies(self.source, lock)
-        self.assertEqual(len(combined), 3)
-        self.assertEqual({m['runtimeGroup'] for m in combined if m['projectID'] != 1}, {'transport'})
+        self.assertEqual(len(combined), 4)
+        self.assertEqual({m['runtimeGroup'] for m in combined if m['projectID'] != 1}, {'transport', 'currency'})
         cache = self.source / 'addon/.runtime-cache'
-        for pin in (lock['mods'][0], self.reviewed[658286]['sourceArtifact'], self.reviewed[388908]):
+        for pin in (lock['mods'][0], self.reviewed[658286]['sourceArtifact'], self.reviewed[388908], self.reviewed[472521]):
             p.atomic(cache / (pin['sha256'] + '.jar'), self.blobs[pin['url']])
-        with patch.object(dependencies, 'REQUIRED_PROJECTS', frozenset({1, 658286, 388908})), contextlib.redirect_stdout(io.StringIO()):
+        with patch.object(dependencies, 'REQUIRED_PROJECTS', frozenset({1, 658286, 388908, 472521})), contextlib.redirect_stdout(io.StringIO()):
             prepared = dependencies.prepare(self.source)
         self.assertEqual({file.name for file in prepared}, {m['filename'] for m in combined})
         self.assertEqual((self.source / 'addon/.runtime-libs' / self.reviewed[658286]['filename']).read_bytes(), self.transformed)
@@ -223,6 +236,7 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         fixture(self.root)
         self.lock = p.read_json(self.root / 'pack.lock.json')
         self.lock.update(schema=3, first_party=[], external_runtime=deepcopy(list(p.REVIEWED_EXTERNAL_RUNTIME.values())))
+        add_currency_defaults(self.root, self.lock)
 
     def validate(self, lock):
         p.write_json(self.root / 'pack.lock.json', lock)
@@ -234,11 +248,16 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         combined = dependencies.dependencies(source, current)
         extra = p.read_json(source / 'addon/dependencies.lock.json')
         external = [m for m in extra['mods'] if 'fileID' not in m]
-        self.assertEqual({m['projectID'] for m in external}, set(p.REVIEWED_EXTERNAL_RUNTIME))
-        for mod in external:
+        numeric = [m for m in external if 'projectID' in m]
+        food = [m for m in external if 'projectID' not in m]
+        self.assertEqual({m['projectID'] for m in numeric}, set(p.REVIEWED_EXTERNAL_RUNTIME))
+        self.assertEqual({m['modrinthProjectID'] for m in food}, set(p.REVIEWED_FOOD_RUNTIME))
+        for mod in numeric:
             self.assertEqual(mod, p.REVIEWED_EXTERNAL_RUNTIME[mod['projectID']])
+        for mod in food:
+            self.assertEqual(mod, p.REVIEWED_FOOD_RUNTIME[mod['modrinthProjectID']])
         for mod in combined:
-            if mod['projectID'] in p.RUNTIME_GROUPS:
+            if mod.get('projectID') in p.RUNTIME_GROUPS:
                 self.assertEqual(mod['runtimeGroup'], p.RUNTIME_GROUPS[mod['projectID']])
         self.validate(self.lock)
 
@@ -290,15 +309,19 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         p.write_json(self.root / 'addon/dependencies.lock.json', extra)
         valid = deepcopy(self.lock)
         combined = dependencies.dependencies(self.root, valid)
-        # The original fixture plus the exact reviewed development pins, including
-        # Phase 2's ParCool and Epic ParCool. The external pack pins overlap the
-        # addon lock and must appear once, not be counted a second time.
-        expected = {1, 918614, 405076, 269024, 658286, 266707, 388908, 482378, 1259252, 309927}
-        self.assertEqual({mod['projectID'] for mod in combined}, expected)
+        # The fixture and every reviewed development pin appear once, including
+        # Curios, Lightman and all nine food artifacts with Modrinth identities.
+        expected_projects = {1, 918614, 405076, 269024, 658286, 266707, 388908,
+                             482378, 1259252, 309927, 472521}
+        expected_food = {'R2OftAxM', '7RX5NJsV', 'YttyNOFA', 'Ohy0TgO2', 'LBa22RMa',
+                         'oNB5jhlA', 'lhGA9TYQ', 'HJetCzWo', 'fUmGbGfK'}
+        expected = {('curseforge', project) for project in expected_projects}
+        expected |= {('modrinth', project) for project in expected_food}
+        actual = {p.dependency_identity(mod): mod for mod in combined}
+        self.assertEqual(set(actual), expected)
         self.assertEqual(len(combined), len(expected))
-        actual = {mod['projectID']: mod for mod in combined}
         for mod in extra['mods']:
-            self.assertEqual(actual[mod['projectID']], mod)
+            self.assertEqual(actual[p.dependency_identity(mod)], mod)
         changed = deepcopy(valid)
         changed['external_runtime'][0]['runtimeGroup'] = None
         with self.assertRaisesRegex(p.PackError, 'locks disagree'):

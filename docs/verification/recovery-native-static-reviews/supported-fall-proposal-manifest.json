@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "scope": "Review-only collision-qualified supported falling recovery for original NPC fixture",
+  "base": {
+    "commit": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+    "tree": "904bae4b3968f91668b92390ecc4a5009e8f8c68",
+    "fixture": "415a9d48fb35aff1400aab6048645a603b19e12c"
+  },
+  "proposal": {
+    "tree": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+    "files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "sha": "6b3d28157d9fdfa2332980cd47e52e927c99d886",
+        "bytes": 192760,
+        "sha256": "67d32383a7385a3fe66effeb83fffa9c01804d8b744da417b6430218aa778ccb",
+        "base_blob": "415a9d48fb35aff1400aab6048645a603b19e12c",
+        "diff": {
+          "additions": 134,
+          "removals": 6
+        }
+      },
+      {
+        "path": "tools/verify_npc_altar_ground_route.py",
+        "sha": "0681672585455b58218a6f464dc37d80cc7445ec",
+        "bytes": 25006,
+        "sha256": "d404d8491503ee118ecbf67779b775cea37ec8b100bdd1d741dcffc3a95c857c",
+        "base_blob": "a870394459da9b3c8c49ddec4e5a726d8645207b",
+        "diff": {
+          "additions": 149,
+          "removals": 0
+        }
+      },
+      {
+        "path": "tests/test_npc_altar_ground_route.py",
+        "sha": "408451a41892ef2db60474c5db4431d955e2edaa",
+        "bytes": 16474,
+        "sha256": "cfd5494d70d3d620a77d3b2124479f1637db92fc76dbac36ce0b5dff34334c66",
+        "base_blob": "8bfe2fa1e79ef2bf025c5d0f8a6c8f0da3afd845",
+        "diff": {
+          "additions": 97,
+          "removals": 2
+        }
+      },
+      {
+        "path": ".github/workflows/food-credits-native-diagnostic.yml",
+        "sha": "ef288560314d9847db9c0deee4c36704088e7bf5",
+        "bytes": 34467,
+        "sha256": "6629e317f4e6db83687eeaa06aaa282c8be12e17f6fa11b7d9aa8888bee6e4d1",
+        "base_blob": "45d03cf266604ddb4143e66d8ae380fc575ea442",
+        "diff": {
+          "additions": 2,
+          "removals": 2
+        }
+      }
+    ],
+    "patch_blob": "4913af8dac42350fc701a2ff905412ea358d21bb",
+    "tree_verification_blob": "e272127c14552c0ab2183abab4e8cc6a7ff4769f"
+  },
+  "evidence": {
+    "run": 47357833510,
+    "ubuntu": {
+      "job": 145127016477,
+      "original_log_summary": "73b754d3bcebc03d3103c577554b60923c5de324",
+      "world": "0425c845-6b16-4784-9432-d634e25d4f50"
+    },
+    "windows": {
+      "job": 145127015973,
+      "original_log_summary": "88cef4b1bed883f9066e4795b1f7ce97f2a16a08",
+      "world": "04fd8042-2c8e-461c-8636-a4e90b249a45"
+    },
+    "both_original_verdicts": "failure",
+    "observed_condition": "At the original stage4 bound, each final support query was ready and in-room but returned zero faces/levels at the current height and within one metre below. All standing transitions were completed and invalidations=0. No post-boss entrant approach occurred.",
+    "distinct_earlier_refusals": "Ubuntu first_draft overlap and Windows original boss overlap were actual separate first refusals with native noCollision=true; those overlap guards remain intact.",
+    "limits": "The reports authenticate original hosted log/source/world/official ZIP metadata and upload digest; ZIP/XML/source inventories have not been independently decoded for736. Neither historical writer of the final unsupported position nor904 post-boss approach cause is attributed."
+  },
+  "correction": {
+    "trigger": "Only after the original exact-height and one-metre support/clearance recovery fails with the near support list empty.",
+    "landing": "At most16 descending one-metre support windows including the original already-evaluated near query, clipped by the existing original-room helper. Select the nearest actual returned top; no movement without a captured actual landing. The original exact-height lookups and subsequent support revalidation are separately retained queries.",
+    "pending": "Separate GroundFallRecovery; at most16 pure downward segments, each<=1m through unchanged player-only adapter. Never relabel unsupported intermediates as completed standing transitions. No upward/horizontal movement or flight/state/health writes.",
+    "revalidation": "At each turn recheck exact expected player position, actual supported landing and all remaining original swept volumes, room/readiness/noCollision/pickable conditions. Position/landing change invalidates the fall without awarding success. Original overlap is never bypassed.",
+    "completion": "Only the actual supported landing completes falling. Pending fall blocks original scan/attacks and post-boss entry. Original actual altar pick/attack and NPC boss kill/custody remain authoritative.",
+    "cadence": "New support search>=20ticks; one actual downward segment per original navigation turn. Original fight10000ticks/400attacks, custody4000ticks, native/wall limits,16tickets and4m base adapter unchanged.",
+    "existing": "Original GroundTransition, one-metre projection/standing-drop checks, route planner, direct altar/ordinary melee targeting, core/party/entrant authority and all original damage/AI/equipment/resources remain byte-identical apart from explicit pending-fall gate."
+  },
+  "diagnostics": {
+    "file": "npc-altar-ground-route-observation.json",
+    "max_utf8_bytes_including_newline": 32768,
+    "original_standing_retention": "Unchanged first4 plus latest standing segments and honest omission count.",
+    "fall_retention": "Separate vertical_recovery object: first/last actual landing search and first/latest actual falling segment, capped16windows/16segments/2samples, counters/pending/actual floor AABB/geometry/revalidation/NPC facts.",
+    "failure_retention": "Existing bounded recovery observer records actual support queries, first/last false guards and pending fall position/landing/sweep/navigation refusal; no new diagnostic authority or acceptance shortcut."
+  },
+  "validation": {
+    "original_route_test_bodies_byte_identical": true,
+    "original_route_methods": 12,
+    "new_route_methods": 5,
+    "total_route_methods": 17,
+    "original_schema_tests": 20,
+    "entrant_approach_tests": 6,
+    "new_controls": [
+      "Actual two-segment landing, pending state and required completion",
+      "No upward/horizontal/skipped or >1m segment",
+      "Actual floor support/all original collision/readiness/NPC/ticket guards",
+      "Finite windows/cadence/counts/deadline corruption",
+      "Captured landing cannot silently change"
+    ],
+    "same_commands": true,
+    "workflow_delta": "Only name and new branch diagnostic/food-credits-npc-supported-fall-20261204; original native, strict custody, provider matrix, source/marker binding, all validators and retention stay.",
+    "execution": false,
+    "limitation": "Executor unavailable: static patch/tree/lexical review only; no local Java/Python/native execution."
+  },
+  "review_status": "Awaiting independent Currency and final root review; no reference or native run authorized by this proposal."
+}

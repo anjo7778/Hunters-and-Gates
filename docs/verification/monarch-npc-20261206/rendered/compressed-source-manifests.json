@@ -1,0 +1,32 @@
+{
+  "scope": "Lossless archival compression of original source manifests; metadata and recorded source tags are unchanged.",
+  "gzip": {
+    "level": 9,
+    "mtime": 0,
+    "embedded_filename": ""
+  },
+  "files": [
+    {
+      "path": "source-before.json.gz",
+      "encoding": "gzip",
+      "bytes": 199275,
+      "sha256": "7ce12c6727c5c9a0910d300ad23f4bc9b6dd053a333cd7fdfd829c095adcd990",
+      "original_path": "source-before.json",
+      "original_bytes": 660155,
+      "original_sha256": "bbe88bb54db10f2c4a310d84fe45e1db25243f64f529214d026a69ce8fd7d10a",
+      "decompressed_byte_identical": true,
+      "extraction_command": "gzip -dc source-before.json.gz > source-before.json"
+    },
+    {
+      "path": "source-after.json.gz",
+      "encoding": "gzip",
+      "bytes": 199275,
+      "sha256": "63d564b599afc7ee98298c5e2aabaf16efeb172f57dacbed5a2d5862368a9f25",
+      "original_path": "source-after.json",
+      "original_bytes": 660155,
+      "original_sha256": "759470a6fd8cfe365142d8a61a151df29f10e35a34dd81c679cf8e416d373a10",
+      "decompressed_byte_identical": true,
+      "extraction_command": "gzip -dc source-after.json.gz > source-after.json"
+    }
+  ]
+}

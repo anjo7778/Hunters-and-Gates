@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "source": "daa2064424bbd1b092ad58b7f04ebe76bc5a18a4",
+  "source_mode": "exact_committed",
+  "run": "3721f3d6-74cb-471b-9dd9-bfe6d505310c",
+  "runtime_profile": "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+  "timeout_seconds": 240,
+  "prepared_manifest_sha256": "6b2c9cdce3cf8aa7f2cc7d15d9a9cff3f3fa7a943338fb5caf19161885e4f3b4",
+  "started": "2026-12-07T16:07:51.710126+00:00",
+  "java": "/workspace/scratch/80d56686e057/jdk21/bin/java",
+  "processes": [
+    {
+      "stage": "seed",
+      "timed_out": false,
+      "pid": 22,
+      "exit_code": 0,
+      "wall_seconds": 41.645,
+      "log_sha256": "42c31703eb83c8d451732146014e58826afe8b4f4ce47a90b6508b330e085a36"
+    },
+    {
+      "stage": "migrate",
+      "timed_out": false,
+      "pid": 119,
+      "exit_code": 0,
+      "wall_seconds": 40.073,
+      "log_sha256": "81356409f43fc5e1092e4ba26049b10147f08b4dbeed512c99c73d1215ab60f7"
+    },
+    {
+      "stage": "reopen",
+      "timed_out": false,
+      "pid": 212,
+      "exit_code": 0,
+      "wall_seconds": 55.468,
+      "log_sha256": "fa93afe5a91f075270ac4d66ffdc54deb2195f8f6ddbf236924a6acb3663476b"
+    }
+  ],
+  "scope": "native fixture-only SavedData aliases; genuine old-code payloads, verified stopped-world copy, separate-process schema12 reopen",
+  "live_backup": {
+    "minecraft_pid": 22,
+    "backup_pid": 98,
+    "process_alive_before": true,
+    "process_alive_after": true,
+    "exit_code": 1,
+    "destination_absent": true,
+    "world": "/workspace/scratch/46b6d3246026/hunters-and-gates/addon/build/monster-save-migration/runs/3721f3d6-74cb-471b-9dd9-bfe6d505310c/original/native-world",
+    "stderr_sha256": "d71f69769c4958e12f3326353cde14c387bc6e2dfc30a930d6e0cd59eb81e6ff"
+  },
+  "copy_was_byte_identical": true,
+  "original_inventory_sha256": "b9dce1788dc9e6b3474f96c9389d33325595f1c07d91217808c98f2af9f52550",
+  "original_world_unchanged": true,
+  "backup_unchanged": true,
+  "finished": "2026-12-07T16:10:13.608910+00:00"
+}

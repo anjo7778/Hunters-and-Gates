@@ -1,10 +1,11 @@
 package com.huntersandgates.worldgen;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -92,13 +93,17 @@ public final class WorldCityServer {
         Optional<Boolean> request = owner != null && owner.getId() != null
                 ? NewWorldCityHandoff.consume(root, owner.getId()) : Optional.empty();
         if (owner == null) NewWorldCityHandoff.cancel();
+        if (CityProviderServer.usesReplacementGenerator(level)) {
+            NOTICES.put(level,"Native replacement generator owns this world. Legacy physical city construction is inactive.");
+            return;
+        }
         var storage = level.getDataStorage();
         // get() only reads an existing checkpoint. Its supplier is never used to
         // initialize one; all intentional first-world writes remain below.
         var factory = new SavedData.Factory<WorldCitySavedData>(
                 WorldCitySavedData::unreadableFile, WorldCitySavedData::load, null);
         WorldCitySavedData saved = storage.get(factory, WorldCitySavedData.NAME);
-        boolean checkpointFileExists = Files.exists(root.resolve("data").resolve(WorldCitySavedData.NAME + ".dat")) || Files.exists(root.resolve("data").resolve(WorldCitySavedData.NAME + ".dat_old"));
+        boolean checkpointFileExists = SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),WorldCitySavedData.NAME);
         if (saved == null && checkpointFileExists) saved = WorldCitySavedData.unreadableFile();
         // A failed writer may have changed CARVERS blocks. Refuse this schema-3
         // world before any fallback, including a missing optional native runtime.

@@ -2,6 +2,8 @@ package com.huntersandgates.transport.service;
 
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
+import com.huntersandgates.transport.roads.NativeStreetCorridor;
+import com.huntersandgates.transport.roads.NativeStreetStrip;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -10,6 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.TreeSet;
@@ -19,12 +22,24 @@ import java.nio.charset.StandardCharsets;
 /** Native vehicles and service planning consume the same frozen physical road graph. */
 public final class RoadVehicleRoute {
     public record Sample(double x, double y, double z, double distance, int segment) {}
+    private static final String NATIVE_PROVIDER = "native-road/v1/", NATIVE_SURFACE = "native-surface/v1/";
+    private record NativeSource(String provider, int halfWidth, NativeStreetCorridor.Result evidence, String fingerprint) {}
+    /** Only geometry identity, never an endpoint permission or saved commissioning token. */
+    public record NativeReference(String providerFingerprint, int halfWidth, String fingerprint, List<Point> corners) {
+        public NativeReference { corners = List.copyOf(corners); }
+        /** The observer's bounded strip length may require collinear breakpoints. */
+        public List<Point> observationCorners() { return observationPoints(corners); }
+    }
     public static final class Path {
         private final List<Point> points;
         private final long[] distances;
-        private final boolean[] laneJoins;
+        private final RoadLaneGeometry laneGeometry;
         private final RoadConstructionPlan plan;
+        private final NativeSource nativeSource;
         Path(List<Point> points, RoadConstructionPlan plan) {
+            this(points,plan,null);
+        }
+        private Path(List<Point> points, RoadConstructionPlan plan, NativeSource nativeSource) {
             List<Point> compact = new ArrayList<>();
             for (Point point : points) {
                 if (!compact.isEmpty() && compact.getLast().equals(point)) continue;
@@ -36,19 +51,48 @@ public final class RoadVehicleRoute {
                 }
                 compact.add(point);
             }
-            this.points = List.copyOf(compact); this.plan = plan; distances = new long[this.points.size()];
+            this.points = List.copyOf(compact); this.plan = plan; this.nativeSource = nativeSource; distances = new long[this.points.size()];
             for (int i = 1; i < this.points.size(); i++) distances[i] = distances[i - 1] + length(this.points.get(i - 1), this.points.get(i));
-            laneJoins = laneJoins();
+            laneGeometry = new RoadLaneGeometry(this.points.stream().map(p -> new RoadLaneGeometry.Point(p.x(),p.z())).toList());
         }
         public List<Point> points() { return points; }
         /** Reuse the same surveyed geometry; do not plan a new return shortcut. */
         public Path reversed(){
+            if (nativeSource != null) {
+                var evidence=nativeSource.evidence();
+                var reversed=new NativeStreetCorridor.Result(evidence.distance(),evidence.inspected(),
+                        evidence.centerline().reversed(),evidence.footprint(),null);
+                return observed(nativeSource.provider(),reversed,nativeSource.halfWidth()).orElseThrow();
+            }
             var reverse=new ArrayList<>(points);Collections.reverse(reverse);return new Path(reverse,plan);
         }
         public long distance() { return distances[distances.length - 1]; }
-        public String fingerprint() { return plan.fingerprint().substring(0,32) + "-" + UUID.nameUUIDFromBytes(points.toString().getBytes(StandardCharsets.UTF_8)); }
-        public List<String> cells() { Set<String> cells = new TreeSet<>(); for(int i=1;i<points.size();i++)cells.addAll(RoadVehicleRoute.cells(points.get(i-1),points.get(i))); return List.copyOf(cells); }
+        public boolean nativeObserved() { return nativeSource != null; }
+        public String nativeProviderFingerprint() { return nativeSource == null ? null : nativeSource.provider(); }
+        public int nativeHalfWidth() { return nativeSource == null ? 0 : nativeSource.halfWidth(); }
+        public String sourceFingerprint() { return nativeSource == null ? plan.fingerprint() : nativeSource.fingerprint(); }
+        public OptionalInt surface16(int x,int z) {
+            if(nativeSource!=null) {
+                Integer height=nativeSource.evidence().footprint().get(new NativeStreetStrip.Point(x,z));
+                return height==null?OptionalInt.empty():OptionalInt.of(height);
+            }
+            var column=plan.surface(x,z);
+            return column.isEmpty()?OptionalInt.empty():OptionalInt.of(column.get().halfY()*8);
+        }
+        public String fingerprint() { return nativeSource == null
+                ? plan.fingerprint().substring(0,32) + "-" + UUID.nameUUIDFromBytes(points.toString().getBytes(StandardCharsets.UTF_8))
+                : "native-" + nativeSource.fingerprint(); }
+        public List<String> cells() {
+            Set<String> cells = new TreeSet<>();
+            if(nativeSource!=null)nativeSource.evidence().footprint().keySet().forEach(p->cells.add(cell(p.x(),p.z())));
+            else for(int i=1;i<points.size();i++)cells.addAll(RoadVehicleRoute.cells(points.get(i-1),points.get(i)));
+            return List.copyOf(cells);
+        }
         public List<String> remainingCells(double along) {
+            // A bounded native snapshot retains all observed lane/apron cells
+            // until arrival. Dropping a centerline cell cannot drop an adjacent
+            // lane or a shared turning square from closure enforcement.
+            if(nativeSource!=null)return cells();
             along = Math.clamp(along, 0, distance()); int segment = 1;
             while (segment < distances.length - 1 && distances[segment] < along) segment++;
             Point a = points.get(segment - 1), b = points.get(segment);
@@ -63,63 +107,26 @@ public final class RoadVehicleRoute {
         public List<String> references() {
             List<String> result = new ArrayList<>(cells());
             for (int i=0;i<points.size();i++) result.add("point/"+i+"/"+points.get(i).x()+"/"+points.get(i).z());
+            if(nativeSource!=null) {
+                result.add(NATIVE_PROVIDER+nativeSource.provider()+"/"+nativeSource.halfWidth());
+                result.add(NATIVE_SURFACE+nativeSource.fingerprint());
+            }
             return List.copyOf(result);
         }
         public Sample sample(double along, double laneOffset) {
-            along = Math.clamp(along, 0, distance()); int segment = 1;
-            while (segment < distances.length - 1 && distances[segment] < along) segment++;
-            Point a = points.get(segment - 1), b = points.get(segment);
-            double t = (along - distances[segment - 1]) / Math.max(1, distances[segment] - distances[segment - 1]);
-            double x = a.x() + (b.x() - a.x()) * t, z = a.z() + (b.z() - a.z()) * t;
-            double dx = Math.signum(b.x() - a.x()), dz = Math.signum(b.z() - a.z());
-            // Join opposite lanes at separate miter points on the existing
-            // turning apron. Short U-turn and terminal clusters retain the
-            // original center approach; a reversed inner lane is not safe.
-            double fromStart = along - distances[segment - 1], toEnd = distances[segment] - along;
-            boolean joinedStart = laneJoins[segment - 1], joinedEnd = laneJoins[segment];
-            double offset = laneOffset * Math.min(joinedStart ? 1 : Math.clamp(fromStart / 8, 0, 1),
-                    joinedEnd ? 1 : Math.clamp(toEnd / 8, 0, 1));
-            x -= dz * offset; z += dx * offset;
-            double startWeight = joinedStart ? Math.clamp(1 - fromStart / 8, 0, 1) : 0;
-            double endWeight = joinedEnd ? Math.clamp(1 - toEnd / 8, 0, 1) : 0;
-            // Overlapping transitions are admitted only on short S links.
-            // Their two adjacent normals agree, so retain one full miter
-            // contribution instead of adding the same lane offset twice.
-            double weightTotal = Math.max(1, startWeight + endWeight);
-            if (startWeight > 0) {
-                Point previous = points.get(segment - 2);
-                double weight = startWeight / weightTotal;
-                x -= Math.signum(a.z() - previous.z()) * offset * weight;
-                z += Math.signum(a.x() - previous.x()) * offset * weight;
+            var at=laneGeometry.sample(along,laneOffset);
+            if(nativeSource!=null) {
+                // A finite lane such as 3.25 may still round to measured column 3.
+                // Require that exact footprint cell, never extrapolate its height.
+                double rx=Math.floor(at.x()+.5),rz=Math.floor(at.z()+.5);
+                if(rx<Integer.MIN_VALUE||rx>Integer.MAX_VALUE||rz<Integer.MIN_VALUE||rz>Integer.MAX_VALUE)
+                    throw new IllegalStateException("Native vehicle route escaped its observed surface");
+                var height=surface16((int)rx,(int)rz);
+                if(height.isEmpty())throw new IllegalStateException("Native vehicle route escaped its observed surface");
+                return new Sample(at.x()+.5,height.getAsInt()/16.0,at.z()+.5,at.distance(),at.segment());
             }
-            if (endWeight > 0) {
-                Point next = points.get(segment + 1);
-                double weight = endWeight / weightTotal;
-                x -= Math.signum(next.z() - b.z()) * offset * weight;
-                z += Math.signum(next.x() - b.x()) * offset * weight;
-            }
-            var surface = plan.surface((int) Math.round(x), (int) Math.round(z)).orElseThrow(() -> new IllegalStateException("Vehicle route escaped its surveyed surface"));
-            return new Sample(x + 0.5, surface.surfaceY(), z + 0.5, along, segment);
-        }
-        private boolean[] laneJoins() {
-            boolean[] joined = new boolean[points.size()];
-            for (int at = 1; at < points.size() - 1; at++)
-                joined[at] = (points.get(at - 1).x() == points.get(at).x()) != (points.get(at).x() == points.get(at + 1).x());
-            for (int edge = 0; edge < points.size() - 1; edge++) {
-                if (distances[edge + 1] - distances[edge] >= 8) continue;
-                boolean sameOuterDirection = edge > 0 && edge + 2 < points.size()
-                        && Math.signum(points.get(edge).x() - points.get(edge - 1).x()) == Math.signum(points.get(edge + 2).x() - points.get(edge + 1).x())
-                        && Math.signum(points.get(edge).z() - points.get(edge - 1).z()) == Math.signum(points.get(edge + 2).z() - points.get(edge + 1).z());
-                if (!sameOuterDirection) joined[edge] = joined[edge + 1] = false;
-            }
-            // A short connected cluster uses one policy on both sides of each
-            // shared vertex. Two linear passes propagate an unsafe U/terminal
-            // boundary, preserving the old continuous taper for that cluster.
-            for (int at = 1; at < points.size(); at++)
-                if (distances[at] - distances[at - 1] < 8 && !joined[at - 1]) joined[at] = false;
-            for (int at = points.size() - 2; at >= 0; at--)
-                if (distances[at + 1] - distances[at] < 8 && !joined[at + 1]) joined[at] = false;
-            return joined;
+            var surface=plan.surface((int)Math.round(at.x()),(int)Math.round(at.z())).orElseThrow(() -> new IllegalStateException("Vehicle route escaped its surveyed surface"));
+            return new Sample(at.x()+0.5,surface.surfaceY(),at.z()+0.5,at.distance(),at.segment());
         }
         public double project(double x, double z, double previous) {
             double best = Math.clamp(previous, 0, distance()), squared = Double.POSITIVE_INFINITY;
@@ -135,6 +142,123 @@ public final class RoadVehicleRoute {
             return Math.max(previous - 4, best);
         }
     }
+    /** Feed a bounded native observation to the existing route owner. No road
+     * registry, ticket, facility, historical construction proof or live safety
+     * state is created by this pure factory. */
+    public static Optional<Path> observed(String providerFingerprint, NativeStreetCorridor.Result evidence,int halfWidth) {
+        if(!digest(providerFingerprint)||evidence==null||RoadLaneGeometry.observed(evidence,halfWidth).isEmpty())return Optional.empty();
+        try {
+            var points=new ArrayList<Point>();
+            for(var sample:evidence.centerline())points.add(new Point(sample.point().x(),sample.point().z()));
+            // Path compaction follows exactly the same rules as legacy routes.
+            var source=new NativeSource(providerFingerprint,halfWidth,evidence,nativeFingerprint(providerFingerprint,halfWidth,evidence));
+            var path=new Path(points,null,source);
+            var checked=NativeStreetCorridor.inspect(observationPoints(path.points()).stream()
+                    .map(p->new NativeStreetStrip.Point(p.x(),p.z())).toList(),halfWidth,(x,z)->{
+                Integer height=evidence.footprint().get(new NativeStreetStrip.Point(x,z));
+                return height==null?NativeStreetStrip.Column.unavailable(NativeStreetStrip.Reason.NO_PAVEMENT)
+                        :new NativeStreetStrip.Column(NativeStreetStrip.Reason.CLEAR,height);
+            });
+            // Extra unverified columns must not become an escape route for a
+            // wider steering query or silently change the persisted identity.
+            return checked.clear()&&checked.centerline().equals(evidence.centerline())&&checked.footprint().equals(evidence.footprint())
+                    ?Optional.of(path):Optional.empty();
+        } catch(IllegalArgumentException invalid) { return Optional.empty(); }
+    }
+
+    /** Read exact saved geometry before re-observing it; never searches a new
+     * shortcut when restoring a ticket's original references. */
+    public static Optional<NativeReference> nativeReference(List<String> references) {
+        if(references==null||references.size()<5||references.size()>512)return Optional.empty();
+        try {
+            var providerEntry=references.get(references.size()-2);
+            var surfaceEntry=references.getLast();
+            if(providerEntry==null||surfaceEntry==null||!providerEntry.startsWith(NATIVE_PROVIDER)||!surfaceEntry.startsWith(NATIVE_SURFACE))return Optional.empty();
+            var fields=providerEntry.substring(NATIVE_PROVIDER.length()).split("/",-1);
+            if(fields.length!=2||!digest(fields[0])||!fields[1].matches("[1-3]"))return Optional.empty();
+            String surface=surfaceEntry.substring(NATIVE_SURFACE.length());if(!digest(surface))return Optional.empty();
+            var corners=new ArrayList<Point>();var savedCells=new ArrayList<String>();boolean foundPoint=false;
+            for(int i=0;i<references.size()-2;i++) {
+                String ref=references.get(i);if(ref==null||ref.length()>128)return Optional.empty();
+                if(ref.startsWith("point/")) {
+                    foundPoint=true;String[] at=ref.split("/",-1);
+                    if(at.length!=4||!at[1].equals(Integer.toString(corners.size())))return Optional.empty();
+                    var point=new Point(Integer.parseInt(at[2]),Integer.parseInt(at[3]));
+                    if(!at[2].equals(Integer.toString(point.x()))||!at[3].equals(Integer.toString(point.z())))return Optional.empty();
+                    corners.add(point);
+                } else if(!foundPoint&&ref.startsWith("cell/"))savedCells.add(ref);
+                else return Optional.empty();
+            }
+            if(corners.size()<2||corners.size()>NativeStreetCorridor.MAX_SEGMENTS+1)return Optional.empty();
+            // Validate shape, bounds and repeated centerline without any
+            // pavement claims or world reads.
+            observationPoints(corners);
+            if(!nativeCells(corners,Integer.parseInt(fields[1])).equals(savedCells))return Optional.empty();
+            // Canonical references cannot smuggle redundant points into a save.
+            for(int i=1;i<corners.size()-1;i++) {
+                var a=corners.get(i-1);var b=corners.get(i);var c=corners.get(i+1);
+                if(a.x()==b.x()&&b.x()==c.x()||a.z()==b.z()&&b.z()==c.z())return Optional.empty();
+            }
+            return Optional.of(new NativeReference(fields[0],Integer.parseInt(fields[1]),"native-"+surface,corners));
+        } catch(IllegalArgumentException malformed) { return Optional.empty(); }
+    }
+
+    public static Optional<Path> restoreObserved(String providerFingerprint, NativeStreetCorridor.Result evidence,
+                                                int halfWidth,List<String> references) {
+        var descriptor=nativeReference(references);
+        if(descriptor.isEmpty()||!descriptor.get().providerFingerprint().equals(providerFingerprint)
+                ||descriptor.get().halfWidth()!=halfWidth)return Optional.empty();
+        return observed(providerFingerprint,evidence,halfWidth).filter(path->path.references().equals(references));
+    }
+
+    private static List<Point> observationPoints(List<Point> corners) {
+        if(corners.size()<2||corners.size()>NativeStreetCorridor.MAX_SEGMENTS+1)throw new IllegalArgumentException("Invalid native route corners");
+        var result=new ArrayList<Point>();result.add(corners.getFirst());long total=0;
+        var seen=new java.util.HashSet<Point>();seen.add(corners.getFirst());
+        for(int i=1;i<corners.size();i++) {
+            Point a=corners.get(i-1),b=corners.get(i);long length=length(a,b);
+            if(a.equals(b)||a.x()!=b.x()&&a.z()!=b.z()||length>NativeStreetCorridor.MAX_DISTANCE
+                    ||(total+=length)>NativeStreetCorridor.MAX_DISTANCE)throw new IllegalArgumentException("Invalid native route extent");
+            int dx=Integer.compare(b.x(),a.x()),dz=Integer.compare(b.z(),a.z());
+            for(int step=1;step<=length;step++)if(!seen.add(new Point(a.x()+dx*step,a.z()+dz*step)))
+                throw new IllegalArgumentException("Native route repeats its centerline");
+            for(int step=NativeStreetStrip.MAX_LENGTH;step<length;step+=NativeStreetStrip.MAX_LENGTH)
+                result.add(new Point(a.x()+dx*step,a.z()+dz*step));
+            result.add(b);
+            if(result.size()>NativeStreetCorridor.MAX_SEGMENTS+1)throw new IllegalArgumentException("Native route exceeds segment budget");
+        }
+        return List.copyOf(result);
+    }
+    /** Derive only coarse closure identities from the bounded strip/apron
+     * geometry. No height, physical proof or service admission is fabricated. */
+    private static List<String> nativeCells(List<Point> corners,int halfWidth) {
+        var cells=new TreeSet<String>();
+        for(int i=1;i<corners.size();i++) {
+            Point a=corners.get(i-1),b=corners.get(i);
+            if(a.x()==b.x())addCells(cells,a.x()-halfWidth,Math.min(a.z(),b.z()),a.x()+halfWidth,Math.max(a.z(),b.z()));
+            else addCells(cells,Math.min(a.x(),b.x()),a.z()-halfWidth,Math.max(a.x(),b.x()),a.z()+halfWidth);
+        }
+        for(int i=1;i<corners.size()-1;i++) {
+            Point a=corners.get(i-1),b=corners.get(i),c=corners.get(i+1);
+            if((a.x()==b.x())!=(b.x()==c.x()))
+                addCells(cells,b.x()-halfWidth,b.z()-halfWidth,b.x()+halfWidth,b.z()+halfWidth);
+        }
+        return List.copyOf(cells);
+    }
+    private static void addCells(Set<String> cells,int minX,int minZ,int maxX,int maxZ) {
+        for(int z=Math.floorDiv(minZ,256);z<=Math.floorDiv(maxZ,256);z++)
+            for(int x=Math.floorDiv(minX,256);x<=Math.floorDiv(maxX,256);x++)cells.add("cell/"+x+"/"+z);
+    }
+    private static String nativeFingerprint(String provider,int halfWidth,NativeStreetCorridor.Result evidence) {
+        var canonical=new StringBuilder("huntersgates:native_road:1\n").append(provider).append('\n').append(halfWidth).append('\n');
+        for(var sample:evidence.centerline())canonical.append("c/").append(sample.point().x()).append('/').append(sample.point().z()).append('/').append(sample.surface16()).append('\n');
+        evidence.footprint().entrySet().stream().sorted(Map.Entry.comparingByKey(Comparator.comparingInt(NativeStreetStrip.Point::x)
+                .thenComparingInt(NativeStreetStrip.Point::z))).forEach(entry->canonical.append("s/").append(entry.getKey().x()).append('/')
+                        .append(entry.getKey().z()).append('/').append(entry.getValue()).append('\n'));
+        try {return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(canonical.toString().getBytes(StandardCharsets.UTF_8)));}
+        catch(java.security.NoSuchAlgorithmException impossible) {throw new IllegalStateException(impossible);}
+    }
+    private static boolean digest(String value) { return value!=null&&value.matches("[0-9a-f]{64}"); }
     private record Edge(int to, long distance) {}
     private record Visit(int vertex, long distance) {}
     private final RoadConstructionPlan plan;

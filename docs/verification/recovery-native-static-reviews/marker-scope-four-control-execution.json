@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "actual_four_entrant_target_scope_controls",
+  "source_snapshot": "/workspace/scratch/d0d3d098e659/integration-work",
+  "source_is_partial_not_clean_git_checkout": true,
+  "source_files": {
+    "tools/verify_npc_aegis_acquisition.py": {
+      "bytes": 39577,
+      "git_blob": "532161c1befca742a83ae02de5db23774f4c7c0f",
+      "sha256": "55470abc6c9fdade9d953bb56c187e1f3425bbed87552d9774519dedb858f703"
+    },
+    "tests/test_npc_aegis_evidence.py": {
+      "bytes": 44134,
+      "git_blob": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4",
+      "sha256": "2a66b1b45890f85835643e2dbd5f214243a56227a487ff1ae4f591ceeb0722c3"
+    },
+    "tools/verify_god_acquisition.py": {
+      "bytes": 15605,
+      "git_blob": "cfdb21c6da7adb175f7a8b7d9809a975e1a25bc0",
+      "sha256": "b70b22a95a5504df1ec573debaf058f3c153c7ae6bfd6cca9bebbba54f076058"
+    }
+  },
+  "post_run_source_files": {
+    "tools/verify_npc_aegis_acquisition.py": {
+      "bytes": 39577,
+      "git_blob": "532161c1befca742a83ae02de5db23774f4c7c0f",
+      "sha256": "55470abc6c9fdade9d953bb56c187e1f3425bbed87552d9774519dedb858f703"
+    },
+    "tests/test_npc_aegis_evidence.py": {
+      "bytes": 44134,
+      "git_blob": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4",
+      "sha256": "2a66b1b45890f85835643e2dbd5f214243a56227a487ff1ae4f591ceeb0722c3"
+    },
+    "tools/verify_god_acquisition.py": {
+      "bytes": 15605,
+      "git_blob": "cfdb21c6da7adb175f7a8b7d9809a975e1a25bc0",
+      "sha256": "b70b22a95a5504df1ec573debaf058f3c153c7ae6bfd6cca9bebbba54f076058"
+    }
+  },
+  "unchanged_base_import_materialized_from": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_npc_aegis_evidence.py",
+    "-k",
+    "EntrantTargetScopeTests",
+    "-v"
+  ],
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "elapsed_seconds": 0.10481023788452148,
+  "exit_code": 0,
+  "all_four_passed_without_skip": true,
+  "stdout": {
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 878,
+    "git_blob": "b04e08f608e5c6eab8768eec95ade65bf93e3a52",
+    "sha256": "c489d5a8e5c00669051aa5f74145c7d48eac45645c1039a65e2b56be75e89498"
+  },
+  "native_execution": false,
+  "original59_suites_rerun": false,
+  "only_four_additive_controls_executed": true
+}

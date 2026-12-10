@@ -8,6 +8,47 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Accepted-main reconciliation in progress
+
+The fresh `a005a83e5cfde262b2daa1aa6e7dd710a53e1841` generated run corrects
+the observer-death blocker: the isolated observer survives 206 actual Mob
+attacks across five native types. Genuine finite extraction and input carrying
+reach ticks 537/557; original Society refill carrying reaches tick 25041.
+It then **fails** the unchanged filled-cistern deadline at tick 29306.
+All 11,780 recorded inputs remain unchanged. This is not a lifecycle pass.
+Original failed world, logs, framebuffer, owner NBT and process receipts remain
+retained on the local J evidence volume.
+
+The obstruction is a real empty native taxi with intact saved trip and
+registration, but no active road driver. Body
+`27a01cfa-b54a-3d06-8705-e0f2b6941a1e` belongs to registered vehicle
+`05c682a4-4b96-319f-89c3-cb94c0083bd2` and saved trip
+`da4c8a9a-2e5b-4403-8307-6168b93237a2`. The diagnostic `blockingTrip=none`
+means no active driver, not a missing saved trip tag. No body, obstacle,
+passenger, cargo, fare or resource is removed or moved to bypass it.
+
+An isolated candidate reconciles Municipal `a005a83e` with accepted main merge
+`65fd35aeec8200cf58aff5d9ad180e502e28e757` (merged PR #305). Main's native-body
+registration owner retains drivers during actual HIDDEN visibility, rejects
+same-UUID impostors and settles actual removal. Its five native driver
+visibility cases remain required alongside Municipal's new-generation stuck
+counter and observer-scope cases. No unfinished city draft is imported.
+
+The reconciliation preserves municipal suppliers, finite utility transactions,
+crew/cargo custody, actual service payments and new-generation reset alongside
+main's checkpoint guard, provider admission, unique-claim isolation and monetary
+labels. Strict native/restart readers now name the explicit accepted-main
+baseline profile. The source-derived inventory includes both new native
+rollback generators; experimental food/Credits sources retain separate explicit
+profiles. Exact compiled/source metadata, runtime hashes, full case
+multiplicities, native resource caps, failure/skip rejection and original
+lifecycle assertions remain mandatory. Sixteen inventory reader controls pass;
+this does not qualify the combined native or rendered lifecycle.
+
+The remaining full build and native/restart/rendered acceptance use CI. Local
+work is limited to merge debugging and focused verifier checks. Main, releases
+and installed Test Studio state remain unchanged. No completion is claimed.
+
 ## Continued full acceptance: isolate the noncombat observer
 
 The user requested correction of the observer-death blocker and completion of

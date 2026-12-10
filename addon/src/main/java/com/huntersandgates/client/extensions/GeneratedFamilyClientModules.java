@@ -5,8 +5,10 @@ public final class GeneratedFamilyClientModules {
     private GeneratedFamilyClientModules() {}
     public static java.util.List<FamilyClientModule> create() {
         return java.util.List.of(
+                scoped("destruction", new com.huntersandgates.families.destruction.client.DestructionClientModule()),
                 scoped("earth", new com.huntersandgates.families.earth.client.EarthClientModule()),
-                scoped("gate_of_babylon", new com.huntersandgates.families.gate_of_babylon.client.TreasuryClientModule())
+                scoped("gate_of_babylon", new com.huntersandgates.families.gate_of_babylon.client.TreasuryClientModule()),
+                scoped("sans", new com.huntersandgates.families.sans.client.MonarchJudgmentClientModule())
         );
     }
     private static <T extends FamilyClientModule> T scoped(String family,T provider) {

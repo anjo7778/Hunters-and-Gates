@@ -16,6 +16,7 @@ public final class SansModule implements FamilyModule {
     public static DeferredHolder<EntityType<?>,EntityType<ColossusLeaseAnchor>> COLOSSUS_ANCHOR;
     public static DeferredHolder<EntityType<?>,EntityType<OsteoforgeManifestation>> OSTEOFORGE_ANCHOR;
     public void register(Registrar registrar){
+        MonarchJudgmentRegistration.register(registrar);
         SansNativeCombatRegistration.register(registrar);
         COLOSSUS_ANCHOR=registrar.<ColossusLeaseAnchor>controller("colossus_anchor",
                 (type,level)->new ColossusLeaseAnchor(type,level,ColossusRegistration.BODY::get),.1f,.1f);

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "independent_read_only_npc_fixture_source_review",
+  "base_commit": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+  "base_blob": "210e9d35b57aefc1ce97d4707bd5dcae3d073b0e",
+  "candidate": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "bytes": 137168,
+    "sha256": "ad46241d8a5dd0f3fa5a5acebc3ecbd4756995b95543fa713080a3064c50c911",
+    "git_blob": "547910b545d964a7410767ad477232b1507254bc",
+    "sha1": "41a9d3b7e5c633dccfadedd65f35003f49074213"
+  },
+  "required_helper_blob": "5d975027cf9dc83bb16e678b0020fdd1cdecca75",
+  "outcome": "Approved static Java logic for the focused diagnostic, pending separate strict verifier/schema review and actual hosted compilation/Mixin/runtime evidence.",
+  "origin_review": [
+    "Scope opens as first beforeEntry action before original native generation, binds at first readyForBoss action, and closes before all entity/profile cleanup; a bounded passive navigation log precedes close.",
+    "Exactly one immutable witness lookup per entrant guard evaluation. Scope health gates both native-tagged root and observed ability-add branches.",
+    "An untagged ability add requires the native ability flag, all native origin tags absent, observed()==true and captured native runtime origin; exact helper lookup already requires actual successful insertion and immutable exact-body chain.",
+    "Both paths require exact original instance, an actual encounter record and exactly one matching native marker inside the original lair. Current tracked membership remains recorded but is no longer an origin gate, matching the separately reviewed KEEP_FLOOR/completion lifecycle.",
+    "Current finder target, live exact loaded body, ticking, original lair, native nonboss and hostility guards remain. Neither proximity nor the ability flag alone authorizes assistance.",
+    "Compact witness fields copy only immutable scalars and at most the helper's 16 exact insertion-chain identities. Full provenance remains in its separate 64 KiB receipt."
+  ],
+  "altar_review": [
+    "Original DivineAltars bodies only, at most four; exact loaded identity and ticking are rechecked before action.",
+    "49 positions per ready altar, two aim rays each, at most 392 prospective block/entity ray pairs; native player reach is capped at the unchanged three metres.",
+    "Candidate and swept player boxes remain inside loaded ticking original-lair geometry; collision and pickable overlapping bodies are rejected.",
+    "Prospective OUTLINE block ray and native ProjectileUtil entity ray must select the exact original altar ahead of block/entity obstruction. After player-only movement, ordinary lookAt plus player.pick and native entity ray are read back again.",
+    "One original hunter.player.attack(altar) remains, after actual native canInteractWithEntity and exact selected-body checks; no altar replacement, direct damage, extra attack or native state edit.",
+    "Only after the complete live-altar scan has no selectable candidate, the approved at-most-once-per-20-tick stand-off uses the existing true movement overload. It checks both endpoint and swept player/finder volumes and increases both altar and boss distance.",
+    "Player step stays at most four metres. Existing true overload can move finder farther; actual finder displacement is retained separately and explicitly is not claimed to share the player cap.",
+    "One unavailable counter per completed failed scan, per-altar counts and first two blocked native returns per altar; bounded passive first/last stand-off facts."
+  ],
+  "unchanged": [
+    "Original native combat/death/custody authority actions outside the reviewed fixture scope.",
+    "Original GameTest annotations and combat/attack deadlines.",
+    "Original single native altar attack call and subsequent NPC combat actions.",
+    "Native gameplay production source and providers."
+  ],
+  "limitations": [
+    "No local executor, API compile, Mixin application or native run was performed for this candidate.",
+    "Prospective geometry and API linkage must be confirmed by the upcoming original focused hosted diagnostic.",
+    "This review does not infer the historical altar blocker or classify any historical target without retained native origin/witness evidence.",
+    "Original's matching strict verifier and test schema update is not yet available; that remains a separate pending review."
+  ],
+  "edits_performed": false,
+  "runtime_performed": false
+}

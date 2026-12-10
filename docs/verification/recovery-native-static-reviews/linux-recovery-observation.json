@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "independent_904_ground_recovery_observer_review",
+  "decision": "approved_for_focused_hosted_qualification",
+  "base": {
+    "commit": "90403c939215f639acfd0e14dda4e45c757682ab",
+    "tree": "544a8141e382650fdbba1a9f823b786d05dac681",
+    "fixture": "71fe59bfb9be1f3a1fa9f6d3925c3f84b6a763df"
+  },
+  "proposal": {
+    "tree": "c9c7d138ca1fce9af6ac2908dd77557522eec953",
+    "fixture": "9bbc34ade68aac40af8208a77380f2c0468def71",
+    "patch": "480687619cababe843f63995ad50cccdfc9f1573"
+  },
+  "checks": [
+    "Exact patch application reproduces candidate bytes; full 5774-entry tree changes only the single fixture file.",
+    "All 13 protected combat, custody, direct altar selection/ray, mover, transition, route planning, assistance and companion methods are byte-identical to original904.",
+    "Original room/load/tick/noCollision/entity-query predicates are evaluated once with the original arguments; observer wrappers return their actual result and retain original short-circuit order.",
+    "Original support list/query results are returned unchanged. Splitting the descent condition preserves both downward guards before the single original sweep and preserves original success/continue actions.",
+    "Observation begins only inside the existing recovery call and closes in finally. It adds no attack, packet, movement, target/AI/resource mutation, event replay, new retry, cadence or deadline.",
+    "The sole additional native query is one passive block-collision enumeration after an actual original noCollision=false, after original room/readiness guards; at most8 faces are examined and2 sampled. It never enters a movement decision.",
+    "Only first/last rejection holders are retained; each keeps bounded first/last support/descent facts and up to2 original pickable samples. Native and formatting failures in observer bodies are counted and contained.",
+    "Per-rejection6144-byte and total32768-byte newline-inclusive bounds remain explicit; optional collision samples may be omitted with a label, and the original first4/latest segment trimming policy is unchanged.",
+    "Both old20 and route12 verifier/test modules and the workflow are unchanged. The extra facts cannot convert a failed native gate into acceptance."
+  ],
+  "tree_auth": {
+    "base_count": 5774,
+    "new_count": 5774,
+    "changed": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "sha": "9bbc34ade68aac40af8208a77380f2c0468def71"
+      }
+    ],
+    "removed": []
+  },
+  "protected_methods": [
+    {
+      "name": "@Override void fight(",
+      "sha256": "9fc49c1bfdb8cd3061f3bd2558ec41922b7393dd12bfa06d5c85ca30dcc2b754",
+      "bytes": 3049
+    },
+    {
+      "name": "@Override boolean afterDrops(",
+      "sha256": "8f2e82e5325bb581ee7b0ee7fc47ce15020a3dcf9179c3965006a3b22eaab040",
+      "bytes": 18820
+    },
+    {
+      "name": "AltarChoice altarApproach(",
+      "sha256": "3042f4ac3810480f9de6b29360d08f56f141533b0429e49af8d56ffc147fb8a8",
+      "bytes": 8378
+    },
+    {
+      "name": "AltarRay originalAltarRay(",
+      "sha256": "decb63286ef11bb45ff092941308fd535d8caf79c40c5a6939b565f24db71d6d",
+      "bytes": 1823
+    },
+    {
+      "name": "boolean moveToOriginalAltar(",
+      "sha256": "427c19914b9a732b91a190ab900af33de3fe1bcc0f38ba74856dd2ecbe10f014",
+      "bytes": 1048
+    },
+    {
+      "name": "void advanceAltarGroundTransition(",
+      "sha256": "3e87d8a28f6b8413d57d99a1bdf94ed9ec6365cf2d582d72f3e651fc76b53e40",
+      "bytes": 5193
+    },
+    {
+      "name": "void ordinaryAltarGroundRoute(",
+      "sha256": "164c32344643f641a0ea91d5de356c11fbdbcab3c9d125ed09681adae951f0b1",
+      "bytes": 1065
+    },
+    {
+      "name": "List<Vec3> altarGroundSegments(",
+      "sha256": "9f9d3c0a4c3a3dd7721459991191153895ab9b1827e2cb40c5d6996faa339740",
+      "bytes": 822
+    },
+    {
+      "name": "void planAltarGroundRoute(",
+      "sha256": "935b660d79afd6e276941ce66db5ee92e73e5278796f18c0b35f60b07eb5c1aa",
+      "bytes": 4842
+    },
+    {
+      "name": "void assistOriginalNonbossCombat(",
+      "sha256": "7beecf5790ad276635c1ba6fcb4461e566a92a623496da3212a6f0d1ab72ba02",
+      "bytes": 4472
+    },
+    {
+      "name": "void keepPlayerClearOfOriginalCore(",
+      "sha256": "14f7a07040c4d3da71b5b922618f2fc603dd443ac770d9d5bb1d678dd817171c",
+      "bytes": 3708
+    },
+    {
+      "name": "void resumeOriginalCompanions(",
+      "sha256": "c29ddd8638beb18c8dad2cae9e862fbc06044c09691b2e68956d162394f55752",
+      "bytes": 6380
+    },
+    {
+      "name": "boolean clearAltarGroundSegment(",
+      "sha256": "6f59b2bd3015d80c3228d5e412dd547e95a7996588d495ed397660f82ac12f45",
+      "bytes": 246
+    }
+  ],
+  "limits": {
+    "java_compile": false,
+    "python_execution": false,
+    "native_run": false,
+    "source_or_ref_mutation": false,
+    "historical_cause_claim": false
+  },
+  "known_evidence_limit": "Current904 Ubuntu evidence proves recovery remains required with completed transitions, but does not identify the refused support/readiness/collision predicate. This observer qualifies that missing distinction without changing behavior."
+}

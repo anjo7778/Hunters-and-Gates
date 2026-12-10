@@ -18,7 +18,7 @@ final class EliteObjectivesTest {
     @Test void schemaNineMigrationRetainsEveryExistingOwnerWithoutInventingGoals(){
         var state=mature();var before=state.encode();
         assertEquals(0,ByteBuffer.wrap(before,before.length-4,4).getInt());
-        byte[] nine=Arrays.copyOf(before,before.length-4);ByteBuffer.wrap(nine).putInt(9);
+        byte[] nine=Arrays.copyOf(before,before.length-8);ByteBuffer.wrap(nine).putInt(9);
         var migrated=MonsterSocietyState.decode(nine);
         assertEquals(0,migrated.objectives().individuals());
         assertEquals(state.colony(HOME),migrated.colony(HOME));
@@ -26,7 +26,7 @@ final class EliteObjectivesTest {
         assertEquals(state.settlement(HOME),migrated.settlement(HOME));
         assertEquals(state.campaign(HOME),migrated.campaign(HOME));
         assertArrayEquals(before,migrated.encode());
-        byte[] future=nine.clone();ByteBuffer.wrap(future).putInt(11);
+        byte[] future=nine.clone();ByteBuffer.wrap(future).putInt(13);
         assertThrows(IllegalArgumentException.class,()->MonsterSocietyState.decode(future));
     }
 

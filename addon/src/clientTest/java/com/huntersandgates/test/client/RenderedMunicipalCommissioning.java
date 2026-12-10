@@ -461,6 +461,8 @@ final class RenderedMunicipalCommissioning {
         diagnostic.put("live_anchor_present",liveAnchor);diagnostic.put("anchor_entity_ticking",anchorTicking);
         diagnostic.put("anchor_carrier_required",carrierRequired);diagnostic.put("anchor_carrier_authorized",authorizedCarrier);
         diagnostic.put("anchor_carrier_entity_ticking",carrierTicking);
+        diagnostic.put("unmatched_original_carrier",carrierRequired&&!authorizedCarrier
+                ?unmatchedCarrierObservation(level,transport,body):Map.of());
         diagnostic.put("awaiting_native_teleport_ack",awaiting!=null);
         diagnostic.put("pending_native_teleport_position",awaiting==null?List.of():vector(awaiting));
         diagnostic.put("observer_wait_reason","");
@@ -726,6 +728,30 @@ final class RenderedMunicipalCommissioning {
             row.put("tag_trip",tags.hasUUID(AutomobilityAdapter.TRIP_TAG)?tags.getUUID(AutomobilityAdapter.TRIP_TAG).toString():"");
             row.put("native_progress",tags.getDouble("huntersgates_progress"));row.put("native_stuck",tags.getInt("huntersgates_stuck"));
             row.put("board_until",tags.getLong("huntersgates_board_until"));}
+        return Map.copyOf(row);
+    }
+    /** Observe the already loaded original rider/car only. Do not query
+     * another driving decision, allocate tags or alter either ticket/body. */
+    private static Map<String,Object> unmatchedCarrierObservation(ServerLevel level,TransportState transport,Entity body){
+        var carrier=body==null?null:body.getVehicle();if(carrier==null)return Map.of();
+        var row=new LinkedHashMap<String,Object>();row.put("native",entityObservation(level,carrier));
+        try{
+            var field=Entity.class.getDeclaredField("persistentData");field.setAccessible(true);
+            var tags=(net.minecraft.nbt.CompoundTag)field.get(carrier);
+            var bodyTags=(net.minecraft.nbt.CompoundTag)field.get(body);
+            row.put("body_trip_tag",bodyTags!=null&&bodyTags.hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    ?bodyTags.getUUID(AutomobilityAdapter.TRIP_TAG).toString():"");
+            if(tags!=null){
+                var vehicleId=tags.hasUUID(AutomobilityAdapter.VEHICLE_TAG)?tags.getUUID(AutomobilityAdapter.VEHICLE_TAG):null;
+                var tripId=tags.hasUUID(AutomobilityAdapter.TRIP_TAG)?tags.getUUID(AutomobilityAdapter.TRIP_TAG):null;
+                row.put("vehicle_tag",vehicleId==null?"":vehicleId.toString());row.put("trip_tag",tripId==null?"":tripId.toString());
+                var registration=transport==null||vehicleId==null?null:transport.vehicle(vehicleId);
+                row.put("registration",registration==null?Map.of():Map.of("id",registration.id().toString(),
+                        "entity",registration.entityId().toString(),"status",registration.status().name(),
+                        "trip",registration.trip()==null?"":registration.trip().toString()));
+                row.put("ticket",tripObservation(transport,transport==null||tripId==null?null:transport.trip(tripId)));
+            }
+        }catch(ReflectiveOperationException|RuntimeException failure){row.put("read_failure",failure.getClass().getName());}
         return Map.copyOf(row);
     }
     private static Map<String,Object> entityObservation(ServerLevel level,Entity entity){

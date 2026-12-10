@@ -788,3 +788,37 @@ placement policy. The passive test hook follows this exact updated call and
 adds no terrain query. All53focused JVM controls pass, including a protected-
 core separation regression for64/160/320/640radii and unchanged legacy
 geometry. Actual native input/physical construction acceptance remains pending.
+
+
+Sourcea9017e9e4553e80261c2376783678a5118fa1f35 compiles all4source
+sets with isolated holder linkage in BOTH optional profiles. Its bounded
+original-native fresh input diagnostic completes:8countries,9admitted land
+sites,609actual height coordinates and20coastal sample calls. One Japanese
+regional harbor footprint passes the unchanged complete64x32 native water
+inspection:2,048actual columns, minimum water depth4, air clearance7,
+proof SHA256c3c5a6d7d3eae28785509367588c2c65000d03bc41f01e74c119930e3e31ebc5.
+GameTest loaded-chunk count stays1682before/after; no provider/world owner
+is bound. Initial9retained actual native height samples match as well.
+The trial uses canonical logical road anchors, NOT the separate actual native
+street-binding/physical-road proof. It does not certify infrastructure
+construction, route operation, save/reopen, visual quality or startup.
+
+The trial uses22,122independent byte-verified geographic cache files
+(418,017,298bytes) copied from the stopped prior experiment; manifest SHA256
+294fae52bcae84bb34aff5bde1120eafbac91732be6fe078f54aef27a8920c61.
+There is no cold/warm or speedup claim. Source/input/JAR/XML/log/manifest
+receipts remain at work/evidence/coastal-perimeter-a9017e9e-v1 and
+work/evidence/geographic-perimeter-a9017e9e-source. The first attempted run
+did not start under the unchanged4GiB free-disk guard. After only checked
+regenerable/duplicate output cleanup, both original memory/disk guards passed
+before and after copying. Unique world/failure evidence stayed preserved.
+
+Older exactc91769fd hosted native regressions now pass1154present and
+687absent cases. Digest-verified archives and unchanged readers confirm the
+absent provider3/architecture14/street19/facility9+actual-reopen4controls;
+present provider3/architecture14/Roads controls pass too. Present street
+qualification later fails at market homes: actor ticks remain46 while real
+server ticks advance to401and entity_ticking=false. Original failed archive,
+logs and observations remain retained; no architecture defect or fix is yet
+claimed. These older component results do not certify the current geographic
+full-world candidate. Full schema-four admission remains CLOSED.

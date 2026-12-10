@@ -39,7 +39,7 @@ public final class CityFacilityNativeProbe {
     private static long began;private static int phase;private static boolean finished;
     private static byte[] reservedBytes;
     private static final boolean REOPEN=Boolean.getBoolean("huntersgates.cityFacilityReopen");
-    private static String originalFileHash,initialConfiguration;
+    private static String originalFileHash,initialConfiguration,preparationBinding;
     private CityFacilityNativeProbe(){}
     private static void require(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
     private static java.nio.file.Path file(){return level.getServer().getWorldPath(LevelResource.ROOT).resolve("data/cityworld_sites.json");}
@@ -47,6 +47,7 @@ public final class CityFacilityNativeProbe {
         if(!Boolean.getBoolean("huntersgates.cityFacilityNative")||!(event.getLevel() instanceof ServerLevel candidate)
                 ||!Level.OVERWORLD.equals(candidate.dimension()))return;
         level=candidate;began=System.nanoTime();
+        preparationBinding=CityProviderServer.bindingFor(level).map(b->b.configurationHash()).orElse("unbound");
         try{
             require(level.getServer().isDedicatedServer()&&Files.isRegularFile(FMLPaths.GAMEDIR.get().resolve("city-provider-native.marker")),"An isolated fresh dedicated fixture is required");
             provider=CityGenerationProviders.forWorld(level).orElseThrow();
@@ -180,6 +181,8 @@ public final class CityFacilityNativeProbe {
             result.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));
             result.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);result.put("checks",List.copyOf(CHECKS));
             result.put("mode",REOPEN?"reopen":"fresh");
+            result.put("provider_binding_at_preparation",preparationBinding);
+            if(level!=null)result.put("provider_binding_at_report",CityProviderServer.bindingFor(level).map(b->b.configurationHash()).orElse("unbound"));
             if(request!=null)result.put("request",Map.of("facility",request.facility(),"min_x",request.minX(),"min_z",request.minZ(),"max_x",request.maxX(),"max_z",request.maxZ(),"ground_y",request.groundY(),"clear_top_y",request.clearTopY(),"clearance",request.clearance()));
             if(originalFileHash!=null)result.put("native_sites_sha256",originalFileHash);
             if(initialConfiguration!=null)result.put("configuration",initialConfiguration);

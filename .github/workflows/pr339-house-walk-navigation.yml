@@ -1,0 +1,144 @@
+name: PR339 original household walking navigation observation
+
+on:
+  push:
+    branches: [diagnostic/pr339-house-walk-observer-bdd]
+
+permissions:
+  contents: read
+
+jobs:
+  original-house-and-stair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [city, modern]
+    env:
+      HG_BASE: 6f6205b1fbcb9b52c4470cce96eb6e693ca78315
+      HG_MAIN_SHA256: de128b6c48d394d3b883e8c456b9d36c6d4cbae374bc7ff5ef52f0a2b394fcc7
+      HG_PROFILE: ${{ matrix.profile }}
+      HG_CASE_FILTER: '(existingHouseholdFundsEntireHouseAndActuallyMovesIntoIt|capturedAnnexStairEdgeReachesOriginalWorkByNativeDescent)$'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify candidate and unchanged original cases before native execution
+        shell: python
+        run: |
+          from pathlib import Path
+          import difflib, hashlib, json, os, subprocess
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          base = os.environ['HG_BASE']; source = git('rev-parse', 'HEAD')
+          assert source == os.environ['GITHUB_SHA'] and git('rev-parse', 'HEAD^') == base
+          assert not git('status', '--porcelain=v1')
+          production = 'addon/src/main/java/com/huntersandgates/citylife/CityDevelopment.java'
+          holder = 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java'
+          observer = 'addon/src/gameTest/java/com/huntersandgates/test/NativeWalkNavigationObservation.java'
+          mixin = 'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeWalkNavigationObservationMixin.java'
+          config = 'addon/src/gameTest/resources/huntersgates.game_test.growth_cycle.mixins.json'
+          workflow = '.github/workflows/pr339-house-walk-navigation.yml'
+          changed = set(git('diff', '--name-only', base, 'HEAD').splitlines())
+          assert changed == {holder, observer, mixin, config, workflow}
+          assert hashlib.sha256(Path(production).read_bytes()).hexdigest() == os.environ['HG_MAIN_SHA256']
+          unchanged = {}
+          for folder in ('addon/src/main', 'addon/src/test', 'addon/src/testSupport', 'addon/src/clientTest'):
+              before = git('rev-parse', base + ':' + folder); after = git('rev-parse', 'HEAD:' + folder)
+              assert before == after; unchanged[folder] = after
+          original = git('show', base + ':' + holder); observed = Path(holder).read_text().rstrip()
+          edits = difflib.SequenceMatcher(a=original.splitlines(), b=observed.splitlines(), autojunk=False).get_opcodes()
+          assert all(kind in ('equal', 'insert') for kind, *_ in edits), 'An original HOUSE line was changed or deleted'
+          assert original.count('@GameTest(') == observed.count('@GameTest(')
+          assert '@GameTest(' not in Path(observer).read_text() + Path(mixin).read_text()
+          before_config = json.loads(git('show', base + ':' + config)); after_config = json.loads(Path(config).read_text())
+          assert after_config.pop('mixins') == before_config.pop('mixins') + ['NativeWalkNavigationObservationMixin']
+          assert after_config == before_config
+          out = Path('test-results/pr339-house-walk-navigation'); out.mkdir(parents=True)
+          record = {'scope': 'Passive original-navigation diagnosis only; same two original cases, not complete System/city/modern acceptance.',
+                    'source': source, 'tree': git('rev-parse', 'HEAD^{tree}'), 'base': base,
+                    'profile': os.environ['HG_PROFILE'], 'production_sha256': os.environ['HG_MAIN_SHA256'],
+                    'unchanged_source_trees': unchanged, 'filter': os.environ['HG_CASE_FILTER'],
+                    'observer_source_sha256': {f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in (holder, observer, mixin, config)},
+                    'original_house_lines_preserved_in_order': True, 'original_assertions_and_deadlines_unchanged': True,
+                    'new_game_test_cases': 0, 'full_acceptance_credit': False}
+          (out / 'source.json').write_text(json.dumps(record, indent=2) + '\n')
+      - name: Fetch original pinned complete runtime dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Execute original house journey and existing stair regression
+        id: native
+        working-directory: addon
+        shell: bash
+        run: |
+          set -euo pipefail
+          HG_NATIVE_ARGS=(--no-daemon --max-workers=2 --no-parallel -PfullPackRuntime=true -PcityRuntime=true)
+          if [[ "$HG_PROFILE" == modern ]]; then
+            HG_NATIVE_ARGS+=(-PtransportRuntime=true)
+          fi
+          ./gradlew "${HG_NATIVE_ARGS[@]}" "-PgameTestFilter=$HG_CASE_FILTER" :verifyGameTestRuntimeIsolation :runGameTestServer
+      - name: Require both exact original case results
+        shell: python
+        run: |
+          from pathlib import Path
+          from collections import Counter
+          import hashlib, json, xml.etree.ElementTree as ET
+          path = Path('addon/build/gametest-world/gametest-results.xml')
+          cases = ET.parse(path).getroot().findall('.//testcase')
+          expected = Counter(['existinghouseholdfundsentirehouseandactuallymovesintoit',
+                              'capturedannexstairedgereachesoriginalworkbynativedescent'])
+          actual = Counter(c.attrib['name'] for c in cases)
+          assert actual == expected, {'expected': dict(expected), 'actual': dict(actual)}
+          assert all(c.find(k) is None for c in cases for k in ('failure', 'error', 'skipped'))
+          record = {'scope': 'Focused two-case diagnostic result only; full acceptance remains separate.',
+                    'cases': dict(actual), 'failures': 0, 'errors': 0, 'skips': 0,
+                    'xml_sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'full_acceptance_credit': False}
+          Path('test-results/pr339-house-walk-navigation/verification.json').write_text(json.dumps(record, indent=2) + '\n')
+      - name: Preserve original XML, bounded receipts and scrubbed native log
+        if: always()
+        shell: python
+        env:
+          HG_NATIVE_OUTCOME: ${{ steps.native.outcome }}
+        run: |
+          from pathlib import Path
+          import hashlib, json, os, shutil, subprocess, sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          from compatibility import scrub
+          from retain_native_fixture_evidence import retain
+          out = Path('test-results/pr339-house-walk-navigation'); out.mkdir(parents=True, exist_ok=True)
+          world = Path('addon/build/gametest-world')
+          record = {'scope': 'Focused diagnostic preservation only.', 'native_outcome': os.environ['HG_NATIVE_OUTCOME']}
+          xml = world / 'gametest-results.xml'
+          if xml.is_file():
+              assert xml.stat().st_size <= 4 * 1024 * 1024
+              shutil.copyfile(xml, out / 'native.xml')
+              record['original_xml_sha256'] = hashlib.sha256(xml.read_bytes()).hexdigest()
+          source = world / 'logs/latest.log'
+          if source.is_file():
+              size = source.stat().st_size
+              with source.open('rb') as stream:
+                  stream.seek(max(0, size - 1024 * 1024)); raw = stream.read(1024 * 1024)
+              text = scrub(raw.decode('utf-8', errors='replace'))
+              (out / 'native.scrubbed.log').write_text(text)
+              record['log'] = {'original_bytes': size, 'raw_tail_bytes': len(raw), 'raw_prefix_omitted_bytes': max(0, size-len(raw)), 'scrubbed': True}
+          retained = retain(world, out / 'native-fixtures')
+          record['retained_fixture_files'] = retained['retained_files']
+          status = subprocess.run(['git', 'status', '--porcelain=v1'], capture_output=True, text=True)
+          record['source_clean_after'] = status.returncode == 0 and not status.stdout.strip()
+          (out / 'preservation.json').write_text(json.dumps(record, indent=2) + '\n')
+          assert record['source_clean_after']
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: pr339-house-walk-navigation-${{ matrix.profile }}-${{ github.sha }}
+          path: test-results/pr339-house-walk-navigation/
+          if-no-files-found: error
+          retention-days: 7

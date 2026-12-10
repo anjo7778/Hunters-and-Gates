@@ -28,8 +28,7 @@ public final class NpcPowerProfiles {
         if(!data.contains(POTENTIAL))data.putString(POTENTIAL,HumanPotential.predetermined(hunter.getUUID(),level.getServer().overworld().getSeed()).ceiling().name());
     }
     public static Optional<PowerFamily> family(HunterEntity hunter) {
-        return com.huntersandgates.classes.HunterClassAccess.role(hunter)
-                .flatMap(com.huntersandgates.classes.HunterClassAccess::primaryFamily)
+        return com.huntersandgates.classes.HunterClassAccess.primaryFamily(hunter)
                 .flatMap(PowerFamily::fromId);
     }
 

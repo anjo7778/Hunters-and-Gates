@@ -49,8 +49,10 @@ public final class HunterClassesScreen extends Screen {
                 new com.huntersandgates.client.controls.ControlReviewScreen(this)))
                 .bounds(left+half+6,y+24,half,20).build());
         controls.active=creation==null;
+        addRenderableWidget(Button.builder(Component.literal("Class advancements"),b->PowerSettingsClient.openAdvancements(this,creation))
+                .bounds(left,Math.max(y+48,height-28),half,20).build());
         addRenderableWidget(Button.builder(Component.literal("Done"),b->onClose())
-                .bounds(width/2-70,Math.max(y+48,height-28),140,20).build());
+                .bounds(left+half+6,Math.max(y+48,height-28),half,20).build());
     }
 
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){

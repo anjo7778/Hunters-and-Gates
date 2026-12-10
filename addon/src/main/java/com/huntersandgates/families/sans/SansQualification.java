@@ -21,7 +21,8 @@ public final class SansQualification {
     private SansQualification() {}
     private static boolean owner(ServerPlayer p) {
         return p != null && p.getServer() != null && p.getServer().isSameThread()
-                && p.isAlive() && !p.isRemoved() && !p.isSpectator() && PowerCombat.eligible(p,PowerFamily.SANS);
+                && p.isAlive() && !p.isRemoved() && !p.isSpectator()
+                &&com.huntersandgates.classes.HunterClassAccess.role(p).isPresent();
     }
     public static int effectiveLevel(ServerPlayer player, int originalLevel) {
         return SansProgressionLevels.effective(originalLevel, player == null ? 0
@@ -99,7 +100,7 @@ public final class SansQualification {
         return List.copyOf(warnings);
     }
     public static String lockReason(ServerPlayer player, Trial trial) {
-        if (!owner(player)) return "An awakened Sans owner is required.";
+        if (!owner(player)) return "An awakened native hunter class is required.";
         return switch(trial) {
             case JOB_CHANGE -> JudgmentTrialStore.jobReady(player) ? "" : !nativeJobConfigurationWarning(player).isBlank()
                     ?nativeJobConfigurationWarning(player):"Earn native Job Change eligibility, pending selection and required advancement points with a vacant job.";

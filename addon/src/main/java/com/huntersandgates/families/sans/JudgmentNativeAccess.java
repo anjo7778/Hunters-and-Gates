@@ -16,7 +16,7 @@ import java.util.Optional;
 public final class JudgmentNativeAccess {
     public static final ResourceLocation SOUL_WARDEN=ResourceLocation.fromNamespaceAndPath("huntersgates","soul_warden");
     private static final Vessel DEFINITION=Vessel.of(SOUL_WARDEN,Vessel.Kind.MONARCH,"Soul Warden","Soul Warden",
-            "Awaken Sans, complete the native Job Change requirements and all six chambers of the Trial of Judgment.");
+            "Develop your native hunter class, complete the native Job Change requirements and all six chambers of the Trial of Judgment.");
     private JudgmentNativeAccess(){}
     /** The native contributed-vessel API is registered before data pack loading, on both sides. */
     static void register(){VesselRegistry.register(DEFINITION);}
@@ -34,7 +34,7 @@ public final class JudgmentNativeAccess {
         var value=vars.get();var vessel=VesselRegistry.of(player);
         boolean vacant=Double.isFinite(value.JOB)&&value.JOB==0&&value.vesselIdentity!=null&&value.vesselIdentity.isBlank()&&vessel.isEmpty();
         boolean nativeWarden=vessel.map(v->v.id().equals(SOUL_WARDEN)).orElse(false);
-        return Optional.of(new View(PowerCombat.eligible(player,PowerFamily.SANS),NativeHunterAccess.isSystemPlayer(player),vacant,
+        return Optional.of(new View(com.huntersandgates.classes.HunterClassAccess.role(player).isPresent(),NativeHunterAccess.isSystemPlayer(player),vacant,
                 JobChangeQuestManager.isSelectionPending(player),JobChangeQuestManager.advancementPoints(player)>=JobChangeQuestManager.requiredPoints(player),
                 JobChangeQuestManager.isFinished(player),nativeWarden,NativeHunterAccess.level(player),
                 player.serverLevel().getGameRules().getInt(SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL)));

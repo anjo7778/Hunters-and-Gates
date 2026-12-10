@@ -20,6 +20,8 @@ public final class PowerProgression{
     public static Optional<PowerPortfolio> get(LivingEntity actor){
         if(actor.getServer()==null||!actor.getServer().isSameThread())return Optional.empty();
         if(actor instanceof ServerPlayer player){
+            if(com.huntersandgates.classes.HunterAdvancements.definition(player).isPresent())
+                return com.huntersandgates.classes.HunterAdvancements.portfolio(player);
             if(!player.hasData(PowerProfiles.PROGRESSION))return Optional.empty();
             var tag=player.getData(PowerProfiles.PROGRESSION);var cached=CACHE.get(player);
             if(cached!=null&&cached.source().equals(tag))return projectionMatches(player,cached.value())?Optional.of(cached.value()):Optional.empty();
@@ -34,6 +36,9 @@ public final class PowerProgression{
     }
     public static void ensurePlayer(ServerPlayer player,boolean legacy){
         requireThread(player);
+        if(com.huntersandgates.classes.HunterAdvancements.definition(player).isPresent()){
+            com.huntersandgates.classes.HunterAdvancements.portfolio(player);return;
+        }
         if(player.hasData(PowerProfiles.PROGRESSION)||!player.hasData(PowerProfiles.FAMILY))return;
         String raw=player.getData(PowerProfiles.FAMILY);
         if(!raw.startsWith("1:"))return;
@@ -110,6 +115,11 @@ public final class PowerProgression{
         writePlayer(player,next);return true;
     }
     private static void writePlayer(ServerPlayer player,PowerPortfolio portfolio){
+        if(com.huntersandgates.classes.HunterAdvancements.definition(player).isPresent()){
+            if(!com.huntersandgates.classes.HunterAdvancements.write(player,portfolio))
+                throw new IllegalStateException("Saved class advancement is unavailable; original data was preserved.");
+            return;
+        }
         var tag=PowerPortfolioNbt.write(portfolio);player.setData(PowerProfiles.PROGRESSION,tag);CACHE.put(player,new Parsed(tag.copy(),portfolio));
         player.setData(PowerProfiles.FAMILY,"1:"+portfolio.primary());
     }

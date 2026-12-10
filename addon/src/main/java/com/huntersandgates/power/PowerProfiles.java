@@ -32,12 +32,14 @@ public final class PowerProfiles {
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> CLASS_SKILL_ARCHIVE=ATTACHMENTS.register(
             "retired_class_skills",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
                 .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
+    public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> CLASS_ADVANCEMENTS=ATTACHMENTS.register(
+            "class_advancements",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
+                .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
 
     private PowerProfiles() {}
 
     public static Optional<PowerFamily> family(Player player) {
-        return com.huntersandgates.classes.HunterClassAccess.role(player)
-                .flatMap(com.huntersandgates.classes.HunterClassAccess::primaryFamily)
+        return com.huntersandgates.classes.HunterClassAccess.primaryFamily(player)
                 .flatMap(PowerFamily::fromId);
     }
 

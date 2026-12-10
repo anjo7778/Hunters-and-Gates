@@ -67,8 +67,7 @@ public final class NativeSocietyPowerBridge {
 
     /** Queries never assign a family or potential. Enrollment is an explicit mutation. */
     public static Optional<PowerFamily> family(HunterEntity hunter) {
-        return isManaged(hunter) ? com.huntersandgates.classes.HunterClassAccess.role(hunter)
-                .flatMap(com.huntersandgates.classes.HunterClassAccess::primaryFamily)
+        return isManaged(hunter) ? com.huntersandgates.classes.HunterClassAccess.primaryFamily(hunter)
                 .flatMap(PowerFamily::fromId) : Optional.empty();
     }
 
@@ -114,7 +113,13 @@ public final class NativeSocietyPowerBridge {
                     state.earnedMastery(),com.huntersandgates.progression.PowerLegacy.starterIds(state.familyId())));
             NativePowerStorage.setState(hunter,state.withPortfolio(value));state=NativePowerStorage.state(hunter).orElseThrow();
         }
-        return Optional.of(state.portfolio());
+        var previous=state.portfolio();
+        var advanced=com.huntersandgates.classes.HunterAdvancements.definition(hunter);
+        if(advanced.isPresent()){
+            var next=com.huntersandgates.classes.HunterAdvancements.certify(previous,advanced.get());
+            if(next!=previous){NativePowerStorage.setState(hunter,state.withPortfolio(next));return Optional.of(next);}
+        }
+        return Optional.of(previous);
     }
     public static Optional<PowerMastery> maximumMastery(HunterEntity hunter,String family){
         var profile=profile(hunter);if(profile==null||!NativePowerStorage.eligible(hunter)||!PowerPolicyServer.healthy(hunter.getServer()))return Optional.empty();

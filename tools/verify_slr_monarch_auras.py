@@ -28,7 +28,7 @@ STAGES = ("auto_before", "manual_red", "auto_restored", "auto_rejoined")
 LIFECYCLE = ("client-title", "client-reconnected", "client-completed")
 NATIVE_ID = "huntersgates:soul_warden"
 NATIVE_KEY = "key.sololeveling.ability_4"
-FIXTURE_SCOPE = "prepared native Fighter, level and Sans ownership; synthetic Job Change certificate; actual guarded native Soul Warden selection; not earned progression"
+FIXTURE_SCOPE = "prepared native Fighter and level; synthetic Job Change certificate; actual guarded native Soul Warden class advancement; not earned progression"
 AUTOMATIC_REFRESH_SCOPE = "active registered Soul Warden: native RED to AUTO config change without explicit resync, reload event or new key input"
 MONARCHS = {
     "soul_warden": {"name": "Soul Warden", "family": "sans", "palette": "BLUE", "minimum_level": 40},
@@ -70,8 +70,8 @@ def scenario(monarch: str) -> dict:
 def fixture_scope(monarch: str = "soul_warden") -> str:
     selected = scenario(monarch)
     return FIXTURE_SCOPE if monarch == "soul_warden" else (
-        f"prepared native Fighter, level and {selected['family']} ownership; synthetic Master history and Job Change eligibility; "
-        f"actual guarded native {selected['name']} selection; not earned progression")
+        f"prepared native Fighter and level; synthetic Job Change eligibility; "
+        f"actual guarded native {selected['name']} class advancement; not earned progression")
 
 
 def automatic_refresh_scope(monarch: str = "soul_warden") -> str:
@@ -209,12 +209,13 @@ def verify_result(result: object, evidence: Path, source: str, monarch: str = "s
         raise ValueError("Missing original native claim/key scope or unsupported qualification claim")
     if any(proof.get(key) is not True for key in TRUE_FIELDS):
         raise ValueError("Incomplete native Monarch owner, reload, preservation or restoration")
+    if proof.get("prepared_class") != "sololeveling:fighter" or proof.get("independent_family_absent") is not True:
+        raise ValueError("Native class preparation must not acquire an independent superhero family")
     if monarch != "soul_warden" and (
-            proof.get("prepared_family") != selected["family"] or proof.get("synthetic_mastery_setup") is not True
-            or proof.get("canonical_native_claim_owner_verified") is not True
+            proof.get("canonical_native_claim_owner_verified") is not True
             or proof.get("selection_policy_values_restored") is not True
             or proof.get("selection_policy_revision_rewound") is not False):
-        raise ValueError("Contributed Monarch requires disclosed Master prerequisites, canonical claim and restored policy values")
+        raise ValueError("Contributed class advancement requires its canonical native claim and restored policy values")
     if (type(proof.get("prepared_level")) not in (int, float)
             or not selected["minimum_level"] <= proof["prepared_level"] <= 1_000_000):
         raise ValueError("Missing bounded disclosed native eligibility level")

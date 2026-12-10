@@ -108,7 +108,7 @@ public final class MonarchTechniques {
                 || !actor.getServer().isSameThread() || !PowerPolicyServer.healthy(actor.getServer())) return false;
         if (actor instanceof ServerPlayer && npcOnly(ability.id())) return false;
         var rule = REQUIREMENTS.get(ability.id());
-        if (!MonarchNativeAccess.identity(actor).filter(rule.monarch()::equals).isPresent()
+        if (!com.huntersandgates.classes.HunterAdvancements.definition(actor).filter(d->d.id().equals(rule.monarch())).isPresent()
                 || !PowerProgression.owns(actor, rule.family())
                 || PowerProgression.earned(actor, rule.family()).ordinal() < PowerMastery.MASTER.ordinal()
                 || PowerProgression.effective(actor, rule.family()).ordinal() < PowerMastery.MASTER.ordinal()) return false;

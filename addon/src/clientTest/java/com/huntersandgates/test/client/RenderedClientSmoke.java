@@ -447,6 +447,11 @@ public final class RenderedClientSmoke {
             waitFor("native creation class browser ready",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen s&&s.isCreationDraft());
             action("creation class browser keeps every widget on screen",this::verifyClassBrowserBounds);
             screenCapture("class_creation");
+            action("open native class advancement creation controls",()->clickWidget("Class advancements"));
+            waitFor("class advancement creation draft is editable",()->mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen s&&s.readyForEditing());
+            action("save a rare class advancement creation rule through its native control",()->{
+                editWidget("NPC candidates per million").setValue("1001");clickWidget("Use for this world");clickWidget("Done");
+            });
             action("return to native creation without assigning a class",()->clickWidget("Done"));
         }
         if (!SlrSystemRoutingProbe.requested() && !MonarchAuraClientProbe.requested()
@@ -1805,6 +1810,10 @@ public final class RenderedClientSmoke {
             if(hadArchive[0])original[1]=p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).copy();
             hunterClassEvidence.put("original_class",NativeHunterAccess.hunterClass(p).toString());
             hunterClassEvidence.put("original_player",p.getUUID().toString());
+            check(PowerPolicyServer.policy(p.server).monarchs().mode()==com.huntersandgates.monarch.MonarchRules.Mode.LIVING_WORLD
+                            &&PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1001,
+                    "The actual native world creation handoff did not preserve the class advancement draft");
+            hunterClassEvidence.put("advancement_creation_rules_applied",true);
         });
         for(var role:com.huntersandgates.classes.HunterRole.values()){
             serverAction("prepare actual native class "+role,p->{
@@ -1832,6 +1841,19 @@ public final class RenderedClientSmoke {
                 proof.put("preview_preserved_native_class",true);roles.put(role.name(),Map.copyOf(proof));
                 hunterClassEvidence.put("roles",Map.copyOf(roles));
             });
+            if(role==com.huntersandgates.classes.HunterRole.FIGHTER){
+                action("open actual world class advancement rules",()->clickWidget("Class advancements"));
+                waitFor("class rules loaded through the native owner protocol",()->mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen s&&s.readyForEditing());
+                action("edit rare class candidacy through actual world controls",()->{
+                    for(var widget:widgets(mc.screen.children()))if(widget.visible)
+                        check(widget.getX()>=0&&widget.getY()>=0&&widget.getX()+widget.getWidth()<=mc.screen.width
+                                        &&widget.getY()+widget.getHeight()<=mc.screen.height,"Class advancement widget leaves the native viewport");
+                    editWidget("NPC candidates per million").setValue("1002");clickWidget("Apply");
+                });
+                serverAwait("original policy owner commits class advancement settings",p->PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1002);
+                waitFor("class world settings receive their actual owner reply",()->mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen s&&s.readyForEditing());
+                action("return from class advancement settings",()->{hunterClassEvidence.put("advancement_world_rules_applied",true);clickWidget("Done");});
+            }
             action("close class browser and native pause menu "+role,()->{clickWidget("Done");check(mc.screen instanceof PauseScreen,"Class browser lost its native parent");mc.screen.onClose();});
         }
         serverAction("retain native class and archive before actual save",p->{

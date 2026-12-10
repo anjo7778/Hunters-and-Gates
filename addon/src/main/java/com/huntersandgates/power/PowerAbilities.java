@@ -51,6 +51,10 @@ public final class PowerAbilities {
                 // entries safely. This owner is never registered as a class or
                 // offered by the native evaluator; class menus cannot offer it.
                 .orElseGet(()->ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"retired_power_family"));
+        // Advanced techniques are gated by the exact earned native Vessel at execution.
+        // A player can retain any native base class after Job Change.
+        if(com.huntersandgates.classes.HunterAdvancements.isAdvancementSkill(definition.id())
+                &&com.huntersandgates.classes.HunterRole.forSkill(definition.id()).isEmpty())owningClass=null;
         HunterAbility ability = HunterAbility.instant(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, definition.id()),
                 definition.name(), definition.summary(), definition.detail(), definition.color(), definition.cost(), definition.cooldown(), owningClass);
         HunterAbilityRegistry.register(ability, context -> NativeCastCommits.execute(context,

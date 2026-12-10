@@ -46,6 +46,7 @@ class MonarchAuraEvidenceTests(unittest.TestCase):
             "unregistered_monarchs_qualified": False, "automatic_identity_death_or_respawn_refresh_qualified": False,
             "automatic_refresh_scope": monarch.AUTOMATIC_REFRESH_SCOPE, "automatic_config_prior_server_palette": "RED",
             "original_force_color": "AUTO", "original_smoke_color": "MATCH_AURA", "prepared_level": 40.0,
+            "prepared_class": "sololeveling:fighter", "independent_family_absent": True,
             "archive_pins": copy.deepcopy(monarch.PINS), "saved_player_uuid": PLAYER,
             **{key: True for key in monarch.TRUE_FIELDS},
         }
@@ -149,8 +150,8 @@ class MonarchAuraEvidenceTests(unittest.TestCase):
         selected = monarch.scenario(identity)
         proof = self.receipt["native_monarch_aura"]
         proof.update(fixture_scope=monarch.fixture_scope(identity), target_native_vessels=["huntersgates:" + identity],
-                     automatic_refresh_scope=monarch.automatic_refresh_scope(identity), prepared_family=selected["family"],
-                     prepared_level=selected["minimum_level"], synthetic_mastery_setup=True,
+                     automatic_refresh_scope=monarch.automatic_refresh_scope(identity), prepared_class="sololeveling:fighter",
+                     prepared_level=selected["minimum_level"], independent_family_absent=True,
                      canonical_native_claim_owner_verified=True, selection_policy_values_restored=True,
                      selection_policy_revision_rewound=False)
         self.receipt["checks"] = list(monarch.execution_order(identity))
@@ -381,7 +382,7 @@ class MonarchAuraEvidenceTests(unittest.TestCase):
 
     def test_contributed_cases_require_disclosed_mastery_canonical_claim_and_policy_restoration(self):
         self.select_monarch("iron_body")
-        for key, value in (("prepared_level", 99), ("prepared_family", "sans"), ("synthetic_mastery_setup", False),
+        for key, value in (("prepared_level", 99), ("prepared_class", "sololeveling:assassin"), ("independent_family_absent", False),
                            ("canonical_native_claim_owner_verified", False), ("selection_policy_values_restored", False),
                            ("selection_policy_values_restored", 1), ("selection_policy_revision_rewound", True),
                            ("selection_policy_revision_rewound", 0), ("fixture_scope", monarch.FIXTURE_SCOPE)):

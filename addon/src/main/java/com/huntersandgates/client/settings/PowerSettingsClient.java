@@ -60,8 +60,16 @@ public final class PowerSettingsClient {
         Minecraft.getInstance().setScreen(new HunterClassesScreen(parent,parent));
     }
 
+    static void openAdvancements(Screen parent,CreateWorldScreen creation){
+        if(creation==null)Minecraft.getInstance().setScreen(new ClassAdvancementsScreen(parent,null,null));
+        else Minecraft.getInstance().setScreen(new ClassAdvancementsScreen(parent,
+                CREATION.getOrDefault(creation,PowerPolicy.defaults().withMonarchs(com.huntersandgates.monarch.MonarchRules.recommended())),
+                policy->CREATION.put(creation,policy)));
+    }
+
     public static void stageCreation(CreateWorldScreen screen, LevelStorageSource.LevelStorageAccess access) {
         PowerPolicy policy = CREATION.remove(screen);
+        if(policy==null)policy=PowerPolicy.defaults().withMonarchs(com.huntersandgates.monarch.MonarchRules.recommended());
         if (policy != null) NewWorldPolicyHandoff.stage(access.getLevelPath(LevelResource.ROOT),
                 Minecraft.getInstance().getGameProfile().getId(), policy);
         CountryClient.stageCreation(screen, access);

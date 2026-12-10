@@ -55,7 +55,7 @@ public final class MonarchVessels {
 
     private static Contribution contribution(String identity, String family, ResourceLocation id, String name, String mastery) {
         return new Contribution(identity, family, Vessel.of(id, Vessel.Kind.MONARCH, "Monarch of " + name, name,
-                "Earn Master " + mastery + ", native System level 100 and complete the native Job Change trial."));
+                "Develop your native hunter class to System level 100 and complete the native Job Change trial."));
     }
     private static Contribution contribution(String storedIdentity) {
         if (storedIdentity == null) return null;
@@ -84,9 +84,7 @@ public final class MonarchVessels {
                 || !JobChangeQuestManager.isSelectionPending(player)
                 || JobChangeQuestManager.advancementPoints(player) < JobChangeQuestManager.requiredPoints(player)
                 || !PowerSelection.baseEligible(PowerPolicyServer.policy(player.server), PowerCatalog.get(), entry.family(), false)
-                || !PowerProgression.owns(player, entry.family())
-                || PowerProgression.earned(player, entry.family()).ordinal() < PowerMastery.MASTER.ordinal()
-                || PowerProgression.effective(player, entry.family()).ordinal() < PowerMastery.MASTER.ordinal()) return false;
+                || com.huntersandgates.classes.HunterClassAccess.role(player).isEmpty()) return false;
         var state = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null);
         if (state == null || state.isEmpty() || !Double.isFinite(state.get().JOB) || state.get().JOB != 0
                 || state.get().vesselIdentity == null || !state.get().vesselIdentity.isBlank()) return false;
@@ -102,7 +100,7 @@ public final class MonarchVessels {
         if (SELECTING.get() != null || !ready(player, entry)
                 || !Vessel.Kind.MONARCH.legacyType().equalsIgnoreCase(type == null ? "" : type)) {
             if (player != null && player.getServer() != null && player.getServer().isSameThread())
-                player.sendSystemMessage(Component.literal("This Monarch requires its playable kit, earned primary-family Master mastery, native System level 100 and completed native Job Change eligibility."));
+                player.sendSystemMessage(Component.literal("This class advancement requires its playable kit, a native hunter class, System level 100 and completed native Job Change eligibility."));
             return;
         }
         var scope = new Selection(player, entry);

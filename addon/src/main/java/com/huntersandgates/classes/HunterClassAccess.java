@@ -31,12 +31,13 @@ public final class HunterClassAccess {
     }
 
     public static boolean permits(LivingEntity actor, String ability) {
-        return role(actor).filter(r -> r.permits(ability)).isPresent();
+        var definition=PowerCatalog.get().abilities().get(ability);
+        return definition!=null&&(role(actor).filter(r -> r.permits(ability)).isPresent()
+                ||HunterAdvancements.permits(actor,definition));
     }
 
     public static boolean permitsFamily(LivingEntity actor, String family) {
-        return role(actor).stream().flatMap(r -> r.skills().stream())
-                .map(id -> PowerCatalog.get().abilities().get(id))
+        return skills(actor).stream()
                 .anyMatch(a -> a != null && a.family().equals(family));
     }
 
@@ -46,10 +47,21 @@ public final class HunterClassAccess {
                 .filter(java.util.Objects::nonNull).map(PowerCatalog.Ability::family).findFirst();
     }
 
+    public static Optional<String> primaryFamily(LivingEntity actor) {
+        var advanced=HunterAdvancements.definition(actor).map(d->d.npcFamilyId()).filter(s->!s.isBlank());
+        return advanced.isPresent()?advanced:role(actor).flatMap(HunterClassAccess::primaryFamily);
+    }
+
     public static java.util.List<PowerCatalog.Ability> skills(LivingEntity actor) {
-        return role(actor).stream().flatMap(r -> r.skills().stream())
+        var result=new java.util.LinkedHashMap<String,PowerCatalog.Ability>();
+        role(actor).stream().flatMap(r -> r.skills().stream())
                 .map(id -> PowerCatalog.get().abilities().get(id))
-                .filter(java.util.Objects::nonNull).toList();
+                .filter(java.util.Objects::nonNull).forEach(a->result.put(a.id(),a));
+        HunterAdvancements.definition(actor).ifPresent(job->PowerCatalog.get().abilities().values().stream()
+                .filter(a->HunterAdvancements.supports(job,a)&&(!(actor instanceof ServerPlayer)
+                        ||!com.huntersandgates.monarch.MonarchTechniques.npcOnly(a.id())))
+                .forEach(a->result.put(a.id(),a)));
+        return java.util.List.copyOf(result.values());
     }
 
     /**
@@ -87,6 +99,7 @@ public final class HunterClassAccess {
             for(String name:offClassRunes)changed|=NativeHunterAccess.clearEquippedSkill(player,name);
         if (!player.isAlive() || player.isRemoved() || player.isSpectator() || !NativeHunterAccess.isAwakened(player)) return changed;
         for (var ability : skills(player)) {
+            if(!com.huntersandgates.platform.PowerEvolution.canUse(player,ability))continue;
             if (NativeHunterAccess.learn(player, ability.name())) {
                 NativeHunterAccess.equipFirstFree(player, ability.name());
                 changed = true;

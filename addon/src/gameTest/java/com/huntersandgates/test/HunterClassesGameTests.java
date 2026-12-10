@@ -27,6 +27,61 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class HunterClassesGameTests {
+    /** Controlled eligibility setup; the real guarded native selection still owns assignment and claim. */
+    @GameTest(template="empty",batch="hunter_classes_rare",timeoutTicks=100)
+    public static void rareClassAdvancementRequiresEarnedNativeJobAndKeepsLegacyData(GameTestHelper helper){
+        var server=helper.getLevel().getServer();
+        var policy=PowerPolicyServer.policy(server);
+        try(var fixture=TestHunters.awakened(helper);var restored=TestHunters.unawakened(helper);var clone=TestHunters.unawakened(helper)){
+            var player=fixture.player;
+            var claims=net.solocraft.util.VesselClaimSavedData.get(helper.getLevel());
+            String identity="huntersgates:iron_body",key="vessel:"+identity;
+            var vessel=net.solocraft.api.vessel.VesselRegistry.byId(net.minecraft.resources.ResourceLocation.parse(identity)).orElseThrow();
+            var original=new CompoundTag();original.putInt("future_schema",211);original.putString("owner_note","retain");
+            player.setData(PowerProfiles.FAMILY,"1:future_family");player.setData(PowerProfiles.PROGRESSION,original.copy());
+            try{
+                PowerPolicyServer.update(server,PowerPolicyServer.revision(server),policy.withMonarchs(
+                        new com.huntersandgates.monarch.MonarchRules(com.huntersandgates.monarch.MonarchRules.Mode.UNIQUE,false,1000)));
+                fixture.state().Player=true;fixture.state().Level=100;fixture.state().prevLevel=100;
+                fixture.state().jobtimer=net.solocraft.util.JobChangeQuestManager.STATE_SELECTION;
+                fixture.state().jobadvpoint=net.solocraft.util.JobChangeQuestManager.requiredPoints(player)-1;
+                helper.assertTrue(!com.huntersandgates.monarch.MonarchVessels.ready(player,identity)
+                                &&!PowerCombat.canUseAbility(player,com.huntersandgates.monarch.MonarchTechniques.IRON_MANIFESTATION),
+                        "Class and level alone cannot replace the real native trial points or authorize a rare technique");
+                fixture.state().jobadvpoint=net.solocraft.util.JobChangeQuestManager.requiredPoints(player);
+                helper.assertTrue(!net.solocraft.api.vessel.VesselRegistry.assign(player,vessel),"Direct assignment cannot bypass guarded Job Change");
+                helper.assertTrue(com.huntersandgates.monarch.MonarchVessels.ready(player,identity),
+                        "Prepared native class, System, level and actual selection eligibility need no retired family draw");
+                net.solocraft.util.JobChangeQuestManager.selectVessel(player,"monarch",identity);
+                helper.assertTrue(net.solocraft.api.vessel.VesselRegistry.of(player).orElse(null)==vessel
+                                &&com.huntersandgates.monarch.MonarchNativeAccess.holdsClaim(server,player.getUUID(),key)
+                                &&net.solocraft.util.JobChangeQuestManager.isFinished(player),
+                        "Original native selection commits the registered job, its real claim and the original quest finish");
+                PowerProfiles.ensureAwakening(player);
+                helper.assertTrue(PowerCombat.canUseAbility(player,com.huntersandgates.monarch.MonarchTechniques.IRON_MANIFESTATION)
+                                &&!PowerCombat.canUseAbility(player,com.huntersandgates.monarch.MonarchTechniques.VOID_MANIFESTATION)
+                                &&!PowerCombat.canUseAbility(player,"bone_barrage"),
+                        "Only the earned class advancement is usable; another job and retired superhero skills stay denied");
+                helper.assertTrue(original.equals(player.getData(PowerProfiles.PROGRESSION))
+                                &&"1:future_family".equals(player.getData(PowerProfiles.FAMILY)),
+                        "Advanced class reconciliation preserves unknown original family and progression bytes");
+                var advanced=player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy();
+                restored.player.load(player.saveWithoutId(new CompoundTag()));clone.player.restoreFrom(player,false);
+                helper.assertTrue(advanced.equals(restored.player.getData(PowerProfiles.CLASS_ADVANCEMENTS))
+                                &&advanced.equals(clone.player.getData(PowerProfiles.CLASS_ADVANCEMENTS)),
+                        "Advanced class research survives actual save/load and native death clone");
+                claims.release(player.getUUID());
+                helper.assertTrue(!PowerCombat.canUseAbility(player,com.huntersandgates.monarch.MonarchTechniques.IRON_MANIFESTATION),
+                        "A stored job without its authoritative native claim cannot authorize a cast");
+                player.setData(PowerProfiles.CLASS_ADVANCEMENTS,original.copy());
+                claims.tryClaim(key,player.getUUID(),1);
+                helper.assertTrue(com.huntersandgates.progression.PowerProgression.get(player).isEmpty()
+                                &&original.equals(player.getData(PowerProfiles.CLASS_ADVANCEMENTS)),
+                        "An unknown advanced checkpoint is retained and quarantined rather than replaced");
+            }finally{claims.release(player.getUUID());}
+        }finally{PowerPolicyServer.update(server,PowerPolicyServer.revision(server),policy);}
+        helper.succeed();
+    }
     @GameTest(template="empty",batch="hunter_classes",timeoutTicks=80)
     public static void nativeClassKitsDoNotAssignAnIndependentPowerFamily(GameTestHelper helper){
         for(var role:HunterRole.values())try(var fixture=TestHunters.unawakened(helper)){
@@ -45,10 +100,11 @@ public final class HunterClassesGameTests {
             helper.assertTrue(HunterAbilityRegistry.forClass(nativeClass.id()).stream()
                             .filter(a->a.id().getNamespace().equals(HuntersGates.ID))
                             .allMatch(a->role.permits(a.id().getPath())
+                                    ||com.huntersandgates.classes.HunterAdvancements.isAdvancementSkill(a.id().getPath())
                                     ||com.huntersandgates.equipment.SkillRunestoneContent.find(a.id().getPath())
                                         .filter(d->com.huntersandgates.equipment.SkillRunestoneContent.requiredRole(d.family())
                                                 .map(role::equals).orElse(true)).isPresent()),
-                    "Native class menus never offer a retired superhero or another class's addon skill");
+                    "Native class menus offer class skills, guarded later job techniques and legitimate shared utilities");
             for(var ability:PowerCatalog.get().abilities().values())
                 helper.assertTrue(PowerCombat.canUseAbility(player,ability.id())==role.permits(ability.id()),
                         "Class admission must match the curated kit: "+role+" / "+ability.id());

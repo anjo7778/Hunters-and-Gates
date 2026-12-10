@@ -25,7 +25,8 @@ def verify(directory, source):
         value = proof['roles'][role]
         if value.get('native_class') != native or value.get('no_independent_family') is not True or value.get('preview_preserved_native_class') is not True:
             raise ValueError('Class preview or acquisition changed the native owner')
-    if any(proof.get(key) is not True for key in ('same_world_rejoined', 'original_native_state_restored')):
+    if any(proof.get(key) is not True for key in ('same_world_rejoined', 'original_native_state_restored',
+                                               'advancement_creation_rules_applied', 'advancement_world_rules_applied')):
         raise ValueError('Actual class save/rejoin and native restoration are required')
     if proof.get('saved_class') != ROLES['HEALER'] or proof.get('original_class') != 'sololeveling:none':
         raise ValueError('Unexpected original or saved native class')

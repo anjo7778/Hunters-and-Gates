@@ -50,13 +50,15 @@ jobs:
       - name: Fetch the original pinned full pack dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Verify raw receipt rejection cases
-        run: python -m unittest discover -s tests -p test_hunter_classes.py -v
+        run: |
+          python -m unittest discover -s tests -p test_hunter_classes.py -v
+          python -m unittest discover -s tests -p test_slr_monarch_auras.py -v
       - name: Run complete JVM suite and compile native and client fixtures
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :test :clientTestClasses :gameTestClasses
       - name: Exercise actual native classes and retired-skill migration
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=(nativeclasskitsdo|retiredskillsare|classchangesrevoke|healerskillpays|retiredskillarchive|unreadablemigrationarchive|managednpckits|runetechniquesrespectclass)' :runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=(nativeclasskitsdo|retiredskillsare|classchangesrevoke|healerskillpays|retiredskillarchive|unreadablemigrationarchive|managednpckits|runetechniquesrespectclass|rareclassadvancementrequires)' :runGameTestServer
       - name: Require every original raw class component case
         run: python tools/verify_hunter_classes.py --source "$GITHUB_SHA" --report addon/build/gametest-world/gametest-results.xml --output test-results/hunter-classes/component.json
       - name: Preserve successful and failed component evidence

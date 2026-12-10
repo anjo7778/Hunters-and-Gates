@@ -104,8 +104,8 @@ public final class NativeSocietyMonarchAccess {
                 var powers = carrier.hg$getPowers();
                 var definition = MonarchRoster.definitions().stream()
                         .filter(d -> !d.npcFamilyId().isEmpty())
-                        .filter(d -> familyPermitted(server, powers, d))
-                        .sorted(Comparator.comparing(MonarchRoster.Definition::id)).findFirst();
+                        .filter(d -> familyPermitted(server, profile, d))
+                        .sorted(Comparator.comparingInt(d -> (profile.hunterId.toString()+":"+d.id()).hashCode())).findFirst();
                 if (definition.isEmpty()) return false;
                 carrier.hg$setMonarch(NativeMonarchState.candidate(profile.hunterId, definition.get().id(),
                         profile.trainingSessions, profile.raids, profile.wins));
@@ -113,7 +113,7 @@ public final class NativeSocietyMonarchAccess {
             }
             if (!previous.hunterId().equals(profile.hunterId)) throw new IllegalArgumentException("Monarch owner mismatch");
             boolean familyPermitted = permitted && MonarchRoster.byId(previous.monarchId())
-                    .filter(d -> familyPermitted(server, carrier.hg$getPowers(), d)).isPresent();
+                    .filter(d -> familyPermitted(server, profile, d)).isPresent();
             var next = familyPermitted ? previous.observe(profile.trainingSessions, profile.raids, profile.wins)
                     : previous.checkpoint(profile.trainingSessions, profile.raids, profile.wins);
             boolean claimRecovered = false;
@@ -145,10 +145,10 @@ public final class NativeSocietyMonarchAccess {
         }
     }
 
-    private static boolean familyPermitted(MinecraftServer server, NativePowerState powers, MonarchRoster.Definition definition) {
-        // A supporting family cannot substitute for, or bank history through, a restricted primary.
+    private static boolean familyPermitted(MinecraftServer server, SocietyHunterProfile profile, MonarchRoster.Definition definition) {
+        // Candidacy follows the native class; world availability still governs this later job.
         String family = definition.npcFamilyId();
-        return powers != null && !family.isEmpty() && (powers.portfolio().owns(family) || powers.familyId().equals(family))
+        return com.huntersandgates.classes.HunterRole.fromSocietyClass(profile.hunterClass).isPresent() && !family.isEmpty()
                 && PowerSelection.baseEligible(PowerPolicyServer.policy(server), PowerCatalog.get(), family, true)
                 && !PowerPolicyServer.policy(server).family(family).reservePlayer();
     }
@@ -272,16 +272,16 @@ public final class NativeSocietyMonarchAccess {
         var carrier = carrier(profile);
         var powers = carrier.hg$getPowers();
         if (powers == null || carrier.hg$getGrowth() == null) return "The Hunter's saved growth and power owners are unavailable.";
-        var progress = powers.portfolio().families().get(family);
-        if (family.isEmpty() || progress == null || !powers.hunterId().equals(profile.hunterId)
-                || !PowerPolicyServer.ownedFamilies(server, PowerHolder.nativeHunter(profile.hunterId)).contains(family)
+        if (family.isEmpty() || !powers.hunterId().equals(profile.hunterId)
+                || com.huntersandgates.classes.HunterRole.fromSocietyClass(profile.hunterClass).isEmpty()
                 || !PowerSelection.baseEligible(PowerPolicyServer.policy(server), PowerCatalog.get(), family, true)
                 || PowerPolicyServer.policy(server).family(family).reservePlayer())
-            return "The Monarch's primary family must be owned and available to this Hunter.";
+            return "An authenticated native class and available class advancement are required.";
+        var earned = PowerMastery.fromNativeLevel(profile.level);
         var effective = PowerPolicyServer.policy(server).npcMasteryFor(family)
-                .effective(progress.earned(), carrier.hg$getGrowth().nativeMasteryPotential());
-        if (progress.earned().ordinal() < PowerMastery.MASTER.ordinal() || effective.ordinal() < PowerMastery.MASTER.ordinal())
-            return "Earn Master mastery in the Monarch's primary family within the current NPC mastery rules.";
+                .effective(earned, carrier.hg$getGrowth().nativeMasteryPotential());
+        if (earned.ordinal() < PowerMastery.MASTER.ordinal() || effective.ordinal() < PowerMastery.MASTER.ordinal())
+            return "Develop native class mastery to Master within the current NPC mastery rules.";
         return "";
     }
 

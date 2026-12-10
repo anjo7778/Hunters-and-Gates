@@ -41,7 +41,7 @@ public final class JudgmentVesselClaim {
         if(!isSoulWarden(identity)){original.run();return;}
         if(SELECTING.get()!=null||!ready(owner)||!Vessel.Kind.MONARCH.legacyType().equalsIgnoreCase(type==null?"":type)){
             if(owner!=null&&owner.getServer()!=null&&owner.getServer().isSameThread()){
-                owner.sendSystemMessage(Component.literal("Soul Warden requires awakened Sans, earned native Job Change eligibility and a completed Trial of Judgment. Return to the Overworld before claiming."));
+                owner.sendSystemMessage(Component.literal("Soul Warden requires a native hunter class, earned native Job Change eligibility and a completed Trial of Judgment. Return to the Overworld before claiming."));
                 JobChangeQuestManager.requestSelectionScreen(owner);
             }
             return;

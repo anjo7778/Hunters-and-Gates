@@ -23,10 +23,25 @@ public final class PowerEvolution {
         return com.huntersandgates.families.sans.SansTechniqueRules.minimumLevel(ability.id());
     }
     public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
-        // Ordinary class techniques have no independent family mastery/Authority track.
-        // The native class, learned skills, payment and cooldown owners still gate casts.
-        return ability!=null&&com.huntersandgates.classes.HunterClassAccess.permits(actor,ability.id());
+        if(ability==null)return false;
+        if(com.huntersandgates.classes.HunterClassAccess.role(actor).filter(r->r.permits(ability.id())).isPresent())return true;
+        if(!com.huntersandgates.classes.HunterAdvancements.permits(actor,ability))return false;
+        if(ability.id().startsWith("monarch_"))return com.huntersandgates.monarch.MonarchTechniques.canUse(actor,ability);
+        if(com.huntersandgates.families.sans.SansRoadmapRules.contains(ability.id()))return actor instanceof ServerPlayer player
+                &&com.huntersandgates.families.sans.SansRoadmapRules.eligible(player,ability);
+        if(ability.family().equals("sans")&&com.huntersandgates.families.sans.SansTechniqueRules.playerOnly(ability.id()))
+            return actor instanceof ServerPlayer&&com.huntersandgates.families.sans.SansTechniqueRules.eligible(
+                    ability.id(),true,NativeHunterAccess.level(actor),
+                    com.huntersandgates.progression.PowerProgression.earned(actor,"sans").ordinal(),ability.requiredMastery().ordinal());
+        if(playerOnly(ability))return actor instanceof ServerPlayer
+                &&com.huntersandgates.families.sans.ColossusSkillRules.eligible(true,NativeHunterAccess.level(actor),
+                com.huntersandgates.progression.PowerProgression.earned(actor,"sans").ordinal()
+                        >=com.huntersandgates.policy.PowerMastery.ADVANCED.ordinal());
+        if(!ability.tier().equals("authority"))return ability.tier().equals("awakening")
+                ||com.huntersandgates.progression.PowerProgression.effective(actor,ability.family()).ordinal()>=ability.requiredMastery().ordinal()
+                ||com.huntersandgates.progression.PowerProgression.legacyAbility(actor,ability.id());
+        if(!(actor instanceof ServerPlayer player)||!NativeHunterAccess.isSystemPlayer(player))return false;
+        var state=player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
+        return state!=null&&state.isPresent()&&Double.isFinite(state.get().Level)&&state.get().Level>=AUTHORITY_NATIVE_LEVEL;
     }
-
-
 }

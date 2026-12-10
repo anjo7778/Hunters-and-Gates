@@ -344,7 +344,33 @@ final class MunicipalRoadWork {
             // collision physics, panic and the original worksite guards.
             followStance(level,state,job,worker,body,feet);return true;
         }
+        // A nearby street target can require a longer detour around this
+        // original building than the native path search admits. If all
+        // original direct stances fail, first walk through its real public
+        // entrance using the same exact current road duty. No arrival/work,
+        // payment, terrain edit, chunk ticket or shorter path is invented.
+        if(exitOriginalFacility(level,state,job,worker,body))return true;
         body.getNavigation().stop();return true;
+    }
+    private static boolean exitOriginalFacility(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body){
+        if(state.reconstructionCommit||job.writing||body.isPassenger()||!body.isAlive()||body.isRemoved()
+                ||level.getEntity(worker.id)!=body||worker.trip!=null||!worker.destination.isEmpty()
+                ||!worker.location.equals(job.facility)||!CityRepairCrew.ownsRoadIntent(level,state,job,worker)
+                ||body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC))return false;
+        var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
+        if(facility==null||!InfrastructureServer.isReady(level,facility.id())||!facility.usableBounds().contains(body.position()))return false;
+        var property=state.property(facility.id());
+        if(property==null||!property.owner.equals(Owner.publicOwner(facility.countryId()))||property.locked||property.renter!=null)return false;
+        var entrance=facility.entrance();
+        for(var feet:List.of(entrance.relative(facility.facing(),2),entrance,entrance.relative(facility.facing().getOpposite(),1))){
+            if(body.distanceToSqr(Vec3.atBottomCenterOf(feet))<=.01||!level.getWorldBorder().isWithinBounds(feet)||!loadedApproach(level,body,feet)
+                    ||!CityLifeService.safeSpawn(level,feet,body)
+                    ||!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body,Vec3.atBottomCenterOf(feet)))continue;
+            var path=body.getNavigation().createPath(feet,0);
+            if(path==null||!path.canReach()||!path.getTarget().equals(feet)||path.getEndNode()==null||!path.getEndNode().asBlockPos().equals(feet))continue;
+            followStance(level,state,job,worker,body,feet);return true;
+        }
+        return false;
     }
     private static MunicipalOrePolicy.Work observe(ServerLevel level,CityLifeState state,RepairJob job,int index){
         var all=WORK.computeIfAbsent(level,ignored->new HashMap<>());

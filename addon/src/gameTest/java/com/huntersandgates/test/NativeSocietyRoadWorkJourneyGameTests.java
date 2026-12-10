@@ -82,6 +82,17 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
                 NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+WORK_TICKS+1,
                 ()->{try{run.step();}catch(Exception failure){throw new IllegalStateException(failure);}},run::close,run::diagnostic);
     }
+    @GameTest(template="empty",batch="huntersgates_ci_7625_long_road_geometry",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+WORK_TICKS+2)
+    public static void originalEngineerReplaysRecordedCiLongCoverGeometryWithoutExtraIntentInjection(GameTestHelper h)throws Exception{
+        var run=new Work(h,false,false,true,new com.huntersandgates.transport.RoadNetworkPlan.Point(1_208_544,667_584),"ci-7625-long-cover",false);
+        NativeFixtureReadiness.run(h,"ci_7625_long_road_geometry",
+                ()->NativeFixtureReadiness.ready(run.j.level,run.j.chunks,run.j.source.groundY()+1)
+                        &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(run.j.level.getServer())
+                        &&run.j.society.data.isWorldAgeInitialized(),
+                NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+WORK_TICKS+1,
+                ()->{try{run.step();}catch(Exception error){throw new IllegalStateException(error);}},run::close,run::diagnostic);
+    }
     static final class Work implements AutoCloseable {
         final GameTestHelper h;final NativeSocietyMunicipalJourneyGameTests.Journey j;
         final boolean replayedGeometry;boolean staleWorkshopIntent,workIntentRecovered;
@@ -107,9 +118,12 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
             this(h,replacementTool,overlappingFault,missingCover,sceneOrigin,null);
         }
         Work(GameTestHelper h,boolean replacementTool,boolean overlappingFault,boolean missingCover,com.huntersandgates.transport.RoadNetworkPlan.Point sceneOrigin,String receiptPrefix)throws Exception{
+            this(h,replacementTool,overlappingFault,missingCover,sceneOrigin,receiptPrefix,true);
+        }
+        Work(GameTestHelper h,boolean replacementTool,boolean overlappingFault,boolean missingCover,com.huntersandgates.transport.RoadNetworkPlan.Point sceneOrigin,String receiptPrefix,boolean competingIntentControl)throws Exception{
             if(receiptPrefix!=null&&!receiptPrefix.matches("[a-z0-9-]{1,64}"))throw new IllegalArgumentException("Invalid separate native receipt name");
             if(missingCover&&(replacementTool||overlappingFault))throw new IllegalArgumentException("Separate lost-cover native work contract");
-            this.missingCover=missingCover;this.replayedGeometry=sceneOrigin!=null;
+            this.missingCover=missingCover;this.replayedGeometry=sceneOrigin!=null&&competingIntentControl;
             if(replacementTool&&overlappingFault)throw new IllegalArgumentException("Separate native work contracts");
             this.h=h;this.replacementTool=replacementTool;this.overlappingFault=overlappingFault;
             workLimit=overlappingFault?NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+2*WORK_TICKS:WORK_TICKS;
@@ -304,6 +318,31 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
         Object money()throws Exception{var method=j.getClass().getDeclaredMethod("moneyBoundary");method.setAccessible(true);return method.invoke(j);}
         int count(net.minecraft.world.item.Item item){int n=0;for(int slot=0;slot<j.sourceStock.getContainerSize();slot++)if(j.sourceStock.getItem(slot).is(item))n+=j.sourceStock.getItem(slot).getCount();return n;}
         int sourceToolDamage(){for(int slot=0;slot<j.sourceStock.getContainerSize();slot++)if(j.sourceStock.getItem(slot).is(Items.IRON_PICKAXE))return j.sourceStock.getItem(slot).getDamageValue();return -1;}
+        /** Diagnosis only after the unchanged original work deadline has
+         * failed. Native path queries never move this body, edit memory,
+         * change the failed result or participate in acceptance. The original
+         * before-cleanup capture is taken before these bounded queries. */
+        Map<String,Object> postFailureExitPaths(){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("scope","POST_FAILURE_NATIVE_PATH_DIAGNOSIS_ONLY_NO_ACCEPTANCE");
+            if(passed||body==null||job==null||started<0||j.level.getGameTime()-started<workLimit)return row;
+            var f=InfrastructureServer.facility(j.level,job.facility()).orElse(null);if(f==null)return row;
+            row.put("inside_original_facility",f.usableBounds().contains(body.position()));
+            var probes=new ArrayList<Map<String,Object>>();
+            var entry=f.entrance();
+            for(var feet:List.of(entry,entry.relative(f.facing().getOpposite(),1),entry.relative(f.facing(),2))){
+                var probe=new LinkedHashMap<String,Object>();probe.put("original_entrance_candidate",feet.toShortString());
+                probe.put("loaded",j.level.hasChunkAt(feet));
+                if(j.level.hasChunkAt(feet)){
+                    probe.put("native_block",j.level.getBlockState(feet).toString());
+                    var path=body.getNavigation().createPath(feet,0);
+                    probe.put("native_path_exists",path!=null);probe.put("native_path_reaches",path!=null&&path.canReach());
+                    probe.put("native_path_end",path==null||path.getEndNode()==null?null:path.getEndNode().asBlockPos().toShortString());
+                }
+                probes.add(probe);
+            }
+            row.put("original_native_entrance_paths",probes);return row;
+        }
         Map<String,Object> capture(String stage,boolean milestone){
             var row=new LinkedHashMap<String,Object>();row.put("stage",stage);row.put("tick",j.level.getGameTime());row.put("cycle",CityLifeService.cycle(j.level.getServer()));
             row.put("worker",j.worker.id());row.put("location",j.worker.location());row.put("destination",j.worker.destination());row.put("trip",j.worker.trip());
@@ -356,6 +395,7 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
             }catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
             row.put("source_inventory",j.sourceStock.saveWithFullMetadata(j.level.registryAccess()).toString());
             if(body!=null)row.put("native_body",body.saveWithoutId(new CompoundTag()).toString());
+            if(body!=null&&job!=null)row.put("passive_original_work_gates",NativeRoadWorkRefusalObservation.read(j.level,j.state,job,j.worker,body));
             tail.addLast(row);while(tail.size()>64)tail.removeFirst();if(milestone)milestones.add(row);return row;
         }
         String diagnostic(){return "waiting="+waiting+",started="+started+",tick="+j.level.getGameTime()+",worker="+j.worker.location()+"->"+j.worker.destination()+",body="+(body==null?null:body.position())+",job="+(job==null?null:job.complete())+",walked="+walked+",cook="+sawCook+",cargo="+sawCargo+",tool="+sawLease+",dig="+sawDig+",restored="+sawRestoration;}
@@ -373,7 +413,7 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
                 report.put("missing_cover_variant",missingCover);report.put("actual_cover_fault",coverFault);report.put("actual_cover_cargo",sawCoverCargo);report.put("original_work_route_distance",j.path.distance());
                 report.put("overlap_variant",overlappingFault);report.put("cargo_jobs",cargoJobs);report.put("dig_jobs",digJobs);report.put("first_job",firstJob==null?null:firstJob.id());report.put("second_job",secondJob==null?null:secondJob.id());
                 report.put("replacement_variant",replacementTool);report.put("declared_replacement_inputs",replacementTool?"Original single tool with seven durability; exactly three initial iron ingots and one oak log; no later item/fund injections":"Original full-durability commissioned tool only");report.put("tool_leases",toolLeases);report.put("saw_tool_break",sawToolBreak);report.put("saw_native_manufacture",sawManufacture);
-                report.put("started",started);report.put("completed_tick",j.level.getGameTime());report.put("walked",walked);report.put("largest_ordinary_step",largestStep);report.put("tickets",tickets);report.put("milestones",milestones);report.put("tail",tail);report.put("diagnostic",diagnostic());
+                report.put("started",started);report.put("completed_tick",j.level.getGameTime());report.put("walked",walked);report.put("largest_ordinary_step",largestStep);report.put("tickets",tickets);report.put("milestones",milestones);report.put("tail",tail);report.put("diagnostic",diagnostic());if(!passed&&started>=0&&j.level.getGameTime()-started>=workLimit)report.put("post_failure_native_exit_path_probe",postFailureExitPaths());
                 var directory=Path.of("road-custody-evidence");Files.createDirectories(directory);Files.writeString(directory.resolve(receiptFile),new GsonBuilder().setPrettyPrinting().create().toJson(report));
             }catch(Exception error){failure=new IllegalStateException("Native work requires its retained original evidence",error);}
             finally{if(income!=null)income.close();try{j.close();}catch(RuntimeException error){if(failure==null)failure=error;else failure.addSuppressed(error);}}

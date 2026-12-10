@@ -46,10 +46,16 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
         new Departure(helper,true).start();
     }
 
+    @GameTest(template="empty",batch="huntersgates_development_bed_neighbor_finish",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+201)
+    public static void retiredExactFloorNodeAcrossBedEdgeFinishesThroughNativePhysics(GameTestHelper helper)throws Exception{
+        new Departure(helper,false,true).start();
+    }
+
     private static final class Departure implements AutoCloseable {
-        final GameTestHelper h;final ServerLevel level;final boolean airborne;
+        final GameTestHelper h;final ServerLevel level;final boolean airborne,preciseNeighbor;
         final BlockPos head,floor,laterBed;
-        final Method supported,occupied,safe;
+        final Method supported,occupied,safe,preciseFinish,travel;
         final List<ChunkPos> forced=new ArrayList<>();final Set<Long> chunks=new LinkedHashSet<>();
         final Map<BlockPos,BlockState> before=new LinkedHashMap<>(),authored=new LinkedHashMap<>();
         final Map<String,Object> proof=new LinkedHashMap<>();final List<Map<String,Object>> trace=new ArrayList<>();
@@ -58,14 +64,19 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
         Path airborneRoute;boolean supportRemoved;
         boolean admitted,closed,passed;double walked,largestStep;long started=-1;
 
-        Departure(GameTestHelper helper,boolean airborne)throws Exception{
-            h=helper;level=h.getLevel();this.airborne=airborne;
+        Departure(GameTestHelper helper,boolean airborne)throws Exception{this(helper,airborne,false);}
+        Departure(GameTestHelper helper,boolean airborne,boolean preciseNeighbor)throws Exception{
+            h=helper;level=h.getLevel();this.airborne=airborne;this.preciseNeighbor=preciseNeighbor;
             int x=1_800_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getX(),1000)*32;
             int z=1_800_000+Math.floorMod(h.absolutePos(BlockPos.ZERO).getZ(),1000)*32;
-            head=new BlockPos(x,72,z);floor=head.offset(3,0,1);laterBed=head.offset(5,0,1);
+            head=new BlockPos(x,72,z);floor=preciseNeighbor?head.offset(1,0,-1):head.offset(3,0,1);laterBed=head.offset(5,0,1);
             supported=method("supportedPath",ServerLevel.class,Villager.class,Path.class);
             occupied=method("occupiedPathStart",ServerLevel.class,Villager.class,Path.class);
             safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,Entity.class);safe.setAccessible(true);
+            preciseFinish=Class.forName("com.huntersandgates.citylife.HunterCityTravel")
+                    .getDeclaredMethod("preciseFinishingClear",ServerLevel.class,net.minecraft.world.entity.Mob.class,BlockPos.class,Vec3.class);
+            preciseFinish.setAccessible(true);
+            travel=method("travelToWork",ServerLevel.class,Villager.class,BlockPos.class);
             try{
                 for(int cx=(x>>4)-1;cx<=(x>>4)+1;cx++)for(int cz=(z>>4)-1;cz<=(z>>4)+1;cz++){
                     var chunk=new ChunkPos(cx,cz);chunks.add(chunk.toLong());level.getChunk(cx,cz);
@@ -84,7 +95,7 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
             put(at.north(),bed.setValue(BedBlock.PART,BedPart.FOOT));put(at,bed.setValue(BedBlock.PART,BedPart.HEAD));
         }
         void start(){
-            NativeFixtureReadiness.run(h,airborne?"development_bed_airborne":"development_bed_departure",
+            NativeFixtureReadiness.run(h,preciseNeighbor?"development_bed_neighbor_finish":airborne?"development_bed_airborne":"development_bed_departure",
                     ()->NativeFixtureReadiness.ready(level,chunks,head.getY()),200,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},
                     this::close,this::diagnostic);
@@ -102,7 +113,9 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
                 h.assertTrue(!body.isSleeping()&&body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.LAST_WOKEN).orElse(-1L)==level.getGameTime(),
                         "The initial native waking receipt establishes an awake departure without assigning world time or disabling AI");
                 proof.put("initial_native_wake_tick",level.getGameTime());
-                initial=new Vec3(head.getX()+.428492879,head.getY()+.5625,head.getZ()+1.1572221753);
+                initial=preciseNeighbor
+                        ?new Vec3(head.getX()+1.1676949388,head.getY()+.5625,head.getZ()-1.090244173)
+                        :new Vec3(head.getX()+.428492879,head.getY()+.5625,head.getZ()+1.1572221753);
                 body.setPos(initial);previous=initial;started=level.getGameTime();
                 h.assertTrue(level.addFreshEntity(body),"Only initial declared setup places the actual native body");
                 observe("published");
@@ -114,6 +127,7 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
             double delta=body.position().distanceTo(previous);previous=body.position();walked+=delta;largestStep=Math.max(largestStep,delta);
             h.assertTrue(delta<=1.5&&body.getY()>=head.getY()-.001&&body.getY()<=initial.y+.001,
                     "The actual body descends without jumping upward and keeps ordinary movement above the full floor");
+            if(preciseNeighbor){finishNeighbor();return;}
             if(airborne){
                 if(airborneRoute==null){
                     if(!body.onGround())return;
@@ -166,6 +180,43 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
                         "position",List.of(body.getX(),body.getY(),body.getZ()),"grounded",body.onGround()));
                 if(ready)body.getNavigation().moveTo(next,1);
             }
+        }
+        void finishNeighbor()throws ReflectiveOperationException{
+            if(!body.onGround())return;
+            if(!admitted){
+                h.assertTrue(body.position().equals(initial)&&!body.blockPosition().equals(floor)
+                                &&body.distanceToSqr(Vec3.atBottomCenterOf(floor))<=1&&safe(floor),
+                        "The actual retained bed contact is within the original finish bound across the nominal block boundary");
+                boolean clear=(Boolean)preciseFinish.invoke(null,level,body,floor,Vec3.atBottomCenterOf(floor));
+                proof.put("neighbor_finish_initial_clear",clear);
+                h.assertTrue(clear,"The original clear horizontal/descent sweep admits the nearby exact floor node across this boundary");
+                var saved=level.getBlockState(floor);
+                try{
+                    level.setBlock(floor,Blocks.STONE.defaultBlockState(),18);
+                    h.assertTrue(!(Boolean)preciseFinish.invoke(null,level,body,floor,Vec3.atBottomCenterOf(floor)),
+                            "An actual blocked descent remains denied");
+                }finally{level.setBlock(floor,saved,18);}
+                blocker=EntityType.VILLAGER.create(level);h.assertTrue(blocker!=null,"The foreign final-floor occupant exists");
+                blocker.setPos(Vec3.atBottomCenterOf(floor));
+                try{
+                    h.assertTrue(level.addFreshEntity(blocker)
+                                    &&!(Boolean)preciseFinish.invoke(null,level,body,floor,Vec3.atBottomCenterOf(floor)),
+                            "A living foreign body keeps the exact final descent denied");
+                }finally{blocker.discard();blocker=null;}
+                var far=floor.east(3);
+                h.assertTrue(!(Boolean)preciseFinish.invoke(null,level,body,far,Vec3.atBottomCenterOf(far)),
+                        "The original one-block finishing bound still denies a distant floor");
+                h.assertTrue(body.position().equals(initial)&&body.getNavigation().getPath()==null,
+                        "Read-only finishing queries and negative controls never install a route or move the body");
+                admitted=true;
+            }
+            if(Math.abs(body.getY()-head.getY())<.01&&body.distanceToSqr(Vec3.atBottomCenterOf(floor))<=.25*.25){
+                h.assertTrue(walked>.2&&level.getGameTime()>started&&safe(body.blockPosition()),
+                        "The same ordinary native body actually descends and reaches the unchanged precise floor tolerance");
+                passed=true;observe("neighbor_arrived_on_floor");close();h.succeed();return;
+            }
+            h.assertTrue((Boolean)travel.invoke(null,level,body,floor),
+                    "The original travel owner admits only its exact supported native route");
         }
         void guards(Path positive)throws ReflectiveOperationException{
             var later=body.getNavigation().createPath(laterBed.above(),0);proof.put("later_partial_native_path",path(later));

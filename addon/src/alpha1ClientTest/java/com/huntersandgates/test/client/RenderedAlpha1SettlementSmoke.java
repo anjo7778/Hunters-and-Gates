@@ -393,6 +393,7 @@ public final class RenderedAlpha1SettlementSmoke {
         action("select discovered first Association",()->click(stoneNames.get(hubs.getFirst().id())));
         serverAwait("native Waystone teleport reached first Association",p->arrived(p,hubs.getFirst(),"first_warp"));
         waitFor("native arrival synchronized",this::observationReady);
+        waitFor("view actual first arrival destination",()->arrivalViewReady(hubs.getFirst()));
         capture("10-waystone-arrival",false);
         serverAction("record explicit hunger input",p->{
             check(count(p,Items.BREAD)==1,"The purchased meal must survive native travel");
@@ -429,6 +430,7 @@ public final class RenderedAlpha1SettlementSmoke {
         serverAwait("native reopen travel reached original second hub",p->arrived(p,hubs.getLast(),"reopened_warp"));
         waitFor("reopened native destination synchronized",this::observationReady);
         serverAction("verify original second native blocks and binding",p->{nativeStone(p,hubs.getLast());attest("native_identity_retained");});
+        waitFor("view actual reopened destination",()->arrivalViewReady(hubs.getLast()));
         capture("12-reopened",false);
         action("check exact rendered inventory",()->check(screenshots.keySet().equals(new java.util.LinkedHashSet<>(FRAMES)),"Required rendered frames differ"));
         action("clean native shutdown",this::disconnect);
@@ -802,6 +804,17 @@ public final class RenderedAlpha1SettlementSmoke {
     private boolean joined(){return mc.player!=null&&mc.level!=null&&mc.getSingleplayerServer()!=null&&mc.screen==null;}
     private boolean closed(){return mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null;}
     private boolean observationReady(){return joined()&&observation!=null&&mc.player.position().distanceToSqr(observation)<1&&mc.level.hasChunkAt(mc.player.blockPosition());}
+    /** Camera observation only: retain the actual native arrival and wait for its real meshes.
+     * HUD colors alone cannot establish that the destination was visibly rendered. */
+    private boolean arrivalViewReady(InfrastructurePlan.Facility destination) {
+        var base=AwakeningSettlementEvents.hubPosition(destination);
+        if(!clientBlockReady(base,"waystones:waystone")||!clientBlockReady(base.above(),"waystones:waystone"))return false;
+        Vec3 aim=Vec3.atCenterOf(base.above()).subtract(mc.player.getEyePosition());
+        mc.player.setYRot((float)(Math.toDegrees(Math.atan2(aim.z,aim.x))-90));
+        mc.player.setXRot((float)-Math.toDegrees(Math.atan2(aim.y,Math.sqrt(aim.x*aim.x+aim.z*aim.z))));
+        return mc.levelRenderer.isSectionCompiled(base)&&mc.levelRenderer.isSectionCompiled(mc.player.blockPosition().below())
+                &&mc.levelRenderer.countRenderedSections()>0;
+    }
     private boolean initialAnnouncementsExpired() {
         if(!observationReady())return false;
         if(initialHudStarted<0)initialHudStarted=mc.gui.getGuiTicks();
@@ -868,6 +881,11 @@ public final class RenderedAlpha1SettlementSmoke {
             var colors=new HashSet<Integer>();for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)colors.add(image.getPixelRGBA(x,y));
             Files.createDirectories(output);Path file=output.resolve(captureName+".png");image.writeToFile(file);
             check(colors.size()>32,"Actual framebuffer lacks rendered detail");
+            if(captureName.equals("10-waystone-arrival")||captureName.equals("12-reopened")){
+                var worldColors=new HashSet<Integer>();
+                for(int y=187;y<560;y+=11)for(int x=480;x<1120;x+=11)worldColors.add(image.getPixelRGBA(x,y));
+                check(worldColors.size()>32,"Arrival framebuffer lacks visible world detail outside its HUD");
+            }
             var frame=new LinkedHashMap<String,Object>();frame.put("filename",file.getFileName().toString());frame.put("width",image.getWidth());frame.put("height",image.getHeight());
             frame.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
             frame.put("sampled_colors",colors.size());frame.put("world_frame",worldFrames);frame.put("render_frame",frames);

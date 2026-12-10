@@ -68,10 +68,10 @@ CHECKPOINTS = (
     "native stick purchase settled", "attest four native paid purchases", "native crafting consumed paid materials",
     "saved 08-crafted-equipment", "native hub 0 activation recorded", "native hub 1 activation recorded",
     "record native zero-cost travel baseline", "saved 09-native-waystones",
-    "native Waystone teleport reached first Association", "saved 10-waystone-arrival", "record explicit hunger input",
+    "native Waystone teleport reached first Association", "view actual first arrival destination", "saved 10-waystone-arrival", "record explicit hunger input",
     "native food consumption restored hunger", "saved 11-food-recovery", "checkpoint existing owners before native save",
     "server fully closed before reopen", "reopen exact saved native world", "attest same world and retained authorities",
-    "native reopen travel reached original second hub", "verify original second native blocks and binding", "saved 12-reopened",
+    "native reopen travel reached original second hub", "verify original second native blocks and binding", "view actual reopened destination", "saved 12-reopened",
     "native server closed cleanly", "attest terminal result",
 )
 SHA = re.compile(r"[a-f0-9]{64}\Z")
@@ -157,7 +157,7 @@ def evidence_digest(path, raw):
     return {"file": path.name, "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 
 
-def _pixel_digest(data, width, height):
+def _pixel_digest(data, width, height, *, require_arrival_detail=False):
     """Canonical RGB identity after png_measurements has validated every byte.
 
     Recompression, an ancillary comment or RGBA encoding cannot disguise a
@@ -174,6 +174,7 @@ def _pixel_digest(data, width, height):
     pixels = zlib.decompress(compressed)
     stride, result = width * channels, hashlib.sha256()
     previous = bytearray(stride)
+    world_colors = set()
     for y in range(height):
         start = y * (stride + 1)
         mode, row = pixels[start], bytearray(pixels[start + 1:start + stride + 1])
@@ -184,6 +185,8 @@ def _pixel_digest(data, width, height):
                 upper_left = previous[index - channels] if index >= channels else 0
                 predictor = left if mode == 1 else up if mode == 2 else (left + up) // 2 if mode == 3 else _paeth(left, up, upper_left)
                 row[index] = (row[index] + predictor) & 255
+        if require_arrival_detail and 187 <= y < 560 and (y - 187) % 11 == 0:
+            world_colors.update(bytes(row[x * channels:x * channels + 3]) for x in range(480, 1120, 11))
         if channels == 3:
             result.update(row)
         else:
@@ -191,6 +194,8 @@ def _pixel_digest(data, width, height):
             rgb[0::3], rgb[1::3], rgb[2::3] = row[0::4], row[1::4], row[2::4]
             result.update(rgb)
         previous = row
+    if require_arrival_detail:
+        require(len(world_colors) > 32, "Arrival framebuffer lacks visible world detail outside its HUD")
     return result.hexdigest()
 
 
@@ -609,7 +614,7 @@ def verify(directory: Path, source: str, seed: int = SEED) -> dict:
                 and (capture["width"], capture["height"]) == (width, height)
                 and type(capture.get("sampled_colors")) is int and capture["sampled_colors"] == colors,
                 "PNG dimensions or sampled colors disagree with decoded pixels: " + name)
-        pixels = _pixel_digest(data, width, height)
+        pixels = _pixel_digest(data, width, height, require_arrival_detail=name in {"10-waystone-arrival", "12-reopened"})
         require(pixels not in pixel_hashes, "Duplicate decoded framebuffer disguised by PNG encoding: " + name)
         pixel_hashes.add(pixels)
         originals.append(evidence_digest(evidence / (name + ".png"), data))

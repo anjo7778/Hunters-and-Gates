@@ -21,7 +21,7 @@ def chunk(kind, data):
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
 
 
-def framebuffer(index, *, width=1280, height=720, blank=False):
+def framebuffer(index, *, width=1280, height=720, blank=False, hud_only=False):
     """Original synthetic pixels; no external PNG or Minecraft output is reused."""
     row = bytes(channel for x in range(width) for channel in (
         (x * 17 + index) % 256, (x * 5 + index * 11) % 256, (x * 3 + index * 7) % 256))
@@ -32,6 +32,8 @@ def framebuffer(index, *, width=1280, height=720, blank=False):
     for y in range(height):
         shift = (y * 3) % len(row)
         actual = row[shift:] + row[:shift]
+        if hud_only and y >= 170:
+            actual = bytes((170, 195, 235)) * width
         rows.append(b"\0" + actual)
         if y % 11 == 0:
             colors.update(actual[x * 3:(x + 1) * 3] for x in range(0, width, 11))
@@ -532,6 +534,21 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
                     width=options.get("width", 1280), height=options.get("height", 720))
                 self.save()
                 with self.assertRaises(ValueError): self.verify()
+
+    def test_arrival_hud_colors_cannot_disguise_an_empty_world_view(self):
+        for name in ("10-waystone-arrival", "12-reopened"):
+            with self.subTest(name=name):
+                original = deepcopy(self.report["screenshots"][name])
+                data, colors = framebuffer(80, hud_only=True)
+                self.assertGreater(colors, 32)
+                (self.evidence / (name + ".png")).write_bytes(data)
+                self.report["screenshots"][name].update(sha256=hashlib.sha256(data).hexdigest(), sampled_colors=colors)
+                self.save()
+                with self.assertRaisesRegex(ValueError, "Arrival framebuffer lacks visible world detail"):
+                    self.verify()
+                (self.evidence / (name + ".png")).write_bytes(self.images[name][0])
+                self.report["screenshots"][name] = original
+                self.save()
 
     def test_corrupt_or_truncated_pixels_fail_after_their_reported_hash_is_updated(self):
         original = self.images["01-creation"][0]

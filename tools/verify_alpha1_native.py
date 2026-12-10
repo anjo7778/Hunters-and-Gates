@@ -14,12 +14,23 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "addon/src/alpha1Test/resources/alpha1-native-inventory.json"
 PROFILE = "alpha1-awakening-v1"
-PREPARATION_DEADLINE_MS = 360_000
+PREPARATION_DEADLINE_MS = 180_000
 PREPARATION_FIELDS = frozenset({
     "columns", "requested", "ready", "pending", "real_ticks", "elapsed_ms", "retained_tickets",
     "runner_started", "arena_columns", "citylife_support_columns", "deadline_ms", "deadline_scope",
-    "requests_per_tick_limit", "pending_limit",
+    "requests_per_tick_limit", "pending_limit", "stage", "groups",
 })
+# Independent receipt contract for the original nine-facility geometry. The
+# runner itself derives these columns from the actual fixture owner.
+CITY_LIFE_FOOTPRINTS = (
+    (18538, 18539, 18539), (18542, 18544, 18540), (18547, 18548, 18539),
+    (18551, 18552, 18539), (18554, 18554, 18538), (18557, 18558, 18540),
+    (18561, 18562, 18539), (18564, 18565, 18539), (18567, 18568, 18539),
+)
+CITY_LIFE_SUPPORT_COLUMNS = frozenset(
+    (x, z) for left, right, far in CITY_LIFE_FOOTPRINTS
+    for x in range(left, right + 1) for z in range(18538, far + 1)
+) | frozenset((x, 18537) for x in (18538, 18543, 18547, 18551, 18554, 18557, 18561, 18564, 18567))
 
 
 def require(condition: bool, reason: str) -> None:
@@ -43,7 +54,7 @@ def digest(path: Path) -> dict:
 def preparation(summary: dict) -> dict:
     observed = summary.get("preparation")
     require(isinstance(observed, dict) and set(observed) == PREPARATION_FIELDS,
-            "Complete original terrain preparation and its exact total bound are required")
+            "Complete original terrain preparation and both exact stage bounds are required")
     fixed = {"columns": 65, "requested": 65, "ready": 65, "pending": 0, "retained_tickets": 0,
              "arena_columns": 16, "citylife_support_columns": 49, "deadline_ms": PREPARATION_DEADLINE_MS,
              "requests_per_tick_limit": 2, "pending_limit": 4}
@@ -51,14 +62,29 @@ def preparation(summary: dict) -> dict:
         require(type(observed[key]) is int and observed[key] == expected,
                 "Native preparation must retain its completed original bound: " + key)
     require(observed["runner_started"] is True
-            and observed["deadline_scope"] == "entire_preparation_before_first_case",
-            "Native cases must follow completed preparation within one total deadline")
+            and observed["stage"] == "complete"
+            and observed["deadline_scope"] == "each_preparation_stage_before_first_case",
+            "Native cases must follow both completed preparation stages within their original bounds")
     elapsed, ticks = observed["elapsed_ms"], observed["real_ticks"]
-    require(type(elapsed) is int and 0 < elapsed < PREPARATION_DEADLINE_MS,
-            "Original preparation must finish strictly within its six-minute total deadline")
-    # Sixty-five requests need at least 33 ticks at two per tick. Their final
-    # futures can first be observed at the beginning of the following tick.
-    require(type(ticks) is int and 34 <= ticks <= 2_147_483_647,
+    require(type(elapsed) is int and 0 < elapsed < 2 * PREPARATION_DEADLINE_MS,
+            "Original preparation must finish within the combined two three-minute bounds")
+    groups = observed["groups"]
+    require(isinstance(groups, list) and len(groups) == 2,
+            "Both original preparation stages must be recorded once")
+    for group, (name, columns) in zip(groups, (("arena", 16), ("original_city_life", 49))):
+        require(isinstance(group, dict)
+                and set(group) == {"name", "columns", "deadline_seconds", "elapsed_ms"}
+                and group["name"] == name
+                and type(group["columns"]) is int and group["columns"] == columns
+                and type(group["deadline_seconds"]) is int and group["deadline_seconds"] == 180,
+                "Original preparation stage identity or three-minute bound changed: " + name)
+        require(type(group["elapsed_ms"]) is int and 0 < group["elapsed_ms"] < PREPARATION_DEADLINE_MS,
+                "Each original preparation stage must finish strictly within three minutes: " + name)
+    require(sum(group["elapsed_ms"] for group in groups) <= elapsed,
+            "Original stage durations cannot exceed the observed total preparation time")
+    # Sixteen arena requests need eight ticks and one later observation tick.
+    # The second stage needs 25 request ticks plus its final observation tick.
+    require(type(ticks) is int and 35 <= ticks <= 2_147_483_647,
             "Original preparation lacks enough genuine ticks for its bounded requests")
     support = summary.get("citylife_support")
     require(isinstance(support, dict) and set(support) == {"owner", "fixture_origin", "columns"}
@@ -72,6 +98,8 @@ def preparation(summary: dict) -> dict:
                     for pair in columns)
             and len({tuple(pair) for pair in columns}) == 49,
             "Every original city-life support column must be recorded once")
+    require({tuple(pair) for pair in columns} == CITY_LIFE_SUPPORT_COLUMNS,
+            "Original city-life support coordinates changed from the exact reviewed fixture geometry")
     return dict(observed)
 
 

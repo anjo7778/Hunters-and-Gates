@@ -334,20 +334,16 @@ public final class Alpha1ClassesGameTests {
                     player.hasData(PowerProfiles.PROGRESSION) ? player.getData(PowerProfiles.PROGRESSION).copy() : new CompoundTag());
         }
         void assertUnchanged(GameTestHelper helper, TestHunters fixture, String operation) {
-            var after = capture(fixture);
-            helper.assertTrue(equals(after), operation + " preserves the complete native capability, claim ledger, inventory and legacy progression"
-                    + "; changed native keys=" + changedKeys(nativeState, after.nativeState)
-                    + "; changed persistent keys=" + changedKeys(persistent, after.persistent)
-                    + "; changed claim keys=" + changedKeys(claims, after.claims)
-                    + "; inventory changed=" + !inventory.equals(after.inventory)
-                    + "; family changed=" + (familyPresent != after.familyPresent || !family.equals(after.family))
-                    + "; progression changed=" + (progressionPresent != after.progressionPresent || !progression.equals(after.progression)));
+            var actual = capture(fixture);
+            NativeStateAssertions.exactCompound(helper, nativeState, actual.nativeState, operation + " native capability");
+            NativeStateAssertions.exactCompound(helper, persistent, actual.persistent, operation + " native persistence");
+            NativeStateAssertions.exactCompound(helper, claims, actual.claims, operation + " complete claim ledger");
+            helper.assertTrue(inventory.equals(actual.inventory), operation + " preserves every inventory item and native component");
+            helper.assertTrue(familyPresent == actual.familyPresent && family.equals(actual.family),
+                    operation + " preserves the exact legacy family and attachment presence");
+            helper.assertTrue(progressionPresent == actual.progressionPresent,
+                    operation + " preserves the legacy progression attachment presence");
+            NativeStateAssertions.exactCompound(helper, progression, actual.progression, operation + " legacy progression");
         }
-    }
-
-    private static List<String> changedKeys(CompoundTag before, CompoundTag after) {
-        var keys = new java.util.TreeSet<>(before.getAllKeys());
-        keys.addAll(after.getAllKeys());
-        return keys.stream().filter(key -> !java.util.Objects.equals(before.get(key), after.get(key))).limit(24).toList();
     }
 }

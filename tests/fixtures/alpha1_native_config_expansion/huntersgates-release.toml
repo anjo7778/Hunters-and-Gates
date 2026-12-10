@@ -1,4 +1,0 @@
-#Explicit release profile: legacy or alpha1-awakening-v1.
-#Alpha 1 uses new worlds and the separately pinned candidate pack.
-#Existing saves are never converted. Changing this setting requires restarting Minecraft.
-profile = "alpha1-awakening-v1"

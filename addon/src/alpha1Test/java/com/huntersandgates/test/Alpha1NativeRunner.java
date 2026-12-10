@@ -71,7 +71,7 @@ public final class Alpha1NativeRunner {
     private static final int CITY_LIFE_SUPPORT_COLUMNS_LIMIT = 49;
     private static final int PREPARATION_REQUESTS_PER_TICK = 2;
     private static final int PREPARATION_PENDING_LIMIT = 4;
-    private static final long PREPARATION_LIMIT_NANOS = TimeUnit.MINUTES.toNanos(6);
+    private static final long PREPARATION_LIMIT_NANOS = TimeUnit.MINUTES.toNanos(3);
     private static final List<Case> CASES = inventory();
     private static final Set<String> RANGER_OBSERVERS = Set.of(
             "rangerclassslipstreamfollowsfreshnativemovementandpaysonce",
@@ -246,8 +246,9 @@ public final class Alpha1NativeRunner {
         GameTestRunner runner;
         String run, source;
         int batches;
-        int preparationRequested, preparationTicks, preparationArenaColumns;
-        long preparationStartedNanos, preparationElapsedMillis;
+        int preparationRequested, preparationTicks, preparationArenaColumns, preparationStage;
+        long preparationStartedNanos, preparationStageStartedNanos, preparationElapsedMillis;
+        final long[] preparationStageMillis = new long[2];
         boolean finished, reportOwned, runnerStarted;
         String violation;
 
@@ -356,15 +357,22 @@ public final class Alpha1NativeRunner {
                 public void testBatchStarting(GameTestBatch batch) {}
                 public void testBatchFinished(GameTestBatch batch) {
                     if (!finishedBatches.add(batch)) violation = "Original native batch finished more than once";
+                    // Preserve completed original outcomes after their afterBatch hook,
+                    // including when a later case or watchdog stops the process.
+                    // Only observe() may publish passed after every batch and XML.
+                    write("running", violation);
+                    com.mojang.logging.LogUtils.getLogger().info(
+                            "HG_ALPHA1_NATIVE_BATCH_FINISHED: {} of {} batches; {} original cases passed; {}",
+                            finishedBatches.size(), batches, infos.keySet().stream().filter(GameTestInfo::hasSucceeded).count(), batch.name());
                 }
             });
             planPreparation();
-            preparationStartedNanos = System.nanoTime();
+            preparationStartedNanos = preparationStageStartedNanos = System.nanoTime();
             write("preparing", null);
             com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA1_NATIVE_SELECTED: {} original component cases; run {}; source {}",
                     functions.size(), run, source);
             com.mojang.logging.LogUtils.getLogger().info(
-                    "HG_ALPHA1_NATIVE_PREPARING: {} original terrain columns ({} arena, {} city-life support); one {} ms total deadline; at most {} requests per real tick, {} pending; native watchdog and case limits unchanged",
+                    "HG_ALPHA1_NATIVE_PREPARING: {} original terrain columns ({} arena, {} city-life support); separate {} ms stage deadlines; at most {} requests per real tick, {} pending; native watchdog and case limits unchanged",
                     preparationColumns.size(), preparationArenaColumns, cityLifeSupportColumns.size(),
                     TimeUnit.NANOSECONDS.toMillis(PREPARATION_LIMIT_NANOS),
                     PREPARATION_REQUESTS_PER_TICK, PREPARATION_PENDING_LIMIT);
@@ -415,12 +423,13 @@ public final class Alpha1NativeRunner {
                     "Original city-life geometry changed from the reviewed 40 footprint plus 9 neighbor columns");
             cityLifeSupportColumns.addAll(support.stream()
                     .sorted(Comparator.comparingInt((ChunkPos pos) -> pos.x).thenComparingInt(pos -> pos.z)).toList());
+            preparationColumns.addAll(required.stream()
+                    .sorted(Comparator.comparingInt((ChunkPos pos) -> pos.x).thenComparingInt(pos -> pos.z)).toList());
             required.addAll(cityLifeSupportColumns);
             require(required.size() == preparationArenaColumns + cityLifeSupportColumns.size()
                             && required.size() == PREPARATION_COLUMNS_LIMIT + CITY_LIFE_SUPPORT_COLUMNS_LIMIT,
                     "Original arena and remote service fixtures must retain exactly 65 distinct preparation columns");
-            preparationColumns.addAll(required.stream()
-                    .sorted(Comparator.comparingInt((ChunkPos pos) -> pos.x).thenComparingInt(pos -> pos.z)).toList());
+            preparationColumns.addAll(cityLifeSupportColumns);
         }
 
         void prepareOnTick() {
@@ -441,7 +450,8 @@ public final class Alpha1NativeRunner {
                 preparationPending.remove(entry.getKey());
             }
             int admitted = 0;
-            while (preparationRequested < preparationColumns.size()
+            int stageEnd = preparationStage == 0 ? preparationArenaColumns : preparationColumns.size();
+            while (preparationRequested < stageEnd
                     && preparationPending.size() < PREPARATION_PENDING_LIMIT
                     && admitted++ < PREPARATION_REQUESTS_PER_TICK) {
                 var position = preparationColumns.get(preparationRequested++);
@@ -464,13 +474,23 @@ public final class Alpha1NativeRunner {
                         preparationReady.size(), preparationColumns.size(), preparationPending.size(),
                         preparationTicks, preparationElapsedMillis);
             }
+            if (preparationStage == 0 && preparationReady.size() == preparationArenaColumns && preparationPending.isEmpty()) {
+                requirePreparationDeadline();
+                preparationStage = 1;
+                preparationStageStartedNanos = System.nanoTime();
+                write("preparing", null);
+                com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_ALPHA1_NATIVE_PREPARATION_STAGE: arena FULL after {} ms; starting original 49-column city-life support geometry",
+                        preparationStageMillis[0]);
+                return;
+            }
             if (preparationReady.size() != preparationColumns.size()) return;
             require(preparationPending.isEmpty() && preparationRequested == preparationColumns.size()
                             && preparationColumns.stream().allMatch(pos -> source.getChunkNow(pos.x, pos.z) != null)
                             && infos.keySet().stream().noneMatch(GameTestInfo::hasStarted),
                     "Every original arena and service support column must be genuinely FULL before the first case begins");
-            // The same monotonic start covers both distant regions and all scheduling.
-            // Recheck at admission; neither a tick nor a region starts another clock.
+            // Recheck the fixed second-stage bound at admission. The clock resets
+            // only once, after every original arena column is genuinely FULL.
             requirePreparationDeadline();
             runnerStarted = true;
             write("running", null);
@@ -481,11 +501,15 @@ public final class Alpha1NativeRunner {
         }
 
         void requirePreparationDeadline() {
-            long elapsed = System.nanoTime() - preparationStartedNanos;
-            preparationElapsedMillis = TimeUnit.NANOSECONDS.toMillis(elapsed);
-            require(elapsed < PREPARATION_LIMIT_NANOS,
-                    "Original fixture terrain preparation exceeded its six-minute total deadline before any case began; ready="
+            long now = System.nanoTime();
+            preparationElapsedMillis = TimeUnit.NANOSECONDS.toMillis(now - preparationStartedNanos);
+            preparationStageMillis[preparationStage] = TimeUnit.NANOSECONDS.toMillis(now - preparationStageStartedNanos);
+            require(now - preparationStageStartedNanos < PREPARATION_LIMIT_NANOS,
+                    "Original " + (preparationStage == 0 ? "arena" : "city-life")
+                            + " terrain preparation exceeded its declared three-minute stage before any case began; ready="
                             + preparationReady.size() + "/" + preparationColumns.size() + ", pending=" + preparationPending.keySet());
+            require(now - preparationStartedNanos < 2 * PREPARATION_LIMIT_NANOS,
+                    "The two original three-minute preparation stages exceeded their combined bound before any case began");
         }
 
         void releasePreparationTickets() {
@@ -548,7 +572,13 @@ public final class Alpha1NativeRunner {
                         Map.entry("retained_tickets", preparationTickets.size()), Map.entry("runner_started", runnerStarted),
                         Map.entry("arena_columns", preparationArenaColumns), Map.entry("citylife_support_columns", cityLifeSupportColumns.size()),
                         Map.entry("deadline_ms", TimeUnit.NANOSECONDS.toMillis(PREPARATION_LIMIT_NANOS)),
-                        Map.entry("deadline_scope", "entire_preparation_before_first_case"),
+                        Map.entry("deadline_scope", "each_preparation_stage_before_first_case"),
+                        Map.entry("stage", runnerStarted ? "complete" : preparationStage == 0 ? "arena" : "city_life"),
+                        Map.entry("groups", List.of(
+                                Map.of("name", "arena", "columns", preparationArenaColumns, "deadline_seconds", 180,
+                                        "elapsed_ms", preparationStageMillis[0]),
+                                Map.of("name", "original_city_life", "columns", CITY_LIFE_SUPPORT_COLUMNS_LIMIT, "deadline_seconds", 180,
+                                        "elapsed_ms", preparationStageMillis[1]))),
                         Map.entry("requests_per_tick_limit", PREPARATION_REQUESTS_PER_TICK),
                         Map.entry("pending_limit", PREPARATION_PENDING_LIMIT)));
                 report.put("citylife_support", Map.of("owner", NativeSocietyCityLifeGameTests.class.getName(),

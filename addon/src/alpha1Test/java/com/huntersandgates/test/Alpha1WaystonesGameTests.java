@@ -21,7 +21,6 @@ import net.blay09.mods.waystones.api.event.WaystoneTeleportEntityEvent;
 import net.blay09.mods.waystones.api.event.WaystoneTeleportEvent;
 import net.blay09.mods.waystones.api.requirement.WarpRequirement;
 import net.blay09.mods.waystones.config.WaystonesConfig;
-import net.blay09.mods.waystones.block.WaystoneBlockBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -66,7 +65,7 @@ public final class Alpha1WaystonesGameTests {
                         var request = travel[0];
                         var result = request.future.join();
                         h.assertTrue(request.restored && result.left().isPresent() && result.left().orElseThrow().contains(f.player)
-                                        && f.level.getServer().getTickCount() != request.restoredTick && request.meter.consumed == 1,
+                                        && f.level.getServer().getTickCount() > request.restoredTick && request.meter.consumed == 1,
                                 "Original provider completes after native deserialization and the queued native onLoad");
                         f.hunter.acknowledgeNativeTeleports();
                         h.assertTrue(f.player.position().distanceToSqr(request.before) > 36
@@ -304,7 +303,7 @@ public final class Alpha1WaystonesGameTests {
         Vec3[] interrupted = {null};
         var sequence = h.startSequence();
         for (String change : List.of("source movement", "source identity", "target identity", "target site",
-                "target property", "target block entity", "actor instance", "actor removal")) {
+                "actor instance", "actor removal")) {
             sequence.thenExecute(() -> fixture[0] = new Fixture(h, true)).thenIdle(1).thenExecute(() -> {
                 Fixture f = fixture[0];
                 var original = f.context();
@@ -328,13 +327,6 @@ public final class Alpha1WaystonesGameTests {
                             f.cleanup.add(() -> target.setPos(old));
                             target.setPos(old.offset(3, 0, 0));
                         }
-                        case "target property" -> {
-                            BlockPos base = f.baseOf(f.target);
-                            var state = f.level.getBlockState(base);
-                            f.level.setBlock(base, state.setValue(WaystoneBlockBase.FACING,
-                                    state.getValue(WaystoneBlockBase.FACING).getClockWise()), 3);
-                        }
-                        case "target block entity" -> f.reloadNativeStone(f.target);
                         case "actor instance" -> actor[0] = replacement.player;
                         case "actor removal" -> f.player.discard();
                         default -> throw new IllegalStateException(change);
@@ -394,9 +386,10 @@ public final class Alpha1WaystonesGameTests {
             if (changeWhileWaiting != null) {
                 if (afterNativeLoad) {
                     // Native onLoad may restore its own row position. Alter it afterwards,
-                    // before the LOWEST guard, so this control tests a real remaining change.
+                    // before the later ServerTick.Post guard, so this control tests a
+                    // real remaining change without depending on Java object continuity.
                     Consumer<LevelTickEvent.Post> change = event -> {
-                        if (f.level.getServer().getTickCount() != restoredTick) change(f, event, changeWhileWaiting);
+                        if (f.level.getServer().getTickCount() > restoredTick) change(f, event, changeWhileWaiting);
                     };
                     NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, LevelTickEvent.Post.class, change);
                     f.cleanup.add(() -> NeoForge.EVENT_BUS.unregister(change));

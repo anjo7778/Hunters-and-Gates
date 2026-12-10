@@ -247,26 +247,6 @@ CURRENCY_TEXT_SETTINGS = {
 }
 CURRENCY_COIN_CONFIG = 'config/lightmanscurrency/MasterCoinList.json'
 CURRENCY_COIN_SHA256 = 'dec543d27e50012b0e3cbfd1640e22922a549b85dd178142c792203ee3a5c598'
-# These exact Alpha policy inputs are expanded by their native TOML owners.
-# Only their reviewed original hashes and pinned provider pair authorize the
-# semantic check below; they are never unrestricted RUNTIME_CONFIGS defaults.
-ALPHA1_CONFIG_HASHES = {
-    'config/huntersgates-release.toml': '0be6eb5d3f544bbb9b6ab8216a903260d47307e70ac403d1d41892c1ebd6fed5',
-    'config/waystones-common.toml': '8c0a7e5cca124cdf81269381ca049191a8e17cee45552754693f4c9d55e71dce',
-}
-ALPHA1_PROVIDER_FILES = {
-    'mods/waystones-neoforge-1.21.1-21.1.48.jar': '55d35d06bc273a97324c0a24728d199dc9e42f43c57f62d3ec61969eb09bae06',
-    'mods/balm-neoforge-1.21.1-21.0.68.jar': '41aec12fadabbde86c6cad44b69996d6b23e1b8ac3a64ae64e4affeac82f18c5',
-}
-ALPHA1_CONFIG_SETTINGS = {
-    'config/huntersgates-release.toml': {'profile': 'alpha1-awakening-v1'},
-    'config/waystones-common.toml': {
-        'general': {'defaultVisibility': 'ACTIVATION'},
-        'teleports': {'enableCosts': False, 'transportPets': 'DISABLED', 'transportLeashed': 'DISABLED'},
-        'inventoryButton': {'inventoryButton': 'NONE'},
-        'worldGen': {'wildWaystonesDimensionAllowList': ['minecraft:overworld']},
-    },
-}
 SEMVER = re.compile(
     r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
     r'(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)'
@@ -349,52 +329,11 @@ def _currency_text_settings(name, data):
             raise PackError('Native currency issuance setting must remain ' + expected + ': ' + key)
 
 
-def _alpha1_receipt_paths(record):
-    files = record.get('files', {})
-    if not isinstance(files, dict):
-        raise PackError('Invalid Alpha configuration ownership record.')
-    # A standalone unrelated Waystones config retains ordinary byte checks.
-    # Recognize an original Alpha input or the complete named policy/provider
-    # composition so changing both policy hashes cannot silently opt it out.
-    declares_alpha = any(files.get(name) == sha for name, sha in ALPHA1_CONFIG_HASHES.items())
-    paired_names = ALPHA1_CONFIG_HASHES.keys() <= files.keys() and ALPHA1_PROVIDER_FILES.keys() <= files.keys()
-    if not declares_alpha and not paired_names:
-        return frozenset()
-    expected = ALPHA1_CONFIG_HASHES | ALPHA1_PROVIDER_FILES
-    if (record.get('minecraft') != '1.21.1' or record.get('neoforge') != '21.1.259'
-            or any(files.get(name) != sha for name, sha in expected.items())):
-        raise PackError('Alpha 1 native configuration requires its original policy hashes and pinned Waystones/Balm pair.')
-    return frozenset(ALPHA1_CONFIG_HASHES)
-
-
-def _alpha1_definition_paths(lock):
-    files = {'mods/' + mod['filename']: mod['sha256'] for mod in all_mods(lock) if mod['side'] != 'server'}
-    files.update({name.removeprefix('overrides/'): sha for name, sha in lock.get('overrides', {}).items()})
-    return _alpha1_receipt_paths({'minecraft': lock['minecraft'], 'neoforge': lock['neoforge'], 'files': files})
-
-
-def _alpha1_toml_settings(name, data):
-    if not isinstance(data, bytes) or not 0 < len(data) <= 2 * 1024 * 1024:
-        raise PackError('Missing or oversized native Alpha configuration: ' + name)
-    try:
-        actual = tomllib.loads(data.decode('utf-8'))
-    except (UnicodeDecodeError, tomllib.TOMLDecodeError) as failure:
-        raise PackError('Invalid or ambiguous native Alpha TOML: ' + name) from failure
-    def matches(value, expected):
-        if isinstance(expected, dict):
-            return isinstance(value, dict) and all(key in value and matches(value[key], entry)
-                                                  for key, entry in expected.items())
-        return type(value) is type(expected) and value == expected
-    if not matches(actual, ALPHA1_CONFIG_SETTINGS[name]):
-        raise PackError('Reviewed Alpha profile or Waystones policy changed: ' + name)
-
-
-def _managed_file_matches(name, path, expected, currency_paths, alpha1_paths):
-    if name in currency_paths or name in alpha1_paths:
+def _currency_file_matches(name, path, expected, native_paths):
+    if name in native_paths:
         if not path.is_file() or not 0 < path.stat().st_size <= 2 * 1024 * 1024:
             return False
-        if name in currency_paths: _currency_text_settings(name, path.read_bytes())
-        else: _alpha1_toml_settings(name, path.read_bytes())
+        _currency_text_settings(name, path.read_bytes())
         return True
     return path.is_file() and file_hash(path) == expected
 
@@ -721,8 +660,6 @@ def validate(root, *, profile=native.LEGACY):
             _currency_text_settings(name, (root/'overrides'/name).read_bytes())
         if configs['overrides/' + CURRENCY_COIN_CONFIG] != CURRENCY_COIN_SHA256:
             raise PackError('The currency denomination chain must retain its reviewed hash.')
-    for name in _alpha1_definition_paths(lock):
-        _alpha1_toml_settings(name, (root/'overrides'/name).read_bytes())
     return m, lock
 
 
@@ -899,15 +836,13 @@ def _sync(root, definition, commit, fetch, *, instance=None, profile=native.LEGA
     if not isinstance(old.get('files'), dict): raise PackError('Invalid pack ownership record.')
     old_currency_paths = _currency_receipt_paths(old)
     currency_paths = _currency_text_paths(lock)
-    old_alpha1_paths = _alpha1_receipt_paths(old)
-    alpha1_paths = _alpha1_definition_paths(lock)
     if (inst/'instance.cfg').exists() and not meta.exists(): raise PackError('Existing unmanaged instance will not be changed.')
     # Validate ownership and detect manual changes before downloading or overwriting anything.
     for name, sha in old['files'].items():
         p = relative(name)
         if p.parts[0] not in {'mods', 'config', 'defaultconfigs'}: raise PackError('Unsafe ownership record.')
         f = inside(inst, game.joinpath(*p.parts))
-        if name not in RUNTIME_CONFIGS and f.exists() and not _managed_file_matches(name, f, sha, old_currency_paths, old_alpha1_paths):
+        if name not in RUNTIME_CONFIGS and f.exists() and not _currency_file_matches(name, f, sha, old_currency_paths):
             raise PackError('Local file changed; resolve it before sync: '+name)
     for f in (game/'mods').glob('*.jar'):
         if 'mods/'+f.name not in old['files']: raise PackError('Unmanaged mod in dedicated profile: '+f.name)
@@ -962,8 +897,6 @@ def _sync(root, definition, commit, fetch, *, instance=None, profile=native.LEGA
                 continue  # Seed absent runtime configs; never replace or delete them.
             if name in currency_paths and name in old_currency_paths and path.is_file():
                 continue  # Keep verified native formatting and non-monetary settings.
-            if name in alpha1_paths and name in old_alpha1_paths and path.is_file():
-                continue  # Keep native expansion only while the exact reviewed policy remains unchanged.
             if name in desired: atomic(path, desired[name])
             else: path.unlink(missing_ok=True)
         if not (inst/'instance.cfg').exists():
@@ -1030,7 +963,6 @@ def _backup_contents(root, tx, journal, *, profile=native.LEGACY):
         if journal['had_meta'] and 'previous' in journal and previous != journal['previous']:
             raise PackError('Backup ownership record disagrees with its transaction.')
         previous_currency_paths = _currency_receipt_paths(previous)
-        previous_alpha1_paths = _alpha1_receipt_paths(previous)
         # Older schema1 transactions predate backup_hashes; their ownership hashes
         # still authenticate every backed-up managed mod and configuration file.
         for name, exists in flags.items():
@@ -1041,9 +973,6 @@ def _backup_contents(root, tx, journal, *, profile=native.LEGACY):
                     continue
                 if name in previous_currency_paths and hashes is not None:
                     _currency_text_settings(name, contents[name])
-                    continue
-                if name in previous_alpha1_paths and hashes is not None:
-                    _alpha1_toml_settings(name, contents[name])
                     continue
                 expected = previous['files'].get(name)
                 if not isinstance(expected, str) or not HEX.fullmatch(expected) or digest(contents[name]) != expected:
@@ -1103,11 +1032,10 @@ def rollback(root, *, instance=None, profile=native.LEGACY):
         _record_profile(current, profile)
         if profile == native.PROFILE: _native_receipt_source(root, current)
         currency_paths = _currency_receipt_paths(current)
-        alpha1_paths = _alpha1_receipt_paths(current)
         for name,sha in current['files'].items():
             relative(name)
             f=inside(inst,inst/'.minecraft'/name)
-            if name not in RUNTIME_CONFIGS and f.exists() and not _managed_file_matches(name, f, sha, currency_paths, alpha1_paths):
+            if name not in RUNTIME_CONFIGS and f.exists() and not _currency_file_matches(name, f, sha, currency_paths):
                 raise PackError('Local file changed; resolve it before rollback: '+name)
         backup = current.get('backup', '')
         if not re.fullmatch(r'[a-f0-9]{32}', backup): raise PackError('No valid rollback backup.')
@@ -1193,7 +1121,6 @@ def verify_installed(root, *, instance=None, profile=native.LEGACY):
         if profile == native.PROFILE: _native_receipt_source(root, record)
         _external_runtime_list(record.get('external_runtime', []))
         currency_paths = _currency_receipt_paths(record)
-        alpha1_paths = _alpha1_receipt_paths(record)
         if currency_paths and not (currency_paths | {CURRENCY_COIN_CONFIG}).issubset(record['files']):
             raise PackError('Installed currency configuration receipt is incomplete.')
         for mod in record.get('external_runtime', []):
@@ -1203,7 +1130,7 @@ def verify_installed(root, *, instance=None, profile=native.LEGACY):
             relative(name)
             if name.split('/')[0] not in {'mods','config','defaultconfigs'}:raise PackError('Unsafe install record.')
             f=inside(inst,inst/'.minecraft'/name)
-            if name not in RUNTIME_CONFIGS and not _managed_file_matches(name, f, sha, currency_paths, alpha1_paths):
+            if name not in RUNTIME_CONFIGS and not _currency_file_matches(name, f, sha, currency_paths):
                 raise PackError('Managed pack file is missing or changed: '+name)
         if profile == native.PROFILE:
             for pin in [*record['first_party'], record['city_provider'], *record['native_runtime']]:

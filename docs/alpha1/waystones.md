@@ -83,11 +83,13 @@ half of a two-block stone as its native coordinate. The adapter observes the
 actual lower/upper block properties and requires the same native UUID in both
 matching halves. It does not rewrite that coordinate or create a second ID.
 FULL chunk completion can precede NeoForge's original block-entity `onLoad`
-pass. An intact cold pair whose provider identity view is still uninitialized
-may wait once for the next native level tick; then its original block-entity
-objects, block states and every travel guard must still match. Warm requests
-retain the original immediate path. The adapter never calls `onLoad`, accepts
-NBT as an alternate identity owner or requests extra terrain. See the
+pass. The supported preparation future waits until `ServerTickEvent.Post` in
+a strictly later native tick, then rechecks the original actor, stone UUIDs,
+physical site and every travel guard before consumption. The same boundary
+applies to warm requests. The queue permits one request per original player
+and at most 256 total; a stopped server, disabled Alpha profile or rolled-back
+clock refuses pending work. The adapter never calls `onLoad`, accepts NBT as
+an alternate identity owner or requests extra terrain. See the
 [cold-load review](waystone-cold-load-review.md) for the retained refusal,
 native lifecycle proof and test scope.
 The provider resolves its own arrival at a block center, so a native upper-half
@@ -167,8 +169,8 @@ The dedicated Waystones `alpha1Test` inventory contains thirteen original native
 - A trial entered while asynchronous preparation is pending refuses before
   requirement consumption.
 - Moving away during asynchronous preparation refuses without charging;
-  changed source/target UUIDs, site, block property, block-entity objects and
-  actor identity are also refused during the cold wait.
+  changed source/target UUIDs, site and actor identity are also refused during
+  the cold wait.
 - An obstructed native arrival refuses before the original requirements owner
   consumes anything and retains the player's discovery.
 - Native hub creation, exact-identity reuse, crash-receipt reconciliation and
@@ -183,3 +185,8 @@ natural survival onboarding, an earned Gate loop, human-input play, a whole-JVM
 same-world reopen, a generated-settlement journey or rendered UI acceptance.
 Record actual compilation and native results on the final integrated source;
 the original artifact audit and authored fixtures alone do not qualify release.
+The concurrent-candidate reconciliation retains the production adapter from
+`35fe6da9` and the compatible deterministic cold-load fixtures from `49eb9fc7`.
+The complete inventory remains 74 cases. These combined fixtures require fresh
+execution on the integrated source; earlier source-bound results do not
+qualify the reconciliation.

@@ -175,7 +175,7 @@ public final class NativeNaturalCensusProbe {
                         for(var path:paths.filter(p->p.toString().endsWith(".dat")&&(p.getFileName().toString().startsWith("huntersgates_")||p.getFileName().toString().equals("hunter_society.dat"))).toList())files.put(path.getFileName().toString(),hash(Files.readAllBytes(path)));
                     }
                     report.put("saved_owner_sha256",files);
-                    report.put("normal_stop_completed",true);report.put("status","passed");write(report);
+                    report.put("normal_stop_completed",true);report.put("status","passed");report.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);write(report);
                 }catch(Exception failed){failed.printStackTrace();}
             });
             write(report);

@@ -52,6 +52,53 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
     }
 
     private enum Mode { WORK,OBSTRUCTED,AIRBORNE }
+    @GameTest(template="empty",batch="huntersgates_development_precise_intent",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+101)
+    public static void preciseWorkAdmissionSupersedesOnlyEarlierWalkIntent(GameTestHelper helper)throws Exception{
+        intentAdmission(helper,0);
+    }
+    @GameTest(template="empty",batch="huntersgates_development_matching_intent",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+101)
+    public static void preciseWorkAdmissionPreservesMatchingBrainIntent(GameTestHelper helper)throws Exception{
+        intentAdmission(helper,1);
+    }
+    @GameTest(template="empty",batch="huntersgates_development_ordinary_intent",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+101)
+    public static void ordinaryTransitPreservesEarlierBrainIntent(GameTestHelper helper)throws Exception{
+        intentAdmission(helper,2);
+    }
+    @GameTest(template="empty",batch="huntersgates_development_refused_intent",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+101)
+    public static void refusedPreciseWorkPreservesEarlierBrainIntent(GameTestHelper helper)throws Exception{
+        intentAdmission(helper,3);
+    }
+    private static void intentAdmission(GameTestHelper helper,int mode)throws Exception{
+        var work=new Work(helper,Mode.WORK);
+        NativeFixtureReadiness.run(helper,"precise_intent_"+mode,
+                ()->NativeFixtureReadiness.ready(work.level,work.readiness,work.target.groundY()+1),100,()->{
+            if(work.body==null){
+                var initial=new Villager(EntityType.VILLAGER,work.level);work.body=initial;
+                initial.setPos(work.endpoint.getX()+.9275028568,work.endpoint.getY()+.125,work.endpoint.getZ()+.121599719);
+                initial.setPersistenceRequired();helper.assertTrue(work.level.addFreshEntity(initial),"The declared ordinary villager is published once");return;
+            }
+            var body=work.body;if(!body.onGround())return;
+            // These are declared intent inputs at the admission boundary.
+            // Native gravity first establishes support without an override.
+            var home=net.minecraft.core.GlobalPos.of(work.level.dimension(),work.lectern);
+            var walk=new net.minecraft.world.entity.ai.memory.WalkTarget(mode==1?work.endpoint:work.endpoint.north(3),.5F,0);
+            var brain=body.getBrain();brain.setMemory(MemoryModuleType.HOME,home);brain.setMemory(MemoryModuleType.WALK_TARGET,walk);
+            var schedule=brain.getSchedule();var activities=java.util.Set.copyOf(brain.getActiveActivities());
+            var before=body.position();
+            try{work.travel.invoke(null,work.level,body,mode==3?work.endpoint.offset(512,0,0):work.endpoint,mode==2?1.5:.25);}
+            catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+            if(mode==0){
+                helper.assertTrue(exact(body.getNavigation().getPath(),work.endpoint)
+                        &&!body.getNavigation().getPath().isDone(),"The original native navigation admits an unfinished exact work path");
+                helper.assertTrue(brain.getMemory(MemoryModuleType.WALK_TARGET).isEmpty(),"Successful precise work supersedes only the earlier conflicting walk intent");
+            }else helper.assertTrue(brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null)==walk,
+                    "Matching intent, ordinary transit and refused precise work preserve the original walk memory");
+            helper.assertTrue(brain.getMemory(MemoryModuleType.HOME).orElse(null)==home&&brain.getSchedule()==schedule
+                    &&brain.getActiveActivities().equals(activities)&&!body.isNoAi()&&body.position().equals(before),
+                    "Admission preserves native home, schedule, active activities, Brain and exact body pose");
+            work.close();helper.succeed();
+        },work::close,work::diagnostics);
+    }
     private enum Phase { GROUND,PATH,FINISH,WORK,AIRBORNE }
     /** Mob ticks native navigation before this hook and native Brain inside
      * super. Observe the original path while its actual retirement is still

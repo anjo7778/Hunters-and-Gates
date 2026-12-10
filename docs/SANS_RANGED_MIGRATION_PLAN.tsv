@@ -1,0 +1,72 @@
+old_ability_id	proposed_destination	migration_rule	implementation_status
+bone_barrage	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+shortcut	SHORTCUT	Personal same-world mobility only; no added Void routes.	PROPOSED_NOT_EXECUTED
+gaster_blaster	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_authority	MANIFESTATION	Existing identity preserved; stage-specific buffs require original qualification.	PROPOSED_NOT_EXECUTED
+sans_blaster_wall	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_twin_blasters	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_quad_blasters	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_crossfire	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_blaster_barrage	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_tracking_blasters	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_blaster_shield	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_counter_blaster	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_orbital_blasters	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_blaster_formation	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_concentrated_judgment	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_blaster_dome	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_blaster_tunnel	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_judgment_rain	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_bone_spikes	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_bone_wall	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_bone_prison	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_bone_wave	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_bone_armor	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_blue_bones	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_bone_storm	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_autonomous_bone_manipulation	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_blue_soul	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_soul_slam	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_gravity_reversal	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_soul_immobilization	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_chain_shortcut	SHORTCUT	Personal same-world mobility only; no added Void routes.	PROPOSED_NOT_EXECUTED
+sans_emergency_shortcut	AUTOMATIC_EVASION	Replace legacy defense with paid evasion; no granted invulnerability.	PROPOSED_NOT_EXECUTED
+sans_instinctive_dodge	AUTOMATIC_EVASION	Replace legacy defense with paid evasion; no granted invulnerability.	PROPOSED_NOT_EXECUTED
+sans_karmic_retribution	KARMA	Retain earned evidence; no duplicated marks or rewards.	PROPOSED_NOT_EXECUTED
+sans_judgment_domain	JUDGMENT_HALL	Anchored territory, new earned Authority gate remains mandatory.	PROPOSED_NOT_EXECUTED
+sans_absolute_judgment	FINAL_VERDICT	Retain evidence only; Complete Authority required.	PROPOSED_NOT_EXECUTED
+sans_gaster_colossus	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration. Safely dismiss/recover existing owned constructs using the existing controller and journal.	PROPOSED_NOT_EXECUTED
+sans_bone_lance	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_soul_impact	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_soul_restoration	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_soul_grip	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_bone_vortex	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_soul_crush	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_skeletal_cataclysm	GATE_OF_JUDGMENT	Merge redundant ultimate evidence; do not unlock prior to Last Judge qualification.	PROPOSED_NOT_EXECUTED
+sans_skeletal_reconstruction	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_soul_dominion	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_blastermination	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_osteoforge	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration. Restore exact original equipment from existing escrow before retirement; no forced deletion or new items.	PROPOSED_NOT_EXECUTED
+sans_bone_platform	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_shortcut_anchor	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration. Never modify native Shadow/Void ownership or route custody.	PROPOSED_NOT_EXECUTED
+sans_bone_cage	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_spatial_pursuit	SHORTCUT	Personal same-world mobility only; no added Void routes.	PROPOSED_NOT_EXECUTED
+sans_spatial_exchange	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration. Never modify native Shadow/Void ownership or route custody.	PROPOSED_NOT_EXECUTED
+sans_bone_fortress	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_soul_drain	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_soul_levitation	LEVITATION	Retain personal flight, current native movement and admission.	PROPOSED_NOT_EXECUTED
+sans_soul_marionette	SOUL_GRAVITY	Map to Well/Crush/Repulsion/optional manual Grip; preserve only earned relevant refinements.	PROPOSED_NOT_EXECUTED
+sans_soul_overdrive	MANIFESTATION	Existing identity preserved; stage-specific buffs require original qualification.	PROPOSED_NOT_EXECUTED
+sans_battle_trance	MANIFESTATION	Existing identity preserved; stage-specific buffs require original qualification.	PROPOSED_NOT_EXECUTED
+sans_causality_lock	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_orange_bones	BONE_DOMINION	Preserve earned attack evidence; no protection or physical melee grant.	PROPOSED_NOT_EXECUTED
+sans_phantom_step	SHORTCUT	Personal same-world mobility only; no added Void routes.	PROPOSED_NOT_EXECUTED
+sans_spatial_prison	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration.	PROPOSED_NOT_EXECUTED
+sans_absolute_dominion	JUDGMENT_HALL	Anchored territory, new earned Authority gate remains mandatory.	PROPOSED_NOT_EXECUTED
+sans_gaster_constellation	GASTER_DOMINION	Preserve earned pattern evidence; manual options remain gated; no new paid cast from legacy alias.	PROPOSED_NOT_EXECUTED
+sans_final_judgment	FINAL_VERDICT	Retain evidence only; Complete Authority required.	PROPOSED_NOT_EXECUTED
+sans_gaster_armageddon	GATE_OF_JUDGMENT	Merge redundant ultimate evidence; do not unlock prior to Last Judge qualification.	PROPOSED_NOT_EXECUTED
+sans_dimensional_shortcut	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration. Never modify native Shadow/Void ownership or route custody.	PROPOSED_NOT_EXECUTED
+sans_infinite_corridor	ARCHIVE	Keep stable ID, earned history and compatibility decode; retire active cast after qualified migration. Never modify native Shadow/Void ownership or route custody.	PROPOSED_NOT_EXECUTED
+monarch_judgment_domain	JUDGMENT_HALL	Anchored territory, new earned Authority gate remains mandatory.	PROPOSED_NOT_EXECUTED
+monarch_judgment_manifestation	MANIFESTATION	Existing identity preserved; stage-specific buffs require original qualification.	PROPOSED_NOT_EXECUTED

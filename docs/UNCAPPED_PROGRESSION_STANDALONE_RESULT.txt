@@ -1,0 +1,1 @@
+Uncapped progression pure-rule checks passed: 46129

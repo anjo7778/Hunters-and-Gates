@@ -25,6 +25,9 @@ public final class HuntersGates {
     public HuntersGates(IEventBus modBus, net.neoforged.fml.ModContainer container) {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
                 com.huntersandgates.currency.WorldCurrencyConfig.SPEC, com.huntersandgates.currency.WorldCurrencyConfig.FILE);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
+                com.huntersandgates.progression.NativeStatProjectionConfig.SPEC,
+                com.huntersandgates.progression.NativeStatProjectionConfig.FILE);
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         com.huntersandgates.monarch.MonarchVessels.register();
         com.huntersandgates.destruction.DestructionBlocks.BLOCKS.register(modBus);

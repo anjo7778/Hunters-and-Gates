@@ -1,0 +1,12 @@
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
+Uncapped progression pure-rule checks passed: 46129
+Native level batch planner checks passed: 56038
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.039s
+
+OK
+
+Native JAR unavailable. Full Gradle, actual mixin transformation, native GameTests and rendered acceptance not executed.

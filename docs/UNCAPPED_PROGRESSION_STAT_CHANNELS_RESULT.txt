@@ -1,0 +1,20 @@
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
+Uncapped progression pure-rule checks passed: 46129
+Native level batch planner checks passed: 56038
+UncappedStatChannelsProbe: 621132 checks passed
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.105s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+Native Minecraft / NeoForge compilation: NOT RUN (pinned runtime JAR and full source checkout unavailable).
+Native GameTests: 9 prepared, 0 executed.
+Rendered, installed equipment, full integration acceptance: NOT RUN.
+GitHub publication, main merge, active pack, user saves: UNCHANGED.

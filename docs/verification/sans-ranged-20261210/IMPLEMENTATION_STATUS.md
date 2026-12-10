@@ -134,3 +134,21 @@ duplicate, unknown-key and catalog-hash assertions remain intact. The exact3
 failed tests passed focused diagnosis. CI must still pass on the corrected
 commit. No complete ranged moveset, genuine four-trial/native job journey,
 rendered input, audio, comparison or performance acceptance is claimed.
+
+
+All three Sans CI jobs passed at9fc4a24:148 JVM tests,31 native components,
+the actual three-process paid-input/custody journey,13 synthetic evidence
+controls,5 localization controls and27 original asset regressions. That qualifies
+this component baseline only, not the complete redesign or rendered gameplay.
+
+Bone preparation now has finite grouped trajectories, complete weighted cost,
+selected-output native pricing, observed-body binding, bounded pattern variety
+and actual movement predicates for white/blue/orange conditions. The original
+Gaster quote delegates to the same read-only workload arithmetic, preserving its
+composition and native price. No second mana owner or forecast cash is added.
+The native journey additionally prepares bones against its real native target
+and requires unchanged MP, capacity, source count and health. This proves only
+preparation. Bone funding/controller, simultaneous colored-contact safety,
+attackable prison and rendering remain required before enabling bone casts.
+Seven new pure controls and fourteen synthetic journey-evidence controls are
+prepared/passing at their stated scope; actual current-source CI remains needed.

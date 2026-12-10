@@ -209,6 +209,16 @@ public final class NativeSansRangedJourneyServer {
             p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
             target=new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(true);target.setNoGravity(true);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Actual native target joins world");originalHealth=target.getHealth();
+            var runtime=RangedCombatRuntime.current(p).orElseThrow();var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            double beforeQuote=HunterMana.current(p);var occupied=runtime.capacity().occupied();
+            var observed=RangedCombatObservation.capture(p,32,null,t->t.level()==p.level()&&p.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox())).orElseThrow();
+            var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans"));
+            var boneQuote=RangedBonePlanning.prepare(p,preferences,observed,runtime,development,List.of(),HunterMana.cost(p,AbilityCost.LOW),List.of()).prepared().orElseThrow();
+            check(boneQuote.beforePayment(p,preferences)&&boneQuote.program().weightedPoints()<=development.bonePoints&&boneQuote.program().nativeEntryPrice()>0,
+                    "Actual native shared-resource context can prepare a bounded charged bone program");
+            check(HunterMana.current(p)==beforeQuote&&runtime.capacity().occupied().equals(occupied)&&FamilyConstructs.count(p)==0&&target.getHealth()==originalHealth,
+                    "Preparing future bone work grants no capacity, payment, source or damage");
+            report.put("bone_preparation_only",true);report.put("bone_preparation_native_price",boneQuote.program().nativeEntryPrice());report.put("bone_preparation_points",boneQuote.program().weightedPoints());
             castWatch=NativeCastCommits.observe(p,100,receipt->{receipts.add(receipt);castServerTick=server.getTickCount();
                 int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");check(cooldown>0,"Actual native root cooldown must commit");report.put("native_cooldown_at_commit",cooldown);
             }).orElseThrow();damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target,facts::add).orElseThrow();

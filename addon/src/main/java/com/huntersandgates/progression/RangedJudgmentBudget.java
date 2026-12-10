@@ -17,23 +17,30 @@ public final class RangedJudgmentBudget {
         }
     }
     public record Plan(int standard, int titan, int capacityUsed, double outputRawIntelligence, int nativeManaCost) {}
-    /** No promise of a specific cast rate: the native cooldown, charge and live owner limits still apply. */
-    public static Optional<Plan> quoteBlasters(Snapshot s, int standard, int titan, double outputRawIntelligence,
-                                                double firingLoad, UncappedProgressionRules.Band band) {
-        if (s == null || standard < 0 || titan < 0 || standard + (long)titan == 0
-                || !Double.isFinite(outputRawIntelligence) || outputRawIntelligence < 0 || outputRawIntelligence > s.rawIntelligence()
-                || !Double.isFinite(firingLoad) || firingLoad < 1) return Optional.empty();
-        long weight = standard + TITAN_WEIGHT * (long)titan;
-        if (weight > s.capacity() - s.occupied()) return Optional.empty();
-        // Price the actual selected numerical output and structural workload once.
-        double availableOutput = UncappedStatChannels.linearChannel(s.rawIntelligence());
-        double actualOutput = UncappedStatChannels.linearChannel(outputRawIntelligence);
-        var cost = UncappedProgressionRules.quote(band, availableOutput, actualOutput, weight * firingLoad);
-        if (cost.isEmpty() || cost.getAsInt() > s.availableMana()) return Optional.empty();
-        double remaining = s.availableMana() - cost.getAsInt();
-        if (remaining < s.dodgeReserve() || !(remaining < s.availableMana())
-                || Math.abs((s.availableMana() - remaining) - cost.getAsInt()) > 1e-6) return Optional.empty();
-        return Optional.of(new Plan(standard, titan, (int)weight, outputRawIntelligence, cost.getAsInt()));
+    /** Pure selected-output price, shared by the kit's actual node/utility
+     * work. It creates no resource balance, reservation, native debit or effect. */
+    public record WorkPlan(int capacityUsed,double outputRawIntelligence,int nativeManaCost) {}
+    public static Optional<WorkPlan> quoteWorkload(Snapshot s,int weight,double outputRawIntelligence,
+                                                  double firingLoad,UncappedProgressionRules.Band band){
+        if(s==null||weight<1||weight>s.capacity()-s.occupied()||band==null
+                ||!Double.isFinite(outputRawIntelligence)||outputRawIntelligence<0||outputRawIntelligence>s.rawIntelligence()
+                ||!Double.isFinite(firingLoad)||firingLoad<1)return Optional.empty();
+        double availableOutput=UncappedStatChannels.linearChannel(s.rawIntelligence());
+        double actualOutput=UncappedStatChannels.linearChannel(outputRawIntelligence);
+        var cost=UncappedProgressionRules.quote(band,availableOutput,actualOutput,weight*firingLoad);
+        if(cost.isEmpty()||cost.getAsInt()>s.availableMana())return Optional.empty();
+        double remaining=s.availableMana()-cost.getAsInt();
+        if(remaining<s.dodgeReserve()||!(remaining<s.availableMana())
+                ||Math.abs((s.availableMana()-remaining)-cost.getAsInt())>1e-6)return Optional.empty();
+        return Optional.of(new WorkPlan(weight,outputRawIntelligence,cost.getAsInt()));
+    }
+    /** No promise of a specific cast rate: native cooldown/charge still apply. */
+    public static Optional<Plan> quoteBlasters(Snapshot s,int standard,int titan,double outputRawIntelligence,
+                                              double firingLoad,UncappedProgressionRules.Band band){
+        if(s==null||standard<0||titan<0||standard+(long)titan<1)return Optional.empty();
+        long weight=standard+TITAN_WEIGHT*(long)titan;if(weight>Integer.MAX_VALUE)return Optional.empty();
+        return quoteWorkload(s,(int)weight,outputRawIntelligence,firingLoad,band)
+                .map(q->new Plan(standard,titan,q.capacityUsed(),q.outputRawIntelligence(),q.nativeManaCost()));
     }
     /** New source output may not use full caster Intelligence after a lower-output quote.
      * Retain the legacy numerical curve in this illustrative adapter until actual damage tuning. */

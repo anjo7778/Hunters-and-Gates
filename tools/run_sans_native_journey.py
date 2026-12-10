@@ -96,6 +96,8 @@ def verify_results(output,host):
                     and row['earliest_damage_after_native_ticks']>=8,'Missing native custody/payment/charge/damage proof')
             require(row.get('settings_only_native_wheel') is True and row['settings_revision_after']==row['settings_revision_before']+1,'A settings-only native wheel must complete its actual revision check without casting')
             nonce=row['controls_session'];require(str(uuid.UUID(nonce))==nonce and nonce not in controls,'Native connection control nonce must rotate across processes');controls.add(nonce)
+            require(row.get('bone_preparation_only') is True and row['bone_preparation_native_price']>0 and 0<row['bone_preparation_points']<=384,
+                    'Actual native bone preparation must remain bounded and priced; this is not proof of a bone attack')
             if archive is None:archive=row['archive_sha256']
             require(row['archive_sha256']==archive,'Historical original archive must remain unchanged')
         if stage=='reopened':require(row['replacement_ready_tick']>row['initial_ready_tick'],'Actual native death/new-body custody proof required')

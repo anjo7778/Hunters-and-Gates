@@ -374,6 +374,7 @@ public final class NativeRegionalFoodFreight {
         var savedReceiver=disk==null?null:disk.city().civilian(receiver);
         if(savedReceiver==null||!disk.food().economy().regionalRoutes().contains(route)
                 ||!disk.city().regionalFreightEmployee(receiver,route.destination())
+                ||!disk.city().hasFundedWork(receiver,CityLifeService.cycle(c.level.getServer()))
                 ||!receiverPosition.equals(savedReceiver.position())
                 ||savedReceiver.health()!=c.city.civilian(receiver).health())return;
         var receiverBusiness=c.city.business(route.destination());var savedBusiness=disk.city().business(route.destination());

@@ -113,6 +113,7 @@ public final class CityLifeService {
         var city=state(level.getServer());var site=InfrastructureServer.facility(level,facility).orElse(null);
         var body=transitBody(level,id);
         return city!=null&&city.regionalFreightEmployee(id,facility)&&site!=null
+                &&city.hasFundedWork(id,cycle(level.getServer()))
                 &&regionalFreightUnassigned(level,id)
                 &&InfrastructureServer.isReady(level,facility)
                 &&!NativeRegionalFoodFreight.receiverReserved(level.getServer(),id)

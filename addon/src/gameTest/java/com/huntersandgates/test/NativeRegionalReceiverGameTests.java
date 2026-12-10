@@ -100,7 +100,7 @@ public final class NativeRegionalReceiverGameTests {
             var person=city.civilian(employee);
             initial(person,"location",society.shop.id());initial(person,"routine",CityLifeState.Routine.WORKING);
             initial(person,"position",position(society.shop.entrance()));
-            helper.assertTrue(city.payWork(person.id(),0),"The original employer actually funds this employee's eligibility");
+            helper.assertTrue(city.payWork(person.id(),CityLifeService.cycle(server)),"The original employer actually funds this employee's current eligibility");
             city.density(1);
             var create=CityLifeService.class.getDeclaredMethod("createView",net.minecraft.server.level.ServerLevel.class,
                     CityLifeState.Civilian.class,BlockPos.class,UUID.class);create.setAccessible(true);
@@ -113,6 +113,16 @@ public final class NativeRegionalReceiverGameTests {
                             &&person.position().equals(position(society.shop.entrance()))&&person.health()==20,
                     "An unavailable native body cannot dirty the receiver's observed state during admission");
             original.setNoAi(false);
+            var wageField=CityLifeState.Civilian.class.getDeclaredField("lastWageCycle");wageField.setAccessible(true);
+            Object actualWageReceipt=wageField.get(person);
+            try{
+                // Declared legacy-field absence control. Preserve the exact
+                // successful receipt from the actual original transfer.
+                initial(person,"lastWageCycle",null);
+                helper.assertTrue(CityLifeService.captureRegionalFreightReceiver(level,person.id(),society.shop.id())==null
+                                &&person.position().equals(position(society.shop.entrance()))&&person.health()==20,
+                        "A legacy attempt without successful current payroll cannot reserve or dirty a new receiver");
+            }finally{initial(person,"lastWageCycle",actualWageReceipt);}
             helper.assertTrue(position(observed).equals(CityLifeService.captureRegionalFreightReceiver(level,person.id(),society.shop.id()))
                             &&person.health()==18,"Admission captures the eligible original body's actual cell and health");
             long money=city.totalGold(),wallet=person.gold();UUID id=person.id();
@@ -122,6 +132,11 @@ public final class NativeRegionalReceiverGameTests {
             helper.assertTrue(city.regionalFreightEmployee(id,society.shop.id())&&person.position().equals(position(observed))
                             &&person.health()==18&&person.gold()==wallet,"The actual native Society codec retains admission eligibility and the observed cell");
             reserve(helper,id);
+            // Existing cargo retains its original receiver across older
+            // payloads. New-admission payroll checks must not strand it.
+            initial(person,"lastWageCycle",null);
+            helper.assertTrue(NativeRegionalFoodFreight.receiverReserved(server,id,society.shop.id()),
+                    "Missing legacy payroll metadata cannot cancel an already owned cargo reservation");
             var cargo=food.economy().toJson();
             var materialize=CityLifeService.class.getDeclaredMethod("materialize",MinecraftServer.class,CityLifeState.class,
                     CityLifeState.Civilian.class,InfrastructurePlan.class);materialize.setAccessible(true);

@@ -98,7 +98,9 @@
     "NativeDetectEyeManaMixin",
     "NativeAssassinManaFloorMixin",
     "NativeShadowManaQuoteMixin",
-    "NativeShadowHealingManaQuoteMixin"
+    "NativeShadowHealingManaQuoteMixin",
+    "RangedAbilityCooldownKeyAccess",
+    "RangedCooldownPrefixAccess"
   ],
   "injectors": {
     "defaultRequire": 1

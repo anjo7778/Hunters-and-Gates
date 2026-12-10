@@ -16,6 +16,9 @@ public final class PowerPolicySavedData extends SavedData {
     static final int SCHEMA = 1;
     private PowerPolicy policy;
     private int sharedProgressionVersion;
+    private int sansRangedVersion;
+    private CompoundTag originalFields;
+    private final java.util.Map<PowerHolder,CompoundTag> originalHolderFields = new java.util.HashMap<>();
     private final PowerOwnership ownership = new PowerOwnership();
     private long revision;
     private boolean legacyUniqueBlocked;
@@ -30,6 +33,8 @@ public final class PowerPolicySavedData extends SavedData {
 
     public PowerPolicy policy() { return policy; }
     public int sharedProgressionVersion() { return sharedProgressionVersion; }
+    /** Metadata only; every actor still needs completed native custody/migration. */
+    public int sansRangedVersion() { return sansRangedVersion; }
     public long revision() { return revision; }
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public boolean legacyUniqueBlocked() { return legacyUniqueBlocked; }
@@ -77,7 +82,7 @@ public final class PowerPolicySavedData extends SavedData {
     public static PowerPolicySavedData load(CompoundTag saved, HolderLookup.Provider registries) {
         try {
             require(saved, "schema", Tag.TAG_INT);
-            if (saved.getInt("schema") != SCHEMA) throw new IllegalArgumentException("Unknown world policy schema");
+            int ranged = com.huntersandgates.families.sans.ranged.RangedWorldVersion.read(saved);
             require(saved, "revision", Tag.TAG_LONG);
             require(saved, "legacy_unique_blocked", Tag.TAG_BYTE);
             require(saved, "policy_json", Tag.TAG_STRING);
@@ -86,6 +91,8 @@ public final class PowerPolicySavedData extends SavedData {
                     && saved.getByte("legacy_unique_blocked") != 1)) throw new IllegalArgumentException("Invalid policy metadata");
             var result = new PowerPolicySavedData(PowerPolicyCodec.read(saved.getString("policy_json")), saved.getBoolean("legacy_unique_blocked"));
             result.revision = saved.getLong("revision");
+            result.sansRangedVersion = ranged;
+            result.originalFields = saved.copy();
             result.sharedProgressionVersion = com.huntersandgates.progression.SharedProgressionAdoption.version(saved);
             var entries = (ListTag) saved.get("holdings");
             if (entries.size() > PowerOwnership.MAX_HOLDERS || (!entries.isEmpty() && entries.getElementType() != Tag.TAG_COMPOUND)) {
@@ -97,6 +104,7 @@ public final class PowerPolicySavedData extends SavedData {
                 require(entry, "holder", Tag.TAG_STRING); require(entry, "families", Tag.TAG_LIST);
                 var holder = PowerHolder.parse(entry.getString("holder"));
                 if (!holders.add(holder)) throw new IllegalArgumentException("Duplicate power holder");
+                result.originalHolderFields.put(holder,entry.copy());
                 var families = (ListTag) entry.get("families");
                 if (families.isEmpty() || families.size() > PowerOwnership.MAX_FAMILIES_PER_HOLDER
                         || families.getElementType() != Tag.TAG_STRING) throw new IllegalArgumentException("Invalid holder families");
@@ -128,14 +136,23 @@ public final class PowerPolicySavedData extends SavedData {
     @Override public CompoundTag save(CompoundTag saved, HolderLookup.Provider registries) {
         if (quarantined != null) return quarantined.copy();
         if (unreadableFile) throw new IllegalStateException("Do not overwrite an unreadable policy file");
-        saved.putInt("schema", SCHEMA);
+        // Preserve unrelated typed extension fields rather than reconstructing
+        // a lossy subset of the original world record. Known owned fields
+        // below are written from their current validated owners.
+        if (originalFields != null) saved.merge(originalFields.copy());
+        saved.putInt("schema", sansRangedVersion > 0
+                ? com.huntersandgates.families.sans.ranged.RangedWorldVersion.RANGED_POLICY_SCHEMA : SCHEMA);
+        if (sansRangedVersion > 0) saved.putInt(
+                com.huntersandgates.families.sans.ranged.RangedWorldVersion.KEY, sansRangedVersion);
         if (sharedProgressionVersion > 0) saved.putInt(com.huntersandgates.progression.SharedProgressionWorldPolicy.SAVED_VERSION, sharedProgressionVersion);
         saved.putLong("revision", revision);
         saved.putBoolean("legacy_unique_blocked", legacyUniqueBlocked);
         saved.putString("policy_json", PowerPolicyCodec.write(policy));
         var holders = new ListTag();
         ownership.snapshot().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey(java.util.Comparator.comparing(PowerHolder::key))).forEach(entry -> {
-            var value = new CompoundTag(); value.putString("holder", entry.getKey().key());
+            var original = originalHolderFields.get(entry.getKey());
+            var value = original == null ? new CompoundTag() : original.copy();
+            value.putString("holder", entry.getKey().key());
             var families = new ListTag();
             entry.getValue().stream().sorted().forEach(family -> families.add(StringTag.valueOf(family)));
             value.put("families", families); holders.add(value);

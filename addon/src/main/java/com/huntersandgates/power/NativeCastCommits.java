@@ -355,6 +355,9 @@ public final class NativeCastCommits {
         try{
         var nativeAbility=HunterAbilityRegistry.byName(name).orElse(null);
         var ability=nativeAbility==null?null:PowerCatalog.get().abilities().get(nativeAbility.id().getPath());
+        if(actor instanceof LivingEntity living&&owningThread(living)&&nativeAbility!=null
+                &&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&canonical(ability)
+                &&!PowerCombat.familyAdmissionOpen(living,PowerFamily.fromId(ability.family()).orElse(null)))return false;
         if(nativeAbility!=null&&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&percentPriced(ability)){
             if(!(actor instanceof ServerPlayer player)||!owningThread(player)||!PowerEvolution.canUse(player,ability)
                     ||HunterMana.isFree(player))return false;
@@ -400,6 +403,8 @@ public final class NativeCastCommits {
         if(!boundary("com.huntersandgates.society.NativeSocietyPowerBridge"))throw new IllegalStateException("Native managed boundary required");
         int depth=DEPTH.get();DEPTH.set(depth+1);
         try{
+            if(owningThread(actor)&&canonical(ability)
+                    &&!PowerCombat.familyAdmissionOpen(actor,PowerFamily.fromId(ability.family()).orElse(null)))return false;
             if(!owningThread(actor)||!canonical(ability)||holder(actor)==null||nativeOwner==null||depth>=MAX_DEPTH){
                 var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.getAsBoolean();}finally{CALLS.set(hidden);}
             }

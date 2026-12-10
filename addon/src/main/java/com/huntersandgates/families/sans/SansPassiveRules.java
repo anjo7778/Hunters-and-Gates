@@ -21,6 +21,8 @@ public final class SansPassiveRules {
 
     private static boolean nativeQualified(ServerPlayer player, int originalLevel, PowerMastery mastery) {
         return player != null && player.getServer() != null && player.getServer().isSameThread()
+                && com.huntersandgates.policy.PowerPolicyServer.healthy(player.getServer())
+                && com.huntersandgates.policy.PowerPolicyServer.sansRangedVersion(player.getServer())==0
                 && PowerCombat.eligible(player, PowerFamily.SANS) && !PowerOperations.suppressed(player)
                 && NativeHunterAccess.level(player) >= SansQualification.effectiveLevel(player, originalLevel)
                 && PowerProgression.earned(player, "sans").ordinal() >= mastery.ordinal();

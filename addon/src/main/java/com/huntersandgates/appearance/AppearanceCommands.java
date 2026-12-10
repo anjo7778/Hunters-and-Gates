@@ -48,6 +48,23 @@ public final class AppearanceCommands {
                                         .suggests((context,builder)->SharedSuggestionProvider.suggest(SansEyeSettings.Mode.ids(),builder))
                                         .executes(context->applyEye(context.getSource(),old->old.withMode(
                                                 SansEyeSettings.Mode.byId(StringArgumentType.getString(context,"mode")))))))
+                        .then(Commands.literal("pattern")
+                                .then(Commands.argument("pattern",StringArgumentType.word())
+                                        .suggests((context,builder)->SharedSuggestionProvider.suggest(SansEyeSettings.Pattern.ids(),builder))
+                                        .executes(context->applyEye(context.getSource(),old->old.withPattern(
+                                                SansEyeSettings.Pattern.byId(StringArgumentType.getString(context,"pattern")))))))
+                        .then(Commands.literal("secondary")
+                                .then(Commands.argument("rgb",StringArgumentType.string())
+                                        .executes(context->applyEye(context.getSource(),old->old.withSecondaryRgb(
+                                                SansAppearance.parseRgb(StringArgumentType.getString(context,"rgb")))))))
+                        .then(Commands.literal("glow")
+                                .then(Commands.argument("percent",IntegerArgumentType.integer(0,100))
+                                        .executes(context->applyEye(context.getSource(),old->old.withGlowPermille(
+                                                IntegerArgumentType.getInteger(context,"percent")*10)))))
+                        .then(Commands.literal("effects")
+                                .then(Commands.argument("enabled",com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                                        .executes(context->applyEye(context.getSource(),old->old.withEffects(
+                                                com.mojang.brigadier.arguments.BoolArgumentType.getBool(context,"enabled"))))))
                         .then(Commands.literal("side")
                                 .then(Commands.argument("side",StringArgumentType.word())
                                         .suggests((context,builder)->SharedSuggestionProvider.suggest(SansEyeSettings.Side.ids(),builder))
@@ -63,7 +80,10 @@ public final class AppearanceCommands {
         success(source, "/hunterappearance intensity <10-100> | /hunterappearance reset");
         success(source, "/hunterappearance edit opens the cosmetic editor on a compatible client.");
         success(source, "/hunterappearance eye mode <progressive|cast_only|combat_only|always_on|off>");
-        success(source, "/hunterappearance eye side <left|right>");
+        success(source, "/hunterappearance eye side <left|right|both>");
+        success(source, "/hunterappearance eye pattern <solid|alternating|dual|pulse>");
+        success(source, "/hunterappearance eye secondary <RRGGBB> | eye glow <0-100> | eye effects <true|false>");
+        success(source, "Primary eye RGB uses /hunterappearance color eye <RRGGBB>. Eye cosmetics do not change combat warnings.");
         success(source, "Saved settings apply to newly summoned Sans bones and blasters.");
         return 1;
     }
@@ -92,7 +112,7 @@ public final class AppearanceCommands {
         }
         SansAppearance appearance = AppearanceProfiles.saved(player);
         var eye=AppearanceProfiles.eyeSettings(player);
-        success(source,"Eye of Judgment: "+eye.mode().id()+" | Side: "+eye.side().id());
+        success(source,"Eye of Judgment: "+describeEye(eye));
         success(source, "Sans appearance: " + appearance.presetId() + " | Intensity: "
                 + Math.round(appearance.intensity() * 100) + "%");
         success(source, SansAppearance.Channel.ids().stream()
@@ -117,11 +137,17 @@ public final class AppearanceCommands {
         ServerPlayer player=source.getPlayerOrException();
         try {
             SansEyeSettings next=AppearanceProfiles.changeEye(player,edit);
-            success(source,"Saved Eye of Judgment: "+next.mode().id()+" | Side: "+next.side().id()+".");
+            success(source,"Saved Eye of Judgment: "+describeEye(next)+".");
             return 1;
         } catch(IllegalArgumentException|IllegalStateException invalid){
             return fail(source,invalid.getMessage());
         }
+    }
+
+    private static String describeEye(SansEyeSettings eye){
+        return eye.mode().id()+" | Side: "+eye.side().id()+" | Pattern: "+eye.pattern().id()
+                +" | Secondary: "+SansAppearance.hex(eye.secondaryRgb())+" | Glow: "+eye.glowPermille()/10.0
+                +"% | Effects: "+eye.effects();
     }
 
     private static void success(CommandSourceStack source, String message) {

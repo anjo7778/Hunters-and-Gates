@@ -29,7 +29,7 @@ public final class ClientEyeCues {
     private static ClientPacketListener connection;
     private static final ClientReceiptClock receiptClock = new ClientReceiptClock();
     private static Map<UUID,Entity> sources=Map.of();
-    private record Snapshot(SansEyeStateNetwork.State state,ClientReceiptClock.Receipt received){}
+    private record Snapshot(SansEyeStateNetwork.State state,SansEyeSettings visual,ClientReceiptClock.Receipt received){}
     private static final Map<AbstractClientPlayer,Snapshot> settings=new WeakHashMap<>();
     private static void world(ClientLevel current){
         var currentConnection=Minecraft.getInstance().getConnection();
@@ -38,12 +38,16 @@ public final class ClientEyeCues {
         }
     }
     public static void receive(SansEyeStateNetwork.State state){
+        receive(state,new SansEyeSettings(SansEyeSettings.Mode.CAST_ONLY,state.side()));
+    }
+    public static void receiveExtended(SansEyeStateNetwork.StateV2 state){receive(state.legacy(),state.settings());}
+    private static void receive(SansEyeStateNetwork.State state,SansEyeSettings visual){
         world(Minecraft.getInstance().level);
         if(level==null)return;
         if(!(level.getEntity(state.entityId()) instanceof AbstractClientPlayer player)
                 ||!player.getUUID().equals(state.owner()))return;
         if(settings.size()>=256&&!settings.containsKey(player))return;
-        settings.put(player,new Snapshot(state,receiptClock.received()));
+        settings.put(player,new Snapshot(state,visual,receiptClock.received()));
     }
     private ClientEyeCues() {}
 
@@ -81,9 +85,15 @@ public final class ClientEyeCues {
         boolean steady=state.steady()&&receiptClock.fresh(snapshot.received(),45);
         // Stable head-local shimmer, not a spawned construct or a world light source.
         int phase=(int)Math.floorMod(level.getGameTime(),120L);
-        return SansEyePulse.selectForSettings(cue,steady,state.argb(),state.side(),phase,player.getId());
+        return SansEyePulse.selectForSettings(cue,steady,state.argb(),snapshot.visual().side(),phase,player.getId());
     }
 
+    /** Render-only preferences; no authority, threat or combat information. */
+    public static SansEyeSettings visualSettings(AbstractClientPlayer player){
+        var snapshot=settings.get(player);
+        return snapshot!=null&&player.level()==level&&Minecraft.getInstance().level==level
+                &&receiptClock.fresh(snapshot.received(),80)?snapshot.visual():SansEyeSettings.DEFAULT;
+    }
     private static SansEyePulse.Cue sample(Entity e){
         if(e==null||e.isRemoved()||e.level()!=level)return null;
         if(e instanceof PowerConstructEntity c&&c.visualOwner().isPresent()){

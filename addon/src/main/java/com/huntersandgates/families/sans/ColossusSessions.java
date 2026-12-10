@@ -20,6 +20,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class ColossusSessions {
     private static final Map<ServerPlayer,Session> ACTIVE=new IdentityHashMap<>();
+    private static final Set<ServerPlayer> RETIRING=Collections.newSetFromMap(new IdentityHashMap<>());
     private static final class Session {
         final UUID generation;
         final ServerLevel level;
@@ -32,7 +33,7 @@ public final class ColossusSessions {
     private ColossusSessions(){}
     private static boolean thread(ServerPlayer owner){return owner!=null&&owner.getServer()!=null&&owner.getServer().isSameThread();}
     private static boolean valid(ServerPlayer owner,Session s){
-        return thread(owner)&&owner.isAlive()&&!owner.isRemoved()&&!owner.isSpectator()&&owner.level()==s.level
+        return thread(owner)&&!RETIRING.contains(owner)&&owner.isAlive()&&!owner.isRemoved()&&!owner.isSpectator()&&owner.level()==s.level
                 &&PowerCombat.isCurrentSession(owner,s.generation);
     }
     private static boolean transcendent(ServerPlayer owner){return PowerProgression.earned(owner,"sans")==PowerMastery.TRANSCENDENT;}
@@ -43,6 +44,7 @@ public final class ColossusSessions {
         return ColossusRecoveryStore.roster(owner).map(r->r.limit(transcendent(owner))).orElse(0);
     }
     static boolean canAdmit(ServerPlayer owner){
+        if(RETIRING.contains(owner))return false;
         int limit=earnedLimit(owner);if(limit<=0)return false;
         Session s=ACTIVE.get(owner);if(s==null)return true;
         if(!valid(owner,s))return false;
@@ -73,7 +75,7 @@ public final class ColossusSessions {
         return Optional.of(s.runtime);
     }
     static boolean select(ServerPlayer owner,int slot){
-        if(slot<0||slot>=earnedLimit(owner))return false;
+        if(RETIRING.contains(owner)||slot<0||slot>=earnedLimit(owner))return false;
         Session s=ACTIVE.computeIfAbsent(owner,Session::new);
         if(!valid(owner,s))return false;
         s.selected=slot;return true;
@@ -177,6 +179,19 @@ public final class ColossusSessions {
         if(s.runtime!=null)s.runtime.close();
         for(var anchor:s.anchors.clone())if(anchor!=null&&!anchor.isRemoved())anchor.discard();
         ACTIVE.remove(owner,s);
+    }
+    /** Narrow original-owner retirement for a future guarded ranged cutover.
+     * Closes the real scheduler and original paid anchors; keeps saved roster,
+     * observed health and earned certificates. No reconstructed equipment,
+     * native session reset or other-family source cleanup. Staged/unwired. */
+    public static boolean retireForRangedMigration(ServerPlayer owner){
+        if(!thread(owner))throw new IllegalStateException("Colossus retirement requires its owning server thread");
+        if(!RETIRING.add(owner))return false;
+        try{
+            var current=ACTIVE.get(owner);if(current==null)return true;
+            close(owner,current);
+            return !ACTIVE.containsKey(owner);
+        }finally{RETIRING.remove(owner);}
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         for(var owner:List.copyOf(ACTIVE.keySet())){

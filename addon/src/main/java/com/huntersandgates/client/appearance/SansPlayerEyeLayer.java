@@ -62,12 +62,33 @@ public final class SansPlayerEyeLayer extends RenderLayer<AbstractClientPlayer,P
                                          SansEyePulse.Cue cue,double partialTick,VisualQuality quality){
         double opacity=SansEyePulse.opacity(cue,partialTick);
         if(opacity<=0||quality==null)return 0;
-        var mask=PaintedEyeBridge.query(player,cue.side()==com.huntersandgates.appearance.SansEyeSettings.Side.LEFT);
-        if(!mask.handled())return renderEye(pose,buffers,cue,partialTick,quality);
-        if(mask.texture()==null)return 0;
-        return WorldPowerEffects.billboard(pose,buffers,mask.texture(),
-                new Vec3(0,-4.0/16,-4.04/16),RIGHT,UP,4.0/16,4.0/16,
-                EffectMotion.opacity(cue.argb(),opacity),true,LightTexture.FULL_BRIGHT);
+        var settings=ClientEyeCues.visualSettings(player);
+        var colors=com.huntersandgates.appearance.SansEyeColors.sample(cue.argb(),settings,
+                player.level().getGameTime(),partialTick);
+        int first=EffectMotion.opacity(colors.first(),opacity),second=EffectMotion.opacity(colors.second(),opacity);
+        if((first>>>24)==0&&(second>>>24)==0)return 0;
+        if(cue.side()==com.huntersandgates.appearance.SansEyeSettings.Side.BOTH)
+            return renderSide(player,pose,buffers,true,quality,first,second,colors.effects())
+                    +renderSide(player,pose,buffers,false,quality,first,second,colors.effects());
+        return renderSide(player,pose,buffers,cue.side()==com.huntersandgates.appearance.SansEyeSettings.Side.LEFT,
+                quality,first,second,colors.effects());
+    }
+
+    private static int renderSide(AbstractClientPlayer player,PoseStack pose,MultiBufferSource buffers,boolean left,
+                                  VisualQuality quality,int first,int second,boolean effects){
+        var mask=PaintedEyeBridge.query(player,left);
+        if(mask.handled()){
+            if(mask.texture()==null)return 0; // Authored closed eye never becomes a fallback flare.
+            return EyeTintQuad.draw(pose,buffers,mask.texture(),new Vec3(0,-4.0/16,-4.04/16),
+                    4.0/16,4.0/16,first,second);
+        }
+        Vec3 center=left?CENTER:new Vec3(-CENTER.x,CENTER.y,CENTER.z);
+        int count=0;
+        if(effects&&quality.glowPlanes()>0)
+            count+=EyeTintQuad.draw(pose,buffers,com.huntersandgates.appearance.SansEffectTexture.EYE_FLARE.location(),
+                    center,.085,.061,EffectMotion.opacity(first,.55),EffectMotion.opacity(second,.55));
+        return count+EyeTintQuad.draw(pose,buffers,com.huntersandgates.appearance.SansEffectTexture.EYE_FLARE.location(),
+                center.add(0,0,-.001),.048,.048,first,second);
     }
 
     /** Reusable head-local renderer; caller supplies the actual animated head transform. */

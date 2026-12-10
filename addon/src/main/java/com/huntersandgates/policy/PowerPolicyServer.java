@@ -43,6 +43,8 @@ public final class PowerPolicyServer {
 
     public static PowerPolicy policy(MinecraftServer server) { return data(server).policy(); }
     public static int sharedProgressionVersion(MinecraftServer server) { return data(server).sharedProgressionVersion(); }
+    /** Read-only world metadata, never actor migration or casting permission. */
+    public static int sansRangedVersion(MinecraftServer server) { return data(server).sansRangedVersion(); }
     public static long revision(MinecraftServer server) { return data(server).revision(); }
     public static boolean healthy(MinecraftServer server) {
         return server != null && server.isSameThread() && server.overworld() != null && data(server).healthy();

@@ -559,6 +559,29 @@ public final class PowerOperations {
                 ||!CONTROLS.remove(target,control))return false;
         restore(target,control);return true;
     }
+    /** Release only operations authored by this owner and canonical family.
+     * Incoming restraints from another owner remain intact. Restore uses the
+     * original source cleanup, including saved NoAI and collision recovery. */
+    public static int retireFamily(LivingEntity actor,PowerFamily family){
+        if(actor==null||family==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||PowerCombat.familyAdmissionOpen(actor,family))
+            throw new IllegalStateException("Operation cleanup requires held family retirement");
+        RuntimeException failure=null;int retired=0;
+        var states=STATES.get(actor);
+        if(states!=null)for(var state:List.copyOf(states))if(state.lease.family().equals(family))try{
+            cleanup(actor,state);states.remove(state);retired++;
+        }catch(RuntimeException ex){if(failure==null)failure=new IllegalStateException("Original operation cleanup remains pending");failure.addSuppressed(ex);}
+        if(states!=null&&states.isEmpty())STATES.remove(actor,states);
+        var echo=ECHOES.get(actor);if(echo!=null&&echo.lease.family().equals(family)){ECHOES.remove(actor,echo);retired++;}
+        CHARGED_HITS.entrySet().removeIf(e->e.getValue().actor()==actor&&e.getValue().lease().family().equals(family));
+        for(var map:List.of(CONTROLS,RETRIBUTIONS))for(var entry:List.copyOf(map.entrySet())){
+            var control=entry.getValue();
+            if(control.owner==actor&&control.lease.family().equals(family)&&map.get(entry.getKey())==control)try{
+                restore(entry.getKey(),control);map.remove(entry.getKey(),control);retired++;
+            }catch(RuntimeException ex){if(failure==null)failure=new IllegalStateException("Original control recovery remains pending");failure.addSuppressed(ex);}
+        }
+        if(failure!=null)throw failure;return retired;
+    }
     public static void clear(LivingEntity actor){
         var states=STATES.remove(actor);if(states!=null)states.forEach(s->cleanup(actor,s));ECHOES.remove(actor);
         CHARGED_HITS.entrySet().removeIf(entry->entry.getValue().actor()==actor||entry.getValue().target()==actor);

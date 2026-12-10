@@ -1,0 +1,48 @@
+package com.huntersandgates.test.ranged;
+
+import java.lang.reflect.InvocationTargetException;
+import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+
+/** Test-module-only access to actual package-private components. No replacement
+ * algorithm, production diagnostic API, grants or synthetic outcome flags. */
+final class RangedNativeProbe {
+    private static final String ROOT="com.huntersandgates.families.sans.ranged.";
+    private RangedNativeProbe(){}
+    private static Object invoke(Object body,Class<?> type,String name,Class<?>[] signature,Object... args){
+        try{
+            var method=type.getDeclaredMethod(name,signature);method.setAccessible(true);return method.invoke(body,args);
+        }catch(InvocationTargetException failure){
+            if(failure.getCause() instanceof RuntimeException runtime)throw runtime;
+            if(failure.getCause() instanceof Error error)throw error;
+            throw new AssertionError("Actual native component failed",failure.getCause());
+        }catch(ReflectiveOperationException failure){throw new AssertionError("Actual component API/module access changed",failure);}
+    }
+    private static Object call(String type,String name,Class<?>[] signature,Object... args){
+        try{return invoke(null,Class.forName(ROOT+type),name,signature,args);}
+        catch(ClassNotFoundException failure){throw new AssertionError("Actual component missing",failure);}
+    }
+    private static Object field(Object record,String field){return invoke(record,record.getClass(),field,new Class<?>[0]);}
+    static int preserveGroupDeadlines(ServerPlayer owner){
+        return (Integer)call("RangedNativeCooldownMigration","preserveGroupDeadlines",new Class<?>[]{ServerPlayer.class},owner);
+    }
+    static int currentGroupRemaining(ServerPlayer owner,String root){
+        return (Integer)call("RangedNativeCooldownMigration","currentGroupRemaining",new Class<?>[]{ServerPlayer.class,String.class},owner,root);
+    }
+    static boolean allowed(LivingEntity owner,LivingEntity target,boolean focused){
+        return (Boolean)call("RangedHostility","allowed",new Class<?>[]{LivingEntity.class,LivingEntity.class,boolean.class},owner,target,focused);
+    }
+    record Query(String denial,List<Entity> entities,boolean complete,int rootInspected,int partsInspected){}
+    @SuppressWarnings("unchecked")
+    static Query query(LivingEntity owner,AABB bounds,int limit){
+        var actual=call("RangedNativeEntities","query",new Class<?>[]{LivingEntity.class,AABB.class,int.class},owner,bounds,limit);
+        return new Query(((Enum<?>)field(actual,"denial")).name(),List.copyOf((List<Entity>)field(actual,"entities")),
+                (Boolean)field(actual,"complete"),(Integer)field(actual,"rootInspected"),(Integer)field(actual,"partsInspected"));
+    }
+    static String space(LivingEntity owner,AABB bounds){
+        return ((Enum<?>)call("RangedLoadedSpace","inspect",new Class<?>[]{LivingEntity.class,AABB.class},owner,bounds)).name();
+    }
+}

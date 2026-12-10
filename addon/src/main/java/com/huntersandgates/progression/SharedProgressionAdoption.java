@@ -136,6 +136,66 @@ public final class SharedProgressionAdoption {
         }
     }
 
+    /** Separate explicit offline ranged-world adoption. Existing shared-mode
+     * CLI/migrate behavior is unchanged. Uses the SAME original full inventory,
+     * path/link checks and lock; changes only policy schema, ranged version and
+     * revision. Actor custody and all earned stages remain independent gates. */
+    public static JsonObject migrateRanged(Path world,Path backup,boolean apply) throws Exception {
+        world=world.toRealPath();Path lock=world.resolve("session.lock");regular(lock);
+        if(!Files.isRegularFile(world.resolve("level.dat"),LinkOption.NOFOLLOW_LINKS)
+                &&!Files.isRegularFile(world.resolve("level.dat_old"),LinkOption.NOFOLLOW_LINKS))
+            throw new IllegalArgumentException("Expected an existing Minecraft world");
+        try(var channel=FileChannel.open(lock,StandardOpenOption.READ,StandardOpenOption.WRITE);var held=channel.tryLock()){
+            if(held==null)throw new IllegalStateException("World is open; close Minecraft and external editors first");
+            Path policy=world.resolve("data").resolve(POLICY);regular(policy);
+            if(Files.size(policy)>NBT_LIMIT)throw new IllegalArgumentException("Power policy exceeds migration byte bound");
+            byte[] original=Files.readAllBytes(policy);
+            CompoundTag root=NbtIo.readCompressed(policy,NbtAccounter.create(NBT_LIMIT));
+            if(!root.contains("data",Tag.TAG_COMPOUND))throw new IllegalArgumentException("Missing native SavedData payload");
+            CompoundTag data=root.getCompound("data");
+            int prior=com.huntersandgates.families.sans.ranged.RangedWorldVersion.read(data);
+            if(version(data)!=1)throw new IllegalArgumentException("Ranged adoption requires existing persisted shared progression1");
+            if(!com.huntersandgates.policy.PowerPolicySavedData.load(data.copy(),null).healthy())
+                throw new IllegalArgumentException("Original power policy is quarantined; retain it without adoption");
+            var result=new JsonObject();result.addProperty("schema",1);
+            result.addProperty("scope","sans-ranged-world-metadata-only");result.addProperty("previous_version",prior);
+            result.addProperty("target_version",1);result.addProperty("policy_before_sha256",sha(original));
+            result.addProperty("actor_custody_or_authority_granted",false);
+            if(prior==1){result.addProperty("status","ALREADY_ADOPTED");return result;}
+            if(!apply){result.addProperty("status","PREFLIGHT_ONLY");return result;}
+            if(data.getLong("revision")==Long.MAX_VALUE)throw new IllegalArgumentException("Policy revision exhausted");
+            if(backup==null)throw new IllegalArgumentException("A complete independently verified offline backup is required");
+            backup=backup.toRealPath();
+            if(backup.startsWith(world)||world.startsWith(backup))throw new IllegalArgumentException("Backup must be separate from the source world");
+            Path manifest=backup.resolve("manifest.json");regular(manifest);
+            if(Files.size(manifest)>64L*1024*1024)throw new IllegalArgumentException("Backup manifest too large");
+            var expected=JsonParser.parseString(Files.readString(manifest)).getAsJsonObject();
+            if(!expected.equals(inventory(backup.resolve("world"),false))||!expected.equals(inventory(world,true)))
+                throw new IllegalStateException("Backup or source inventory changed; no policy write permitted");
+            CompoundTag before=root.copy();String ranged=com.huntersandgates.families.sans.ranged.RangedWorldVersion.KEY;
+            data.putInt("schema",com.huntersandgates.families.sans.ranged.RangedWorldVersion.RANGED_POLICY_SCHEMA);
+            data.putInt(ranged,com.huntersandgates.families.sans.ranged.RangedWorldVersion.VERSION);
+            data.putLong("revision",data.getLong("revision")+1);
+            var restored=root.copy();var originalData=before.getCompound("data");
+            restored.getCompound("data").putInt("schema",originalData.getInt("schema"));
+            if(originalData.contains(ranged))restored.getCompound("data").putInt(ranged,prior);
+            else restored.getCompound("data").remove(ranged);
+            restored.getCompound("data").putLong("revision",originalData.getLong("revision"));
+            if(!restored.equals(before))throw new IllegalStateException("Unexpected ranged adoption mutation");
+            Path temporary=policy.resolveSibling(POLICY+".ranged-"+UUID.randomUUID()+".tmp");
+            try{
+                Files.createFile(temporary);NbtIo.writeCompressed(root,temporary);
+                if(!NbtIo.readCompressed(temporary,NbtAccounter.create(NBT_LIMIT)).equals(root))throw new IllegalStateException("Native NBT round trip failed");
+                if(!MessageDigest.isEqual(original,Files.readAllBytes(policy)))throw new IllegalStateException("Policy changed concurrently; preserve original and backup");
+                try(var output=FileChannel.open(temporary,StandardOpenOption.WRITE)){output.force(true);}
+                Files.move(temporary,policy,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            }finally{Files.deleteIfExists(temporary);}
+            result.addProperty("status","ADOPTED_FOR_NEXT_START");result.addProperty("policy_after_sha256",sha(Files.readAllBytes(policy)));
+            result.addProperty("backup_manifest_sha256",sha(Files.readAllBytes(manifest)));
+            result.addProperty("raw_player_or_npc_files_modified",false);return result;
+        }
+    }
+
     public static int version(CompoundTag data) {
         if(!data.contains(VERSION)) return 0;
         if(!data.contains(VERSION,Tag.TAG_INT) || data.getInt(VERSION)<0 || data.getInt(VERSION)>1)

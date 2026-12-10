@@ -24,12 +24,13 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /** Server-authored cosmetic state. No serverbound requests or progression changes. */
 public final class SansEyeStateNetwork {
     private static Consumer<State> receiver=state->{};
+    private static Consumer<StateV2> extendedReceiver=state->{};
     private static final WeakHashMap<ServerPlayer,Boolean> PREVIOUS=new WeakHashMap<>();
     private SansEyeStateNetwork(){}
     public record State(int entityId,UUID owner,boolean pulses,boolean steady,int argb,SansEyeSettings.Side side)
             implements CustomPacketPayload {
         public State {
-            if(owner==null||side==null||steady&&!pulses||pulses&&(argb>>>24)==0)
+            if(owner==null||side==null||side==SansEyeSettings.Side.BOTH||steady&&!pulses||pulses&&(argb>>>24)==0)
                 throw new IllegalArgumentException("Invalid Sans eye state");
         }
         public static final Type<State> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_eye_state"));
@@ -37,7 +38,7 @@ public final class SansEyeStateNetwork {
             public State decode(RegistryFriendlyByteBuf b){
                 int id=b.readVarInt();UUID owner=b.readUUID();boolean pulses=b.readBoolean(),steady=b.readBoolean();
                 int argb=b.readInt(),side=b.readUnsignedByte();
-                if(side>=SansEyeSettings.Side.values().length)throw new IllegalArgumentException("Invalid eye side");
+                if(side>=2)throw new IllegalArgumentException("Invalid eye side");
                 return new State(id,owner,pulses,steady,argb,SansEyeSettings.Side.values()[side]);
             }
             public void encode(RegistryFriendlyByteBuf b,State s){
@@ -47,6 +48,21 @@ public final class SansEyeStateNetwork {
         };
         public Type<State> type(){return TYPE;}
     }
+    /** Separate optional payload: the original v1 bytes and side range stay frozen.
+     * Preferences remain cosmetic and are authored only by the original profile owner. */
+    public record StateV2(State legacy,String encoded) implements CustomPacketPayload {
+        public StateV2 {
+            if(legacy==null||SansEyeSettings.decode(encoded).isEmpty())
+                throw new IllegalArgumentException("Invalid extended eye state");
+        }
+        public SansEyeSettings settings(){return SansEyeSettings.decode(encoded).orElseThrow();}
+        public static final Type<StateV2> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_eye_state_v2"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,StateV2> CODEC=new StreamCodec<>(){
+            public StateV2 decode(RegistryFriendlyByteBuf b){return new StateV2(State.CODEC.decode(b),b.readUtf(96));}
+            public void encode(RegistryFriendlyByteBuf b,StateV2 value){State.CODEC.encode(b,value.legacy());b.writeUtf(value.encoded(),96);}
+        };
+        public Type<StateV2> type(){return TYPE;}
+    }
     public static void bootstrap(IEventBus bus){
         bus.addListener(SansEyeStateNetwork::register);
         NeoForge.EVENT_BUS.register(SansEyeStateNetwork.class);
@@ -54,14 +70,17 @@ public final class SansEyeStateNetwork {
     public static void register(RegisterPayloadHandlersEvent event){
         event.registrar("sans-eye-1").optional().playToClient(State.TYPE,State.CODEC,
                 (payload,context)->context.enqueueWork(()->receiver.accept(payload)));
+        event.registrar("sans-eye-2").optional().playToClient(StateV2.TYPE,StateV2.CODEC,
+                (payload,context)->context.enqueueWork(()->extendedReceiver.accept(payload)));
     }
     public static void installClientReceiver(Consumer<State> value){receiver=value;}
+    public static void installExtendedClientReceiver(Consumer<StateV2> value){extendedReceiver=value;}
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer player)||player.tickCount%20!=0
                 ||!(player.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
         boolean eligible=AppearanceProfiles.canCustomize(player)&&!player.isInvisible()&&!player.isSleeping();
         if(!eligible){
-            if(PREVIOUS.remove(player)!=null)send(level,player,new State(player.getId(),player.getUUID(),false,false,0,SansEyeSettings.Side.LEFT));
+            if(PREVIOUS.remove(player)!=null)send(level,player,new State(player.getId(),player.getUUID(),false,false,0,SansEyeSettings.Side.LEFT),SansEyeSettings.DEFAULT.withMode(SansEyeSettings.Mode.OFF));
             return;
         }
         PREVIOUS.put(player,true);
@@ -69,13 +88,16 @@ public final class SansEyeStateNetwork {
         boolean combat=NativeHunterAccess.isCombatMode(player);
         boolean transcendent=PowerProgression.earned(player,"sans")==PowerMastery.TRANSCENDENT;
         send(level,player,new State(player.getId(),player.getUUID(),eye.mode().allowsPulse(combat),
-                eye.mode().steady(combat,transcendent),AppearanceProfiles.saved(player).glowArgb(SansAppearance.Channel.EYE),eye.side()));
+                eye.mode().steady(combat,transcendent),AppearanceProfiles.saved(player).glowArgb(SansAppearance.Channel.EYE),eye.side()==SansEyeSettings.Side.BOTH?SansEyeSettings.Side.LEFT:eye.side()),eye);
     }
-    private static void send(ServerLevel level,ServerPlayer actor,State state){
+    private static void send(ServerLevel level,ServerPlayer actor,State state,SansEyeSettings eye){
         // Same optional-channel/range boundary used by the existing Sans cast hints.
         // The receiving client additionally requires the actual tracked player UUID and id.
-        for(var viewer:level.players())if(viewer.connection!=null&&viewer.connection.hasChannel(State.TYPE.id())
-                &&viewer.distanceToSqr(actor)<=128*128)PacketDistributor.sendToPlayer(viewer,state);
+        var extended=new StateV2(state,eye.encode());
+        for(var viewer:level.players())if(viewer.connection!=null&&viewer.distanceToSqr(actor)<=128*128){
+            if(viewer.connection.hasChannel(StateV2.TYPE.id()))PacketDistributor.sendToPlayer(viewer,extended);
+            else if(viewer.connection.hasChannel(State.TYPE.id()))PacketDistributor.sendToPlayer(viewer,state);
+        }
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){PREVIOUS.clear();}
 }

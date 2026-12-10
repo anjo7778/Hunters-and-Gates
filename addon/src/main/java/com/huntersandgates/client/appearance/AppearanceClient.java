@@ -18,6 +18,7 @@ public final class AppearanceClient {
         event.enqueueWork(() -> {
             AppearanceNetwork.installClientReceiver(AppearanceClient::receive);
             com.huntersandgates.appearance.SansEyeStateNetwork.installClientReceiver(ClientEyeCues::receive);
+            com.huntersandgates.appearance.SansEyeStateNetwork.installExtendedClientReceiver(ClientEyeCues::receiveExtended);
             EpicFightEyeBridge.register();
         });
     }

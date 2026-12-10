@@ -191,6 +191,41 @@ public final class FamilyExecution {
         double nativeBudget=PowerEngine.damage(actor,step().number("damage",0))*multiple*profileMultiplier;
         return Double.isFinite(nativeBudget)&&nativeBudget>0?new Exposure(this,nativeBudget):null;
     }
+    /** Opaque observation issued only by this original paid native hit path.
+     * No public constructor or caller-supplied paid/outcome flag exists. It is
+     * not an effect lease, Karma grant, trial witness or permission to replay.
+     * Entry payment is context only, not proof of a new upkeep payment. */
+    public static final class PaidDamage {
+        private final FamilyExecution source;
+        private final LivingEntity actor,target;
+        private final java.util.UUID event=java.util.UUID.randomUUID(),session,invocation,controller;
+        private final ServerLevel world;
+        private final int tick,entryMana;
+        private final double actual;
+        private PaidDamage(FamilyExecution source,LivingEntity target,double actual){
+            this.source=source;actor=source.actor;this.target=target;world=source.level();
+            session=PowerCombat.castSession(actor);invocation=source.lease.nativeCastIdentity();
+            controller=source.controller.getUUID();entryMana=source.funding.committedPlayerMana(source.controller);
+            tick=world.getServer().getTickCount();this.actual=actual;
+        }
+        public java.util.UUID event(){return event;}
+        public java.util.UUID nativeInvocation(){return invocation;}
+        public java.util.UUID controller(){return controller;}
+        public LivingEntity actor(){return actor;}
+        /** Original physical body, including an actual newly defeated target.
+         * A replacement with the same UUID must never inherit its observation. */
+        public LivingEntity originalTarget(){return target;}
+        public String abilityId(){return source.abilityId();}
+        public int entryManaPaid(){return entryMana;}
+        public double actualHealthAndAbsorptionLost(){return actual;}
+        public int nativeServerTick(){return tick;}
+        public boolean current(){return actor.level()==world&&world.getServer().isSameThread()
+                &&world.getServer().getTickCount()==tick&&PowerCombat.isCurrentSession(actor,session)
+                &&source.paidSource()&&entryMana>0&&invocation!=null;}
+        boolean matches(FamilyExecution expected,LivingEntity body,int observedTick){
+            return source==expected&&target==body&&tick==observedTick&&current();
+        }
+    }
     /** Aggregate same-frame intersecting nodes before calling: one native hit preserves the common exposure cadence. */
     public boolean hitExposure(Exposure exposure,LivingEntity target,double fraction){
         if(exposure==null||exposure.source!=this||!valid()||target==null||!Double.isFinite(fraction)||fraction<=0||fraction>1
@@ -203,8 +238,15 @@ public final class FamilyExecution {
         if(share<=.000001)return false;
         // Consume an attempted exposure before native callbacks; invulnerability or a block cannot bank extra later damage.
         exposure.allocated.put(target.getUUID(),previous+share);
-        if(!PowerTargets.hit(actor,target,(float)(exposure.nativeBudget*share),step(),lease))return false;
-        FormationCombatBudget.hit(actor,target.getUUID());return true;
+        try(var observation=FamilyDamageObservations.capture(this,target)){
+            if(!PowerTargets.hit(actor,target,(float)(exposure.nativeBudget*share),step(),lease))return false;
+            FormationCombatBudget.hit(actor,target.getUUID());
+            if(observation!=null&&paidSource()){
+                double actual=observation.confirmedDamage();
+                if(actual>0)FamilyDamageObservations.complete(observation,new PaidDamage(this,target,actual));
+            }
+        }
+        return true;
     }
     /** Exact actual-damage return from one bounded paid channel; pulses cannot each add full INT scaling. */
     public double hitAndRefund(LivingEntity target,double baseShare,double sourceDamageBudget){

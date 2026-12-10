@@ -44,11 +44,20 @@ final class NativePlannedOwnership {
         }catch(RuntimeException invalid){return java.util.Optional.empty();}
     }
     static boolean compatible(ServerLevel level,Path data,CityProviderBinding recorded,CityGenerationProvider provider){
+        return compatible(level,data,recorded,provider,false);
+    }
+    /** Strict original-primary preflight before geometry restoration. The
+     * recorded settings hash is not accepted as current: the admission owner
+     * must compare the fully computed current hash before publishing binding. */
+    static boolean compatibleBeforePlanning(ServerLevel level,Path data,CityProviderBinding recorded,CityGenerationProvider provider){
+        return compatible(level,data,recorded,provider,true);
+    }
+    private static boolean compatible(ServerLevel level,Path data,CityProviderBinding recorded,CityGenerationProvider provider,boolean beforePlanning){
         if(recorded==null||provider==null)return false;
         try{
             var planning=provider.planning(level).orElse(null);if(planning==null)return false;
             var current=new CityProviderBinding(provider.id().toString(),provider.version(),level.getSeed(),
-                    level.dimension().location().toString(),provider.configurationHash(level));
+                    level.dimension().location().toString(),beforePlanning?recorded.configurationHash():provider.configurationHash(level));
             // Observed endpoint catalogues and legacy CARVERS owners cannot
             // become full planned construction merely by selecting a new codec.
             for(var forbidden:List.of(NativeStorefrontSavedData.NAME,CityGenerationQuarantineSavedData.NAME,CityStructureOracleSavedData.NAME))

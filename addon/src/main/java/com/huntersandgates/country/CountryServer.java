@@ -92,8 +92,10 @@ public final class CountryServer {
     private static CountrySavedData load(MinecraftServer server, boolean fresh) {
         CountrySavedData existing = ACTIVE.get(server);
         if (existing != null) return existing;
-        // Resolve the single native generation owner before any geography write or origin query.
-        var provider=CityProviderServer.admittedProvider(server.overworld());
+        // Inspect original ownership before any geography write. A planned native
+        // provider binds its full hash only after this geography and its original
+        // terrain survey exist; it is not published as an admitted provider yet.
+        var provider=CityProviderServer.geographyProvider(server.overworld());
         var root = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
         CountryConfig initial = CountryConfig.defaults();
         var owner = server.getSingleplayerProfile();

@@ -221,3 +221,28 @@ controls are prepared;23 synthetic evidence controls and the focused API compile
 passed. Exact-source native execution, all action variants and rendered behavior
 still need CI/native/visual qualification. Existing reserve/deadline/work guards
 and original beginner acceptance are unchanged. Full Sans remains unfinished.
+
+
+At86fa9b3, unit162/native31 and the original beginner three-process journey
+passed. The separate advanced lane failed its strict actual-body movement check
+after real Gaster/Bone proof and gravity payment. All four original ZIPs, logs,
+world and source preimages remain retained; no failed evidence was replaced.
+
+Pinned Minecraft bytecode confirms Mob.NoAI disables effectiveAI, which
+Entity.isControlledByLocalInstance and LivingEntity.travel require. The advanced
+physics fixture now uses a test-only native Zombie with NoAI=false and no
+voluntary goals. It is not registered, enrolled, an authored boss or earned
+trial evidence. The original beginner stationary target remains unchanged.
+The gravity source never changes either target flag; its assertions compare
+the actual flags captured before paid execution. Physically frozen/NoPhysics
+targets are rejected before admission instead of being unfreezed by the source.
+
+Grounded native velocity normally retains a downward component for collision
+resolution. Gravity now verifies loaded availability of the combined envelope
+and separate clearance of its added impulse, allowing normal native floor
+clipping while preserving external velocity. Minecraft resolves combined
+motion without a teleport or NoPhysics bypass. Bounded original-source target
+observations are retained in the advanced report to diagnose future failures.
+The actual movement/debit/charge/replay/cleanup/deadline requirements remain
+unchanged. Focused API compile passed; exact-source CI proof is still required.
+New evasion observation work remains outside this correction commit.

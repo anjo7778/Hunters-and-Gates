@@ -32,6 +32,7 @@ public final class RangedGravityController extends LeasedFamilyController implem
                 &&execution.actor().distanceToSqr(body)<=64*64&&execution.level().getWorldBorder().isWithinBounds(body.getBoundingBox())
                 &&RangedHostility.allowed(execution.actor(),body,plan.gravity().originalFocus(body))
                 &&PowerCombat.hasLoadedLineOfSight(execution.actor(),body)&&!NewControlAdmission.immune(body)
+                &&!body.noPhysics&&!(body instanceof Mob mob&&mob.isNoAi())
                 &&!body.isPassenger()&&!body.isVehicle()&&!PowerOperations.externalMotionBlocked(body);
     }
     @Override protected void serverTick(FamilyExecution e,int age){
@@ -76,14 +77,29 @@ public final class RangedGravityController extends LeasedFamilyController implem
             // Never erase an external high velocity or silently cap ordinary
             // player movement. Deny this additional force if not representable.
             if(!Double.isFinite(motion.lengthSqr())||motion.lengthSqr()>9)continue;
+            // Normal native grounded velocity retains a small downward
+            // component. The floor clips it during ordinary physics; it must
+            // not veto an otherwise clear additional horizontal force. Check
+            // availability of the full envelope, then clearance of this force.
+            // Native physics still resolves the combined motion normally.
             var swept=body.getBoundingBox().minmax(body.getBoundingBox().move(motion));
-            if(RangedLoadedSpace.inspect(body,swept)!=RangedLoadedSpace.Result.CLEAR)continue;
+            var combined=RangedLoadedSpace.inspect(body,swept);
+            if(combined!=RangedLoadedSpace.Result.CLEAR&&combined!=RangedLoadedSpace.Result.BLOCKED)continue;
+            var additional=body.getBoundingBox().minmax(body.getBoundingBox().move(delta));
+            if(RangedLoadedSpace.inspect(body,additional)!=RangedLoadedSpace.Result.CLEAR)continue;
             body.setDeltaMovement(motion);body.hurtMarked=true;control.impulses++;
             if(delta.y<0)control.slammed=true;
             control.forceOrigin=body.position();control.lastImpulse=delta;control.forceTick=execution.level().getServer().getTickCount();
             if(age%4==0)e.effect(PowerEffectEntity.TETHER,program.center().add(0,.4,0),body.getBoundingBox().getCenter(),.1f,3);
         }
         if(!active||age>=program.chargeTicks()+program.durationTicks())discard();
+    }
+    public record TargetObservation(UUID id,int impulses,int end,boolean ended,double initialY,double peakY,Vec3 position,Vec3 velocity,boolean noAi,boolean noGravity){}
+    /** Read-only bounded original-source diagnostics, including a retired
+     * retained source. No source/funding/movement rights can be reconstructed. */
+    public List<TargetObservation> observations(){
+        if(!(level() instanceof net.minecraft.server.level.ServerLevel l)||!l.getServer().isSameThread())return List.of();
+        return controls.stream().map(c->new TargetObservation(c.body.getUUID(),c.impulses,c.end,c.ended,c.initialY,c.peak,c.body.position(),c.body.getDeltaMovement(),c.body instanceof Mob m&&m.isNoAi(),c.body.isNoGravity())).toList();
     }
     private void end(Control control){if(!control.ended){control.ended=true;NewControlAdmission.ended(control.body,control.interval);}}
     @Override public Map<UUID,Double> committedDamage(){return Map.of();} // No promised landing/damage from predicted motion.

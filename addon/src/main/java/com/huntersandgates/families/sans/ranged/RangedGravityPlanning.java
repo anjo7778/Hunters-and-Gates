@@ -60,7 +60,7 @@ public final class RangedGravityPlanning {
             if(toward.lengthSqr()>4)center=center.add(toward.normalize().scale(Math.min(1.5,toward.length()*.25)));
         }
         var program=new RangedGravityProgram(choice.action(),workload,center,owner.getLookAngle().normalize(),6,duration,resource.numerical().outputRawIntelligence(),resource.numerical().nativeManaCost());
-        if(program.targets().stream().noneMatch(t->program.acceleration(t)>0&&!com.huntersandgates.platform.extensions.NewControlAdmission.immune(bodies.get(t.id()))))return deny(Denial.NO_TARGET);
+        if(program.targets().stream().noneMatch(t->program.acceleration(t)>0&&!bodies.get(t.id()).noPhysics&&!(bodies.get(t.id()) instanceof net.minecraft.world.entity.Mob mob&&mob.isNoAi())&&!com.huntersandgates.platform.extensions.NewControlAdmission.immune(bodies.get(t.id()))))return deny(Denial.NO_TARGET);
         var prepared=new Prepared(owner,observed,resource,program,bodies);return prepared.currentObservation(owner)&&resource.current(owner,choices)?new Result(Denial.NONE,Optional.of(prepared)):deny(Denial.STALE);
     }
 }

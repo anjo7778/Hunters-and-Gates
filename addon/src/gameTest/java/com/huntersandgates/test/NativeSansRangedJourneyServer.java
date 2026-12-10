@@ -96,6 +96,12 @@ public final class NativeSansRangedJourneyServer {
         }
         @Override public void close(){if(joined){p.server.getPlayerList().remove(p);joined=false;}p.discard();channel.finishAndReleaseAll();}
     }
+    /** Isolated native physics fixture: normal NoAI=false Minecraft movement,
+     * no voluntary goals, never a registered/available NPC or authored boss. */
+    private static final class PhysicsTarget extends Zombie {
+        PhysicsTarget(net.minecraft.world.level.Level level){super(EntityType.ZOMBIE,level);}
+        @Override protected void registerGoals(){}
+    }
     private static final class Scenario {
         final MinecraftServer server;final Path directory,world;final String run,source,stage,development;final boolean advanced;final UUID owner;
         final Map<String,Object> report=new LinkedHashMap<>();
@@ -106,7 +112,8 @@ public final class NativeSansRangedJourneyServer {
         final List<FamilyExecution.PaidDamage> boneFacts=new ArrayList<>();final List<NativeCastCommits.Receipt> boneReceipts=new ArrayList<>();
         int boneAt,boneNativeTick;double boneBeforeMana;float boneBeforeHealth;boolean boneSourceObserved;
         int gravityAt,gravityNativeTick,firstGravityMotion;double gravityBeforeMana;net.minecraft.world.phys.Vec3 gravityOrigin;
-        final List<NativeCastCommits.Receipt> gravityReceipts=new ArrayList<>();boolean gravitySourceObserved;
+        final List<NativeCastCommits.Receipt> gravityReceipts=new ArrayList<>();boolean gravitySourceObserved,gravityBeforeNoAi,gravityBeforeNoGravity;
+        RangedGravityController gravitySource;final List<Map<String,Object>> gravitySamples=new ArrayList<>();
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
         Scenario(MinecraftServer server)throws Exception{
@@ -259,7 +266,9 @@ public final class NativeSansRangedJourneyServer {
         }
         void beginGravity(){
             var p=player.p;gravityAt=ticks;gravityBeforeMana=HunterMana.current(p);target.setNoGravity(false);target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);gravityOrigin=target.position();
-            check(target.isNoAi(),"Original controlled target AI state before gravity");
+            gravityBeforeNoAi=target.isNoAi();gravityBeforeNoGravity=target.isNoGravity();
+            check(!gravityBeforeNoAi&&!gravityBeforeNoGravity,"The controlled advanced target must run ordinary native physics, with neither NoAI nor NoGravity");
+            report.put("gravity_target_before_no_ai",gravityBeforeNoAi);report.put("gravity_target_before_no_gravity",gravityBeforeNoGravity);report.put("gravity_native_samples",gravitySamples);
             castWatch=NativeCastCommits.observe(p,100,receipt->{
                 check(receipt.ability()==PowerCatalog.get().abilities().get("sans_soul_grip")&&receipt.paidAmount()>0,"Actual original learned gravity root must pay");
                 check(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")>0,"Actual native gravity recovery clock required");
@@ -273,19 +282,23 @@ public final class NativeSansRangedJourneyServer {
             if(gravityReceipts.isEmpty()){check(ticks-gravityAt<10,"Native gravity input must commit promptly");return;}
             if(!gravitySourceObserved){
                 var sources=server.overworld().getEntitiesOfClass(RangedGravityController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p));
-                check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one genuine paid gravity source required");gravitySourceObserved=true;
+                check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one genuine paid gravity source required");gravitySource=sources.getFirst();gravitySourceObserved=true;
                 check(target.position().distanceToSqr(gravityOrigin)<1e-6&&HunterMana.current(p)<gravityBeforeMana,"Native gravity payment must precede readable charge and movement");
                 var occupied=RangedCombatRuntime.current(p).orElseThrow().capacity().occupied();
                 check(occupied.blasters()==0&&occupied.bones()==0&&occupied.sources()==1,"Utility uses the same bounded source envelope without fabricated construct points");
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                         new MonarchControlPacket.Input(player.controls.session(),6,8,MonarchInputArbiter.Kind.TAP.ordinal(),4)));
             }
+            if((ticks-gravityAt)%4==0&&gravitySamples.size()<16){
+                var sample=new LinkedHashMap<String,Object>();sample.put("after_request",ticks-gravityAt);sample.put("native_age",gravitySource.controllerAge());
+                sample.put("removed",gravitySource.isRemoved());sample.put("targets",gravitySource.observations());sample.put("actual_displacement",target.position().distanceTo(gravityOrigin));gravitySamples.add(sample);
+            }
             if(firstGravityMotion==0&&target.position().distanceToSqr(gravityOrigin)>.0001)firstGravityMotion=server.getTickCount()-gravityNativeTick;
             if(server.getTickCount()-gravityNativeTick<6)check(firstGravityMotion==0,"Gravity cannot move its target before charge completes");
             if(ticks-gravityAt<50)return;
             check(gravityReceipts.size()==1&&gravityBeforeMana-HunterMana.current(p)==gravityReceipts.getFirst().paidAmount(),"One exact native gravity debit; replay cannot create another paid force");
             check(firstGravityMotion>=6&&target.position().distanceToSqr(gravityOrigin)>.01,"Actual original native body must physically move under its paid gravity source");
-            check(target.isNoAi()&&!target.isNoGravity(),"Paid gravity never rewrites original AI or gravity flags");
+            check(target.isNoAi()==gravityBeforeNoAi&&target.isNoGravity()==gravityBeforeNoGravity,"Paid gravity never rewrites original AI or gravity flags");
             check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0
                     &&com.huntersandgates.platform.extensions.NewControlAdmission.freedomTicks(target)>0,"Original gravity source/capacity and source-owned control interval must expire");
             report.put("gravity_paid_native_mana",gravityReceipts.getFirst().paidAmount());report.put("gravity_paid_native_debit",gravityBeforeMana-HunterMana.current(p));
@@ -306,7 +319,7 @@ public final class NativeSansRangedJourneyServer {
             var p=player.p;custody();
             for(int x=-4;x<=4;x++)for(int z=-2;z<=16;z++)server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
             p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
-            target=new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(true);target.setNoGravity(true);
+            target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(!advanced);target.setNoGravity(true);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Actual native target joins world");originalHealth=target.getHealth();
             var runtime=RangedCombatRuntime.current(p).orElseThrow();var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
             double beforeQuote=HunterMana.current(p);var occupied=runtime.capacity().occupied();

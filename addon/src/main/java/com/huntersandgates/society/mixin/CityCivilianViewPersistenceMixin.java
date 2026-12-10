@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CityCivilianViewPersistenceMixin {
     @Inject(method="saveAsPassenger",at=@At("HEAD"),cancellable=true)
     private void hg$cityOwnsPassenger(CompoundTag tag,CallbackInfoReturnable<Boolean> result){
-        if((Object)this instanceof Villager villager&&villager.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))result.setReturnValue(false);
+        if((Object)this instanceof Villager villager&&villager.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                &&!CityLifeService.persistedNativeView(villager))result.setReturnValue(false);
     }
 }

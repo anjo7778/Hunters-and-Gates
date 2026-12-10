@@ -29,7 +29,7 @@ public final class CityLifeCodec {
     }
     private static RepairCargo accessCargo(JsonObject cargo){
         fields(cargo,"supplier","carrier","item","cursor");
-        return new RepairCargo(text(cargo,"supplier",128,false),uuid(cargo,"carrier"),text(cargo,"item",128,false),integer(cargo,"cursor",0,0));
+        return new RepairCargo(text(cargo,"supplier",128,false),uuid(cargo,"carrier"),text(cargo,"item",128,false),integer(cargo,"cursor",0,MunicipalRoadAccessState.MAX_PARTS-1));
     }
 
     public static String encode(CityLifeState s) {
@@ -238,7 +238,7 @@ public final class CityLifeCodec {
             RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK,conduitSite);
             if(row.has("roadAccess")){
                 if(conduitSite==null)throw invalid();var access=object(row.get("roadAccess"));
-                optionalFields(access,Set.of("carrier","tool","settledMaterial","uncertain","pendingBackfill"),"plan","direction","parts","excavation","harvested","backfill","placed","supplyIndex","pendingPart","pendingCount");
+                optionalFields(access,Set.of("carrier","tool","settledMaterial","uncertain","pendingBackfill","coverCargo","coverUnsettled"),"plan","direction","parts","excavation","harvested","backfill","placed","supplyIndex","pendingPart","pendingCount");
                 var parts=new ArrayList<MunicipalRoadAccessState.Part>();
                 for(var value:array(access,"parts",MunicipalRoadAccessState.MAX_PARTS)){
                     var part=object(value);fields(part,"before","after","item","count");
@@ -253,6 +253,8 @@ public final class CityLifeCodec {
                     saved.tool=new MunicipalRoadTool.Lease(text(tool,"infrastructure",64,false),text(tool,"supplier",128,false),number(tool,"propertyVersion",0,Long.MAX_VALUE),uuid(tool,"id"),integer(tool,"dropChanceBits",Integer.MIN_VALUE,Integer.MAX_VALUE));
                 }
                 if(access.has("settledMaterial"))saved.settledMaterial=accessCargo(object(access.get("settledMaterial")));
+                if(access.has("coverCargo"))saved.coverCargo=accessCargo(object(access.get("coverCargo")));
+                if(access.has("coverUnsettled"))saved.coverUnsettled=accessCargo(object(access.get("coverUnsettled")));
                 saved.uncertain=access.has("uncertain")&&flag(access,"uncertain");saved.pendingBackfill=access.has("pendingBackfill")&&flag(access,"pendingBackfill");saved.validate();job.roadAccess=saved;
             }
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
@@ -528,7 +530,12 @@ public final class CityLifeCodec {
                 var access=job.roadAccess;access.validate();var site=s.property(job.facility);
                 if(job.conduitSite==null||access.parts.stream().anyMatch(p->p.before().position().equals(job.conduitSite.position()))
                         ||access.carrier!=null&&!s.civilians.containsKey(access.carrier)
-                        ||job.complete()&&(!access.backfilled()||access.tool!=null))throw invalid();
+                        ||job.complete()&&(!access.backfilled()||access.tool!=null||access.uncertain||access.coverCargo!=null||access.coverUnsettled!=null))throw invalid();
+                for(var cargo:java.util.Arrays.asList(access.coverCargo,access.coverUnsettled))if(cargo!=null){
+                    var source=s.property(cargo.supplier());
+                    if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null
+                            ||source.country!=site.country||source.city!=site.city||!s.civilians.containsKey(cargo.carrier()))throw invalid();
+                }
                 if(access.tool!=null){
                     var source=s.property(access.tool.supplier());
                     if(!access.tool.infrastructure().equals(s.infrastructureFingerprint)||source==null||!source.kind.equals("WORKSHOP")

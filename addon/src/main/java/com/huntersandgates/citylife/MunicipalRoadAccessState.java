@@ -30,7 +30,7 @@ final class MunicipalRoadAccessState {
     boolean placed,uncertain,pendingBackfill;
     UUID carrier;
     MunicipalRoadTool.Lease tool;
-    RepairCargo settledMaterial;
+    RepairCargo settledMaterial,coverCargo,coverUnsettled;
     MunicipalRoadAccessState(String plan,String direction,List<Part> parts){
         if(plan==null||!plan.matches("[a-f0-9]{64}")||direction==null||!Set.of("NORTH","SOUTH","EAST","WEST").contains(direction)
                 ||parts==null||parts.isEmpty()||parts.size()>MAX_PARTS
@@ -46,6 +46,9 @@ final class MunicipalRoadAccessState {
                 ||(pendingPart==-1)!=(pendingCount==0)
                 ||pendingPart>=0&&(carrier==null||(harvested&(1L<<pendingPart))==0||pendingCount>parts.get(pendingPart).count())
                 ||supplyIndex< -1||supplyIndex>=size||supplyIndex>=0&&(!placed||backfill==size||supplyIndex!=size-1-backfill))throw invalid();
+        if(coverCargo!=null&&coverUnsettled!=null||coverUnsettled!=null&&!uncertain)throw invalid();
+        for(var cargo:Arrays.asList(coverCargo,coverUnsettled))if(cargo!=null&&(!placed||supplyIndex<0||carrier==null
+                ||!carrier.equals(cargo.carrier())||cargo.cursor()!=supplyIndex||!cargo.item().equals(parts.get(supplyIndex).item())))throw invalid();
         for(int index=0;index<size;index++)if((harvested&(1L<<index))!=0&&!parts.get(index).material())throw invalid();
     }
     boolean backfilled(){return placed&&backfill==parts.size();}

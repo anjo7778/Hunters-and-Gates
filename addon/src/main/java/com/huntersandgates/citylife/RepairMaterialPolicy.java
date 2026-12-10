@@ -30,6 +30,11 @@ final class RepairMaterialPolicy {
             Map.entry("minecraft:azalea_leaves",2L),Map.entry("minecraft:dandelion",2L),
             Map.entry("minecraft:dirt",2L),Map.entry("minecraft:grass_block",4L),
             Map.entry("minecraft:stone",4L),Map.entry("minecraft:polished_andesite",4L),
+            Map.entry("minecraft:cobblestone",2L),Map.entry("minecraft:stone_bricks",4L),
+            Map.entry("minecraft:deepslate",4L),Map.entry("minecraft:cobbled_deepslate",2L),
+            Map.entry("minecraft:andesite",2L),Map.entry("minecraft:diorite",2L),Map.entry("minecraft:granite",2L),
+            Map.entry("minecraft:polished_blackstone_slab",4L),
+            Map.entry("roads:asphalt",4L),Map.entry("roads:asphalt_worn",4L),Map.entry("roads:asphalt_damaged",4L),
             Map.entry("minecraft:yellow_concrete",8L),Map.entry("minecraft:lodestone",32L),
             Map.entry("minecraft:target",8L),Map.entry("minecraft:redstone_lamp",16L),
             Map.entry("minecraft:reinforced_deepslate",32L));

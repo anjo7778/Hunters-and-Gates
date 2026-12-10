@@ -323,7 +323,9 @@ public final class RoadTrafficServer {
             auto.getPersistentData().putInt(STUCK, progress > previous + 0.01 ? 0 : Math.min(1200, stuck + 1));
             boolean player = dispatching||auto.getPassengers().stream().anyMatch(e -> e instanceof ServerPlayer);
             if (!player && (state.options().trafficDensity() == 0 || !nearPlayer(level, auto.position(), 96))) {
-                if(TransportService.nativeRoadService(route)){AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;}
+                boolean nativeCustody=state.passengers(registration.id()).stream().anyMatch(t->t.actor().kind()==ActorKind.CIVILIAN
+                        &&CityLifeService.retainsNativeCustody(level.getServer(),t.actor().id()));
+                if(nativeCustody||TransportService.nativeRoadService(route)){AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;}
                 for(Trip passenger:state.passengers(registration.id()))state.physicalProgress(passenger.id(), (long) (progress * route.duration() / Math.max(1, drive.path.distance())));
                 retire(level, state, auto, trip, cycle); continue;
             }
@@ -814,7 +816,7 @@ public final class RoadTrafficServer {
         state.removeIdlePublicVehicle(vehicleId);SocietyServices.changed(level.getServer());
     }
     private static void retire(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
-        if(auto.getPassengers().stream().anyMatch(p->p instanceof ServerPlayer)){AutomobilityAdapter.halt(auto);return;}
+        if(auto.getPassengers().stream().anyMatch(p->p instanceof ServerPlayer||CityLifeService.persistedNativeView(p))){AutomobilityAdapter.halt(auto);return;}
         Vehicle vehicle=state.vehicle(trip.vehicle());if(vehicle==null)return;
         List<Trip> tickets=state.passengers(vehicle.id());
         boolean owned=NpcVehicleTrips.isReserved(state,trip,vehicle);

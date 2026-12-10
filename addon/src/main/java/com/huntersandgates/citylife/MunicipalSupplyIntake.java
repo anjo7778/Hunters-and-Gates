@@ -70,6 +70,7 @@ public final class MunicipalSupplyIntake {
                 inputTarget=Math.max(inputTarget,desired);
         }
         int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
+        target=Math.max(target,MunicipalRoadCoverSupply.intakeTarget(level,state,source,item));
         target=Math.max(target,MunicipalWorkshopAssets.intakeDemand(level,state,source,item));
         target=Math.max(target,MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
         return target;

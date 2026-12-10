@@ -66,7 +66,7 @@ final class MunicipalRoadWork {
                 &&level.getEntity(person.id)==body&&level.isPositionEntityTicking(body.blockPosition())?body:null;
     }
     private static BlockPos pos(MunicipalRoadAccessState.Part part){var p=part.before().position();return new BlockPos(p.x(),p.y(),p.z());}
-    private static boolean attended(ServerLevel level,Villager body,BlockPos position){
+    static boolean attended(ServerLevel level,Villager body,BlockPos position){
         if(body==null||!MunicipalRoadAccess.proved(level,MunicipalDistributionServer.roadPlanFor(level,CityLifeService.state(level.getServer())).map(com.huntersandgates.transport.roads.RoadConstructionPlan::fingerprint).orElse(""),position)
                 ||body.distanceToSqr(Vec3.atCenterOf(position))>36||!CityRepairCrew.loadedBetween(level,body.blockPosition(),position))return false;
         var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(position),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
@@ -103,7 +103,7 @@ final class MunicipalRoadWork {
         if(a.placed){
             if(a.backfilled())return finish(level,state,job,worker)?1:0;
             var body=body(level,state,job);if(body==null)return 0;
-            closure(level,job,true);if(!flush(level,state,job,body))return 0;
+            closure(level,job,true);if(!flush(level,state,job,body)||!MunicipalRoadCoverSupply.deliver(level,state,job,body))return 0;
             backfill(level,state,job,body);return 0;
         }
         if(!MunicipalRoadRepair.cargo(job,worker)){CityRepairProcurement.request(level,state,job);return 0;}
@@ -124,6 +124,8 @@ final class MunicipalRoadWork {
         if(job.roadAccess==null)return false;
         var a=job.roadAccess;if(a.carrier==null){a.carrier=worker.id;changed(level,state);}
         if(!a.carrier.equals(worker.id)||a.uncertain)return true;
+        if(!a.placed&&a.tool==null&&job.repairCargo==null)return false; // Original raw production still needs its actual stock tool.
+        if(MunicipalRoadCoverSupply.duty(level,state,job,worker))return true;
         if(!a.backfilled()&&(a.placed||a.tool!=null))return false;
         var source=CityRepairProcurement.supplier(level,state,job.facility);if(source==null)return true;
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
@@ -135,7 +137,9 @@ final class MunicipalRoadWork {
             else if(a.tool==null){
                 var lease=MunicipalRoadTool.issue(level,stock,body,state.infrastructureFingerprint(),source.id(),property.version(),
                         ()->current(level,state,job)&&MunicipalRepairSupply.storage(level,state,source)==stock);
-                if(lease.isPresent()){a.tool=lease.get();changed(level,state);}
+                if(lease.isPresent()){
+                    a.tool=lease.get();body.getPersistentData().putUUID(CityLifeService.ROAD_WORK_BODY,job.id);changed(level,state);
+                }
             }
             return true;
         }
@@ -144,6 +148,7 @@ final class MunicipalRoadWork {
     }
     static boolean navigate(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body){
         var a=job.roadAccess;if(a==null||!current(level,state,job)||!worker.id.equals(a.carrier))return false;
+        if(MunicipalRoadCoverSupply.atSource(level,state,job,worker,body))return true;
         if(!a.placed&&a.tool==null||a.backfilled()){
             var source=CityRepairProcurement.supplier(level,state,job.facility);
             return source!=null&&worker.trip==null&&worker.destination.isEmpty()&&worker.location.equals(source.id())
@@ -231,7 +236,7 @@ final class MunicipalRoadWork {
         }finally{job.writing=false;changed(level,state);}
     }
     private static boolean finish(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
-        var a=job.roadAccess;if(!a.backfilled()||a.pendingCount!=0)return false;
+        var a=job.roadAccess;if(!a.backfilled()||a.pendingCount!=0||a.coverCargo!=null||a.coverUnsettled!=null)return false;
         // The road is physically safe before the separate tool return trip.
         closure(level,job,false);
         var source=CityRepairProcurement.supplier(level,state,job.facility);
@@ -247,6 +252,9 @@ final class MunicipalRoadWork {
                     ||!MunicipalRoadTool.returnTo(level,stock,body,lease,()->current(level,state,job)&&MunicipalRepairSupply.storage(level,state,source)==stock))return false;
             a.tool=null;
         }
+        if(body.getPersistentData().hasUUID(CityLifeService.ROAD_WORK_BODY)
+                &&job.id.equals(body.getPersistentData().getUUID(CityLifeService.ROAD_WORK_BODY)))
+            body.getPersistentData().remove(CityLifeService.ROAD_WORK_BODY);
         job.cursor=1;job.restored=a.settledMaterial==null?0:1;
         CityRepairCrew.release(level,state,job);changed(level,state);return true;
     }

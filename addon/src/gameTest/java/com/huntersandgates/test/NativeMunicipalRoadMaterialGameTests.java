@@ -72,13 +72,18 @@ public final class NativeMunicipalRoadMaterialGameTests {
             h.assertTrue(!MunicipalRoadMaterial.put(full,blocked,owner)&&blocked.getCount()==1&&full.getItem(0).is(Items.DIRT)&&full.getItem(0).getCount()==64,
                     "Unavailable native capacity preserves the actual input and every unrelated destination slot");
             h.assertTrue(MunicipalRoadMaterial.put(inventory,blocked,owner)&&blocked.isEmpty(),"The retained actual input can return through its original native inventory boundary");
-            var returnPos=pos.offset(4,0,0);level.setBlock(returnPos,Blocks.BARREL.defaultBlockState(),2);
+            var returnPos=pos;level.setBlock(returnPos,Blocks.BARREL.defaultBlockState(),2);
             var source=(BarrelBlockEntity)level.getBlockEntity(returnPos);
             h.assertTrue(!MunicipalRoadMaterial.returnTo(level,source,body,owner,()->false)
                     &&MunicipalRoadMaterial.count(inventory,owner,Items.COBBLESTONE)==2,
                     "Denied source authority cannot remove actual unused recovered material");
-            h.assertTrue(MunicipalRoadMaterial.returnTo(level,source,body,owner,()->true)
-                    &&source.getItem(0).is(Items.COBBLESTONE)&&source.getItem(0).getCount()==2
+            boolean returned=MunicipalRoadMaterial.returnTo(level,source,body,owner,()->true);
+            var sight=level.clip(new net.minecraft.world.level.ClipContext(body.getEyePosition(),net.minecraft.world.phys.Vec3.atCenterOf(returnPos),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,body));
+            h.assertTrue(returned,"Actual native return admission: body="+body.position()+", registered="+(level.getEntity(body.getUUID())==body)
+                    +", source="+returnPos+", sourceRemoved="+source.isRemoved()+", sight="+sight.getType()+"/"+sight.getBlockPos()
+                    +", source0="+source.getItem(0)+", personal0="+inventory.getItem(0)+", originalPersonal="+(inventory.getItem(0)==unrelated)
+                    +", owned="+MunicipalRoadMaterial.count(inventory,owner,Items.COBBLESTONE));
+            h.assertTrue(source.getItem(0).is(Items.COBBLESTONE)&&source.getItem(0).getCount()==2
                     &&MunicipalRoadMaterial.ownership(source.getItem(0)).isEmpty()
                     &&MunicipalRoadMaterial.count(inventory,owner,Items.COBBLESTONE)==0
                     &&inventory.getItem(0)==unrelated&&unrelated.getCount()==8,

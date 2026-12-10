@@ -267,8 +267,20 @@ public final class NativeMunicipalConduitGameTests {
                 // with the original native writers before taking any snapshot.
                 // It does not qualify natural generation or a worker journey.
                 for(long key:snapshot.chunks()){
-                    var chunk=level.getChunkSource().getChunkNow((int)(key>>32),(int)key);
-                    RoadConstruction.build(chunk,snapshot.roadPlan());MunicipalConduitConstruction.build(chunk,layout.geometry());
+                    var coordinate=new net.minecraft.world.level.ChunkPos((int)(key>>32),(int)key);
+                    var original=RoadFurnitureGameTests.chunk(level,coordinate);
+                    RoadConstruction.build(original,snapshot.roadPlan());
+                    original.setData(RoadConstructionServer.CHUNK_PROOF,snapshot.roadPlan().fingerprint());
+                    MunicipalConduitConstruction.build(original,layout.geometry());
+                    // Copy this declared initial component's original writer
+                    // output. Never invoke generation on a FULL native chunk.
+                    for(int x=coordinate.getMinBlockX();x<=coordinate.getMaxBlockX();x++)for(int z=coordinate.getMinBlockZ();z<=coordinate.getMaxBlockZ();z++){
+                        var surface=snapshot.roadPlan().surface(x,z).orElse(null);if(surface==null)continue;
+                        for(int y=surface.floorY()-4;y<=surface.floorY()+2;y++){
+                            var position=new BlockPos(x,y,z);
+                            if(infrastructure.at(x,y,z).isEmpty())level.setBlock(position,original.getBlockState(position),2);
+                        }
+                    }
                 }
                 var type=Class.forName("com.huntersandgates.citylife.MunicipalRoadAccess");
                 var capture=type.getDeclaredMethod("capture",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,MunicipalRoadWorkAuthority.Permit.class);capture.setAccessible(true);

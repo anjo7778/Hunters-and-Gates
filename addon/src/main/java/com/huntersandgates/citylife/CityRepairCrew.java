@@ -164,7 +164,7 @@ final class CityRepairCrew {
         var job=assigned(state,worker);
         if(state.reconstructionCommit)return job!=null||CityRepairProcurement.carriedJob(state,worker)!=null;
         boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
-        if(validJob&&job.roadAccess!=null&&(job.roadAccess.tool==null||job.roadAccess.backfilled()))
+        if(validJob&&job.roadAccess!=null&&(job.roadAccess.tool==null&&job.repairCargo!=null||job.roadAccess.backfilled()))
             return MunicipalRoadWork.navigate(level,state,job,worker,body);
         var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
         if(supply!=null){

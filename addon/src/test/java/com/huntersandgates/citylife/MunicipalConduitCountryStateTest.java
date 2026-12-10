@@ -139,4 +139,40 @@ final class MunicipalConduitCountryStateTest {
             assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()),"Invalid native access receipt "+variant);
         }
     }
+    @Test void missingRoadCoverKeepsItsOriginalUnpaidCarrierAndCannotReplayAnUncertainNativeDelivery(){
+        var state=state();state.conduitNetwork.bind("b".repeat(64),MunicipalConduitState.COUNTRY_ID_SLOTS);state.conduitNetwork.bindCountry(1,"d".repeat(64),20);
+        state.registerFacility("f/1/0/apartment/0","APARTMENT",1,0,"Original fixture apartments");
+        var worker=state.civilians().stream().filter(c->c.country()==1).findFirst().orElseThrow();
+        String government="f/1/0/government/0";var target=new CityLifeState.Position(40,68,50);var position=new CityLifeState.Position(40,69,50);
+        var site=new CityLifeState.ConduitRepairSite(state.infrastructureFingerprint(),"e".repeat(64),"d".repeat(64),1,65537,government,target,"WATER");
+        var job=new CityLifeState.RepairJob(UUID.randomUUID(),government,List.of(new CityLifeState.RepairBlock(target,"minecraft:iron_block",Map.of())),3,CityLifeState.RepairWork.ROAD_CONDUIT_RESTORE,site);
+        var before=new CityLifeState.RepairBlock(position,"minecraft:stone",Map.of());var after=new CityLifeState.RepairBlock(position,"minecraft:cobblestone",Map.of());
+        var access=new MunicipalRoadAccessState("e".repeat(64),"NORTH",List.of(new MunicipalRoadAccessState.Part(before,after,"minecraft:cobblestone",1)));
+        access.carrier=worker.id();access.excavation=1;access.placed=true;access.supplyIndex=0;
+        access.coverCargo=new CityLifeState.RepairCargo("f/1/0/workshop/0",worker.id(),"minecraft:cobblestone",0);
+        job.roadAccess=access;state.repairs.put(job.id(),job);
+        String saved=CityLifeCodec.encode(state);assertEquals(saved,CityLifeCodec.encode(CityLifeCodec.decode(saved)));
+        for(int fault=0;fault<9;fault++){
+            var root=JsonParser.parseString(saved).getAsJsonObject();var row=root.getAsJsonArray("repairs").get(0).getAsJsonObject();var a=row.getAsJsonObject("roadAccess");var cargo=a.getAsJsonObject("coverCargo");
+            switch(fault){
+                case 0->cargo.addProperty("supplier","f/0/0/workshop/0");
+                case 1->cargo.addProperty("carrier",UUID.randomUUID().toString());
+                case 2->cargo.addProperty("item","minecraft:diamond");
+                case 3->cargo.addProperty("cursor",1);
+                case 4->a.addProperty("placed",false);
+                case 5->a.addProperty("supplyIndex",-1);
+                case 6->a.add("coverUnsettled",cargo.deepCopy());
+                case 7->{a.addProperty("uncertain",true);a.add("coverUnsettled",cargo.deepCopy());}
+                case 8->row.addProperty("cursor",1);
+            }
+            assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()),"A foreign, replayable or premature cover receipt is rejected "+fault);
+        }
+        access.coverUnsettled=access.coverCargo;access.coverCargo=null;access.uncertain=true;
+        String held=CityLifeCodec.encode(state);var restored=CityLifeCodec.decode(held).repairs().iterator().next().roadAccess;
+        assertTrue(restored.uncertain);assertNull(restored.coverCargo);assertEquals(access.coverUnsettled,restored.coverUnsettled);
+        assertEquals(0,restored.harvested,"An uncertain bought delivery cannot invent excavation loot");
+        access.uncertain=false;access.coverUnsettled=null;access.harvested=1;access.pendingPart=0;access.pendingCount=1;access.pendingBackfill=true;
+        String refund=CityLifeCodec.encode(state);assertEquals(refund,CityLifeCodec.encode(CityLifeCodec.decode(refund)),"A failed native backfill write retains exactly its original reserved input");
+    }
+
 }

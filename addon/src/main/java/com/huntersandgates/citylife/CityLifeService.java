@@ -45,6 +45,22 @@ import net.minecraft.world.phys.Vec3;
 public final class CityLifeService {
     public record ShopOffer(String id,String label,String item,long price,int available){}
     public static final String CIVILIAN_TAG = "huntersgates:civilian";
+    public static final String ROAD_WORK_BODY = "huntersgates:road_work_body";
+    /** Native inventory/equipment remain in their original serialized body.
+     * This marker grants persistence only, never work or passenger permission. */
+    public static boolean persistedNativeView(Entity body){
+        return body instanceof Villager&&body.getPersistentData().getBoolean(CIVILIAN_TAG)
+                &&body.getPersistentData().hasUUID(ROAD_WORK_BODY);
+    }
+    public static boolean retainsNativeCustody(MinecraftServer server,UUID civilian){
+        var state=state(server);if(state==null)return false;
+        for(var job:state.repairs.values()){
+            var access=job.roadAccess;
+            if(access!=null&&!job.complete()&&civilian.equals(access.carrier)
+                    &&(access.tool!=null||access.harvested!=0||access.pendingCount>0||access.excavation>0))return true;
+        }
+        return false;
+    }
     private static final Map<MinecraftServer, Long> LAST_TICK = new WeakHashMap<>();
     private static final Map<MinecraftServer, Set<UUID>> MATERIALIZED = new WeakHashMap<>();
     private CityLifeService() {}
@@ -57,6 +73,7 @@ public final class CityLifeService {
     }
     /** Visible lookup excludes hidden/pending sections. Their known UUID still owns the body. */
     public static boolean mayPublishView(ServerLevel level,UUID identity,BlockPos position){
+        if(retainsNativeCustody(level.getServer(),identity))return false;
         var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections();
         return !sections.isLoaded(identity)&&sections.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(position).toLong())
                 &&level.isPositionEntityTicking(position);
@@ -157,6 +174,7 @@ public final class CityLifeService {
         var transport=com.huntersandgates.transport.service.TransportService.state(server);
         var ticket=transport==null?null:transport.trip(tripId);
         if(ticket==null||ticket.actor().kind()!=com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN)return true;
+        if(retainsNativeCustody(server,ticket.actor().id()))return false;
         if(transport.options().trafficDensity()==0)return true;
         var city=state(server);var person=city==null?null:city.civilian(ticket.actor().id());
         if(person==null||!tripId.equals(person.trip))return false;
@@ -577,6 +595,7 @@ public final class CityLifeService {
     }; }
     static void discardView(MinecraftServer server, Civilian person) {
         Entity view = server.overworld().getEntity(person.id);
+        if(view!=null&&persistedNativeView(view))return;
         if (view != null && view.getPersistentData().getBoolean(CIVILIAN_TAG)) {
             if (view instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) person.health = Math.clamp((int)Math.ceil(living.getHealth()),1,20);
             person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ());
@@ -593,7 +612,12 @@ public final class CityLifeService {
         if (!entity.getPersistentData().getBoolean(CIVILIAN_TAG)) return;
         CityLifeState state = state(level.getServer());
         Civilian person = state == null ? null : state.civilian(entity.getUUID());
-        if (person == null || person.health <= 0 || person.trip != null&&!validPassenger(level,entity,person) || !level.dimension().equals(Level.OVERWORLD)) { entity.discard(); return; }
+        if (person == null || person.health <= 0 || person.trip != null&&!validPassenger(level,entity,person) || !level.dimension().equals(Level.OVERWORLD)) {
+            // A quarantined/mismatched logical checkpoint cannot erase an
+            // original native body holding finite work inventory. No role or
+            // biography is admitted here; the existing native body is retained.
+            if(!persistedNativeView(entity))entity.discard();return;
+        }
         if(entity instanceof Villager villager){villager.setHealth(person.health);villager.setCustomName(Component.literal(person.name+" · "+person.job.name().toLowerCase(Locale.ROOT)));
             villager.setVillagerData(villager.getVillagerData().setProfession(profession(person.job)).setLevel(1));villager.setCanPickUpLoot(false);}
         MATERIALIZED.computeIfAbsent(level.getServer(), ignored -> new java.util.LinkedHashSet<>()).add(person.id);

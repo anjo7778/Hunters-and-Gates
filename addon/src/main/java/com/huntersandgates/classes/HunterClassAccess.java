@@ -48,7 +48,7 @@ public final class HunterClassAccess {
     }
 
     public static Optional<String> primaryFamily(LivingEntity actor) {
-        var advanced=HunterAdvancements.definition(actor).map(d->d.npcFamilyId()).filter(s->!s.isBlank());
+        var advanced=HunterAdvancements.presentationDefinition(actor).map(d->d.npcFamilyId()).filter(s->!s.isBlank());
         return advanced.isPresent()?advanced:role(actor).flatMap(HunterClassAccess::primaryFamily);
     }
 

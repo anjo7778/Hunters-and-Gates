@@ -65,6 +65,15 @@ public final class HunterClassesGameTests {
                 helper.assertTrue(original.equals(player.getData(PowerProfiles.PROGRESSION))
                                 &&"1:future_family".equals(player.getData(PowerProfiles.FAMILY)),
                         "Advanced class reconciliation preserves unknown original family and progression bytes");
+                var inconsistent=com.huntersandgates.progression.PowerPortfolio.EMPTY.acquire("super_strength")
+                        .progress("super_strength",com.huntersandgates.progression.FamilyProgress.BEGINNER.preserveLegacy(
+                                com.huntersandgates.policy.PowerMastery.TRANSCENDENT,java.util.Set.of()));
+                player.setData(PowerProfiles.PROGRESSION,com.huntersandgates.progression.PowerPortfolioNbt.write(inconsistent));
+                player.removeData(PowerProfiles.CLASS_ADVANCEMENTS);
+                helper.assertTrue(com.huntersandgates.progression.PowerProgression.earned(player,"super_strength")
+                                ==com.huntersandgates.policy.PowerMastery.MASTER,
+                        "A mismatched legacy family/progression projection cannot import unverified higher-stage history");
+                player.setData(PowerProfiles.PROGRESSION,original.copy());
                 var advanced=player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy();
                 restored.player.load(player.saveWithoutId(new CompoundTag()));clone.player.restoreFrom(player,false);
                 helper.assertTrue(advanced.equals(restored.player.getData(PowerProfiles.CLASS_ADVANCEMENTS))

@@ -17,6 +17,14 @@ import net.minecraft.world.entity.LivingEntity;
 public final class HunterAdvancements {
     private HunterAdvancements() {}
 
+    /** Synced native identity is sufficient for client presentation, never for cast admission. */
+    public static Optional<MonarchRoster.Definition> presentationDefinition(LivingEntity actor){
+        if(actor==null)return Optional.empty();
+        if(!actor.level().isClientSide())return definition(actor);
+        return net.solocraft.api.vessel.VesselRegistry.of(actor)
+                .flatMap(v->MonarchRoster.byVesselId(v.id().toString()));
+    }
+
     public static Optional<MonarchRoster.Definition> definition(LivingEntity actor) {
         if (actor == null || actor.getServer() == null || !actor.getServer().isSameThread()) return Optional.empty();
         var earned = MonarchNativeAccess.definition(actor);
@@ -83,8 +91,9 @@ public final class HunterAdvancements {
             if (player.hasData(PowerProfiles.PROGRESSION)) {
                 try {
                     var legacy = PowerPortfolioNbt.read(player.getData(PowerProfiles.PROGRESSION));
-                    for (String family : new java.util.TreeSet<>(job.supportedFamilies()))
-                        if (legacy.owns(family)) next = next.acquire(family).progress(family, legacy.families().get(family));
+                    if(player.hasData(PowerProfiles.FAMILY)&&player.getData(PowerProfiles.FAMILY).equals("1:"+legacy.primary()))
+                        for (String family : new java.util.TreeSet<>(job.supportedFamilies()))
+                            if (legacy.owns(family)) next = next.acquire(family).progress(family, legacy.families().get(family));
                 } catch (RuntimeException unknownLegacy) { /* Original remains untouched. */ }
             }
             next = certify(next, job,PowerMastery.min(PowerMastery.MASTER,PowerMastery.fromNativeLevel(NativeHunterAccess.level(player))));

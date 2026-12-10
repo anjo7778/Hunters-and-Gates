@@ -873,3 +873,41 @@ A controlled native API reproduction at the unchanged `23f68ac1` uses a real `Wo
 The current unaccepted correction keeps exact structural template bounds and final post-processor checks. It additionally preflights the original vanilla one-block face-neighbor influence against the same country/city identity and all road/rail/facility reservations. A denied influence skips the entire original placement before any write. An admitted clipboard call receives a bounded nested final-write scope; the unchanged procedural parent scope restores on return or exception. No broad write bypass, neighbor suppression, shared feature-coordinator change or native JAR replacement is used. The geographic clipboard policy advances to v5, so old opt-in geographic profiles do not silently change policy. Ordinary non-geographic generation retains its existing route.
 
 Seven required native controls cover the original strict rejection, actual template-plus-fence success, reserved neighbor denial, cross-city denial, final processed-row escape inside the influence, an attempted write beyond influence and world-height admission. The existing ten native building/roof controls remain required; CI now requires all seventeen exact names once with no failure/error/skip. These are component controls only. Full fresh construction, actual grade/building/crossing/water observations, same-world reopening, visual/transport integration and matched startup remain mandatory, and the full schema-four reader remains CLOSED.
+
+
+## Full 8f605bca government-roof failure and scoped candidate
+
+The fresh actual geographic construction run at 8f605bcad5497ec53302d9523efb734fedff3d95
+failed after five completed checks and 643,888 native milliseconds. Original
+GovernmentBuildingLot.drawRoof subtracts its native three-block `deeper` offset
+before the FinishedBuildingLot roof call. Its INSET_RIDGEBOX wall trim then writes
+white wool at (476287,83,-145057), outside the previously admitted minX476288.
+The strict final native write guard correctly rejects this. Raw world, crash,
+log, result and process failure are preserved at
+work/evidence/geo-8f605bca-warm-full-v1; this is not a construction pass.
+
+The candidate corrects only the original native read-only envelope API:
+FinishedBuildingLot exposes protected minimum roof-inset hooks, and
+GovernmentBuildingLot supplies its existing `deeper` offset. Original ordinary
+roof trim uses inset-1; OUTSET_BOX subtracts one additional cell. No original
+roof drawing, palettes, native dice, terrain, scheduling or write sinks change.
+The adapter still preflights the complete connected footprint against the same
+city and every reservation, and the final write guard remains mandatory.
+Procedural admission policy advances to v4; old worlds do not silently acquire
+new opt-in placement permission.
+
+The rebuilt source-pinned native JAR has SHA-256
+0c797349571c41b52e4d5fd83dfb74238b8a5ab346f2bfce952a64fc4a3c8934;
+its complete original-source patch has SHA-256
+18d58e88bbba34f7ed5be19403100c35be66adcad3eac851ea1d006f9c619a1b.
+Of fourteen patched upstream files, only the two roof API classes differ from
+the prior source build. The original geometry methods remain unchanged.
+
+Three new native controls reproduce the old government ridge escape using the
+actual original roof call, exercise complete-footprint reservation denial before
+any original writes, and execute all sixteen original native roof styles while
+retaining the final escape guard. All seventeen existing API controls remain;
+CI now requires each of twenty exact names once, with no failures or skips.
+Source-build safety controls pass 13/13. New native present/absent runs,
+full geographic construction, same-world reopen and matched startup remain
+pending at this checkpoint. Schema-four final acceptance remains closed.

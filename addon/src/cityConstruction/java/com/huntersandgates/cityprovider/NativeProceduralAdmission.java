@@ -10,7 +10,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** A call-local validator around original native lot dispatch. No writer, world cache or completion state. */
 public final class NativeProceduralAdmission {
-    public static final String POLICY="complete_native_procedural_native_roof_envelope_decline_v3";
+    public static final String POLICY="complete_native_procedural_native_roof_envelope_decline_v4";
     private record Scope(BoundingBox bounds,int minY,int maxY){}
     private static final ThreadLocal<Scope> CURRENT=new ThreadLocal<>();
     private NativeProceduralAdmission(){}
@@ -44,7 +44,7 @@ public final class NativeProceduralAdmission {
             throw new IllegalStateException("Native building dispatch lost its original plan/context identity");
         return enterFootprint(mask,completeBounds(lot,map,minY,maxY),minY,maxY);
     }
-    /** Pure original native plan extent, including the native OUTSET_BOX trim.
+    /** Pure original native plan extent, including original subclass roof offsets and trim.
      * Nothing here writes a block, alters the lot/dice or publishes admission. */
     public static BoundingBox completeBounds(PlatLot lot,PlatMap map,int minY,int maxY){
         java.util.Objects.requireNonNull(lot);java.util.Objects.requireNonNull(map);

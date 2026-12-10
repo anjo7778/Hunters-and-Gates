@@ -221,3 +221,10 @@ original geographic mask, country bounds, admitted grades and projection limit
 remain mandatory and unchanged. The native control also explicitly loads the
 original Clipboard class so its required placement hook must link. Failed source
 d4067ef0, XML and logs are retained; corrected native verification is pending.
+
+At corrected runtime source 91172503, all three structural controls pass with
+Society present and absent (six native executions, unique expected test IDs in
+each report), including explicit original Clipboard/required-mixin linkage. All
+four optional source sets and test-module isolation compile/verify. These remain
+directed components; no physical original building, actual elevated crossing,
+full geographic construction/reopen or matched startup pass is claimed.

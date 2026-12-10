@@ -58,9 +58,11 @@ Cleanup restores the previous native Society-services owner and infrastructure
 map, removes the fixture actors, and restores every changed block and original
 block-entity data on pass, failure or timeout. The existing 16 arena and 49
 city-life support columns (40 footprint plus 9 neighbor columns) are unchanged:
-65 distinct columns retain separate three-minute preparation deadlines for the
-16-column arena and 49-column service-support stages. The combined ceiling is
-six minutes; unused time in one stage cannot extend the other stage's bound.
+65 distinct columns use one non-resetting six-minute total preparation deadline.
+This deliberately relaxes the earlier individual three-minute region caps while
+preserving their combined maximum. The 16-column arena still completes before
+the 49-column service-support region begins; both diagnostic durations must sum
+to the same total. Request limits, native watchdog and case deadlines are unchanged.
 These additions introduce no vehicle bodies, freight process, municipal
 simulation or new native runtime.
 

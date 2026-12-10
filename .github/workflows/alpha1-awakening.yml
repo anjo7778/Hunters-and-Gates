@@ -327,9 +327,53 @@ jobs:
           java-version: '21'
       - name: Fetch exact original and Alpha 1 dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Record bounded native launch resources
+        shell: python
+        run: |
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import json, os
+          def read(path):
+              try:
+                  return Path(path).read_text(encoding='ascii').strip()
+              except OSError:
+                  return None
+          memory = {}
+          for line in (read('/proc/meminfo') or '').splitlines():
+              name, _, value = line.partition(':')
+              if name in ('MemTotal', 'MemAvailable'):
+                  memory[name] = int(value.split()[0])
+          try:
+              affinity = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else None
+          except OSError:
+              affinity = None
+          record = {
+              'schema': 1, 'source_commit': os.environ.get('GITHUB_SHA'),
+              'observed_at_utc': datetime.now(timezone.utc).isoformat(),
+              'scope': 'Pre-launch resource observation; not a cause diagnosis or native qualification',
+              'cpu_count': os.cpu_count(),
+              'affinity_cpu_count': affinity,
+              'cpu_quota': {
+                  'v2_cpu_max': read('/sys/fs/cgroup/cpu.max'),
+                  'v1_quota_us': read('/sys/fs/cgroup/cpu/cpu.cfs_quota_us'),
+                  'v1_period_us': read('/sys/fs/cgroup/cpu/cpu.cfs_period_us')},
+              'mem_total_kib': memory.get('MemTotal'),
+              'mem_available_kib': memory.get('MemAvailable'),
+              'declared_launch_settings': {
+                  'gradle': {'max_heap_mib': 768, 'active_processors': 2, 'parallel': False, 'max_workers': 1},
+                  'game': {'max_heap_mib': 4096, 'active_processors': 2}}
+          }
+          output = Path('test-results/alpha1/native-environment.json')
+          output.parent.mkdir(parents=True, exist_ok=True)
+          with output.open('x', encoding='utf-8') as stream:
+              json.dump(record, stream, indent=2)
+              stream.write('\n')
       - name: Execute the original native inventory in a normal Alpha 1 world
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon -Palpha1Runtime=true :runAlpha1Native
+        run: |
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon --no-parallel --max-workers=1 \
+            '-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2' \
+            -Palpha1Runtime=true -PfoodHeap=4G :runAlpha1Native
       - name: Require original native outcomes and complete batch termination
         run: python tools/verify_alpha1_native.py --source "$GITHUB_SHA" --output test-results/alpha1/native-components.json
       - name: Preserve every original native result, including failures

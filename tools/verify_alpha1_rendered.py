@@ -69,7 +69,7 @@ CHECKPOINTS = (
     "saved 08-crafted-equipment", "native hub 0 activation recorded", "native hub 1 activation recorded",
     "record native zero-cost travel baseline", "saved 09-native-waystones",
     "native Waystone teleport reached first Association", "view actual first arrival destination", "saved 10-waystone-arrival", "record explicit hunger input",
-    "native food consumption restored hunger", "saved 11-food-recovery", "checkpoint existing owners before native save",
+    "native meal use faces clear air", "native food consumption restored hunger", "saved 11-food-recovery", "checkpoint existing owners before native save",
     "server fully closed before reopen", "reopen exact saved native world", "attest same world and retained authorities",
     "native reopen travel reached original second hub", "verify original second native blocks and binding", "view actual reopened destination", "saved 12-reopened",
     "native server closed cleanly", "attest terminal result",

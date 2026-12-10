@@ -75,6 +75,17 @@ that floor; the fixture waits for ordinary gravity and grounded state before
 recording the observation position. It never adjusts the arrival or moves the
 player to make a screenshot pass.
 
+After the first arrival frame, the meal setup turns only the camera away from
+the actual hub at horizontal pitch. It waits for a later world frame, invokes
+the original native picking owner, and requires a MISS at the unchanged
+4.5-block survival interaction range before holding the use key for the paid
+bread. The same ray is checked again at the eating action. This prevents the
+held key from reopening the looked-at Waystone after native food consumption.
+It does not move the player, close an unexpected menu, change capture readiness,
+or increase a deadline. The receipt must retain the completed checkpoint
+`native meal use faces clear air`; entering a `saved ...` wait in the log is
+not proof that its PNG was written.
+
 While either real menu journey is pending, the fixture publishes a bounded
 diagnostic heartbeat every 20 client ticks. It retains the provider observer's
 original event results and the city generation owners' existing diagnostic

@@ -162,7 +162,7 @@ public final class RenderedAlpha1SettlementSmoke {
     private String folder="alpha1-settlements-"+run;
     private Step current;
     private long token,stepStartedAt;
-    private int ticks,frames,worldFrames,lastGuiFrame=-1,diagnosticFrames,initialHudStarted=-1,nextTravelReportTick;
+    private int ticks,frames,worldFrames,lastGuiFrame=-1,diagnosticFrames,initialHudStarted=-1,nextTravelReportTick,mealTurnFrame=-1;
     private boolean finished,inTick,creating,reloading,eating,deadlineFrameSaved;
     private String captureName;
     private boolean captureGui;
@@ -190,7 +190,14 @@ public final class RenderedAlpha1SettlementSmoke {
         NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent event)->{
             if(event.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES)worldFrames++;
         });
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null)mc.mouseHandler.releaseMouse();});
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{
+            // Native held-use retries run before ClientTick.Post. Release the consumed
+            // meal before that input pass can interact with the framed Waystone.
+            if(!finished&&watchdog.active()&&eating&&mc.player!=null&&!mc.player.getMainHandItem().is(Items.BREAD)){
+                mc.options.keyUse.setDown(false);eating=false;
+            }
+            if(mc.screen==null)mc.mouseHandler.releaseMouse();
+        });
         schedule();report("running",null);
     }
 
@@ -402,7 +409,9 @@ public final class RenderedAlpha1SettlementSmoke {
             p.getFoodData().setFoodLevel(8);p.getFoodData().setSaturation(0);
         });
         waitFor("actual hunger synchronized",()->joined()&&mc.player.getFoodData().getFoodLevel()==8);
+        waitFor("native meal use faces clear air",this::mealViewReady);
         action("eat the purchased meal through native item use",()->{
+            check(mealViewReady(),"Native meal use lost its unobstructed interaction ray");
             select(Items.BREAD);eating=true;mc.options.keyUse.setDown(true);mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND);
         });
         serverAwait("native food consumption restored hunger",p->{
@@ -815,6 +824,23 @@ public final class RenderedAlpha1SettlementSmoke {
         return mc.levelRenderer.isSectionCompiled(base)&&mc.levelRenderer.isSectionCompiled(mc.player.blockPosition().below())
                 &&mc.levelRenderer.countRenderedSections()>0;
     }
+    /** Keep held native item use from reopening the Waystone after the bread is consumed.
+     * The arrival image retains its original view; only the later meal camera turns. */
+    private boolean mealViewReady() {
+        if(!observationReady())return false;
+        if(mealTurnFrame<0){
+            Vec3 away=mc.player.position().subtract(Vec3.atCenterOf(AwakeningSettlementEvents.hubPosition(hubs.getFirst())));
+            check(away.horizontalDistanceSqr()>0,"Native meal observation cannot face away from an overlapping hub");
+            mc.player.setYRot((float)(Math.toDegrees(Math.atan2(away.z,away.x))-90));mc.player.setXRot(0);
+            mealTurnFrame=worldFrames;return false;
+        }
+        if(worldFrames<=mealTurnFrame)return false;
+        check(Double.compare(mc.player.blockInteractionRange(),4.5)==0,"Native survival interaction range changed before meal use");
+        // Refresh the actual owner of held-key targeting after a later world frame.
+        // A stale block hit or an entity interaction must never satisfy this input setup.
+        mc.gameRenderer.pick(1.0F);
+        return mc.hitResult!=null&&mc.hitResult.getType()==HitResult.Type.MISS;
+    }
     private boolean initialAnnouncementsExpired() {
         if(!observationReady())return false;
         if(initialHudStarted<0)initialHudStarted=mc.gui.getGuiTicks();
@@ -898,7 +924,6 @@ public final class RenderedAlpha1SettlementSmoke {
         if(finished||!watchdog.active()||inTick)return;inTick=true;
         try{
             ticks++;
-            if(eating&&mc.player!=null&&!mc.player.getMainHandItem().is(Items.BREAD)){mc.options.keyUse.setDown(false);eating=false;}
             if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||s.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))){
                 click(Component.translatable("gui.yes").getString());return;
             }

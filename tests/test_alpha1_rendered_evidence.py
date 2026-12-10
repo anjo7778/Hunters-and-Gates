@@ -484,6 +484,7 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             ("wrong order", lambda r: r["checks"].reverse()),
             ("not terminal", lambda r: r["checks"].append("partial later action")),
             ("missing pre-creation correction", lambda r: r["checks"].remove("apply supported setup before any save creation")),
+            ("missing native meal ray", lambda r: r["checks"].remove("native meal use faces clear air")),
         ])
 
     def test_frame_metadata_must_match_native_screen_order_and_actual_pixels(self):

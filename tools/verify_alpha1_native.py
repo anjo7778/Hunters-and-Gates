@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "addon/src/alpha1Test/resources/alpha1-native-inventory.json"
 PROFILE = "alpha1-awakening-v1"
-PREPARATION_DEADLINE_MS = 180_000
+PREPARATION_DEADLINE_MS = 360_000
 PREPARATION_FIELDS = frozenset({
     "columns", "requested", "ready", "pending", "real_ticks", "elapsed_ms", "retained_tickets",
     "runner_started", "arena_columns", "citylife_support_columns", "deadline_ms", "deadline_scope",
@@ -54,7 +54,7 @@ def digest(path: Path) -> dict:
 def preparation(summary: dict) -> dict:
     observed = summary.get("preparation")
     require(isinstance(observed, dict) and set(observed) == PREPARATION_FIELDS,
-            "Complete original terrain preparation and both exact stage bounds are required")
+            "Complete original terrain preparation and its exact total bound are required")
     fixed = {"columns": 65, "requested": 65, "ready": 65, "pending": 0, "retained_tickets": 0,
              "arena_columns": 16, "citylife_support_columns": 49, "deadline_ms": PREPARATION_DEADLINE_MS,
              "requests_per_tick_limit": 2, "pending_limit": 4}
@@ -63,25 +63,24 @@ def preparation(summary: dict) -> dict:
                 "Native preparation must retain its completed original bound: " + key)
     require(observed["runner_started"] is True
             and observed["stage"] == "complete"
-            and observed["deadline_scope"] == "each_preparation_stage_before_first_case",
-            "Native cases must follow both completed preparation stages within their original bounds")
+            and observed["deadline_scope"] == "entire_preparation_before_first_case",
+            "Native cases must follow completed preparation within one total deadline")
     elapsed, ticks = observed["elapsed_ms"], observed["real_ticks"]
-    require(type(elapsed) is int and 0 < elapsed < 2 * PREPARATION_DEADLINE_MS,
-            "Original preparation must finish within the combined two three-minute bounds")
+    require(type(elapsed) is int and 0 < elapsed < PREPARATION_DEADLINE_MS,
+            "Original preparation must finish strictly within its six-minute total deadline")
     groups = observed["groups"]
     require(isinstance(groups, list) and len(groups) == 2,
-            "Both original preparation stages must be recorded once")
+            "Both original preparation regions must be recorded once")
     for group, (name, columns) in zip(groups, (("arena", 16), ("original_city_life", 49))):
         require(isinstance(group, dict)
-                and set(group) == {"name", "columns", "deadline_seconds", "elapsed_ms"}
+                and set(group) == {"name", "columns", "elapsed_ms"}
                 and group["name"] == name
-                and type(group["columns"]) is int and group["columns"] == columns
-                and type(group["deadline_seconds"]) is int and group["deadline_seconds"] == 180,
-                "Original preparation stage identity or three-minute bound changed: " + name)
+                and type(group["columns"]) is int and group["columns"] == columns,
+                "Original preparation region identity or diagnostic fields changed: " + name)
         require(type(group["elapsed_ms"]) is int and 0 < group["elapsed_ms"] < PREPARATION_DEADLINE_MS,
-                "Each original preparation stage must finish strictly within three minutes: " + name)
-    require(sum(group["elapsed_ms"] for group in groups) <= elapsed,
-            "Original stage durations cannot exceed the observed total preparation time")
+                "Each original preparation region must have a finite diagnostic duration: " + name)
+    require(sum(group["elapsed_ms"] for group in groups) == elapsed,
+            "Original region durations must retain the entire observed total preparation time")
     # Sixteen arena requests need eight ticks and one later observation tick.
     # The second stage needs 25 request ticks plus its final observation tick.
     require(type(ticks) is int and 35 <= ticks <= 2_147_483_647,

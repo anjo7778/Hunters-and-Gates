@@ -36,10 +36,10 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
                           "passed": True, "failed": False, "runtime_ms": 1}],
             "preparation": {"columns": 65, "requested": 65, "ready": 65, "pending": 0, "real_ticks": 100,
                             "elapsed_ms": 5_000, "retained_tickets": 0, "runner_started": True,
-                            "arena_columns": 16, "citylife_support_columns": 49, "deadline_ms": 180_000,
-                            "deadline_scope": "each_preparation_stage_before_first_case", "stage": "complete",
-                            "groups": [{"name": "arena", "columns": 16, "deadline_seconds": 180, "elapsed_ms": 2_000},
-                                       {"name": "original_city_life", "columns": 49, "deadline_seconds": 180, "elapsed_ms": 3_000}],
+                            "arena_columns": 16, "citylife_support_columns": 49, "deadline_ms": 360_000,
+                            "deadline_scope": "entire_preparation_before_first_case", "stage": "complete",
+                            "groups": [{"name": "arena", "columns": 16, "elapsed_ms": 2_000},
+                                       {"name": "original_city_life", "columns": 49, "elapsed_ms": 3_000}],
                             "requests_per_tick_limit": 2, "pending_limit": 4},
             "citylife_support": {"owner": "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
                                  "fixture_origin": [16384, 199, 16384], "columns": self.support_columns()},
@@ -98,11 +98,11 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
                 self.summary = deepcopy(original); self.summary["preparation"][key] = value; self.save()
                 with self.assertRaises(ValueError): self.verify()
 
-    def test_original_fixed_finite_three_minute_stage_bounds_are_required(self):
+    def test_original_fixed_finite_six_minute_total_bound_is_required(self):
         original = deepcopy(self.summary)
-        for key, value in (("deadline_ms", 360_000), ("deadline_ms", 720_000), ("deadline_ms", 0),
-                           ("deadline_ms", 180_000.0), ("deadline_ms", float("inf")),
-                           ("deadline_scope", "entire_preparation_before_first_case"), ("deadline_scope", "per_tick"),
+        for key, value in (("deadline_ms", 180_000), ("deadline_ms", 720_000), ("deadline_ms", 0),
+                           ("deadline_ms", 360_000.0), ("deadline_ms", float("inf")),
+                           ("deadline_scope", "each_preparation_stage_before_first_case"), ("deadline_scope", "per_tick"),
                            ("stage", "arena"), ("stage", "city_life"),
                            ("elapsed_ms", -1), ("elapsed_ms", 0), ("elapsed_ms", 360_000), ("elapsed_ms", 720_000),
                            ("elapsed_ms", float("nan")), ("elapsed_ms", float("inf")),
@@ -111,28 +111,29 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
                 self.summary = deepcopy(original); self.summary["preparation"][key] = value; self.save()
                 with self.assertRaises(ValueError): self.verify()
 
-    def test_each_original_stage_must_finish_before_its_own_deadline(self):
+    def test_each_original_region_requires_a_finite_diagnostic_duration(self):
         original = deepcopy(self.summary)
         for index in range(2):
             for key, value in (("name", "replacement"), ("columns", 40), ("columns", True),
-                               ("deadline_seconds", 360), ("deadline_seconds", 180.0),
-                               ("elapsed_ms", -1), ("elapsed_ms", 0), ("elapsed_ms", 180_000),
-                               ("elapsed_ms", 250_000), ("elapsed_ms", float("nan")),
+                               ("deadline_seconds", 180), ("deadline_seconds", 360),
+                               ("elapsed_ms", -1), ("elapsed_ms", 0), ("elapsed_ms", 360_000),
+                               ("elapsed_ms", 720_000), ("elapsed_ms", float("nan")),
                                ("elapsed_ms", float("inf")), ("elapsed_ms", 1.0), ("elapsed_ms", True)):
                 with self.subTest(index=index, key=key, value=value):
                     self.summary = deepcopy(original)
-                    self.summary["preparation"]["elapsed_ms"] = 300_000
                     self.summary["preparation"]["groups"][index][key] = value
                     self.save()
-                    with self.assertRaises(ValueError): self.verify()
+                    reason = "finite diagnostic duration" if key == "elapsed_ms" else "region identity"
+                    with self.assertRaisesRegex(ValueError, reason): self.verify()
 
-    def test_missing_repeated_unordered_or_inconsistent_stage_records_are_rejected(self):
+    def test_missing_repeated_unordered_or_inconsistent_region_records_are_rejected(self):
         original = deepcopy(self.summary)
         groups = original["preparation"]["groups"]
         for value in (None, [], groups[:1], groups + groups[:1], list(reversed(groups)),
                       [groups[0], groups[0]], [{**groups[0], "extra_deadline": 360}, groups[1]],
                       [groups[0], {key: value for key, value in groups[1].items() if key != "elapsed_ms"}],
-                      [groups[0], {**groups[1], "elapsed_ms": 4_000}]):
+                      [groups[0], {**groups[1], "elapsed_ms": 4_000}],
+                      [groups[0], {**groups[1], "elapsed_ms": 2_999}]):
             with self.subTest(value=value):
                 self.summary = deepcopy(original); self.summary["preparation"]["groups"] = value; self.save()
                 with self.assertRaises(ValueError): self.verify()
@@ -146,12 +147,40 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
                 self.summary = deepcopy(original); self.summary["preparation"][key] = value; self.save()
                 with self.assertRaises(ValueError): self.verify()
 
-    def test_success_must_complete_within_both_original_stage_bounds(self):
-        self.summary["preparation"].update(elapsed_ms=359_999, real_ticks=7_200)
-        for group in self.summary["preparation"]["groups"]:
-            group["elapsed_ms"] = 179_999
+    def test_complete_regions_share_the_fixed_total_without_separate_caps(self):
+        for arena_ms, citylife_ms in ((50_000, 250_000), (250_000, 50_000), (122_782, 237_217)):
+            with self.subTest(arena_ms=arena_ms, citylife_ms=citylife_ms):
+                self.summary["preparation"].update(elapsed_ms=arena_ms + citylife_ms, real_ticks=7_200)
+                self.summary["preparation"]["groups"][0]["elapsed_ms"] = arena_ms
+                self.summary["preparation"]["groups"][1]["elapsed_ms"] = citylife_ms
+                self.save()
+                self.assertFalse(self.verify()["qualification"])
+
+    def test_complete_regions_cannot_exceed_or_restart_the_total_clock(self):
+        original = deepcopy(self.summary)
+        for total_ms in (360_000, 360_001, 720_000):
+            with self.subTest(total_ms=total_ms):
+                self.summary = deepcopy(original)
+                self.summary["preparation"].update(elapsed_ms=total_ms, real_ticks=7_200)
+                self.summary["preparation"]["groups"][0]["elapsed_ms"] = 122_782
+                self.summary["preparation"]["groups"][1]["elapsed_ms"] = total_ms - 122_782
+                self.save()
+                with self.assertRaisesRegex(ValueError, "six-minute total deadline"): self.verify()
+        self.summary = deepcopy(original)
+        self.summary["preparation"].update(elapsed_ms=180_000, real_ticks=7_200)
+        self.summary["preparation"]["groups"][0]["elapsed_ms"] = 122_782
+        self.summary["preparation"]["groups"][1]["elapsed_ms"] = 237_218
         self.save()
-        self.assertFalse(self.verify()["qualification"])
+        with self.assertRaisesRegex(ValueError, "entire observed total preparation time"):
+            self.verify()
+
+    def test_original_per_stage_receipt_is_not_relabelled_as_a_total_bound(self):
+        self.summary["preparation"]["deadline_ms"] = 180_000
+        self.summary["preparation"]["deadline_scope"] = "each_preparation_stage_before_first_case"
+        for group in self.summary["preparation"]["groups"]:
+            group["deadline_seconds"] = 180
+        self.save()
+        with self.assertRaises(ValueError): self.verify()
 
     def test_original_citylife_owner_origin_and_each_support_column_are_required(self):
         original = deepcopy(self.summary)

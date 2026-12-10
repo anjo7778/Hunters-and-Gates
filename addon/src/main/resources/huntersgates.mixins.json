@@ -77,7 +77,25 @@
     "NativeEndermanLookPerceptionMixin",
     "NativeEndermanAggroPerceptionMixin",
     "EpicChasePerceptionMixin",
-    "EpicAttackPerceptionMixin"
+    "EpicAttackPerceptionMixin",
+    "NativeLegacyIntegerManaMixin",
+    "NativeLegacyDoubleManaMixin",
+    "NativeLegacyDrainManaMixin",
+    "NativeLegacySilentManaMixin",
+    "NativeBeastAffordManaMixin",
+    "NativeFrostAffordManaMixin",
+    "NativeRangerManaMixin",
+    "NativeShadowAffordManaMixin",
+    "NativeDaggerRushManaMixin",
+    "NativeMagePaymentMixin",
+    "NativeMageQuoteMixin",
+    "NativeOrbManaQuoteMixin",
+    "NativeVesselManaQuoteMixin",
+    "NativeCremationManaQuoteMixin",
+    "NativeCollapseManaQuoteMixin",
+    "NativeTankerManaMixin",
+    "NativeDetectEyeManaMixin",
+    "NativeAssassinManaFloorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

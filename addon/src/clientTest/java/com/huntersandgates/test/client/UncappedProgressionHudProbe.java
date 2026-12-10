@@ -23,6 +23,7 @@ public final class UncappedProgressionHudProbe {
     private static final String MANAGER="com.nexs.sls.client.hud.SystemHudManager";
     private static final String STATUS="com.nexs.sls.client.hud.StatusWindow";
     private static final Map<String,String> DRAWN=new LinkedHashMap<>();
+    private static final Map<String,Map<String,Object>> FITTED=new LinkedHashMap<>();
     private static boolean active;
     private static int draws;
     private static Object rendered;
@@ -31,6 +32,7 @@ public final class UncappedProgressionHudProbe {
     private final Map<String,Object> rows=new LinkedHashMap<>();
     private final Map<EquipmentSlot,ItemStack> gear=new java.util.EnumMap<>(EquipmentSlot.class);
     private Snapshot snapshot;
+    private net.minecraft.nbt.Tag refreshExpiry,refreshFull;
     private boolean priorEnabled,restored;
     private int priorGuiScale;
     private net.minecraft.client.CameraType priorCamera;
@@ -49,6 +51,16 @@ public final class UncappedProgressionHudProbe {
         return p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
     }
     public static boolean active(){return active;}
+    public static void fitted(Object window,String text,int pixels,float scale,float maximum){
+        if(!active||!window.getClass().getName().equals(STATUS))return;
+        var labels=Map.of("STR:","strength","AGI:","agility","PER:","perception","VIT:","vitality","INT:","intelligence","SP:","points");
+        labels.forEach((label,field)->{if(text.contains(label)){
+            double width=(double)pixels*scale;
+            require(pixels>0&&Float.isFinite(scale)&&scale>0&&Float.isFinite(maximum)&&maximum>0
+                    &&width<=maximum+1e-6,"Actual native glyphs overflow their allocated cell: "+text);
+            FITTED.put(field,Map.of("text",text,"glyph_pixels",pixels,"scale",scale,"width",width,"maximum",maximum));
+        }});
+    }
     public static void text(String field,String value){if(active)DRAWN.put(field,value);}
     public static void rendered(Object window){if(active&&window!=null&&window.getClass().getName().equals(STATUS)){rendered=window;draws++;}}
 
@@ -65,9 +77,12 @@ public final class UncappedProgressionHudProbe {
         for(var slot:java.util.List.of(EquipmentSlot.MAINHAND,EquipmentSlot.OFFHAND,EquipmentSlot.HEAD,
                 EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET))gear.put(slot,p.getItemBySlot(slot).copy());
         NativeStatProjectionConfig.ENABLED.set(true);
-        p.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);p.setItemSlot(EquipmentSlot.OFFHAND,ItemStack.EMPTY);
-        // Native suppression keeps resource observations independent of real elapsed render time.
-        p.setItemSlot(EquipmentSlot.FEET,new ItemStack(SololevelingModItems.SHADOW_ARMOR_BOOTS.get()));
+        for(var slot:gear.keySet())p.setItemSlot(slot,ItemStack.EMPTY);
+        // Armor has its own real paid upkeep. Use the native regen lock instead.
+        var data=p.getPersistentData();
+        refreshExpiry=data.get("cd_mana_refresh");refreshFull=data.get("slr_cd_full_mana_refresh");
+        if(refreshExpiry!=null)refreshExpiry=refreshExpiry.copy();
+        if(refreshFull!=null)refreshFull=refreshFull.copy();
         s.Player=true;s.syncPlayerVariables(p);
         PacketDistributor.sendToPlayer(p,new SharedProgressionWorldPolicy.Sync(1));
     }
@@ -83,6 +98,7 @@ public final class UncappedProgressionHudProbe {
         var s=state(p);s.Level=value;s.prevLevel=value;s.Xp=.125;s.SkillPoints=bank;
         s.Strength=value;s.Speed=value;s.perception=value;s.Vitality=value;s.Intelligence=value;s.Durability=value;
         s.Mana=HunterMana.maximum(p);s.MP=123;
+        net.solocraft.util.CooldownManager.setFullDuration(p,"mana_refresh",1200);
         MaxXPProcedure.execute(p.level(),p);s.syncPlayerVariables(p);
         expectedPoints=ReturnSPProcedure.execute(p);
     }
@@ -93,22 +109,22 @@ public final class UncappedProgressionHudProbe {
     }
     void beginWindow(){
         require(synchronizedCheckpoint()&&mc.options.guiScale().get()==2,"Native HUD checkpoint and GUI scale 2 must synchronize");
-        routing.beginKey();DRAWN.clear();rendered=null;draws=0;
+        routing.beginKey();DRAWN.clear();FITTED.clear();rendered=null;draws=0;
     }
     boolean drawn(){
         return synchronizedCheckpoint()&&routing.ready()&&rendered!=null&&draws>=2
                 &&DRAWN.keySet().equals(java.util.Set.of("strength","agility","perception","vitality","intelligence","points"))
-                &&expectedPoints.equals(DRAWN.get("points"));
+                &&expectedPoints.equals(DRAWN.get("points"))&&FITTED.keySet().equals(DRAWN.keySet());
     }
     void observe(){
         require(drawn(),"The actual SLS renderer did not draw all current native stat values");
         require(mc.getWindow().getGuiScale()==2,"Actual render window is not GUI scale 2");
         require(DRAWN.get("points").replaceAll("§.","").replaceAll("[^0-9]","").equals("6000000003"),
                 "Actual native point text narrowed the wide bank: "+DRAWN.get("points"));
-        rows.put(Integer.toString(level),Map.of("level",level,"gui_scale",2,"native_window",STATUS,
-                "draw_calls",draws,"rendered_text",Map.copyOf(DRAWN),"points_before",bank,
-                "perception_before",level,"input","actual native UIElement activation; no mouse-raycast claim",
-                "screenshot","shared_progression_status_"+level+".png"));
+        rows.put(Integer.toString(level),Map.ofEntries(Map.entry("level",level),Map.entry("gui_scale",2),Map.entry("native_window",STATUS),
+                Map.entry("draw_calls",draws),Map.entry("rendered_text",Map.copyOf(DRAWN)),Map.entry("fitted_text",Map.copyOf(FITTED)),Map.entry("points_before",bank),
+                Map.entry("perception_before",level),Map.entry("input","actual native UIElement activation; no mouse-raycast claim"),
+                Map.entry("screenshot","shared_progression_status_"+level+".png")));
     }
     private static Object field(Object instance,String name){
         try{var field=instance.getClass().getDeclaredField(name);field.setAccessible(true);return field.get(instance);}
@@ -132,7 +148,10 @@ public final class UncappedProgressionHudProbe {
         require(s.perception==level+1&&s.SkillPoints==bank-1&&s.Level==level&&s.Xp==.125
                 &&s.Strength==level&&s.Speed==level&&s.Vitality==level&&s.Intelligence==level&&s.Durability==level
                 &&s.JOB==snapshot.job()&&s.HunterRank==snapshot.rank()&&s.MP==123,
-                "Native GUI packet must spend exactly one point without other progression or resource grants");
+                "Native GUI packet must spend exactly one point without other progression or resource grants: "
+                +"level="+s.Level+", xp="+s.Xp+", points="+s.SkillPoints+", str="+s.Strength+", agi="+s.Speed
+                +", per="+s.perception+", vit="+s.Vitality+", int="+s.Intelligence+", dur="+s.Durability
+                +", job="+s.JOB+", rank="+s.HunterRank+", mp="+s.MP);
         var row=new LinkedHashMap<>((Map<String,Object>)rows.get(Integer.toString(level)));
         row.put("perception_after",s.perception);row.put("points_after",s.SkillPoints);
         row.put("native_mp_before",123);row.put("native_mp_after",s.MP);row.put("native_max_xp",s.MaxXP);
@@ -147,6 +166,17 @@ public final class UncappedProgressionHudProbe {
         s.Strength=o.strength();s.Speed=o.agility();s.perception=o.perception();s.Vitality=o.vitality();
         s.Intelligence=o.intelligence();s.Durability=o.durability();s.Mana=o.mana();s.MP=o.mp();s.Player=o.system();
         gear.forEach(p::setItemSlot);NativeStatProjectionConfig.ENABLED.set(priorEnabled);
+        net.solocraft.util.CooldownManager.clear(p,"mana_refresh");
+        long expiry=refreshExpiry instanceof net.minecraft.nbt.LongTag tag?tag.getAsLong():0;
+        long remaining=expiry-p.serverLevel().getGameTime();
+        if(remaining>0){
+            require(remaining<=Integer.MAX_VALUE,"Original native cooldown is not representable");
+            if(refreshFull instanceof net.minecraft.nbt.ByteTag tag&&tag.getAsByte()!=0)
+                net.solocraft.util.CooldownManager.setFullDuration(p,"mana_refresh",(int)remaining);
+            else net.solocraft.util.CooldownManager.set(p,"mana_refresh",(int)remaining);
+        }
+        if(refreshExpiry!=null)p.getPersistentData().put("cd_mana_refresh",refreshExpiry.copy());
+        if(refreshFull!=null)p.getPersistentData().put("slr_cd_full_mana_refresh",refreshFull.copy());
         p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(originalHealthBase);
         p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(originalAttackBase);
         p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(originalArmorBase);

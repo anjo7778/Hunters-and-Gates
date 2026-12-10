@@ -4,6 +4,7 @@ This does not qualify earned levels, raycast input targeting or Sans redesign.
 from pathlib import Path
 import hashlib
 import json
+import math
 import os
 import re
 import stat
@@ -53,6 +54,16 @@ def verify(evidence,expected):
         texts=row.get('rendered_text',{})
         require(set(texts)==FIELDS and all(type(value) is str and value for value in texts.values()),'Missing actual native render strings')
         require(digits(texts['points'])==str(BANK),'Native point text narrowed the actual bank')
+        fitted=row.get('fitted_text',{})
+        require(set(fitted)==FIELDS,'Missing actual glyph-bound observations')
+        for field in FIELDS:
+            fit=fitted[field]
+            require(type(fit.get('glyph_pixels')) is int and fit['glyph_pixels']>0
+                    and all(type(fit.get(key)) in (int,float) and math.isfinite(fit[key]) and fit[key]>0
+                            for key in ('scale','width','maximum')),'Invalid actual glyph bounds')
+            require(abs(fit['width']-fit['glyph_pixels']*fit['scale'])<=1e-6
+                    and fit['width']<=fit['maximum']+1e-6,'Actual native text overflows its cell')
+            require(digits(fit.get('text',''))==digits(texts[field]),'Observed glyph text lost native digits')
         require(row.get('points_before')==BANK and row.get('points_after')==BANK-1
                 and row.get('perception_before')==level and row.get('perception_after')==level+1,'Original allocation owner did not spend exactly one native point')
         require(row.get('native_mp_unchanged') is True and row.get('unrelated_progression_unchanged') is True

@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "classes": [
+    {
+      "class": "ArcaneMageSpellManager",
+      "mp_reads": 1,
+      "local": "cost:I",
+      "precheck_precedes_native_debit": true,
+      "bytecode_section_sha256": "a4e0abe0d7f44c85be00cccb6e7e70c5fdced5d5a0b1b526131809aee7d5d34f"
+    },
+    {
+      "class": "BarrierMageSpellManager",
+      "mp_reads": 1,
+      "local": "cost:I",
+      "precheck_precedes_native_debit": true,
+      "bytecode_section_sha256": "3420a0931075a95fd232c02a6ec8f18b0fb44401e9cae3f1931bfc531b49bf88"
+    },
+    {
+      "class": "CurseMageSpellManager",
+      "mp_reads": 1,
+      "local": "cost:I",
+      "precheck_precedes_native_debit": true,
+      "bytecode_section_sha256": "49a655cc9274a1b77aa954c05189f2f32016996aa725364ae125501c9aab5edd"
+    },
+    {
+      "class": "FireMageSpellManager",
+      "mp_reads": 1,
+      "local": "cost:I",
+      "precheck_precedes_native_debit": true,
+      "bytecode_section_sha256": "6e652985bd837dfa376d302cd774d04ee4c70b45a0f8bb61b076ee27db7920d3"
+    },
+    {
+      "class": "StormMageSpellManager",
+      "mp_reads": 1,
+      "local": "cost:I",
+      "precheck_precedes_native_debit": true,
+      "bytecode_section_sha256": "dc25f8321f7014f98d5d1ddf34ad34609a3f095f1750932cef8ae0063aa43906"
+    }
+  ]
+}

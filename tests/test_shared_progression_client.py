@@ -30,6 +30,7 @@ class SharedProgressionClientGateTests(unittest.TestCase):
             (self.directory/(name+'.png')).write_bytes(data)
             rows[str(level)]={'level':level,'gui_scale':2,'native_window':gate.WINDOW,'draw_calls':3,
                 'rendered_text':{field:('SP: 6000000003' if field=='points' else str(level)) for field in gate.FIELDS},
+                'fitted_text':{field:{'text':('SP: 6000000003' if field=='points' else str(level)), 'glyph_pixels':100,'scale':.001,'width':.1,'maximum':.2} for field in gate.FIELDS},
                 'points_before':gate.BANK,'points_after':gate.BANK-1,'perception_before':level,'perception_after':level+1,
                 'native_mp_unchanged':True,'unrelated_progression_unchanged':True,'native_mp_before':123,'native_mp_after':123,
                 'native_max_xp':16*level+8,'input':'actual native UIElement activation; no mouse-raycast claim','screenshot':name+'.png'}
@@ -61,6 +62,16 @@ class SharedProgressionClientGateTests(unittest.TestCase):
                           ('native_max_xp',2147483647),('unrelated_progression_unchanged',False)]:
             with self.subTest(field=field):
                 value=deepcopy(self.result);value['shared_progression_hud']['checkpoints']['1000000'][field]=bad
+                with self.assertRaises(ValueError): self.verify(value)
+
+    def test_actual_overflow_or_missing_glyph_observations_cannot_pass(self):
+        for defect in ('missing','overflow','digits','nan'):
+            with self.subTest(defect=defect):
+                value=deepcopy(self.result);fits=value['shared_progression_hud']['checkpoints']['1000000']['fitted_text']
+                if defect=='missing': fits.pop('points')
+                elif defect=='overflow': fits['points'].update(scale=.01,width=1)
+                elif defect=='digits': fits['points']['text']='SP: 2147483647'
+                else: fits['points']['scale']=float('nan')
                 with self.assertRaises(ValueError): self.verify(value)
 
     def test_corrupt_png_cannot_pass_with_an_updated_checksum(self):

@@ -1,0 +1,827 @@
+{
+  "scope": "constant-pool index only; reads and writes are not distinguished",
+  "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+  "classes": [
+    {
+      "class": "net.solocraft.api.HunterMana",
+      "direct_mp_reference": false,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "currentMana",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumMana",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "isFree",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;IID)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "canAfford",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/api/HunterMana",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/api/HunterMana",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.api.skill.AbilityUpkeepHandler",
+      "direct_mp_reference": false,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/api/HunterMana",
+          "name": "isFree",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/api/HunterMana",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.api.skill.HunterAbilityRegistry",
+      "direct_mp_reference": false,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/api/HunterMana",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/api/HunterMana",
+          "name": "canAfford",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/api/HunterMana",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;IID)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/api/HunterMana",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.client.screens.MPOverlayOverlay",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.guild.GuildBuffManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.network.SololevelingModVariables$EventBusVariableHandlers",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.network.SololevelingModVariables$PlayerVariables",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.network.SololevelingModVariables$PlayerVariablesSyncMessage",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ARISEProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Ability4OnKeyPressedProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.AriseSkillProcedure",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "costBasis",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.procedures.BuyPotionMana2Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.BuyPotionMana3Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.BuyPotionManaProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ConsecutiveSlashesOnEffectActiveTickProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.CreativeResetProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.DaggerRushActProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.DashResetProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.DemonKingsLongSwordEntitySwingsItemProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.DetectEyeSpawnProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.DualWieldProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.FireChargeIncreaseProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.GoliathArmorTickProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.GoliathManifestationProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.HasteBuffCastProcedure",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "canAfford",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.procedures.IntelligenceUpdateProcedure",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumMana",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.procedures.LllRightclickedProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.MPDeathResetProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.MPRejoinResetProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana0Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana100Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana10Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana20Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana30Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana40Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana50Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana60Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana70Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana80Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.Mana90Procedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ManaGunRightclickedProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ManaRegenProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ManaTextGUIProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ManaTextProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.PhantomLeapAttackProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.PhysicalBuffCastProcedure",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "canAfford",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.procedures.PotionPlayerFinishesUsingItemProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ReturnMPProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.RewardCollectProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.RulersHandProjectileHitsLivingEntityProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ShadowARMORHelmetTickEventProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ShadowDeathReviveProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.ShieldBashProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.SpiritBowCanUseRangedItemProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.SpiritBowRangedItemUsedProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.StormBreatheTickProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.SwordBeamAttackProcedure",
+      "direct_mp_reference": false,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.procedures.SwordDanceGiveProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.SwordOfLightGiveProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.SwordOfLightOnHitProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.TauntCastProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.TelekinesisProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.UpforceSlashProcedure",
+      "direct_mp_reference": false,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "canAfford",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.procedures.UseSkillOnKeyPressedProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.procedures.WillPowerGiveProcedure",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.AntaresCombatManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.ArcaneMageSpellManager",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumManaFor",
+          "descriptor": "(D)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.AssassinSkillManager",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumMana",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.BarrierMageSpellManager",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumManaFor",
+          "descriptor": "(D)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.BeastMonarchManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.ColdBloodSkillManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.CurseEffectHooks",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumManaFor",
+          "descriptor": "(D)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.CurseMageSpellManager",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumManaFor",
+          "descriptor": "(D)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.DaggerThrowManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.FighterSkillManager",
+      "direct_mp_reference": false,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "isFree",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.FireMageSpellManager",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumManaFor",
+          "descriptor": "(D)D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "effectLoad",
+          "descriptor": "(I)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.FrostArchitectureManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.FrostMonarchManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.GoliathCombatManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.GrandMarshalAbilityManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.HealerSkillManager",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumMana",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.JuggernautSkillManager",
+      "direct_mp_reference": false,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "spend",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;I)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "isFree",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)Z"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.LiuZhigangCombatManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.ManaRules",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumManaFor",
+          "descriptor": "(D)D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "costBasis",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "flatManaBonus",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        },
+        {
+          "kind": 9,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "STAGE_LOAD",
+          "descriptor": "[D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/util/ManaRules$Band;IID)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "isFree",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)Z"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "costFor",
+          "descriptor": "(DLnet/solocraft/util/ManaRules$Band;IID)I"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "stageLoad",
+          "descriptor": "(I)D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "effectLoad",
+          "descriptor": "(I)D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "currentMana",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "lambda$flatManaBonus$0",
+          "descriptor": "(Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)Ljava/lang/Double;"
+        },
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "lambda$spend$1",
+          "descriptor": "(ILnet/minecraft/world/entity/Entity;Lnet/solocraft/network/SololevelingModVariables$PlayerVariables;)V"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.PlayerVitalSync",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.RangerCombatManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.RulersAuthorityManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.ShadowMonarchManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.SilladIcePrisonManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.StormMageSpellManager",
+      "direct_mp_reference": true,
+      "mana_api": [
+        {
+          "kind": 10,
+          "owner": "net/solocraft/util/ManaRules",
+          "name": "maximumManaFor",
+          "descriptor": "(D)D"
+        }
+      ]
+    },
+    {
+      "class": "net.solocraft.util.SungIlHwanCombatManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.TankerSkillManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    },
+    {
+      "class": "net.solocraft.util.WhiteFlameMonarchManager",
+      "direct_mp_reference": true,
+      "mana_api": []
+    }
+  ]
+}

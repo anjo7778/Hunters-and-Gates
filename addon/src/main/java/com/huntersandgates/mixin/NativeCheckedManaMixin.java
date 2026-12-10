@@ -19,7 +19,7 @@ public abstract class NativeCheckedManaMixin {
             int targets, double modifier, CallbackInfoReturnable<Integer> cir) {
         if (!NativeStatProjectionConfig.enabled()) return;
         if (!NativeStatProjectionConfig.validStat(intelligence) || band == null) {
-            cir.setReturnValue(CheckedNativeMana.DENIED);
+            cir.setReturnValue(CheckedNativeMana.rejected());
             return;
         }
         cir.setReturnValue(CheckedNativeMana.quote(ManaRules.maximumManaFor(intelligence),

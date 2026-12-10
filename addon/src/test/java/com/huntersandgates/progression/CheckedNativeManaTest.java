@@ -30,4 +30,21 @@ class CheckedNativeManaTest {
         assertTrue(CheckedNativeMana.payable(Math.pow(2,54),4));
         assertTrue(CheckedNativeMana.payable(20.1,20));
     }
+
+    @Test void rejectedNestedQuoteSurvivesNativeMinimumFloorsAndAlwaysClearsScope(){
+        assertEquals(-1,CheckedNativeMana.checkedQuote(()->Math.max(1,CheckedNativeMana.checkedCeil(Double.MAX_VALUE))));
+        assertEquals(-1,CheckedNativeMana.checkedQuote(()->Math.max(0,CheckedNativeMana.checkedQuote(()->CheckedNativeMana.checkedCeil(Double.NaN)))));
+        assertEquals(20,CheckedNativeMana.checkedQuote(()->CheckedNativeMana.checkedCeil(19.5)));
+        assertThrows(IllegalStateException.class,()->CheckedNativeMana.checkedQuote(()->{CheckedNativeMana.rejected();throw new IllegalStateException();}));
+        assertEquals(20,CheckedNativeMana.checkedQuote(()->CheckedNativeMana.checkedCeil(20)));
+    }
+    @Test void safeAttemptPreservesOrdinaryInsufficientDrainsAndRejectsFreeNumericalDebits(){
+        assertTrue(CheckedNativeMana.safeAttempt(5,20,1e-6));
+        assertTrue(CheckedNativeMana.safeAttempt(900,20.5,1e-6));
+        assertTrue(CheckedNativeMana.safeAttempt(20-1e-5,20,1e-4));
+        assertFalse(CheckedNativeMana.safeAttempt(Double.MAX_VALUE,20,1e-4));
+        assertFalse(CheckedNativeMana.safeAttempt(Double.NaN,20,1e-6));
+        assertFalse(CheckedNativeMana.safeAttempt(900,-1,1e-6));
+        assertFalse(CheckedNativeMana.safeAttempt(900,Double.NaN,1e-6));
+    }
 }

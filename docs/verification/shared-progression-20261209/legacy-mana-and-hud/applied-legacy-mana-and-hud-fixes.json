@@ -1,0 +1,211 @@
+{
+  "source_before": "b2654d7bf4c8772cfd457716a4e8484806e33dff",
+  "preflight": {
+    "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "classes": [
+      {
+        "class": "net.solocraft.util.AssassinSkillManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;D)Z"
+        ],
+        "javap_sha256": "349d1230b690cf588026afe16ee531271fef1e225dcf0308c964cdf453e29a28"
+      },
+      {
+        "class": "net.solocraft.util.BeastMonarchManager",
+        "checked_methods": [
+          "canAffordMana(Lnet/minecraft/server/level/ServerPlayer;I)Z",
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;I)Z"
+        ],
+        "javap_sha256": "d1b9f4784dac5de8edd5583975885f05821d2060e79f3dd662c9d09435bbe632"
+      },
+      {
+        "class": "net.solocraft.util.BarrierMageSpellManager",
+        "checked_methods": [
+          "cast(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;Lnet/solocraft/util/QTEResult;)Z",
+          "collapseManaCost(Lnet/minecraft/world/entity/Entity;ILnet/solocraft/util/QTEResult;Lnet/solocraft/util/BarrierMageSpellManager$CollapseContext;)I",
+          "manaCost(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;ILnet/solocraft/util/QTEResult;)I"
+        ],
+        "javap_sha256": "2d86597b742e8a888e6d4baa60c9867d0a4960f6eff945056602c2635e689793"
+      },
+      {
+        "class": "net.solocraft.util.FireMageSpellManager",
+        "checked_methods": [
+          "cast(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;Lnet/solocraft/util/QTEResult;)Z",
+          "cremationManaCost(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;ILnet/solocraft/util/QTEResult;Ljava/util/List;)I",
+          "manaCost(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;ILnet/solocraft/util/QTEResult;)I"
+        ],
+        "javap_sha256": "f92d8f147f16482a91df5ea8245b9d57336cb5580d81f041484de2a196251268"
+      },
+      {
+        "class": "net.solocraft.procedures.DaggerRushActProcedure",
+        "checked_methods": [
+          "hasMp(Lnet/minecraft/world/entity/Entity;D)Z"
+        ],
+        "javap_sha256": "22d36300d0e7b9e3dcf98dffdad3ef6d01e62d7c5c38aad0358995361a668f13"
+      },
+      {
+        "class": "net.solocraft.procedures.DetectEyeSpawnProcedure",
+        "checked_methods": [
+          "execute(Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V"
+        ],
+        "javap_sha256": "e989d8afdbfb4871756a1aa68b5afafb612ba8c9d2ec54c4a3f2a71cb5170618"
+      },
+      {
+        "class": "net.solocraft.util.FrostMonarchManager",
+        "checked_methods": [
+          "hasMana(Lnet/minecraft/server/level/ServerPlayer;I)Z"
+        ],
+        "javap_sha256": "dadb9e838d34f250ecf31a4a4d10c18313c7d935cbdad4a0f2e9c339c5ea1b2e"
+      },
+      {
+        "class": "net.solocraft.util.DaggerThrowManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;D)Z"
+        ],
+        "javap_sha256": "33899d5472d4af954a1f2541e512929897b2c85faf9bbc5cc0f46ccc97b0ba85"
+      },
+      {
+        "class": "net.solocraft.util.RulersAuthorityManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;D)Z"
+        ],
+        "javap_sha256": "06303f1dc485fea31b0e7fd1483acd70f5dc273819a0b6a59054e236119c5598"
+      },
+      {
+        "class": "net.solocraft.util.AntaresCombatManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;I)Z",
+          "drainMana(Lnet/minecraft/server/level/ServerPlayer;I)Z"
+        ],
+        "javap_sha256": "4561686b1d83a9ad7cfd22ffa37bacbd96973c300ec4133cbf4190e907166b42"
+      },
+      {
+        "class": "net.solocraft.util.WhiteFlameMonarchManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;I)Z",
+          "drainMana(Lnet/minecraft/server/level/ServerPlayer;I)Z"
+        ],
+        "javap_sha256": "e2ce65cac2230ca81c807fa8e542bbdf259a3edf2a82668912e4072e01dd58f9"
+      },
+      {
+        "class": "net.solocraft.util.LiuZhigangCombatManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;I)Z",
+          "consumeManaSilently(Lnet/minecraft/server/level/ServerPlayer;I)Z",
+          "drainMana(Lnet/minecraft/server/level/ServerPlayer;I)Z"
+        ],
+        "javap_sha256": "90a6d7afea3d64f17aad7081a8bd0ed06f0c462b895ee3001a0bd4802648ce2c"
+      },
+      {
+        "class": "net.solocraft.util.SungIlHwanCombatManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;I)Z",
+          "consumeManaSilently(Lnet/minecraft/server/level/ServerPlayer;I)Z",
+          "drainMana(Lnet/minecraft/server/level/ServerPlayer;I)Z"
+        ],
+        "javap_sha256": "5370d072437a1176ea20bae7febcfa15c26b7cc7f800466b9ab5ff1dcd54400e"
+      },
+      {
+        "class": "net.solocraft.util.GoliathCombatManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;I)Z"
+        ],
+        "javap_sha256": "8e962c8183a14f1f68612751bdeaa923221898119df5fdf7d06186a7efceb274"
+      },
+      {
+        "class": "net.solocraft.util.GrandMarshalAbilityManager",
+        "checked_methods": [
+          "consumeMana(Lnet/minecraft/server/level/ServerPlayer;I)Z"
+        ],
+        "javap_sha256": "ebff3be777c9e3b1110ed3b71ba4f31f1d18717d8a3618ed011278a49c74dde0"
+      },
+      {
+        "class": "net.solocraft.util.ArcaneMageSpellManager",
+        "checked_methods": [
+          "cast(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;Lnet/solocraft/util/QTEResult;)Z",
+          "manaCost(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;ILnet/solocraft/util/QTEResult;)I"
+        ],
+        "javap_sha256": "7244d3d9e859b81246b116f1bebcb03cdff73f6c7dc71c3a3fd129c827cfa3f6"
+      },
+      {
+        "class": "net.solocraft.util.CurseMageSpellManager",
+        "checked_methods": [
+          "cast(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;Lnet/solocraft/util/QTEResult;)Z",
+          "manaCost(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;ILnet/solocraft/util/QTEResult;)I"
+        ],
+        "javap_sha256": "b334fb5afecfec339c43ca8462bf01b79ee0d8b06a0365c43f30df39bfbd1409"
+      },
+      {
+        "class": "net.solocraft.util.StormMageSpellManager",
+        "checked_methods": [
+          "cast(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;Lnet/solocraft/util/QTEResult;)Z",
+          "manaCost(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;ILnet/solocraft/util/QTEResult;)I"
+        ],
+        "javap_sha256": "f08d5d8cc2c88c065c3b7abba9ae021e2c62a5a392b8265d610d4a2cf26ad9af"
+      },
+      {
+        "class": "net.solocraft.util.OrbOfAvariceManager",
+        "checked_methods": [
+          "adjustManaCost(Lnet/minecraft/world/entity/Entity;D)I"
+        ],
+        "javap_sha256": "1dc98196ef03fb3eaa2515880a2f67a607db8a30b4591312b17aee9a10511106"
+      },
+      {
+        "class": "net.solocraft.util.RangerCombatManager",
+        "checked_methods": [
+          "canAffordMana(Lnet/minecraft/server/level/ServerPlayer;D)Z",
+          "spendMana(Lnet/minecraft/server/level/ServerPlayer;DI)Z"
+        ],
+        "javap_sha256": "7614809d7e5c02224d8962621c57b64a6ee11fb37f3a82d4a3a8e13ccf055b74"
+      },
+      {
+        "class": "net.solocraft.util.ShadowMonarchManager",
+        "checked_methods": [
+          "hasSummonMana(Lnet/minecraft/world/entity/player/Player;I)Z"
+        ],
+        "javap_sha256": "ed5b39ab5479357d35c59ad40c2a39746864df1214dccae71e4ab54f9d65b876"
+      },
+      {
+        "class": "net.solocraft.util.TankerSkillManager",
+        "checked_methods": [
+          "beaconCost(DID)I",
+          "canAfford(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
+          "commitCast(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;Ljava/lang/Runnable;Ljava/lang/Runnable;)Z"
+        ],
+        "javap_sha256": "ff4bc1816a64507af80352fedbd9ed01e5d53062b008a0dc43736003357f6d1d"
+      },
+      {
+        "class": "net.solocraft.util.VesselManaScaling",
+        "checked_methods": [
+          "strengthScaledCost(Lnet/minecraft/world/entity/Entity;ID)I"
+        ],
+        "javap_sha256": "98fb28c254cd709afaea15fdafc31bbe7d9e178c4656dc8d9cc3ad77e820e2df"
+      }
+    ]
+  },
+  "before_sha256": {
+    "addon/src/main/java/com/huntersandgates/progression/CheckedNativeMana.java": "e6fab995530dc36f1cf7b6c9b17928a859a515f771f96a448e1ed1f6e43d70f3",
+    "addon/src/main/java/com/huntersandgates/progression/NativePaymentGuard.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLegacyIntegerManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLegacyDoubleManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLegacyDrainManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLegacySilentManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeBeastAffordManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeFrostAffordManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeRangerManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeShadowAffordManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeDaggerRushManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeMagePaymentMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeMageQuoteMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeOrbManaQuoteMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeVesselManaQuoteMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeCremationManaQuoteMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeCollapseManaQuoteMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeTankerManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeDetectEyeManaMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeAssassinManaFloorMixin.java": null,
+    "addon/src/main/java/com/huntersandgates/mixin/NativeCheckedManaMixin.java": "e760e906ffcd91f68eaa01770340a62e29e40a699885baad825753563e0a5e5d",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeCheckedManaGameTests.java": "35564ba656c3c268bb7d811fa460c52c9ae58e0b3b7f0b50f4ea6fb6cf23ba38"
+  },
+  "retained_failed_client": "C:\\Users\\jonat\\.codex\\worktrees\\shared-progression-20261209\\Hunters-and-Gates\\addon\\build\\client-test-world-retained-b2654d7bf"
+}

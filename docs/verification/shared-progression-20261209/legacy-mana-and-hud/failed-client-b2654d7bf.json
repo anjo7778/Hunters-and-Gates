@@ -1,0 +1,11 @@
+{
+  "source_commit": "b2654d7bf4c8772cfd457716a4e8484806e33dff",
+  "status": "failed",
+  "current_step": "verify original owner spent exactly one point at 10",
+  "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native GUI packet must spend exactly one point without other progression or resource grants",
+  "result_sha256": "d83a99328019cab73ebdffc3070763f0d29a3d596254325a76b9b2adbbebff3a",
+  "scope": "retained failed full client; never passing evidence",
+  "cause": "test-only Shadow boots suppress regen but charge native armor upkeep of 3 MP per tick",
+  "fixture_fix": "all controlled gear removed; temporary original native mana_refresh cooldown restored afterward",
+  "render_fix": "native cleaned glyph width fits its existing StatusWindow cell below the old minimum scale"
+}

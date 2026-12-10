@@ -76,4 +76,116 @@ public final class NativeCheckedManaGameTests {
         } finally {NativeStatProjectionConfig.ENABLED.set(prior);}
         h.succeed();
     }
+
+    private static boolean privateDebit(String owner,String method,Class<?> amountType,
+            net.minecraft.server.level.ServerPlayer actor,Number amount){
+        try {
+            var operation=Class.forName("net.solocraft.util."+owner).getDeclaredMethod(method,
+                    net.minecraft.server.level.ServerPlayer.class,amountType);
+            operation.setAccessible(true);
+            Object argument=amountType==int.class?(Object)Integer.valueOf(amount.intValue()):(Object)Double.valueOf(amount.doubleValue());
+            return (Boolean)operation.invoke(null,actor,argument);
+        } catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native payment helper changed",failure);}
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void checkedLegacyNativeHelpersDebitOnceAndRejectMalformedOrUnrepresentableBanks(GameTestHelper h){
+        boolean prior=NativeStatProjectionConfig.ENABLED.get();
+        try(var f=TestHunters.awakened(h)){
+            NativeStatProjectionConfig.ENABLED.set(true);f.state().Intelligence=10;
+            for(String owner:new String[]{"AntaresCombatManager","GoliathCombatManager","GrandMarshalAbilityManager",
+                    "BeastMonarchManager","LiuZhigangCombatManager","SungIlHwanCombatManager","WhiteFlameMonarchManager"}){
+                f.state().MP=900;
+                h.assertTrue(privateDebit(owner,"consumeMana",int.class,f.player,20)&&f.state().MP==880,
+                        "Actual legacy integer helper debits once: "+owner);
+                for(double balance:new double[]{Double.NaN,Double.POSITIVE_INFINITY,Double.MAX_VALUE}){
+                    f.state().MP=balance;
+                    h.assertTrue(!privateDebit(owner,"consumeMana",int.class,f.player,20)
+                            &&Double.doubleToLongBits(f.state().MP)==Double.doubleToLongBits(balance),"Unsafe bank cannot fund "+owner);
+                }
+                f.state().MP=900;
+                h.assertTrue(!privateDebit(owner,"consumeMana",int.class,f.player,-1)&&f.state().MP==900,"Denied integer quote cannot mint MP: "+owner);
+            }
+            for(String owner:new String[]{"AssassinSkillManager","DaggerThrowManager","RulersAuthorityManager"}){
+                f.state().MP=900;
+                h.assertTrue(privateDebit(owner,"consumeMana",double.class,f.player,20.5)&&f.state().MP==879.5,"Actual double helper debit: "+owner);
+                for(double balance:new double[]{Double.NaN,Double.POSITIVE_INFINITY,Double.MAX_VALUE}){
+                    f.state().MP=balance;
+                    h.assertTrue(!privateDebit(owner,"consumeMana",double.class,f.player,20.5)
+                            &&Double.doubleToLongBits(f.state().MP)==Double.doubleToLongBits(balance),"Unsafe double bank: "+owner);
+                }
+                f.state().MP=900;
+                h.assertTrue(!privateDebit(owner,"consumeMana",double.class,f.player,Double.NaN)&&f.state().MP==900,"Nonfinite double quote rejected: "+owner);
+            }
+            f.state().MP=900;
+        }finally{NativeStatProjectionConfig.ENABLED.set(prior);}
+        h.succeed();
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void checkedLegacyNativePrechecksAndPartialDrainSemanticsRemainNative(GameTestHelper h){
+        boolean prior=NativeStatProjectionConfig.ENABLED.get();
+        try(var f=TestHunters.awakened(h)){
+            NativeStatProjectionConfig.ENABLED.set(true);f.state().Intelligence=10;
+            for(String owner:new String[]{"AntaresCombatManager","WhiteFlameMonarchManager"}){
+                f.state().MP=5;
+                h.assertTrue(!privateDebit(owner,"drainMana",int.class,f.player,20)&&f.state().MP==5,"Native insufficient drain stays unchanged: "+owner);
+            }
+            for(String owner:new String[]{"LiuZhigangCombatManager","SungIlHwanCombatManager"}){
+                f.state().MP=5;
+                h.assertTrue(privateDebit(owner,"drainMana",int.class,f.player,20)&&f.state().MP==0,"Native partial drain stays unchanged: "+owner);
+            }
+            f.state().MP=Double.MAX_VALUE;
+            h.assertTrue(!privateDebit("BeastMonarchManager","canAffordMana",int.class,f.player,20)
+                    &&!privateDebit("FrostMonarchManager","hasMana",int.class,f.player,20),"Native prechecks reject unrepresentable debit");
+            f.state().MP=900;
+        }finally{NativeStatProjectionConfig.ENABLED.set(prior);}
+        h.succeed();
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void checkedNativeMageQuotesCannotHideOverflowBehindMinimumFloors(GameTestHelper h){
+        boolean prior=NativeStatProjectionConfig.ENABLED.get();
+        try(var f=TestHunters.awakened(h)){
+            NativeStatProjectionConfig.ENABLED.set(true);f.state().Intelligence=100_000_000_000_000d;f.state().MP=1_000_000_000_000d;
+            var qte=net.solocraft.util.QTEResult.MISS;
+            h.assertTrue(net.solocraft.util.OrbOfAvariceManager.adjustManaCost(f.player,Double.MAX_VALUE)==-1,"Actual Orb conversion rejects saturation");
+            h.assertTrue(net.solocraft.util.ArcaneMageSpellManager.manaCost(f.player,net.solocraft.util.ArcaneMageSpellManager.CONVERGENCE,5,qte)==-1,"Arcane floor cannot erase denial");
+            h.assertTrue(net.solocraft.util.BarrierMageSpellManager.manaCost(f.player,net.solocraft.util.BarrierMageSpellManager.ABSOLUTE_BASTION,5,qte)==-1,"Barrier floor cannot erase denial");
+            h.assertTrue(net.solocraft.util.CurseMageSpellManager.manaCost(f.player,net.solocraft.util.CurseMageSpellManager.CULLING,5,qte)==-1,"Curse floor cannot erase denial");
+            h.assertTrue(net.solocraft.util.FireMageSpellManager.manaCost(f.player,net.solocraft.util.FireMageSpellManager.HEAVENFALL,5,qte)==-1,"Fire price rejects saturation");
+            h.assertTrue(net.solocraft.util.StormMageSpellManager.manaCost(f.player,net.solocraft.util.StormMageSpellManager.SKYBREAKER,5,qte)==-1,"Storm floor cannot erase denial");
+            net.solocraft.util.CooldownManager.clear(f.player,net.solocraft.util.ArcaneMageSpellManager.CONVERGENCE);
+            h.assertTrue(!net.solocraft.util.ArcaneMageSpellManager.cast(f.player,net.solocraft.util.ArcaneMageSpellManager.CONVERGENCE,qte)
+                    &&f.state().MP==1_000_000_000_000d&&!net.solocraft.util.CooldownManager.isOnCooldown(f.player,net.solocraft.util.ArcaneMageSpellManager.CONVERGENCE),
+                    "Real native spell denies before cooldown, mana debit or effect");
+            f.state().Intelligence=10;
+            h.assertTrue(net.solocraft.util.OrbOfAvariceManager.adjustManaCost(f.player,20)==20,"Rejected quote scope cannot poison later ordinary prices");
+            net.solocraft.util.ArcaneMageSpellManager.resetPlayerState(f.player);
+        }finally{NativeStatProjectionConfig.ENABLED.set(prior);}
+        h.succeed();
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void checkedNativeTankerCommitRechecksBeforeStateAndExcludesFlatReservoirs(GameTestHelper h){
+        boolean prior=NativeStatProjectionConfig.ENABLED.get();
+        try(var f=TestHunters.awakened(h)){
+            NativeStatProjectionConfig.ENABLED.set(true);f.state().Intelligence=10;f.state().Mana=2000;
+            String skill=net.solocraft.util.TankerSkillManager.TAUNT;
+            int ordinary=net.solocraft.util.TankerSkillManager.manaCost(f.player,skill);
+            f.state().Mana=102000;
+            h.assertTrue(net.solocraft.util.TankerSkillManager.manaCost(f.player,skill)==ordinary,"Stored flat reservoir cannot inflate native Tanker cost");
+            h.assertTrue(net.solocraft.util.TankerSkillManager.beaconCost(Double.MAX_VALUE,20,.1)==-1,"Native Tanker pure conversion rejects overflow");
+            var changed=new java.util.concurrent.atomic.AtomicInteger();
+            f.state().MP=Double.MAX_VALUE;
+            try{
+                var commit=net.solocraft.util.TankerSkillManager.class.getDeclaredMethod("commitCast",net.minecraft.server.level.ServerPlayer.class,String.class,Runnable.class,Runnable.class);
+                commit.setAccessible(true);
+                boolean accepted=(Boolean)commit.invoke(null,f.player,skill,(Runnable)changed::incrementAndGet,(Runnable)changed::incrementAndGet);
+                h.assertTrue(!accepted&&changed.get()==0&&f.state().MP==Double.MAX_VALUE,"Actual native state and feedback callbacks cannot precede a rejected debit");
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+            f.state().MP=900;
+        }finally{NativeStatProjectionConfig.ENABLED.set(prior);}
+        h.succeed();
+    }
 }

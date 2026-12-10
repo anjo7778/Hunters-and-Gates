@@ -16,20 +16,20 @@ import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
-/** Authored plasma progression exercised through paid native techniques and real
- * useful outcomes. Test setup refills resources and restores fixture positions;
+/** Retired plasma research remains archival during real paid native Fighter combat.
+ * Original useful-outcome counts and encounter windows remain; no retired stage is earned. Test setup refills resources and restores fixture positions;
  * it does not prove natural balance or physical keyboard/combat animations. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class PlasmaMasteryGameTests {
     @GameTest(template="empty",timeoutTicks=18000,batch="elemental_plasma_journey")
-    public static void allSixStagesAreEarnedThroughAuthoredNativeOutcomes(GameTestHelper helper) {
+    public static void nativeFighterCombatPreservesArchivedPlasmaAcrossOriginalEncounterWindows(GameTestHelper helper) {
         new Journey(helper).start();
     }
     private static final class Journey {
         final GameTestHelper h;
         final FamilyTestFixture fixture;
-        final double level;
-        final String rank;
+        double level;
+        String rank;
         final List<FamilyTestFixture> patients=new ArrayList<>();
         LivingEntity target;
         Vec3 origin;
@@ -43,13 +43,24 @@ public final class PlasmaMasteryGameTests {
             origin=new Vec3(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
             actor.setPos(origin);actor.setYRot(0);actor.setXRot(0);actor.setNoGravity(true);
             h.getLevel().addNewPlayer(actor);fixture.state().Intelligence=100;
-            PowerProfiles.assignForTest(actor,PowerFamily.fromId("plasma").orElseThrow());
+            h.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(actor,
+                    net.solocraft.api.hunter.HunterClassRegistry.FIGHTER),"Actual native Fighter owns these class actions");
+            fixture.state().Level=1;fixture.state().prevLevel=1;
+            actor.setData(PowerProfiles.FAMILY,"1:plasma");actor.setData(PowerProfiles.PROGRESSION,archive());
+            PowerProfiles.ensureAwakening(actor);
+            level=fixture.state().Level;rank=NativeHunterAccess.rank(actor);
+            actor.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6);
             actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);actor.setHealth(500);
 
             h.assertTrue(progress().earned()==PowerMastery.BEGINNER,"Plasma starts at Beginner without seeded mastery");
             h.runAfterDelay(65,() -> nextOutcome());
         }); }
-        FamilyProgress progress() {return PowerProgression.get(fixture.player).orElseThrow().families().get("plasma");}
+        net.minecraft.nbt.CompoundTag archive() {return PowerPortfolioNbt.write(PowerPortfolio.EMPTY.acquire("plasma"));}
+        FamilyProgress progress() {return PowerPortfolioNbt.read(fixture.player.getData(PowerProfiles.PROGRESSION)).families().get("plasma");}
+        void assertArchive() {h.assertTrue(fixture.player.getData(PowerProfiles.FAMILY).equals("1:plasma")
+                    &&archive().equals(fixture.player.getData(PowerProfiles.PROGRESSION))&&PowerProgression.get(fixture.player).isEmpty()
+                    &&com.huntersandgates.classes.HunterClassAccess.role(fixture.player).orElseThrow()==com.huntersandgates.classes.HunterRole.FIGHTER,
+                "Actual class combat preserves the complete historical Plasma record without independent research ownership");}
         MasteryChallenge challenge() {return PowerMasteryCatalog.challenges("plasma").stream()
                 .filter(c->c.unlocks()==PowerMastery.values()[stage]).findFirst().orElseThrow();}
         void nextOutcome() { guard(() -> {
@@ -72,26 +83,40 @@ public final class PlasmaMasteryGameTests {
                     "The canonical native owner pays exactly once for "+id);
         }
         void perform(boolean first,Runnable done) { guard(() -> {
-            float before=target.getHealth();
-            cast(first?"plasma_1":"plasma_2");
+            String retired=first?"plasma_1":"plasma_2";
+            PowerCombat.clear(fixture.player);AbilityCooldowns.clear(fixture.player,"huntersgates",retired);
+            fixture.state().MP=HunterMana.maximum(fixture.player);
+            var unavailable=PowerAbilities.byId(retired);NativeHunterAccess.learn(fixture.player,unavailable.name());
+            var nativeBefore=fixture.state().serializeNBT(fixture.player.registryAccess()).copy();float health=target.getHealth();
+            HunterAbilityRegistry.cast(fixture.player,unavailable.name());
+            h.assertTrue(fixture.state().serializeNBT(fixture.player.registryAccess()).equals(nativeBefore)
+                            &&target.getHealth()==health&&!AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",retired)
+                            &&com.huntersandgates.platform.PowerRuntime.activeCount(fixture.player)==0&&PowerCombat.activeConstructs(fixture.player)==0,
+                    "A copied retired Plasma entry cannot charge, damage or create an effect");
+            NativeHunterAccess.forget(fixture.player,unavailable.name());
+            float before=target.getHealth();cast(first?"super_strength_1":"super_strength_2");
+            if(!first) {
+                double reinforced=fixture.player.getAttributeValue(Attributes.ATTACK_DAMAGE);
+                h.assertTrue(reinforced>6,"The paid native Fighter reinforcement actually increases melee strength");
+                fixture.player.attack(target);
+            }
             h.runAfterDelay(first?32:1,() -> guard(() -> {
-                h.assertTrue(target.getHealth()<before,"Each selected native technique must inflict its own actual hostile damage");done.run();
+                h.assertTrue(target.getHealth()<before,"Each selected native Fighter action produces its own actual hostile damage");done.run();
             }));
         }); }
         void finishOutcome() { guard(() -> {
             target.discard();PowerCombat.clear(fixture.player);
-            var c=challenge();index++;var record=progress().evidence().get(c.id());
-            h.assertTrue(progress().completed().contains(c.id())||record!=null&&record.outcomes()>=index,
-                    "The exact authored milestone receives its real native outcome: "+c.id()+" #"+index);
+            var c=challenge();index++;assertArchive();
+            h.assertTrue(progress().equals(FamilyProgress.BEGINNER),"Real class damage cannot revive a retired family milestone");
             if(index<c.outcomes()) {
                 h.runAfterDelay(index%2==0?650:Math.max(125,c.minimumInterval()+30),this::nextOutcome);return;
             }
-            h.assertTrue(progress().earned()==PowerMastery.values()[stage],"Only the next Plasma stage is earned");
-            var restored=PowerPortfolioNbt.read(PowerPortfolioNbt.write(PowerProgression.get(fixture.player).orElseThrow()));
-            h.assertTrue(restored.families().get("plasma").equals(progress()),"The native save codec retains each earned Plasma milestone");
-            com.mojang.logging.LogUtils.getLogger().info("Plasma native journey earned {} through {} useful outcomes",PowerMastery.values()[stage],index);
+            assertArchive();
+            var restored=PowerPortfolioNbt.read(fixture.player.getData(PowerProfiles.PROGRESSION).copy());
+            h.assertTrue(restored.families().get("plasma").equals(progress()),"Native save codec retains the exact archived record");
+            com.mojang.logging.LogUtils.getLogger().info("Preserved Plasma archive through original {} window after {} real paid class outcomes",PowerMastery.values()[stage],index);
             if(++stage<PowerMastery.values().length) {index=0;h.runAfterDelay(650,this::nextOutcome);return;}
-            h.assertTrue(progress().completed().size()==5,"All five stable Plasma challenges are earned");
+            h.assertTrue(progress().completed().isEmpty(),"All five original Plasma windows finish without an archived milestone grant");
             h.assertTrue(fixture.state().Level==level&&NativeHunterAccess.rank(fixture.player).equals(rank)
                     &&!NativeHunterAccess.isSystemPlayer(fixture.player),"Plasma mastery grants no native rank, level or System");
             close();h.succeed();

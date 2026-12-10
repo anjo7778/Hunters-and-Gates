@@ -1,20 +1,20 @@
-name: Functional original house engineer removal observation
+name: Functional original house scene streets and occupancy
 'on':
   push:
     branches:
-    - diagnostic/functional-house-removal-20261210
+    - ci/functional-house-scene-roads-20261210
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: functional-house-removal-${{ github.ref }}
+  group: functional-house-scene-roads-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   original-native-work-and-house:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      PROOF_ROOT: work/evidence/functional-house-removal
+      PROOF_ROOT: work/evidence/functional-house-scene-roads
       PYTHONDONTWRITEBYTECODE: '1'
     defaults:
       run:
@@ -146,7 +146,7 @@ jobs:
     - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
       if: always()
       with:
-        name: functional-original-house-removal-${{ github.sha }}
-        path: work/evidence/functional-house-removal/
+        name: functional-original-house-scene-roads-${{ github.sha }}
+        path: work/evidence/functional-house-scene-roads/
         if-no-files-found: error
         retention-days: 14

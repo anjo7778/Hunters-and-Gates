@@ -177,6 +177,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         InfrastructureSavedData infrastructure;
         RoadConstructionPlan road;
         RoadVehicleRoute.Path path, householdPath;
+        final Map<String,RoadVehicleRoute.Path> declaredStreetPaths = new LinkedHashMap<>();
         InfrastructurePlan.Facility source, civic, target, supermarket, restaurant, shop, apartment;
         List<DevelopmentBlueprint.Step> steps;
         CityLifeState.Civilian worker;
@@ -390,6 +391,18 @@ public final class NativeSocietyHousingJourneyGameTests {
         @SuppressWarnings("unchecked") private void buildOriginalGeometry() throws ReflectiveOperationException {
             chunks.addAll(RoadConstructionServer.requiredChunks(path.points()));
             chunks.addAll(RoadConstructionServer.requiredChunks(householdPath.points()));
+            // Independent post-construction schedules can visit every original
+            // declared facility. Complete their existing streets before publishing
+            // bodies; a planned path alone is not safe physical pavement.
+            helper.assertTrue(plan.facilities().size()==7,"The authored street keeps its exact seven original facilities");
+            var streetRouter=new RoadVehicleRoute(road);
+            for(var from:plan.facilities())for(var to:plan.facilities())if(!from.id().equals(to.id())){
+                var original=streetRouter.route(point(from),point(to)).orElseThrow(
+                        ()->new IllegalStateException("Original declared street is disconnected: "+from.id()+">"+to.id()));
+                declaredStreetPaths.put(from.id()+">"+to.id(),original);
+                chunks.addAll(RoadConstructionServer.requiredChunks(original.points()));
+            }
+            helper.assertTrue(declaredStreetPaths.size()==42,"Exactly the original seven-facility directed paths define scene pavement");
             for (var facility : plan.facilities()) {
                 var box = facility.footprint();
                 for (int x = Math.floorDiv(box.minX(), 16); x <= Math.floorDiv(box.maxX(), 16); x++)
@@ -434,6 +447,8 @@ public final class NativeSocietyHousingJourneyGameTests {
             roadsInstalled = true;
             TransportService.stopped(level.getServer());
             helper.assertTrue(RoadConstructionServer.isReady(level, path.points()) && RoadConstructionServer.isReady(level, householdPath.points()), "Original physical road writes and exact chunk proofs satisfy both real approach and household route readiness");
+            helper.assertTrue(declaredStreetPaths.values().stream().allMatch(original->RoadConstructionServer.isReady(level,original.points())),
+                    "Every original declared post-construction street has actual original block writes and completion proofs");
         }
 
         private TestHunters addViewer(BlockPos position) throws Exception {
@@ -1396,6 +1411,10 @@ public final class NativeSocietyHousingJourneyGameTests {
                 evidence.put("infrastructure", plan == null ? "" : plan.fingerprint()); evidence.put("roads", road == null ? "" : road.fingerprint());
                 evidence.put("route", path == null ? "" : path.fingerprint()); evidence.put("route_distance", path == null ? 0 : path.distance());
                 evidence.put("route_points", path == null ? List.of() : path.points().stream().map(p -> List.of(p.x(), p.z())).toList());
+                evidence.put("declared_street_paths",declaredStreetPaths.entrySet().stream().map(entry->Map.of(
+                        "endpoints",entry.getKey(),"distance",entry.getValue().distance(),"fingerprint",entry.getValue().fingerprint(),
+                        "required_chunks",RoadConstructionServer.requiredChunks(entry.getValue().points()).size())).toList());
+                evidence.put("declared_street_path_count",declaredStreetPaths.size());
                 evidence.put("facility_entrances", plan == null ? List.of() : plan.facilities().stream().map(f -> Map.of("id", f.id(),
                         "position", List.of(f.entrance().getX(), f.entrance().getY(), f.entrance().getZ()), "template", f.templateId())).toList());
                 evidence.put("apartment_observer_initial_admission", apartmentObserverAdmission);

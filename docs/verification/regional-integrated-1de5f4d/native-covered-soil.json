@@ -1,0 +1,14 @@
+{
+  "paving_unchanged": true,
+  "substrate_after": "minecraft:dirt",
+  "legacy_before": "785f59621c81095367d79ec2000e1e7b1b09d63e73a50e03e0afd8bffe0482b1",
+  "version_two_physical": "4f7d84988f64d4ea50687fab0faee579088447ab8998fd327d64d2cadd8e4c96",
+  "substrate_before": "minecraft:grass_block",
+  "legacy_after": "4f7d84988f64d4ea50687fab0faee579088447ab8998fd327d64d2cadd8e4c96",
+  "negative_controls": 5,
+  "status": "passed",
+  "schema": 1,
+  "source": "1de5f4d486c270623fdb2b2b45b9b82193d82b6f",
+  "process_id": 44076,
+  "scope": "Constructed original-block/native-navigation component; no native lot, population, employment, delivery or recovery qualification"
+}

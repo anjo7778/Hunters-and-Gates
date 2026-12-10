@@ -1,3 +1,5 @@
+> Historical earlier checkpoint. See the [later integrated source and actual population process pair](../regional-integrated-1de5f4d/README.md) for current progress. Original reports below remain unchanged.
+
 # Windows regional economy verification — 9 December 2026
 
 This is a development checkpoint with retained failures. Regional economy acceptance is **incomplete**. No 19-site district commissioning, generated workforce wage, regional freight enrollment, completed delivery, funded roadside recovery, rendered validation or combined acceptance is claimed by this record.

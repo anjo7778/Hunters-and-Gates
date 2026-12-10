@@ -346,3 +346,19 @@ The native desktop probe passes: the child actually uses its separate
 HG_FUNCTIONAL desktop while the input desktop stays Default. No desktop
 switch or input was sent. Both canonical native and rendered profiles compile;
 full rendered gameplay is still pending. The prepared rendered heap is8192MiB.
+
+
+## Full-cohort follow-up and independent visual review
+
+Exact661da5cb passes the original strict residence, confirmed-cargo and unfinished-construction two-JVM hosts, the new-source cold fresh/reopen proof,1067 JVM tests and1198 Linux Python tests with zero skips. The Linux suite executes all58 cargo controls, including both original real symlink rejection cases. Full native CI still fails2 of1324 cases: returned-bucket native entity readiness and original engineer survival/registration during the full house journey. Neither selected passes nor earlier isolated construction success closes those failures. Original complete evidence remains on J.
+
+Visual inspection of the actual local bus-terminal frame finds only a fog gradient even though66 sampled colors pass the original greater-than32 guard. The airport observer also intersects surrounding terrain. Current readiness checks only client position and chunk presence; the pinned native LevelRenderer exposes isSectionCompiled for real geometry readiness. The repair will establish only a clear initial observer camera from actual existing terrain, wait for native compiled entrance/terminal geometry and require distributed horizontal scene structure. It changes no blocks, NPC movement, economy, original steps, clocks or deadlines. Original failing frames remain unchanged.
+
+The inspected owner ee47bf4da260133993ade40d362a88f76b51db31 changes a different builder-death fixture; it is not automatically imported for these failures. A complete frozen-source native reproduction is retaining actual original body, damage, registration and chunk facts before a root-cause fix is selected. The separate repair checkout preserves both running661 proofs and their exact inputs. CI collection will also retain these original diagnostic receipts on failure.
+
+
+### Required original drop-floor admission dependency
+
+The separate PR merge cohort on the identical committed tree reproduces3 failures: the returned-bucket readiness case, a household resident survival/identity failure, and deceasedBuilderReleasesFiniteCargoWithoutChangingConstructionEscrow. That third failure is the precise fixture addressed by owner ee47bf4da260133993ade40d362a88f76b51db31. Its two-file diff admits only an initial stance whose entire unchanged9x9 original drop floor lies within the actual authored footprint and exactly matches ModernFacilityTemplates with sturdy support. It adds no blocks, does not freeze or move drops, and changes neither the count box,160-tick test, cargo, money nor death behavior. Its native negative control removes one original support cell, requires rejection, then restores the original cell without changing cargo or payment. Only this exact reviewed dependency will be imported; unrelated owner WIP and cumulative changes remain separate.
+
+The first horizontal row-range capture guard still accepted the actual retained bus fog because it varies smoothly in two axes. It was corrected before publication to require distributed local horizontal edges. The unchanged actual native fog PNG now rejects; synthetic RGB and filtered RGBA fixtures cover two-axis gradients. The first intermediate control result is retained and is not called final correction validation.

@@ -90,16 +90,27 @@ public final class NativeGeographicGradeProof {
                     // Original native heights/functions choose a useful scenario;
                     // only the later actual before/after callback is evidence.
                     if(rawBudget[0]--<=0){trace.count("raw_budget_exhausted");return List.of();}
-                    int px=x*16+8,pz=z*16+8;
+                    int[] witness=transitionWitness(sites,site,result);int px=witness[0],pz=witness[1];
                     int before=raw.firstFreeY(px,pz,Heightmap.Types.OCEAN_FLOOR_WG)-1;
                     int shaped=sites.groundAt(site,px,pz,before);
                     trace.raw.add(Map.of("x",px,"z",pz,"before",before,"native_shaped",shaped,"grade",site.level()));
-                    if(shaped==before||shaped==site.level()){trace.count(shaped==before?"raw_center_unchanged":"raw_center_flat_grade");continue;}
+                    if(shaped==before||shaped==site.level()){trace.count(shaped==before?"raw_witness_unchanged":"raw_witness_flat_grade");continue;}
                 }
                 trace.count("selected_pair");return result;
             }
         }
         return List.of();
+    }
+    /** Planning heuristic only, never a substitute for later actual 1,024-column captures. */
+    private static int[] transitionWitness(CitySites sites,CitySites.Site site,List<Target> targets){
+        // Pinned original CitySites uses APRON=6 and minimum taper=16.
+        // Fourteen is the midpoint of that narrowest transition in its edge metric.
+        double best=Double.POSITIVE_INFINITY;int bx=0,bz=0;
+        for(var target:targets)for(int z=target.z()*16;z<target.z()*16+16;z++)for(int x=target.x()*16;x<target.x()*16+16;x++){
+            double distance=Math.abs(sites.edgeDistance(site,x,z)-14.0);
+            if(distance<best){best=distance;bx=x;bz=z;}
+        }
+        return new int[]{bx,bz};
     }
     /** Passive bounded counters; preserves original candidate/query order and budgets. */
     private static final class SelectionTrace {
@@ -108,7 +119,7 @@ public final class NativeGeographicGradeProof {
         private final List<Map<String,Integer>> raw=new ArrayList<>();
         private SelectionTrace(int country,int city,String zone,int budget){
             values.put("country",country);values.put("city",city);values.put("zone",zone);
-            values.put("raw_budget_at_entry",budget);values.put("rejections_and_selection",counts);values.put("actual_raw_centers",raw);
+            values.put("raw_budget_at_entry",budget);values.put("rejections_and_selection",counts);values.put("actual_raw_witness_columns",raw);
         }
         private void count(String key){counts.merge(key,1,Integer::sum);}
     }

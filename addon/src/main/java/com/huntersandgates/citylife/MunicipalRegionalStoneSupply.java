@@ -37,8 +37,9 @@ import net.minecraft.world.phys.Vec3;
  * attendance own the receipt. There is no respawn or remote mining. */
 final class MunicipalRegionalStoneSupply {
     private MunicipalRegionalStoneSupply(){}
-    private sealed interface Demand permits RepairDemand,ConstructionDemand{}
+    private sealed interface Demand permits RepairDemand,ConstructionDemand,ConstructionOutputScope{}
     private record RepairDemand(UUID job,int cursor) implements Demand{}
+    private record ConstructionOutputScope(MunicipalTimberSupply.ConstructionOutputDemand output) implements Demand{}
     /** An exact current project, never a synthetic repair or supply order. */
     record ConstructionDemand(DevelopmentProject project,String supplier,long openedCycle,int cursor,int repairIndex,
                               String product,int count) implements Demand{}
@@ -109,12 +110,19 @@ final class MunicipalRegionalStoneSupply {
      * items and another city's source never activate this finite reserve. */
     static ConstructionDemand constructionDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
                                                   InfrastructurePlan.Facility donor){
+        return constructionInputDemand(level,state,plan,donor,"minecraft:cobblestone");
+    }
+    /** The same original project/payer/paid-prefix gate for one current
+     * native recipe input. This grants no stock or shipment authority. */
+    static ConstructionDemand constructionInputDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
+                                                       InfrastructurePlan.Facility donor,String input){
+        if(input==null||!java.util.Set.of("minecraft:cobblestone","minecraft:oak_log").contains(input))return null;
         var source=constructionSource(level,state,plan);
         if(source==null||donor==null||!donor.regionalExtraction()
                 ||!plan.regionalRecoveryDonors().contains(donor)||!plan.municipalFreightOrigin(donor,source))return null;
         var barrel=MunicipalRepairSupply.storage(level,state,source);if(barrel==null)return null;
         int requested=CityConstructionSupply.requests(level,state,source).stream()
-                .filter(r->r.item().equals("minecraft:cobblestone")).mapToInt(CityConstructionSupply.Request::count).max().orElse(0);
+                .filter(r->r.item().equals(input)).mapToInt(CityConstructionSupply.Request::count).max().orElse(0);
         if(requested<1)return null;
         var stock=MunicipalRawSupply.snapshot(barrel);
         for(var project:state.developments()){
@@ -125,7 +133,11 @@ final class MunicipalRegionalStoneSupply {
                     ||!java.util.Objects.equals(project.reservationFingerprint,
                         plan.growthReservation(target.id()).map(InfrastructurePlan.GrowthReservation::fingerprint).orElse(null)))continue;
             String product=MunicipalRepairProduction.developmentProduct(level,state,project);if(product==null)continue;
-            int missing=MunicipalConstructionRecipes.ingredientNeeds(level,product,stock).getOrDefault("minecraft:cobblestone",0);
+            int missing=MunicipalConstructionRecipes.ingredientNeeds(level,product,stock).getOrDefault(input,0);
+            if(product.equals(input)){
+                var item=BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(input));
+                missing=Math.max(missing,1-MunicipalRawSupply.count(stock,item));
+            }
             if(missing>0)return new ConstructionDemand(project,source.id(),project.openedCycle,project.cursor,
                     project.repairIndex,product,Math.min(requested,missing));
         }
@@ -256,8 +268,17 @@ final class MunicipalRegionalStoneSupply {
      * the actual remaining ore/fuel, native furnace and second tool recipe
      * prove a complete path back to the same current timber demand. */
     static List<ItemStack> timberReplacementBatch(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,Item product){
+        return timberReplacementBatch(level,f,before,product,null);
+    }
+    static List<ItemStack> constructionOutputReplacementBatch(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,
+                                                               MunicipalTimberSupply.ConstructionOutputDemand demand){
+        return demand==null?null:timberReplacementBatch(level,f,before,Items.OAK_LOG,demand);
+    }
+    private static List<ItemStack> timberReplacementBatch(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,Item product,
+                                                          MunicipalTimberSupply.ConstructionOutputDemand output){
         if(!f.regionalOre()||MunicipalRegionalProduction.workpoint(level,f,Items.FURNACE)==null)return null;
-        var timber=MunicipalTimberSupply.regionalTaskWithStock(level,f,before,product);
+        var timber=output==null?MunicipalTimberSupply.regionalTaskWithStock(level,f,before,product)
+                :MunicipalTimberSupply.constructionOutputTaskWithStock(level,f,before,output);
         if(timber==null||timber.kind()!=MunicipalTimberSupply.Kind.TOOL)return null;
         var axe=MunicipalRepairProduction.timberToolPath(level,before);if(axe==null)return null;
         var needs=MunicipalRegionalIronSupply.pickaxeInputs(level,f,axe.finished());if(needs==null)return null;
@@ -269,7 +290,7 @@ final class MunicipalRegionalStoneSupply {
                 &&steps.stream().allMatch(step->!step.block().defaultBlockState().requiresCorrectToolForDrops()
                     ||tool.isCorrectToolForDrops(step.block().defaultBlockState())))return null;
         var pickaxe=MunicipalRepairProduction.regionalPickaxePath(level,before);
-        return pickaxe!=null&&oreExtraction(level,f,pickaxe.finished(),product)!=null?pickaxe.first():null;
+        return pickaxe!=null&&oreExtraction(level,f,pickaxe.finished(),product,null,output)!=null?pickaxe.first():null;
     }
     /** Exact shortage of real raw iron and fuel upstream of the existing
      * smelting plan. The original tool must have enough durability for
@@ -281,14 +302,27 @@ final class MunicipalRegionalStoneSupply {
     private static Extraction oreExtraction(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock,Item product){
         return oreExtraction(level,f,stock,product,null);
     }
+    static BlockPos constructionOutputOreTask(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock,
+                                              MunicipalTimberSupply.ConstructionOutputDemand demand){
+        var plan=demand==null?null:oreExtraction(level,f,stock,Items.OAK_LOG,null,demand);
+        return plan==null?null:plan.cell();
+    }
     private static Extraction oreExtraction(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock,Item product,
                                              ConstructionDemand construction){
+        return oreExtraction(level,f,stock,product,construction,null);
+    }
+    private static Extraction oreExtraction(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock,Item product,
+                                             ConstructionDemand construction,MunicipalTimberSupply.ConstructionOutputDemand output){
         if(!f.regionalOre())return null;
-        if(construction==null?MunicipalRegionalIronSupply.plan(level,f,stock,product)!=null
-                :MunicipalRegionalStoneSupply.constructionTask(level,f,stock,construction)!=null
-                    ||constructionReplacementBatch(level,f,stock,construction)!=null
-                    ||MunicipalRegionalIronSupply.constructionPlan(level,f,stock,construction)!=null)return null;
-        var needs=construction==null?MunicipalRegionalIronSupply.inputs(level,f,stock,product)
+        boolean preferred;
+        if(output!=null)preferred=MunicipalTimberSupply.constructionOutputTaskWithStock(level,f,stock,output)!=null
+                ||MunicipalRegionalIronSupply.constructionOutputPlan(level,f,stock,output)!=null;
+        else if(construction!=null)preferred=MunicipalRegionalStoneSupply.constructionTask(level,f,stock,construction)!=null
+                ||constructionReplacementBatch(level,f,stock,construction)!=null
+                ||MunicipalRegionalIronSupply.constructionPlan(level,f,stock,construction)!=null;
+        else preferred=MunicipalRegionalIronSupply.plan(level,f,stock,product)!=null;
+        if(preferred)return null;
+        var needs=construction==null&&output==null?MunicipalRegionalIronSupply.inputs(level,f,stock,product)
                 :MunicipalRegionalIronSupply.pickaxeInputs(level,f,stock);
         if(needs==null)return null;
         int raw=Math.max(0,needs.raw()-MunicipalRawSupply.count(stock,Items.RAW_IRON));
@@ -309,10 +343,13 @@ final class MunicipalRegionalStoneSupply {
                 projected.set(slot,worn(tool,++wear));
                 if(!MunicipalRawSupply.insert(projected,new ItemStack(step.drop()))){fits=false;break;}
             }
-            boolean downstream=fits&&(construction==null
-                    ?MunicipalRepairProduction.regionalHardwareFirstBatch(level,product,projected)!=null
-                        ||MunicipalRegionalIronSupply.plan(level,f,projected,product)!=null
-                    :MunicipalRegionalIronSupply.constructionPlan(level,f,projected,construction)!=null);
+            boolean downstream=false;
+            if(fits){
+                if(output!=null)downstream=MunicipalRegionalIronSupply.constructionOutputPlan(level,f,projected,output)!=null;
+                else if(construction!=null)downstream=MunicipalRegionalIronSupply.constructionPlan(level,f,projected,construction)!=null;
+                else downstream=MunicipalRepairProduction.regionalHardwareFirstBatch(level,product,projected)!=null
+                        ||MunicipalRegionalIronSupply.plan(level,f,projected,product)!=null;
+            }
             if(downstream){
                 var next=steps.getFirst();
                 if(safe(level,f,next.position(),next.block()))return new Extraction(next.position(),slot,next.block(),next.drop());
@@ -431,10 +468,18 @@ final class MunicipalRegionalStoneSupply {
         return perform(level,state,demand,f,person,body,barrel,before,pos,Items.COBBLESTONE,
                 oreExtraction(level,f,before,Items.COBBLESTONE,demand));
     }
+    static boolean workConstructionOutputOre(ServerLevel level,CityLifeState state,MunicipalTimberSupply.ConstructionOutputDemand demand,
+                                             InfrastructurePlan.Facility f,Civilian person,Villager body,BarrelBlockEntity barrel,
+                                             List<ItemStack> before,BlockPos pos){
+        return perform(level,state,demand==null?null:new ConstructionOutputScope(demand),f,person,body,barrel,before,pos,Items.OAK_LOG,
+                demand==null?null:oreExtraction(level,f,before,Items.OAK_LOG,null,demand));
+    }
     private static boolean current(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility donor,
                                    Demand demand,Item product){
         if(demand instanceof ConstructionDemand construction)
             return construction.equals(constructionDemand(level,state,plan,donor));
+        if(demand instanceof ConstructionOutputScope output)
+            return output.output().equals(MunicipalTimberSupply.constructionOutputDemand(level,state,plan,donor));
         if(demand instanceof RepairDemand repair){
             var job=MunicipalRegionalProduction.currentDemand(level,state,plan,product);
             return job!=null&&repair.job().equals(job.id)&&repair.cursor()==job.cursor;

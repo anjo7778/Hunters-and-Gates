@@ -1,0 +1,11 @@
+{
+  "status": "SOURCE_REVIEWED_NATIVE_NOT_EXECUTED",
+  "parent_source": "f2b0f2322bc78c37b10650bdb9eeef6d8610fed0",
+  "utc": "2026-12-10T15:06:15.656886+00:00",
+  "mandatory_native_case_count": 27,
+  "exact_filter_and_result_gate_agree": true,
+  "each_selected_native_method_declared_once": true,
+  "workflow_yaml_and_embedded_python_parse": true,
+  "original_saved_palette_analysis_sha256": "3477233f7b0d3d394ef7ab24534dd6707f5eca337cc7caefcd14f6577cda754f",
+  "scope": "Static source/gate review only. No Java compilation, native control, generated harvesting, autonomous worker, cooking, freight or recurring production result at this source."
+}

@@ -206,6 +206,113 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         }h.succeed();
     }
 
+    @GameTest(template="empty",batch="huntersgates_construction_output_native_inputs",timeoutTicks=300)
+    public static void currentConstructionTimberUsesFiniteOreAndOriginalNativeFurnaceBeforeItsAxe(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,true)){
+            f.declareUntil(0,Items.CRAFTING_TABLE);var root=MunicipalTimberYard.root(f.donor);
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18); // explicit finite authored source, no growth qualification
+            var stock=f.donorStock;stock.setItem(0,new ItemStack(Items.FURNACE));stock.setItem(1,new ItemStack(Items.STICK,2));
+            var pick=new ItemStack(Items.IRON_PICKAXE);pick.setDamageValue(pick.getMaxDamage()-4);stock.setItem(2,pick.copy());
+            var demand=f.outputDemand();var coal=MunicipalRegionalOreYard.cells(f.donor,MunicipalRegionalOreYard.Resource.COAL);
+            h.assertTrue(demand!=null&&f.outputTask(demand)==null&&f.outputSmelting(demand)==null
+                            &&coal.getFirst().equals(f.outputOre(demand))&&f.state.repairs().isEmpty(),
+                    "The real current construction log needs an axe; exactly four actual remaining pickaxe uses can acquire its three native iron cells and coal");
+            var shortPick=pick.copy();shortPick.setDamageValue(shortPick.getMaxDamage()-3);stock.setItem(2,shortPick);
+            h.assertTrue(f.outputOre(demand)==null,"Three remaining real uses cannot assume a fourth use or a future axe/pickaxe");stock.setItem(2,pick.copy());
+            var before=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+            for(var cell:coal){before.put(cell,f.level.getBlockState(cell));f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);}
+            try{h.assertTrue(f.outputOre(demand)==null,"Missing actual coal refuses the complete native axe input path without a hypothetical fuel item");}
+            finally{before.forEach((cell,state)->f.level.setBlock(cell,state,18));}
+            stock.setItem(3,new ItemStack(Items.RAW_IRON,3));stock.setItem(4,new ItemStack(Items.COAL));
+            var point=MunicipalRegionalSmelter.furnace(f.donor);var machine=(net.minecraft.world.level.block.entity.FurnaceBlockEntity)f.level.getBlockEntity(point);
+            var requested=f.outputSmelting(demand);h.assertTrue(requested!=null&&machine!=null&&machine.isEmpty(),
+                    "Only the original installed native furnace and complete actual axe/downstream tree path admit custody transfer");
+            f.publishBody(point.north(2));long now=f.level.getGameTime(),money=f.state.totalGold();int cursor=f.project(0).cursor();long escrow=f.project(0).escrow();
+            for(int n=0;n<20;n++)f.advance();
+            h.assertTrue(f.level.getGameTime()==now&&machine.getItem(0).is(Items.RAW_IRON)&&machine.getItem(0).getCount()==3
+                            &&machine.getItem(1).is(Items.COAL)&&machine.getItem(1).getCount()==1&&machine.getItem(2).isEmpty()
+                            &&count(stock,Items.RAW_IRON)==0&&count(stock,Items.COAL)==0&&count(stock,Items.IRON_INGOT)==0
+                            &&count(stock,Items.IRON_AXE)==0&&ItemStack.matches(stock.getItem(2),pick)&&f.level.getBlockState(root).is(Blocks.OAK_LOG)
+                            &&f.project(0).cursor()==cursor&&f.project(0).escrow()==escrow&&f.state.totalGold()==money&&f.state.parcels().isEmpty(),
+                    "Only real input custody moved; repeated same-tick work cannot cook ingots, create an axe, harvest wood, wear the ore tool or pay freight");
+            f.declareOne(0);h.assertTrue(!f.outputSmelt(demand,requested)&&machine.getItem(0).getCount()==3&&machine.getItem(2).isEmpty(),
+                    "A changed actual paid project prefix rejects the prior timber-tool furnace operation without losing native input custody");
+        }h.succeed();
+    }
+
+    /** Real elapsed native harvest from an explicitly authored finite log;
+     * manual component employment is not autonomous worker acceptance. */
+    @GameTest(template="empty",batch="huntersgates_construction_timber_output",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+91)
+    public static void currentConstructionRecipeReceivesOnlyElapsedRealTimberOutput(GameTestHelper h)throws Exception{
+        new TimberExtraction(h).start();
+    }
+    private static final class TimberExtraction implements AutoCloseable {
+        final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
+        final BlockPos root;final Object demand;final long money,escrow,setupStarted=System.nanoTime();final int cursor;
+        TestHunters observer;long started=-1;boolean closed;
+        TimberExtraction(GameTestHelper h)throws Exception{
+            this.h=h;f=new Fixture(h,true);
+            try{
+                root=MunicipalTimberYard.root(f.donor);f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18);
+                f.donorStock.setItem(0,new ItemStack(Items.IRON_AXE));f.donorStock.setItem(1,new ItemStack(Items.OAK_SAPLING));
+                h.assertTrue(f.outputDemand()==null,"Future wood furniture in the same paid blueprint cannot authorize current timber cutting");
+                f.declareUntil(0,Items.CRAFTING_TABLE);demand=f.outputDemand();
+                h.assertTrue(demand!=null&&f.demand()==null&&f.outputTask(demand)!=null
+                                &&CityConstructionSupply.requests(f.level.getServer(),f.site(0,FacilityKind.WORKSHOP).id()).stream()
+                                    .anyMatch(r->r.item().equals("minecraft:oak_log")&&r.count()>0),
+                        "Only the original current real native wood recipe now requests an actual log through the existing construction/freight contract");
+                for(var facility:f.plan.facilities()){
+                    var b=facility.footprint();for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)
+                        for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)retain(x,z);
+                }
+                var b=f.donor.footprint();for(int x=Math.floorDiv(b.minX(),16)-1;x<=Math.floorDiv(b.maxX(),16)+1;x++)
+                    for(int z=Math.floorDiv(b.minZ(),16)-1;z<=Math.floorDiv(b.maxZ(),16)+1;z++)retain(x,z);
+                observer=TestHunters.unawakened(h);var point=root.north(4);
+                observer.player.setPos(point.getX()+.5,point.getY(),point.getZ()+.5);f.level.addNewPlayer(observer.player);
+                money=f.state.totalGold();escrow=f.project(0).escrow();cursor=f.project(0).cursor();
+            }catch(Exception|Error failure){close();throw failure;}
+        }
+        void start(){NativeFixtureReadiness.run(h,"current_construction_native_timber",
+                ()->NativeFixtureReadiness.ready(f.level,chunks,81),90,
+                ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);}
+        void step()throws Exception{
+            if(closed)return;
+            if(started<0){f.publishBody(root.north(2));f.body.setPersistenceRequired();f.state.density(1);started=f.level.getGameTime();}
+            long elapsed=f.level.getGameTime()-started;
+            h.assertTrue(CityLifeService.transitBody(f.level,f.clerk.id())==f.body&&f.body.isAlive()&&!f.body.isRemoved(),
+                    "The same original already-paid component clerk attends the actual native timber work");
+            f.advance();f.advance();int logs=count(f.donorStock,Items.OAK_LOG);
+            h.assertTrue(elapsed>=60||logs==0,"Repeated same-tick scheduling cannot shorten sixty actual timber-work ticks");
+            h.assertTrue(logs<=1&&f.state.totalGold()==money&&f.project(0).cursor()==cursor&&f.project(0).escrow()==escrow
+                            &&f.state.repairs().isEmpty()&&f.state.parcels().isEmpty()&&count(f.stock(0),Items.OAK_LOG)==0,
+                    "Harvest neither advances the paid construction prefix nor invents a repair, freight, wages or receiver intake");
+            if(logs==0)return;
+            h.assertTrue(elapsed<=61&&f.level.getBlockState(root).isAir()&&f.donorStock.getItem(0).getDamageValue()==1
+                            &&count(f.donorStock,Items.OAK_SAPLING)==1&&f.outputTask(demand)==null,
+                    "Exactly one original native log and one real axe wear become one ordinary log in the same original supplier barrel, without replay");
+            // Keep the normal27-slot detached consumer inventory for the
+            // existing recipe proof; no live transfer or intake is performed.
+            var receiver=new ArrayList<>(snapshot(f.stock(0)));
+            h.assertTrue(receiver.get(1).isEmpty(),"Declared fixture's original receiving slot remains empty before real freight");
+            receiver.set(1,new ItemStack(Items.OAK_LOG));
+            var next=method("MunicipalConstructionRecipes","firstStep",ServerLevel.class,String.class,List.class)
+                    .invoke(null,f.level,"minecraft:crafting_table",receiver);
+            h.assertTrue(next!=null&&count(f.stock(0),Items.CRAFTING_TABLE)==0,
+                    "The original receiving workshop's native recipe can use that actual one-log input; no live plank, stick or hardware is granted here");
+            f.declareOne(0);h.assertTrue(!f.outputWork(demand)&&f.level.getBlockState(root).isAir()&&count(f.donorStock,Items.OAK_LOG)==1,
+                    "Changing the actual paid project prefix invalidates the old timber-output attendance without replay or replant credit");
+            close();h.succeed();
+        }
+        void retain(int x,int z){long key=ChunkPos.asLong(x,z);chunks.add(key);f.level.getChunk(x,z);
+            if(!f.level.getForcedChunks().contains(key)){f.level.setChunkForced(x,z,true);forced.add(key);}}
+        String diagnostics(){return NativeFixtureReadiness.describe(f.level,chunks,81,setupStarted)+"/elapsed="+(started<0?-1:f.level.getGameTime()-started)
+                +"/stock="+count(f.donorStock,Items.OAK_LOG)+"/root="+f.level.getBlockState(root);}
+        @Override public void close(){if(closed)return;closed=true;
+            try{if(observer!=null)observer.close();for(long key:forced)f.level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);}
+            finally{f.close();}}
+    }
+
     private static final class Extraction implements AutoCloseable {
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;
@@ -346,6 +453,12 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
             while(p.cursor()<end)consumeDeclaredStep(city);
             h.assertTrue(stock(city).isEmpty(),"Every declared prefix material was consumed by its paid original native cell");
         }
+        void declareUntil(int city,Item item)throws Exception{
+            var steps=DevelopmentBlueprint.steps(site(city,FacilityKind.SHOP));int end=project(city).cursor();
+            while(end<steps.size()&&steps.get(end).item()!=item)end++;
+            h.assertTrue(end<steps.size(),"The authored paid-prefix control selects an actual original wood recipe");
+            while(project(city).cursor()<end)declareOne(city);
+        }
         void declareOne(int city)throws Exception{stock(city).setItem(1,new ItemStack(DevelopmentBlueprint.steps(site(city,FacilityKind.SHOP)).get(project(city).cursor()).item()));consumeDeclaredStep(city);}
         void consumeDeclaredStep(int city)throws Exception{
             var p=project(city);var target=site(city,FacilityKind.SHOP);var step=DevelopmentBlueprint.steps(target).get(p.cursor());boolean removed=false;
@@ -368,6 +481,18 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                 .invoke(null,level,donor,snapshot(donorStock),demand);}
         boolean smelt(Object demand,Object requested)throws Exception{return (Boolean)method("MunicipalRegionalIronSupply","workConstruction",ServerLevel.class,CityLifeState.class,demandType(),InfrastructurePlan.Facility.class,Civilian.class,Villager.class,BarrelBlockEntity.class,
                 Class.forName("com.huntersandgates.citylife.MunicipalRegionalIronSupply$Plan")).invoke(null,level,state,demand,donor,clerk,body,donorStock,requested);}
+        Object outputDemand()throws Exception{return method("MunicipalTimberSupply","constructionOutputDemand",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,InfrastructurePlan.Facility.class)
+                .invoke(null,level,state,plan,donor);}
+        Object outputTask(Object demand)throws Exception{return method("MunicipalTimberSupply","constructionOutputTaskWithStock",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,outputDemandType())
+                .invoke(null,level,donor,snapshot(donorStock),demand);}
+        BlockPos outputOre(Object demand)throws Exception{return (BlockPos)method("MunicipalRegionalStoneSupply","constructionOutputOreTask",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,outputDemandType())
+                .invoke(null,level,donor,snapshot(donorStock),demand);}
+        Object outputSmelting(Object demand)throws Exception{return method("MunicipalRegionalIronSupply","constructionOutputPlan",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,outputDemandType())
+                .invoke(null,level,donor,snapshot(donorStock),demand);}
+        boolean outputSmelt(Object demand,Object requested)throws Exception{return (Boolean)method("MunicipalRegionalIronSupply","workConstructionOutput",ServerLevel.class,CityLifeState.class,outputDemandType(),InfrastructurePlan.Facility.class,Civilian.class,Villager.class,BarrelBlockEntity.class,
+                Class.forName("com.huntersandgates.citylife.MunicipalRegionalIronSupply$Plan")).invoke(null,level,state,demand,donor,clerk,body,donorStock,requested);}
+        boolean outputWork(Object demand)throws Exception{return (Boolean)method("MunicipalTimberSupply","constructionOutputWork",ServerLevel.class,CityLifeState.class,outputDemandType(),InfrastructurePlan.Facility.class,Civilian.class,BarrelBlockEntity.class)
+                .invoke(null,level,state,demand,donor,clerk,donorStock);}
         Object timber(Object demand)throws Exception{return method("MunicipalTimberSupply","constructionTaskWithStock",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,demandType())
                 .invoke(null,level,donor,snapshot(donorStock),demand);}
         Object regionalTimber(Item product)throws Exception{return method("MunicipalTimberSupply","regionalTaskWithStock",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,Item.class)
@@ -384,6 +509,7 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
     }
     private static InfrastructurePlan.Facility facility(int city,FacilityKind kind,int x,int z,String policy){var b=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
         return new InfrastructurePlan.Facility("f/0/"+city+"/"+kind.name().toLowerCase(Locale.ROOT)+"/0",new SiteKey(0,city),kind,b,80,Direction.NORTH,policy,InfrastructurePlan.rooms(kind,b,80));}
+    private static Class<?> outputDemandType()throws Exception{return Class.forName("com.huntersandgates.citylife.MunicipalTimberSupply$ConstructionOutputDemand");}
     private static Class<?> demandType()throws Exception{return Class.forName("com.huntersandgates.citylife.MunicipalRegionalStoneSupply$ConstructionDemand");}
     private static Method method(String owner,String name,Class<?>...parameters)throws Exception{var m=Class.forName("com.huntersandgates.citylife."+owner).getDeclaredMethod(name,parameters);m.setAccessible(true);return m;}
     private static void field(Object target,String name,Object value)throws Exception{NativeSocietyMultiCityDevelopmentGameTests.field(target,name,value);}

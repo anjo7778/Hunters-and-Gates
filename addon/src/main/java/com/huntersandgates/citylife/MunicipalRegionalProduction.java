@@ -280,36 +280,66 @@ public final class MunicipalRegionalProduction {
         point=MunicipalRegionalStoneSupply.constructionOreTask(level,f,before,demand);
         return point==null?null:new ConstructionWork(point,true,true,null,null,null);
     }
+    private record ConstructionChoice(MunicipalRegionalStoneSupply.ConstructionDemand demand,ConstructionWork work,
+                                      MunicipalTimberSupply.ConstructionOutputDemand output){}
+    private static ConstructionChoice constructionChoice(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
+                                                         InfrastructurePlan.Facility f,List<ItemStack> before){
+        var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
+        var work=constructionWork(level,f,before,demand);
+        if(work!=null)return new ConstructionChoice(demand,work,null);
+        var output=MunicipalTimberSupply.constructionOutputDemand(level,state,plan,f);
+        var timber=MunicipalTimberSupply.constructionOutputTaskWithStock(level,f,before,output);
+        if(timber!=null){
+            if(timber.kind()==MunicipalTimberSupply.Kind.TOOL){
+                var after=MunicipalRegionalStoneSupply.constructionOutputReplacementBatch(level,f,before,output);
+                if(after!=null){var point=workpoint(level,f,Items.FURNACE);
+                    return point==null?null:new ConstructionChoice(null,new ConstructionWork(point,false,false,after,null,null),output);}
+            }
+            return new ConstructionChoice(null,new ConstructionWork(timber.position(),false,false,null,null,timber),output);
+        }
+        var iron=MunicipalRegionalIronSupply.constructionOutputPlan(level,f,before,output);
+        if(iron!=null)return iron.actionable()?new ConstructionChoice(null,new ConstructionWork(iron.position(),false,false,null,iron,null),output):null;
+        var ore=MunicipalRegionalStoneSupply.constructionOutputOreTask(level,f,before,output);
+        return ore==null?null:new ConstructionChoice(null,new ConstructionWork(ore,true,true,null,null,null),output);
+    }
     /** The existing local clerk and finite stone owner are reused only
      * after original hardware recovery yields. No new labor or stock owner. */
     private static void advanceConstruction(ServerLevel level,CityLifeState state,InfrastructurePlan plan){
         if(plan!=null)for(var f:plan.regionalRecoveryDonors()){
-            var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
-            if(demand==null)continue;
             var company=state.business(f.id());
             if(company==null||company.employees.stream().map(state::civilian).noneMatch(p->f.equals(donor(level,state,plan,p))))continue;
             var barrel=MunicipalStorageRecovery.donorStock(level,state,f);if(barrel==null)continue;
             var before=MunicipalRawSupply.snapshot(barrel);
-            var work=constructionWork(level,f,before,demand);if(work==null)continue;
+            var choice=constructionChoice(level,state,plan,f,before);if(choice==null)continue;
+            var demand=choice.demand();var work=choice.work();
             var point=work.point();
             for(var id:company.employees){
                 var person=state.civilian(id);if(!f.equals(donor(level,state,plan,person)))continue;
                 var body=CityLifeService.transitBody(level,id);
                 if(!(work.excavation()?MunicipalRegionalStoneSupply.present(level,body,f,point)
                         :CityRepairCrew.present(level,body,f,point))||body.isOnFire()||body.isInWater())continue;
-                if(!demand.equals(MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f))
-                        ||MunicipalStorageRecovery.donorStock(level,state,f)!=barrel
+                boolean current=choice.output()==null?demand.equals(MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f))
+                        :choice.output().equals(MunicipalTimberSupply.constructionOutputDemand(level,state,plan,f));
+                if(!current||MunicipalStorageRecovery.donorStock(level,state,f)!=barrel
                         ||!MunicipalRawSupply.unchanged(barrel,before))continue;
                 if(work.timber()!=null){
                     MunicipalRegionalStoneSupply.stopped(level);
-                    MunicipalTimberSupply.constructionWork(level,state,demand,f,person,barrel);return;
+                    if(choice.output()!=null)MunicipalTimberSupply.constructionOutputWork(level,state,choice.output(),f,person,barrel);
+                    else MunicipalTimberSupply.constructionWork(level,state,demand,f,person,barrel);
+                    return;
                 }
                 MunicipalTimberSupply.stopRegional(level);
-                if(work.ore())MunicipalRegionalStoneSupply.workConstructionOre(level,state,demand,f,person,body,barrel,before,point);
+                if(work.ore()){
+                    if(choice.output()!=null)MunicipalRegionalStoneSupply.workConstructionOutputOre(level,state,choice.output(),f,person,body,barrel,before,point);
+                    else MunicipalRegionalStoneSupply.workConstructionOre(level,state,demand,f,person,body,barrel,before,point);
+                }
                 else if(work.excavation())MunicipalRegionalStoneSupply.workConstruction(level,state,demand,f,person,body,barrel,before,point);
                 else{
                     MunicipalRegionalStoneSupply.stopped(level);
-                    if(work.iron()!=null)MunicipalRegionalIronSupply.workConstruction(level,state,demand,f,person,body,barrel,work.iron());
+                    if(work.iron()!=null){
+                        if(choice.output()!=null)MunicipalRegionalIronSupply.workConstructionOutput(level,state,choice.output(),f,person,body,barrel,work.iron());
+                        else MunicipalRegionalIronSupply.workConstruction(level,state,demand,f,person,body,barrel,work.iron());
+                    }
                     else if(point.equals(workpoint(level,f,Items.FURNACE))){
                         // Same-thread original bench and unchanged reserve;
                         // only the first actual vanilla recipe batch commits.
@@ -338,8 +368,8 @@ public final class MunicipalRegionalProduction {
         if(barrel==null)return false;
         var before=MunicipalRawSupply.snapshot(barrel);
         if(required.isEmpty()){
-            var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
-            var work=constructionWork(level,f,before,demand);
+            var choice=constructionChoice(level,state,plan,f,before);
+            var work=choice==null?null:choice.work();
             return work!=null&&(work.excavation()?MunicipalRegionalStoneSupply.navigate(level,person,body,f,work.point())
                     :CityRepairCrew.navigate(level,person,body,f,work.point()));
         }

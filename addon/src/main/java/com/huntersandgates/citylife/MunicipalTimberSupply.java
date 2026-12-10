@@ -38,6 +38,10 @@ final class MunicipalTimberSupply {
     private static final WeakHashMap<ServerLevel,LinkedHashMap<String,Work>> WORK=new WeakHashMap<>();
     private static final WeakHashMap<ServerLevel,LinkedHashMap<String,Work>> REGIONAL_WORK=new WeakHashMap<>();
     private record RegionalDemand(UUID job,int cursor,Item product){}
+    /** Distinguish current real wood output from wood for a stone tool.
+     * Transient attendance only; the original project remains authoritative. */
+    record ConstructionOutputDemand(MunicipalRegionalStoneSupply.ConstructionDemand need){}
+
     private MunicipalTimberSupply(){}
 
     private static int ordinarySlot(List<ItemStack> stock,Item type){
@@ -86,6 +90,7 @@ final class MunicipalTimberSupply {
                 MunicipalRepairProduction.regionalHardwareFirstBatch(level,product,stock);
     }
     private static boolean missingWood(ServerLevel level,List<ItemStack> stock,Item product){
+        if(product==Items.OAK_LOG)return MunicipalRawSupply.count(stock,Items.OAK_LOG)==0;
         if(MunicipalRawSupply.count(stock,product)>0||firstBatch(level,product,stock)!=null)return false;
         for(int n=1;n<=3;n++){
             var prospective=new ArrayList<>(stock);
@@ -165,6 +170,21 @@ final class MunicipalTimberSupply {
         if(demand==null||!donor.regionalForestry()||stock.size()!=27||!plotReady(level,donor)
                 ||MunicipalRegionalProduction.workpoint(level,donor,Items.FURNACE)==null)return null;
         return taskWithStock(level,donor,stock,Items.COBBLESTONE,demand);
+    }
+    static ConstructionOutputDemand constructionOutputDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,
+                                                             InfrastructurePlan.Facility donor){
+        if(donor==null||!donor.regionalForestry())return null;
+        var need=MunicipalRegionalStoneSupply.constructionInputDemand(level,state,plan,donor,"minecraft:oak_log");
+        return need==null?null:new ConstructionOutputDemand(need);
+    }
+    static Task constructionOutputTaskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,
+                                                ConstructionOutputDemand demand){
+        if(demand==null||!donor.regionalForestry()||stock.size()!=27||!plotReady(level,donor)
+                ||MunicipalRegionalProduction.workpoint(level,donor,Items.FURNACE)==null)return null;
+        // One genuine log is bounded positive progress for the same current
+        // recipe. Existing freight owns its exact live count and paid custody;
+        // the original receiving workshop alone makes planks and sticks.
+        return taskWithStock(level,donor,stock,Items.OAK_LOG);
     }
     private static boolean woodPath(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,
                                     MunicipalRegionalStoneSupply.ConstructionDemand demand){
@@ -271,6 +291,16 @@ final class MunicipalTimberSupply {
                 ||MunicipalStorageRecovery.donorStock(level,state,donor)!=stock)return false;
         return perform(level,state,demand,donor,worker,stock,
                 constructionTaskWithStock(level,donor,MunicipalRawSupply.snapshot(stock),demand),Items.COBBLESTONE,REGIONAL_WORK);
+    }
+    static boolean constructionOutputWork(ServerLevel level,CityLifeState state,ConstructionOutputDemand demand,
+                                          InfrastructurePlan.Facility donor,Civilian worker,BarrelBlockEntity stock){
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(state.reconstructionCommit||plan==null||demand==null||worker==null||stock==null||stock.getContainerSize()!=27
+                ||!demand.equals(constructionOutputDemand(level,state,plan,donor))
+                ||!donor.equals(MunicipalRegionalProduction.donor(level,state,plan,worker))
+                ||MunicipalStorageRecovery.donorStock(level,state,donor)!=stock)return false;
+        return perform(level,state,demand,donor,worker,stock,
+                constructionOutputTaskWithStock(level,donor,MunicipalRawSupply.snapshot(stock),demand),Items.OAK_LOG,REGIONAL_WORK);
     }
     private static boolean perform(ServerLevel level,CityLifeState state,Object demand,InfrastructurePlan.Facility donor,
                                    Civilian worker,BarrelBlockEntity stock,Task task,Item product,

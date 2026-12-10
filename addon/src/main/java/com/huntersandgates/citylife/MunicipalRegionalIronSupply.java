@@ -118,6 +118,14 @@ final class MunicipalRegionalIronSupply {
         return plan(level,facility,before,pickaxeInputs(level,facility,before),
                 stock->MunicipalRegionalStoneSupply.constructionReplacementBatch(level,facility,stock,demand)!=null);
     }
+    static Plan constructionOutputPlan(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,
+                                        MunicipalTimberSupply.ConstructionOutputDemand demand){
+        if(demand==null||MunicipalTimberSupply.constructionOutputTaskWithStock(level,facility,before,demand)!=null)return null;
+        return plan(level,facility,before,pickaxeInputs(level,facility,before),stock->{
+            var timber=MunicipalTimberSupply.constructionOutputTaskWithStock(level,facility,stock,demand);
+            return timber!=null&&timber.kind()==MunicipalTimberSupply.Kind.TOOL;
+        });
+    }
     private static Plan plan(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,Inputs needs,
                              java.util.function.Predicate<List<ItemStack>> downstream){
         if(needs==null)return null;
@@ -179,12 +187,30 @@ final class MunicipalRegionalIronSupply {
         BooleanSupplier demandCurrent=()->infrastructure!=null&&(construction!=null
                 ?construction.equals(MunicipalRegionalStoneSupply.constructionDemand(level,state,infrastructure,facility))
                 :job!=null&&MunicipalRegionalProduction.currentDemand(level,state,infrastructure,product)==job);
+        return workSelected(level,state,facility,person,body,barrel,requested,demandCurrent,
+                stock->construction==null?plan(level,facility,stock,product):constructionPlan(level,facility,stock,construction));
+    }
+    static boolean workConstructionOutput(ServerLevel level,CityLifeState state,MunicipalTimberSupply.ConstructionOutputDemand demand,
+                                           InfrastructurePlan.Facility facility,Civilian person,Villager body,BarrelBlockEntity barrel,Plan requested){
+        var infrastructure=InfrastructureServer.planFor(level).orElse(null);
+        BooleanSupplier demandCurrent=()->infrastructure!=null&&demand!=null
+                &&demand.equals(MunicipalTimberSupply.constructionOutputDemand(level,state,infrastructure,facility));
+        return workSelected(level,state,facility,person,body,barrel,requested,demandCurrent,
+                stock->constructionOutputPlan(level,facility,stock,demand));
+    }
+    /** One original native machine transfer transaction for every demand
+     * kind. The caller supplies only exact read-only current-demand/plan
+     * predicates; neither predicate can credit an item or advance cooking. */
+    private static boolean workSelected(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,
+                                        Civilian person,Villager body,BarrelBlockEntity barrel,Plan requested,
+                                        BooleanSupplier demandCurrent,java.util.function.Function<List<ItemStack>,Plan> select){
+        var infrastructure=InfrastructureServer.planFor(level).orElse(null);
         if(state.reconstructionCommit||!demandCurrent.getAsBoolean()||requested==null||!requested.actionable()
                 ||!facility.equals(MunicipalRegionalProduction.donor(level,state,infrastructure,person))
                 ||MunicipalStorageRecovery.donorStock(level,state,facility)!=barrel
                 ||!CityRepairCrew.present(level,body,facility,requested.position())||body.isOnFire()||body.isInWater())return false;
         var before=MunicipalRawSupply.snapshot(barrel);
-        var current=construction==null?plan(level,facility,before,product):constructionPlan(level,facility,before,construction);
+        var current=select.apply(before);
         if(!requested.equals(current)||!MunicipalRawSupply.unchanged(barrel,before)||!demandCurrent.getAsBoolean())return false;
         var furnace=current.machine();var locker=MunicipalRepairSupply.locker(facility);
         BooleanSupplier owners=()->level.hasChunkAt(locker)&&level.hasChunkAt(current.position())

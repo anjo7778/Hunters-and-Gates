@@ -1,0 +1,72 @@
+name: Progression native gate ground diagnosis
+
+on:
+  push:
+    branches: ['development/shared-uncapped-progression-20261209']
+    paths:
+      - '.github/workflows/progression-gate-ground-diagnostic.yml'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/NativeGateGroundGameTests.java'
+      - 'addon/src/main/java/com/huntersandgates/mixin/NativeGateGroundBoundsMixin.java'
+      - 'addon/src/main/resources/huntersgates.mixins.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: progression-gate-ground-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+# Two focused original native-method probes; never full qualification.
+# No original journey, geography, timeout or combined acceptance gate changes.
+jobs:
+  native-ground:
+    if: ${{ github.repository == 'anjo7778/Hunters-and-Gates' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare verified complete runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise two real native ground probes in a fresh disposable world
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PfullPackRuntime=true '-PgameTestFilter=^nativegate(bottomprobe|validground)' :runGameTestServer
+      - name: Require both exact native cases without failure or skips
+        if: ${{ always() }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,xml.etree.ElementTree as ET
+          p=Path('addon/build/gametest-world/gametest-results.xml')
+          data=p.read_bytes()
+          assert len(data)<1024*1024 and b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+          root=ET.fromstring(data);cases=list(root.iter('testcase'))
+          required={'nativegatebottomprobekeepscoldchunkunloaded','nativegatevalidgroundstillusesoriginalterrainrules'}
+          names=[c.get('name') for c in cases]
+          passed=len(cases)==2 and set(names)==required and not any(list(root.iter(k)) for k in ['failure','error','skipped'])
+          record={'source':os.environ['GITHUB_SHA'],'native_xml_sha256':hashlib.sha256(data).hexdigest(),
+                  'native_cases':names,'status':'passed' if passed else 'failed',
+                  'scope':'Two focused real native ground probes only; full original progression and integration acceptance remains mandatory.'}
+          Path('native-ground-diagnostic.json').write_text(json.dumps(record,indent=2)+'\n')
+          assert passed,record
+          PY
+      - name: Retain original diagnostic evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: progression-native-ground-${{ github.sha }}
+          path: |
+            native-ground-diagnostic.json
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+          if-no-files-found: warn
+          retention-days: 14

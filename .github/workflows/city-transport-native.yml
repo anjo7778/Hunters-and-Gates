@@ -116,5 +116,6 @@ jobs:
             addon/build/${{ matrix.world }}/family-evidence.json
             addon/build/${{ matrix.world }}/terrain-evidence/
             addon/build/${{ matrix.world }}/development-journey-evidence/building-smelting-*.json
+            addon/build/${{ matrix.world }}/development-entry-delay-evidence/
           if-no-files-found: error
           retention-days: 7

@@ -73,7 +73,14 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
     @GameTest(template="empty",batch="huntersgates_development_brain_endpoint_handoff",
             timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
     public static void initiallySelectedWorkEndpointMustFinishAcrossNativeBrainHandoff(GameTestHelper helper)throws Exception{
-        new Work(helper,54,true).start();
+        if(Boolean.getBoolean("huntersgates.developmentEntryNaturalLateSetup")){
+            // Focused diagnostic: wait for an actual native late-day phase.
+            // No clock, original readiness window or gameplay budget changes.
+            helper.startSequence().thenWaitUntil(()->{
+                long phase=Math.floorMod(helper.getLevel().getDayTime(),24_000);
+                helper.assertTrue(phase>=9_000&&phase<10_000,"Await original native late-day preparation phase");
+            }).thenExecute(()->{try{new Work(helper,54,true).start();}catch(Exception failure){throw new IllegalStateException(failure);}});
+        }else new Work(helper,54,true).start();
     }
     private static final class Work implements AutoCloseable {
         final GameTestHelper helper;
@@ -357,7 +364,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             helper.assertTrue(state.totalGold()==money&&state.externalInflow()==inflow&&state.externalOutflow()==outflow
                             &&project.escrow()==escrow-(project.cursor()-prefix)
                             &&company.cash()+company.totalWages()+stockValue()==supplierValue+(project.cursor()-prefix),
-                    "Original city funds and supplier value settle only actual attended work, retaining ordinary wages and restock costs");
+                    "Original city funds and supplier value settle only actual attended work, retaining ordinary wages and restock costs; "+financialObservation());
             helper.assertTrue(worker.trip()==null&&worker.destination().isEmpty()&&worker.location().equals(source.id()),
                     "The original supplier anchor keeps this component local without synthetic transport or arrival");
             if(project.cursor()==prefix)return;
@@ -379,6 +386,18 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         private int cargo()throws ReflectiveOperationException{return ((Number)value(project,"cargoCount")).intValue();}
         private int remaining(){int count=0;for(int slot=0;slot<stock.getContainerSize();slot++)count+=stock.getItem(slot).getCount();return count;}
         private long stockValue(){return company.stock().entrySet().stream().mapToLong(e->e.getKey().supplierPrice()*e.getValue()).sum();}
+        private Map<String,Object> financialObservation(){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("initial_money",money);row.put("current_money",state.totalGold());
+            row.put("initial_inflow",inflow);row.put("current_inflow",state.externalInflow());
+            row.put("initial_outflow",outflow);row.put("current_outflow",state.externalOutflow());
+            row.put("initial_escrow",escrow);row.put("current_escrow",project.escrow());
+            row.put("paid_cells",project.cursor()-prefix);row.put("initial_supplier_value",supplierValue);
+            row.put("current_supplier_cash",company.cash());row.put("current_supplier_wages",company.totalWages());
+            row.put("current_supplier_stock_value",stockValue());row.put("native_cycle",CityLifeService.cycle(level.getServer()));
+            row.put("readiness_initial_game",readinessInitialGame);row.put("first_ready_game",firstReadyGame);
+            return row;
+        }
         private void observe(String phase){
             if(body==null)return;
             var row=new LinkedHashMap<String,Object>();row.put("phase",phase);row.put("tick",level.getGameTime());row.put("day_time",level.getDayTime());row.put("entity_tick",body.tickCount);
@@ -421,6 +440,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 report.put("initial_original_work_selection",initialWorkSelection);
                 if(selectedBeforeBrain!=null)report.put("initial_work_path_at_cleanup",pathObservation(selectedBeforeBrain));
                 report.put("diagnostic",target==null?"setup_not_complete":diagnostics());report.put("total_observations",observations);
+                if(company!=null&&project!=null)report.put("financial_observation",financialObservation());
                 report.put("commissioned_tool_transfer",commissioningCustody==null?Map.of():Map.of(
                         "source",position(stock.getBlockPos()),"retained_barrel",position(commissioningCustody.getBlockPos()),
                         "item",key(commissionedTool.getItem()),"count",commissionedTool.getCount(),

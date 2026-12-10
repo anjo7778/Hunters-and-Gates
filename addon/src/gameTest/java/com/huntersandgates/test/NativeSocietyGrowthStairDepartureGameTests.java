@@ -58,7 +58,7 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
         final BarrelBlockEntity stock;
         final List<DevelopmentBlueprint.Step> steps;
         final DevelopmentBlueprint.Step next;
-        final Method navigate,stance,candidates,supported,present,contact,safe;
+        final Method navigate,stance,candidates,supported,present,contact,safe,startDeparture,retireStart;
         final Set<Long> chunks=new LinkedHashSet<>(),forced=new LinkedHashSet<>();
         final Map<String,Object> queries=new LinkedHashMap<>();
         final List<Map<String,Object>> early=new ArrayList<>();
@@ -123,6 +123,8 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
                 stance=method("workStance",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class,DevelopmentBlueprint.Step.class);
                 candidates=method("workCandidates",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class,boolean.class,DevelopmentBlueprint.Step.class);
                 supported=method("supportedPath",ServerLevel.class,Villager.class,Path.class);
+                startDeparture=method("roundedStartDepartureClear",ServerLevel.class,Villager.class,Path.class);
+                retireStart=method("retireOccupiedRoundedStart",ServerLevel.class,Villager.class,Path.class);
                 present=method("present",ServerLevel.class,Villager.class,BlockPos.class);contact=method("actualFootContact",ServerLevel.class,Villager.class);
                 safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,Entity.class);safe.setAccessible(true);
                 for(var at:f.blocks.keySet())retain(at.getX()>>4,at.getZ()>>4);
@@ -167,14 +169,24 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
                 probe();
                 navigate.invoke(null,level,body,target,next.position(),project,next);
                 var selected=body.getNavigation().getPath();queries.put("first_installed_path",path(selected));
+                queries.put("occupied_start_retirement",Map.of(
+                        "scope","Explicit construction-owner retirement of the already occupied rounded anchor; not automatic native retirement or floor arrival",
+                        "native_query_index",firstSupportedProbe.getNextNodeIndex(),"installed_index",selected==null?-1:selected.getNextNodeIndex(),
+                        "original_anchor_preserved",selected!=null&&selected.getNodeCount()>0
+                                &&selected.getNode(0).asBlockPos().equals(firstSupportedProbe.getNode(0).asBlockPos())));
                 h.assertTrue(body.position().equals(initial)&&selected!=null&&selected.canReach()&&selected.getEndNode()!=null
                                 &&selected.getTarget().equals(selected.getEndNode().asBlockPos())
                                 &&selected.getTarget().getY()==target.groundY()+1
-                                &&selected.getNodeCount()>=2&&selected.getNextNodeIndex()==0
+                                &&selected.getNodeCount()>=2&&selected.getNextNodeIndex()==1&&!selected.isDone()
+                                &&selected.getNode(0).asBlockPos().equals(firstSupportedProbe.getNode(0).asBlockPos())
                                 &&selected.getNode(0).y==(int)Math.ceil(body.getY())
+                                &&selected.getNode(1).y==target.groundY()+1
                                 &&!(Boolean)safe.invoke(null,level,selected.getNode(0).asBlockPos(),body)
                                 &&(Boolean)supported.invoke(null,level,body,selected),
-                        "The unchanged captured pose selects an exact supported native floor route with its original rounded stair node before physical departure");
+                        "The unchanged captured pose retains the exact native route and rounded anchor while its owner selects the unfinished lower node for physical departure");
+                h.assertTrue(!(Boolean)retireStart.invoke(null,level,body,selected)&&selected.getNextNodeIndex()==1&&!selected.isDone(),
+                        "Replaying occupied-anchor preparation cannot retire the next native floor node or fabricate arrival");
+                queries.put("already_retired_anchor_replay_rejected",true);
                 probed=true;nextNavigationTick=level.getGameTime()+10;
             }
             var path=body.getNavigation().getPath();
@@ -188,7 +200,7 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
                 passed=true;observe("actual_work_attendance");close();h.succeed();return;
             }
             // This is the same cadence used by CityLifeService.tickPhysical.
-            // No path nodes, body positions, AI memories or clocks are written.
+            // No node coordinates, body positions, AI memories or clocks are written.
             if(level.getGameTime()>=nextNavigationTick){navigate.invoke(null,level,body,target,next.position(),project,next);nextNavigationTick=level.getGameTime()+10;}
         }
 
@@ -214,6 +226,10 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
             // stair origin is admitted. The physical regression does not
             // require the production owner to choose an intermediate landing.
             rejectUnsafeDepartures(firstSupportedProbe);
+            h.assertTrue((Boolean)startDeparture.invoke(null,level,body,firstSupportedProbe)
+                            &&!(Boolean)retireStart.invoke(null,level,body,firstSupportedProbe)&&firstSupportedProbe.getNextNodeIndex()==0,
+                    "An independently clear queried route cannot retire its start until the original travel owner actually installs that same path");
+            queries.put("uninstalled_native_path_retirement_rejected",true);
             h.assertTrue(body.position().equals(position)&&level.getGameTime()==tick&&body.getNavigation().getPath()==active&&project.cursor()==PREFIX&&cargo()==2,
                     "Bounded native queries may update target caching but never install a route, move the body or settle retained work");
         }
@@ -243,7 +259,8 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
                     "The real original stair obstructs fractional-height centering while its native rounded node is clear within the ordinary step height");
             try{
                 level.setBlock(stair,Blocks.AIR.defaultBlockState(),2);
-                h.assertTrue(body.onGround()&&!(Boolean)contact.invoke(null,level,body)&&!(Boolean)supported.invoke(null,level,body,path),
+                h.assertTrue(body.onGround()&&!(Boolean)contact.invoke(null,level,body)&&!(Boolean)supported.invoke(null,level,body,path)
+                                &&!(Boolean)startDeparture.invoke(null,level,body,path),
                         "A stale grounded flag cannot admit the rounded origin after its actual supporting stair is absent");
                 controls.add("missing_actual_stair_contact_rejected");
             }finally{level.setBlock(stair,original,2);}
@@ -256,7 +273,8 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
                 h.assertTrue(!blocker.getBoundingBox().intersects(body.getBoundingBox())&&level.addFreshEntity(blocker),
                         "The owned blocker occupies the nominal native origin without overlapping the actual worker");
                 var centered=body.getBoundingBox().move(Vec3.atBottomCenterOf(first).subtract(body.position()));
-                h.assertTrue(level.getEntities(body,centered,e->e==blocker).contains(blocker)&&!(Boolean)supported.invoke(null,level,body,path),
+                h.assertTrue(level.getEntities(body,centered,e->e==blocker).contains(blocker)&&!(Boolean)supported.invoke(null,level,body,path)
+                                &&!(Boolean)startDeparture.invoke(null,level,body,path),
                         "An actual living body at the native-height origin rejects the departure despite unchanged actual foot contact");
                 controls.add("occupied_native_height_origin_rejected");
             }finally{blocker.discard();}
@@ -273,7 +291,7 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
                                 &&level.noCollision(lowerBlocker,obstruction)&&level.addFreshEntity(lowerBlocker),
                         "The small native blocker occupies only the lower approach toward the first node outside the other checked body volumes");
                 h.assertTrue(level.getEntities(body,approach,e->e==lowerBlocker).contains(lowerBlocker)
-                                &&!(Boolean)supported.invoke(null,level,body,path),
+                                &&!(Boolean)supported.invoke(null,level,body,path)&&!(Boolean)startDeparture.invoke(null,level,body,path),
                         "A living obstruction below the raised nominal center rejects the real first-waypoint approach");
                 controls.add("occupied_lower_first_approach_rejected");
             }finally{lowerBlocker.discard();}
@@ -293,7 +311,7 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
                                 &&level.noCollision(cornerBlocker,obstruction)&&level.addFreshEntity(cornerBlocker),
                         "The native blocker occupies the lower turn corner over the original sturdy floor outside both straight approaches and other checked volumes");
                 h.assertTrue(level.getEntities(body,approach.minmax(horizontal),e->e==cornerBlocker).contains(cornerBlocker)
-                                &&!(Boolean)supported.invoke(null,level,body,path),
+                                &&!(Boolean)supported.invoke(null,level,body,path)&&!(Boolean)startDeparture.invoke(null,level,body,path),
                         "A living obstruction in the first-to-next turn corner rejects the rounded stair route");
                 controls.add("occupied_lower_turn_corner_rejected");
             }finally{cornerBlocker.discard();}
@@ -301,12 +319,13 @@ public final class NativeSocietyGrowthStairDepartureGameTests {
             try{
                 level.setBlock(floor,Blocks.IRON_BARS.defaultBlockState(),2);
                 h.assertTrue((Boolean)contact.invoke(null,level,body)&&!(Boolean)safe.invoke(null,level,path.getNode(1).asBlockPos(),body)
-                                &&!(Boolean)supported.invoke(null,level,body,path),
+                                &&!(Boolean)supported.invoke(null,level,body,path)&&!(Boolean)startDeparture.invoke(null,level,body,path),
                         "The occupied stair exception never admits a later native node on an unsupported narrow top");
                 controls.add("unsafe_next_floor_support_rejected");
             }finally{level.setBlock(floor,foundation,2);}
             h.assertTrue(level.getBlockState(stair).equals(original)&&level.getBlockState(floor).equals(foundation)
-                            &&InfrastructureGeneration.developmentClear(level,target,steps,PREFIX)&&(Boolean)supported.invoke(null,level,body,path),
+                            &&InfrastructureGeneration.developmentClear(level,target,steps,PREFIX)&&(Boolean)supported.invoke(null,level,body,path)
+                            &&(Boolean)startDeparture.invoke(null,level,body,path)&&path.getNextNodeIndex()==0,
                     "Every negative control restores the exact paid prefix before any native movement begins");
             queries.put("negative_controls",List.copyOf(controls));
         }

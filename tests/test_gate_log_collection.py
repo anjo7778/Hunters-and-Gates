@@ -123,7 +123,9 @@ class GateLogCollectionTests(unittest.TestCase):
         result = self.collect()
         path = self.root / "test-results/powers/gametest-world/gate-lifecycle-observations.json"
         retained = json.loads(path.read_text())
-        self.assertEqual(len(retained["groups"]), 60)
+        # Five native cases plus unattributed lines, for all eleven known
+        # prefixes including an unavailable lifecycle-observer receipt.
+        self.assertEqual(len(retained["groups"]), 66)
         self.assertLessEqual(path.stat().st_size, evidence.GATE_OUTPUT_BYTES)
         self.assertEqual(result["gate_lifecycle_diagnostics"]["gametest-world"]["bytes"], path.stat().st_size)
         self.assertEqual(retained["status"], "diagnostic_only")

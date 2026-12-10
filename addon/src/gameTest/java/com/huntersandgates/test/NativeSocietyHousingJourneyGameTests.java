@@ -65,6 +65,22 @@ public final class NativeSocietyHousingJourneyGameTests {
         private static final int DAMAGE_EVENT_LIMIT=16, AUTOMOBILE_LIMIT=8, HITBOX_LIMIT=16, PASSENGER_LIMIT=8;
         private static final double AUTOMOBILE_RADIUS=6;
         private static final String AUTOMOBILE_TYPE="automobility:automobile", HITBOX_TYPE="automobility:hitbox";
+        private static final List<String> CONSTRUCTION_MOVEMENT_FIELDS=List.of(
+                "tick","entity_tick","position","preceding_observed_position","observed_tick_displacement","delta_movement",
+                "on_ground","alive","removed","passenger","engineer_body","engineer_registered_body","engineer_native_ride",
+                "native_activity","native_last_damage","yaw","pitch","head_yaw","body_box","native_speed","jumping",
+                "jump_control_requested","forward_input","strafe_input","vertical_input","fall_distance","horizontal_collision",
+                "vertical_collision","vertical_collision_below","native_profession","job","routine","location","destination","trip",
+                "cursor","project_worker","commissioned","work_target","cargo_item","cargo_count","cargo_read_error","navigation_done",
+                "native_cache_target","navigation_path","move_control","brain_walk_target","brain_path","brain_path_is_navigation_path",
+                "brain_look_target","brain_cannot_reach_since","brain_job_site","underfoot","feet_cell","loaded_grade_neighborhood",
+                "collision_neighborhood_loaded","nearby_collision_entity_count","nearby_collision_entities");
+        private static final List<String> CONSTRUCTION_PROGRESS_FIELDS=List.of(
+                "stage","tick","native_cycle","position","engineer_body","engineer_registered_body","engineer_native_ride",
+                "location","destination","trip","cursor","escrow","commissioned","construction_finished_tick","actual_pickups",
+                "carried_item","carried_count","cargo_return","cargo_read_error","utility_observations","walked","largest_tick_step",
+                "last_paid_placement_tick","path_target","path_end","path_can_reach","path_done","native_activity","held_navigation_path",
+                "held_on_ground","held_body_box","held_brain_walk_target","held_brain_path");
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture society;
         final ServerLevel level;
@@ -74,6 +90,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         Map<String, Object> apartmentObserverAdmission = Map.of();
         final List<Map<String, Object>> trace = new ArrayList<>();
         final ArrayDeque<Map<String, Object>> movementTail = new ArrayDeque<>();
+        long movementRowsObserved;
         final ArrayDeque<Map<String,Object>> damageEvents=new ArrayDeque<>();
         long observedDamageStamp=Long.MIN_VALUE,damageEventCount;
         float observedDamageHealth=Float.NaN;
@@ -896,7 +913,60 @@ public final class NativeSocietyHousingJourneyGameTests {
                                 "alive", e.isAlive(), "collidable", e.canBeCollidedWith(), "passenger", e.isPassenger())).toList());
             }
             observeDamageBoundary(row,damage);
+            movementRowsObserved++;
             movementTail.addLast(row); while (movementTail.size() > 256) movementTail.removeFirst();
+        }
+
+        /** Preserve already-recorded worker operands independently of the much
+         * larger household/economy receipt. This performs no new native query,
+         * admission, movement observation or capture; retained values are the
+         * exact original sample values, with explicit row/byte omissions. */
+        private void retainConstructionOperands(){
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","diagnostic_only");
+                row.put("scope","Bounded selections from original worker movement and progress samples before cleanup; not a new gameplay observation or acceptance receipt.");
+                row.put("source",System.getProperty("huntersgates.roadHandlingSource","local"));row.put("fixture_passed",passed);
+                row.put("stage",lastStage);row.put("started_tick",started);row.put("build_tick_limit",BUILD_TICKS);
+                row.put("last_paid_placement_tick",lastPlacement);row.put("construction_finished_tick",commissionedTick);
+                row.put("expected_steps",EXPECTED_STEPS);row.put("pickups",pickups);row.put("walked",walked);row.put("largest_tick_step",largestStep);
+                var finalProject=new LinkedHashMap<String,Object>();finalProject.put("present",project!=null);
+                if(project!=null){
+                    finalProject.put("cursor",project.cursor());finalProject.put("worker",project.worker());
+                    finalProject.put("escrow",project.escrow());finalProject.put("commissioned",project.commissioned());
+                    finalProject.put("repair_index",project.repairIndex());
+                    try{finalProject.put("cargo_item",cargoItem());finalProject.put("cargo_count",cargoCount());finalProject.put("cargo_return",cargoReturn());}
+                    catch(ReflectiveOperationException unreadable){finalProject.put("cargo_read_error",unreadable.toString());}
+                }
+                row.put("final_project",finalProject);row.put("movement_rows_observed",movementRowsObserved);
+                row.put("movement_rows_evicted_before_retained_ring",Math.max(0,movementRowsObserved-movementTail.size()));
+                row.put("movement",constructionRows(new ArrayList<>(movementTail),CONSTRUCTION_MOVEMENT_FIELDS,256,3*1024*1024,
+                        Math.max(0,movementRowsObserved-movementTail.size()),false));
+                row.put("native_progress_milestones",constructionRows(trace,CONSTRUCTION_PROGRESS_FIELDS,64,2*1024*1024,0,true));
+                row.put("latest_progress",constructionRows(trace,CONSTRUCTION_PROGRESS_FIELDS,32,2*1024*1024,0,false));
+                var folder=Path.of("housing-journey-evidence");Files.createDirectories(folder);
+                Files.writeString(folder.resolve("house-construction-observations.json"),new GsonBuilder().create().toJson(row));
+            }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve bounded house construction operands",failure);}
+        }
+        private static Map<String,Object> constructionRows(List<Map<String,Object>> samples,List<String> fields,
+                                                            int limit,int byteLimit,long firstIndex,boolean milestones){
+            var rows=new ArrayList<Map<String,Object>>();var gson=new GsonBuilder().create();
+            int eligible=0,selected=0,byteOmissions=0;long bytes=0;
+            for(int i=samples.size()-1;i>=0;i--){
+                var original=samples.get(i);
+                if(milestones&&!String.valueOf(original.get("stage")).startsWith("native_"))continue;
+                eligible++;if(selected>=limit)continue;selected++;
+                var sample=new LinkedHashMap<String,Object>();sample.put("original_sample_index",firstIndex+i);
+                for(var field:fields)if(original.containsKey(field))sample.put(field,original.get(field));
+                int size=gson.toJson(sample).getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
+                if(bytes+size>byteLimit){byteOmissions++;continue;}
+                bytes+=size;rows.add(sample);
+            }
+            Collections.reverse(rows);var result=new LinkedHashMap<String,Object>();
+            result.put("source_sample_count",samples.size());result.put("eligible_sample_count",eligible);
+            result.put("source_rows_outside_selected_scope",samples.size()-eligible);result.put("selected_fields",fields);
+            result.put("row_limit",limit);result.put("row_payload_byte_limit",byteLimit);result.put("retained_row_payload_bytes",bytes);
+            result.put("rows_omitted_by_row_limit",Math.max(0,eligible-limit));result.put("rows_omitted_by_byte_limit",byteOmissions);
+            result.put("rows_retained",rows.size());result.put("rows",rows);return result;
         }
 
         private void observeDamageBoundary(Map<String,Object> movement,Map<String,Object> damage){
@@ -1458,6 +1528,7 @@ public final class NativeSocietyHousingJourneyGameTests {
             RuntimeException receiptFailure = null; var cleanupFailures = new ArrayList<Throwable>();
             retainResidentEntryOperands();
             retainDamageOperands();
+            retainConstructionOperands();
             try {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");
                 var evidence = new LinkedHashMap<String, Object>();
@@ -1495,6 +1566,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 evidence.put("last_native_movement_ticks", List.copyOf(movementTail));
                 evidence.put("movement_diagnostic_limits", Map.of("ticks", 256, "nodes_per_path", 512, "edge_columns", 25, "nearby_entities", 16));
                 evidence.put("damage_observation_file","house-damage-observations.json");
+                evidence.put("construction_observation_file","house-construction-observations.json");
                 var folder = Path.of("housing-journey-evidence"); Files.createDirectories(folder);
                 Files.writeString(folder.resolve("full-house-occupancy.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
             } catch (Exception failure) {

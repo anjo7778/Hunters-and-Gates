@@ -742,6 +742,7 @@ public final class CityDevelopment {
         var installed=body.getNavigation().getPath();
         if(installed!=null){
             if(exactPath(installed,destination)&&supportedPath(level,body,installed)){
+                retireOccupiedRoundedStart(level,body,installed);
                 rememberNativePath(level,body,installed);return true;
             }
             body.getNavigation().stop();return false;
@@ -756,6 +757,51 @@ public final class CityDevelopment {
         for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
             if(!level.hasChunk(x,z))return true;
         return false;
+    }
+    /** A rounded stair node can describe the contact already under this body,
+     * not a place it must first enter. Native MoveControl jumps when the body
+     * center enters that stair cell below the shape's top, even when the next
+     * wanted point is lower. After the original travel owner installs its
+     * independently admitted path, retire only that occupied anchor before a
+     * native tick can follow it. Coordinates, endpoint and native physics stay
+     * unchanged; the next lower node is still unfinished and must be reached. */
+    private static boolean retireOccupiedRoundedStart(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
+        if(body==null||path==null||body.getNavigation().getPath()!=path||!roundedStartDepartureClear(level,body,path))return false;
+        path.advance();return true;
+    }
+    private static boolean roundedStartDepartureClear(ServerLevel level,Villager body,net.minecraft.world.level.pathfinder.Path path){
+        if(level==null||body==null||path==null||body.level()!=level||!level.getServer().isSameThread()
+                ||level.getEntity(body.getUUID())!=body||!body.isAlive()||body.isRemoved()||body.isPassenger()
+                ||body.isNoAi()||body.isNoGravity()||body.isSleeping()||!body.onGround()
+                ||path.getNextNodeIndex()!=0||path.getNodeCount()<2||path.getTarget()==null
+                ||!exactPath(path,path.getTarget()))return false;
+        var first=path.getNode(0).asBlockPos();var next=path.getNode(1).asBlockPos();var support=first.below();
+        if(first.getY()!=(int)Math.ceil(body.getY())||first.getY()<=body.getY()||next.getY()>=body.getY()
+                ||body.blockPosition().equals(support)||CityLifeService.safeSpawn(level,first,body)
+                ||!supportedPath(level,body,path)||!roundedStairOrigin(level,body,first,next,body.getBoundingBox()))return false;
+        var destination=Vec3.atBottomCenterOf(next);
+        // Do not steer the center back through the stair cell whose native
+        // obstacle test caused the jump. This conservative horizontal envelope
+        // includes both the actual center and the next native floor center.
+        if(Math.max(body.getX(),destination.x)>support.getX()&&Math.min(body.getX(),destination.x)<support.getX()+1
+                &&Math.max(body.getZ(),destination.z)>support.getZ()&&Math.min(body.getZ(),destination.z)<support.getZ()+1)return false;
+        // Independently inspect the entire actual-body-to-next volume down to
+        // the lower floor. Only the same already-contacted stair may intersect
+        // it: horizontal clearance above that contact is still required by the
+        // unchanged fractionalPathStart admission, so no upper obstacle is
+        // waived. Fluids, other blocks, living bodies and the border stay out.
+        var sweep=body.getBoundingBox().expandTowards(destination.subtract(body.position()));
+        for(int x=Math.floorDiv((int)Math.floor(sweep.minX),16);x<=Math.floorDiv((int)Math.floor(sweep.maxX),16);x++)
+            for(int z=Math.floorDiv((int)Math.floor(sweep.minZ),16);z<=Math.floorDiv((int)Math.floor(sweep.maxZ),16);z++)
+                if(level.getChunkSource().getChunkNow(x,z)==null)return false;
+        if(level.containsAnyLiquid(sweep)||!level.getEntityCollisions(body,sweep).isEmpty()
+                ||!level.getEntities(body,sweep,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())return false;
+        var border=level.getWorldBorder();
+        if(border.isInsideCloseToBorder(body,sweep)
+                &&Shapes.joinIsNotEmpty(border.getCollisionShape(),Shapes.create(sweep),BooleanOp.AND))return false;
+        var collisions=new BlockCollisions<Boolean>(level,body,sweep,false,(pos,collision)->pos.equals(support));
+        while(collisions.hasNext())if(!collisions.next())return false;
+        return true;
     }
     private static boolean exactPath(net.minecraft.world.level.pathfinder.Path path,BlockPos destination){
         return path.canReach()&&path.getTarget().equals(destination)&&path.getEndNode()!=null

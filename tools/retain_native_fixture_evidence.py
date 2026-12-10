@@ -21,6 +21,8 @@ GROUPS = (
     ("native-arrival-evidence", "*.json"),
     ("world/development-custody-evidence", "*.json"),
     ("world/colossus-mastery-evidence", "*.json"),
+    ("world/weapon-funds-evidence", "*.json"),
+    ("world/native-gate-lifecycle-evidence", "*.json"),
 )
 FILE_BYTES = 64 * 1024 * 1024
 TOTAL_BYTES = 128 * 1024 * 1024

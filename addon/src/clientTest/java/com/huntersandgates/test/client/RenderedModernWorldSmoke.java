@@ -17,6 +17,7 @@ import com.huntersandgates.transport.service.MtrJourneyServer;
 import com.huntersandgates.transport.service.RailInfrastructureServer;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.nio.file.Files;
@@ -31,6 +32,10 @@ import java.util.function.Function;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.ViewArea;
+import net.minecraft.client.renderer.chunk.RenderRegionCache;
+import net.minecraft.client.renderer.chunk.SectionRenderDispatcher;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -129,6 +134,11 @@ public final class RenderedModernWorldSmoke {
     private Map<String,Object> gallerySceneEvidence=Map.of();
     private CompletableFuture<Boolean> galleryRelocation;
     private int galleryRaiseRequests;
+    private SceneTarget galleryMeshTarget;
+    private final Map<BlockPos,Map<String,Object>> galleryMeshRequests=new LinkedHashMap<>();
+    private final Map<BlockPos,Integer> galleryMeshCompletions=new HashMap<>();
+    private int galleryMeshStartedFrame,galleryMeshRequestFrame=-1;
+    private java.lang.reflect.Field galleryViewAreaField;
     private long walletBefore,walletSaved,betaWarningSeen;
     private long savedGameTime,savedNativeClock;
     private Set<Long> savedFleet=Set.of();
@@ -572,6 +582,7 @@ public final class RenderedModernWorldSmoke {
     private boolean galleryReady(){
         if(galleryRelocation!=null){if(!galleryRelocation.isDone())return false;galleryRelocation.join();galleryRelocation=null;}
         var target=sceneTarget;if(!viewReady()||target==null||!target.facility().equals(observed.id()))return false;
+        if(galleryMeshTarget!=target){galleryMeshTarget=target;galleryMeshRequests.clear();galleryMeshCompletions.clear();galleryMeshStartedFrame=worldFrames;galleryMeshRequestFrame=-1;}
         var camera=mc.gameRenderer.getMainCamera();var from=camera.getPosition();var look=camera.getLookVector();
         if(from.distanceToSqr(mc.player.getEyePosition())>=4)return false;
         var frustum=mc.levelRenderer.getFrustum();if(frustum==null)return false;
@@ -590,6 +601,7 @@ public final class RenderedModernWorldSmoke {
             var chunk=inRange&&visible?mc.level.getChunkSource().getChunk(x,z,ChunkStatus.FULL,false):null;
             boolean full=chunk!=null,empty=full&&chunk.getSection(mc.level.getSectionIndex(sy*16)).hasOnlyAir();
             boolean compiled=full&&mc.levelRenderer.isSectionCompiled(origin);
+            prepareGalleryMesh(origin,inRange&&visible,full,empty,compiled);
             if(inRange&&visible)sectionsReady&=full&&(empty||compiled);
             sections.add(Map.of("section",List.of(x,sy,z),"in_view_distance",inRange,"in_frustum",visible,"full",full,"empty",empty,"compiled",compiled));
         }
@@ -602,7 +614,7 @@ public final class RenderedModernWorldSmoke {
         var receipt=new LinkedHashMap<String,Object>();receipt.put("facility",target.facility());receipt.put("scan_sha256",((Map<?,?>)facilityEvidence.get(target.facility())).get("sha256"));
         receipt.put("world_frame",worldFrames);receipt.put("camera_position",List.of(from.x,from.y,from.z));receipt.put("camera_look",List.of(look.x(),look.y(),look.z()));receipt.put("camera_type",mc.options.getCameraType().name());
         receipt.put("render_distance",distance);receipt.put("observer_raise_requests",galleryRaiseRequests);receipt.put("target",target.receipt());receipt.put("target_matches",matches);receipt.put("target_compiled",compiled);receipt.put("target_in_frustum",visible);receipt.put("aim_dot",aimDot);
-        receipt.put("ray_chunks",List.copyOf(columns));receipt.put("sections",List.copyOf(sections));receipt.put("line_of_sight",Map.of("type",hit==null?"UNLOADED":hit.getType().name(),"position",hit==null?List.of():List.of(hit.getBlockPos().getX(),hit.getBlockPos().getY(),hit.getBlockPos().getZ())));receipt.put("ready",ready);gallerySceneEvidence=Map.copyOf(receipt);
+        receipt.put("ray_chunks",List.copyOf(columns));receipt.put("sections",List.copyOf(sections));receipt.put("native_mesh_preparation",galleryMeshPreparation());receipt.put("line_of_sight",Map.of("type",hit==null?"UNLOADED":hit.getType().name(),"position",hit==null?List.of():List.of(hit.getBlockPos().getX(),hit.getBlockPos().getY(),hit.getBlockPos().getZ())));receipt.put("ready",ready);gallerySceneEvidence=Map.copyOf(receipt);
         // Move only the disposable observer when actual loaded geometry occludes
         // its target. All three attempts share the current step and total clocks.
         if(resident&&matches&&visible&&aimDot>.98&&hit!=null&&hit.getType()==HitResult.Type.BLOCK&&!clear&&galleryRaiseRequests<3){
@@ -610,6 +622,43 @@ public final class RenderedModernWorldSmoke {
             galleryRelocation=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null,"Gallery observer disappeared");positionObserver(player,higher);return true;});
         }
         return ready;
+    }
+    private void prepareGalleryMesh(BlockPos origin,boolean required,boolean full,boolean empty,boolean compiled){
+        var request=galleryMeshRequests.get(origin);
+        if(request!=null&&compiled&&worldFrames>(int)request.get("requested_world_frame"))galleryMeshCompletions.putIfAbsent(origin,worldFrames);
+        if(!required||!full||empty||compiled||request!=null||worldFrames-galleryMeshStartedFrame<40||galleryMeshRequestFrame==worldFrames)return;
+        RenderSystem.assertOnRenderThread();
+        // A frustum can intersect an enclosed foundation which the native
+        // occlusion graph never schedules. Prepare its real mesh once; neither
+        // a request nor this diagnostic receipt can satisfy the readiness gate.
+        int cx=Math.floorDiv(origin.getX(),16),cz=Math.floorDiv(origin.getZ(),16);
+        var neighbors=new ArrayList<List<Integer>>();
+        for(int z=cz-1;z<=cz+1;z++)for(int x=cx-1;x<=cx+1;x++){
+            if(mc.level.getChunkSource().getChunk(x,z,ChunkStatus.FULL,false)==null)return;
+            neighbors.add(List.of(x,z));
+        }
+        ViewArea area;
+        try{
+            if(galleryViewAreaField==null){galleryViewAreaField=LevelRenderer.class.getDeclaredField("viewArea");galleryViewAreaField.setAccessible(true);}
+            area=(ViewArea)galleryViewAreaField.get(mc.levelRenderer);
+        }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot inspect the original native gallery render sections",error);}
+        if(area==null)return;
+        check(area.sections.length<=4096,"Native gallery render-section lookup exceeds its finite bound");
+        SectionRenderDispatcher.RenderSection found=null;
+        for(var section:area.sections)if(section.getOrigin().equals(origin)){found=section;break;}
+        check(found!=null,"Required gallery section has no matching native render section");
+        if(found.getCompiled()!=SectionRenderDispatcher.CompiledSection.UNCOMPILED)return;
+        check(galleryMeshRequests.size()<512,"Gallery mesh preparation exceeds the original facility-section bound");
+        galleryMeshRequests.put(origin.immutable(),Map.of("section",List.of(cx,Math.floorDiv(origin.getY(),16),cz),"requested_world_frame",worldFrames,"full_neighbor_columns",List.copyOf(neighbors)));
+        galleryMeshRequestFrame=worldFrames;
+        found.rebuildSectionAsync(mc.levelRenderer.getSectionRenderDispatcher(),new RenderRegionCache());
+    }
+    private Map<String,Object> galleryMeshPreparation(){
+        var requests=new ArrayList<Map<String,Object>>();
+        galleryMeshRequests.forEach((origin,request)->{var row=new LinkedHashMap<String,Object>(request);row.put("observed_compiled_world_frame",galleryMeshCompletions.getOrDefault(origin,0));requests.add(Map.copyOf(row));});
+        return Map.of("scope","Explicit native mesh preparation, not a claim of ordinary occlusion-graph scheduling; completion is a later observed native compiled state",
+                "api","RenderSection.rebuildSectionAsync","grace_world_frames",40,"request_limit",512,"requests_per_section",1,"requests_per_world_frame",1,
+                "lookup_section_limit",4096,"requests",List.copyOf(requests));
     }
     private boolean section(CityTerminalNetwork.Section wanted){return mc.screen instanceof CityTerminalScreen s&&s.snapshot().section()==wanted;}
     private String terminalMessage(){return mc.screen instanceof CityTerminalScreen s?s.snapshot().message():"";}

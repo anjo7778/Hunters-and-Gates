@@ -317,6 +317,37 @@ class ModernGalleryReadinessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "visible compiled native section"):
             modern.validate_scene(altered, self.scan)
 
+    def test_native_mesh_requests_cannot_substitute_for_actual_compilation(self):
+        target = [v // 16 for v in self.scan["scene_target"]["position"]]
+        for completion in (0, 99):
+            with self.subTest(observed_compiled_world_frame=completion):
+                altered = deepcopy(self.capture)
+                scene = altered["scene_readiness"]
+                other = next(s for s in scene["sections"] if s["section"] != target)
+                other["compiled"] = False
+                scene["native_mesh_preparation"] = {"api": "RenderSection.rebuildSectionAsync",
+                    "requests": [{"section": other["section"], "requested_world_frame": 90,
+                                  "observed_compiled_world_frame": completion}]}
+                with self.assertRaisesRegex(ValueError, "visible native gallery section is unloaded or uncompiled"):
+                    modern.validate_scene(altered, self.scan)
+
+    def test_native_mesh_requests_cannot_substitute_for_full_residency_or_visible_target(self):
+        for key, value in (("target_compiled", False), ("target_in_frustum", False),
+                           ("target_matches", False)):
+            altered = deepcopy(self.capture)
+            scene = altered["scene_readiness"]
+            scene["native_mesh_preparation"] = {"requests": [{"requested_world_frame": 90,
+                                                               "observed_compiled_world_frame": 99}]}
+            scene[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                modern.validate_scene(altered, self.scan)
+        altered = deepcopy(self.capture)
+        scene = altered["scene_readiness"]
+        scene["native_mesh_preparation"] = {"requests": [{"observed_compiled_world_frame": 99}]}
+        scene["ray_chunks"][0]["full"] = False
+        with self.assertRaisesRegex(ValueError, "unloaded, duplicated or unrelated client FULL chunk"):
+            modern.validate_scene(altered, self.scan)
+
     def test_airport_sections_outside_original_native_view_are_accounted_for(self):
         facility = "f/0/0/airport/0"
         scan = synthetic_report()["facilities"][facility]

@@ -446,6 +446,7 @@ final class RenderedMunicipalCommissioning {
         diagnostic.put("traffic_density",transport==null?-1:transport.options().trafficDensity());
         diagnostic.put("transport_clock",TransportService.clock(player.server));
         diagnostic.put("ticket",tripObservation(transport,ticket));diagnostic.put("vehicle",vehicleObservation(level,transport,ticket,vehicle));
+        diagnostic.put("native_road_admission",ticket==null?Map.of():RoadTrafficServer.admissionDiagnostics(level,ticket.id()));
         diagnostic.put("native_vehicle_diagnostic",vehicle!=null&&vehicle.getUUID().toString().equals(vehicleDiagnostic.get("entity_uuid"))
                 &&ticket.id().toString().equals(vehicleDiagnostic.get("trip"))?vehicleDiagnostic:Map.of());
         diagnostic.put("body",entityObservation(level,body));

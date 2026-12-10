@@ -259,6 +259,7 @@ public final class RenderedModernWorldSmoke {
             check(municipalCommissioning.prepared(p),"Original municipal owners were not ready for a cold observation");
         });
         serverAction("observe original engineers beginning generated municipal work",p->municipalCommissioning.begin(p,"initial generated startup"));
+        capture("municipal_initial",false,this::joined);
         // Each fixed milestone requires original physical work under the same
         // per-step watchdog. Concurrent consumers need not leave all tanks full,
         // and no observed progress renews an existing step's deadline.

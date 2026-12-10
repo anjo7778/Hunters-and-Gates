@@ -36,6 +36,11 @@ import net.minecraft.world.phys.Vec3;
 public final class RoadTrafficServer {
     private record Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path) {}
     private static final Map<ServerLevel, Map<UUID, Drive>> ACTIVE = new WeakHashMap<>();
+    // Bounded observations only in the existing disposable rendered fixture.
+    // Values are captured at the original decisions, never by rerunning them.
+    private static final boolean OBSERVE_ADMISSION=Boolean.getBoolean("huntersgates.modernSmoke");
+    private static final Map<ServerLevel,Map<UUID,Map<String,Object>>> ADMISSION=new WeakHashMap<>();
+    private static final Map<ServerLevel,Map<String,Object>> ADMISSION_WINDOW=new WeakHashMap<>();
     private static final String PROGRESS = "huntersgates_progress";
     private static final String STUCK = "huntersgates_stuck";
     private static final String GENERATION = "huntersgates_generation";
@@ -195,6 +200,8 @@ public final class RoadTrafficServer {
         }
         if (level.getGameTime() % 20 == 0 && state.options().trafficDensity() > 0) {
             int budget = Math.min(4, state.options().trafficDensity() - active.size());
+            if(OBSERVE_ADMISSION)ADMISSION_WINDOW.put(level,Map.of("game_tick",level.getGameTime(),
+                    "active_drives",active.size(),"traffic_density",state.options().trafficDensity(),"budget",budget));
             for (Trip trip : state.trips()) {
                 if (budget <= 0) break;
                 Route route = state.route(trip.currentRoute());
@@ -212,7 +219,8 @@ public final class RoadTrafficServer {
                     continue;
                 }
                 var current=TransportService.currentRoadPosition(level.getServer(),trip.id());
-                if(current.isEmpty()||!nearPlayer(level,current.get(),96))continue;
+                if(current.isEmpty()){admissionFailure(level,trip,"missing_current_road_position",null,"");continue;}
+                if(!nearPlayer(level,current.get(),96)){admissionFailure(level,trip,"no_customer_in_original_96_block_range",current.get(),"");continue;}
                 AutomobileEntity auto = begin(level, state, trip);
                 if (auto != null) {
                     if(freight){budget--;continue;}
@@ -394,15 +402,32 @@ public final class RoadTrafficServer {
         return ok("Dispatch cancellation requested. The real ambulance must stop safely before refund.",trip.id());
     }
 
+    private static AutomobileEntity admissionFailure(ServerLevel level,Trip trip,String reason,Vec3 position,String detail){
+        if(!OBSERVE_ADMISSION)return null;
+        var entries=ADMISSION.computeIfAbsent(level,ignored->new java.util.LinkedHashMap<>());
+        if(!entries.containsKey(trip.id())&&entries.size()>=64)entries.remove(entries.keySet().iterator().next());
+        var row=new java.util.LinkedHashMap<String,Object>();row.put("game_tick",level.getGameTime());row.put("trip",trip.id().toString());
+        row.put("route",trip.currentRoute());row.put("reason",reason);row.put("elapsed",trip.elapsed());
+        row.put("position",position==null?List.of():List.of(position.x,position.y,position.z));
+        row.put("detail",detail.length()>2048?detail.substring(0,2048):detail);entries.put(trip.id(),Map.copyOf(row));return null;
+    }
+    /** Read-only last original admission decision; no route, collision or native constructor is rerun. */
+    public static Map<String,Object> admissionDiagnostics(ServerLevel level,UUID trip){
+        if(!OBSERVE_ADMISSION||trip==null)return Map.of();
+        var entries=ADMISSION.get(level);var last=entries==null?Map.<String,Object>of():entries.getOrDefault(trip,Map.of());
+        return Map.of("last_original_decision",last,"last_original_window",ADMISSION_WINDOW.getOrDefault(level,Map.of()));
+    }
+
     private static AutomobileEntity begin(ServerLevel level, TransportState state, Trip trip) {
         Route route = state.route(trip.currentRoute());
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
-        if (path == null || !state.available(route)) return null;
+        if(path==null)return admissionFailure(level,trip,"missing_original_road_path",null,"");
+        if(!state.available(route))return admissionFailure(level,trip,"route_unavailable",null,"");
         var start = path.sample(Math.min(path.distance() - 1, trip.elapsed() * (double) path.distance() / Math.max(1, route.duration())), 2);
         Vec3 position = new Vec3(start.x(), start.y(), start.z());
         String run=trip.medicalDispatch()?trip.id()+":medical":route.mode()==Mode.BUS?route.id()+":"+trip.departureCycle():trip.id()+":"+trip.leg();
         Vehicle reserved=route.mode()==Mode.CAR?NpcVehicleTrips.reservedVehicle(state,trip):null;
-        if(route.mode()==Mode.CAR&&reserved==null)return null;
+        if(route.mode()==Mode.CAR&&reserved==null)return admissionFailure(level,trip,"missing_owned_car_reservation",position,"");
         UUID vehicleId = reserved==null?UUID.nameUUIDFromBytes(("fleet:"+run).getBytes(StandardCharsets.UTF_8)):reserved.id();
         Vehicle registration = state.vehicle(vehicleId);
         if(trip.medicalDispatch()&&!trip.dispatching()&&(registration==null||registration.status()!=VehicleStatus.STORED
@@ -412,10 +437,13 @@ public final class RoadTrafficServer {
             long cycle=TransportService.clock(level.getServer());
             if(!state.materialize(trip.id(),vehicleId,cycle))return null;SocietyServices.changed(level.getServer());return existing;
         }
-        if (!level.hasChunkAt(BlockPos.containing(position)) || !AutomobilityAdapter.clear(level, position, 3, 3)) return null;
-        if (!level.getEntitiesOfClass(AutomobileEntity.class, new net.minecraft.world.phys.AABB(position, position).inflate(5)).isEmpty()) return null;
+        if(!level.hasChunkAt(BlockPos.containing(position)))return admissionFailure(level,trip,"departure_chunk_unavailable",position,"");
+        if(!AutomobilityAdapter.clear(level,position,3,3))return admissionFailure(level,trip,"original_departure_clearance_rejected",position,"");
+        var nearby=level.getEntitiesOfClass(AutomobileEntity.class,new net.minecraft.world.phys.AABB(position,position).inflate(5));
+        if(!nearby.isEmpty())return admissionFailure(level,trip,"automobile_inside_original_departure_spacing",position,
+                OBSERVE_ADMISSION?nearby.stream().limit(8).map(e->e.getUUID()+"@"+e.position()).toList().toString():"");
         if (registration == null) {
-            if (state.vehicles().size() >= TransportState.MAX_VEHICLES) return null;
+            if(state.vehicles().size()>=TransportState.MAX_VEHICLES)return admissionFailure(level,trip,"original_vehicle_registry_full",position,"");
             UUID entityId = UUID.nameUUIDFromBytes(("native:" + vehicleId).getBytes(StandardCharsets.UTF_8));
             registration = new Vehicle(vehicleId, new Actor(ActorKind.PUBLIC, new UUID(0, route.country() + 1)),
                     trip.purpose() == Purpose.EMERGENCY ? "huntersgates:ambulance" : route.mode() == Mode.BUS ? "huntersgates:city_bus" : route.mode() == Mode.FREIGHT_ROAD ? "huntersgates:delivery_van" : "huntersgates:city_taxi",
@@ -423,7 +451,7 @@ public final class RoadTrafficServer {
             state.registerVehicle(registration);
         }
         if (level.getEntity(registration.entityId()) != null || registration.trip() != null && !NpcVehicleTrips.isReserved(state,trip,registration)
-                || registration.status() == VehicleStatus.WRECKED || registration.status()==VehicleStatus.RECOVERING) return null;
+                || registration.status() == VehicleStatus.WRECKED || registration.status()==VehicleStatus.RECOVERING)return admissionFailure(level,trip,"existing_native_identity_or_vehicle_reservation",position,"");
         var next = path.sample(Math.min(path.distance(), start.distance() + 4), 2);
         float yaw = (float) Math.toDegrees(Math.atan2(-(next.x() - start.x()), next.z() - start.z()));
         AutomobileEntity auto;
@@ -435,20 +463,20 @@ public final class RoadTrafficServer {
                 generation = Math.addExact(stored.getCompound("NeoForgeData").getLong(GENERATION), 1);
                 auto = AutomobilityAdapter.restoreAutonomous(level, registration.entityId(), stored, position); auto.setYRot(yaw);
             }
-        } catch (Exception unavailable) { return null; }
+        } catch(Exception unavailable){return admissionFailure(level,trip,"original_native_create_or_restore_exception",position,OBSERVE_ADMISSION?unavailable.getClass().getName()+":"+unavailable.getMessage():"");}
         auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, vehicleId);
         auto.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG, trip.id());
         auto.getPersistentData().putDouble(PROGRESS, start.distance()); auto.getPersistentData().putLong(GENERATION, generation);
         auto.getPersistentData().putLong(BOARD_UNTIL,level.getGameTime()+(route.mode()==Mode.BUS?80:0));
         auto.setCustomName(Component.literal(trip.purpose()==Purpose.EMERGENCY&&route.mode()==Mode.TAXI?"Medical ambulance":route.mode() == Mode.BUS ? "City shuttle" : route.mode() == Mode.FREIGHT_ROAD ? "Delivery vehicle" : "City taxi"));
         long cycle = TransportService.clock(level.getServer());
-        if (!state.materialize(trip.id(), vehicleId, cycle)) { auto.hitboxes.forEach(Entity::discard); return null; }
+        if(!state.materialize(trip.id(),vehicleId,cycle)){auto.hitboxes.forEach(Entity::discard);return admissionFailure(level,trip,"original_materialization_refused",position,"");}
         state.captureVehicle(vehicleId, AutomobilityAdapter.capture(auto).toString(), registration.odometer(), registration.condition(), VehicleStatus.TRAVELLING);
         if (!level.addFreshEntity(auto)) {
-            state.dematerialize(trip.id(), vehicleId, cycle); auto.hitboxes.forEach(Entity::discard); return null;
+            state.dematerialize(trip.id(),vehicleId,cycle);auto.hitboxes.forEach(Entity::discard);return admissionFailure(level,trip,"original_native_entity_publication_refused",position,"");
         }
         ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(), new Drive(trip.id(), vehicleId, path));
-        SocietyServices.changed(level.getServer()); return auto;
+        SocietyServices.changed(level.getServer());admissionFailure(level,trip,"native_published",position,"");return auto;
     }
 
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {

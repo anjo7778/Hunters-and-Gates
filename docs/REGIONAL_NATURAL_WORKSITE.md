@@ -22,3 +22,16 @@ The original registered working clerk must now have a successful current-cycle w
 
 
 The [exact f9f467e hosted native ore proof](verification/regional-natural-ores-f9f467e-passed/README.md) passed fresh and distinct-process reopen with two surviving original iron and eight coal witnesses. Original source, actual saved blocks, primary owners and depletion evidence remain retained. This generation/persistence component does not qualify reachable mining, sufficient replacement-tool iron, worker production or post-founding recurring supply.
+
+
+## Prospective bounded excavation
+
+[Original buried-ore analysis and new quarry source](verification/regional-original-quarry-source/README.md)
+record the actual input gap, strict new2x2x8generation-only soil witnesses and
+the existing attended extraction/tool/recipe transaction. Original schema1
+authority and saved bytes remain unchanged. New generation may spend32extra
+block reads (256total) to witness the real finite overburden, with the reason
+and all unchanged production/native acceptance bounds documented explicitly.
+The independent reader controls passed; compilation, actual original quarry
+generation and real-worker repeated mining/production remain unqualified.
+Construction-only and axe/pickaxe bootstrap integration remain required.

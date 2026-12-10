@@ -14,6 +14,12 @@ final class MunicipalOrePolicy {
         if(!canExtract(mask,index))throw new IllegalArgumentException("Unavailable finite ore cell");
         return mask|(1L<<index);
     }
+    /** Four desired ore/fuel cells may each require one32-cell original face.
+     * Unknown/incomplete bootstrap proofs pass reserve0; no new tool is assumed. */
+    static boolean preservesReplacementWear(int remaining,int current,int replacement,int backup){
+        return remaining>=0&&current>0&&current<=8&&remaining>=current&&replacement>=0&&replacement<=4*32&&backup>=0
+                &&(replacement==0||remaining-current>=replacement||backup>=replacement);
+    }
     record Work(long last,int ticks){
         Work{
             if(last<0||ticks<0||ticks>WORK_TICKS)throw new IllegalArgumentException("Invalid work");

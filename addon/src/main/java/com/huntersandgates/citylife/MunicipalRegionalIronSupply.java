@@ -62,14 +62,23 @@ final class MunicipalRegionalIronSupply {
      * The detached stock never becomes actual ingots. */
     record Inputs(FurnaceBlockEntity machine,int ingots,int raw,boolean fuel){}
     static Inputs inputs(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,Item product){
+        return inputs(level,facility,before,product,true);
+    }
+    /** Read only the same native furnace/recipe inputs while deciding whether
+     * ordinary stone work would consume the last viable natural tool path.
+     * Avoid calling the stone-work selector recursively. */
+    static Inputs bootstrapInputs(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before){
+        return inputs(level,facility,before,Items.FURNACE,false);
+    }
+    private static Inputs inputs(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,Item product,boolean preferExistingWork){
         if(!level.getServer().isSameThread()||before.size()!=27||!facility.regionalSmelting()
                 ||(product!=Items.FURNACE&&product!=Items.CRAFTING_TABLE&&product!=Items.LECTERN)
                 ||MunicipalRegionalProduction.workpoint(level,facility,Items.FURNACE)==null
                 ||MunicipalRawSupply.count(before,product)>0
                 ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,product,before)!=null)return null;
         if(product==Items.FURNACE){
-            if(MunicipalRegionalStoneSupply.task(level,facility,before)!=null
-                    ||MunicipalRegionalStoneSupply.replacementBatch(level,facility,before)!=null)return null;
+            if(preferExistingWork&&(MunicipalRegionalStoneSupply.task(level,facility,before)!=null
+                    ||MunicipalRegionalStoneSupply.replacementBatch(level,facility,before)!=null))return null;
         }else if(MunicipalTimberSupply.regionalTaskWithStock(level,facility,before,product)!=null)return null;
         int missing=3-MunicipalRawSupply.count(before,Items.IRON_INGOT);
         if(missing<=0||missing>3)return null;

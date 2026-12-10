@@ -185,6 +185,10 @@ public final class MunicipalRegionalProduction {
             MunicipalTimberSupply.stopRegional(level);advanceConstruction(level,state,plan);return;
         }
         for(var type:required)for(var f:plan.regionalRecoveryDonors()){
+            var company=state.business(f.id());
+            // Unstaffed/unpaid sources cannot consume the bounded natural
+            // query cache ahead of a later actually qualified original worker.
+            if(company==null||company.employees.stream().map(state::civilian).noneMatch(p->f.equals(donor(level,state,plan,p))))continue;
             var barrel=MunicipalStorageRecovery.donorStock(level,state,f);
             var point=workpoint(level,f,type);
             if(barrel==null||point==null)continue;
@@ -201,8 +205,6 @@ public final class MunicipalRegionalProduction {
                     ?MunicipalRegionalCaneSupply.plan(level,f,before):null;
             if(after==null&&mining==null&&timber==null&&ore==null&&cane==null&&(iron==null||!iron.actionable()))continue;
             var target=cane!=null?cane.position():ore!=null?ore:iron!=null?iron.position():timber!=null?timber.position():mining==null?point:mining;
-            var company=state.business(f.id());
-            if(company==null)continue;
             for(var id:company.employees){
                 var person=state.civilian(id);
                 if(!f.equals(donor(level,state,plan,person)))continue;
@@ -254,10 +256,11 @@ public final class MunicipalRegionalProduction {
         if(plan!=null)for(var f:plan.regionalRecoveryDonors()){
             var demand=MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f);
             if(demand==null)continue;
+            var company=state.business(f.id());
+            if(company==null||company.employees.stream().map(state::civilian).noneMatch(p->f.equals(donor(level,state,plan,p))))continue;
             var barrel=MunicipalStorageRecovery.donorStock(level,state,f);if(barrel==null)continue;
             var before=MunicipalRawSupply.snapshot(barrel);
             var point=MunicipalRegionalStoneSupply.constructionTask(level,f,before,demand);if(point==null)continue;
-            var company=state.business(f.id());if(company==null)continue;
             for(var id:company.employees){
                 var person=state.civilian(id);if(!f.equals(donor(level,state,plan,person)))continue;
                 var body=CityLifeService.transitBody(level,id);

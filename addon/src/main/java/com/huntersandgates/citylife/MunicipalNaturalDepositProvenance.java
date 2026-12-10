@@ -68,6 +68,32 @@ public final class MunicipalNaturalDepositProvenance {
         var selected=candidates.stream().limit(MunicipalNaturalDepositLedger.MAX_CELLS)
                 .sorted(Comparator.comparingInt(MunicipalNaturalDepositCensus.Cell::key)).toList();
         var census=new MunicipalNaturalDepositCensus(level.getSeed(),geometry,cp.x,cp.z,selected,MunicipalNaturalDepositCensus.mask(selected.size()));
+        // The original224-cell discovery remains unchanged. One extra
+        // original2x2x8 face (at most32 block reads,256 total) witnesses the
+        // overburden needed for real finite excavation. This prospective
+        // capture owns no loot and never rewrites an initialized old census.
+        var target=candidates.stream().filter(c->c.block().endsWith("iron_ore")||c.block().endsWith("coal_ore"))
+                .min(Comparator.comparingInt((MunicipalNaturalDepositCensus.Cell c)->c.block().endsWith("iron_ore")?0:c.block().endsWith("coal_ore")?1:2)
+                        .thenComparingInt(c->depths.get(c.key())).thenComparingInt(MunicipalNaturalDepositCensus.Cell::key)).orElse(null);
+        if(target!=null){
+            int left=Math.clamp(target.x(),1,13),front=Math.clamp(target.z(),1,13),top=target.y();
+            for(int x=left;x<=left+1;x++)for(int z=front;z<=front+1;z++)top=Math.max(top,Math.min(319,chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG,x,z)));
+            if(top-target.y()<=7){
+                var face=new ArrayList<MunicipalNaturalDepositCensus.Cell>();boolean allowed=true;
+                for(int y=target.y();y<=top;y++)for(int z=front;z<=front+1;z++)for(int x=left;x<=left+1;x++){
+                    var state=chunk.getBlockState(new BlockPos(cp.getMinBlockX()+x,y,cp.getMinBlockZ()+z));
+                    if(state.isAir())continue;
+                    var id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+                    if(!state.getFluidState().isEmpty()||state.hasBlockEntity()
+                            ||!MunicipalNaturalDepositCensus.BLOCKS.contains(id)&&!MunicipalNaturalDepositCensus.SOILS.contains(id))allowed=false;
+                    else face.add(new MunicipalNaturalDepositCensus.Cell(x,y,z,id));
+                }
+                if(allowed&&face.stream().anyMatch(c->c.equals(target))){
+                    face.sort(Comparator.comparingInt(MunicipalNaturalDepositCensus.Cell::key));
+                    census=MunicipalNaturalDepositCensus.quarry(level.getSeed(),geometry,cp.x,cp.z,face,MunicipalNaturalDepositCensus.mask(face.size()));
+                }
+            }
+        }
         chunk.setData(CENSUS,census.encode());chunk.setUnsaved(true);
     }
     static Optional<MunicipalNaturalDepositCensus> original(ServerLevel level,ChunkAccess chunk){

@@ -197,9 +197,17 @@ final class MunicipalRegionalStoneSupply {
         if(cells.size()<missing)return null;
         // Do not let an insufficiently durable earlier slot conceal a
         // suitable later pickaxe. Keep all unrelated or worn tools intact.
+        int replacementWear=naturalReplacementWear(level,f,stock);
         for(int slot=0;slot<stock.size();slot++){
             var tool=stock.get(slot);
             if(!MunicipalRawSupply.ordinaryPickaxe(tool)||tool.getMaxDamage()-tool.getDamageValue()<missing)continue;
+            int reserveInOtherTool=0;
+            for(int other=0;other<stock.size();other++)if(other!=slot&&MunicipalRawSupply.ordinaryPickaxe(stock.get(other)))
+                reserveInOtherTool=Math.max(reserveInOtherTool,stock.get(other).getMaxDamage()-stock.get(other).getDamageValue());
+            // Only a fully proved natural replacement path preempts current
+            // work. The same live demand then owns real ore/soil extraction,
+            // native smelting and original pickaxe recipes before work resumes.
+            if(!MunicipalOrePolicy.preservesReplacementWear(tool.getMaxDamage()-tool.getDamageValue(),missing,replacementWear,reserveInOtherTool))continue;
             var eligible=cells.stream().filter(pos->tool.isCorrectToolForDrops(level.getBlockState(pos))).toList();
             if(eligible.size()<missing)continue;
             var projected=new ArrayList<>(stock);boolean fits=true;
@@ -238,26 +246,78 @@ final class MunicipalRegionalStoneSupply {
         int coal=needs.fuel()&&MunicipalRawSupply.count(stock,Items.COAL)==0?1:0;
         int total=raw+coal;
         if(total<=0||raw>3)return null;
-        var ironCells=cells(level,f,Blocks.IRON_ORE);
-        var coalCells=cells(level,f,Blocks.COAL_ORE);
-        if(ironCells.size()<raw||coalCells.size()<coal)return null;
+        var steps=oreSteps(level,f,raw,coal);
+        if(steps.isEmpty())return null;
         for(int slot=0;slot<stock.size();slot++){
             var tool=stock.get(slot);
-            if(!MunicipalRawSupply.ordinaryPickaxe(tool)||tool.getMaxDamage()-tool.getDamageValue()<total
-                    ||raw>0&&!tool.isCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState())
-                    ||coal>0&&!tool.isCorrectToolForDrops(Blocks.COAL_ORE.defaultBlockState()))continue;
-            var projected=new ArrayList<>(stock);boolean fits=true;
-            // Simulate each exact one-item native loot receipt and wear.
-            // Coal goes first so partial work never assumes already owned fuel.
-            for(int n=1;n<=total;n++){
-                projected.set(slot,worn(tool,n));
-                if(!MunicipalRawSupply.insert(projected,new ItemStack(n<=coal?Items.COAL:Items.RAW_IRON))){fits=false;break;}
+            if(!MunicipalRawSupply.ordinaryPickaxe(tool)||tool.getMaxDamage()-tool.getDamageValue()<steps.size()
+                    ||steps.stream().anyMatch(step->step.block().defaultBlockState().requiresCorrectToolForDrops()
+                        &&!tool.isCorrectToolForDrops(step.block().defaultBlockState())))continue;
+            var projected=new ArrayList<>(stock);boolean fits=true;int wear=0;
+            // Every original overburden and resource cell contributes its real
+            // ordinary item and one wear, before proving the complete recipe.
+            for(var step:steps){
+                projected.set(slot,worn(tool,++wear));
+                if(!MunicipalRawSupply.insert(projected,new ItemStack(step.drop()))){fits=false;break;}
             }
-            if(fits&&MunicipalRegionalIronSupply.plan(level,f,projected,product)!=null)
-                return coal>0?new Extraction(coalCells.getFirst(),slot,Blocks.COAL_ORE,Items.COAL)
-                        :new Extraction(ironCells.getFirst(),slot,Blocks.IRON_ORE,Items.RAW_IRON);
+            if(fits&&(MunicipalRepairProduction.regionalHardwareFirstBatch(level,product,projected)!=null
+                    ||MunicipalRegionalIronSupply.plan(level,f,projected,product)!=null)){
+                var next=steps.getFirst();
+                if(safe(level,f,next.position(),next.block()))return new Extraction(next.position(),slot,next.block(),next.drop());
+            }
         }
         return null;
+    }
+
+    private static int naturalReplacementWear(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock){
+        var needs=MunicipalRegionalIronSupply.bootstrapInputs(level,f,stock);if(needs==null)return 0;
+        int raw=Math.max(0,needs.raw()-MunicipalRawSupply.count(stock,Items.RAW_IRON));
+        int coal=needs.fuel()&&MunicipalRawSupply.count(stock,Items.COAL)==0?1:0;
+        var steps=oreSteps(level,f,raw,coal);
+        if(steps.isEmpty()||steps.stream().allMatch(c->foundingCell(f,c.position(),c.block())))return 0;
+        for(int slot=0;slot<stock.size();slot++){
+            var tool=stock.get(slot);
+            if(!MunicipalRawSupply.ordinaryPickaxe(tool)||tool.getMaxDamage()-tool.getDamageValue()<steps.size()
+                    ||steps.stream().anyMatch(c->c.block().defaultBlockState().requiresCorrectToolForDrops()
+                        &&!tool.isCorrectToolForDrops(c.block().defaultBlockState())))continue;
+            var projected=new ArrayList<>(stock);int wear=0;boolean fits=true;
+            for(var step:steps){projected.set(slot,worn(tool,++wear));if(!MunicipalRawSupply.insert(projected,new ItemStack(step.drop()))){fits=false;break;}}
+            if(!fits||!MunicipalRawSupply.remove(projected,Items.RAW_IRON,needs.raw())
+                    ||needs.fuel()&&!MunicipalRawSupply.remove(projected,Items.COAL,1)
+                    ||!MunicipalRawSupply.insert(projected,new ItemStack(Items.IRON_INGOT,needs.ingots())))continue;
+            // Detached existing native smelt + wood/stick/pickaxe recipes;
+            // no projected item, wear or ingot is committed by this proof.
+            if(MunicipalRepairProduction.regionalPickaxePath(level,projected)!=null)return steps.size();
+        }
+        return 0;
+    }
+
+    /** Coal retains priority. One original cell shared by multiple finite
+     * prefixes is charged once; the order of each real top-down face survives.
+     * At most four desired ore/fuel cells each contribute at most32 witnesses. */
+    private static List<MunicipalNaturalSupply.MiningCell> oreSteps(ServerLevel level,InfrastructurePlan.Facility f,int raw,int coal){
+        if(raw<0||raw>3||coal<0||coal>1)return List.of();
+        var result=new java.util.LinkedHashMap<BlockPos,MunicipalNaturalSupply.MiningCell>();
+        for(var expected:List.of(Blocks.COAL_ORE,Blocks.IRON_ORE)){
+            int needed=expected==Blocks.COAL_ORE?coal:raw;if(needed==0)continue;
+            var candidates=new java.util.LinkedHashSet<>(cells(level,f,expected));
+            candidates.addAll(MunicipalNaturalSupply.prospectiveCells(level,f,expected));
+            int selected=0;
+            for(var at:candidates){
+                var prefix=MunicipalNaturalSupply.quarryPrefix(level,f,at,expected);
+                if(prefix.isEmpty()){
+                    if(MunicipalNaturalSupply.quarryCell(level,f,at)||!safe(level,f,at,expected))continue;
+                    prefix=List.of(new MunicipalNaturalSupply.MiningCell(at,expected,expected==Blocks.COAL_ORE?Items.COAL:Items.RAW_IRON));
+                }
+                for(var step:prefix){
+                    var previous=result.putIfAbsent(step.position(),step);
+                    if(previous!=null&&!previous.equals(step))return List.of();
+                }
+                if(++selected==needed)break;
+            }
+            if(selected<needed)return List.of();
+        }
+        return List.copyOf(result.values());
     }
 
     static boolean work(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility f,Civilian person,Villager body,

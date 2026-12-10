@@ -13,6 +13,8 @@ EXPECTED_OUTPUTS={'main':['classes/java/main','resources/main'],
     'cityProvider':['classes/java/cityProvider-construction','resources/cityProvider-construction'],
     'gameTest':['classes/java/gameTest-'+PROFILE,'resources/gameTest-'+PROFILE]}
 POLICY='municipal_natural_features_v1'
+QUARRY_POLICY='municipal_natural_quarry_features_v2'
+SOILS={'minecraft:dirt','minecraft:grass_block','minecraft:rooted_dirt','minecraft:coarse_dirt'}
 SCOPE='original_features_chunk_and_society_depletion_component'
 BLOCKS={'minecraft:stone','minecraft:deepslate','minecraft:iron_ore','minecraft:deepslate_iron_ore',
         'minecraft:coal_ore','minecraft:deepslate_coal_ore','minecraft:copper_ore','minecraft:deepslate_copper_ore'}
@@ -27,15 +29,20 @@ def census(raw):
     require(type(raw) is str and 0<len(raw.encode())<=16384,'Invalid original census bytes')
     value=json.loads(raw)
     require(type(value) is dict and set(value)=={'schema','policy','seed','geometry','chunkX','chunkZ','cells','live'},'Changed original census fields')
-    require(type(value['schema']) is int and value['schema']==1 and value['policy']==POLICY,'Unknown original census policy')
+    require(type(value['schema']) is int and (value['schema'],value['policy']) in ((1,POLICY),(2,QUARRY_POLICY)),'Unknown original census policy')
+    allowed=BLOCKS if value['schema']==1 else BLOCKS|SOILS
     require(integer(value['seed'],-2**63,2**63-1) and re.fullmatch('[0-9a-f]{64}',value['geometry']) is not None,'Invalid original world binding')
     require(all(integer(value[k],-125000,125000) for k in ('chunkX','chunkZ')),'Invalid original chunk')
     cells=value['cells'];require(type(cells) is list and len(cells)<=32,'Expanded original cell budget')
     prior=-1
     for cell in cells:
         require(type(cell) is dict and set(cell)=={'x','y','z','block'} and integer(cell['x'],1,14)
-                and integer(cell['z'],1,14) and integer(cell['y'],-64,319) and cell['block'] in BLOCKS,'Invalid original cell')
+                and integer(cell['z'],1,14) and integer(cell['y'],-64,319) and cell['block'] in allowed,'Invalid original cell')
         key=((cell['y']+64)<<8)|(cell['z']<<4)|cell['x'];require(key>prior,'Repeated or reordered original cells');prior=key
+    if value['schema']==2:
+        require(cells and any(c['block'] in BLOCKS for c in cells),'A quarry must contain original resource blocks')
+        require(all(max(c[k] for c in cells)-min(c[k] for c in cells)<=limit for k,limit in (('x',1),('z',1),('y',7))),
+                'Original quarry escaped its2x2x8 face')
     require(integer(value['live'],0,(1<<len(cells))-1),'Expanded live mask')
     immutable={k:v for k,v in value.items() if k!='live'}
     return value,sha(json.dumps(immutable,separators=(',',':'),ensure_ascii=False).encode())
@@ -181,7 +188,18 @@ def original_ores(row,stored):
             counts[kind]+=1
     return counts
 
-def verify(directory,build,source,phase,require_ore=False):
+def original_quarry(row,stored):
+    original,fingerprint=census(row['initial_census']);final,final_hash=census(row['final_census'])
+    require(fingerprint==final_hash and final['live']&~original['live']==0,'Original quarry changed immutable authority or revived a bit')
+    if original['schema']!=2:return {'faces':0,'resource_cells':0,'soil_cells':0}
+    counts={'faces':1,'resource_cells':0,'soil_cells':0}
+    for index,cell in enumerate(original['cells']):
+        if not original['live']&(1<<index) or not final['live']&(1<<index):continue
+        require(saved_block(stored,cell)==cell['block'],'Original live quarry block differs from the actual saved block')
+        counts['soil_cells' if cell['block'] in SOILS else 'resource_cells']+=1
+    return counts
+
+def verify(directory,build,source,phase,require_ore=False,require_quarry=False):
     path=directory/'natural-census-inputs.json';manifest=read(path)
     require(manifest==current_inputs(directory,build,source),'Original frozen source, compiled classes or runtime differs')
     report=read(directory/f'natural-census-{phase}.json');validate_report(report,source,sha(path.read_bytes()),phase)
@@ -191,15 +209,18 @@ def verify(directory,build,source,phase,require_ore=False):
     for name,checksum in saved.items():
         require(re.fullmatch(r'(hunter_society|huntersgates_[a-z_]+)\.dat',name) and sha((world/'data'/name).read_bytes())==checksum,'Actual saved owner bytes changed')
     level=nbt(world/'level.dat')['Data'];require(level['WorldGenSettings']['seed']==9,'Original native world seed changed')
-    ores={'iron':0,'coal':0}
+    ores={'iron':0,'coal':0};quarries={'faces':0,'resource_cells':0,'soil_cells':0}
     if require_ore:verify_ore_settings(level)
     for cp,row in zip(report['chunks'],report['observations']):
         x,z=cp;stored=region_chunk(world/'region'/f'r.{x//32}.{z//32}.mca',x,z)
         require(stored is not None and stored.get('xPos')==x and stored.get('zPos')==z and stored.get('Status')=='minecraft:full','Missing actual original FULL chunk')
         require(attachment(stored)==row['final_census'],'Actual saved chunk witness differs from native observation')
+        if require_quarry:
+            for kind,count in original_quarry(row,stored).items():quarries[kind]+=count
         if require_ore:
             for kind,count in original_ores(row,stored).items():ores[kind]+=count
     if require_ore:require(all(ores.values()),'The original six chunks lack surviving original iron and coal witnesses; no larger search is allowed')
+    if require_quarry:require(all(quarries.values()),'The original six chunks lack a surviving original bounded quarry resource/soil face; no larger search is allowed')
     primary=nbt(world/'data/hunter_society.dat')['data']['huntersgates_society_services']
     require(primary['schema']>=2,'Original Society city owner absent')
     city=json.loads(primary['citylife'].decode('utf-8'));mutation=report['mutation']
@@ -213,15 +234,15 @@ def verify(directory,build,source,phase,require_ore=False):
         require(report['chunks']==old['chunks'] and report['donor']==old['donor'] and report['mutation']==old['mutation'],'Reopen replaced original generated ownership')
         require([r['final_census'] for r in old['observations']]==[r['final_census'] for r in report['observations']],'Original native witnesses changed across reopen')
         require(report['total_gold']==old['total_gold'],'Original city money changed across this read-only component')
-    return dict(status='passed',source=source,phase=phase,process_id=report['process_id'],requested_chunks=6,ore_required=require_ore,surviving_original_ores=ores if require_ore else None,
+    return dict(status='passed',source=source,phase=phase,process_id=report['process_id'],requested_chunks=6,ore_required=require_ore,surviving_original_ores=ores if require_ore else None,quarry_required=require_quarry,original_quarries=quarries if require_quarry else None,
                 scope='Original FEATURES/chunk/depletion component only; worker mining, material production and freight remain unqualified.')
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--directory',type=Path,required=True)
     parser.add_argument('--build',type=Path,required=True);parser.add_argument('--source',required=True)
-    parser.add_argument('--prepare',action='store_true');parser.add_argument('--phase',choices=('fresh','reopen'),default='fresh');parser.add_argument('--require-ore',action='store_true');args=parser.parse_args()
+    parser.add_argument('--prepare',action='store_true');parser.add_argument('--phase',choices=('fresh','reopen'),default='fresh');parser.add_argument('--require-ore',action='store_true');parser.add_argument('--require-quarry',action='store_true');args=parser.parse_args()
     try:
         require(re.fullmatch('[0-9a-f]{40}',args.source) is not None,'Exact source commit required')
-        result=prepare(args.directory,args.build,args.source) if args.prepare else verify(args.directory,args.build,args.source,args.phase,args.require_ore)
+        result=prepare(args.directory,args.build,args.source) if args.prepare else verify(args.directory,args.build,args.source,args.phase,args.require_ore,args.require_quarry)
         print(json.dumps(result,sort_keys=True));return 0
     except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as error:
         print(json.dumps(dict(status='rejected',reason=str(error)),sort_keys=True));return 1

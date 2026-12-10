@@ -1,0 +1,14 @@
+{
+  "source": "60cd29324b1a77d8cb0203e4a95a4984df9ae7c4",
+  "run": 48539650756,
+  "artifact": 16405058597,
+  "bytes": 56163,
+  "sha256": "6d1d26687581123b346a51e2d6efdfb4cc50bd15926583527369cff03e4896bb",
+  "scope": "Complete original small Python ZIP/log only; no bulk build/cache/world on C.",
+  "originals": {
+    "regional-python-regression.log": {
+      "bytes": 362718,
+      "sha256": "5a78a924f9aa625a9040bf924e7d6e95b8f5034b256944aa3ca46e4c1e520840"
+    }
+  }
+}

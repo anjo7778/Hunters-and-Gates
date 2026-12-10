@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 final class MunicipalNaturalSupply {
     private static final int RANGE=96,CHUNK_RADIUS=5,MAX_CENSUSES=16;
     private record Witness(MunicipalNaturalDepositCensus census,int index){}
-    private record Query(String facility,Block expected){}
+    private record Query(String facility,Block expected,boolean prospective){}
     private record Observed(CityLifeState owner,long tick,java.util.Map<Query,List<BlockPos>> cells){}
     private static final java.util.WeakHashMap<ServerLevel,Observed> OBSERVED=new java.util.WeakHashMap<>();
     private MunicipalNaturalSupply(){}
@@ -86,12 +86,20 @@ final class MunicipalNaturalSupply {
      * Sorting favors nearby actual sites. Authored founding cells retain
      * priority in the caller; these witnesses only extend finite supply. */
     static List<BlockPos> cells(ServerLevel level,InfrastructurePlan.Facility facility,Block expected){
+        return cells(level,facility,expected,false);
+    }
+    /** Original ore with a complete finite witnessed excavation prefix. This
+     * is prospective recipe feasibility, never an attendance/loot receipt. */
+    static List<BlockPos> prospectiveCells(ServerLevel level,InfrastructurePlan.Facility facility,Block expected){
+        return cells(level,facility,expected,true);
+    }
+    private static List<BlockPos> cells(ServerLevel level,InfrastructurePlan.Facility facility,Block expected,boolean prospective){
         var state=owner(level,facility);if(state==null)return List.of();
         var observed=OBSERVED.get(level);long now=level.getGameTime()/20;
         if(observed==null||observed.owner()!=state||observed.tick()!=now){
             observed=new Observed(state,now,new java.util.HashMap<>());OBSERVED.put(level,observed);
         }
-        var query=new Query(facility.id(),expected);var cached=observed.cells().get(query);
+        var query=new Query(facility.id(),expected,prospective);var cached=observed.cells().get(query);
         if(cached!=null)return cached;
         if(observed.cells().size()>=32)return List.of();
         var origin=facility.terminal();var positions=new ArrayList<BlockPos>();var chunks=new ArrayList<BlockPos>();
@@ -110,12 +118,63 @@ final class MunicipalNaturalSupply {
             if(inspectedCensuses++==MAX_CENSUSES)break;
             for(var cell:census.cells()){
                 var at=new BlockPos((census.x()<<4)+cell.x(),cell.y(),(census.z()<<4)+cell.z());
-                if(cell.block().equals(expectedId)&&safe(level,facility,at,expected)
-                        &&!approaches(level,origin,at,null).isEmpty())positions.add(at);
+                if(!cell.block().equals(expectedId))continue;
+                if(prospective){
+                    var prefix=census.quarry()?quarryPrefix(level,facility,at,expected):List.<MiningCell>of();
+                    if(!prefix.isEmpty()&&readyMiningCell(level,facility,prefix.getFirst()))positions.add(at);
+                }else if(safe(level,facility,at,expected)&&!approaches(level,origin,at,null).isEmpty())positions.add(at);
             }
         }
         positions.sort(Comparator.comparingDouble(origin::distSqr));
         var result=List.copyOf(positions);observed.cells().put(query,result);return result;
+    }
+    static boolean quarryCell(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos target){
+        var state=owner(level,facility);var original=state==null?null:witness(level,state,target);
+        return original!=null&&original.census().quarry();
+    }
+    record MiningCell(BlockPos position,Block block,net.minecraft.world.item.Item drop){}
+    /** Deterministic ordinary one-item loot only. Actual native loot and exact
+     * inventory receipt remain authoritative at each attended extraction. */
+    private static net.minecraft.world.item.Item ordinaryDrop(Block block){
+        if(block==net.minecraft.world.level.block.Blocks.STONE)return net.minecraft.world.item.Items.COBBLESTONE;
+        if(block==net.minecraft.world.level.block.Blocks.DEEPSLATE)return net.minecraft.world.item.Items.COBBLED_DEEPSLATE;
+        if(block==net.minecraft.world.level.block.Blocks.IRON_ORE||block==net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE)return net.minecraft.world.item.Items.RAW_IRON;
+        if(block==net.minecraft.world.level.block.Blocks.COAL_ORE||block==net.minecraft.world.level.block.Blocks.DEEPSLATE_COAL_ORE)return net.minecraft.world.item.Items.COAL;
+        if(block==net.minecraft.world.level.block.Blocks.GRASS_BLOCK||block==net.minecraft.world.level.block.Blocks.DIRT)return net.minecraft.world.item.Items.DIRT;
+        if(block==net.minecraft.world.level.block.Blocks.ROOTED_DIRT)return net.minecraft.world.item.Items.ROOTED_DIRT;
+        if(block==net.minecraft.world.level.block.Blocks.COARSE_DIRT)return net.minecraft.world.item.Items.COARSE_DIRT;
+        return null;
+    }
+    /** At most32 original blocks of one2x2x8 face. Retired air may be walked
+     * through, but a retired replacement is never mined again. Unknown blocks,
+     * loot, fluids, ownership, or changed originals refuse the entire prefix. */
+    static List<MiningCell> quarryPrefix(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos target,Block expected){
+        var state=owner(level,facility);if(state==null||facility.terminal().distSqr(target)>RANGE*RANGE
+                ||!sameCountry(level,facility,target)||!level.hasChunkAt(target)
+                ||!MunicipalNaturalDepositProvenance.wilderness(level,target.getX()>>4,target.getZ()>>4))return List.of();
+        var original=witness(level,state,target);
+        if(original==null||!original.census().quarry()||!level.getBlockState(target).is(expected))return List.of();
+        var census=original.census();var remaining=new ArrayList<MiningCell>();
+        for(int i=0;i<census.cells().size();i++){
+            var cell=census.cells().get(i);var at=new BlockPos((census.x()<<4)+cell.x(),cell.y(),(census.z()<<4)+cell.z());
+            if(at.getY()<target.getY()||at.getY()==target.getY()&&!at.equals(target))continue;
+            var current=level.getBlockState(at);
+            boolean available=census.live(i)&&state.naturalDeposits.available(census.x(),census.z(),census.fingerprint(),census.cells().size(),i);
+            if(!available){if(current.isAir())continue;return List.of();}
+            if(!BuiltInRegistries.BLOCK.getKey(current.getBlock()).toString().equals(cell.block())
+                    ||!current.getFluidState().isEmpty()||current.hasBlockEntity()
+                    ||facility.terminal().distSqr(at)>RANGE*RANGE||!sameCountry(level,facility,at)
+                    ||level.isOutsideBuildHeight(at)||!level.getWorldBorder().isWithinBounds(at)
+                    ||TrainingService.blocksAt(level,at)||TournamentService.protectedBlock(level,at))return List.of();
+            var drop=ordinaryDrop(current.getBlock());if(drop==null)return List.of();
+            remaining.add(new MiningCell(at,current.getBlock(),drop));
+        }
+        remaining.sort(Comparator.comparingInt((MiningCell c)->c.position().getY()).reversed()
+                .thenComparingInt(c->c.position().getZ()).thenComparingInt(c->c.position().getX()));
+        return List.copyOf(remaining);
+    }
+    static boolean readyMiningCell(ServerLevel level,InfrastructurePlan.Facility facility,MiningCell cell){
+        return safe(level,facility,cell.position(),cell.block())&&!approaches(level,facility.terminal(),cell.position(),null).isEmpty();
     }
     /** The depletion witness is saved before block removal or item credit.
      * An interrupted/failed save leaves the material uncredited and retired
@@ -141,6 +200,10 @@ final class MunicipalNaturalSupply {
                 ||body.isInWater()||body.isOnFire()||body.blockPosition().below().equals(target)
                 ||body.distanceToSqr(Vec3.atCenterOf(target))>36||facility.terminal().distSqr(body.blockPosition())>RANGE*RANGE
                 ||!CityLifeService.safeSpawn(level,body.blockPosition(),body)||!loadedBetween(level,body.blockPosition(),target))return false;
+        var city=owner(level,facility);var original=city==null?null:witness(level,city,target);
+        // Descend each actual excavated layer before mining the next one.
+        // This avoids cutting an unwalkable multi-block shaft from its rim.
+        if(original!=null&&original.census().quarry()&&body.getY()>target.getY()+1.01)return false;
         var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
         return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target);
     }

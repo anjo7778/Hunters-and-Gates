@@ -54,6 +54,25 @@ final class MunicipalNaturalDepositCensusTest {
             assertTrue(MunicipalNaturalDepositCensus.decode(root.toString(),9,GEOMETRY,5,-7).isEmpty(),defect);
         }
     }
+    @Test void prospectiveQuarryRetainsItsExactOriginalSoilAndResourceAuthorityAcrossRetirement(){
+        var cells=List.of(new MunicipalNaturalDepositCensus.Cell(2,66,2,"minecraft:iron_ore"),
+                new MunicipalNaturalDepositCensus.Cell(3,66,2,"minecraft:stone"),new MunicipalNaturalDepositCensus.Cell(2,67,2,"minecraft:dirt"));
+        var quarry=MunicipalNaturalDepositCensus.quarry(9,GEOMETRY,5,-7,cells,7);assertTrue(quarry.quarry());
+        var retired=quarry.retire(2);assertEquals(quarry.fingerprint(),retired.fingerprint());assertFalse(retired.live(2));
+        assertEquals(retired.encode(),MunicipalNaturalDepositCensus.decode(retired.encode(),9,GEOMETRY,5,-7).orElseThrow().encode());
+        assertThrows(IllegalArgumentException.class,()->new MunicipalNaturalDepositCensus(9,GEOMETRY,5,-7,cells,7));
+        var relabeled=JsonParser.parseString(quarry.encode()).getAsJsonObject();relabeled.addProperty("schema",1);relabeled.addProperty("policy",MunicipalNaturalDepositCensus.POLICY);
+        assertTrue(MunicipalNaturalDepositCensus.decode(relabeled.toString(),9,GEOMETRY,5,-7).isEmpty(),"Old witnesses may never gain natural soil authority");
+    }
+    @Test void quarryCannotAuthorizeABroaderOrDeeperFaceOrOnlyUnrelatedSoil(){
+        var ore=new MunicipalNaturalDepositCensus.Cell(2,66,2,"minecraft:iron_ore");
+        for(var extra:List.of(new MunicipalNaturalDepositCensus.Cell(4,66,2,"minecraft:stone"),
+                new MunicipalNaturalDepositCensus.Cell(2,66,4,"minecraft:stone"),new MunicipalNaturalDepositCensus.Cell(2,74,2,"minecraft:dirt"))){
+            var cells=new ArrayList<>(List.of(ore,extra));cells.sort(java.util.Comparator.comparingInt(MunicipalNaturalDepositCensus.Cell::key));
+            assertThrows(IllegalArgumentException.class,()->MunicipalNaturalDepositCensus.quarry(9,GEOMETRY,5,-7,cells,3));
+        }
+        assertThrows(IllegalArgumentException.class,()->MunicipalNaturalDepositCensus.quarry(9,GEOMETRY,5,-7,List.of(new MunicipalNaturalDepositCensus.Cell(2,66,2,"minecraft:dirt")),1));
+    }
     @Test void mutableCallerListsAndRepeatedPositionsCannotGrowAuthority(){
         var cells=new ArrayList<>(original().cells());var census=new MunicipalNaturalDepositCensus(9,GEOMETRY,5,-7,cells,3);
         cells.clear();assertEquals(2,census.cells().size());assertThrows(UnsupportedOperationException.class,()->census.cells().clear());

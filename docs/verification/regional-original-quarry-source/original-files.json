@@ -1,0 +1,22 @@
+{
+  "derived-f9-saved-ore-access.json": {
+    "bytes": 8241,
+    "sha256": "c7a1835d6da83733a8e32b22f31ebbafb98b3b131b719c6c8d6abbcfb7adc269",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\f9-original-saved-ore-access-analysis-02.json"
+  },
+  "quarry-census-reader-controls-01.log": {
+    "bytes": 3297,
+    "sha256": "4bd8151884aebbc5a551c121276007a62f74b91424b276450b2ea389419f144d",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\quarry-census-reader-controls-01.log"
+  },
+  "quarry-census-reader-controls-02.log": {
+    "bytes": 3557,
+    "sha256": "f14f275940cc9e961acec1806caf12effc266144187676fbffde2befaf40b53b",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\quarry-census-reader-controls-02.log"
+  },
+  "original-60cd-python-retention.json": {
+    "bytes": 485,
+    "sha256": "73b70298bddfea0b190fa4de43da2e52a60d67bd817ce05e6ec27e52235bccbc",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\60cd-python-passed\\retained-original.json"
+  }
+}

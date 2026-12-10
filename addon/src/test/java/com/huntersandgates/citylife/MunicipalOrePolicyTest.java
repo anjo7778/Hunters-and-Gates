@@ -7,6 +7,19 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class MunicipalOrePolicyTest {
+    @Test void lastViableOriginalPickaxeRetainsTheEntireNaturalReplacementWear(){
+        assertFalse(MunicipalOrePolicy.preservesReplacementWear(87,8,80,0));
+        assertTrue(MunicipalOrePolicy.preservesReplacementWear(88,8,80,0));
+        assertTrue(MunicipalOrePolicy.preservesReplacementWear(8,8,80,80));
+        assertFalse(MunicipalOrePolicy.preservesReplacementWear(8,8,80,79));
+        assertTrue(MunicipalOrePolicy.preservesReplacementWear(8,8,0,0),"An unproved future recipe cannot invent a reserve or deny original founding work");
+        assertFalse(MunicipalOrePolicy.preservesReplacementWear(7,8,0,100));
+        assertFalse(MunicipalOrePolicy.preservesReplacementWear(200,8,129,0));
+        assertFalse(MunicipalOrePolicy.preservesReplacementWear(200,0,80,0));
+        assertFalse(MunicipalOrePolicy.preservesReplacementWear(200,8,-1,0));
+        assertFalse(MunicipalOrePolicy.preservesReplacementWear(200,8,80,-1));
+    }
+
     @Test void everyAuthoredCellCanBeConsumedOnlyOnceAndUnknownBitsAreRejected(){
         var random=new Random(6026);
         for(int n=0;n<100;n++){

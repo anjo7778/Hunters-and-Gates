@@ -1,0 +1,347 @@
+{
+  "source": "f9f467eed3833651dbf3fbc868ae75e8e2e077a0",
+  "archive_sha256": "066b0695de222f7e4f43da7f88a6e0f2770825c5d30a91e071e945e0a3c04bae",
+  "scope": "Read-only original saved palette analysis. Does not prove native collision/ray/path/tool/workforce/extraction or recurring production.",
+  "live_materials": {
+    "minecraft:copper_ore": 2,
+    "minecraft:stone": 179,
+    "minecraft:coal_ore": 8,
+    "minecraft:iron_ore": 2
+  },
+  "blocks_immediately_above": {
+    "minecraft:stone": 52,
+    "minecraft:dirt": 127,
+    "minecraft:coal_ore": 5,
+    "minecraft:air": 5,
+    "minecraft:copper_ore": 1,
+    "minecraft:gravel": 1
+  },
+  "ore_cells": [
+    {
+      "position": [
+        468726,
+        66,
+        -155813
+      ],
+      "block": "minecraft:copper_ore",
+      "above": "minecraft:stone",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": false,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:copper_ore",
+        "minecraft:stone",
+        "minecraft:copper_ore"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        67,
+        -155819
+      ],
+      "block": "minecraft:coal_ore",
+      "above": "minecraft:coal_ore",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:coal_ore",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        67,
+        -155817
+      ],
+      "block": "minecraft:coal_ore",
+      "above": "minecraft:coal_ore",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:coal_ore",
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:coal_ore"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        68,
+        -155819
+      ],
+      "block": "minecraft:coal_ore",
+      "above": "minecraft:stone",
+      "below": "minecraft:coal_ore",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:coal_ore",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        68,
+        -155817
+      ],
+      "block": "minecraft:coal_ore",
+      "above": "minecraft:coal_ore",
+      "below": "minecraft:coal_ore",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:coal_ore",
+        "minecraft:coal_ore",
+        "minecraft:coal_ore",
+        "minecraft:coal_ore"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        69,
+        -155817
+      ],
+      "block": "minecraft:coal_ore",
+      "above": "minecraft:stone",
+      "below": "minecraft:coal_ore",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:coal_ore",
+        "minecraft:stone",
+        "minecraft:sand",
+        "minecraft:coal_ore"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        69,
+        -155815
+      ],
+      "block": "minecraft:coal_ore",
+      "above": "minecraft:stone",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:coal_ore",
+        "minecraft:stone",
+        "minecraft:sand",
+        "minecraft:sand"
+      ]
+    },
+    {
+      "position": [
+        468742,
+        68,
+        -155819
+      ],
+      "block": "minecraft:copper_ore",
+      "above": "minecraft:dirt",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": false,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:copper_ore",
+        "minecraft:dirt",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468746,
+        68,
+        -155811
+      ],
+      "block": "minecraft:iron_ore",
+      "above": "minecraft:dirt",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": false,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468766,
+        65,
+        -155861
+      ],
+      "block": "minecraft:coal_ore",
+      "above": "minecraft:coal_ore",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:coal_ore",
+        "minecraft:coal_ore",
+        "minecraft:stone",
+        "minecraft:coal_ore"
+      ]
+    },
+    {
+      "position": [
+        468766,
+        66,
+        -155861
+      ],
+      "block": "minecraft:coal_ore",
+      "above": "minecraft:dirt",
+      "below": "minecraft:coal_ore",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": false,
+      "sides": [
+        "minecraft:coal_ore",
+        "minecraft:coal_ore",
+        "minecraft:stone",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468750,
+        66,
+        -155807
+      ],
+      "block": "minecraft:iron_ore",
+      "above": "minecraft:stone",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:iron_ore"
+      ]
+    }
+  ],
+  "air_adjacent_original_witnesses": [
+    {
+      "position": [
+        468726,
+        70,
+        -155813
+      ],
+      "block": "minecraft:stone",
+      "above": "minecraft:stone",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": true,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:grass_block",
+        "minecraft:air",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        71,
+        -155815
+      ],
+      "block": "minecraft:stone",
+      "above": "minecraft:air",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:air",
+        "minecraft:sand"
+      ]
+    },
+    {
+      "position": [
+        468726,
+        71,
+        -155813
+      ],
+      "block": "minecraft:stone",
+      "above": "minecraft:air",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        72,
+        -155823
+      ],
+      "block": "minecraft:stone",
+      "above": "minecraft:air",
+      "below": "minecraft:rooted_dirt",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:stone",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        72,
+        -155821
+      ],
+      "block": "minecraft:stone",
+      "above": "minecraft:air",
+      "below": "minecraft:rooted_dirt",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:grass_block",
+        "minecraft:stone",
+        "minecraft:grass_block",
+        "minecraft:stone"
+      ]
+    },
+    {
+      "position": [
+        468722,
+        72,
+        -155817
+      ],
+      "block": "minecraft:stone",
+      "above": "minecraft:air",
+      "below": "minecraft:stone",
+      "above_is_original_live_witness": false,
+      "original_planner_above_guard": true,
+      "sides": [
+        "minecraft:rooted_dirt",
+        "minecraft:stone",
+        "minecraft:air",
+        "minecraft:rooted_dirt"
+      ]
+    }
+  ]
+}

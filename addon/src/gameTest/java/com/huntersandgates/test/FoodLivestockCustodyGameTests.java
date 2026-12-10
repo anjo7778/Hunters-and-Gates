@@ -275,18 +275,12 @@ public final class FoodLivestockCustodyGameTests {
             check(owner.economy().hasProductionReservation(livestock.id(),harvest),"The failure control uses an actual ready paid poultry job");
             var selected=FoodProductionSites.animals(level,owner,livestock).stream().filter(Chicken.class::isInstance).findFirst().orElseThrow();
             var before=members(livestock);savePrimary();var beforePrimary=rawPrimary();
-            var permissions=Set.copyOf(Files.getPosixFilePermissions(directory,LinkOption.NOFOLLOW_LINKS));
-            var denied=EnumSet.copyOf(permissions);denied.removeAll(Set.of(PosixFilePermission.OWNER_WRITE,PosixFilePermission.GROUP_WRITE,PosixFilePermission.OTHERS_WRITE));
             var observer=new SaveFailure(directory);observer.start();((Logger)LogManager.getRootLogger()).addAppender(observer);
-            try{
-                Files.setPosixFilePermissions(directory,denied);boolean blocked=false;
-                try{var probe=Files.createTempFile(directory,"custody-permission-probe-",".tmp");Files.delete(probe);}
-                catch(AccessDeniedException expected){blocked=true;}
-                check(blocked,"The real filesystem denies native temporary-file creation; a privileged process cannot qualify this failure");
+            try(var denial=denyOriginalPrimaryWrite(directory,helper)){
                 gate.commit=true;advance(owner.economy().now()+100,gate);gate.commit=false;
                 check(gate.completed==0&&owner.economy().hasProductionReservation(livestock.id(),harvest),
                         "An actual failed original-primary write leaves the original paid job uncompleted");
-                check(observer.failures.get()>0,"The original SavedData/IOUtilities writer reports its actual AccessDeniedException");
+                check(observer.failures.get()>0,"The original SavedData/IOUtilities writer reports its actual native filesystem write refusal");
                 check(selected.isAlive()&&NativeEntityRegistration.contains(level,selected)
                                 &&!members(livestock).contains(selected.getUUID())&&members(livestock).size()==before.size()-1
                                 &&stock(livestock,"minecraft:chicken")==0&&owner.isDirty(),
@@ -294,11 +288,10 @@ public final class FoodLivestockCustodyGameTests {
                 check(beforePrimary.equals(rawPrimary())&&primary().livestockRoster(livestock.id()).members().keySet().equals(before),
                         "The failed atomic write leaves the earlier original primary unchanged");
             }finally{
-                try{Files.setPosixFilePermissions(directory,permissions);}
-                finally{((Logger)LogManager.getRootLogger()).removeAppender(observer);observer.stop();}
+                ((Logger)LogManager.getRootLogger()).removeAppender(observer);observer.stop();
             }
             check(!FoodLivestockCustody.productionAllowed(level,owner,livestock),
-                    "A live/disk retirement mismatch holds further native production after permission recovery");
+                    "A live/disk retirement mismatch holds further native production after write-denial recovery");
             savePrimary();
             check(FoodLivestockCustody.productionAllowed(level,owner,livestock),"A normal exact primary save releases the conservative hold");
             FoodProductionSites.animals(level,owner,livestock);
@@ -574,11 +567,58 @@ public final class FoodLivestockCustodyGameTests {
     }
 
     private static FoodCatalog.Recipe recipe(String name){return FoodCatalog.recipes().stream().filter(r->r.id().equals("huntersgates:"+name)).findFirst().orElseThrow();}
+    /** Genuine original-primary write refusal in this fixture's private
+     * directory. POSIX retains its exact permission control. Windows holds
+     * the original primary against replacement using native sharing flags;
+     * no ACL, security setting, writer mock or economy behavior is changed. */
+    private static AutoCloseable denyOriginalPrimaryWrite(Path directory,GameTestHelper helper)throws Exception{
+        if(Files.getFileStore(directory).supportsFileAttributeView("posix")){
+            var permissions=Set.copyOf(Files.getPosixFilePermissions(directory,LinkOption.NOFOLLOW_LINKS));
+            var denied=EnumSet.copyOf(permissions);denied.removeAll(Set.of(PosixFilePermission.OWNER_WRITE,PosixFilePermission.GROUP_WRITE,PosixFilePermission.OTHERS_WRITE));
+            boolean retained=false;
+            try{
+                Files.setPosixFilePermissions(directory,denied);boolean blocked=false;
+                try{var probe=Files.createTempFile(directory,"custody-permission-probe-",".tmp");Files.delete(probe);}
+                catch(AccessDeniedException expected){blocked=true;}
+                helper.assertTrue(blocked,"The real filesystem denies native temporary-file creation; a privileged process cannot qualify this failure");
+                retained=true;return ()->Files.setPosixFilePermissions(directory,permissions);
+            }finally{if(!retained)Files.setPosixFilePermissions(directory,permissions);}
+        }
+        helper.assertTrue(Files.getFileStore(directory).supportsFileAttributeView("dos"),"This filesystem has no supported genuine original-primary write-denial control");
+        var primary=directory.resolve(FoodSavedData.NAME+".dat");
+        helper.assertTrue(Files.isRegularFile(primary,LinkOption.NOFOLLOW_LINKS),"The native sharing control requires its exact original regular primary");
+        var probe=directory.resolve("custody-primary-replacement-probe.dat");
+        helper.assertTrue(!Files.exists(probe,LinkOption.NOFOLLOW_LINKS),"Preserve any earlier primary-denial probe");
+        var channel=java.nio.channels.FileChannel.open(primary,java.nio.file.StandardOpenOption.READ,
+                com.sun.nio.file.ExtendedOpenOption.NOSHARE_WRITE,com.sun.nio.file.ExtendedOpenOption.NOSHARE_DELETE);
+        boolean retained=false;
+        try{
+            boolean blocked=false,moved=false;
+            try{Files.move(primary,probe,java.nio.file.StandardCopyOption.ATOMIC_MOVE);moved=true;}
+            catch(java.nio.file.FileSystemException expected){
+                helper.assertTrue(expected.getFile()!=null&&expected.getOtherFile()!=null
+                        &&Path.of(expected.getFile()).toAbsolutePath().normalize().equals(primary.toAbsolutePath().normalize())
+                        &&Path.of(expected.getOtherFile()).toAbsolutePath().normalize().equals(probe.toAbsolutePath().normalize()),
+                        "The native Windows refusal must identify exactly the held primary and its private replacement probe");
+                blocked=true;
+            }
+            finally{
+                if(moved){channel.close();Files.move(probe,primary,java.nio.file.StandardCopyOption.ATOMIC_MOVE);}
+            }
+            helper.assertTrue(blocked,"The real Windows filesystem must deny original-primary replacement while its native handle is held");
+            retained=true;return channel;
+        }finally{if(!retained)channel.close();}
+    }
+
     private static final class SaveFailure extends AbstractAppender {
         final Path directory;final AtomicInteger failures=new AtomicInteger();
         SaveFailure(Path directory){super("food-livestock-save-failure-"+UUID.randomUUID(),null,null,true);this.directory=directory.toAbsolutePath().normalize();}
         @Override public void append(LogEvent event){
-            if(!(event.getThrown() instanceof AccessDeniedException exception)||exception.getFile()==null)return;
+            if(!(event.getThrown() instanceof java.nio.file.FileSystemException exception)||exception.getFile()==null)return;
+            boolean denied=exception instanceof AccessDeniedException;
+            boolean sharing=System.getProperty("os.name","").startsWith("Windows")&&exception.getOtherFile()!=null
+                    &&Path.of(exception.getOtherFile()).toAbsolutePath().normalize().equals(directory.resolve(FoodSavedData.NAME+".dat"));
+            if(!denied&&!sharing)return;
             var path=Path.of(exception.getFile()).toAbsolutePath().normalize();
             if(!directory.equals(path.getParent())||!path.getFileName().toString().startsWith(FoodSavedData.NAME+".dat")
                     ||!path.getFileName().toString().endsWith(".neoforge-tmp"))return;

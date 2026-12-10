@@ -390,10 +390,16 @@ if ((slrAddonTrialEnabled || slrSlsPresentationTrial || slrSystemRoutingOnly) &&
         currencyRuntime || currencyTestsOnly || currencyCandidate || taczCandidate != null ||
         shaderTestRuntime || clientSmokeGallery != null || currencyBackend != 'preserve'))
     throw new GradleException('First qualify SLR addons against the unchanged full pack, separately from other experimental runtimes.')
+// A named disposable run preserves earlier native worlds and original XML.
+// Runtime/class isolation remains owned by the unchanged gameTestProfile.
+def gameTestRun = providers.gradleProperty('gameTestRun').getOrElse('')
+if (gameTestRun && !(gameTestRun ==~ /[a-z0-9][a-z0-9_-]{0,47}/))
+    throw new GradleException('Use a bounded lowercase GameTest run label.')
 def gameTestDirectory = slrAddonTrialEnabled ? 'slr-addon-gametest-' + slrAddonTrialKey + hunterLifePolicySuffix : intelligenceOnly ? (withoutSociety ? 'intelligence-without-society' : 'intelligence-world') : currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
         (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
         currencyTestsOnly ? 'gametest-currency-world' : foodRuntime || foodTestsOnly ? 'gametest-food-world' :
         currencyRuntime ? 'gametest-legacy-currency-world' : withoutSociety ? 'gametest-without-society' : 'gametest-world'
+if (gameTestRun) gameTestDirectory += '-' + gameTestRun
 // NeoForge discovers compiled holders, so every selected runtime must retain
 // its own output directory, including absent mods and focused economy tests.
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +

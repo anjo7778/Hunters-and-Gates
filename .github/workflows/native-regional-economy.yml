@@ -16,7 +16,39 @@ concurrency:
 # Native development qualification only. No release or activation.
 # Each lane uses a separate runner and its own untouched original world.
 jobs:
+  regression-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_CONFIG_COUNT: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require the complete original Python regression suite
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee regional-python-regression.log
+      - name: Retain the complete original regression output
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: regional-python-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: regional-python-regression.log
+          if-no-files-found: error
+          retention-days: 14
   native-regional:
+    needs: regression-controls
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:

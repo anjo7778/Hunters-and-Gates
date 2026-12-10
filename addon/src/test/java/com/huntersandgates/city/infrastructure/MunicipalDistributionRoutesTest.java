@@ -147,6 +147,28 @@ final class MunicipalDistributionRoutesTest {
         }
         assertTrue(consumers>10);assertTrue(uses.values().stream().anyMatch(ids->ids.size()>1),"Actual common trunks share the same persisted observation identity");
     }
+    @Test void countryPartitionsKeepExactGlobalCellsDependenciesAndNativeConstructionAuthority(){
+        var f=fixture(223,true,true);var infrastructure=f.infrastructure.withMunicipalDistribution();
+        var global=new MunicipalConduitNetworkLayout(infrastructure,f.roads,f.graph,f.cities);
+        var all=new TreeMap<String,MunicipalConduitNetworkLayout.Fragment>();
+        for(int country=0;country<2;country++){
+            var part=MunicipalConduitNetworkLayout.forCountry(infrastructure,f.roads,f.graph,f.cities,country);
+            assertEquals(infrastructure.fingerprint(),part.infrastructure());assertEquals(global.roads(),part.roads());
+            for(var fragment:part.fragments()){
+                assertNull(all.put(fragment.key(),fragment));
+                var original=global.fragments().stream().filter(v->v.key().equals(fragment.key())).findFirst().orElseThrow();
+                assertEquals(original.cells(),fragment.cells());assertEquals(original.mask(),fragment.mask());assertEquals(original.facility(),fragment.facility());
+            }
+            for(var facility:infrastructure.facilities())if(facility.countryId()==country&&global.connectedReservation(facility.id())){
+                for(var channel:MunicipalConduitGeometry.Channel.values()){
+                    var expected=global.connection(facility.id(),channel).stream().map(i->global.fragments().get(i).key()).sorted().toList();
+                    var actual=part.connection(facility.id(),channel).stream().map(i->part.fragments().get(i).key()).sorted().toList();assertEquals(expected,actual);
+                }
+            }
+        }
+        assertEquals(global.fragments().stream().map(MunicipalConduitNetworkLayout.Fragment::key).collect(java.util.stream.Collectors.toSet()),all.keySet());
+        assertThrows(IllegalArgumentException.class,()->MunicipalConduitNetworkLayout.forCountry(infrastructure,f.roads,f.graph,f.cities,32));
+    }
     @Test void foreignSavedGeometryCannotAuthorizeDistribution(){
         var first=fixture(223,true,true);var foreign=fixture(224,true,true);
         assertThrows(IllegalArgumentException.class,()->MunicipalDistributionRoutes.create(first.infrastructure,foreign.roads,first.graph,first.cities));

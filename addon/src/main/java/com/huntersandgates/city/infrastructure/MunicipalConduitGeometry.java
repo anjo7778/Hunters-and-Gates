@@ -27,7 +27,8 @@ public final class MunicipalConduitGeometry {
     private final Map<Long,List<RoadConstructionPlan.Vertex>> terminals;
     private final Map<Long,List<Cell>> handoffs;
     public MunicipalConduitGeometry(MunicipalDistributionRoutes.Plan routes,RoadConstructionPlan roads){this(routes,roads,null);}
-    public MunicipalConduitGeometry(MunicipalDistributionRoutes.Plan routes,RoadConstructionPlan roads,InfrastructurePlan infrastructure){
+    public MunicipalConduitGeometry(MunicipalDistributionRoutes.Plan routes,RoadConstructionPlan roads,InfrastructurePlan infrastructure){this(routes,roads,infrastructure,-1);}
+    MunicipalConduitGeometry(MunicipalDistributionRoutes.Plan routes,RoadConstructionPlan roads,InfrastructurePlan infrastructure,int country){
         this.routes=Objects.requireNonNull(routes);this.roads=Objects.requireNonNull(roads);
         if(!routes.roads().equals(roads.fingerprint()))throw new IllegalArgumentException("Conduit geometry requires its exact original road owner");
         var lookup=new HashMap<RoadConstructionPlan.Vertex,Integer>();
@@ -62,7 +63,7 @@ public final class MunicipalConduitGeometry {
             if(!routes.infrastructure().equals(infrastructure.fingerprint())||!infrastructure.roadFingerprint().equals(roads.snapshot().graph()))
                 throw new IllegalArgumentException("Physical handoffs require exact original infrastructure");
             var facilities=new TreeSet<String>();for(var route:routes.routes()){facilities.add(route.source());facilities.add(route.destination());}
-            for(var facility:infrastructure.facilities())if(facility.municipalDistribution()&&facility.kind()==FacilityKind.GOVERNMENT)facilities.add(facility.id());
+            for(var facility:infrastructure.facilities())if(facility.municipalDistribution()&&facility.kind()==FacilityKind.GOVERNMENT&&(country<0||facility.countryId()==country))facilities.add(facility.id());
             for(var id:facilities){
                 var facility=infrastructure.facility(id).orElseThrow();if(!facility.municipalDistribution())continue;
                 for(var cell:MunicipalFacilityConduits.create(infrastructure,roads,id).cells()){

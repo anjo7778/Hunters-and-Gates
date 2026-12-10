@@ -35,7 +35,12 @@ public final class MunicipalDistributionRoutes {
     private record Visit(int vertex,long blocks){}
     private MunicipalDistributionRoutes(){}
 
-    public static Plan create(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities){
+    public static Plan create(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities){return create(infrastructure,roads,graph,cities,-1);}
+    public static Plan forCountry(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities,int country){
+        if(country<0||country>31)throw new IllegalArgumentException("Invalid original conduit country");
+        return create(infrastructure,roads,graph,cities,country);
+    }
+    private static Plan create(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities,int country){
         Objects.requireNonNull(infrastructure);Objects.requireNonNull(roads);Objects.requireNonNull(graph);Objects.requireNonNull(cities);
         if(!infrastructure.roadFingerprint().equals(roads.snapshot().graph())||!graph.fingerprint().equals(roads.snapshot().graph())
                 ||!infrastructure.geometryFingerprint().equals(cities.fingerprint())
@@ -54,7 +59,7 @@ public final class MunicipalDistributionRoutes {
             throw new IllegalArgumentException("Duplicate original facility access");
         var groups=new TreeMap<SiteKey,List<InfrastructurePlan.Facility>>();
         var graphNodes=new HashMap<String,RoadNetworkPlan.Node>();for(var node:graph.nodes())graphNodes.put(node.id(),node);
-        for(var f:infrastructure.facilities())if(f.municipalServices())groups.computeIfAbsent(f.site(),ignored->new ArrayList<>()).add(f);
+        for(var f:infrastructure.facilities())if(f.municipalServices()&&(country<0||f.countryId()==country))groups.computeIfAbsent(f.site(),ignored->new ArrayList<>()).add(f);
         var routes=new ArrayList<Route>();var held=new TreeMap<String,Hold>();
         for(var entry:groups.entrySet()){
             var group=entry.getValue();group.sort(Comparator.comparing(InfrastructurePlan.Facility::id));

@@ -31,13 +31,20 @@ public final class MunicipalConduitNetworkLayout {
     private final Map<Long,List<Fragment>> chunks;
     private final Map<String,String> sources;
     private final MunicipalConduitGeometry geometry;
-    public MunicipalConduitNetworkLayout(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities){
+    public MunicipalConduitNetworkLayout(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities){this(infrastructure,roads,graph,cities,-1);}
+    /** A partition retains the exact global infrastructure and road proof;
+     * filtering reservations never invents a replacement infrastructure owner. */
+    public static MunicipalConduitNetworkLayout forCountry(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities,int country){
+        if(country<0||country>31)throw new IllegalArgumentException("Invalid original municipal country");
+        return new MunicipalConduitNetworkLayout(infrastructure,roads,graph,cities,country);
+    }
+    private MunicipalConduitNetworkLayout(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities,int country){
         if(infrastructure.powerFacilities().stream().noneMatch(InfrastructurePlan.Facility::municipalDistribution))
             throw new IllegalArgumentException("Physical continuity requires the explicit saved physical capability");
         this.infrastructure=infrastructure.fingerprint();this.roads=roads.fingerprint();
-        var routes=MunicipalDistributionRoutes.create(infrastructure,roads,graph,cities);geometry=new MunicipalConduitGeometry(routes,roads,infrastructure);
+        var routes=country<0?MunicipalDistributionRoutes.create(infrastructure,roads,graph,cities):MunicipalDistributionRoutes.forCountry(infrastructure,roads,graph,cities,country);geometry=new MunicipalConduitGeometry(routes,roads,infrastructure,country);
         var draft=new TreeMap<String,Draft>();var requested=new HashMap<Link,Set<String>>();var sourceMap=new TreeMap<String,String>();
-        for(var facility:infrastructure.facilities())if(facility.municipalDistribution()&&facility.kind()==FacilityKind.GOVERNMENT){
+        for(var facility:infrastructure.facilities())if(facility.municipalDistribution()&&facility.kind()==FacilityKind.GOVERNMENT&&(country<0||facility.countryId()==country)){
             for(var branch:MunicipalFacilityConduits.create(infrastructure,roads,facility.id()).branches()){
                 var link=new Link(facility.id(),branch.channel(),branch.module());
                 for(var cell:branch.cells())add(draft,requested,"source/"+facility.id()+"/"+branch.channel().ordinal()+"/"+branch.module(),facility,link,cell,branch.channel(),

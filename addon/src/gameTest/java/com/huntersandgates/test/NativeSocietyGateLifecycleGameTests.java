@@ -32,6 +32,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.server.level.progress.LoggerChunkProgressListener;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -76,6 +77,7 @@ import net.solocraft.network.SololevelingModVariables;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyGateLifecycleGameTests {
+    private static final TicketType<UUID> DUNGEON_SCENE_TICKET=TicketType.create("huntersgates_native_gate_scene",UUID::compareTo);
     private static final String DEADLINE = "huntersgates_native_gate_deadline";
     private static final String NEIGHBORS = "huntersgates_native_gate_neighbors";
     private static final String RED = "huntersgates_native_red_gate_journey";
@@ -200,7 +202,8 @@ public final class NativeSocietyGateLifecycleGameTests {
         final MinecraftServer server;
         final List<Runnable> cleanup = new ArrayList<>();
         final Map<BlockPos, BlockState> floor = new LinkedHashMap<>();
-        final Map<Long, Boolean> dungeonTickets = new LinkedHashMap<>();
+        final Map<Long, ChunkPos> dungeonTickets = new LinkedHashMap<>();
+        final UUID dungeonTicketOwner=UUID.randomUUID();
         final Set<UUID> killed = new HashSet<>();
         final Set<UUID> previousInstances = new HashSet<>();
         final List<Mob> youngGateNeighbors = new ArrayList<>();
@@ -870,8 +873,11 @@ public final class NativeSocietyGateLifecycleGameTests {
             ChunkPos chunk = new ChunkPos(position);
             if (!dungeonTickets.containsKey(chunk.toLong())) {
                 helper.assertTrue(dungeonTickets.size() < 64, "The fixture refuses to load beyond its 64-chunk bound");
-                dungeonTickets.put(chunk.toLong(), dungeon.getForcedChunks().contains(chunk.toLong()));
-                dungeon.setChunkForced(chunk.x, chunk.z, true); dungeon.getChunk(chunk.x, chunk.z);
+                dungeonTickets.put(chunk.toLong(),chunk);
+                // Own a scoped entity-ticking lease. A native return or another
+                // scene restoring the shared force-load bit cannot revoke it.
+                dungeon.getChunkSource().addRegionTicket(DUNGEON_SCENE_TICKET,chunk,2,dungeonTicketOwner);
+                dungeon.getChunk(chunk.x, chunk.z);
             }
         }
 
@@ -975,8 +981,8 @@ public final class NativeSocietyGateLifecycleGameTests {
                 }
             });
             clean(failures, () -> {
-                for (var entry : dungeonTickets.entrySet()) if (!entry.getValue()) dungeon.setChunkForced(
-                        ChunkPos.getX(entry.getKey()), ChunkPos.getZ(entry.getKey()), false);
+                for (var chunk : dungeonTickets.values()) dungeon.getChunkSource().removeRegionTicket(
+                        DUNGEON_SCENE_TICKET,chunk,2,dungeonTicketOwner);
             });
             clean(failures, () -> floor.forEach((position, state) -> overworld.setBlock(position, state, 3)));
             for (int i = cleanup.size() - 1; i >= 0; i--) clean(failures, cleanup.get(i)::run);

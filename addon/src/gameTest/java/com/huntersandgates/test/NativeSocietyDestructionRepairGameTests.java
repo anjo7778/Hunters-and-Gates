@@ -205,6 +205,7 @@ public final class NativeSocietyDestructionRepairGameTests {
         DestructionSavedData saved;
         DestructionPolicy previous;
         final BlockPos wall;
+        final net.minecraft.world.level.block.state.BlockState wallBefore,belowBefore;
         final UUID incident=UUID.randomUUID();
         final boolean observedGate;
         Zombie actor;
@@ -212,17 +213,24 @@ public final class NativeSocietyDestructionRepairGameTests {
         long entryId;
         Fixture(GameTestHelper helper,long funds,boolean observedGate){
             this.helper=helper;this.observedGate=observedGate;
-            level=helper.getLevel();server=level.getServer();wall=helper.absolutePos(new BlockPos(5,3,5));
+            level=helper.getLevel();server=level.getServer();
+            // Keep this authored floating scene in the same already loaded
+            // columns, separated from unrelated ordinary template actors.
+            wall=helper.absolutePos(new BlockPos(5,67,5));
+            wallBefore=level.getBlockState(wall);belowBefore=level.getBlockState(wall.below());
             ordinaryWorld=DestructionOrdinaryWorldScope.enter(helper,wall);
             try{
+                helper.assertTrue(wallBefore.isAir()&&belowBefore.isAir()
+                                &&level.getBlockEntity(wall)==null&&level.getBlockEntity(wall.below())==null,
+                        "The declared isolated floating cells are empty and never replace another native owner");
                 saved=DestructionService.data(server);previous=saved.ledger().policy();hunter=TestHunters.opposing(helper);
                 hunter.observeNativePresences();
-                BlockPos standing=helper.absolutePos(new BlockPos(1,2,2));
+                BlockPos standing=helper.absolutePos(new BlockPos(1,66,2));
                 hunter.player.setPos(standing.getX()+.5,standing.getY(),standing.getZ()+.5);hunter.player.setNoGravity(true);
                 hunter.state().golds=funds;
                 helper.assertTrue(server.getPlayerList().getPlayer(hunter.player.getUUID())==hunter.player
                         &&PlayerGuildFunds.balance(hunter.player)==funds,"Repair sponsor is a real logged-in player with a native wallet");
-                actor=helper.spawnWithNoFreeWill(EntityType.ZOMBIE,new BlockPos(1,2,1));actor.setNoGravity(true);
+                actor=helper.spawnWithNoFreeWill(EntityType.ZOMBIE,new BlockPos(1,66,1));actor.setNoGravity(true);
                 var tag=actor.getPersistentData();
                 tag.putUUID(NativeMonsterGateBridge.INCIDENT,incident);tag.putInt("hs_gate_break_rank",5);
                 tag.putString("hs_gate_break_name","Destruction repair fixture");
@@ -371,7 +379,10 @@ public final class NativeSocietyDestructionRepairGameTests {
                 try{
                     try{if(saved!=null&&previous!=null){saved.ledger().policy(previous);saved.setDirty();}}
                     finally{if(hunter!=null)hunter.close();}
-                }finally{ordinaryWorld.close();}
+                }finally{
+                    try{level.setBlock(wall,wallBefore,3);level.setBlock(wall.below(),belowBefore,3);}
+                    finally{ordinaryWorld.close();}
+                }
             }
         }
     }

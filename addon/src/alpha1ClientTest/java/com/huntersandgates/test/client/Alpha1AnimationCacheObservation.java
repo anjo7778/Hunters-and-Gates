@@ -81,7 +81,10 @@ final class Alpha1AnimationCacheObservation {
         var preservedPaths = new ArrayList<Channel>();
         int keyed = 0;
         for (var animation : source.getAsJsonObject("animations").entrySet()) {
-            for (var bone : animation.getValue().getAsJsonObject().getAsJsonObject("bones").entrySet()) {
+            JsonObject animatedBones = animation.getValue().getAsJsonObject().getAsJsonObject("bones");
+            // Authored empty sequences still participate in the complete cache and metadata checks below.
+            if (animatedBones == null) continue;
+            for (var bone : animatedBones.entrySet()) {
                 for (var track : bone.getValue().getAsJsonObject().entrySet()) {
                     require(CHANNELS.contains(track.getKey()), "Unexpected original bone channel " + track.getKey());
                     Channel path = new Channel(animation.getKey(), bone.getKey(), track.getKey());

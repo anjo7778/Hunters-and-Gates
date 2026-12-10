@@ -112,3 +112,32 @@ that the affected entities look correct in combat. Fresh exact-source rendered
 qualification and ordinary human combat/visual review remain required. The
 necromancer fallback must remain disclosed until genuine authored replacements
 are available and qualified.
+
+## Original client failure and empty-sequence observer correction
+
+The 2026-12-10 client run of source
+`70404a59fc91f58f7cf4b14d3981ac21798374e1` (workflow `48654587338`, renderer job
+`149543829051`, run `cbce16a0-61ba-4830-9c72-a939a2259225`) failed at the required
+animation cache observation before world creation. Its original receipt has
+zero of twelve gameplay frames and zero of sixteen attestations. The original
+artifact `16461485968` has SHA-256
+`59d80a8806d930ed290102bdb36f4750b8747122adb9c83c1ed86481ae603116` and remains a
+failure.
+
+The actual client log records both production resource-hook corrections with
+the exact source/output hashes above, 65 restored Beru channels and nine omitted
+necromancer channels. It contains none of the nine original `linear` parse
+errors. The observation then threw a `NullPointerException`: original Beru
+`special_attack` and `scream` each contain only `{"loop":true}`, without a
+`bones` object. These are valid empty native sequences; the production helper
+already preserves them.
+
+The observer correction skips only channel traversal when the original sequence
+has no `bones` object. Both empty sequences remain in the complete original
+twelve-name Beru inventory, actual native cache comparison and sequence metadata
+checks. Direct inspection of the exact original resources still finds all 297
+Beru channels (65 malformed, 232 preserved) and 165 necromancer channels (nine
+malformed, 156 preserved). No frame, attestation, deadline, channel comparison or
+reader requirement changes. The failed original run does not establish the
+complete 23-sequence runtime cache proof; a fresh run of the corrected observer
+is required.

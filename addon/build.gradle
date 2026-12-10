@@ -270,6 +270,13 @@ sourceSets {
         if (!transportRuntime) {
             java.exclude '**/NativeTransport*GameTests.java'
             java.exclude '**/NativeSocietyRegionalFreightJourneyGameTests.java'
+            // These Society holders construct real native vehicles inside
+            // nested fixtures; top-level method linkage does not expose that dependency.
+            java.exclude '**/NativeSocietyRoadArrivalGameTests.java'
+            java.exclude '**/NativeSocietyRoadBoardingGameTests.java'
+            java.exclude '**/NativeSocietyRoadFinalApproachGameTests.java'
+            java.exclude '**/NativeSocietyRoadRestoredGenerationGameTests.java'
+            java.exclude '**/NativeSocietyGrowthTransferGameTests.java'
         }
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
@@ -1470,6 +1477,17 @@ def verifyGameTestRuntimeIsolation = tasks.register('verifyGameTestRuntimeIsolat
             match.group(1) + '.' + source.name.substring(0, source.name.length() - '.java'.length())
         }.sort()
         if (holders.isEmpty()) throw new GradleException('The selected runtime has no GameTest holders.')
+        // Keep the native Society/vehicle cases required in their full profile,
+        // and absent when either original optional dependency is absent.
+        def societyTransportHolders = [
+            'NativeSocietyRoadArrivalGameTests', 'NativeSocietyRoadBoardingGameTests',
+            'NativeSocietyRoadFinalApproachGameTests', 'NativeSocietyRoadRestoredGenerationGameTests',
+            'NativeSocietyGrowthTransferGameTests'
+        ].collect { 'com.huntersandgates.test.' + it } as Set
+        def selectedSocietyTransport = (holders as Set).intersect(societyTransportHolders)
+        def expectedSocietyTransport = transportRuntime && !withoutSociety ? societyTransportHolders : ([] as Set)
+        if (selectedSocietyTransport != expectedSocietyTransport)
+            throw new GradleException("Society vehicle holders differ from ${gameTestProfile}: missing=${expectedSocietyTransport - selectedSocietyTransport}, unexpected=${selectedSocietyTransport - expectedSocietyTransport}")
         def classes = sourceSets.gameTest.java.destinationDirectory.get().asFile
         def expected = sourceSets.gameTest.java.files.collect { source ->
             def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/

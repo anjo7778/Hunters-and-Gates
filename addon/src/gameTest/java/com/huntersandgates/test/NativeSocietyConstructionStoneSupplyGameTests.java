@@ -306,12 +306,16 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
     }
 
     private static final class Extraction implements AutoCloseable {
+        private static final int GAMEPLAY_TICKS=90;
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;
         TestHunters observer;long started=-1;boolean closed;
         Extraction(GameTestHelper h)throws Exception{
             this.h=h;f=new Fixture(h);
             try{
+                // Readiness may cross routine slots before native attendance begins.
+                // Hold only this fixture's declared employee during that setup.
+                field(f.clerk,"routine",Routine.SHELTERED);
                 var cells=MunicipalRegionalStoneYard.cells(f.donor);cell=cells.getFirst();
                 // Seven cells were already exhausted in this declared source;
                 // the next extraction reaches the actual eight-cell reserve.
@@ -331,11 +335,17 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
             }catch(Exception|Error failure){close();throw failure;}
         }
         void start(){NativeFixtureReadiness.run(h,"funded_regional_construction_stone",
-                ()->NativeFixtureReadiness.ready(f.level,chunks,81),90,
+                ()->NativeFixtureReadiness.ready(f.level,chunks,81)
+                        &&6_000-Math.floorMod(f.level.getGameTime(),6_000)>GAMEPLAY_TICKS,GAMEPLAY_TICKS,
                 ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);}
         void step()throws Exception{
             if(closed)return;
-            if(started<0){f.publishBody(cell.north(2));f.body.setPersistenceRequired();f.state.density(1);started=f.level.getGameTime();}
+            if(started<0){
+                long now=f.level.getGameTime();
+                field(f.clerk,"location",f.donor.id());field(f.clerk,"routine",Routine.WORKING);
+                field(f.clerk,"lastRoutineSlot",now/6_000);
+                f.publishBody(cell.north(2));f.body.setPersistenceRequired();f.state.density(1);started=now;
+            }
             long elapsed=f.level.getGameTime()-started;
             h.assertTrue(CityLifeService.transitBody(f.level,f.clerk.id())==f.body&&f.body.isAlive()&&!f.body.isRemoved(),
                     "The original paid clerk retains the same real observed native body throughout work");

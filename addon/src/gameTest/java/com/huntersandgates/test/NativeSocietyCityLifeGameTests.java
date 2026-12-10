@@ -975,14 +975,28 @@ public final class NativeSocietyCityLifeGameTests {
                 setCityField(worker,"location",source.id());setCityField(worker,"routine",CityLifeState.Routine.WORKING);
                 level.setBlock(copper,Blocks.COPPER_BLOCK.defaultBlockState(),3);CityReconstruction.observe(level,List.of(copper));level.setBlock(copper,Blocks.AIR.defaultBlockState(),3);
                 stock.setItem(2,new ItemStack(Items.RAW_COPPER,8));stock.setItem(3,new ItemStack(Items.COAL));
+                var incompleteCopper=new ArrayList<ItemStack>();
+                for(int i=0;i<stock.getContainerSize();i++)incompleteCopper.add(stock.getItem(i).copy());
+                var firstStep=Class.forName("com.huntersandgates.citylife.MunicipalConstructionRecipes")
+                        .getDeclaredMethod("firstStep",ServerLevel.class,String.class,List.class);
+                firstStep.setAccessible(true);
+                helper.assertTrue(firstStep.invoke(null,level,"minecraft:copper_block",incompleteCopper)==null
+                        &&java.util.stream.IntStream.range(0,stock.getContainerSize())
+                            .allMatch(i->ItemStack.matches(stock.getItem(i),incompleteCopper.get(i)))
+                        &&furnace.isEmpty()&&state.totalGold()==money,
+                        "Eight raw copper cannot prove the complete nine-ingot block recipe or change actual stock");
+                // Declare the ninth finite input for the complete material path.
+                // One coal supports only the first eight-item native batch here.
+                stock.setItem(2,new ItemStack(Items.RAW_COPPER,9));
                 CityReconstruction.advance(level,state,cycle+1,8);
                 body.setPos(Vec3.atBottomCenterOf(machine.offset(0,0,-2)));duty.invoke(null,level,state,worker);
-                helper.assertTrue(stock.getItem(2).isEmpty()&&stock.getItem(3).isEmpty()
+                helper.assertTrue(stock.getItem(2).is(Items.RAW_COPPER)&&stock.getItem(2).getCount()==1&&stock.getItem(3).isEmpty()
                         &&furnace.getItem(0).is(Items.RAW_COPPER)&&furnace.getItem(0).getCount()==8
                         &&furnace.getItem(1).is(Items.COAL)&&furnace.getItem(1).getCount()==1&&furnace.getItem(2).isEmpty(),
-                        "Actual raw and fuel stacks move into the native furnace without instant ingot creation");
+                        "The bounded first batch moves eight actual raw copper and one coal into the native furnace, retaining one raw copper without instant ingot creation");
                 duty.invoke(null,level,state,worker);
                 helper.assertTrue(furnace.getItem(0).getCount()==8&&furnace.getItem(1).getCount()==1&&furnace.getItem(2).isEmpty()
+                        &&stock.getItem(2).is(Items.RAW_COPPER)&&stock.getItem(2).getCount()==1&&stock.getItem(3).isEmpty()
                         &&state.totalGold()==money,"Repeated same-tick furnace duty cannot duplicate or fast-forward its native inventory");
                 body.discard();
             }finally{rule.set(oldRule,server);}

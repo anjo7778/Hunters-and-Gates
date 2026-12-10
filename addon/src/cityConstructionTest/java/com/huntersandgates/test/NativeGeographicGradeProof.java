@@ -26,6 +26,9 @@ public final class NativeGeographicGradeProof {
     }
     private record Phase(Target target,int[] before,int[] shaped){}
     private final Map<Long,Phase> phases=new HashMap<>();
+    private record ReadState(String status,int[] heightmap,int[] physicalTop){}
+    private record Capture(ReadState before,ReadState after){}
+    private final Map<Long,Capture> captures=new HashMap<>();
     private NativeGeographicGradeProof(Object generator,List<Target> targets){this.generator=generator;this.targets=List.copyOf(targets);}
     static NativeGeographicGradeProof begin(ServerLevel level,JsonObject previous){
         var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
@@ -59,6 +62,26 @@ public final class NativeGeographicGradeProof {
         var proof=new NativeGeographicGradeProof(generator,targets);
         if(previous==null)synchronized(ACTIVE){require(ACTIVE.putIfAbsent(generator,proof)==null,"Native shaping observation already owned");}
         return proof;
+    }
+    /** Package-local diagnostic only: observes four original native NOISE calls
+     * on detached chunks. It cannot publish full-world shaping acceptance. */
+    static NativeGeographicGradeProof detachedDiagnostic(CityWorldChunkGenerator generator,CitySites sites,
+            List<ChunkPos> core,List<ChunkPos> apron,int country,int city){
+        require(core.size()==2&&apron.size()==2,"Diagnostic needs the same complete four native targets");
+        var targets=new ArrayList<Target>();
+        for(var list:List.of(core,apron))for(var cp:list){
+            var site=sites.influencing(cp.x,cp.z);require(site!=null,"Missing original detached site");
+            targets.add(new Target(cp.x,cp.z,list==core?"core":"apron",country,city,site.level()));
+        }
+        require(targets.stream().map(t->t.chunk().toLong()).distinct().count()==4,"Duplicate diagnostic chunks");
+        var proof=new NativeGeographicGradeProof(generator,targets);
+        synchronized(ACTIVE){require(ACTIVE.putIfAbsent(generator,proof)==null,"Diagnostic observer already owned");}
+        return proof;
+    }
+    void preserveDetachedDiagnostic()throws java.io.IOException{
+        synchronized(this){require(phases.size()==4&&captures.size()==4&&observationFailure==null,
+                "Detached collection did not observe all four actual original calls: "+observationFailure);}
+        preserveDiagnostic(false);
     }
     private static List<Target> pair(ServerLevel level,CitySites sites,CitySites.Site site,
             com.huntersandgates.worldgen.CitySitePlan.Site city,boolean core,
@@ -129,25 +152,58 @@ public final class NativeGeographicGradeProof {
         synchronized(proof){
             var target=proof.targets.stream().filter(t->t.chunk().equals(chunk.getPos())).findFirst().orElse(null);
             if(target==null)return null;
-            try{require(target.grade()==site.level(),"Native shaping changed the reserved original grade");return new Ticket(proof,target,heights(chunk));}
+            try{require(target.grade()==site.level(),"Native shaping changed the reserved original grade");int[] before=heights(chunk);return new Ticket(proof,target,before,
+                    new ReadState(chunk.getPersistedStatus().toString(),before,physicalHeights(chunk)));}
             catch(RuntimeException failure){proof.observationFailure=failure.toString();return null;}
         }
     }
-    private record Ticket(NativeGeographicGradeProof proof,Target target,int[] before){}
+    private record Ticket(NativeGeographicGradeProof proof,Target target,int[] before,ReadState read){}
     public static void after(Object token,ChunkAccess chunk){
         if(!(token instanceof Ticket ticket))return;
         synchronized(ticket.proof()){
             try{
                 var phase=new Phase(ticket.target(),ticket.before(),heights(chunk));
                 require(ticket.proof().phases.putIfAbsent(chunk.getPos().toLong(),phase)==null,"Repeated original shaping cannot certify first generation");
+                var capture=new Capture(ticket.read(),new ReadState(chunk.getPersistedStatus().toString(),phase.shaped(),physicalHeights(chunk)));
+                ticket.proof().captures.put(chunk.getPos().toLong(),capture);
+                ticket.proof().preserveOneDiagnostic(ticket.target(),capture);
             }catch(RuntimeException failure){ticket.proof().observationFailure=failure.toString();}
         }
     }
     private static int[] heights(ChunkAccess chunk){
         int[] result=new int[256];for(int z=0;z<16;z++)for(int x=0;x<16;x++)result[z*16+x]=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,x,z);return result;
     }
+    /** Passive reads of the same four already-owned native chunks, not raw
+     * terrain queries, heightmap priming, generation or admission evidence. */
+    private static int[] physicalHeights(ChunkAccess chunk){
+        int[] result=new int[256];Arrays.fill(result,chunk.getMinBuildHeight()-1);
+        var at=new BlockPos.MutableBlockPos();var predicate=Heightmap.Types.OCEAN_FLOOR_WG.isOpaque();
+        for(int z=0;z<16;z++)for(int x=0;x<16;x++)for(int y=chunk.getMaxBuildHeight()-1;y>=chunk.getMinBuildHeight();y--){
+            if(predicate.test(chunk.getBlockState(at.set(chunk.getPos().getMinBlockX()+x,y,chunk.getPos().getMinBlockZ()+z)))){result[z*16+x]=y;break;}
+        }
+        return result;
+    }
+    private void preserveOneDiagnostic(Target target,Capture capture){
+        var path=net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("native-geographic-shaping-capture-"+target.x()+"-"+target.z()+"-diagnostic.json");
+        var data=Map.of("scope","PASSIVE_NATIVE_CALL_DIAGNOSTIC_ONLY_NO_ADMISSION",
+                "source",System.getProperty("huntersgates.cityProviderNativeSource","local"),"target",target,"capture",capture);
+        try{java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(data),
+                java.nio.charset.StandardCharsets.UTF_8,java.nio.file.StandardOpenOption.CREATE_NEW);}
+        catch(java.io.IOException failure){throw new java.io.UncheckedIOException(failure);}
+    }
+    private void preserveDiagnostic(boolean reopen)throws java.io.IOException{
+        var rows=new ArrayList<Map<String,Object>>();
+        synchronized(this){for(var target:targets){var row=new LinkedHashMap<String,Object>();row.put("target",target);row.put("capture",captures.get(target.chunk().toLong()));rows.add(row);}}
+        var diagnostic=Map.of("scope","PASSIVE_FOUR_CHUNK_DIAGNOSTIC_ONLY_NO_ADMISSION",
+                "source",System.getProperty("huntersgates.cityProviderNativeSource","local"),
+                "reopen",reopen,"captures",rows);
+        var path=net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("native-geographic-shaping-"+(reopen?"reopen":"fresh")+"-diagnostic.json");
+        java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(diagnostic),
+                java.nio.charset.StandardCharsets.UTF_8,java.nio.file.StandardOpenOption.CREATE_NEW);
+    }
     List<ChunkPos> chunks(){return targets.stream().map(Target::chunk).toList();}
     Map<String,Object> observe(ServerLevel level,JsonObject previous)throws Exception{
+        preserveDiagnostic(previous!=null);
         require(observationFailure==null,"Passive native shaping observation failed: "+observationFailure);
         var result=new ArrayList<Map<String,Object>>();int changed=0,transition=0;
         var nativeSites=((CityWorldChunkGenerator)generator).getContext(level).citySites;
@@ -163,7 +219,8 @@ public final class NativeGeographicGradeProof {
             require(phase.before().length==256&&phase.shaped().length==256,"Incomplete original native shaping columns");
             for(int i=0;i<256;i++){
                 int before=phase.before()[i],after=phase.shaped()[i];
-                require(before>=level.getMinBuildHeight()&&before<level.getMaxBuildHeight()&&after>=Math.min(before,target.grade())&&after<=Math.max(before,target.grade()),"Native shaping escaped the original raw-to-grade cut/fill envelope");
+                require(before>=level.getMinBuildHeight()&&before<level.getMaxBuildHeight()&&after>=Math.min(before,target.grade())&&after<=Math.max(before,target.grade()),"Native shaping escaped the original raw-to-grade cut/fill envelope: target="+target+" column="+i
+                        +" world="+(target.x()*16+i%16)+","+(target.z()*16+i/16)+" before="+before+" after="+after+" grade="+target.grade());
                 if(target.zone().equals("core"))require(after==target.grade(),"Original core failed to reach its actual native grade");
                 if(before!=after)changed++;
                 if(target.zone().equals("apron")&&after!=before&&after!=target.grade())transition++;

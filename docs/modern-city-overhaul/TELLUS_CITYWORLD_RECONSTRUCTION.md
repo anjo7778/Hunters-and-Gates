@@ -923,3 +923,33 @@ blocks for the other fifteen styles, and final out-of-envelope rejection for
 all sixteen. Production/native API source is unchanged. The failed source/XML,
 logs and normal stop are preserved in
 work/evidence/government-roof-a5af7fc4-present-v1; no twenty-case pass claimed.
+
+
+## Actual full 398c89ae progress and terrain-envelope failure
+
+Exact 398c89aea9fb7f069828dd30572d5328b391dadd passes all twenty native
+building/clipboard/roof controls in BOTH optional profiles (40 executions,
+exact names once, no failure/error/skip), and all four source sets compile in
+both profiles. The earlier a5 flat-roof fixture failure remains distinct.
+
+The next actual fresh geographic world passes eight checks before failing the
+unchanged raw-to-grade native shaping envelope after 835,142 native milliseconds.
+The furnished original hospital has 24 beds, six door blocks, two rooms and six
+FULL chunks; its block digest is
+8062eadb9436c3a71a63ab18a15fcf254cf52d14d9ff69348710af21da3fa717.
+Offline country/city footprint validation passes. Complete ORIGINAL RAW water
+admission rechecks 6,144 columns: one 2,048-column harbor (depth4/clearance7)
+and one 4,096-column offshore estate (depth5/clearance7). These raw water checks
+claim neither physical harbor readiness nor operational routes.
+
+The full world remains FAILED. Four-chunk shaping, original building/crossing,
+same-world reopen and matched startup are still unaccepted. Its world, result,
+logs, source, a read-only thread snapshot and original native data are retained
+at work/evidence/geo-398c89ae-warm-full-v1 and its build world. The snapshot
+observed active original Tellus hydrology while spawn chunks generated; it is
+not performance acceptance. The new passive four-chunk diagnostic adds exact
+before/after native heightmap values, independently read physical column tops
+and native chunk statuses, and enriches the existing envelope error. It changes
+no native call, selected target, predicate, query budget, terrain, admission,
+clock, timeout or final assertion. No production correction is inferred yet;
+the schema-four final reader remains closed.

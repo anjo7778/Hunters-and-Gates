@@ -40,12 +40,25 @@ NOTICE_SHA256 = "c983c860868e19a63e0a4b76b0f971776029d548060acfbe7d6971cdb3d6830
 ACCEPTED_ROOT = "addon/src/cityParkingTest/resources/data/huntersgates_city_parking_test/"
 ACCEPTED_SETTINGS = ACCEPTED_ROOT + "cityworld/world_settings/native_parking.json"
 ACCEPTED_PRESET = ACCEPTED_ROOT + "worldgen/world_preset/native_parking.json"
-CLASSES = frozenset("com/huntersandgates/cityprovider/" + name + ".class"
-                    for name in ("CityWorldProvider", "CityWorldProvider$TellusOrigin"))
+# Exact accepted metadata-profile output, including the existing production
+# facility/frontage adapters. Construction/civilization and all tests stay out.
+PROVIDER_SOURCES = frozenset("addon/src/cityProvider/java/com/huntersandgates/cityprovider/" + name + ".java"
+    for name in ("CityWorldProvider", "CityArchitectureIdentity", "CityWorldFacilityReservations",
+                 "CityMarketFrontagePolicy", "mixin/CityMarketClipboardMixin", "mixin/CityMarketFrontageMixin"))
+CLASSES = frozenset("com/huntersandgates/cityprovider/" + name + ".class" for name in (
+    "CityWorldProvider", "CityWorldProvider$TellusOrigin", "CityWorldProvider$PlanningAdapter",
+    "CityWorldProvider$CreationAdapter", "CityArchitectureIdentity", "CityWorldFacilityReservations",
+    "CityMarketFrontagePolicy", "CityMarketFrontagePolicy$1", "CityMarketFrontagePolicy$OwnedClipboard",
+    "CityMarketFrontagePolicy$Placement", "mixin/CityMarketClipboardMixin", "mixin/CityMarketFrontageMixin"))
+MIXINS = "huntersgates-cityworld-market-frontage.mixins.json"
+MIXINS_VALUE = {"required": True, "minVersion": "0.8", "package": "com.huntersandgates.cityprovider.mixin",
+    "compatibilityLevel": "JAVA_21", "mixins": ["CityMarketClipboardMixin", "CityMarketFrontageMixin"],
+    "injectors": {"defaultRequire": 1}}
 RESOURCES = {name: PACKAGE_ROOT + name for name in (DESCRIPTOR, NOTICE, SETTINGS, PRESET, WORLD_TAG, LANG)}
 RESOURCES[PALETTE] = PROVIDER_ROOT + PALETTE
+RESOURCES[MIXINS] = PROVIDER_ROOT + MIXINS
 FILES = CLASSES | RESOURCES.keys() | {"META-INF/MANIFEST.MF", PROVENANCE}
-SOURCE_INPUTS = frozenset(RESOURCES.values()) | {
+SOURCE_INPUTS = frozenset(RESOURCES.values()) | PROVIDER_SOURCES | {
     "addon/build.gradle", "addon/gradle.properties", LOCK, "tools/city_provider_package.py",
     "addon/src/cityProvider/java/com/huntersandgates/cityprovider/CityWorldProvider.java",
     "docs/modern-city-overhaul/OPTIONAL_PARKING_PACKAGE.md", ACCEPTED_SETTINGS, ACCEPTED_PRESET,
@@ -74,6 +87,7 @@ PRESET_VALUE = {"dimensions": {
 }}
 METADATA = {
     "modLoader": "javafml", "loaderVersion": "[4,)", "license": "All Rights Reserved",
+    "mixins": [{"config": MIXINS}],
     "mods": [{"modId": MOD_ID, "version": VERSION, "displayName": "Hunters & Gates CityWorld Parking Pilot",
               "description": "Optional CityWorld parking endpoints for Hunters and Gates. Select Parking Pilot when creating a new world; service commissioning remains explicit."}],
     "dependencies": {MOD_ID: [{"modId": name, "type": kind, "versionRange": version, "ordering": ordering, "side": "BOTH"}
@@ -110,7 +124,7 @@ def validate_resources(resources: dict[str, bytes]) -> None:
     expected_json = {SETTINGS: SETTINGS_VALUE, PRESET: PRESET_VALUE,
         WORLD_TAG: {"replace": False, "values": [PRESET_ID]},
         LANG: {f"generator.{MOD_ID}.parking_pilot": "Hunters & Gates: Parking Pilot"},
-        PALETTE: {"replace": True, "values": ["roads:asphalt"]}}
+        PALETTE: {"replace": True, "values": ["roads:asphalt"]}, MIXINS: MIXINS_VALUE}
     for name, expected in expected_json.items():
         if canonical(_json(resources[name])) != canonical(expected):
             raise ValueError("Unreviewed provider resource: " + name)

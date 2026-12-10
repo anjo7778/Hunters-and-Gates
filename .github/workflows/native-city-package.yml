@@ -115,7 +115,7 @@ jobs:
             addon/build/moddev/cityParkingPackaged*RunVmArgs.txt
             addon/build/moddev/cityParkingPackaged*RunProgramArgs.txt
             addon/build/classes/java/main/
-            addon/build/classes/java/cityProvider/
+            addon/build/classes/java/cityProvider-metadata/
             addon/build/classes/java/cityParkingTest/
             addon/build/resources/cityParkingTest/
             addon/build/resources/main/

@@ -2255,7 +2255,7 @@ def prepareCityProviderPackage = tasks.register('prepareCityProviderPackage', Ex
                 file('../tools/city_provider_package.py').absolutePath,
                 '--prepare', cityProviderPackageMetadata.get().asFile.absolutePath,
                 '--source-root', rootProject.projectDir.parentFile.absolutePath,
-                '--classes', layout.buildDirectory.dir('classes/java/cityProvider').get().asFile.absolutePath
+                '--classes', sourceSets.cityProvider.java.destinationDirectory.get().asFile.absolutePath
     }
 }
 def cityProviderJar = tasks.register('cityProviderJar', Jar) {
@@ -2282,7 +2282,7 @@ tasks.register('verifyCityProviderJar', Exec) {
                 file('../tools/city_provider_package.py').absolutePath,
                 '--jar', cityProviderJar.get().archiveFile.get().asFile.absolutePath,
                 '--source-root', rootProject.projectDir.parentFile.absolutePath,
-                '--classes', layout.buildDirectory.dir('classes/java/cityProvider').get().asFile.absolutePath,
+                '--classes', sourceSets.cityProvider.java.destinationDirectory.get().asFile.absolutePath,
                 '--report', layout.buildDirectory.file('reports/city-provider-package.json').get().asFile.absolutePath
     }
 }

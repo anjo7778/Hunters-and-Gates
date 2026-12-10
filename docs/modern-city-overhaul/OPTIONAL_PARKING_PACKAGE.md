@@ -9,15 +9,18 @@ qualify this packaged artifact. No release or activation is authorized here.
 ## Artifact contract
 
 The explicit `cityProviderJar` task produces
-`huntersgates-city-provider-0.1.0-parking-pilot.1.jar`. It contains the two existing
-authored `CityWorldProvider` classes, the existing Roads asphalt palette, package
+`huntersgates-city-provider-0.1.0-parking-pilot.1.jar`. It contains the exact twelve compiled classes from the accepted metadata provider
+profile: the original provider and its three nested adapters, architecture identity,
+facility reservations, frontage policy and its three nested classes, and the two
+existing production frontage mixins. It also contains their required mixin resource,
+the existing Roads asphalt palette, package
 metadata/notices and the following inert new-world resources:
 
 - Preset: `huntersgates_city_provider:parking_pilot`.
 - Settings: the same identifier in CityWorld's world-settings registry.
 - An additive vanilla world-preset selector tag and the English preset label.
 
-There are no test fixtures, controllers, mixins, commands, test startup handlers,
+There are no test fixtures, commands, test startup handlers,
 native dependency JARs or copied dependency assets in the package. The provider's
 existing registration remains the sole adapter implementation; packaging creates
 no new admission, country, property, clock, ticket or transport owner.
@@ -74,7 +77,7 @@ publisher. The original addon retains its existing 20-MiB limit and contents.
 The package's independent bound is 256 KiB compressed, 512 KiB expanded, 128 KiB
 per entry and 64 total ZIP entries. Only the exact declared classes/resources
 are permitted; duplicate/case-aliased paths, links, archive prefixes/suffixes,
-unknown files, embedded JARs, test classes, mixins, preview bytecode and changed
+unknown files, embedded JARs, test classes, additional or altered mixins, preview bytecode and changed
 loader/worldgen policy fail inspection. ZIP entry timestamps are fixed and
 Gradle orders files reproducibly. No wall-clock time or host paths enter the JAR.
 

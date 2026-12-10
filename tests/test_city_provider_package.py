@@ -83,6 +83,16 @@ class CityProviderPackageTests(unittest.TestCase):
                      "data/huntersgates_city_parking_test/worldgen/world_preset/native_parking.json"):
             with self.subTest(name=name): self.reject(extra=[(name, b"unreviewed")])
 
+    def test_accepted_frontage_contract_cannot_drop_add_or_relax_native_mixins(self):
+        for change in ("missing", "extra", "require", "optional"):
+            value = copy.deepcopy(package.MIXINS_VALUE)
+            if change == "missing": value["mixins"].pop()
+            elif change == "extra": value["mixins"].append("UnreviewedMixin")
+            elif change == "require": value["injectors"]["defaultRequire"] = 0
+            else: value["required"] = False
+            changed = self.files.copy(); changed[package.MIXINS] = package.canonical(value)
+            with self.subTest(change=change): self.reject(changed)
+
     def test_missing_classes_resources_or_provenance_never_pass(self):
         for name in package.FILES:
             with self.subTest(name=name): self.reject({key: raw for key, raw in self.files.items() if key != name})
@@ -177,6 +187,7 @@ class ProviderCommittedSourceTests(unittest.TestCase):
             target = self.classes / name; target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(class_fixture(name))
         self.git("init", "--quiet")
+        self.git("config", "core.autocrlf", "false")
         self.git("add", "--", *sorted(package.SOURCE_INPUTS)); self.commit()
 
     def git(self, *args):

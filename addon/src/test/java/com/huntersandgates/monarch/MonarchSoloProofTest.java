@@ -75,18 +75,29 @@ class MonarchSoloProofTest {
             assertEquals(original,current.facts(),"An advisory resource plan creates no proof or payment");
         }
     }
-    @Test void waitingForRealSoloHarmReservesTheResponseWithoutCastingItEarly(){
-        var journal=complete("judgment",Stage.PARTIAL,PowerHolder.nativeHunter(UUID.randomUUID()));
+    @Test void waitingForRealSoloHarmFundsTheSameResponseAndGuardWithoutCastingEarly(){
+        for(var stage:List.of(Stage.PARTIAL,Stage.COMPLETE)){
+        var journal=complete("judgment",stage,PowerHolder.nativeHunter(UUID.randomUUID()));
         var header=MonarchAuthorityProof.headerFact(journal);
         var waiting=copy(journal,Map.of(header.event(),header));
         var plan=MonarchAuthorityProof.npcCastPlan(waiting);
         assertTrue(plan.preferredAbility().isEmpty());
         assertEquals(MonarchTechniques.JUDGMENT_DOMAIN,plan.budgetAbility().orElseThrow());
-        assertEquals(List.of(MonarchTechniques.JUDGMENT_DOMAIN),plan.sequenceAbilities());
+        assertEquals(List.of(MonarchTechniques.JUDGMENT_DOMAIN,MonarchTechniques.JUDGMENT_MANIFESTATION),plan.sequenceAbilities());
         assertFalse(plan.allowsOptionalCast(MonarchTechniques.JUDGMENT_DOMAIN,false));
         assertFalse(plan.allowsNativeOffense(70,12,21));
         assertTrue(plan.allowsOptionalCast("emergency_guard",true));
         assertEquals(1,waiting.facts().size());assertFalse(MonarchAuthorityProof.readyForBoss(waiting));
+        var harm=journal.facts().values().stream().filter(f->f.objective().endsWith("/native_harm")).findFirst().orElseThrow();
+        var response=MonarchAuthorityProof.npcCastPlan(copy(journal,Map.of(header.event(),header,harm.event(),harm)));
+        assertEquals(plan.sequenceAbilities(),response.sequenceAbilities(),"A real wound must not suddenly increase the required reserve");
+        assertEquals(MonarchTechniques.JUDGMENT_DOMAIN,response.preferredAbility().orElseThrow());
+        assertTrue(plan.allowsNativeOffense(70,8,21),"The old first-response-only allowance could spend the later guard's capacity");
+        assertFalse(plan.allowsNativeOffense(70,8,42));
+        for(int fatigue=0;fatigue<=100;fatigue++)for(int optional=0;optional<=30;optional++)
+            if(plan.allowsNativeOffense(fatigue,optional,42))
+                assertTrue(response.allowsPreferredCast(fatigue+optional,21,21),"The original response and guard remain fundable after optional native movement");
+        }
     }
     @Test void evolutionAndJudgmentPreserveTheOldSoloChoreography(){
         for(String identity:List.of("evolution","judgment")){

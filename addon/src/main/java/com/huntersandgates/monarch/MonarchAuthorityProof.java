@@ -452,6 +452,7 @@ public final class MonarchAuthorityProof {
                 && following.maximumGap() <= combinationWindow
                 ? Optional.of(following.ability()) : Optional.<String>empty();
         var sequence=new ArrayList<String>();
+        int firstPaidGoal=-1;
         // Preserve all separately paid actions in the short authored chain.
         // A delayed observation of an already-paid source costs nothing again,
         // but cannot hide the capacity needed for the actions following it.
@@ -469,14 +470,18 @@ public final class MonarchAuthorityProof {
             if(i>observed&&pending.maximumGap()>combinationWindow
                     &&!(solo(attempt)&&next.incoming()&&i==observed+1))break;
             if(pending.castReference()>=0&&pending.sameCast())continue;
+            if(sequence.isEmpty())firstPaidGoal=i;
             sequence.add(pending.ability());
         }
         // A thirty-second lesson is not a promise that an NPC can regenerate
         // a whole next spell while defending itself. Fund one following paid
         // action, including across observations from the same existing source.
         // Do not reserve the entire four-action long chain up front.
-        if(solo(attempt)&&preferred.isPresent()&&sequence.size()==1){
-            for(int i=observed+1;i<goals.size();i++){
+        // Keep the same response budget before and after genuine incoming
+        // harm. Otherwise optional movement can spend the following guard's
+        // capacity while waiting, stranding the response once harm is observed.
+        if(solo(attempt)&&(preferred.isPresent()||next.incoming())&&sequence.size()==1){
+            for(int i=firstPaidGoal+1;i<goals.size();i++){
                 var pending=goals.get(i);
                 if(pending.incoming()||pending.maximumGap()>600)break;
                 if(pending.castReference()>=0&&pending.sameCast())continue;

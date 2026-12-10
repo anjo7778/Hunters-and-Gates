@@ -140,6 +140,11 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             if(boundaryFailure!=null)throw boundaryFailure;
             if(body==null){
                 body=mode==Mode.AIRBORNE?EntityType.VILLAGER.create(level):new EndpointVillager(this);helper.assertTrue(body!=null,"One ordinary native body represents the original worker");
+                // This finite endpoint component has a declared initial pose
+                // and intent. Give its native AI one reproducible initial
+                // random stream as well; never reseed, stop Brain or change
+                // a path/body after publication to manufacture the boundary.
+                body.getRandom().setSeed(0L);
                 body.setUUID(worker.id());body.setPersistenceRequired();
                 initial=new Vec3(endpoint.getX()+.9275028568,endpoint.getY()+.125,endpoint.getZ()+.121599719);
                 body.setPos(initial);body.setYRot(181.66803F);previous=initial;

@@ -181,6 +181,8 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
             }catch(RuntimeException|Error failure){result.closeAfter(failure);throw failure;}
         }
         void whenReady(GameTestHelper h,CheckedAction action){
+            try{awaitOriginalEntityTickingFutures(h);}
+            catch(RuntimeException|Error failure){captureReadiness(h,"native_preparation_failure",0);closeAfter(failure);throw failure;}
             readinessStartedTick=h.getTick();
             new Runnable(){
                 int waited;
@@ -205,6 +207,32 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
                     catch(Error failure){captureReadiness(h,"failure",waited);closeAfter(failure);throw failure;}
                 }
             }.run();
+        }
+        /** Native setup only: finish the original already-owned chunk work, just
+         * as ServerChunkCache's synchronous getChunk polls its original executor.
+         * No level tick, new ticket, actor movement, future or clock is synthesized. */
+        private void awaitOriginalEntityTickingFutures(GameTestHelper h){
+            long worldTick=level.getGameTime(),testTick=h.getTick(),began=System.nanoTime();
+            int bodyTick=body.tickCount;var position=body.position();
+            long bound=java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(160L*50L);
+            for(long key:chunks)h.assertTrue(level.getForcedChunks().contains(key),"Only the originally retained chunk tickets may prepare this endpoint");
+            while(true){
+                boolean complete=true;
+                for(long key:chunks){
+                    var holder=level.getChunkSource().chunkMap.getVisibleChunkIfPresent(key);
+                    var future=holder==null?null:holder.getEntityTickingChunkFuture();
+                    var result=future==null||!future.isDone()||future.isCompletedExceptionally()?null:future.getNow(null);
+                    if(result==null||!result.isSuccess()){complete=false;break;}
+                }
+                if(complete)break;
+                h.assertTrue(System.nanoTime()-began<bound,"Original native entity-ticking futures did not prepare within160 ordinary20-TPS ticks; no readiness is invented");
+                if(!level.getChunkSource().pollTask())java.util.concurrent.locks.LockSupport.parkNanos(1_000_000);
+            }
+            h.assertTrue(level.getGameTime()==worldTick&&h.getTick()==testTick&&body.tickCount==bodyTick
+                    &&body.position().equals(position)&&level.getEntity(body.getUUID())==body&&!body.isRemoved(),
+                    "Native preparation cannot advance a clock, replace or move the original carrier");
+            com.mojang.logging.LogUtils.getLogger().info("HG_WORK_CARGO_NATIVE_FUTURES case={} retained={} wall_ms={} unchanged_world_tick={} unchanged_test_tick={}",
+                    caseName,chunks.size(),(System.nanoTime()-began)/1_000_000,worldTick,testTick);
         }
         /** At most sixteen read-only samples, written before any failure cleanup. */
         private void captureReadiness(GameTestHelper h,String phase,int waited){

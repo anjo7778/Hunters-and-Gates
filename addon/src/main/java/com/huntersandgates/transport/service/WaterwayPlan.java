@@ -125,16 +125,30 @@ public final class WaterwayPlan {
         if(saved!=null){if(saved.preserved!=null||!saved.plan.facilities.equals(facilities.fingerprint()))throw new IllegalStateException("Frozen water survey changed or is unreadable; preserve the world");return saved.plan;}
         if(file||!freshAuthorized)throw new IllegalStateException("Existing world has no readable frozen water survey");
         var source=level.getChunkSource();
-        if(source.getGenerator().getClass()!=net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.class)throw new IllegalArgumentException("Water admission requires the reviewed native noise generator");
+        final com.huntersandgates.worldgen.provider.CityPlanningIntegration.ColumnSource columns;
+        if(source.getGenerator().getClass()==net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.class){
+            var generator=source.getGenerator();var random=source.randomState();
+            var height=net.minecraft.world.level.LevelHeightAccessor.create(level.getMinBuildHeight(),level.getHeight());
+            columns=(x,z)->generator.getBaseColumn(x,z,height,random);
+        }else{
+            columns=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level))
+                    .filter(p->p.fullInfrastructure(level)).flatMap(p->p.captureRawColumns(level))
+                    .orElseThrow(()->new IllegalArgumentException("Water admission requires reviewed raw native block columns"));
+        }
+        var road=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElse(null);
         Sampler sampler=(x,z,y)->{
-            var road=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElse(null);
             if(road!=null&&road.surface(x,z).isPresent())return false;
-            var column=source.getGenerator().getBaseColumn(x,z,level,source.randomState());
+            var column=columns.column(x,z);
             for(int below=1;below<=4;below++)if(!column.getBlock(y-below).getFluidState().is(FluidTags.WATER))return false;
             for(int up=0;up<=6;up++)if(!column.getBlock(y+up).isAir())return false;
             return true;
         };
         var plan=survey(facilities,sampler);saved=new Saved(plan,null);saved.setDirty();level.getDataStorage().set(Saved.NAME,saved);return plan;
+    }
+    /** Existing primary validation only, never a new survey or saved owner. */
+    public static boolean compatibleCheckpoint(CompoundTag tag,String facilities){
+        if(!tag.contains("schema",Tag.TAG_INT))return false;
+        var saved=Saved.load(tag,null);return saved.preserved==null&&saved.plan.facilities.equals(facilities);
     }
     private static final class Saved extends SavedData {
         static final String NAME="huntersgates_waterway_survey";

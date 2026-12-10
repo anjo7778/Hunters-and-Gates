@@ -18,6 +18,7 @@ import struct
 import uuid
 
 import verify_native_parking_transport as parking
+from native_source_outputs import compiled_inventory
 from verify_native_parking_commission import parse_json, read_nbt, tag
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,17 +103,42 @@ def same_json(left: object, right: object) -> bool:
     return json.dumps(left, sort_keys=True, separators=(",", ":")) == json.dumps(right, sort_keys=True, separators=(",", ":"))
 
 
-def verify_inputs(directory: Path, expected_source: str, mode: str = "food") -> str:
+def prepared_discovery_anchor(manifest: dict) -> list:
+    anchor = manifest.get("discovery_anchor", [4096, 0, 0])
+    require(type(anchor) is list and len(anchor) == 3 and all(type(n) is int for n in anchor)
+            and anchor[1] == 0 and abs(anchor[0]) <= 1_000_000 and abs(anchor[2]) <= 1_000_000,
+            "Invalid declared regional discovery anchor")
+    return anchor
+
+
+def verify_scene_anchor(manifest: dict, fresh: dict) -> None:
+    anchor = prepared_discovery_anchor(manifest)
+    if "discovery_anchor" in manifest:
+        require(fresh.get("observations", {}).get("metadata_scene_selection", {}).get("discovery_anchor") == anchor,
+                "Observed regional scene differs from its immutable prepared discovery anchor")
+
+
+def verify_inputs(directory: Path, expected_source: str, mode: str = "food", *, build=None, built_runtime=None, runtime_directory=None) -> str:
     tree = parking.exact_source(expected_source)
     manifest = read(directory / "regional-food-source.json")
-    require(manifest.get("schema") == 1 and manifest.get("source") == expected_source, "Native prepared source is not exact")
+    require(type(manifest.get("schema")) is int and manifest["schema"] in (1, 2) and manifest.get("source") == expected_source, "Native prepared source is not exact")
     require(manifest.get("metadata_only", False) is False, "Metadata-only diagnostics cannot qualify regional acceptance")
     require(commodity_mode(manifest) == mode, "Prepared native commodity mode differs from its observed process")
+    prepared_discovery_anchor(manifest)
     sources = manifest.get("sources")
     require(type(sources) is dict and 10 <= len(sources) <= 20_000, "Missing original regional source inventory")
     mandatory = {"addon/build.gradle", "addon/dependencies.lock.json", "addon/modern-city-dependencies.lock.json", "pack.lock.json",
                  "tools/verify_native_regional_food.py", "tools/verify_native_parking_transport.py", "tools/verify_native_parking_commission.py"}
     require(mandatory <= sources.keys(), "Prepared native inventory omitted an original verifier or dependency contract")
+    if manifest["schema"] == 2:
+        inventory = {"addon/build.gradle", "addon/gradle.properties", "addon/dependencies.lock.json",
+                     "addon/modern-city-dependencies.lock.json", "pack.lock.json"}
+        inventory |= {"tools/" + name for name in ("verify_native_regional_food.py", "verify_native_parking_transport.py",
+                      "verify_native_parking_commission.py", "native_parking_profiles.py", "packaged_parking_runtime.py",
+                      "packlib.py", "native_source_outputs.py")}
+        for name in SETS:
+            inventory |= {p.relative_to(ROOT).as_posix() for p in (ROOT / "addon/src" / name).rglob("*") if p.is_file()}
+        require(set(sources) == inventory, "Original regional source inventory gained or lost a compilation or reader input")
     for name, expected in sources.items():
         require(DIGEST.fullmatch(expected) and parking.digest(original(ROOT, name)) == expected, "Native source changed: " + name)
     compiled = manifest.get("compiled")
@@ -134,21 +160,21 @@ def verify_inputs(directory: Path, expected_source: str, mode: str = "food") -> 
         required.update({"main/com/huntersandgates/food/economy/FoodFiniteGoodsSource.class",
                          "main/com/huntersandgates/citylife/FiniteGoodsSupplyCoordinator.class"})
     require(required <= compiled.keys(), "The complete original native path was not compiled")
-    for name, expected in compiled.items():
-        source_set, path = relative(name).split("/", 1)
-        require(source_set in SETS and DIGEST.fullmatch(expected), "Unexpected regional compiled input")
-        candidates = [ROOT / "addon/build" / kind / source_set / path for kind in ("classes/java", "resources")]
-        found = [p for p in candidates if p.is_file()]
-        require(len(found) == 1 and parking.digest(found[0]) == expected, "Native compiled class/resource changed: " + name)
+    require(compiled_inventory(build or ROOT / "addon/build", manifest, SETS) == compiled,
+            "Native regional compiled classes/resources changed, were added, or were omitted")
     ordinary, provider = parking.runtime_pins()
     runtime = manifest.get("runtime")
     require(type(runtime) is dict, "Missing original native dependency inventory")
     expected = {name: pin["sha256"] for name, pin in (ordinary | provider).items()}
-    built = ROOT / parking.BUILT_PROVIDER
+    built = built_runtime or ROOT / parking.BUILT_PROVIDER
+    require(built.name == Path(parking.BUILT_PROVIDER).name and built.name not in expected,
+            "Unexpected built original Society runtime")
     expected[built.name] = parking.digest(built)
     require(runtime == expected, "Regional acceptance must use the exact original pinned baseline and provider")
+    runtime_directory = (runtime_directory or ROOT / "addon/.runtime-libs").resolve()
     for name, checksum in expected.items():
-        actual = built if name == built.name else ROOT / "addon/.runtime-libs" / name
+        require(Path(name).name == name, "Invalid original runtime filename")
+        actual = built if name == built.name else runtime_directory / name
         require(parking.digest(actual) == checksum, "Original runtime artifact changed: " + name)
     return tree
 
@@ -507,13 +533,14 @@ def verify_native_checkpoint(directory: Path, report: dict, final: bool) -> None
                 "Original Society primary lost or duplicated closed native freight")
 
 
-def verify(directory: Path, expected_source: str, complete: bool = True) -> dict:
+def verify(directory: Path, expected_source: str, complete: bool = True, *, build=None, built_runtime=None, runtime_directory=None) -> dict:
     require(directory.is_dir() and not directory.is_symlink(), "Missing original regional fixture directory")
     fresh = read(directory / "regional-food-fresh.json")
     mode = commodity_mode(fresh)
-    tree = verify_inputs(directory, expected_source, mode)
+    tree = verify_inputs(directory, expected_source, mode, build=build, built_runtime=built_runtime, runtime_directory=runtime_directory)
     reopen = read(directory / "regional-food-reopen.json") if complete else None
     verify_reports(fresh, reopen, expected_source)
+    verify_scene_anchor(read(directory / "regional-food-source.json"), fresh)
     verify_native_checkpoint(directory, fresh, False)
     if reopen is not None:
         prior = read(directory / "regional-food-fresh-stopped.json")
@@ -532,8 +559,12 @@ def main() -> None:
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--fresh-only", action="store_true")
+    parser.add_argument("--build", type=Path, help="Original isolated Gradle build directory")
+    parser.add_argument("--built-runtime", type=Path, help="Original built Society provider JAR")
+    parser.add_argument("--runtime-directory", type=Path, help="Exact pinned runtime artifact directory")
     args = parser.parse_args()
-    print(json.dumps(verify(args.directory, args.expected_source, not args.fresh_only), indent=2))
+    print(json.dumps(verify(args.directory, args.expected_source, not args.fresh_only, build=args.build,
+                            built_runtime=args.built_runtime, runtime_directory=args.runtime_directory), indent=2))
 
 
 if __name__ == "__main__":

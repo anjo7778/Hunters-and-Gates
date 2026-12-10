@@ -1,0 +1,248 @@
+[
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\natural-census-inputs.json",
+    "member": "native04/natural-census-inputs.json",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 1654431,
+    "sha256": "9495176fdeec12a3aeccf3bc9acba63b5a53c0b48f187a79940a11e4aa3024e3"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\natural-census-runtime-paths.json",
+    "member": "native04/natural-census-runtime-paths.json",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 21460,
+    "sha256": "9299e138f1a1d55bd7db6c6842670eec406cb1b01f5eb0748c301d04045ee8a1"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\natural-census-fresh.json",
+    "member": "native04/natural-census-fresh.json",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 31016,
+    "sha256": "047308fda0c67243f58f02e45da874d045b57f733b49823efcee2b2186d103d7"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\natural-census-reopen.json",
+    "member": "native04/natural-census-reopen.json",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 31102,
+    "sha256": "347ead971a58893ee791b0f08ec7866a6e6b355295a23d48d871fa8666248f02"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\hunter_society.dat",
+    "member": "native04/actual-final-primary/hunter_society.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 635696,
+    "sha256": "dfd7e22b1aa9b0827f61e0e669a753b3c3a714fde12ce0ccd4943d90fdfac752"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_city_provider.dat",
+    "member": "native04/actual-final-primary/huntersgates_city_provider.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 231,
+    "sha256": "d38bfa41b2af8caf5fcc0a634c39765c57c20d3a6fdcc88777fb90f2d389b5fd"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_countries.dat",
+    "member": "native04/actual-final-primary/huntersgates_countries.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 14002,
+    "sha256": "701b507e075e4439d12c2d8974c4a5a30361ea2b059b237dfcec6e8d338276e2"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_destruction.dat",
+    "member": "native04/actual-final-primary/huntersgates_destruction.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 156,
+    "sha256": "6b74e75d2bbd25bea327bd29adb88161ac2f919386e84ce731b142ba09b4dd7e"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_food_economy.dat",
+    "member": "native04/actual-final-primary/huntersgates_food_economy.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 4727,
+    "sha256": "d0bfb89fda1417295a0520cdf639c5204942caf1f21d4a3c047cd37fdb52f354"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_infrastructure.dat",
+    "member": "native04/actual-final-primary/huntersgates_infrastructure.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 10612,
+    "sha256": "9048010b8ab83449821fa9b31b1d9ba18d31e7322dc472646093a3959a2eb39a"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_modern_generation_quarantine.dat",
+    "member": "native04/actual-final-primary/huntersgates_modern_generation_quarantine.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 90,
+    "sha256": "32343b7f43a0714fed3cfa14c136f926309c25cbcf75725f3d9cdb4f5210a87b"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_modern_world.dat",
+    "member": "native04/actual-final-primary/huntersgates_modern_world.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 362,
+    "sha256": "1f9cc7e803b334309edce97cd2cea156fc10cd09add12ca373d388e9dedac261"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_physical_cities.dat",
+    "member": "native04/actual-final-primary/huntersgates_physical_cities.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 3087,
+    "sha256": "89ec68767af01cb25ff6de945e4f9eb38654ce93d7332d6d62138edb25b84b42"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_rail_infrastructure.dat",
+    "member": "native04/actual-final-primary/huntersgates_rail_infrastructure.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 178,
+    "sha256": "e6ab06d306195654251f7361278b263432463fdb6723a4dc261cf18ef19a5ddc"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_road_construction.dat",
+    "member": "native04/actual-final-primary/huntersgates_road_construction.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 47187,
+    "sha256": "b7c4d034c793a0fffa367c468637237746c58bfe72f5db2bb421c0d7964622ca"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_road_network.dat",
+    "member": "native04/actual-final-primary/huntersgates_road_network.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 16392,
+    "sha256": "76d3467bc7be582f2b8c2f7f4cdc300d00580ea9c675a90d590241e2b44cf604"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_tournaments.dat",
+    "member": "native04/actual-final-primary/huntersgates_tournaments.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 190,
+    "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_waterway_survey.dat",
+    "member": "native04/actual-final-primary/huntersgates_waterway_survey.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 246,
+    "sha256": "d4b97004b3cee02f8b47a167434aa52063cd2a9346f4f7dc04ecd6bca5fd35e8"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_world_credits.dat",
+    "member": "native04/actual-final-primary/huntersgates_world_credits.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 153,
+    "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\data\\huntersgates_world_powers.dat",
+    "member": "native04/actual-final-primary/huntersgates_world_powers.dat",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 955,
+    "sha256": "b2b67bc2b65b49c019ed91b840e93a3050437f7e020359db6b38739ad9115e6d"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\natural-extraction-integration-controls-01.log",
+    "member": "logs/natural-extraction-integration-controls-01.log",
+    "source": "872a0a423388ce30fc38ee96d1726396b61dcf4a",
+    "bytes": 22799,
+    "sha256": "98c8e550a496c72a072d6498dc69511071011e4821e53937dc28777df72780ab"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\natural-extraction-integration-controls-02.log",
+    "member": "logs/natural-extraction-integration-controls-02.log",
+    "source": "b2fef3de991ae6897600322c165acb26c3405cf7",
+    "bytes": 11945,
+    "sha256": "4e387a80702d3ed2d1b2732fc1f32746dc68db8a9aa36ee1c9c9ee8caf4d2b0e"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\natural-census-reader-controls-01.log",
+    "member": "logs/natural-census-reader-controls-01.log",
+    "source": null,
+    "bytes": 1500,
+    "sha256": "7ce09943e2fb84547c8ea0a21170a7613904461d661ea30e4932c9030d65485a",
+    "attribution": "Uncommitted reader development before the final201e840 seed check; superseded by the complete nine-control35afe17 run. No exact full-tree execution claim."
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\natural-census-reader-controls-02.log",
+    "member": "logs/natural-census-reader-controls-02.log",
+    "source": "97392f3e6d7d2b039894624e6d2d9b8e5604e78d",
+    "bytes": 1723,
+    "sha256": "666bc834b4269ea9386678f15c1aba42781c73860710bfd83fdf51600368411c"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\natural-census-reader-controls-03.log",
+    "member": "logs/natural-census-reader-controls-03.log",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 1928,
+    "sha256": "ae15798b583535630d352e6947f4a253ec8d4cbb2c34b7dd3238086ad7d3c3a3"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\windows-natural-census-01-fresh.log",
+    "member": "logs/windows-natural-census-01-fresh.log",
+    "source": "201e8406e45701155e9329470a2298331bb45c25",
+    "bytes": 4815,
+    "sha256": "459fb4d855359123d015ff7d99ef2630be3d91511813f2971349ed4c6e7d8a87"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\windows-natural-census-02-fresh.log",
+    "member": "logs/windows-natural-census-02-fresh.log",
+    "source": "bd65bf6fd8554287e42802a11eef6fe34e3e3001",
+    "bytes": 3661,
+    "sha256": "17dc69cfc7387d229880635fd5a349efa9f81f997745ab0d0c64a88e592527b6"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\windows-natural-census-03-fresh.log",
+    "member": "logs/windows-natural-census-03-fresh.log",
+    "source": "be8c60885763060895c372c811da25f3315bfdfc",
+    "bytes": 91607,
+    "sha256": "f885c3a74e872d626f18e39a573e56e5fc187030d3eaf2c9e911ddbe3c654169"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\windows-natural-census-04-fresh.log",
+    "member": "logs/windows-natural-census-04-fresh.log",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 97513,
+    "sha256": "810ddedd9c82512affe0d5ef051fec073c4040769214955ff86433cefadb26db"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\windows-natural-census-04-reopen.log",
+    "member": "logs/windows-natural-census-04-reopen.log",
+    "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+    "bytes": 78488,
+    "sha256": "0132ced92eb86a9e6ecd3ec1c34095000c2db79d087f709ede922c2ba796eb33"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\test-results\\test\\TEST-com.huntersandgates.citylife.MunicipalNaturalDepositCensusTest.xml",
+    "member": "model-test-results/TEST-com.huntersandgates.citylife.MunicipalNaturalDepositCensusTest.xml",
+    "source": "b2fef3de991ae6897600322c165acb26c3405cf7",
+    "bytes": 1203,
+    "sha256": "27ec2eb375e58b42d30a8e9169585f5397836747c02e763d63e492fd0b7fb8e6"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\test-results\\test\\TEST-com.huntersandgates.citylife.MunicipalNaturalDepositLedgerTest.xml",
+    "member": "model-test-results/TEST-com.huntersandgates.citylife.MunicipalNaturalDepositLedgerTest.xml",
+    "source": "b2fef3de991ae6897600322c165acb26c3405cf7",
+    "bytes": 1206,
+    "sha256": "b862a53fd5594bf2a0edc29d8d2ed743eac7491617e1e7c3ea60cb8e49186456"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-03\\natural-census-inputs.json",
+    "member": "native03-failed/natural-census-inputs.json",
+    "source": "be8c60885763060895c372c811da25f3315bfdfc",
+    "bytes": 1654431,
+    "sha256": "c5c8561becdd69dfab9385d62a2271a23a79f7644acd9fe30cc6c33612f9a736"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-03\\natural-census-runtime-paths.json",
+    "member": "native03-failed/natural-census-runtime-paths.json",
+    "source": "be8c60885763060895c372c811da25f3315bfdfc",
+    "bytes": 21460,
+    "sha256": "9299e138f1a1d55bd7db6c6842670eec406cb1b01f5eb0748c301d04045ee8a1"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-03\\natural-census-fresh.json",
+    "member": "native03-failed/natural-census-fresh.json",
+    "source": "be8c60885763060895c372c811da25f3315bfdfc",
+    "bytes": 26679,
+    "sha256": "f3562e23b2904a82ac51df101f104a6f39c0ee00fe34697c0a7e8d3ba0810b08"
+  }
+]

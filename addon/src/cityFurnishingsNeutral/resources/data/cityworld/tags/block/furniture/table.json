@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfurnitures:oak_table",
+    "mcwfurnitures:dark_oak_table",
+    "mcwfurnitures:oak_coffee_table",
+    "mcwfurnitures:dark_oak_coffee_table",
+    "mcwfurnitures:oak_end_table",
+    "mcwfurnitures:dark_oak_end_table"
+  ]
+}

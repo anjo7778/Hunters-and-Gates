@@ -11,6 +11,7 @@ import com.huntersandgates.food.economy.CitySupplyCoordinator;
 import com.huntersandgates.food.economy.CitySupplyRecovery;
 import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.food.economy.FoodFiniteGoodsSource;
+import com.huntersandgates.food.economy.RegionalDispatchWindow;
 import com.huntersandgates.food.economy.RegionalShipment;
 import com.huntersandgates.food.economy.RegionalShipment.CargoPhase;
 import com.huntersandgates.food.economy.RegionalShipment.DriverLeg;
@@ -54,6 +55,7 @@ import net.neoforged.fml.ModList;
  * With no explicitly enrolled route this adapter performs no work. */
 public final class NativeRegionalFoodFreight {
     private static final Map<MinecraftServer,Integer> ACTIVE_CURSOR=new WeakHashMap<>(),ROUTE_CURSOR=new WeakHashMap<>();
+    private static final Map<MinecraftServer,RegionalDispatchWindow> DISPATCH_WINDOWS=new WeakHashMap<>();
     // Ephemeral authorizations, reconstructed only from independent primary
     // checkpoints. These contain no goods, money, sequence or durable state.
     private static final Map<MinecraftServer,Map<UUID,RegionalShipment>> VERIFIED=new WeakHashMap<>();
@@ -64,7 +66,13 @@ public final class NativeRegionalFoodFreight {
                            InfrastructurePlan.Facility origin,InfrastructurePlan.Facility destination,
                            InfrastructurePlan.Facility shop){}
 
-    public static void clear(MinecraftServer server){ACTIVE_CURSOR.remove(server);ROUTE_CURSOR.remove(server);VERIFIED.remove(server);}
+    public static void clear(MinecraftServer server){ACTIVE_CURSOR.remove(server);ROUTE_CURSOR.remove(server);VERIFIED.remove(server);DISPATCH_WINDOWS.remove(server);}
+    /** Read-only exclusion for one new competing local dispatch. No effect on
+     * an existing shipment, production, wages or native walking. */
+    static boolean localDispatchAllowed(MinecraftServer server,String supplier,UUID driver){
+        var window=DISPATCH_WINDOWS.get(server);
+        return window==null||!window.holdsLocal(server.overworld().getGameTime(),supplier,driver);
+    }
     private static Context context(MinecraftServer server){
         if(server==null||!server.isSameThread()||!ModList.get().isLoaded("hunter_society")||!ModList.get().isLoaded("automobility"))return null;
         var food=FoodRuntime.existingData(server);var city=SocietyServices.publishedCityState(server).orElse(null);
@@ -275,18 +283,31 @@ public final class NativeRegionalFoodFreight {
     }
 
     static void advance(MinecraftServer server,FoodSavedData food,long now){
-        if(food==null||!food.healthy()||!food.settings().enabled()||food.economy().regionalRoutes().isEmpty())return;
-        var c=context(server);if(c==null||c.food!=food)return;
+        if(food==null||!food.healthy()||!food.settings().enabled()||food.economy().regionalRoutes().isEmpty()){
+            DISPATCH_WINDOWS.remove(server);return;
+        }
+        var c=context(server);if(c==null||c.food!=food){DISPATCH_WINDOWS.remove(server);return;}
         var active=new ArrayList<>(food.economy().regionalShipments());
         active.sort(Comparator.comparingLong(s->s.manifest().sequence()));
         int cursor=ACTIVE_CURSOR.getOrDefault(server,0);
         for(int i=0;i<Math.min(4,active.size());i++)advanceOne(c,active.get(Math.floorMod(cursor++,active.size())));
         ACTIVE_CURSOR.put(server,cursor<0?0:cursor);
         if(now%200!=0)return;
-        var routes=food.economy().regionalRoutes();int next=ROUTE_CURSOR.getOrDefault(server,0);
+        var routes=food.economy().regionalRoutes();
+        var window=DISPATCH_WINDOWS.computeIfAbsent(server,ignored->new RegionalDispatchWindow());
+        window.expire(now);var turn=window.current(now);
+        if(turn!=null){
+            var held=routes.stream().filter(r->r.key().equals(turn.route())&&r.supplier().equals(turn.supplier())).findFirst().orElse(null);
+            if(held==null||!destinationFree(food.economy(),held)){window.finish(now);return;}
+            admit(c,held,window,now);return;
+        }
+        int next=ROUTE_CURSOR.getOrDefault(server,0);
         var route=routes.get(Math.floorMod(next,routes.size()));ROUTE_CURSOR.put(server,next==Integer.MAX_VALUE?0:next+1);
-        if(food.economy().pendingExternalSupply(route.destination())==null
-                &&food.economy().regionalShipments().stream().noneMatch(s->s.manifest().destination().equals(route.destination())))admit(c,route);
+        if(destinationFree(food.economy(),route))admit(c,route,window,now);
+    }
+    private static boolean destinationFree(FoodEconomy food,RegionalSupplyRoute route){
+        return food.pendingExternalSupply(route.destination())==null
+                &&food.regionalShipments().stream().noneMatch(s->s.manifest().destination().equals(route.destination()));
     }
     private static CityLifeState.FiniteGoodsAdmission admission(RegionalSupplyRoute route){
         var good=good(route.commodity());return good==null||good.foodSupply()?null:new CityLifeState.FiniteGoodsAdmission(
@@ -295,7 +316,25 @@ public final class NativeRegionalFoodFreight {
     private static FoodFiniteGoodsSource source(FoodEconomy food,RegionalSupplyRoute route,java.util.function.Predicate<UUID> drivers){
         return new FoodFiniteGoodsSource(food,route.supplier(),destination->destination.equals(route.destination())?route.doorway():null,drivers);
     }
-    private static void admit(Context c,RegionalSupplyRoute route){
+    private static boolean potentialCargo(Context c,RegionalSupplyRoute route,long budget){
+        if(route.commodity().equals("food"))
+            return c.city.foodSupplyDemand(route.destination()).keySet().stream()
+                    .anyMatch(g->c.food.economy().hasCitySupplyStock(route.supplier(),g.item(),budget));
+        var request=admission(route);
+        return request!=null&&c.city.finiteGoodsSupplyDemand(request)>0
+                &&c.food.economy().hasCitySupplyStock(route.supplier(),route.commodity(),budget);
+    }
+    private static boolean eligibleDispatchDriver(Context c,RegionalSupplyRoute route,UUID receiver,FoodEconomy.WorkerView worker){
+        if(worker.role()!=FoodEconomy.WorkerRole.DRIVER||!worker.onDuty()||worker.id().equals(receiver)
+                ||FoodCollectionTeams.busy(c.food,worker.id()))return false;
+        var person=c.food.economy().citizen(worker.id());var body=FoodWorldActors.loaded(c.level,worker.id());
+        return person!=null&&person.available()&&route.supplier().equals(person.employer())
+                &&person.activity()!=FoodEconomy.Activity.SHOPPING&&person.activity()!=FoodEconomy.Activity.DINING
+                &&body!=null&&body.isAlive()&&!body.isPassenger()&&!body.isNoAi()
+                &&route.supplier().equals(FoodWorldActors.businessId(body))&&"DRIVER".equals(FoodWorldActors.role(body))
+                &&!body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC);
+    }
+    private static void admit(Context c,RegionalSupplyRoute route,RegionalDispatchWindow window,long now){
         var map=mapping(c,route);if(!operational(c,route,map))return;
         var disk=c.checkpoint.read();if(disk==null||!disk.food().economy().regionalRoutes().contains(route))return;
         // An interrupted enrollment is completed on its original owners.
@@ -304,13 +343,27 @@ public final class NativeRegionalFoodFreight {
         var receiver=c.city.civilians().stream().map(CityLifeState.Civilian::id).sorted().filter(id->
                 CityLifeService.regionalFreightReceiverAvailable(c.level,id,route.destination())).findFirst().orElse(null);
         if(receiver==null)return;
-        var drivers=c.food.economy().business(route.supplier()).workers().stream().filter(w->w.role()==FoodEconomy.WorkerRole.DRIVER&&w.onDuty())
-                .map(FoodEconomy.WorkerView::id).filter(id->!id.equals(receiver)&&!FoodCollectionTeams.busy(c.food,id)
-                    &&FoodWorldActors.cityCourierAtDock(c.level,id,route.supplier(),block(route.sourceDock()),block(route.sourceDock())))
-                .collect(java.util.stream.Collectors.toSet());
-        if(drivers.isEmpty())return;
         var quote=TransportService.quote(c.level.getServer(),route.originParking(),route.destinationParking(),route.maximumFare(),Set.of(TransportState.Mode.FREIGHT_ROAD));
         if(!quote.available()||quote.legs().size()!=1||quote.legs().getFirst().status()!=TransportState.ServiceStatus.READY)return;
+        var liveBusiness=c.city.business(route.destination());var diskBusiness=disk.city().business(route.destination());
+        if(liveBusiness==null||diskBusiness==null)return;
+        long preliminaryCash=Math.min(liveBusiness.cash(),diskBusiness.cash());
+        if(preliminaryCash<quote.fare()||!potentialCargo(c,route,preliminaryCash-quote.fare()))return;
+        var eligible=c.food.economy().business(route.supplier()).workers().stream()
+                .filter(w->eligibleDispatchDriver(c,route,receiver,w)).map(FoodEconomy.WorkerView::id).sorted().toList();
+        var busy=c.food.economy().shipments().stream().map(FoodEconomy.ShipmentView::courier)
+                .collect(java.util.stream.Collectors.toSet());
+        var drivers=eligible.stream().filter(id->!busy.contains(id)
+                    &&FoodWorldActors.cityCourierAtDock(c.level,id,route.supplier(),block(route.sourceDock()),block(route.sourceDock())))
+                .collect(java.util.stream.Collectors.toSet());
+        if(drivers.isEmpty()){
+            // Existing cargo completes normally. Hold only one paid original
+            // employee from NEW competing local jobs, long enough to return
+            // to the dock. The transient window cannot be renewed indefinitely.
+            if(!eligible.isEmpty())window.begin(now,route.key(),route.supplier(),
+                    eligible.stream().filter(id->!busy.contains(id)).findFirst().orElse(eligible.getFirst()));
+            return;
+        }
         // The source cannot durably reserve a receiver whose employment,
         // paid attendance or observed cell exists only in dirty CityLife.
         // Persist that original biography before the first Food mutation;
@@ -336,7 +389,9 @@ public final class NativeRegionalFoodFreight {
             var receipt=FiniteGoodsSupplyCoordinator.reserveNext(adapter,source(disk.food().economy(),route,id->false),c.city,disk.city(),admission(route),true,invoiceBudget);
             manifest=receipt==null?null:adapter.manifest(receipt);
         }
-        if(manifest!=null&&c.food.economy().attachRegionalShipment(manifest,route,receiver))c.checkpoint.saveFood();
+        if(manifest!=null&&c.food.economy().attachRegionalShipment(manifest,route,receiver)){
+            c.checkpoint.saveFood();window.finish(now);
+        }
     }
     private static boolean update(Context c,RegionalShipment before,RegionalShipment after){
         if(!c.food.economy().advanceRegionalShipment(before,after))return false;
@@ -468,26 +523,7 @@ public final class NativeRegionalFoodFreight {
     }
     private static boolean at(Entity body,Vec3 point){return body!=null&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&body.distanceToSqr(point)<=1.4*1.4;}
     private static Entity carrierBody(Context c,TransportState.Trip trip,UUID vehicleId,String terminal){
-        var vehicle=c.transport.vehicle(vehicleId);var facility=c.plan.facility(terminal).orElse(null);
-        if(vehicle==null||facility==null||!facility.nativeParking()||!NativeParkingAccess.ready(c.level,facility)
-                ||!trip.equals(c.transport.trip(trip.id()))||!trip.materialized()
-                ||!vehicleId.equals(trip.vehicle())||!trip.id().equals(vehicle.trip()))return null;
-        var body=c.level.getEntity(vehicle.entityId());var berth=facility.nativeEndpoint().berth();
-        var point=new Vec3(berth.x()+.5,berth.y(),berth.z()+.5);
-        if(!(body instanceof io.github.foundationgames.automobility.entity.AutomobileEntity auto)
-                ||!auto.isAlive()||auto.isRemoved()||auto.isPassenger()||!auto.getPassengers().isEmpty()
-                ||!(Math.abs(auto.getHSpeed())<.08)||auto.distanceToSqr(point)>16)return null;
-        var live=auto.getPersistentData();long generation=live.getLong("huntersgates_generation");
-        if(generation<1||!live.hasUUID(AutomobilityAdapter.VEHICLE_TAG)||!live.hasUUID(AutomobilityAdapter.TRIP_TAG)
-                ||!vehicleId.equals(live.getUUID(AutomobilityAdapter.VEHICLE_TAG))
-                ||!trip.id().equals(live.getUUID(AutomobilityAdapter.TRIP_TAG)))return null;
-        try{
-            var saved=TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData");
-            return saved.getLong("huntersgates_generation")==generation
-                    &&saved.hasUUID(AutomobilityAdapter.VEHICLE_TAG)&&saved.hasUUID(AutomobilityAdapter.TRIP_TAG)
-                    &&vehicleId.equals(saved.getUUID(AutomobilityAdapter.VEHICLE_TAG))
-                    &&trip.id().equals(saved.getUUID(AutomobilityAdapter.TRIP_TAG))?auto:null;
-        }catch(Exception malformed){return null;}
+        return NativeCarrier.carrierBody(c,trip,vehicleId,terminal);
     }
     public static boolean acceptLoadingHandoff(ServerLevel level,TransportState.Trip trip,UUID vehicleId){
         if(level==null||trip==null||vehicleId==null)return false;
@@ -522,50 +558,10 @@ public final class NativeRegionalFoodFreight {
         return s.phase()==CargoPhase.CARRIER&&update(c,s,s.with(CargoPhase.AT_DESTINATION,s.driverLeg(),s.recovery(),s.carrier()));
     }
     public static boolean interruptRoadFreight(ServerLevel level,UUID vehicleId,UUID incidentId,long generation,String nativeData){
-        var c=level==null?null:context(level.getServer());if(c==null||c.level!=level||vehicleId==null||incidentId==null||generation<1)return false;
-        var incident=c.city.incident(incidentId);var original=c.transport.vehicle(vehicleId);
-        if(incident==null||incident.kind()!=CityLifeState.IncidentKind.ROAD_ACCIDENT||incident.nativeResolved()
-                ||incident.status()==CityLifeState.IncidentStatus.CLOSED||!incident.source().equals("native-vehicle:"+vehicleId)||original==null)return false;
-        var body=level.getEntity(original.entityId());
-        if(!(body instanceof io.github.foundationgames.automobility.entity.AutomobileEntity automobile)
-                ||!body.isAlive()||body.isRemoved()||!body.getPassengers().isEmpty()||!body.getPersistentData().hasUUID("huntersgates_vehicle")
-                ||!vehicleId.equals(body.getPersistentData().getUUID("huntersgates_vehicle"))
-                ||body.getPersistentData().getLong("huntersgates_generation")!=generation
-                ||!body.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
-                ||!incidentId.equals(body.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)))return false;
-        var tickets=c.transport.passengers(vehicleId);if(tickets.size()!=1)return false;
-        var trip=tickets.getFirst();var key=BusinessFreightManifest.parse(trip.cargo());
-        var s=key==null?null:c.food.economy().regionalShipment(key.sequence()).orElse(null);
-        if(s==null||!matches(s,trip)||!Set.of(CargoPhase.CARRIER,CargoPhase.AT_DESTINATION,CargoPhase.RECOVERY).contains(s.phase()))return false;
-        if(c.transport.changes()>Long.MAX_VALUE-2||nativeData==null||nativeData.isBlank()||nativeData.length()>131_072)return false;
-        if(!com.huntersandgates.transport.vehicle.NativeRegionalVehicleCheckpoint.markObserved(
-                automobile,vehicleId,incidentId,generation,trip.id()))return false;
-        // A source recovery reference must never outlive an unsaved incident
-        // identity. Retain the actual original body snapshot and incident in
-        // Society before Food can point at them, then cancel the paid ticket.
-        String snapshot;
-        try{
-            var observed=AutomobilityAdapter.capture(automobile);
-            var marker=com.huntersandgates.transport.service.RegionalVehicleCheckpoint.marker(observed).orElse(null);
-            if(marker==null||!com.huntersandgates.transport.service.RegionalVehicleCheckpoint.complete(observed,marker))return false;
-            snapshot=observed.toString();
-            // Both saved cuts retain one actual observation and the same
-            // components. Detaching the ticket cannot normalize attachments
-            // or reuse the caller's older pre-checkpoint body serialization.
-            var detached=observed.copy();detached.getCompound("NeoForgeData").remove(AutomobilityAdapter.TRIP_TAG);
-            nativeData=detached.toString();
-        }
-        catch(Exception unavailable){return false;}
-        if(snapshot.length()>131_072||nativeData.length()>131_072)return false;
-        c.transport.captureVehicle(vehicleId,snapshot,
-                original.odometer(),original.condition(),original.status());
-        SocietyServices.changed(level.getServer());
-        if(!c.checkpoint.saveSociety())return false;
-        var recovery=new RegionalShipment.Recovery(trip.id(),trip.cargo(),trip.origin(),trip.destination(),vehicleId,incidentId,generation,"");
-        if(s.phase()==CargoPhase.RECOVERY){if(!recovery.equals(s.recovery())||!c.checkpoint.saveFood())return false;}
-        else if(!update(c,s,s.with(CargoPhase.RECOVERY,s.driverLeg(),recovery,s.carrier())))return false;
-        if(!c.transport.interruptPhysicalPublicFreight(vehicleId,TransportService.clock(level.getServer()),nativeData))return false;
-        SocietyServices.changed(level.getServer());return c.checkpoint.saveSociety();
+        // Do not link the optional native automobile implementation while
+        // ordinary CityLife reads its existing Food reservation ownership.
+        if(level==null||context(level.getServer())==null)return false;
+        return NativeCarrier.interruptRoadFreight(level,vehicleId,incidentId,generation,nativeData);
     }
 
     /** A native disk row can predate the independently saved actual accident
@@ -693,7 +689,21 @@ public final class NativeRegionalFoodFreight {
                 &&sameTicket(predecessor,disk.transport().trip(predecessor.id()))
                 &&!predecessor.equals(disk.transport().trip(predecessor.id()))){c.checkpoint.saveSociety();return;}
         var terminal=VehicleRecoveryService.completedIncidentDestination(c.level,recovery.vehicle(),recovery.incident(),recovery.generation()).orElse(null);
-        if(terminal==null||!RegionalSupplyRoute.parking(terminal))return;
+        if(terminal==null||!RegionalSupplyRoute.parking(terminal)
+                ||predecessor==null||predecessor.status()!=TransportState.Status.CANCELLED
+                ||predecessor.materialized()||predecessor.vehicle()!=null
+                ||!matches(s,predecessor)||!predecessor.equals(disk.transport().trip(predecessor.id())))return;
+        // Do not publish a Food terminal until the actual original completed
+        // tow exists in Society's independently read primary. Only a verified
+        // earlier funded progress of this exact job may be checkpointed here.
+        var completed=c.transport.vehicle(recovery.vehicle());
+        var savedCompleted=disk.transport().vehicle(recovery.vehicle());
+        if(completed==null)return;
+        if(!completed.equals(savedCompleted)){
+            if(VehicleRecoveryService.canCheckpointCompletedIncident(completed,savedCompleted,recovery.incident(),recovery.generation()))
+                c.checkpoint.saveSociety();
+            return;
+        }
         if(recovery.terminal().isEmpty()){update(c,s,s.with(s.phase(),s.driverLeg(),recovery.at(terminal),s.carrier()));return;}
         if(!terminal.equals(recovery.terminal()))return;
         if(terminal.equals(s.route().destinationParking())){
@@ -757,5 +767,79 @@ public final class NativeRegionalFoodFreight {
             VERIFIED.getOrDefault(c.level.getServer(),new HashMap<>()).remove(carrier.trip());
         }
         if(c.food.economy().forgetRegionalTerminal(s))c.checkpoint.saveFood();
+    }
+
+    /** JVM verification resolves AutomobileEntity before entering an outer
+     * method. Keep those physical operations behind the existing enabled
+     * context; receiver reservation reads remain valid with the mod absent. */
+    private static final class NativeCarrier {
+        private static Entity carrierBody(Context c,TransportState.Trip trip,UUID vehicleId,String terminal){
+            var vehicle=c.transport.vehicle(vehicleId);var facility=c.plan.facility(terminal).orElse(null);
+            if(vehicle==null||facility==null||!facility.nativeParking()||!NativeParkingAccess.ready(c.level,facility)
+                    ||!trip.equals(c.transport.trip(trip.id()))||!trip.materialized()
+                    ||!vehicleId.equals(trip.vehicle())||!trip.id().equals(vehicle.trip()))return null;
+            var body=c.level.getEntity(vehicle.entityId());var berth=facility.nativeEndpoint().berth();
+            var point=new Vec3(berth.x()+.5,berth.y(),berth.z()+.5);
+            if(!(body instanceof io.github.foundationgames.automobility.entity.AutomobileEntity auto)
+                    ||!auto.isAlive()||auto.isRemoved()||auto.isPassenger()||!auto.getPassengers().isEmpty()
+                    ||!(Math.abs(auto.getHSpeed())<.08)||auto.distanceToSqr(point)>16)return null;
+            var live=auto.getPersistentData();long generation=live.getLong("huntersgates_generation");
+            if(generation<1||!live.hasUUID(AutomobilityAdapter.VEHICLE_TAG)||!live.hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    ||!vehicleId.equals(live.getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                    ||!trip.id().equals(live.getUUID(AutomobilityAdapter.TRIP_TAG)))return null;
+            try{
+                var saved=TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData");
+                return saved.getLong("huntersgates_generation")==generation
+                        &&saved.hasUUID(AutomobilityAdapter.VEHICLE_TAG)&&saved.hasUUID(AutomobilityAdapter.TRIP_TAG)
+                        &&vehicleId.equals(saved.getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                        &&trip.id().equals(saved.getUUID(AutomobilityAdapter.TRIP_TAG))?auto:null;
+            }catch(Exception malformed){return null;}
+        }
+        public static boolean interruptRoadFreight(ServerLevel level,UUID vehicleId,UUID incidentId,long generation,String nativeData){
+            var c=level==null?null:context(level.getServer());if(c==null||c.level!=level||vehicleId==null||incidentId==null||generation<1)return false;
+            var incident=c.city.incident(incidentId);var original=c.transport.vehicle(vehicleId);
+            if(incident==null||incident.kind()!=CityLifeState.IncidentKind.ROAD_ACCIDENT||incident.nativeResolved()
+                    ||incident.status()==CityLifeState.IncidentStatus.CLOSED||!incident.source().equals("native-vehicle:"+vehicleId)||original==null)return false;
+            var body=level.getEntity(original.entityId());
+            if(!(body instanceof io.github.foundationgames.automobility.entity.AutomobileEntity automobile)
+                    ||!body.isAlive()||body.isRemoved()||!body.getPassengers().isEmpty()||!body.getPersistentData().hasUUID("huntersgates_vehicle")
+                    ||!vehicleId.equals(body.getPersistentData().getUUID("huntersgates_vehicle"))
+                    ||body.getPersistentData().getLong("huntersgates_generation")!=generation
+                    ||!body.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
+                    ||!incidentId.equals(body.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)))return false;
+            var tickets=c.transport.passengers(vehicleId);if(tickets.size()!=1)return false;
+            var trip=tickets.getFirst();var key=BusinessFreightManifest.parse(trip.cargo());
+            var s=key==null?null:c.food.economy().regionalShipment(key.sequence()).orElse(null);
+            if(s==null||!matches(s,trip)||!Set.of(CargoPhase.CARRIER,CargoPhase.AT_DESTINATION,CargoPhase.RECOVERY).contains(s.phase()))return false;
+            if(c.transport.changes()>Long.MAX_VALUE-2||nativeData==null||nativeData.isBlank()||nativeData.length()>131_072)return false;
+            if(!com.huntersandgates.transport.vehicle.NativeRegionalVehicleCheckpoint.markObserved(
+                    automobile,vehicleId,incidentId,generation,trip.id()))return false;
+            // A source recovery reference must never outlive an unsaved incident
+            // identity. Retain the actual original body snapshot and incident in
+            // Society before Food can point at them, then cancel the paid ticket.
+            String snapshot;
+            try{
+                var observed=AutomobilityAdapter.capture(automobile);
+                var marker=com.huntersandgates.transport.service.RegionalVehicleCheckpoint.marker(observed).orElse(null);
+                if(marker==null||!com.huntersandgates.transport.service.RegionalVehicleCheckpoint.complete(observed,marker))return false;
+                snapshot=observed.toString();
+                // Both saved cuts retain one actual observation and the same
+                // components. Detaching the ticket cannot normalize attachments
+                // or reuse the caller's older pre-checkpoint body serialization.
+                var detached=observed.copy();detached.getCompound("NeoForgeData").remove(AutomobilityAdapter.TRIP_TAG);
+                nativeData=detached.toString();
+            }
+            catch(Exception unavailable){return false;}
+            if(snapshot.length()>131_072||nativeData.length()>131_072)return false;
+            c.transport.captureVehicle(vehicleId,snapshot,
+                    original.odometer(),original.condition(),original.status());
+            SocietyServices.changed(level.getServer());
+            if(!c.checkpoint.saveSociety())return false;
+            var recovery=new RegionalShipment.Recovery(trip.id(),trip.cargo(),trip.origin(),trip.destination(),vehicleId,incidentId,generation,"");
+            if(s.phase()==CargoPhase.RECOVERY){if(!recovery.equals(s.recovery())||!c.checkpoint.saveFood())return false;}
+            else if(!update(c,s,s.with(CargoPhase.RECOVERY,s.driverLeg(),recovery,s.carrier())))return false;
+            if(!c.transport.interruptPhysicalPublicFreight(vehicleId,TransportService.clock(level.getServer()),nativeData))return false;
+            SocietyServices.changed(level.getServer());return c.checkpoint.saveSociety();
+        }
     }
 }

@@ -73,6 +73,7 @@ public final class ModernGenerationQuarantine extends SavedData {
             if(data.reason.length()>512||data.failed&&data.reason.isBlank()||!data.failed&&(!data.reason.isEmpty()||data.chunkX!=0||data.chunkZ!=0))throw new IllegalArgumentException("Invalid quarantine");
         }catch(IllegalArgumentException invalid){data.preserved=tag.copy();}return data;
     }
+    public static boolean compatibleCheckpoint(CompoundTag tag){var data=load(tag,null);return data.preserved==null&&!data.failed;}
     @Override public synchronized CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){if(preserved!=null)return preserved.copy();tag.putInt("schema",1);tag.putBoolean("failed",failed);tag.putInt("x",chunkX);tag.putInt("z",chunkZ);tag.putString("reason",reason);return tag;}
     @SubscribeEvent public static void unloaded(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level)ACTIVE.remove(level);}
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){ACTIVE.keySet().removeIf(l->l.getServer()==event.getServer());}

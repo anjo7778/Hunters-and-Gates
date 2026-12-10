@@ -19,6 +19,7 @@ import tarfile
 import uuid
 
 from packlib import dependency_identity
+from native_source_outputs import compiled_inventory
 from verify_native_parking_commission import (
     CITY_FIELDS, checksum, digest, identity, integer, parse_json, read, read_nbt,
     require, tag, timestamp_micros,
@@ -176,8 +177,9 @@ def pinned_runtime(contracts):
 
 def verify_inputs(directory, repo, build, built_runtime, source, runtime_directory=None):
     manifest = read(directory / "population-source.json")
-    fields(manifest, {"schema", "source", "storefront_only", "population_proof", "sources", "compiled", "runtime"})
-    require(type(manifest["schema"]) is int and manifest["schema"] == 1 and manifest["source"] == source
+    fields(manifest, {"schema", "source", "storefront_only", "population_proof", "sources", "compiled", "runtime"}, {"output_directories", "population_daily_schedule"})
+    require("population_daily_schedule" not in manifest or manifest["population_daily_schedule"] is True, "Invalid source-bound daily schedule mode")
+    require(type(manifest["schema"]) is int and manifest["schema"] in (1, 2) and manifest["source"] == source
             and manifest["storefront_only"] is True and manifest["population_proof"] is True,
             "Foreign source or population runtime profile")
     tree, expected, contracts = source_inventory(repo, source)
@@ -188,14 +190,7 @@ def verify_inputs(directory, repo, build, built_runtime, source, runtime_directo
     require(current == set(expected), "Retained native source gained or lost an original compilation input")
     for name, value in expected.items():
         require(digest(repo / name) == value, "Retained native source changed: " + name)
-    compiled = {}
-    for name in SETS:
-        for folder in (build / "classes/java" / name, build / "resources" / name):
-            for path in folder.rglob("*"):
-                if path.is_file():
-                    key = name + "/" + path.relative_to(folder).as_posix()
-                    require(key not in compiled, "Duplicate native compiled/resource identity")
-                    compiled[key] = digest(path)
+    compiled = compiled_inventory(build, manifest, SETS)
     require(REQUIRED_COMPILED <= compiled.keys() and compiled == manifest["compiled"],
             "Native population classes/resources changed, were omitted, or were not compiled")
     pins = pinned_runtime(contracts)
@@ -240,7 +235,10 @@ def reports(directory, source):
         checks = row.get("checks")
         require(type(checks) is list and all(type(v) is str for v in checks) and len(set(checks)) == len(checks)
                 and REQUIRED[phase] <= set(checks), "Missing original live population controls: " + phase)
-        fields(stopped, {"schema", "status", "source", "session", "process_id", "city_json", "owners_sha256", "report_sha256"})
+        fields(stopped, {"schema", "status", "source", "session", "process_id", "city_json", "owners_sha256", "report_sha256"}, {"normal_stop_completed", "level_dat_sha256"})
+        require("normal_stop_completed" not in stopped or stopped["normal_stop_completed"] is True, "Unsuccessful native daily stop")
+        require("daily_schedule" not in row or stopped.get("normal_stop_completed") is True, "Daily fixture lacks successful native stopServer return")
+        require("daily_schedule" not in row or checksum(stopped.get("level_dat_sha256")), "Daily fixture lacks original saved native clock bytes")
         require(type(stopped["schema"]) is int and stopped["schema"] == 1 and stopped["status"] == "passed"
                 and stopped["source"] == source and stopped["session"] == row["session"]
                 and type(stopped["process_id"]) is int and stopped["process_id"] == row["process_id"]
@@ -314,7 +312,7 @@ def qualifier(row):
 def endpoint(row, provider):
     common = set("provider lot district chunk_x chunk_z hint country city door outward facade inside connector commissioner committed".split())
     building = "use" in row
-    fields(row, common | ({"use"} if building else {"scale", "trade", "workshop"}))
+    fields(row, common | ({"use"} if building else {"scale", "trade", "workshop"}) | ({"plaza"} if "plaza" in row else set()))
     require(tag(row, "provider", 8) == provider and tag(row, "committed", 1) == 1
             and identity(tag(row, "commissioner", 8)) and checksum(tag(row, "facade", 8)),
             "Missing exact committed original building receipt")
@@ -343,9 +341,14 @@ def endpoint(row, provider):
             and connector[0][:3] == (dx + ox, dz + oz, dy * 16)
             and len({c[:2] for c in connector}) == len(connector)
             and all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1 and abs(a[2] - b[2]) <= 16 for a, b in zip(connector, connector[1:]))
-            and all(abs(c[0] // 16 - x) + abs(c[1] // 16 - z) <= 1 for c in connector)
-            and abs(connector[-1][0] // 16 - x) + abs(connector[-1][1] // 16 - z) == 1,
+            and ("plaza" in row or all(abs(c[0] // 16 - x) + abs(c[1] // 16 - z) <= 1 for c in connector)
+                 and abs(connector[-1][0] // 16 - x) + abs(connector[-1][1] // 16 - z) == 1),
             "Original building doorway/road connector is disconnected")
+    plaza, plaza_text = None, ""
+    if "plaza" in row:
+        require(not building and kind == "WORKSHOP", "Plaza policy cannot reclassify a native home or civic building")
+        plaza, plaza_text = plaza_access(tag(row, "plaza", 10), lot, (x, z), connector)
+        policy = "native_storefront_workshop_plaza_v" + str(plaza["version"])
     positions = {f["position"] for f in fixtures}
     require(len(positions) == len(fixtures) and all((a // 16, c // 16) == (x, z) and b == dy
             and (a, b, c) not in {(dx, dy, dz), (dx - ox, dy, dz - oz)} and (a, c) not in {v[:2] for v in connector}
@@ -353,11 +356,38 @@ def endpoint(row, provider):
     length = lambda value: len(value.encode("utf-16-be")) // 2
     canonical = (f"{policy}\n{provider}\n{length(lot)}:{lot}\n{length(district)}:{district}\n"
                  f"{x}|{z}|{hint}|{country}|{city}|{extra}|{packed}|{direction.lower()}|{tag(row, 'facade', 8)}\n"
-                 + column_text(inside) + "".join(column_text(c) for c in connector) + use_text)
+                 + column_text(inside) + "".join(column_text(c) for c in connector) + use_text + plaza_text)
     return {"id": ("native-building/" if building else "native-storefront/") + sha(f"{provider}\n{length(lot)}:{lot}"),
             "kind": kind, "type": native_type, "interior": interior, "country": country, "city": city,
             "chunk": (x, z), "hint": hint, "door": (dx, dy, dz), "entrance": (dx + ox, dy, dz + oz),
-            "fixtures": fixtures, "canonical": canonical, "commissioner": tag(row, "commissioner", 8)}
+            "fixtures": fixtures, "canonical": canonical, "commissioner": tag(row, "commissioner", 8), "plaza": plaza, "connector": connector}
+
+
+def plaza_access(value, own_id, own, connector):
+    """Independent exact manifest reconstruction, never physical admission."""
+    fields(value, {"version", "lots", "road"})
+    version = tag(value, "version", 3)
+    require(version in (1, 2), "Unsupported plaza access policy")
+    entries = tag(value, "lots", 9)
+    require(1 <= len(entries) <= 2 and all(v.kind == 10 for v in entries), "Plaza access exceeds its two original lots")
+    prefix = own_id.rsplit("/lot/", 1)[0] + "/lot/"
+    def ref(row):
+        fields(row, {"x", "z", "id"})
+        x, z, identity = tag(row, "x", 3), tag(row, "z", 3), tag(row, "id", 8)
+        require(abs(x) <= 124999 and abs(z) <= 124999 and (x, z) != own
+                and identity == f"{prefix}{x}/{z}", "Plaza access changed its original lot identity")
+        return (x, z), identity
+    lots = [ref(v.value) for v in entries]
+    road = ref(tag(value, "road", 10))
+    cells = [r[0] for r in lots]
+    require(cells == sorted(set(cells)) and road[0] not in cells, "Duplicate, unsorted or substituted plaza/road lot")
+    traversed = {(c[0] // 16, c[1] // 16) for c in connector[:-1]} - {own}
+    require(traversed == set(cells) and (connector[-1][0] // 16, connector[-1][1] // 16) == road[0]
+            and all((c[0] // 16, c[1] // 16) in {own, *cells} for c in connector[:-1]),
+            "Plaza connector omitted a traversed lot, crosses undeclared land or lacks its actual road endpoint")
+    length = lambda text: len(text.encode("utf-16-be")) // 2
+    line = lambda r: f"{r[0][0]}|{r[0][1]}|{length(r[1])}:{r[1]}\n"
+    return {"version": version, "lots": lots, "road": road}, f"native_plaza_access_v{version}\n" + "".join(line(r) for r in lots) + "road\n" + line(road)
 
 
 def premises(folder, report):
@@ -381,7 +411,7 @@ def premises(folder, report):
             "Population substituted its original empty parking-free infrastructure root")
     registry = tag(read_nbt(folder / "huntersgates_native_storefronts.dat"), "data", 10)
     fields(registry, {"schema", "binding", "infrastructure", "fingerprint", "storefronts"})
-    require(tag(registry, "schema", 3) == 3 and tag(registry, "binding", 10) == binding
+    require(tag(registry, "schema", 3) in (3, 4) and tag(registry, "binding", 10) == binding
             and tag(registry, "infrastructure", 8) == report["infrastructure"]
             and digest(folder / "huntersgates_native_storefronts.dat") == report["registry_primary_sha256"],
             "Population registry lost its original typed physical owner")
@@ -394,7 +424,9 @@ def premises(folder, report):
             and len({r["commissioner"] for r in rows}) == 1
             and all(list(r["chunk"]) in report["chunks"] for r in rows),
             "Original home, civic use and workshop were duplicated or moved to a different scene")
-    canonical = f"native_storefront_manifest_v3\n{report['infrastructure']}\n{provider}\n" + "".join(r["commissioner"] + "\n" + r["canonical"] for r in rows)
+    schema = 4 if any(r["plaza"] is not None for r in rows) else 3
+    require(tag(registry, "schema", 3) == schema, "Registry schema does not bind its actual plaza policy")
+    canonical = f"native_storefront_manifest_v{schema}\n{report['infrastructure']}\n{provider}\n" + "".join(r["commissioner"] + "\n" + r["canonical"] for r in rows)
     require(sha(canonical) == tag(registry, "fingerprint", 8), "Original physical population manifest was changed")
     result = {r["kind"]: r for r in rows}
     require(set(result) == {"HOUSE", "POLICE", "WORKSHOP"}
@@ -403,7 +435,46 @@ def premises(folder, report):
     return result
 
 
+def plaza_obstruction_control(report, endpoint, fresh):
+    plaza = endpoint["plaza"]
+    if plaza is None or not fresh:
+        require("plaza_obstruction_control" not in report, "Unexpected or repeated original plaza obstruction control")
+        return
+    value = report.get("plaza_obstruction_control")
+    fields(value, {"position", "before_block", "test_block", "loaded_chunks_before", "loaded_chunks_after",
+                   "matches_before", "matches_blocked", "matches_restored", "block_restored_exactly",
+                   "forced_chunks_unchanged", "economic_owners_empty_before_and_after"})
+    cells = {cell for cell, _ in plaza["lots"]}
+    column = next(c for c in endpoint["connector"] if (c[0] // 16, c[1] // 16) in cells)
+    require(point(value["position"], True) == (column[0], (column[2]+15)//16+1, column[1])
+            and value["before_block"] in {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
+            and value["test_block"] == "minecraft:stone" and value["matches_before"] is True
+            and value["matches_blocked"] is False and value["matches_restored"] is True
+            and value["block_restored_exactly"] is True and value["forced_chunks_unchanged"] is True
+            and value["economic_owners_empty_before_and_after"] is True
+            and integer(value["loaded_chunks_before"], 1, 1000000)
+            and type(value["loaded_chunks_after"]) is int and value["loaded_chunks_after"] == value["loaded_chunks_before"]
+            and "original_plaza_obstruction_rejected_and_exactly_restored_before_registration" in report.get("checks", []),
+            "Original plaza obstruction was not actually rejected and exactly restored before registration")
+
+
 def geometry(report, endpoints, fresh):
+    plaza_obstruction_control(report, endpoints["WORKSHOP"], fresh)
+    plaza = endpoints["WORKSHOP"]["plaza"]
+    if plaza is None:
+        require("observed_plaza_access" not in report, "Unexpected plaza access observation")
+    else:
+        observed = report.get("observed_plaza_access")
+        refs = plaza["lots"] + [plaza["road"]]
+        require(type(observed) is list and len(observed) == len(refs), "Missing original plaza/road metadata observations")
+        for row, (cell, identity) in zip(observed, refs):
+            fields(row, {"chunk", "id", "type", "road", "schematic", "interior", "retail"})
+            is_road = cell == plaza["road"][0]
+            require(row["chunk"] == list(cell) and row["id"] == identity and row["road"] is is_road
+                    and row["schematic"] == "" and row["retail"] == ""
+                    and (row["type"] == "ConcreteLot" and row["interior"] == "" if not is_road else row["type"] == "RoadLot")
+                    and list(cell) in report["chunks"] and all(endpoint["chunk"] != cell for endpoint in endpoints.values()),
+                    "Plaza route changed its native type, frozen scene, original identity or property boundary")
     doors = indexed(report.get("observed_native_doors"), "kind", 3)
     require(set(doors) == set(endpoints), "Missing actual native doorway observations")
     home = endpoints["HOUSE"]
@@ -462,10 +533,13 @@ def geometry(report, endpoints, fresh):
     for key, kind in (("police", "POLICE"), ("workshop", "WORKSHOP")):
         target = bounds[key+"_chunk"]
         delta = [abs(a-b) for a, b in zip(home["chunk"], target)]
-        require((key == "police" or target == list(endpoints[kind]["chunk"]))
+        require((key == "police" or report.get("workshop_selection") is not None or target == list(endpoints[kind]["chunk"]))
                 and bounds[f"home_{key}_minimum_distance_squared"] == sum(max(0, 16*d-15)**2 for d in delta)
                 and bounds[f"home_{key}_center_distance_squared"] == 256*sum(d*d for d in delta),
                 "Original metadata distances were substituted for physical doorway qualification")
+    workshop = report.get("workshop_selection")
+    if workshop is not None:
+        workshop_selection(workshop, bounds, metadata, endpoints, report["chunks"])
     selection = report.get("civic_selection")
     if selection is None:
         require(bounds["police_chunk"] == list(endpoints["POLICE"]["chunk"]),
@@ -511,6 +585,55 @@ def original_cluster(metadata):
                 if size <= 196 and (best_score is None or candidate_score < best_score):
                     best, best_score = points, candidate_score
     return best
+
+
+def workshop_selection(selection, bounds, metadata, endpoints, chunks):
+    fields(selection, {"initial_workshop_chunk", "selected_workshop_chunk", "declared_rectangle", "candidate_limit",
+                       "loaded_chunks_before", "loaded_chunks_after", "forced_chunks_unchanged", "candidates"})
+    require(selection["initial_workshop_chunk"] == bounds["workshop_chunk"]
+            and selection["selected_workshop_chunk"] == list(endpoints["WORKSHOP"]["chunk"])
+            and selection["declared_rectangle"] == bounds["declared_rectangle"]
+            and integer(selection["candidate_limit"], 16, 16)
+            and integer(selection["loaded_chunks_before"], len(chunks))
+            and selection["loaded_chunks_after"] == selection["loaded_chunks_before"]
+            and selection["forced_chunks_unchanged"] is True,
+            "Workshop search changed the original scene, identity or loaded chunk ownership")
+    home = endpoints["HOUSE"]
+    x1, z1, x2, z2 = bounds["declared_rectangle"]
+    center_distance = lambda p: sum((a-b)**2 for a, b in zip(home["chunk"], p))
+    eligible = [p for p, row in metadata.items()
+                if row["type"] == "StoreBuildingLot" and row["schematic"] == "" and row["road"] is False
+                and x1 < p[0] < x2 and z1 < p[1] < z2 and p != home["chunk"]
+                and sum(max(0, 16*abs(a-b)-15)**2 for a, b in zip(home["chunk"], p)) <= 96**2]
+    eligible.sort(key=lambda p: (center_distance(p), p[0], p[1]))
+    eligible = eligible[:16]
+    candidates = selection["candidates"]
+    require(type(candidates) is list and 1 <= len(candidates) <= len(eligible)
+            and [row.get("chunk") for row in candidates] == [list(p) for p in eligible[:len(candidates)]],
+            "Workshop selection skipped or invented candidates outside the original bounded metadata")
+    for index, row in enumerate(candidates):
+        outcome = row.get("outcome")
+        require(outcome in {"physical_admission_failed", "bounded_home_admission_failed", "selected"},
+                "Unknown original workshop candidate result")
+        expected = {"chunk", "type", "interior", "outcome"}
+        if outcome != "physical_admission_failed": expected.add("door")
+        if outcome == "selected": expected |= {"home_door", "actual_home_distance_squared", "same_city"}
+        fields(row, expected)
+        candidate = tuple(row["chunk"])
+        require(row["type"] == metadata[candidate]["type"] and row["interior"] == metadata[candidate]["interior"],
+                "Workshop candidate replaced original native metadata")
+        if outcome != "physical_admission_failed":
+            door = point(row["door"], True)
+            require((door[0] // 16, door[2] // 16) == candidate
+                    and metadata[candidate]["street_level"] + 1 <= door[1] <= metadata[candidate]["street_level"] + 8,
+                    "Workshop candidate doorway left its original ground-floor lot")
+        if outcome == "selected":
+            distance = sum((a-b)**2 for a, b in zip(home["door"], door))
+            require(index == len(candidates)-1 and candidate == endpoints["WORKSHOP"]["chunk"]
+                    and door == endpoints["WORKSHOP"]["door"] and point(row["home_door"], True) == home["door"]
+                    and row["same_city"] is True and row["actual_home_distance_squared"] == distance <= 96**2,
+                    "Unqualified home/workshop geography was selected")
+    require(candidates[-1]["outcome"] == "selected", "No original physical workshop candidate was selected")
 
 
 def civic_selection(selection, bounds, metadata, endpoints, chunks):
@@ -667,7 +790,8 @@ def city_state(raw, report, endpoints):
     return {"raw": city, "people": people, "properties": properties, "businesses": businesses, "household": households, "total": total}
 
 
-def owners(directory, phases):
+def owners(directory, phases, final_phase="reopen"):
+    require(final_phase in {"reopen", "home", "nextwork"} and final_phase in phases, "Missing actual final population phase")
     result, endpoints = {}, None
     for phase, (report, stopped) in phases.items():
         folder = directory / "population-original-owners" / phase
@@ -688,7 +812,7 @@ def owners(directory, phases):
     for name in OWNERS - {"hunter_society"}:
         require(phases["fresh"][1]["owners_sha256"][name] == phases["reopen"][1]["owners_sha256"][name],
                 "Cold process changed an immutable original physical owner")
-    for name, expected in phases["reopen"][1]["owners_sha256"].items():
+    for name, expected in phases[final_phase][1]["owners_sha256"].items():
         require(digest(directory / "world/data" / (name + ".dat")) == expected, "Final stopped world lost an original population owner")
     reference = result["fresh"][0]
     immutable_person = set("id household name home country city adultAge job workplace".split())

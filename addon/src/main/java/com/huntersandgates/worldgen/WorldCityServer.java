@@ -25,10 +25,13 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class WorldCityServer {
     private record ActivePlan(CitySitePlan geometry, CityTerrainSurvey.Result terrain,
-                              CityTerrainSampler.Diagnostics diagnostics, List<CityGenerationDomains.Domain> domains) {
+                              CityTerrainSampler.Diagnostics diagnostics, List<CityGenerationDomains.Domain> domains, String providerPolicy) {
+        private ActivePlan(CitySitePlan geometry,CityTerrainSurvey.Result terrain,CityTerrainSampler.Diagnostics diagnostics,List<CityGenerationDomains.Domain> domains){
+            this(geometry,terrain,diagnostics,domains,"");
+        }
         // Legacy fixtures and legacy checkpoints deliberately have no generation coordinator.
         private ActivePlan(CitySitePlan geometry, CityTerrainSurvey.Result terrain, CityTerrainSampler.Diagnostics diagnostics) {
-            this(geometry, terrain, diagnostics, null);
+            this(geometry, terrain, diagnostics, null, "");
         }
     }
     private static final Map<ServerLevel, ActivePlan> PLANS = new ConcurrentHashMap<>();
@@ -36,6 +39,9 @@ public final class WorldCityServer {
     private static final String DISABLED = "Country records include planned city sites. Physical city generation is off in this world.";
     private WorldCityServer() {}
 
+    public static boolean usesNativeProvider(ServerLevel level){
+        var active=PLANS.get(level);return active!=null&&!active.providerPolicy().isEmpty();
+    }
     /** All logical sites, including any site that the saved terrain survey did not admit. */
     public static Optional<CitySitePlan> planFor(ServerLevel level) {
         return Optional.ofNullable(PLANS.get(level)).map(ActivePlan::geometry);
@@ -46,6 +52,10 @@ public final class WorldCityServer {
     /** Present only for a saved, explicitly selected coordinated generation policy. */
     public static Optional<List<CityGenerationDomains.Domain>> coordinatedDomainsFor(ServerLevel level) {
         return Optional.ofNullable(PLANS.get(level)).map(ActivePlan::domains);
+    }
+    /** Native CityWorld writes at FEATURES; it must not inherit Lost Cities' earlier atomic CARVERS writers. */
+    public static Optional<List<CityGenerationDomains.Domain>> featureDomainsFor(ServerLevel level){
+        return usesNativeProvider(level)?Optional.of(List.of()):coordinatedDomainsFor(level);
     }
     /** Present only in the creation session that actually sampled terrain; rejoin never resamples. */
     public static Optional<CityTerrainSampler.Diagnostics> terrainDiagnosticsFor(ServerLevel level) {
@@ -83,7 +93,10 @@ public final class WorldCityServer {
         Optional<Boolean> request = owner != null && owner.getId() != null
                 ? NewWorldCityHandoff.consume(root, owner.getId()) : Optional.empty();
         if (owner == null) NewWorldCityHandoff.cancel();
-        if (CityProviderServer.usesReplacementGenerator(level)) {
+        // The original ownership preflight runs before initialization, while
+        // publication of its complete hash waits for this exact geometry.
+        var nativePlanning=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(provider->provider.planning(level));
+        if (CityProviderServer.usesReplacementGenerator(level)&&nativePlanning.isEmpty()) {
             NOTICES.put(level,"Native replacement generator owns this world. Legacy physical city construction is inactive.");
             return;
         }
@@ -98,6 +111,11 @@ public final class WorldCityServer {
         // A failed writer may have changed CARVERS blocks. Refuse this schema-3
         // world before any fallback, including a missing optional native runtime.
         if (saved != null && saved.usesCoordinatedGeneration()) CityGenerationQuarantineSavedData.requireUsable(level);
+        if(nativePlanning.isPresent() || saved!=null && saved.usesNativeProvider()){
+            loadNativeProvider(level,nativePlanning.orElseThrow(()->new IllegalStateException("This world requires its saved native city planning adapter")),
+                    saved,newGeography,checkpointFileExists,request);
+            return;
+        }
         if (!LostCitiesIntegration.available()) return;
         var country = CountryServer.data(server);
         if (!country.healthy()) {
@@ -171,6 +189,38 @@ public final class WorldCityServer {
         } catch (IllegalArgumentException | IllegalStateException invalid) {
             pause(level, "Saved terrain decisions do not match the country records. City generation is paused.");
         }
+    }
+    /** Same country and physical-city owners; no native random placement or adoption of an existing world. */
+    private static void loadNativeProvider(ServerLevel level,com.huntersandgates.worldgen.provider.CityPlanningIntegration adapter,
+                                          WorldCitySavedData saved,boolean newGeography,boolean exists,Optional<Boolean> request){
+        var country=CountryServer.data(level.getServer());
+        if(!country.healthy())throw new IllegalStateException("Native city generation requires readable saved country geography");
+        var geometry=CitySitePlan.of(level.getSeed(),country.state().countries());
+        CityTerrainSurvey.Result terrain;CityTerrainSampler.Diagnostics diagnostics=null;
+        if(saved==null){
+            if(exists||!newGeography||((ServerLevelData)level.getLevelData()).isInitialized())
+                throw new IllegalStateException("Existing worlds cannot acquire a missing native physical-city checkpoint");
+            if(request.isPresent()&&!request.orElseThrow())
+                throw new IllegalStateException("The civilization generator conflicts with the selected cities-off setting; choose a terrain-only world instead");
+            var sampler=CityTerrainSampler.create(level);
+            if(!sampler.supported())throw new IllegalStateException("Selected native provider has no reviewed detached terrain sampler");
+            terrain=CityTerrainSurvey.survey(level.getSeed(),country.state().countries(),sampler);
+            var proposed=country.state().validateInitialCitySites(terrain.countries());
+            geometry=CitySitePlan.of(level.getSeed(),proposed);
+            saved=WorldCitySavedData.createProviderSurvey(geometry,terrain,adapter.policy());
+            // Native binding can veto before either existing first-party ledger is edited.
+            adapter.bind(level,geometry,terrain);
+            if(country.state().applyInitialCitySites(proposed))country.setDirty();
+            level.getDataStorage().set(WorldCitySavedData.NAME,saved);diagnostics=sampler.diagnostics();
+        }else{
+            if(!saved.healthy()||!saved.usesNativeProvider()||!saved.matches(geometry)||!saved.providerPolicy().equals(adapter.policy()))
+                throw new IllegalStateException("Saved native physical-city policy or geometry changed; original data is preserved");
+            terrain=saved.restoreSurvey(level.getSeed(),country.state().countries());
+            adapter.bind(level,geometry,terrain);
+        }
+        PLANS.put(level,new ActivePlan(geometry,terrain,diagnostics,null,adapter.policy()));
+        LogUtils.getLogger().info("Native provider city policy {}: {} of {} HG sites admitted, geometry {}, survey {}, sampled this session {}",
+                adapter.policy(),terrain.admittedSiteCount(),terrain.decisions().size(),geometry.fingerprint(),terrain.fingerprint(),diagnostics!=null);
     }
     private static void pause(ServerLevel level, String notice) {
         PLANS.remove(level); CityStructureReferenceOracle.unload(level);

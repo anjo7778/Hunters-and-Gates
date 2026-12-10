@@ -1,0 +1,11 @@
+# Natural supplier worksite selection
+
+The original native census/depletion persistence pair passed at `35afe17ee4fbe90e5bd19ff0683f4afea0725b73`; its original reports remain in `verification/regional-natural-provenance-35afe17/`. That component does not qualify worker mining or recurring production.
+
+Read-only analysis of its actual saved blocks found191 remaining witnesses, all stone:130 had dirt immediately above,52 had stone,3 sand,1 gravel and5 air. The old planner could choose a nearer buried witness before an exposed one, although final attendance correctly refused extraction without a real stance and line of sight.
+
+Natural candidate selection now shares the existing36 loaded standing positions with actual navigation. A candidate needs supported dry headroom and a native unobstructed ray. Planning ignores transient living occupants; actual navigation retains the original safe-spawn, exact native path and final-body attendance checks. It never removes soil, forces chunks, changes founding stock, mints materials, changes save ownership or replaces original tools/recipes/workers. The existing96-block range,16 relevant censuses,32 witnesses and20-tick query cache remain. Each inspected witness has at most36 stance observations; performance qualification is still required.
+
+The authored-block native control checks complete burial, one exposed standing position, obstructed headroom, fluid support and range. It restores every changed fixture block, requests no chunks and grants no generation, worker or production acceptance. Its actual execution result must be recorded before claiming it passed. Broad ordinary/native compatibility runs belong on CI.
+
+Actual qualified-worker extraction after founding exhaustion, sufficient reachable natural inputs, finite repeated recipes, freight, recovery and final combined acceptance remain required. A clear stance alone is not proof of a reachable path or available iron.

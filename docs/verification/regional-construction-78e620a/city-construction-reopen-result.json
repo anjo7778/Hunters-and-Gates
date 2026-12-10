@@ -1,0 +1,105 @@
+{
+  "schema": 2,
+  "native_version": "7.3.1+hg.civilization.2",
+  "mode": "reopen",
+  "source": "78e620a0f6b7907be6c14c0a37614961fd9c08f4",
+  "status": "passed",
+  "checks": [
+    {
+      "physical_movement_claim": false,
+      "name": "native_fleet_assignments_reject_disconnected_country_hubs"
+    },
+    {
+      "name": "existing_owners_and_final_native_grades_active",
+      "infrastructure": "680c89d0a85c3085d399188b2584165938b7472b5874f0965fe02ce7c88054d1",
+      "rail": "7a980f7dea8e77ea50ee9024693f76b29c224afbc0d75e914c31f0aa73ed8d15",
+      "city_sites": 32,
+      "roads": "9e239fad714d838f55ec77d6e6ab1964b60dbb6273913a7675d4761103ef280e",
+      "admitted": 12,
+      "facilities": 210
+    },
+    {
+      "block": "roads:asphalt",
+      "sample": [
+        467158,
+        71,
+        -154702
+      ],
+      "name": "actual_native_roads_surface_constructed",
+      "head_clear": true,
+      "layers": 16,
+      "policy": "roads_2_0_layered_half_steps_v1"
+    },
+    {
+      "name": "real_reopen_restores_frozen_city_construction",
+      "same_facility": "f/0/2/hospital/0",
+      "resurveyed_city_terrain": false
+    },
+    {
+      "matching_blocks": 384,
+      "accepted_connections": 0,
+      "waterway_fingerprint": "b1b9f0756cfa6a2a24895872350dfd52e5fa93c8aaa64af9be4d813e491ffd5d",
+      "name": "original_native_water_columns_retained",
+      "waterway_probes": 0,
+      "height": 384
+    },
+    {
+      "required_chunks": 6,
+      "name": "facility_ready_from_actual_previous_construction",
+      "facility": "f/0/2/hospital/0"
+    },
+    {
+      "name": "actual_original_hospital_constructed_and_ready",
+      "facility": "f/0/2/hospital/0",
+      "block_sha256": "cb25aea4fab1f0bd311cbf14b265f45a34c0b88450a113a404e8046aa3154dfc",
+      "beds": 24,
+      "doors": 6,
+      "rooms": 2,
+      "full_chunks": 6
+    }
+  ],
+  "elapsed_ms": 129283,
+  "traffic_mode": false,
+  "development_reservation": {
+    "business_registered": false,
+    "template": "modern_furnished_v5_housing_infill",
+    "deferred": true,
+    "schema": 1,
+    "block_sha256": "9554f365e15144416ba4ec3dd244faf1b4a6d3833d2160d46c419b6b2f01709c",
+    "society_present": true,
+    "plan_sha256": "680c89d0a85c3085d399188b2584165938b7472b5874f0965fe02ce7c88054d1",
+    "land_ready": true,
+    "property_registered": false,
+    "native_chunks": [
+      [
+        29256,
+        -9591
+      ]
+    ],
+    "facility": "f/0/2/shop/0",
+    "service_ready": false,
+    "superstructure_cells": 0,
+    "initial_cells": 1282
+  },
+  "traffic_corners": false,
+  "routes_without_connected_depot": 7,
+  "previous_result_sha256": "118282f89e405706866e633339aab90166aac02c2730704952269dcd0cd19477",
+  "saved_owner_sha256": {
+    "huntersgates_city_provider.dat": "d38bfa41b2af8caf5fcc0a634c39765c57c20d3a6fdcc88777fb90f2d389b5fd",
+    "huntersgates_countries.dat": "77aa5b143c9500faa66f87e2276bc6a668695106b6725506a79319f627129fc5",
+    "huntersgates_destruction.dat": "6b74e75d2bbd25bea327bd29adb88161ac2f919386e84ce731b142ba09b4dd7e",
+    "huntersgates_food_economy.dat": "a73ea76854436d05be092226395a66b62d59ad28dbdb58674eb30f40be900a85",
+    "huntersgates_infrastructure.dat": "e59cee28ceb9142a15e0fe26abfcd226f3974fb52f3c58ef87c8418af0ecabd2",
+    "huntersgates_modern_generation_quarantine.dat": "32343b7f43a0714fed3cfa14c136f926309c25cbcf75725f3d9cdb4f5210a87b",
+    "huntersgates_modern_world.dat": "1f9cc7e803b334309edce97cd2cea156fc10cd09add12ca373d388e9dedac261",
+    "huntersgates_physical_cities.dat": "89ec68767af01cb25ff6de945e4f9eb38654ce93d7332d6d62138edb25b84b42",
+    "huntersgates_rail_infrastructure.dat": "e6ab06d306195654251f7361278b263432463fdb6723a4dc261cf18ef19a5ddc",
+    "huntersgates_road_construction.dat": "c5e4691fbf9568fd34d3562aed45c0455d94ad63109c69f1c077512e8f8ff230",
+    "huntersgates_road_network.dat": "76d3467bc7be582f2b8c2f7f4cdc300d00580ea9c675a90d590241e2b44cf604",
+    "huntersgates_tournaments.dat": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8",
+    "huntersgates_waterway_survey.dat": "d4b97004b3cee02f8b47a167434aa52063cd2a9346f4f7dc04ecd6bca5fd35e8",
+    "huntersgates_world_credits.dat": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d",
+    "huntersgates_world_powers.dat": "b2b67bc2b65b49c019ed91b840e93a3050437f7e020359db6b38739ad9115e6d"
+  },
+  "native_stop_completed": true
+}

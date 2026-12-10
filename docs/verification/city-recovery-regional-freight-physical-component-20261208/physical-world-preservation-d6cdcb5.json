@@ -1,0 +1,15 @@
+{
+  "reason": "Preserve stopped native positive timber world before fresh physical case",
+  "from": "/workspace/scratch/9ea4160a4156/city-recovery/addon/build/gametest-world",
+  "to": "/workspace/scratch/9ea4160a4156/city-recovery/addon/build/recovery-preserved/timber-positive-before-physical-d6cdcb5",
+  "files": {
+    "gametest-results.xml": {
+      "bytes": 279,
+      "sha256": "b000253088ecd69f64480e62163df2662e185e81907e8b63b9545206f3a7acc7"
+    },
+    "world/level.dat": {
+      "bytes": 4084,
+      "sha256": "8b7e81e30abfb428aa846d76ce51e1e5a924b3c1ed4486ef8a28e95095fc754d"
+    }
+  }
+}

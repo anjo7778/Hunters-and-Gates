@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="huntersgates_city_architecture"
+version="0.2.0"
+displayName="Hunters & Gates Original City Architecture (development)"
+description="Original furnished building library and contemporary native material palettes. Full regional and service acceptance pending."
+[[dependencies.huntersgates_city_architecture]]
+modId="huntersgates"
+type="required"
+versionRange="[0.6.0-alpha.3,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.huntersgates_city_architecture]]
+modId="cityworld"
+type="required"
+versionRange="[7.3.1],[7.3.1+hg.civilization.2],[7.3.1+hg.terrain.1]"
+ordering="AFTER"
+side="BOTH"

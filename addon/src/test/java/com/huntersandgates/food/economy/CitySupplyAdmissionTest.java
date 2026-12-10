@@ -53,6 +53,32 @@ final class CitySupplyAdmissionTest {
         assertEquals(before,f.food.toJson());assertEquals(cityBefore,CityLifeCodec.encode(f.city));
     }
 
+    @Test void savedRetailerFundingLimitsReservationEvenWhenLiveCashIsHigher(){
+        var f=fixture(BREAD,8);var savedFood=copy(f.food);var savedCity=copy(f.city);
+        long unit=f.food.food(BREAD).wholesalePrice();
+        long cash=savedCity.business(STORE).cash();
+        assertTrue(savedCity.spendBusiness(CityLifeState.businessAccount(STORE),cash-(unit+1)));
+        var liveBefore=CityLifeCodec.encode(f.city);var savedBefore=CityLifeCodec.encode(savedCity);
+        var manifest=reserve(f,savedFood,savedCity);
+        assertNotNull(manifest);assertEquals(1,manifest.quantity());assertEquals(unit,manifest.payment());
+        assertEquals(7,f.food.business(SOURCE).stock().get(BREAD));
+        assertEquals(liveBefore,CityLifeCodec.encode(f.city));
+        assertEquals(savedBefore,CityLifeCodec.encode(savedCity));
+    }
+
+    @Test void unsavedRetailerFundingCannotReserveAnyOriginalCargo(){
+        var f=fixture(BREAD,8);var savedFood=copy(f.food);var savedCity=copy(f.city);
+        assertTrue(savedCity.spendBusiness(CityLifeState.businessAccount(STORE),savedCity.business(STORE).cash()));
+        var foodBefore=f.food.toJson();var liveBefore=CityLifeCodec.encode(f.city);
+        var savedBefore=CityLifeCodec.encode(savedCity);
+        assertNull(reserve(f,savedFood,savedCity));
+        assertEquals(foodBefore,f.food.toJson());
+        assertEquals(liveBefore,CityLifeCodec.encode(f.city));
+        assertEquals(savedBefore,CityLifeCodec.encode(savedCity));
+        assertNull(f.food.pendingCitySupply(STORE));
+        assertNotNull(reserve(f,savedFood,copy(f.city)),"The exact funded primary permits a later ordinary reservation");
+    }
+
     @ParameterizedTest
     @EnumSource(value=CityLifeState.Good.class,names={"BREAD","APPLE","BAKED_POTATO","COOKED_BEEF"})
     void everyCityFoodUsesFiniteStockAndOrderedSavedReceipts(CityLifeState.Good good){

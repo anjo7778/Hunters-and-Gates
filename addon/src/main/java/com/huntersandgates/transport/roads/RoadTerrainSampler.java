@@ -12,6 +12,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 
 /** Thread-confined raw terrain samples; never asks for, creates, or retains a chunk. */
 public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
+    private com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource nativeSource;
     private final NoiseBasedChunkGenerator generator;
     private final RandomState random;
     private final LevelHeightAccessor heights;
@@ -22,10 +23,15 @@ public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
     public RoadTerrainSampler(ServerLevel level) {
         if (!level.getServer().isSameThread()) throw new IllegalStateException("Road survey belongs to the server thread");
         var source = level.getChunkSource();
-        if (source.getGenerator().getClass() != NoiseBasedChunkGenerator.class)
-            throw new IllegalArgumentException("Road construction requires the reviewed vanilla noise generator");
-        generator = (NoiseBasedChunkGenerator) source.getGenerator(); random = source.randomState();
-        heights = LevelHeightAccessor.create(level.getMinBuildHeight(), level.getHeight());
+        if(source.getGenerator().getClass()==NoiseBasedChunkGenerator.class){
+            generator=(NoiseBasedChunkGenerator)source.getGenerator();random=source.randomState();
+            heights=LevelHeightAccessor.create(level.getMinBuildHeight(),level.getHeight());
+        }else{
+            var adapter=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level))
+                    .filter(p->p.fullInfrastructure(level)).orElseThrow(()->new IllegalArgumentException("Road construction requires reviewed explicit native generation inputs"));
+            if(level.getMinBuildHeight()!=-64||level.getHeight()!=384)throw new IllegalArgumentException("Native road survey requires standard Overworld height");
+            generator=null;random=null;heights=null;nativeSource=adapter.captureRawTerrain(level);
+        }
     }
     private RoadTerrainSampler(ChunkGenerator generator, RandomState random, int minY, int height) {
         if (generator.getClass() != NoiseBasedChunkGenerator.class || random == null || minY != -64 || height != 384)
@@ -43,11 +49,12 @@ public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
         if (samples.size() >= RoadConstructionPlan.MAX_TERRAIN_SAMPLES) throw new IllegalStateException("Road terrain budget exceeded");
         long started = System.nanoTime();
         try {
-            calls++; int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random);
-            calls++; int surface = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, heights, random);
+            calls++; int floor = firstFree(x,z,Heightmap.Types.OCEAN_FLOOR_WG);
+            calls++; int surface = firstFree(x,z,Heightmap.Types.WORLD_SURFACE_WG);
             var sample = new CityTerrainSurvey.Heights(floor, surface); samples.put(key, sample); return sample;
         } finally { elapsedNanos += System.nanoTime() - started; }
     }
+    private int firstFree(int x,int z,Heightmap.Types type){return nativeSource==null?generator.getBaseHeight(x,z,type,heights,random):nativeSource.firstFreeY(x,z,type);}
     public int sampledCoordinates() { return samples.size(); }
     public long baseHeightCalls() { return calls; }
     public long elapsedNanos() { return elapsedNanos; }

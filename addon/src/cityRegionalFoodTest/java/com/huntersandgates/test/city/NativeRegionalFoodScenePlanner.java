@@ -36,13 +36,21 @@ final class NativeRegionalFoodScenePlanner {
     private static final Set<String> MALL_CONTEXTS=Set.of("NeighborhoodContext","FarmContext","OutlandContext");
     private static final long DISCOVERY_MILLIS=120_000L;
     private static final int[][] DIRECTIONS={{-1,0},{1,0},{0,-1},{0,1}};
-    private static final BlockPos DISCOVERY_ANCHOR=new BlockPos(4096,0,0);
+    private static final BlockPos DISCOVERY_ANCHOR=discoveryAnchor();
+    private static BlockPos discoveryAnchor(){
+        var value=System.getProperty("huntersgates.regionalFoodAnchor","4096,0");
+        if(!value.matches("-?[0-9]{1,7},-?[0-9]{1,7}"))throw new IllegalArgumentException("Invalid declared regional anchor");
+        var parts=value.split(",");int x=Integer.parseInt(parts[0]),z=Integer.parseInt(parts[1]);
+        if(Math.abs((long)x)>1_000_000L||Math.abs((long)z)>1_000_000L)throw new IllegalArgumentException("Declared regional anchor exceeds world bounds");
+        return new BlockPos(x,0,z);
+    }
     record Selection(List<ChunkPos> chunks,ChunkPos source,ChunkPos destination,
                      ChunkPos storefront,Map<String,Object> observations) {}
     record GuardCoverage(boolean covered,Set<ChunkPos> required,Map<String,Object> receipt) {}
     private record Candidate(ChunkPos source,ChunkPos destination,ChunkPos storefront,
                              BlockPos district,List<ChunkPos> chunks,int occupiedColumns,
                              int unknownColumns,Map<String,Integer> nativeTypes) {}
+    private record SourceSide(LotInfo source,int dx,int dz,Map<String,Object> receipt){}
     private record SurveyMap(int rank,ChunkPos origin) {}
     private record SurveyChoice(int rank,Candidate candidate,long walkLowerBound) {}
     private record SceneAllocation(List<ChunkPos> chunks,List<Integer> requiredBounds) {
@@ -120,8 +128,8 @@ final class NativeRegionalFoodScenePlanner {
         }
         var candidates=new ArrayList<Candidate>();
         var sourceSides=new ArrayList<Map<String,Object>>();
-        // A different source lot gets a candidate before another road-side
-        // variant of an earlier lot. Exact physical variants are observed later.
+        var sourceGroups=new ArrayList<SourceSide>();
+        // Retain the original at-most64 returned cardinal source sides.
         for(int[] direction:DIRECTIONS)for(var source:parking){
             if(sourceSides.size()>=MAX_CASES)break;
             var cp=source.chunk();var road=new ChunkPos(cp.x+direction[0],cp.z+direction[1]);
@@ -129,13 +137,24 @@ final class NativeRegionalFoodScenePlanner {
             side.put("source_parking_chunk",coordinates(cp));side.put("adjacent_chunk",coordinates(road));
             side.put("adjacent_native_type",originalRoad.map(LotInfo::lotClass).orElse("unknown"));
             side.put("adjacent_native_road",originalRoad.map(LotInfo::isRoad).orElse(false));sourceSides.add(side);
-            if(!originalRoad.map(LotInfo::isRoad).orElse(false))continue;
-            int x=direction[0]<0?cp.getMinBlockX()+1:direction[0]>0?cp.getMaxBlockX()-1:cp.getMinBlockX()+7;
-            int z=direction[1]<0?cp.getMinBlockZ()+1:direction[1]>0?cp.getMaxBlockZ()-1:cp.getMinBlockZ()+7;
-            var district=new BlockPos(x+22,source.streetLevel()+2,z-21);
+            if(originalRoad.map(LotInfo::isRoad).orElse(false))
+                sourceGroups.add(new SourceSide(source,direction[0],direction[1],side));
+        }
+        var originRows=new ArrayList<Map<String,Object>>();
+        // A different original source side precedes another layout of that
+        // side. All three layouts share64 cases and the original1024 queries.
+        origins:for(int layout=0;layout<3;layout++)for(var group:sourceGroups){
+            if(originRows.size()>=MAX_CASES)break origins;
+            requireDiscoveryTime();
+            var source=group.source();var cp=source.chunk();
+            int x=group.dx()<0?cp.getMinBlockX()+1:group.dx()>0?cp.getMaxBlockX()-1:cp.getMinBlockX()+7;
+            int z=group.dz()<0?cp.getMinBlockZ()+1:group.dz()>0?cp.getMaxBlockZ()-1:cp.getMinBlockZ()+7;
+            var district=NativeRegionalFoodDistrictOrigins.horizontal(new BlockPos(x,source.streetLevel()+1,z)).get(layout);
+            var side=new LinkedHashMap<String,Object>(group.receipt());originRows.add(side);
+            side.put("translation",List.of("east_legacy","west","south").get(layout));
             var footprint=columns(district);var types=new TreeMap<String,Integer>();int occupied=0,unknown=0;
             for(var entry:footprint.entrySet()){
-                var original=lot(entry.getKey()).orElse(null);
+                var original=footprintLot(entry.getKey()).orElse(null);
                 if(original==null){unknown+=entry.getValue();continue;}
                 types.merge(original.lotClass(),entry.getValue(),Integer::sum);
                 if(!Set.of("NatureLot","VanillaNatureLot").contains(original.lotClass()))occupied+=entry.getValue();
@@ -194,6 +213,11 @@ final class NativeRegionalFoodScenePlanner {
         observations.put("last_mile_metadata_gate",Map.of("maximum_walk",24,"parking_box_expansion",0,"storefront_box_expansion",1,
                 "scope","horizontal lower bound from the original parking box to the exterior doorway box; finite actual-door hypotheses and all native service/connector/walk approvals remain mandatory"));
         observations.put("source_side_observations",sourceSides);
+        observations.put("district_origin_metadata",originRows);
+        observations.put("district_origin_metadata_policy",Map.of("policy","shared_original_translations_v1",
+                "translations",List.of("east_legacy","west","south"),"horizontal_layouts",3,
+                "physical_height_raises",List.of(1,2),"maximum_origin_cases",MAX_CASES,
+                "scope","original horizontal metadata only; unknown remains unknown; actual six-height/layout choices and full physical preflight are unchanged"));
         observations.put("maximum_candidate_cases",MAX_CASES);observations.put("candidates",rows);
         if(candidates.isEmpty())return new Selection(List.of(),null,null,null,observations);
         var chosen=candidates.getFirst();
@@ -314,16 +338,17 @@ final class NativeRegionalFoodScenePlanner {
         }
         observations.put("cached_city_survey_inventory",inventories);
         var choices=new ArrayList<SurveyChoice>();int sourceCases=0,protectedRejected=0,walkRejected=0,probeRejected=0;
+        var surveyedSourceSides=new HashSet<List<Integer>>();
         // All these are hypotheses over returned metadata. A missing neighbor
         // is never promoted to road; an unread district cell is never called
         // clear. The original physical observer and full preflight decide.
-        cases:for(int index=0;index<MAX_LOTS;index++)for(var d:DIRECTIONS)for(int rank=0;rank<sites.size();rank++){
+        cases:for(int layout=0;layout<3;layout++)for(int index=0;index<MAX_LOTS;index++)for(var d:DIRECTIONS)for(int rank=0;rank<sites.size();rank++){
             var parking=parkings.get(rank);if(index>=parking.size())continue;var source=parking.get(index);var cp=source.chunk();
             var road=new ChunkPos(cp.x+d[0],cp.z+d[1]);if(!metadata.getOrDefault(road,Optional.empty()).map(LotInfo::isRoad).orElse(false))continue;
-            if(sourceCases>=MAX_CASES)break cases;sourceCases++;
+            if(sourceCases>=MAX_CASES)break cases;sourceCases++;requireDiscoveryTime();surveyedSourceSides.add(List.of(rank,cp.x,cp.z,road.x,road.z));
             int x=d[0]<0?cp.getMinBlockX()+1:d[0]>0?cp.getMaxBlockX()-1:cp.getMinBlockX()+7;
             int z=d[1]<0?cp.getMinBlockZ()+1:d[1]>0?cp.getMaxBlockZ()-1:cp.getMinBlockZ()+7;
-            var district=new BlockPos(x+22,source.streetLevel()+2,z-21);var footprint=columns(district);int occupied=0,unknown=0;
+            var district=NativeRegionalFoodDistrictOrigins.horizontal(new BlockPos(x,source.streetLevel()+1,z)).get(layout);var footprint=columns(district);int occupied=0,unknown=0;
             var types=new TreeMap<String,Integer>();
             for(var entry:footprint.entrySet()){
                 var info=metadata.getOrDefault(entry.getKey(),Optional.empty()).orElse(null);
@@ -349,13 +374,20 @@ final class NativeRegionalFoodScenePlanner {
         choices.sort(Comparator.comparingInt((SurveyChoice c)->c.candidate.occupiedColumns).thenComparingInt(c->c.candidate.unknownColumns)
                 .thenComparingLong(SurveyChoice::walkLowerBound).thenComparingInt(SurveyChoice::rank)
                 .thenComparingInt(c->c.candidate.source.x).thenComparingInt(c->c.candidate.source.z));
-        observations.put("cached_city_survey_rejections",Map.of("source_sides",sourceCases,"protected_footprint",protectedRejected,
+        observations.put("cached_city_survey_rejections",Map.of("source_sides",surveyedSourceSides.size(),"origin_cases",sourceCases,"protected_footprint",protectedRejected,
                 "walk_lower_bound",walkRejected,"initial_probe_budget",probeRejected));
         observations.put("cached_city_survey_hypotheses",choices.stream().map(c->Map.of("site_rank",c.rank,"source",coordinates(c.candidate.source),
-                "destination",coordinates(c.candidate.destination),"store",coordinates(c.candidate.storefront),"known_occupied_columns",c.candidate.occupiedColumns,
+                "destination",coordinates(c.candidate.destination),"store",coordinates(c.candidate.storefront),"district_origin",List.of(c.candidate.district.getX(),c.candidate.district.getY(),c.candidate.district.getZ()),"known_occupied_columns",c.candidate.occupiedColumns,
                 "unknown_columns",c.candidate.unknownColumns,"walk_lower_bound_squared",c.walkLowerBound)).toList());
         if(choices.isEmpty())throw new IllegalStateException("Bounded cached-city survey found no distinct road-fronting parking pair and original SHOP hypothesis; unread cells remain unknown");
         return sites.get(choices.getFirst().rank);
+    }
+    /** Optional footprint observations share the original query ledger. A cut
+     * leaves cells unknown and retains already observed candidates. */
+    private Optional<LotInfo> footprintLot(ChunkPos cp){
+        requireDiscoveryTime();
+        if(!metadata.containsKey(cp)&&additionalQueries>=MAX_QUERIES)return Optional.empty();
+        return lot(cp);
     }
     private Optional<LotInfo> surveyLot(ChunkPos cp){
         if(!metadata.containsKey(cp)&&additionalQueries>=SURVEY_QUERY_LIMIT)return Optional.empty();

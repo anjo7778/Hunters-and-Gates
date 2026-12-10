@@ -13,6 +13,7 @@ import com.huntersandgates.transport.roads.RoadAccessPlanner;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.roads.RoadConstructionSavedData;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
+import com.huntersandgates.transport.roads.RoadSurfacePalette;
 import com.huntersandgates.transport.roads.RoadTerrainSampler;
 import com.huntersandgates.transport.roads.RoadFurniturePlan;
 import com.huntersandgates.transport.roads.HarborAccessAdmission;
@@ -326,10 +327,10 @@ public final class LostCitiesRoadConstructionGameTests {
             this.level = level; modern = map(ModernWorldServer.class, "ACTIVE"); city = map(WorldCityServer.class, "PLANS"); roads = map(RoadConstructionServer.class, "ACTIVE");
             Constructor<?> cityConstructor = Class.forName(WorldCityServer.class.getName() + "$ActivePlan").getDeclaredConstructor(CitySitePlan.class, CityTerrainSurvey.Result.class, CityTerrainSampler.Diagnostics.class, List.class);
             cityConstructor.setAccessible(true);
-            Constructor<?> roadConstructor = Class.forName(RoadConstructionServer.class.getName() + "$Active").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class);
+            Constructor<?> roadConstructor = Class.forName(RoadConstructionServer.class.getName() + "$Active").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class, RoadSurfacePalette.class);
             roadConstructor.setAccessible(true);
             previousCity = city.put(level, cityConstructor.newInstance(f.cities(), f.terrain(), null, null));
-            previousRoads = roads.put(level, roadConstructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(true, 0, 0)));
+            previousRoads = roads.put(level, roadConstructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(true, 0, 0), RoadSurfacePalette.legacy()));
             previousModern = modern.put(level, true);
         }
         void disable() { modern.remove(level); }

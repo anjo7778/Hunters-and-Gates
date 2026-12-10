@@ -7,6 +7,35 @@ records remain historical evidence; a domain pass is not a native gameplay pass.
 
 ## Current qualification — 9 December 2026
 
+**The full regional economy remains incomplete.** The accessible source now has
+qualified generated workforce and original construction-owner components. Exact
+execution sources and retained originals remain separate from later documentation
+and development commits.
+
+- [Generated workforce at `1de5f4d`](verification/regional-integrated-1de5f4d/README.md):
+  fresh and separate-process reopen passed the complete original-file checker.
+  The same two autonomously hired people walked to ready workplaces and received
+  conserved wages after attendance. Full daily return-home/next-workday schedules
+  remain required.
+- [Original construction owners at `78e620a`](verification/regional-construction-78e620a/README.md):
+  six fresh and seven separate-process reopen checks passed both independent
+  readers. This proves the original hospital/road sample and coherent saved
+  owners; the deferred shop remains unfinished.
+- [Food scene diagnostics at `4cf0bdd` and `b0db41d`](verification/regional-food-scenes-b0db41d/README.md):
+  the default city's three layouts still intersect occupied native lots. The
+  `(8192, 0)` diagnostic found no distinct parking pair after a normal stop.
+  The preceding startup-deadline failure is retained separately. No Food
+  commissioning, enrollment or freight acceptance follows from these diagnostics.
+
+The working integration now includes the user-selected bounded natural deposit extension and its original ownership/recipe/freight contracts. [Exact35afe17 native provenance](verification/regional-natural-provenance-35afe17/README.md) and [exact4abe410 authored stance control](verification/regional-natural-stance-4abe410/README.md) passed their separate components. They do not qualify actual worker mining, sufficient natural iron or repeated production after founding exhaustion. [Daily scheduling attempts and strict reader failures](REGIONAL_POPULATION_DAILY.md) remain unqualified; the independent reader is unchanged. [Current hosted regression findings](REGIONAL_CI_REGRESSIONS.md) retain exact successful and failed sources.
+
+Recurring materials beyond founding inputs, complete physical freight and funded
+recovery, optional profiles, rendering/performance and final combined acceptance
+remain required. Both PRs stay draft. Most new builds and tests run on CI; local
+execution is reserved for focused debugging or demonstrated runner limitations.
+
+## Earlier qualification records
+
 This workstream remains **incomplete**. The new
 [livestock process-cut run at `005fb13`](verification/livestock-restart-005fb13/README.md)
 passed both stages in separate normal dedicated JVMs. The first process saved
@@ -412,6 +441,9 @@ The retained source-scoped results are:
 
 | Verification | Observed result | Scope |
 | --- | --- | --- |
+| [Food scene diagnostics at `b0db41d`](verification/regional-food-scenes-b0db41d/README.md) | Two normally stopped metadata diagnostics, one rejected startup-deadline failure, 25 reader controls; original reports and exact source bundle retained | Existing layouts remain occupied; new anchor has no qualified distinct parking pair. No commissioning, enrollment, delivery or gameplay acceptance |
+| [Original construction owners at `78e620a`](verification/regional-construction-78e620a/README.md) | 1,859 ordinary tests; actual six-check fresh and seven-check distinct-reopen native component passed both independent readers | Original six-chunk hospital, real asphalt sample, coherent owner restore and deferred shop reservation; full construction production, freight, recovery and whole-economy acceptance remain separate |
+| [Integrated Windows source `1de5f4d`](verification/regional-integrated-1de5f4d/README.md) | 1,859 ordinary tests and four native components passed; actual generated population fresh/reopen and independent original-file checker passed; separate 55-case Food native suite passed at `6dfbf7e` | One original two-worker household, physical home-to-work walks and conserved wages after restart; full schedules, generated freight, recurring materials, recovery, rendering/performance and combined acceptance remain required |
 | [Livestock process cut at `005fb13`](verification/livestock-restart-005fb13/README.md) | Original first JVM halted at the declared cut; distinct second JVM rejected the retired disk cow, loaded 23 originals, denied one repeat harvest and stopped normally; independent original-file checker passed | One completed-primary custody cut, original nineteen-site plan and 56 explicit chunks; optional Food absent; not power loss, animal attendance, birth recovery or regional freight |
 | [Ordinary build at `e0b17f3`](verification/regional-build-e0b17f3/README.md) | 1,712 tests in 341 classes passed; strict original archive inspection passed | Production Java and ordinary JUnit sources unchanged at `005fb13`; revised native fixture separately compiled/prepared and 30 Python checker controls passed there |
 | [First livestock process attempt at `e0b17f3`](verification/livestock-restart-e0b17f3-failed/README.md) | Actual halt73 in 42.060 seconds; host rejected a valid partial final region sector; no second process ran | Failed attempt retained unchanged; later read-only diagnosis does not grant recovery acceptance |

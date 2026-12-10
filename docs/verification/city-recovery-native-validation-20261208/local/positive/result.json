@@ -1,0 +1,13 @@
+{
+  "source": "6de314d04d3943ce4fc6ea19895cdae5f323b1a4",
+  "tree": "9ac848da83a227bbaca11607917be745c4f853fa",
+  "case": "combinedtimbershortagerequirescompleterealseedandironsupply",
+  "exit_code": 0,
+  "native_case_count": 1,
+  "passed": true,
+  "fresh_world": true,
+  "normal_save_and_shutdown": true,
+  "native_timeout_ticks": 240,
+  "log_sha256": "b1ed6e584e1c30bb37c2684076f9e4f75ed9caa1d517d4a5c2a890df020d470d",
+  "xml_sha256": "b000253088ecd69f64480e62163df2662e185e81907e8b63b9545206f3a7acc7"
+}

@@ -272,6 +272,44 @@ class FoodEconomyTest {
         assertEquals(money,e.totalMoney());
         e.validate();
     }
+    private static WorkGate localDispatchWindow(RegionalDispatchWindow window,FoodEconomy economy){
+        return new WorkGate(){
+            public boolean workAllowed(BusinessView b){return true;}
+            public boolean requiresPhysicalDelivery(ShipmentView s){return false;}
+            public boolean deliveryArrived(ShipmentView s){return true;}
+            public boolean customerPresent(UUID id,String b){return false;}
+            public boolean canDispatchLocal(WorkerView w){
+                return !window.holdsLocal(economy.now(),w.businessId(),w.id());
+            }
+        };
+    }
+    @Test void regionalDispatchOpportunityDefersNewLocalCargoWithoutFreezingPaidWork(){
+        var e=shipping();var window=new RegionalDispatchWindow();
+        assertTrue(window.begin(0,"regional","source",id(1)));
+        long total=e.totalMoney();
+        e.tick(0,128,localDispatchWindow(window,e));
+        assertTrue(e.shipments().isEmpty());
+        assertEquals(10,e.business("source").stock().get(mc("bread")));
+        assertTrue(e.business("source").workers().getFirst().onDuty());
+        assertTrue(e.hasCitySupplyStock("source",mc("bread"),4));
+        assertFalse(e.hasCitySupplyStock("source",mc("bread"),0));
+        assertNotNull(e.quoteCitySupply("source","f/0/0/shop/0",POS,mc("bread"),1,4,id(1)::equals));
+        assertEquals(total,e.totalMoney());
+        e.tick(RegionalDispatchWindow.MAX_HOLD_TICKS,128,localDispatchWindow(window,e));
+        assertEquals(1,e.shipments().size());
+        assertEquals(id(1),e.shipments().getFirst().courier());
+        assertEquals(total,e.totalMoney());
+    }
+    @Test void regionalOpportunityNeverInterruptsAnExistingOrdinaryShipment(){
+        var e=shipping();e.tick(0,128,UNLOADED);e.tick(0,128,UNLOADED);
+        var original=e.shipments().getFirst();long total=e.totalMoney();
+        var window=new RegionalDispatchWindow();
+        assertTrue(window.begin(e.now(),"regional","source",id(1)));
+        e.tick(original.dueAt(),128,localDispatchWindow(window,e));
+        assertEquals(1,e.completedDeliveries());assertTrue(e.shipments().isEmpty());
+        assertEquals(original.quantity(),e.business("target").stock().get(mc("bread")));
+        assertEquals(total,e.totalMoney());
+    }
     @Test void unloadedDeliveryStillTakesTravelTime(){
         FoodEconomy e=shipping();e.tick(0,128,UNLOADED);e.tick(0,128,UNLOADED);long due=e.shipments().getFirst().dueAt();
         e.tick(due-1,128,UNLOADED);assertEquals(0,e.completedDeliveries());e.tick(due,128,UNLOADED);assertEquals(1,e.completedDeliveries());

@@ -82,9 +82,17 @@ def launch_control(directory):
             "heap_mib": 2048, "timeout_seconds": 600, "started": datetime.now(timezone.utc).isoformat(), "case": row,
             "launch_files_sha256": {name: gate.digest(root / name) for name in
                                     ("launch-vm-args.txt", "launch-program-args.txt", "launch-classpath-args.txt")}}
+    # This is a mocked launch, so use deterministic non-overlapping clock
+    # intervals. Windows wall-clock granularity can give both immediate mocked
+    # processes the same timestamp, making the overlap rejection a no-op.
+    host["started"] = "2026-12-09T11:59:59+00:00"
     for stage, native, code in (("fault", fault, 73), ("resume", resume, 0)):
         process = Mock(pid=native["pid"]); process.wait.return_value = code
-        with patch.object(host_tool.subprocess, "Popen", return_value=process) as popen:
+        instants = [datetime.fromisoformat("2026-12-09T12:00:" + second + "+00:00")
+                    for second in (("00", "01") if stage == "fault" else ("02", "03"))]
+        with patch.object(host_tool, "datetime") as clock, \
+                patch.object(host_tool.subprocess, "Popen", return_value=process) as popen:
+            clock.now.side_effect = instants
             row.update(host_tool.launch(Path(host["java"]), vm, program, config, classpath, case, RUN, stage,
                                         SOURCE, host["timeout_seconds"], host["heap_mib"]))
             actual_environment = popen.call_args.kwargs["env"]
@@ -94,7 +102,7 @@ def launch_control(directory):
                 raise AssertionError("The host changed the prepared native mod roots")
         native["world"] = str(case / "native-world")
         native["process_started"] = row[stage + "_host_started"]
-    host["finished"] = datetime.now(timezone.utc).isoformat()
+    host["finished"] = "2026-12-09T12:00:04+00:00"
     return root, host, fault, resume
 
 

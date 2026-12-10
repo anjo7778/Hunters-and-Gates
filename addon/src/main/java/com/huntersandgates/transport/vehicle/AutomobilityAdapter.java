@@ -68,6 +68,11 @@ public final class AutomobilityAdapter {
         automobile.markDirty();
     }
 
+    static void approachTerminal(AutomobileEntity automobile, Vec3 destination) {
+        if (automobile.getFrontAttachment() instanceof CityAutopilotAttachment driver) driver.approachTerminal(destination);
+        automobile.markDirty();
+    }
+
     public static void halt(AutomobileEntity automobile) {
         if (automobile.getFrontAttachment() instanceof CityAutopilotAttachment driver) driver.command(automobile.position(), true);
         automobile.input.clearInputs(); automobile.input.braking = automobile.getHSpeed() > .02;
@@ -151,6 +156,39 @@ public final class AutomobilityAdapter {
         var envelope=new AABB(point.x-half,low+.1,point.z-half,
                 point.x+half,high+height,point.z+half);
         return level.getEntityCollisions(null,envelope).isEmpty();
+    }
+    /** A closer terminal command must fit the actual native bodies on the
+     * original loaded pavement. This bounded, conservative sweep observes
+     * completed columns and native headroom; it never extends the road. */
+    static boolean clearTerminalApproach(ServerLevel level, com.huntersandgates.transport.roads.RoadConstructionPlan plan,
+                                         AutomobileEntity auto, Vec3 target) {
+        Vec3 movement = target.subtract(auto.position());
+        if (plan == null || !Double.isFinite(movement.x + movement.y + movement.z)
+                || movement.horizontalDistanceSqr() > 12 * 12 || Math.abs(movement.y) > 1) return false;
+        var bodies = auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList();
+        if (bodies.isEmpty() || bodies.size() > 16) return false;
+        for (AABB body : bodies) {
+            if (!Double.isFinite(body.minX + body.minY + body.minZ + body.maxX + body.maxY + body.maxZ)
+                    || body.getXsize() <= 0 || body.getXsize() > 12 || body.getZsize() <= 0 || body.getZsize() > 12
+                    || body.getYsize() <= 0 || body.getYsize() > 7) return false;
+            var swept = body.expandTowards(movement);
+            int minX = (int)Math.floor(swept.minX), maxX = (int)Math.floor(swept.maxX - 1e-7);
+            int minZ = (int)Math.floor(swept.minZ), maxZ = (int)Math.floor(swept.maxZ - 1e-7);
+            double low = Double.POSITIVE_INFINITY, high = Double.NEGATIVE_INFINITY;
+            for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) {
+                var column = plan.surface(x, z).orElse(null);
+                var chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+                if (column == null || column.shoulder() || chunk == null
+                        || !chunk.hasData(com.huntersandgates.transport.roads.RoadConstructionServer.CHUNK_PROOF)
+                        || !plan.fingerprint().equals(chunk.getData(com.huntersandgates.transport.roads.RoadConstructionServer.CHUNK_PROOF))
+                        || !com.huntersandgates.transport.roads.RoadConstruction.traversableColumn(chunk, x, z, column)) return false;
+                low = Math.min(low, column.surfaceY()); high = Math.max(high, column.surfaceY());
+            }
+            if (high - low > 1 || Math.abs(auto.getY() - low) > 1 || Math.abs(auto.getY() - high) > 1
+                    || Math.abs(target.y - low) > 1 || Math.abs(target.y - high) > 1
+                    || !level.getEntityCollisions(auto, swept).isEmpty()) return false;
+        }
+        return true;
     }
 
     /** Capture complete native components, upgrades and inventory before unloading a managed vehicle. */

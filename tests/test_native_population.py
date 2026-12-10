@@ -439,6 +439,60 @@ class PopulationEvidenceControls(unittest.TestCase):
                 proof.reports(path, SOURCE)
 
 
+class WorkshopSelectionControls(unittest.TestCase):
+    """Synthetic bounded-selector rejection controls, never gameplay evidence."""
+    def fixture(self):
+        chunks = [[x, z] for z in range(-3, 5) for x in range(-3, 5)]
+        bounds = {"workshop_chunk": [1, 0], "declared_rectangle": [-3, -3, 4, 4]}
+        metadata = {p: {"type": "StoreBuildingLot", "interior": "Hardware", "schematic": "",
+                        "road": False, "street_level": 69} for p in ((1, 0), (2, 0))}
+        endpoints = {"HOUSE": {"chunk": (0, 0), "door": (2, 70, 8)},
+                     "WORKSHOP": {"chunk": (2, 0), "door": (34, 70, 8)}}
+        selection = {"initial_workshop_chunk": [1, 0], "selected_workshop_chunk": [2, 0],
+                     "declared_rectangle": [-3, -3, 4, 4], "candidate_limit": 16,
+                     "loaded_chunks_before": 2000, "loaded_chunks_after": 2000, "forced_chunks_unchanged": True,
+                     "candidates": [{"chunk": [1, 0], "type": "StoreBuildingLot", "interior": "Hardware",
+                                     "outcome": "physical_admission_failed"},
+                                    {"chunk": [2, 0], "type": "StoreBuildingLot", "interior": "Hardware",
+                                     "outcome": "selected", "door": [34, 70, 8], "home_door": [2, 70, 8],
+                                     "same_city": True, "actual_home_distance_squared": 1024}]}
+        return selection, bounds, metadata, endpoints, chunks
+
+    def test_original_ordered_prefix_can_select_an_equipped_alternative_inside_the_same_scene(self):
+        proof.workshop_selection(*self.fixture())
+        args = self.fixture()
+        args[0]["candidates"][0].update(outcome="bounded_home_admission_failed", door=[18, 70, 8])
+        proof.workshop_selection(*args)
+
+    def test_skipped_duplicate_rebound_or_expanded_workshop_search_is_rejected(self):
+        for change in ("skip", "duplicate", "initial", "selected", "rectangle", "limit", "loaded", "forced", "type", "interior", "unknown"):
+            args = self.fixture(); row = args[0]
+            if change == "skip": row["candidates"].pop(0)
+            elif change == "duplicate": row["candidates"].insert(0, deepcopy(row["candidates"][0]))
+            elif change == "initial": row["initial_workshop_chunk"] = [2, 0]
+            elif change == "selected": row["selected_workshop_chunk"] = [1, 0]
+            elif change == "rectangle": row["declared_rectangle"][2] += 1
+            elif change == "limit": row["candidate_limit"] = 32
+            elif change == "loaded": row["loaded_chunks_after"] += 1
+            elif change == "forced": row["forced_chunks_unchanged"] = False
+            elif change == "type": row["candidates"][-1]["type"] = "OfficeBuildingLot"
+            elif change == "interior": row["candidates"][-1]["interior"] = "invented"
+            else: row["extra"] = True
+            with self.subTest(change=change), self.assertRaises(ValueError): proof.workshop_selection(*args)
+
+    def test_selected_or_rejected_doorways_cannot_invent_home_geography(self):
+        for change in ("door", "home", "distance", "city", "floor", "early", "rejected_door"):
+            args = self.fixture(); row = args[0]["candidates"][-1]
+            if change == "door": row["door"][0] += 1
+            elif change == "home": row["home_door"][0] += 1
+            elif change == "distance": row["actual_home_distance_squared"] += 1
+            elif change == "city": row["same_city"] = False
+            elif change == "floor": row["door"][1] = 80
+            elif change == "early": args[0]["candidates"].insert(0, deepcopy(row))
+            else: args[0]["candidates"][0].update(outcome="bounded_home_admission_failed", door=[999, 70, 8])
+            with self.subTest(change=change), self.assertRaises(ValueError): proof.workshop_selection(*args)
+
+
 class FrozenInputControls(unittest.TestCase):
     def input_fixture(self, repo):
         command = lambda *args: subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
@@ -478,6 +532,21 @@ class FrozenInputControls(unittest.TestCase):
             self.assertEqual(len(proof.REQUIRED_COMPILED), result["compiled"])
             self.assertEqual(2, result["runtime"])
 
+    def test_isolated_metadata_output_roots_bind_the_complete_frozen_native_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp); directory, build, built, source, runtime = self.input_fixture(repo)
+            for base in ("classes/java", "resources"):
+                old = build / base / "cityProvider"
+                if old.exists(): old.rename(old.with_name("cityProvider-metadata"))
+            path = directory / "population-source.json"
+            manifest = json.loads(path.read_text())
+            manifest["schema"] = 2
+            manifest["output_directories"] = {name: ["classes/java/" + ("cityProvider-metadata" if name == "cityProvider" else name),
+                                                    "resources/" + ("cityProvider-metadata" if name == "cityProvider" else name)]
+                                              for name in proof.SETS}
+            path.write_text(json.dumps(manifest))
+            self.assertEqual(len(proof.REQUIRED_COMPILED), proof.verify_inputs(directory, repo, build, built, source, runtime)["compiled"])
+
     def test_changed_omitted_or_added_source_compiled_runtime_and_config_fail(self):
         for change in ("source", "extra_source", "source_hash", "omitted_class", "class_bytes", "extra_class", "runtime", "config", "profile"):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as temp:
@@ -516,6 +585,104 @@ class FrozenInputControls(unittest.TestCase):
             self.assertNotIn("checker.txt", second)
             (repo / "addon/src/main/java/Original.java").write_text("different\n")
             self.assertNotEqual(first["addon/src/main/java/Original.java"], proof.digest(repo / "addon/src/main/java/Original.java"))
+
+
+class PlazaAccessControls(unittest.TestCase):
+    """Synthetic receipt controls only; no block, navigation or wage evidence."""
+    def fixture(self):
+        provider = "b" * 64
+        row = endpoint("WORKSHOP", (3, 0), provider)
+        row["connector"] = tag([{"x": x, "z": 8, "surface16": 1120, "physical": "e" * 64} for x in range(49, 30, -1)])
+        prefix = "huntersgates:cityworld/minecraft:overworld/9/lot/"
+        row["plaza"] = tag({"version": 1, "lots": [{"x": 2, "z": 0, "id": prefix + "2/0"}],
+                            "road": {"x": 1, "z": 0, "id": prefix + "1/0"}})
+        return row, provider
+
+    def test_exact_plaza_receipt_keeps_business_identity_and_requires_its_explicit_policy(self):
+        row, provider = self.fixture()
+        current = proof.endpoint(row, provider)
+        original = proof.endpoint(endpoint("WORKSHOP", (3, 0), provider), provider)
+        self.assertEqual(current["id"], original["id"])
+        self.assertNotEqual(current["canonical"], original["canonical"])
+        self.assertTrue(current["canonical"].startswith("native_storefront_workshop_plaza_v1\n"))
+        self.assertIn("native_plaza_access_v1\n", current["canonical"])
+        row.pop("plaza")
+        with self.assertRaises(ValueError): proof.endpoint(row, provider)
+
+    def test_ground_stability_version_is_explicit_and_keeps_original_business_identity(self):
+        row, provider = self.fixture()
+        old = proof.endpoint(row, provider)
+        row["plaza"].value["version"] = tag(2)
+        current = proof.endpoint(row, provider)
+        self.assertEqual(old["id"], current["id"])
+        self.assertNotEqual(old["canonical"], current["canonical"])
+        self.assertTrue(current["canonical"].startswith("native_storefront_workshop_plaza_v2\n"))
+        self.assertIn("native_plaza_access_v2\n", current["canonical"])
+        self.assertEqual(2, current["plaza"]["version"])
+
+    def test_unknown_untraversed_duplicate_foreign_and_overlong_access_is_rejected(self):
+        for defect in ("unknown", "version", "duplicate", "foreign", "road_is_plaza", "unused", "wrong_road", "gap", "overlong", "home"):
+            row, provider = self.fixture(); access = row["plaza"].value
+            if defect == "unknown": access["approved"] = NbtTag(1, 1)
+            elif defect == "version": access["version"] = tag(3)
+            elif defect == "duplicate": access["lots"].value.append(deepcopy(access["lots"].value[0]))
+            elif defect == "foreign": access["lots"].value[0].value["id"] = tag("foreign/lot/2/0")
+            elif defect == "road_is_plaza": access["road"] = deepcopy(access["lots"].value[0])
+            elif defect == "unused": access["lots"].value.append(tag({"x": 4, "z": 0, "id": "huntersgates:cityworld/minecraft:overworld/9/lot/4/0"}))
+            elif defect == "wrong_road": access["road"].value["x"] = tag(0)
+            elif defect == "gap": row["connector"].value.pop(4)
+            elif defect == "overlong": row["connector"] = tag([{"x": x, "z": 8, "surface16": 1120, "physical": "e" * 64} for x in range(49, 14, -1)])
+            elif defect == "home":
+                home = endpoint("HOUSE", (3, 0), provider); home["plaza"] = row["plaza"]; row = home
+            with self.subTest(defect=defect), self.assertRaises(ValueError): proof.endpoint(row, provider)
+
+    def test_obstruction_control_requires_the_original_head_cell_and_exact_restore(self):
+        raw, provider = self.fixture(); value = proof.endpoint(raw, provider)
+        row = {"position": [47, 71, 8], "before_block": "minecraft:air", "test_block": "minecraft:stone",
+               "loaded_chunks_before": 2000, "loaded_chunks_after": 2000, "matches_before": True,
+               "matches_blocked": False, "matches_restored": True, "block_restored_exactly": True,
+               "forced_chunks_unchanged": True, "economic_owners_empty_before_and_after": True}
+        report = {"plaza_obstruction_control": row, "checks": ["original_plaza_obstruction_rejected_and_exactly_restored_before_registration"]}
+        proof.plaza_obstruction_control(report, value, True)
+        for defect in ("position", "before_block", "test_block", "matches_before", "matches_blocked", "matches_restored",
+                       "block_restored_exactly", "forced_chunks_unchanged", "economic_owners_empty_before_and_after", "loaded_chunks_after", "checks"):
+            changed = deepcopy(report)
+            if defect == "position": changed["plaza_obstruction_control"][defect] = [31, 71, 8]
+            elif defect in {"before_block", "test_block"}: changed["plaza_obstruction_control"][defect] = "minecraft:stone" if defect == "before_block" else "minecraft:air"
+            elif defect == "loaded_chunks_after": changed["plaza_obstruction_control"][defect] = 2001
+            elif defect == "checks": changed["checks"] = []
+            else: changed["plaza_obstruction_control"][defect] = not row[defect]
+            with self.subTest(defect=defect), self.assertRaises(ValueError): proof.plaza_obstruction_control(changed, value, True)
+        with self.assertRaises(ValueError): proof.plaza_obstruction_control(report, value, False)
+        direct = proof.endpoint(endpoint("WORKSHOP", (3, 0), provider), provider)
+        with self.assertRaises(ValueError): proof.plaza_obstruction_control(report, direct, True)
+
+    def test_native_type_scene_and_property_boundaries_are_required_in_both_processes(self):
+        raw, provider = self.fixture()
+        endpoints = {"WORKSHOP": proof.endpoint(raw, provider),
+                     "HOUSE": proof.endpoint(endpoint("HOUSE", (0, 0), provider), provider),
+                     "POLICE": proof.endpoint(endpoint("POLICE", (1, 1), provider), provider)}
+        report = {"declared_furniture": [], "chunks": [[0, 0], [1, 1], [3, 0], [2, 0], [1, 0]],
+                  "observed_native_doors": [{"kind": kind, "position": list(e["door"]), "site": "SiteKey[countryId=0, cityId=0]",
+                       "actual_home_distance_squared": sum((a-b)**2 for a, b in zip(e["door"], endpoints["HOUSE"]["door"]))} for kind, e in endpoints.items()],
+                  "observed_plaza_access": [{"chunk": list(cell), "id": identity, "type": "RoadLot" if index else "ConcreteLot",
+                       "road": bool(index), "schematic": "", "interior": "High Street" if index else "", "retail": ""}
+                       for index, (cell, identity) in enumerate(endpoints["WORKSHOP"]["plaza"]["lots"] + [endpoints["WORKSHOP"]["plaza"]["road"]])]}
+        proof.geometry(report, endpoints, False)
+        for defect in ("type", "road", "schematic", "retail", "interior", "identity", "missing", "duplicate", "unknown", "scene", "property"):
+            changed = deepcopy(report); owners = deepcopy(endpoints); row = changed["observed_plaza_access"][0]
+            if defect == "type": row["type"] = "HouseLot"
+            elif defect == "road": row["road"] = True
+            elif defect == "schematic": row["schematic"] = "private_building"
+            elif defect == "retail": row["retail"] = "CORNER_SHOP:HARDWARE"
+            elif defect == "interior": row["interior"] = "School"
+            elif defect == "identity": row["id"] = "foreign"
+            elif defect == "missing": changed.pop("observed_plaza_access")
+            elif defect == "duplicate": changed["observed_plaza_access"][1] = deepcopy(row)
+            elif defect == "unknown": row["approved"] = True
+            elif defect == "scene": changed["chunks"].remove([2, 0])
+            elif defect == "property": owners["HOUSE"]["chunk"] = (2, 0)
+            with self.subTest(defect=defect), self.assertRaises(ValueError): proof.geometry(changed, owners, False)
 
 
 if __name__ == "__main__":

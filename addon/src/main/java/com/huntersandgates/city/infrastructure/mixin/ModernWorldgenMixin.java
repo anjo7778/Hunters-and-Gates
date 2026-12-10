@@ -28,24 +28,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ModernWorldgenMixin {
     @WrapMethod(method="applyBiomeDecoration")
     private void huntersgates$completeModernChunk(WorldGenLevel level,ChunkAccess chunk,StructureManager manager,Operation<Void> original){
-        if(!(level instanceof WorldGenRegion region)||!ModernWorldServer.enabled(region.getLevel())){original.call(level,chunk,manager);return;}
-        ModernGenerationQuarantine.requireUsable(region.getLevel());
-        if(chunk.hasData(InfrastructureServer.GENERATION_PROOF))throw new IllegalStateException("A previously started modern FEATURES chunk cannot be regenerated");
-        chunk.setData(InfrastructureServer.GENERATION_PROOF,"started");chunk.setUnsaved(true);
-        ModernFeatureCoordinator.ReadScope scope=null;ModernFeatureLighting.Scope lightScope=null;
-        try{
-            scope=ModernFeatureCoordinator.beginNativeFeature(region.getLevel(),chunk.getPos());
-            lightScope=ModernFeatureLighting.begin(region.getLevel(),chunk.getPos());
-            original.call(level,chunk,manager);
-            RoadConstructionServer.generate(region,chunk);
-            InfrastructureGeneration.generate(region,chunk);
-            com.huntersandgates.transport.service.RailInfrastructureGeneration.generate(region,chunk);
-            chunk.setData(InfrastructureServer.GENERATION_PROOF,"committed");chunk.setUnsaved(true);
-        }catch(RuntimeException|Error failure){
-            chunk.setData(InfrastructureServer.GENERATION_PROOF,"failed");chunk.setUnsaved(true);
-            ModernGenerationQuarantine.failed(region.getLevel(),chunk.getPos(),failure);throw failure;
-        }finally{try{ModernFeatureLighting.end(lightScope);}finally{ModernFeatureCoordinator.endNativeFeature(scope);}}
+        if(level instanceof WorldGenRegion region && com.huntersandgates.worldgen.WorldCityServer.usesNativeProvider(region.getLevel())){
+            original.call(level,chunk,manager);return;
+        }
+        com.huntersandgates.city.infrastructure.ModernChunkGeneration.complete(level,chunk,manager,()->original.call(level,chunk,manager));
     }
+
     @WrapOperation(method="tryGenerateStructure",at=@At(value="INVOKE",target="Lnet/minecraft/world/level/levelgen/structure/StructureStart;isValid()Z"),require=1,allow=1)
     private boolean huntersgates$reserveModernSites(StructureStart start,Operation<Boolean> original,@Local(argsOnly=true) StructureManager manager){
         if(!original.call(start))return false;

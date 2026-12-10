@@ -16,6 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 final class NativePedestrianColumnTestAccess {
     private static final Method COLUMN=method("com.huntersandgates.city.infrastructure.NativeStorefrontObservation",
             "pedestrianColumn",BlockGetter.class,int.class,int.class,int.class,String.class,Predicate.class);
+    private static final Method COVERED_COLUMN=method("com.huntersandgates.city.infrastructure.NativeStorefrontObservation",
+            "pedestrianColumn",BlockGetter.class,int.class,int.class,int.class,String.class,Predicate.class,boolean.class);
     private static final Method STAIR=method("com.huntersandgates.city.infrastructure.NativePedestrianSupport",
             "straightStairSurface16",BlockGetter.class,BlockPos.class);
     private static final Method ORIGINAL_CELL=method("com.huntersandgates.citylife.CityLifeService",
@@ -27,6 +29,9 @@ final class NativePedestrianColumnTestAccess {
     static NativeParkingEndpoint.Column column(BlockGetter blocks,BlockPos feet,String lot,
             Predicate<BlockState> material) {
         return (NativeParkingEndpoint.Column)invoke(COLUMN,blocks,feet.getX(),feet.getZ(),feet.getY(),lot,material);
+    }
+    static NativeParkingEndpoint.Column coveredColumn(BlockGetter blocks,BlockPos feet,String lot,Predicate<BlockState> material){
+        return (NativeParkingEndpoint.Column)invoke(COVERED_COLUMN,blocks,feet.getX(),feet.getZ(),feet.getY(),lot,material,true);
     }
     static OptionalInt stair(BlockGetter blocks,BlockPos support) {
         return (OptionalInt)invoke(STAIR,blocks,support);

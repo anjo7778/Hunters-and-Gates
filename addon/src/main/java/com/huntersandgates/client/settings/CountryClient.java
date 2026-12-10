@@ -42,6 +42,13 @@ public final class CountryClient {
 
     public static void openCreation(Screen parent, CreateWorldScreen world) {
         var config = CREATION.computeIfAbsent(world, ignored -> CountryConfig.defaults());
+        var nativeSelection=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(world.getUiState().getSettings().selectedDimensions().overworld());
+        config=config.forNativeConstruction(nativeSelection.map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false));
+        CREATION.put(world,config);
+        if(nativeSelection.isPresent()){
+            Minecraft.getInstance().setScreen(CountryScreen.forSelectedGenerator(parent,config,value->CREATION.put(world,value),nativeSelection.orElseThrow().description()));
+            return;
+        }
         boolean cities = CREATION_CITIES.computeIfAbsent(world, ignored -> false);
         boolean available = LostCitiesIntegration.available();
         Minecraft.getInstance().setScreen(CountryScreen.forCreation(parent, config, value -> CREATION.put(world, value),
@@ -51,7 +58,10 @@ public final class CountryClient {
     public static void stageCreation(CreateWorldScreen world, LevelStorageSource.LevelStorageAccess access) {
         CountryConfig config = CREATION.remove(world);
         boolean requestedCities = Boolean.TRUE.equals(CREATION_CITIES.remove(world));
-        boolean cities = requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();
+        var nativeSelection=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(world.getUiState().getSettings().selectedDimensions().overworld());
+        boolean fullNative=nativeSelection.map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false);
+        if(config!=null||fullNative)config=(config==null?CountryConfig.defaults():config).forNativeConstruction(fullNative);
+        boolean cities = nativeSelection.isPresent()||requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();
         if (!cities) {
             LostCitiesIntegration.clearNewWorldSelection();
             if (requestedCities) LOG.warn("Physical cities were requested, but the city generator could not be selected. "
@@ -62,7 +72,8 @@ public final class CountryClient {
         if (config != null) NewWorldCountryHandoff.stage(path, owner, config);
         NewWorldCityHandoff.stage(path, owner, cities);
         com.huntersandgates.city.infrastructure.NewWorldInfrastructureHandoff.stage(path, owner,
-                cities && com.huntersandgates.city.infrastructure.ModernWorldServer.available());
+                nativeSelection.map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure)
+                        .orElse(cities && com.huntersandgates.city.infrastructure.ModernWorldServer.available()));
     }
 
     public static void cancelCreation(CreateWorldScreen world) {

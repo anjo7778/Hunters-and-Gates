@@ -36,6 +36,8 @@ def export(game, output, source, seed):
     evidence = game / 'provider-evidence'
     result = verify(evidence, source, seed)
     for frame in result.get('frames', []):
+        if result.get('civilization_mode') == 'native_construction_2' and frame.get('name') == 'creation-settings':
+            continue  # Verified creation GUI is photographed before a world/player exists.
         for key in ('player_position', 'camera_position'):
             value = frame.get(key)
             if not isinstance(value, list) or len(value) != 3 or not all(type(n) in (int, float) and math.isfinite(n) for n in value):
@@ -107,6 +109,7 @@ def export(game, output, source, seed):
                         original_world=folder, archive=archive.name, archive_sha256=digest(archive),
                         uncompressed_bytes=total, file_count=len(records),
                         preview_result_sha256=digest(evidence / 'result.json'), terrain_mode=result.get('terrain_mode', 'vanilla'),
+                        architecture_mode=result.get('architecture_mode', 'legacy'),
                         scope='Development free roam from native generation/furniture/save-rejoin/frame checks; full civilization and transport acceptance remains separate',
                         files=[{key: record[key] for key in ('path', 'size', 'sha256')} for record in records])
         (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

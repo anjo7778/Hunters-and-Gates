@@ -552,18 +552,9 @@ public final class NativeRegionalFoodProof {
         return new BlockPos(endpoint.service().x(),(int)Math.ceil(endpoint.service().y()),endpoint.service().z());
     }
     private static List<BlockPos> districtOrigins(NativeParkingEndpoint endpoint){
-        var template=FoodSavedData.createPlan(DISTRICT,BlockPos.ZERO);
-        var source=template.sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
-        int maxX=template.placements().stream().mapToInt(p->p.position().getX()).max().orElseThrow();
-        int x=endpoint.service().x(),z=endpoint.service().z(),y=(int)Math.ceil(endpoint.service().y());
-        var result=new ArrayList<BlockPos>();
-        for(int raise:new int[]{1,2}){
-            result.add(new BlockPos(x+22,y+raise,z-source.loadingDock().getZ()));
-            result.add(new BlockPos(x-maxX-20,y+raise,z-source.loadingDock().getZ()));
-            result.add(new BlockPos(x-source.loadingDock().getX(),y+raise,z+22));
-        }
-        return List.copyOf(result);
+        return NativeRegionalFoodDistrictOrigins.all(serviceCell(endpoint));
     }
+
     private boolean selectScene(){
         for(var measured:List.of(activeScene)){
             var receipt=sceneAdmissions.getLast();receipt.put("status","original_physical_admission_rejected");

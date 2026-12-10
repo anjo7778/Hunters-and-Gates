@@ -140,6 +140,22 @@ def original_owner_shapes(report):
 
 
 class RegionalFoodVerifierTest(unittest.TestCase):
+    def test_declared_scene_keeps_legacy_anchor_and_rejects_malformed_coordinates(self):
+        self.assertEqual([4096, 0, 0], proof.prepared_discovery_anchor({}))
+        self.assertEqual([8192, 0, -4096], proof.prepared_discovery_anchor({"discovery_anchor": [8192, 0, -4096]}))
+        for anchor in (None, [8192, 1, 0], [True, 0, 0], [8192.0, 0, 0], [1_000_001, 0, 0], [0, 0], [0, 0, 0, 0]):
+            with self.subTest(anchor=anchor), self.assertRaises(ValueError):
+                proof.prepared_discovery_anchor({"discovery_anchor": anchor})
+
+    def test_prepared_anchor_cannot_be_relabelled_as_another_observed_scene(self):
+        manifest = {"discovery_anchor": [8192, 0, 0]}
+        report = {"observations": {"metadata_scene_selection": {"discovery_anchor": [8192, 0, 0]}}}
+        proof.verify_scene_anchor(manifest, report)
+        for changed in ({}, {"observations": {}}, {"observations": {"metadata_scene_selection": {"discovery_anchor": [4096, 0, 0]}}}):
+            with self.subTest(report=changed), self.assertRaises(ValueError):
+                proof.verify_scene_anchor(manifest, changed)
+
+
     def test_checker_shape_can_be_consistent_without_claiming_native_execution(self):
         proof.verify_reports(*reports())
 

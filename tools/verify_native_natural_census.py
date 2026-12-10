@@ -1,0 +1,187 @@
+"""Independent original FEATURES/chunk/depletion component reader.
+
+No synthetic reader control qualifies material production or worker attendance.
+"""
+from pathlib import Path
+import argparse, hashlib, json, re, subprocess, tarfile
+from verify_confirmed_cargo_restart import nbt, region_chunk
+
+ROOT=Path(__file__).resolve().parents[1]
+SETS=('main','gameTest','cityProvider')
+PROFILE='pack-cities-transport-society-city-provider-preview-tellus-terrain-native-civilization-native-construction-no-food-mods-no-currency-mod-builtin-baseline-no-tacz'
+EXPECTED_OUTPUTS={'main':['classes/java/main','resources/main'],
+    'cityProvider':['classes/java/cityProvider-construction','resources/cityProvider-construction'],
+    'gameTest':['classes/java/gameTest-'+PROFILE,'resources/gameTest-'+PROFILE]}
+POLICY='municipal_natural_features_v1'
+SCOPE='original_features_chunk_and_society_depletion_component'
+BLOCKS={'minecraft:stone','minecraft:deepslate','minecraft:iron_ore','minecraft:deepslate_iron_ore',
+        'minecraft:coal_ore','minecraft:deepslate_coal_ore','minecraft:copper_ore','minecraft:deepslate_copper_ore'}
+def require(value,message):
+    if not value:raise ValueError(message)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def read(path):
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size<=32*1024*1024,'Missing or oversized original evidence')
+    return json.loads(path.read_bytes())
+def integer(value,lo,hi):return type(value) is int and lo<=value<=hi
+def census(raw):
+    require(type(raw) is str and 0<len(raw.encode())<=16384,'Invalid original census bytes')
+    value=json.loads(raw)
+    require(type(value) is dict and set(value)=={'schema','policy','seed','geometry','chunkX','chunkZ','cells','live'},'Changed original census fields')
+    require(type(value['schema']) is int and value['schema']==1 and value['policy']==POLICY,'Unknown original census policy')
+    require(integer(value['seed'],-2**63,2**63-1) and re.fullmatch('[0-9a-f]{64}',value['geometry']) is not None,'Invalid original world binding')
+    require(all(integer(value[k],-125000,125000) for k in ('chunkX','chunkZ')),'Invalid original chunk')
+    cells=value['cells'];require(type(cells) is list and len(cells)<=32,'Expanded original cell budget')
+    prior=-1
+    for cell in cells:
+        require(type(cell) is dict and set(cell)=={'x','y','z','block'} and integer(cell['x'],1,14)
+                and integer(cell['z'],1,14) and integer(cell['y'],-64,319) and cell['block'] in BLOCKS,'Invalid original cell')
+        key=((cell['y']+64)<<8)|(cell['z']<<4)|cell['x'];require(key>prior,'Repeated or reordered original cells');prior=key
+    require(integer(value['live'],0,(1<<len(cells))-1),'Expanded live mask')
+    immutable={k:v for k,v in value.items() if k!='live'}
+    return value,sha(json.dumps(immutable,separators=(',',':'),ensure_ascii=False).encode())
+def source_inventory(source):
+    paths=['addon/src','addon/build.gradle','addon/gradle.properties','addon/dependencies.lock.json',
+           'addon/modern-city-dependencies.lock.json','pack.lock.json','tools/verify_native_natural_census.py']
+    inventory={}
+    with subprocess.Popen(['git','-C',str(ROOT),'archive','--format=tar',source,*paths],stdout=subprocess.PIPE,stderr=subprocess.PIPE) as process:
+        try:
+            with tarfile.open(fileobj=process.stdout,mode='r|') as archive:
+                for member in archive:
+                    if member.isdir():continue
+                    require(member.isfile() and member.size<=64*1024*1024,'Linked or oversized original source')
+                    inventory[member.name]=sha(archive.extractfile(member).read())
+            require(process.wait()==0,'Original source commit unavailable')
+        except BaseException:
+            process.kill();process.wait();raise
+    require(any('NativeNaturalCensusProbe.java' in name for name in inventory),'Original observer source missing')
+    return inventory
+def validate_profile_descriptor(descriptor):
+    require(type(descriptor) is dict and set(descriptor)=={'schema','runtime_profile','output_directories','runtime_paths'}
+            and type(descriptor['schema']) is int and descriptor['schema']==1,'Unknown original native profile descriptor')
+    require(descriptor['runtime_profile']==PROFILE and descriptor['output_directories']==EXPECTED_OUTPUTS,
+            'Original natural component requires its exact isolated full-construction outputs; stale stock aliases are forbidden')
+    require(type(descriptor['runtime_paths']) is list and all(type(p) is str for p in descriptor['runtime_paths']),
+            'Invalid actual runtime path list')
+def compiled_outputs(build,descriptor):
+    validate_profile_descriptor(descriptor);result={};build=build.resolve()
+    for name,folders in descriptor['output_directories'].items():
+        for relative in folders:
+            folder=build/relative;require(folder.is_dir() and folder.resolve().is_relative_to(build),'Missing original compiled output directory')
+            for node in (folder,*folder.parents):
+                require(not node.is_symlink() and not (hasattr(node,'is_junction') and node.is_junction()),'Linked compiled output cannot substitute original bytes')
+                if node==build:break
+            for path in folder.rglob('*'):
+                require(not path.is_symlink() and not (hasattr(path,'is_junction') and path.is_junction()),'Linked compiled output cannot substitute original bytes')
+                if path.is_file():
+                    key=name+'/'+path.relative_to(folder).as_posix();require(key not in result,'Duplicate original compiled/resource identity')
+                    result[key]=sha(path.read_bytes())
+    return result
+def current_inputs(directory,build,source):
+    descriptor=read(directory/'natural-census-runtime-paths.json');validate_profile_descriptor(descriptor)
+    runtime=[]
+    for name in descriptor['runtime_paths']:
+        path=Path(name)
+        require(path.is_absolute() and path.is_file() and path.stat().st_size<=512*1024*1024,'Invalid actual runtime classpath entry')
+        runtime.append(dict(path=str(path),bytes=path.stat().st_size,sha256=sha(path.read_bytes())))
+    require(len(runtime)>10 and len({r['path'] for r in runtime})==len(runtime),'Incomplete actual runtime path list')
+    compiled=compiled_outputs(build,descriptor)
+    require('main/com/huntersandgates/citylife/MunicipalNaturalDepositProvenance.class' in compiled
+            and 'gameTest/com/huntersandgates/test/NativeNaturalCensusProbe.class' in compiled,'Original compiled census/profile missing')
+    return dict(schema=1,source=source,source_files=source_inventory(source),compiled=compiled,runtime=runtime,
+                scope=SCOPE,maximum_requested_chunks=6,profile_descriptor=descriptor)
+def prepare(directory,build,source):
+    require(subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()==source,'Native preparation needs the exact source HEAD')
+    require(not subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain'],text=True).strip(),'Native source must be committed and clean')
+    manifest=current_inputs(directory,build,source);path=directory/'natural-census-inputs.json'
+    if path.exists():
+        require(read(path)==manifest,'Original source, compiled outputs or runtime changed before reopen')
+        fresh=read(directory/'natural-census-fresh.json');validate_report(fresh,source,sha(path.read_bytes()),'fresh')
+        require(not (directory/'natural-census-reopen.json').exists(),'Preserve original reopened evidence')
+    else:
+        require(not (directory/'world').exists(),'Fresh original input binding must precede any native world')
+        with path.open('x',encoding='utf-8') as stream:json.dump(manifest,stream,indent=2);stream.write('\n')
+    return dict(status='prepared',source=source,compiled=len(manifest['compiled']),runtime=len(manifest['runtime']),scope=SCOPE)
+def validate_report(report,source,inputs_hash,phase):
+    require(type(report.get('schema')) is int and report['schema']==1 and report.get('status')=='passed'
+            and report.get('source')==source and report.get('phase')==phase,'Failed or stale native component report')
+    require(report.get('scope')==SCOPE and report.get('production_acceptance') is False,'Component cannot impersonate production acceptance')
+    require(report.get('normal_stop_completed') is True and integer(report.get('elapsed_ms'),1,1200000),'Missing bounded successful original native stop')
+    require(integer(report.get('process_id'),1,2**63-1) and type(report.get('session')) is str and len(report['session'])==36,'Missing original process identity')
+    require(report.get('inputs_sha256')==inputs_hash,'Original source/class/runtime binding changed')
+    chunks=report.get('chunks');require(type(chunks) is list and len(chunks)==6,'Original six-chunk cap changed')
+    require(all(type(cp) is list and len(cp)==2 and all(integer(n,-125000,125000) for n in cp) for cp in chunks),'Invalid native chunk coordinates')
+    require(len({tuple(cp) for cp in chunks})==6,'Duplicate original requested chunk')
+    require(type(report.get('ticket_limit')) is int and report['ticket_limit']==6
+            and type(report.get('remaining_owned_ticket_count')) is int and report['remaining_owned_ticket_count']==0,
+            'Original fixture ticket limit or cleanup changed')
+    tickets=report.get('owned_ticket_chunks');require(type(tickets) is list and len(tickets)<=6
+            and all(type(cp) is list and cp in chunks for cp in tickets)
+            and len({tuple(cp) for cp in tickets})==len(tickets),'Fixture acquired an undeclared or duplicate chunk ticket')
+    observations=report.get('observations');require(type(observations) is list and len(observations)==6,'Missing actual original generated observations')
+    for cp,row in zip(chunks,observations):
+        require(row.get('chunk')==cp,'Original observation changed chunk order')
+        first,_=census(row['initial_census']);final,_=census(row['final_census'])
+        require([first['chunkX'],first['chunkZ']]==cp and [final['chunkX'],final['chunkZ']]==cp,'Original census belongs to another chunk')
+        require({k:v for k,v in first.items() if k!='live'}=={k:v for k,v in final.items() if k!='live'},'Original immutable census changed')
+        require(integer(row.get('matching_live_cells'),0,32) and row['matching_live_cells']==first['live'].bit_count(),'Actual live-cell observation missing')
+        require(final['live']&~first['live']==0,'A retired original cell revived')
+    mutation=report.get('mutation');require(type(mutation) is dict and mutation.get('source')=='fixture_external_native_mutation_no_material_credit'
+            and mutation.get('economic_state_unchanged') is True,'Missing actual native retirement without economic credit')
+    original,fingerprint=census(mutation['original_census']);index=mutation['index']
+    require(integer(index,0,len(original['cells'])-1) and original['live']&(1<<index)!=0,'Mutation lacks an original live cell')
+    require((mutation['x'],mutation['z'])==(original['chunkX'],original['chunkZ']) and [mutation['x'],mutation['z']] in chunks
+            and fingerprint==mutation['immutable_sha256'],'Changed original mutation provenance')
+    cell=original['cells'][index]
+    require(mutation['block']==cell['block'] and mutation['position']==[(mutation['x']<<4)+cell['x'],cell['y'],(mutation['z']<<4)+cell['z']],'Actual mutation cell differs from its original witness')
+    row=observations[chunks.index([mutation['x'],mutation['z']])];final,final_hash=census(row['final_census'])
+    require(final_hash==fingerprint and final['live']&(1<<index)==0,'Original mutation was not durably retired')
+def attachment(value):
+    found=[]
+    def visit(node):
+        if type(node) is dict:
+            for key,child in node.items():
+                if key=='huntersgates:municipal_natural_deposit_census':found.append(child)
+                else:visit(child)
+        elif type(node) is list:
+            for child in node:visit(child)
+    visit(value);require(len(found)==1 and type(found[0]) is str,'Actual native chunk lacks one original census attachment');return found[0]
+def verify(directory,build,source,phase):
+    path=directory/'natural-census-inputs.json';manifest=read(path)
+    require(manifest==current_inputs(directory,build,source),'Original frozen source, compiled classes or runtime differs')
+    report=read(directory/f'natural-census-{phase}.json');validate_report(report,source,sha(path.read_bytes()),phase)
+    world=directory/'world';require((world/'level.dat').is_file(),'Original native world missing')
+    saved=report.get('saved_owner_sha256',{})
+    require({'hunter_society.dat','huntersgates_infrastructure.dat','huntersgates_city_provider.dat','huntersgates_physical_cities.dat'}<=saved.keys(),'Missing original saved owners')
+    for name,checksum in saved.items():
+        require(re.fullmatch(r'(hunter_society|huntersgates_[a-z_]+)\.dat',name) and sha((world/'data'/name).read_bytes())==checksum,'Actual saved owner bytes changed')
+    level=nbt(world/'level.dat')['Data'];require(level['WorldGenSettings']['seed']==9,'Original native world seed changed')
+    for cp,row in zip(report['chunks'],report['observations']):
+        x,z=cp;stored=region_chunk(world/'region'/f'r.{x//32}.{z//32}.mca',x,z)
+        require(stored is not None and stored.get('xPos')==x and stored.get('zPos')==z and stored.get('Status')=='minecraft:full','Missing actual original FULL chunk')
+        require(attachment(stored)==row['final_census'],'Actual saved chunk witness differs from native observation')
+    primary=nbt(world/'data/hunter_society.dat')['data']['huntersgates_society_services']
+    require(primary['schema']>=2,'Original Society city owner absent')
+    city=json.loads(primary['citylife'].decode('utf-8'));mutation=report['mutation']
+    rows=[r for r in city['naturalDeposits']['chunks'] if r['x']==mutation['x'] and r['z']==mutation['z']]
+    original,fingerprint=census(mutation['original_census'])
+    require(len(rows)==1 and rows[0]['census']==fingerprint and rows[0]['cells']==len(original['cells'])
+            and rows[0]['retired']&(1<<mutation['index'])!=0,'Actual original Society primary lacks the retired witness')
+    if phase=='reopen':
+        old_path=directory/'natural-census-fresh.json';old=read(old_path);validate_report(old,source,sha(path.read_bytes()),'fresh')
+        require(report['previous_sha256']==sha(old_path.read_bytes()) and report['process_id']!=old['process_id'] and report['session']!=old['session'],'Reopen is not the distinct original process')
+        require(report['chunks']==old['chunks'] and report['donor']==old['donor'] and report['mutation']==old['mutation'],'Reopen replaced original generated ownership')
+        require([r['final_census'] for r in old['observations']]==[r['final_census'] for r in report['observations']],'Original native witnesses changed across reopen')
+        require(report['total_gold']==old['total_gold'],'Original city money changed across this read-only component')
+    return dict(status='passed',source=source,phase=phase,process_id=report['process_id'],requested_chunks=6,
+                scope='Original FEATURES/chunk/depletion component only; worker mining, material production and freight remain unqualified.')
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--directory',type=Path,required=True)
+    parser.add_argument('--build',type=Path,required=True);parser.add_argument('--source',required=True)
+    parser.add_argument('--prepare',action='store_true');parser.add_argument('--phase',choices=('fresh','reopen'),default='fresh');args=parser.parse_args()
+    try:
+        require(re.fullmatch('[0-9a-f]{40}',args.source) is not None,'Exact source commit required')
+        result=prepare(args.directory,args.build,args.source) if args.prepare else verify(args.directory,args.build,args.source,args.phase)
+        print(json.dumps(result,sort_keys=True));return 0
+    except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as error:
+        print(json.dumps(dict(status='rejected',reason=str(error)),sort_keys=True));return 1
+if __name__=='__main__':raise SystemExit(main())

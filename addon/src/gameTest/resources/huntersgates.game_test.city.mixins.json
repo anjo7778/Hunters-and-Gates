@@ -3,6 +3,12 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.test.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["CityGenerationStepTestMixin"],
-  "injectors": {"defaultRequire": 1}
+  "mixins": [
+    "CityGenerationStepTestMixin",
+    "NativeTellusRefinementStateAccess",
+    "NativeTellusDeferredTickProbeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

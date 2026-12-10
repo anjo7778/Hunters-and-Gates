@@ -15,6 +15,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -48,7 +49,7 @@ public final class CityLifeEvents {
     public static void damage(LivingDamageEvent.Post event){
         if(!available()||!(event.getEntity().level() instanceof ServerLevel level))return;
         TrainingService.observedHit(event.getEntity(),event.getSource().getEntity(),event.getNewDamage());
-        CityLifeService.injured(level,event.getEntity());
+        if(!CityWorkCargoRecovery.deferLethalDamage(event.getEntity()))CityLifeService.injured(level,event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void died(LivingDeathEvent event){
@@ -56,7 +57,9 @@ public final class CityLifeEvents {
         if(event.getEntity().getPersistentData().getBoolean(TrainingService.SIMULATION)){
             event.setCanceled(true);TrainingService.defeated(event.getEntity());return;
         }
-        CityLifeService.injured(level,event.getEntity());
+        // Carried municipal material waits for the final cancellation state.
+        // Ordinary damage still updates health in LivingDamageEvent.Post.
+        if(!CityWorkCargoRecovery.observeDeath(event))CityLifeService.injured(level,event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void drops(LivingDropsEvent event){
@@ -87,7 +90,11 @@ public final class CityLifeEvents {
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void placeBlock(BlockEvent.EntityPlaceEvent event){
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
-        if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())||!CityLifeService.mayUse(player,event.getPos(),true))event.setCanceled(true);
+        if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())){
+            event.setCanceled(true);return;
+        }
+        if(!CityLifeService.mayUse(player,event.getPos(),true)&&!MunicipalStorageRecovery.permits(player,event))
+            event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void explosion(ExplosionEvent.Detonate event){
@@ -108,6 +115,53 @@ public final class CityLifeEvents {
     public static void interact(PlayerInteractEvent.RightClickBlock event){
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
         if(!CityLifeService.mayUse(player,event.getPos(),false)){event.setCanceled(true);player.displayClientMessage(Component.literal("This property requires its owner's keycard or permission."),true);return;}
+        var level=player.serverLevel();var pos=event.getPos();
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        var city=CityLifeService.state(level.getServer());
+        if(MunicipalSupplyIntake.managedLocker(level,city,plan,pos)){
+            event.setCanceled(true);
+            var regional=plan.at(pos.getX(),pos.getY(),pos.getZ()).filter(f->f.regionalRecoveryDonor()
+                    &&MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
+            if(regional!=null){
+                if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()){
+                    var result=MunicipalRegionalProduction.contribute(player,regional.id());
+                    player.displayClientMessage(Component.literal(result.message()),true);
+                }else player.displayClientMessage(Component.literal("Regional reserve: crouch-use with ordinary recipe inputs to contribute the exact missing material for current replacement hardware. Furnaces and lecterns require the original regional manufacturing station."),true);
+                return;
+            }
+            var source=plan.at(pos.getX(),pos.getY(),pos.getZ()).filter(f->f.municipalRepairSupplier()&&MunicipalRepairSupply.locker(f).equals(pos)).orElse(null);
+            if(source!=null&&source.municipalWorkshopAssetRepair()&&city!=null
+                    &&MunicipalWorkshopAssets.terminalRecoveryPending(level,city,source)){
+                if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&player.isShiftKeyDown()){
+                    var result=MunicipalSupplyIntake.recoverTerminalStock(player,source.id());
+                    player.displayClientMessage(Component.literal(result.message()),true);
+                }else player.displayClientMessage(Component.literal("Terminal damaged: crouch-use this stock barrel with the current needed plain hardware or the exact missing ingredient that completes its workshop recipe. Unrelated materials are refused."),true);
+            }else player.displayClientMessage(Component.literal("Municipal stock: use the public supplier terminal to sell needed materials."),true);
+            return;
+        }
+        var regionalMachine=plan==null?null:plan.at(pos.getX(),pos.getY(),pos.getZ())
+                .filter(f->com.huntersandgates.city.infrastructure.MunicipalRegionalSmelter.cell(f,pos)).orElse(null);
+        if(regionalMachine!=null&&(city==null||city.property(regionalMachine.id())==null
+                ||city.property(regionalMachine.id()).owner().equals(CityLifeState.Owner.publicOwner(regionalMachine.countryId())))){
+            event.setCanceled(true);player.displayClientMessage(Component.literal("Regional public furnace: contribute current needed raw inputs at its reserve locker."),true);return;
+        }
+        if(MunicipalPowerService.bound(city,plan)&&plan.at(pos.getX(),pos.getY(),pos.getZ()).filter(f->f.municipalOreSupplier()
+                &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))
+                &&city.property(f.id())!=null&&city.property(f.id()).owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))).isPresent()){
+            event.setCanceled(true);player.displayClientMessage(Component.literal(MunicipalSupplyIntake.enabled(plan)
+                    ?"Municipal furnace: use the public supplier terminal.":"Municipal furnace: use its public supplier barrel for material deliveries."),true);return;
+        }
+        if(level.hasChunkAt(pos)){
+            var block=level.getBlockState(pos);
+            if(block.is(net.minecraft.world.level.block.Blocks.CAULDRON)||block.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON))
+                MunicipalWaterService.invalidateThreatened(level,CityLifeService.state(level.getServer()),InfrastructureServer.planFor(level).orElse(null),java.util.List.of(pos));
+        }
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void mount(EntityMountEvent event){
+        if(available()&&event.isMounting()&&event.getLevel() instanceof ServerLevel level
+                &&!CityLifeService.mayBoardRoadVehicle(level,event.getEntityMounting(),event.getEntityBeingMounted()))
+            event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void joined(EntityJoinLevelEvent event){
@@ -121,8 +175,14 @@ public final class CityLifeEvents {
         if(available()&&event.getLevel() instanceof ServerLevel level)CityLifeService.leaving(level,event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void beforeEntityTick(EntityTickEvent.Pre event){
+        if(available())CityWorksiteSleep.beforeTick(event.getEntity());
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void entityTick(EntityTickEvent.Post event){
         if(available()&&!event.getEntity().level().isClientSide){
+            if(event.getEntity().level() instanceof ServerLevel level)
+                CityWorkCargoRecovery.flush(level,CityLifeService.state(level.getServer()));
             TrainingService.contain(event.getEntity());CityLifeService.tickPhysical(event.getEntity());
             if(event.getEntity() instanceof net.solocraft.entity.HunterEntity hunter){
                 HunterCityTravel.tickPhysical(hunter);ForgePresentation.tick(hunter);
@@ -135,5 +195,5 @@ public final class CityLifeEvents {
     @SubscribeEvent public static void playerTick(PlayerTickEvent.Post event){
         if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.enforce(player);CityMedicalResponse.tick(player);}
     }
-    @SubscribeEvent public static void stopping(ServerStoppingEvent event){if(available()){CityLifeService.stopped(event.getServer());ForgePresentation.stopped(event.getServer());}}
+    @SubscribeEvent public static void stopping(ServerStoppingEvent event){if(available()){CityWorkCargoRecovery.stopped(event.getServer());CityLifeService.stopped(event.getServer());ForgePresentation.stopped(event.getServer());}}
 }

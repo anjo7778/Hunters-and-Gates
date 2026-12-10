@@ -3,6 +3,11 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.test.city.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["NativePopulationPublicationObservationMixin"],
-  "injectors": {"defaultRequire": 1}
+  "mixins": [
+    "NativePopulationPublicationObservationMixin",
+    "NativePopulationStopObservationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

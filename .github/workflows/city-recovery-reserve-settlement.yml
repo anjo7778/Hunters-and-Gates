@@ -1,0 +1,87 @@
+name: City recovery reserve settlement diagnostics
+
+on:
+  push:
+    branches: [review/city-recovery-reserve-settlement-20261207]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: city-recovery-reserve-settlement-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  recovery-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - reserveironreceiptsurvivesunrelatednativenotification
+          - publicirontransfersunlockonefinitetimbertool
+          - supersededtimberironreturnstooriginalpublicstock
+          - unusedcivicreservereturnstooriginaldonorafterexternalrestoration
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require exact isolated source and pinned dependencies
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/city-recovery-reserve-settlement-20261207
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python tools/fetch_addon_dependencies.py --full-pack
+      - name: Execute one required case in its pinned native runtime profile
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          mkdir -p test-results/city-recovery-reserve-settlement
+          (
+            cd addon
+            if [[ "$CASE" == originalwaterdemandminesitsmissingironandwaitsfornativecooking ]]; then
+              ./gradlew --no-daemon -PfullPackRuntime=true "-PgameTestFilter=$CASE$" :runGameTestServer
+            else
+              ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=false -PcityProviderPreview=false "-PgameTestFilter=$CASE$" :verifyGameTestRuntimeIsolation :runGameTestServer
+            fi
+          ) 2>&1 | tee test-results/city-recovery-reserve-settlement/native.log
+      - name: Independently require the exact single passing native case
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          python - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          path = Path("addon/build/gametest-world/gametest-results.xml")
+          cases = list(ET.parse(path).getroot().iter("testcase"))
+          expected = os.environ["CASE"]
+          if len(cases) != 1:
+              raise SystemExit(f"Expected exactly one case, got {len(cases)}")
+          case = cases[0]
+          name = case.get("name", "").casefold()
+          if name not in (expected, "huntersgates:" + expected) or any(case.find(tag) is not None for tag in ("failure","error","skipped")):
+              raise SystemExit(f"Missing, unexpected or nonpassing native case: {name}")
+          print(f"Exact selected native case passed: {name}, source {os.environ['GITHUB_SHA']}")
+          PY
+      - name: Retain original diagnostic output even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: city-recovery-${{ matrix.case }}-${{ github.sha }}
+          path: |
+            test-results/city-recovery-reserve-settlement/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/
+          retention-days: 14

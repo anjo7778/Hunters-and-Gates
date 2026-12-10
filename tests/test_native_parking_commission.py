@@ -133,12 +133,12 @@ def fixture():
 def write_evidence(directory, records, files, source, run_id, launches):
     (directory/"city-parking-source.json").write_text(text({"source_commit":source,"source_tree":"f"*40,"run_id":run_id}))
     for phase,row in records.items():
-        (directory/gate.FILES[phase]).write_text(text(row)+"\n")
+        (directory/gate.FILES[phase]).write_bytes((text(row)+"\n").encode("utf-8"))
     for phase,owners in files.items():
         for name,data in owners.items():
             path=directory/"commission-native-owners"/phase/name; path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(data)
     for phase,row in launches.items():
-        (directory/gate.LAUNCH_FILES[phase]).write_text(text(row)+"\n")
+        (directory/gate.LAUNCH_FILES[phase]).write_bytes((text(row)+"\n").encode("utf-8"))
 
 
 class NativeCommissionVerifierTest(unittest.TestCase):
@@ -284,7 +284,7 @@ class NativeCommissionVerifierTest(unittest.TestCase):
             for phase in ("economics","economics-startup"):
                 (directory/"commission-native-owners"/phase/"level.dat").write_bytes(changed)
             altered=deepcopy(records["economics"]); altered.update(level_sha256=sha(changed),startup_level_sha256=sha(changed))
-            (directory/gate.FILES["economics"]).write_text(text(altered)+"\n")
+            (directory/gate.FILES["economics"]).write_bytes((text(altered)+"\n").encode("utf-8"))
             with self.assertRaisesRegex(ValueError,"besides Data.LastPlayed"): gate.verify_files(directory,source,through="economics")
 
     def test_gradle_preparation_rechecks_the_host_handoff_before_the_native_child(self):

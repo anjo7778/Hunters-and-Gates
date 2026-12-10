@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "id": 16190079588,
+      "name": "city-recovery-batched-2-81679334eaf1d4c98d56b022017c26df95b47470",
+      "size_in_bytes": 139883,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16190079588",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/16190079588/zip",
+      "expired": false,
+      "created_at": "2026-12-08T17:00:54Z",
+      "expires_at": "2026-12-22T17:00:54Z",
+      "updated_at": "2026-12-08T17:00:54Z",
+      "digest": "sha256:217eb9180ba5ca3e34ee87c25a95114dbd95224037559d42672a11dc7a97fa53",
+      "workflow_run": {
+        "id": 48111412719,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "review/city-recovery-regional-leather-20261207",
+        "head_sha": "81679334eaf1d4c98d56b022017c26df95b47470"
+      }
+    }
+  ]
+}

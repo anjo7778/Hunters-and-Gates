@@ -26,6 +26,7 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
     /** Timing is diagnostic only; it never determines admission or sampling limits. */
     public record Diagnostics(long sampleRequests, int sampledCoordinates, long baseHeightCalls, long elapsedNanos) {}
 
+    private com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource nativeSource;
     private final Thread owner;
     private final String generatorClassName;
     private final NoiseBasedChunkGenerator generator;
@@ -61,9 +62,12 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
             throw new IllegalStateException("City terrain sampling must start on the server thread");
         var source = level.getChunkSource();
         var generator = source.getGenerator();
-        return new CityTerrainSampler(generator,
+        var sampler = new CityTerrainSampler(generator,
                 generator.getClass() == NoiseBasedChunkGenerator.class ? source.randomState() : null,
                 level.getMinBuildHeight(), level.getHeight());
+        if(!sampler.supported())com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level)
+                .flatMap(provider->provider.planning(level)).ifPresent(adapter->sampler.nativeSource=adapter.captureRawTerrain(level));
+        return sampler;
     }
 
     /**
@@ -77,7 +81,7 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
         return new CityTerrainSampler(generator, randomState, minBuildHeight, height);
     }
 
-    public boolean supported() { return generator != null; }
+    public boolean supported() { return generator != null || nativeSource != null; }
     public String status() { return supported() ? SUPPORTED : UNSUPPORTED_GENERATOR; }
     public String generatorClassName() { return generatorClassName; }
 
@@ -95,15 +99,19 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
         long started = System.nanoTime();
         try {
             baseHeightCalls++;
-            int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heightAccessor, randomState);
+            int floor = firstFree(x,z,Heightmap.Types.OCEAN_FLOOR_WG);
             baseHeightCalls++;
-            int surface = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState);
+            int surface = firstFree(x,z,Heightmap.Types.WORLD_SURFACE_WG);
             var heights = new CityTerrainSurvey.Heights(floor, surface);
             samples.put(key, heights);
             return heights;
         } finally {
             elapsedNanos += System.nanoTime() - started;
         }
+    }
+
+    private int firstFree(int x,int z,Heightmap.Types type){
+        return nativeSource!=null?nativeSource.firstFreeY(x,z,type):generator.getBaseHeight(x,z,type,heightAccessor,randomState);
     }
 
     /** Counts actual native work; the survey separately counts distinct pairs per site. */

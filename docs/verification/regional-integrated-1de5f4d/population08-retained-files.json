@@ -1,0 +1,96 @@
+{
+  "source": "1de5f4d486c270623fdb2b2b45b9b82193d82b6f",
+  "scope": "Exact passing population08 process pair and four constructed native components; separate original execution reports.",
+  "credential_scan": "No matching credential/private-key patterns in retained original report bytes.",
+  "archive": {
+    "name": "population08-and-components-original.zip",
+    "bytes": 438579,
+    "sha256": "306674cd8ed78366abb3e9f10081c839ecba70949cbff38b27e08eff37b8db06"
+  },
+  "files": [
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\population-08-combined-verified.json",
+      "member": "population-08-combined-verified.json",
+      "bytes": 1429,
+      "sha256": "c1e40f3964514ef0c362eb5146cf074555aea3e1b00b0cab0d573c2ed37dbe2b"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\population-08-combined-fresh.log",
+      "member": "population-08-combined-fresh.log",
+      "bytes": 86784,
+      "sha256": "e9f3c4c4016b52ac4359587f9f75f1a0251a9ea03f4ee1b32a3608a3b26034ee"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\population-08-combined-reopen.log",
+      "member": "population-08-combined-reopen.log",
+      "bytes": 77247,
+      "sha256": "a56f824792358f74bdc611a2af4bfd853d66fe5d2dde636aabb77449e49b81d8"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\plaza-ground-native-01.log",
+      "member": "plaza-ground-native-01.log",
+      "bytes": 73423,
+      "sha256": "ad3b707da8becb314986971a841c9c350db769e2b689f1c77c7d276651c58a7f"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-combined-population-08\\population-fresh.json",
+      "member": "integration-build/city-population-native-windows-combined-population-08/population-fresh.json",
+      "bytes": 63798,
+      "sha256": "e167bf25ed7a2ac977cfb0f4a3c72e37cbab993022ecb64b66972bdcb59b22c5"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-combined-population-08\\population-fresh-stopped.json",
+      "member": "integration-build/city-population-native-windows-combined-population-08/population-fresh-stopped.json",
+      "bytes": 5005,
+      "sha256": "084b360aee626a40a6a49476632b4946f1f8916f6b4c7c629db91b755b6491ad"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-combined-population-08\\population-reopen.json",
+      "member": "integration-build/city-population-native-windows-combined-population-08/population-reopen.json",
+      "bytes": 187200,
+      "sha256": "7239720dbe2c8ab029ec514d50f2e1e6a8d21431474af642c83f035f1a74c970"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-combined-population-08\\population-reopen-stopped.json",
+      "member": "integration-build/city-population-native-windows-combined-population-08/population-reopen-stopped.json",
+      "bytes": 4840,
+      "sha256": "911ce018775d28dc5f7fe90712f732766fbff7c41d7b97ed5a61148c83418e8b"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-combined-population-08\\population-source.json",
+      "member": "integration-build/city-population-native-windows-combined-population-08/population-source.json",
+      "bytes": 1266378,
+      "sha256": "079553daac528e4526e2a0104878a12c7ae3c6b7e528e2f9d6d9d4df99f36b61"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\gametest-world-plaza-ground-01\\gametest-results.xml",
+      "member": "integration-build/gametest-world-plaza-ground-01/gametest-results.xml",
+      "bytes": 627,
+      "sha256": "7da5d6fe307641ab5c25110ac248975d10ee20dab41f6ffd95affcc6024d33f1"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\gametest-world-plaza-ground-01\\pedestrian-evidence\\native-stair-columns.json",
+      "member": "integration-build/gametest-world-plaza-ground-01/pedestrian-evidence/native-stair-columns.json",
+      "bytes": 649,
+      "sha256": "5bb14d58240dd5e852ee00db36641aae32338265f9075f5507e51fb6c0e75c53"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\gametest-world-plaza-ground-01\\pedestrian-evidence\\native-stair-covered-soil.json",
+      "member": "integration-build/gametest-world-plaza-ground-01/pedestrian-evidence/native-stair-covered-soil.json",
+      "bytes": 669,
+      "sha256": "9c6aaff1946da17ed74e8b33666cb77c58743b7737a6b1f93f9c819c4c47b5bd"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\gametest-world-plaza-ground-01\\pedestrian-evidence\\native-stair-managed-workforce.json",
+      "member": "integration-build/gametest-world-plaza-ground-01/pedestrian-evidence/native-stair-managed-workforce.json",
+      "bytes": 405,
+      "sha256": "72b2ed26dea22d9c47ad022a578e58f82f6d1b787819370db37be714c43069e7"
+    },
+    {
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\gametest-world-plaza-ground-01\\pedestrian-evidence\\native-stair-walk.json",
+      "member": "integration-build/gametest-world-plaza-ground-01/pedestrian-evidence/native-stair-walk.json",
+      "bytes": 2376,
+      "sha256": "42d9e54d8238e7f4371a2a118682346100a6316f3970de4af5e52acb21804825"
+    }
+  ]
+}

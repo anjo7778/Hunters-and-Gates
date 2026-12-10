@@ -1,0 +1,75 @@
+[
+  {
+    "label": "windows-food-layout-metadata-01",
+    "source": "4cf0bdd648734bd04e64d0c7edf4f5318a645cd0",
+    "status": "diagnostic_complete",
+    "process_id": 63248,
+    "discovery_result": "hypothesis",
+    "failure": null,
+    "scope": "Diagnostic only, no physical approval or gameplay acceptance.",
+    "independent_process_gate": {
+      "status": "diagnostic_verified",
+      "source": "4cf0bdd648734bd04e64d0c7edf4f5318a645cd0",
+      "kind": "regional-food",
+      "phase": "metadata",
+      "process_id": 63248,
+      "scope": "Process result and normal stop only; independent complete native evidence verification remains mandatory"
+    },
+    "discovery_failure": null,
+    "original_query_counts": {
+      "discovery_anchor": [
+        4096,
+        0,
+        0
+      ],
+      "additional_metadata_queries": 918,
+      "original_lot_metadata_queries": 883,
+      "original_mall_nomination_reads": 10,
+      "metadata_elapsed_ms": 29855
+    }
+  },
+  {
+    "label": "windows-food-anchor8192-metadata-01",
+    "source": "b0db41deef04ef745c8c2046913d3a9863ec72fe",
+    "status": "failed",
+    "process_id": 60148,
+    "discovery_result": "not_completed",
+    "failure": "java.lang.IllegalStateException: Native regional proof exceeded its20-minute bound at stage 0",
+    "scope": "Diagnostic only, no physical approval or gameplay acceptance.",
+    "independent_process_gate": {
+      "status": "rejected",
+      "reason": "Native process did not produce successful observations and a completed normal stop"
+    },
+    "discovery_failure": null,
+    "original_query_counts": {}
+  },
+  {
+    "label": "windows-food-anchor8192-metadata-02",
+    "source": "b0db41deef04ef745c8c2046913d3a9863ec72fe",
+    "status": "diagnostic_complete",
+    "process_id": 51828,
+    "discovery_result": "failed",
+    "failure": null,
+    "scope": "Diagnostic only, no physical approval or gameplay acceptance.",
+    "independent_process_gate": {
+      "status": "diagnostic_verified",
+      "source": "b0db41deef04ef745c8c2046913d3a9863ec72fe",
+      "kind": "regional-food",
+      "phase": "metadata",
+      "process_id": 51828,
+      "scope": "Process result and normal stop only; independent complete native evidence verification remains mandatory"
+    },
+    "discovery_failure": "java.lang.IllegalStateException: Bounded cached-city survey found no distinct road-fronting parking pair and original SHOP hypothesis; unread cells remain unknown",
+    "original_query_counts": {
+      "additional_metadata_queries": 768,
+      "metadata_elapsed_ms": 71669,
+      "discovery_anchor": [
+        8192,
+        0,
+        0
+      ],
+      "original_lot_metadata_queries": 734,
+      "original_mall_nomination_reads": 9
+    }
+  }
+]

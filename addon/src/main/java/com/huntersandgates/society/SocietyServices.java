@@ -80,6 +80,38 @@ public final class SocietyServices {
         }catch(RuntimeException|LinkageError unavailable){return java.util.Optional.empty();}
     }
 
+    /** Ordered save of the already published native owner, followed by exact
+     * whole native tag and healthy sibling-domain readback. The original
+     * primary must already exist. Failure never authorizes physical work. */
+    public static boolean checkpointPublishedCity(MinecraftServer server,com.huntersandgates.citylife.CityLifeState city){
+        CountryServer.requireThread(server);
+        var owner=PUBLISHED.get(server);boolean ok=false;
+        if(owner==null||publishedCityState(server).orElse(null)!=city)return false;
+        try{
+            var level=server.overworld();
+            var access=(com.huntersandgates.society.mixin.WorkshopDataStorageAccessor)(Object)level.getDataStorage();
+            var names=access.huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==owner)
+                    .map(java.util.Map.Entry::getKey).toList();
+            if(names.size()!=1)return false;
+            var path=access.huntersgates$dataFile(names.getFirst()).toPath().toAbsolutePath().normalize();
+            if(!java.nio.file.Files.isRegularFile(path,java.nio.file.LinkOption.NOFOLLOW_LINKS))return false;
+            var expected=owner.save(new net.minecraft.nbt.CompoundTag(),level.registryAccess());
+            owner.setDirty();owner.save(path.toFile(),level.registryAccess());
+            net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+            if(owner.isDirty()||!java.nio.file.Files.isRegularFile(path,java.nio.file.LinkOption.NOFOLLOW_LINKS))return false;
+            try(var channel=java.nio.channels.FileChannel.open(path,java.nio.file.StandardOpenOption.WRITE,java.nio.file.LinkOption.NOFOLLOW_LINKS)){
+                channel.force(true);
+            }
+            var stored=com.huntersandgates.integration.PrimarySavedDataCheckpoint.read(path,768L*1024*1024).orElse(null);
+            ok=stored!=null&&expected.equals(stored)&&expected.equals(owner.save(new net.minecraft.nbt.CompoundTag(),level.registryAccess()))
+                    &&SocietyServicesStorage.readPrimaryServices(path).isPresent()
+                    &&publishedCityState(server).orElse(null)==city;
+            return ok;
+        }catch(Exception|LinkageError failure){
+            if(failure instanceof InterruptedException)Thread.currentThread().interrupt();return false;
+        }finally{if(!ok)owner.setDirty();}
+    }
+
     public static void stopPublication(MinecraftServer server) { PUBLISHED.remove(server); }
 
     /** Null means preserved, unreadable data; callers must not synthesize defaults. */

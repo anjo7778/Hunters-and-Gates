@@ -65,6 +65,7 @@
     "CityGateIncidentAccessor",
     "CityHunterPresenceInvoker",
     "CityHunterPresenceMixin",
+    "CityWorksiteSleepMixin",
     "CityHunterEmergencyTravelMixin",
     "CityHunterGuildTravelMixin",
     "CityHunterIndependentTravelMixin",

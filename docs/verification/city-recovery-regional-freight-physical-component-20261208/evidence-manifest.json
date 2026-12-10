@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "scope": "One declared two-city physical public leather freight component; optional profiles are compile/link gates only",
+  "qualified_source_commit": "dd0ef164f3dae32826eb29859b789804ada9e88d",
+  "qualified_source_tree": "37ec4463085036dfd71459d953f96f9e3506a417",
+  "original_source_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+  "original_source_tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8",
+  "source_base_commit": "4cfd7cee595191d87fed57ce3135016078effa53",
+  "native_attempts": 2,
+  "qualified_native_attempts": 1,
+  "first_native_xml_testcases": 0,
+  "qualified_native_xml_testcases": 1,
+  "publication_mapping": [
+    {
+      "local_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+      "published_commit": "e8cee00dbd0ae702bf743b5cf172599a4a19334b",
+      "tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8"
+    },
+    {
+      "local_commit": "dd0ef164f3dae32826eb29859b789804ada9e88d",
+      "published_commit": "d9d1d76ba19240c6d8c95d6af6ed9fa63ded4371",
+      "tree": "37ec4463085036dfd71459d953f96f9e3506a417"
+    }
+  ],
+  "logs": {
+    "physical-without-transport-d6cdcb5": {
+      "uncompressed_bytes": 3046,
+      "uncompressed_sha256": "0e1f3b2ad0889087e512c943fb02f09e2e5cab086a861a79ffbfa5b97456d27d",
+      "gzip_file": "physical-without-transport-d6cdcb5.log.gz",
+      "source_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+      "source_tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8"
+    },
+    "physical-without-society-d6cdcb5": {
+      "uncompressed_bytes": 3046,
+      "uncompressed_sha256": "f190d82ab6abab152b9c8b51768ac45969590f869e3a0454b7731b83c6b2f7dd",
+      "gzip_file": "physical-without-society-d6cdcb5.log.gz",
+      "source_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+      "source_tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8"
+    },
+    "physical-native-d6cdcb5": {
+      "uncompressed_bytes": 73743,
+      "uncompressed_sha256": "e3048572c610a8e208befab54343b5727e6e207c953fbac97d729dd0a22b852a",
+      "gzip_file": "physical-native-d6cdcb5.log.gz",
+      "source_commit": "d6cdcb5e9f1ca02c9395f6b003c99b26d81baf85",
+      "source_tree": "ee6834f06b50f898d9b297876305f0ab0c3cace8"
+    },
+    "physical-native-dd0ef16": {
+      "uncompressed_bytes": 73379,
+      "uncompressed_sha256": "95e99f88128c4544736648c434e15059ad0251df0717b0760b2804b775d5d912",
+      "gzip_file": "physical-native-dd0ef16.log.gz",
+      "source_commit": "dd0ef164f3dae32826eb29859b789804ada9e88d",
+      "source_tree": "37ec4463085036dfd71459d953f96f9e3506a417"
+    }
+  },
+  "artifacts": {
+    "physical-without-transport-d6cdcb5.log.gz": {
+      "bytes": 1267,
+      "sha256": "4e5c541deb8ca02f70966b00c32f6f04ed873e7725ec6f33e6ba84e7189656b8"
+    },
+    "physical-without-transport-d6cdcb5-result.json": {
+      "bytes": 1501,
+      "sha256": "f4bf066d03258beea0ca23b817b18864e5e971e55cec5bf9fee89ab70d784f8e"
+    },
+    "physical-without-society-d6cdcb5.log.gz": {
+      "bytes": 1268,
+      "sha256": "7051a4cc50d53816ac72328573584e5fe936b91e9004378c64af86fa1e07438e"
+    },
+    "physical-without-society-d6cdcb5-result.json": {
+      "bytes": 1496,
+      "sha256": "eb0c802e35516c983db3a7da0bfcfde2fb3a8d53eda6c5802ecfa4b3e9b141ea"
+    },
+    "physical-native-d6cdcb5.log.gz": {
+      "bytes": 12870,
+      "sha256": "32f69773dd1ae980a4aa5bc3da55953035619824a1ad3525636a0759f3a23416"
+    },
+    "physical-native-d6cdcb5-result.json": {
+      "bytes": 1692,
+      "sha256": "c9f714275f888cba769c4a842a85b1e7269076747333bde28379dd88b210afc2"
+    },
+    "physical-native-d6cdcb5.xml": {
+      "bytes": 146,
+      "sha256": "0042b0df6d41478c18d8aca58d7bef3199d620a0044da1054c4c0e188a4c935f"
+    },
+    "physical-native-dd0ef16.log.gz": {
+      "bytes": 12695,
+      "sha256": "ce84e48f0d48b0fbb166eead15d76b26d8bafd7c07b21ee54780d9191fcdd9d7"
+    },
+    "physical-native-dd0ef16-result.json": {
+      "bytes": 1691,
+      "sha256": "3ac92c71011e5a854f2fe76379267916df3fe23fb0a65f95ad81654c9e41e54e"
+    },
+    "physical-native-dd0ef16.xml": {
+      "bytes": 279,
+      "sha256": "7518f0bc7cc78fac16c55b1163da71f8572470d1f810d56d20c90111f63b86e0"
+    },
+    "physical-world-preservation-d6cdcb5.json": {
+      "bytes": 598,
+      "sha256": "36dca16ce29411629c7a19be5e9320f4da8ef9f6bc95dd045800063b073d50fb"
+    },
+    "physical-first-world-preservation-d6cdcb5.json": {
+      "bytes": 711,
+      "sha256": "70083b1be5e6dc629caf04aa545adb233df4d63f879d73cc7dba5188929df28c"
+    },
+    "physical-root-verification-dd0ef16.json": {
+      "bytes": 3866,
+      "sha256": "1991d0eb898e80114ac5366986f4461075801efd6f81b5f37c2fa989f8717c07"
+    },
+    "run_physical_validation.py": {
+      "bytes": 3096,
+      "sha256": "6597438b49beb47cdd75d8b25e3bab4d352047b2e30f112a04e77a967b5152fd"
+    },
+    "timber-command.json": {
+      "bytes": 1095,
+      "sha256": "80335398998d83afb6fe4972bc916256ee99dd971ed36d8ea39c0410e500a1f1"
+    }
+  },
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyRegionalFreightJourneyGameTests.java": {
+      "bytes": 48147,
+      "sha256": "a049739f734dfde0e4494ab1ebb986fc90c170586c96f0d7106df577e4f54683",
+      "git_blob": "15c35220c123bf09a0749ac5ea1a98a16453e234"
+    },
+    "addon/build.gradle": {
+      "bytes": 111297,
+      "sha256": "852d00f40403aefbf52d26ced3cdbcc635d536d432285a2bf27f0d4e5360dd44",
+      "git_blob": "7234c16d11cc8f7b0270b6f658ce8e3a90c8b433"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeFixtureReadiness.java": {
+      "bytes": 4524,
+      "sha256": "04bdb7d2f46d72132510c66468b4d03379a2bdb7852c078c78fb41626891bf03",
+      "git_blob": "536fc0415b90dc41e91731c6a444e1dca0ea3f5d"
+    }
+  },
+  "source_changes_from_original_to_qualified": [
+    "5\t2\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyRegionalFreightJourneyGameTests.java"
+  ]
+}

@@ -93,6 +93,10 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') && github.head_ref != 'feature/phase4-final-acceptance' }}
 
 jobs:
+  natural-material-compatibility:
+    if: ${{ github.ref == 'refs/heads/continuation/regional-natural-inputs-20261209' || github.head_ref == 'review/regional-food-primary-admission-20261209' }}
+    uses: ./.github/workflows/native-natural-materials.yml
+
   native-staff:
     uses: ./.github/workflows/wukong-staff-port.yml
 

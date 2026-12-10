@@ -1,0 +1,190 @@
+{
+  "source": "0411a5be4e5a2707c96b9c1ea23efc9bfdbcbfad",
+  "scope": "Passed first two native processes followed by a failed original evening restore. Not daily acceptance.",
+  "archive": {
+    "bytes": 2936713,
+    "sha256": "8dd00f1af30cdc100a219424ac3a8123809b596de36faacd384996c42eecdd9d"
+  },
+  "files": [
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-fresh-stopped.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-fresh-stopped.json",
+      "bytes": 5128,
+      "sha256": "99b261b4139c682891e51dd25d38eac769654aebbda0321fc09e42275edf1203"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-fresh.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-fresh.json",
+      "bytes": 63946,
+      "sha256": "aec93beb20e8fa305a75b609cb9036852097c6a7d148da5568a4234d7aea24b9"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-home-stopped.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-home-stopped.json",
+      "bytes": 4965,
+      "sha256": "778941311f38041c85a3eaeda7d741ac4cbaf12ac20d131f8caf403bb9e4e0f8"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-home.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-home.json",
+      "bytes": 14408,
+      "sha256": "fcc349d989708f6acc9da2b7c4b3228403dd0c072865611bf62b61698cde57ef"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/fresh/hunter_society.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\fresh\\hunter_society.dat",
+      "bytes": 722327,
+      "sha256": "1db75e15bed4f7d619d517350d162791f9eb546682be4de922f5af1d22778ce1"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/fresh/huntersgates_city_provider.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\fresh\\huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/fresh/huntersgates_infrastructure.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\fresh\\huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/fresh/huntersgates_native_storefronts.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\fresh\\huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/fresh/level.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\fresh\\level.dat",
+      "bytes": 6281,
+      "sha256": "455ffc0a5265a01095c8a08691a8c743604db5c40700f0653e43fe0299eabfd5"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/home/hunter_society.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\home\\hunter_society.dat",
+      "bytes": 868048,
+      "sha256": "fe7ee10b7f438a77101d06708601b547b92e185f83449967514c9a906e64953c"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/home/huntersgates_city_provider.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\home\\huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/home/huntersgates_infrastructure.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\home\\huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/home/huntersgates_native_storefronts.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\home\\huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/home/level.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\home\\level.dat",
+      "bytes": 6280,
+      "sha256": "dbc66fdfe21e6532dc61fb7ddc37c70a43f7e0269335932a4a17e53c1bb49a52"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/reopen/hunter_society.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\reopen\\hunter_society.dat",
+      "bytes": 868207,
+      "sha256": "f9f824a1e8ee1694c794e6ff023f5750a8397b5da67fad273f7c2609593038e4"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/reopen/huntersgates_city_provider.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\reopen\\huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/reopen/huntersgates_infrastructure.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\reopen\\huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/reopen/huntersgates_native_storefronts.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\reopen\\huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-original-owners/reopen/level.dat",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-original-owners\\reopen\\level.dat",
+      "bytes": 6281,
+      "sha256": "f660ac4c30a1f4d7ef895747df48a2f2a560340dfce293f4d9df8a7fd09e6b60"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-progress.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-progress.json",
+      "bytes": 1269,
+      "sha256": "74593281b6ef790e8e54694985ccd0f7856d7c0b6d97d081c7c429f7cdda2d8e"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-reopen-stopped.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-reopen-stopped.json",
+      "bytes": 4964,
+      "sha256": "e83ea1e6de3a1b0e74627f871601419f53d138d5d407a581b7f2737fcb1bbb5d"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-reopen.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-reopen.json",
+      "bytes": 195043,
+      "sha256": "1905b5f8577ea58eb51491215732192405256eb58866eb374ac9e5566f41a85a"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-01/population-source.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\integration-build\\city-population-native-windows-daily-population-01\\population-source.json",
+      "bytes": 1267288,
+      "sha256": "66370833071ef54f57546869c6f38cdb8b7cb4ea0556f4ac55b95e19a357e36d"
+    },
+    {
+      "member": "native-daily-and-original-reader-controls-02.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-daily-and-original-reader-controls-02.log",
+      "bytes": 10395,
+      "sha256": "0d5dde2dc3be5d0a7c125a5e843b263a19a2dfbf0b58aae1f431094067ec9f8b"
+    },
+    {
+      "member": "native-daily-fixture-compilation-01.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-daily-fixture-compilation-01.log",
+      "bytes": 1782,
+      "sha256": "7f88434cc111360226d78ff52931275ba04f38ca631e54c91376bafa4145cc20"
+    },
+    {
+      "member": "native-daily-process-controls-01.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-daily-process-controls-01.log",
+      "bytes": 1362,
+      "sha256": "2f6cc4bfa0984162a820aa0790cd1a8068add9e9f79561672155bf6ddff476e3"
+    },
+    {
+      "member": "native-daily-reader-controls-04.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-daily-reader-controls-04.log",
+      "bytes": 2122,
+      "sha256": "94475c564b0430bdbde8c16713a6a36316da72a13c1a3296460ff3964ae3a44e"
+    },
+    {
+      "member": "windows-daily-population-01-fresh.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\windows-daily-population-01-fresh.log",
+      "bytes": 87465,
+      "sha256": "f23a8f0e21b834006198e64888a7e437e190754324ee7f3809f108b1b06849a6"
+    },
+    {
+      "member": "windows-daily-population-01-home.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\windows-daily-population-01-home.log",
+      "bytes": 79348,
+      "sha256": "423cf02e97b7876bdaeece2ea55c7f23e2e7bc7c55ae89eb5038d08ad68491d0"
+    },
+    {
+      "member": "windows-daily-population-01-reopen.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\windows-daily-population-01-reopen.log",
+      "bytes": 77624,
+      "sha256": "e5e95dc13407428d1fb03a8d110bbbe663b31680dd262edee15a01bd130335bf"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+name: Natural material supply development checks
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: natural-materials-${{ github.ref }}
+  cancel-in-progress: false
+
+# Development checks only. Existing complete Python, optional-profile,
+# generated-world, recovery and final combined acceptance gates still apply.
+jobs:
+  ordinary-and-native-compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind the exact source and preserve its incremental bundle
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git bundle create natural-material-source.bundle HEAD ^78e620a0f6b7907be6c14c0a37614961fd9c08f4
+          git bundle verify natural-material-source.bundle
+          sha256sum natural-material-source.bundle > natural-material-source.sha256
+          echo "NATIVE_LABEL=ci-natural-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
+      - name: Fetch only the original pinned pack and provider dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Complete ordinary regression and compile the native/client source sets
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1G \
+            -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
+            -PcityProviderPreview=true -PcurrencyBackend=builtin \
+            :test :compileGameTestJava :compileCityProviderJava :compileCityStorefrontTestJava \
+            :compileCityRegionalFoodTestJava :compileClientTestJava :verifyGameTestRuntimeIsolation \
+            2>&1 | tee ../natural-material-regression.log
+      - name: Run the original native pedestrian/workforce controls and natural worksite geometry
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 10m ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true \
+            -PtransportRuntime=true -PcityProviderPreview=true -PcurrencyBackend=builtin \
+            -PgameTestRun="$NATIVE_LABEL" \
+            '-PgameTestFilter=nativeColumnsPreserveFlatReceiptsAndRefuseUnsupportedStairs|sameNativeVillagerClimbsAndDescendsStairsAroundAPillar|ownedNativeWorkerWalksWithoutCompetingVanillaJobSite|nativePlazaPavingRetainsReceiptAcrossCoveredGrassDecay|naturalSupplyDefersBuriedCellsAndRejectsUnsafeExposedStances' \
+            :runGameTestServer 2>&1 | tee ../natural-material-native-compatibility.log
+      - name: Require executed original results and exact evidence source
+        shell: python
+        run: |
+          import json, os, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('addon/build/test-results/test')
+          suites = [ET.parse(p).getroot() for p in root.glob('TEST-*.xml')]
+          totals = {key: sum(int(s.attrib.get(key, 0)) for s in suites)
+                    for key in ('tests', 'failures', 'errors', 'skipped')}
+          assert totals['tests'] >= 1859 and all(totals[k] == 0 for k in ('failures', 'errors', 'skipped')), totals
+          for name in ('MunicipalNaturalDepositLedgerTest', 'MunicipalNaturalDepositCensusTest'):
+              selected = [s for s in suites if s.attrib['name'].endswith('.' + name)]
+              assert len(selected) == 1 and int(selected[0].attrib['tests']) >= 5, name
+          directory = pathlib.Path('addon/build/gametest-world-' + os.environ['NATIVE_LABEL'])
+          cases = ET.parse(directory / 'gametest-results.xml').getroot().findall('.//testcase')
+          expected = {'nativecolumnspreserveflatreceiptsandrefuseunsupportedstairs',
+                      'samenativevillagerclimbsanddescendsstairsaroundapillar',
+                      'ownednativeworkerwalkswithoutcompetingvanillajobsite',
+                      'nativeplazapavingretainsreceiptacrosscoveredgrassdecay',
+                      'naturalsupplydefersburiedcellsandrejectsunsafeexposedstances'}
+          assert len(cases) == 5 and {c.attrib['name'] for c in cases} == expected
+          assert all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases)
+          receipts = sorted((directory / 'pedestrian-evidence').glob('*.json'))
+          assert len(receipts) == 4, receipts
+          assert all(json.loads(p.read_text())['source'] == os.environ['GITHUB_SHA'] for p in receipts)
+          pathlib.Path('natural-material-executed-checks.json').write_text(json.dumps({
+              'source': os.environ['GITHUB_SHA'], 'ordinary': totals, 'native_compatibility_cases': 4, 'natural_stance_geometry_cases': 1,
+              'scope': 'Complete ordinary regression and original native compatibility components; natural generation/extraction, freight and combined acceptance remain separate.'}, indent=2) + '\n')
+      - name: Retain original successful and failed reports, world, logs and exact source
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: natural-materials-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            natural-material-source.bundle
+            natural-material-source.sha256
+            natural-material-regression.log
+            natural-material-native-compatibility.log
+            natural-material-executed-checks.json
+            addon/build/test-results/test/**
+            addon/build/reports/tests/test/**
+            addon/build/gametest-world-ci-natural-*/**
+          if-no-files-found: error
+          retention-days: 14

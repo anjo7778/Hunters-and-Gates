@@ -1,0 +1,15 @@
+{
+  "waterlogged_flat_refused": true,
+  "collision_free_single_snow_layer_controls": true,
+  "original_flat_fingerprint": "17f8afa9dee49e6bdbedd9d938dbedcd826999b50268d1b4451f50f29bf99087",
+  "native_orientations": 4,
+  "half_and_full_flat_up_steps_measured": true,
+  "original_lower_flat_choice_retained": true,
+  "unsupported_stair_cases": 10,
+  "actual_citylife_standing_controls": 22,
+  "status": "passed",
+  "schema": 1,
+  "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+  "process_id": 57732,
+  "scope": "Constructed original-block/native-navigation component; no native lot, population, employment, delivery or recovery qualification"
+}

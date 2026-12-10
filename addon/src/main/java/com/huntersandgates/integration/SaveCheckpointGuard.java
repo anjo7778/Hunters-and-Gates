@@ -24,7 +24,17 @@ public final class SaveCheckpointGuard {
     }
 
     public static boolean mayExist(Path path) {
-        return !Files.notExists(Objects.requireNonNull(path), LinkOption.NOFOLLOW_LINKS);
+        Objects.requireNonNull(path);
+        if (!Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) return true;
+        // Windows can report a child of a regular file as definitely absent.
+        // That is not a usable new save directory. Walk missing ancestors
+        // until a real directory establishes absence, retaining inaccessible,
+        // dangling-link and non-directory parents as unavailable ownership.
+        for (Path parent = path.toAbsolutePath().getParent(); parent != null; parent = parent.getParent()) {
+            if (Files.isDirectory(parent)) return false;
+            if (!Files.notExists(parent, LinkOption.NOFOLLOW_LINKS)) return true;
+        }
+        return true;
     }
 
     /** The named physical dependents are only created by the full modern-world owner. */

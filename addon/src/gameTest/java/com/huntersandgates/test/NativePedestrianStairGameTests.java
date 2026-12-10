@@ -16,6 +16,7 @@ import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
@@ -97,11 +98,35 @@ public final class NativePedestrianStairGameTests {
             h.assertTrue(full!=null&&full.surface16()==(at.getY()+1)*16,"The existing full-step fallback remains measured");
             scene.set(at,Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(SlabBlock.WATERLOGGED,true));
             h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at,LOT,s->true)==null,"Waterlogged flat support still refuses");
+            scene.clearColumn(at);scene.set(at,Blocks.STONE.defaultBlockState());
+            var clear=NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE));
+            h.assertTrue(clear!=null&&clear.physicalFingerprint().equals(ORIGINAL_FLAT_HASH),
+                    "Clear original full-height support retains its fixed receipt");
+            scene.set(at.above(),Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS,1));
+            h.assertTrue(scene.level.getBlockState(at.above()).getCollisionShape(scene.level,at.above()).isEmpty()
+                    &&clear.equals(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))),
+                    "One actual collision-free snow layer preserves the same floor, height and receipt");
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->false)==null,
+                    "Snow clearance cannot bypass the original support material predicate");
+            scene.set(at.above(2),Blocks.STONE.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))==null,
+                    "A solid overhead obstruction remains refused above a single snow layer");
+            scene.set(at.above(2),Blocks.AIR.defaultBlockState());
+            scene.set(at.above(),Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS,2));
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))==null,
+                    "A colliding snow layer is not accepted as clear original floor space");
+            scene.set(at.above(),Blocks.WATER.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))==null,
+                    "Fluid above the original floor remains refused");
+            scene.set(at.above(),Blocks.AIR.defaultBlockState());
+            h.assertTrue(clear.equals(NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,s->s.is(Blocks.STONE))),
+                    "Melting restores the original exact physical receipt");
             int standingControls=standingControls(h,scene,at);
             report(scene.level,"columns",Map.of("native_orientations",4,"unsupported_stair_cases",refusals,
                     "original_flat_fingerprint",ORIGINAL_FLAT_HASH,"original_lower_flat_choice_retained",true,
                     "half_and_full_flat_up_steps_measured",true,"waterlogged_flat_refused",true,
-                    "actual_citylife_standing_controls",standingControls));
+                    "actual_citylife_standing_controls",standingControls,
+                    "collision_free_single_snow_layer_controls",true));
             finished[0]=true;h.succeed();
         },scene::close,scene::diagnostic);
     }
@@ -150,6 +175,95 @@ public final class NativePedestrianStairGameTests {
                 finished[0]=true;h.succeed();
             }
         },scene::close,()->scene.diagnostic()+" leg="+leg[0]+" ticks="+ticks[0]+" body="+(scene.body==null?"absent":scene.body.position()));
+    }
+
+    /** Component only: the actual profession-bearing original villager
+     * keeps vanilla locomotion while its ledger owns destination selection. */
+    @GameTest(template="empty",batch="huntersgates_managed_workforce_walk",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+400)
+    public static void ownedNativeWorkerWalksWithoutCompetingVanillaJobSite(GameTestHelper h){
+        var scene=new Scene(h,WALK_ORIGIN.offset(0,0,32));scene.course();
+        int[] ticks={0};Vec3[] previous={null};double[] distance={0},maximumStep={0};
+        NativeFixtureReadiness.run(h,"managed_native_workforce_walk",scene::ready,400,()->{
+            if(scene.body==null){
+                scene.publish();var body=scene.body;boolean refused=false;
+                try{com.huntersandgates.integration.ManagedWorkforceBrain.configure(scene.level,body);}
+                catch(IllegalArgumentException expected){refused=true;}
+                h.assertTrue(refused,"An ordinary unowned native villager cannot have its scheduler replaced");
+                body.getPersistentData().putBoolean(com.huntersandgates.citylife.CityLifeService.CIVILIAN_TAG,true);
+                body.setVillagerData(body.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.TOOLSMITH));
+                body.getBrain().setMemory(MemoryModuleType.POTENTIAL_JOB_SITE,
+                        net.minecraft.core.GlobalPos.of(scene.level.dimension(),BlockPos.containing(scene.low())));
+                com.huntersandgates.integration.ManagedWorkforceBrain.configure(scene.level,body);
+                h.assertTrue(body.getBrain().getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).isEmpty()
+                        &&body.getBrain().getMemory(MemoryModuleType.JOB_SITE).isEmpty(),
+                        "The original native job seeker releases its competing POI memories");
+                previous[0]=body.position();return;
+            }
+            var body=scene.body;var point=body.position();double moved=point.distanceTo(previous[0]);
+            h.assertTrue(scene.level.getEntity(body.getUUID())==body&&body.isAlive()&&!body.isNoAi()
+                    &&!body.isNoGravity()&&!body.noPhysics&&!body.isPassenger()&&moved<1.5,
+                    "The same original worker retains actual AI, gravity, collision and bounded physical movement");
+            distance[0]+=moved;maximumStep[0]=Math.max(maximumStep[0],moved);previous[0]=point;
+            if(ticks[0]++%10==0){
+                var brain=body.getBrain();com.huntersandgates.integration.ManagedWorkforceBrain.configure(scene.level,body);
+                h.assertTrue(body.getBrain()==brain,"Repeated service observations preserve the same configured native Brain");
+                brain.setActiveActivityIfPossible(Activity.IDLE);
+                brain.setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(scene.high(),.65f,0));
+                body.getNavigation().moveTo(scene.high().x,scene.high().y,scene.high().z,.65);
+            }
+            if(point.distanceTo(scene.high())<.65&&body.onGround()){
+                h.assertTrue(distance[0]>5&&body.getBrain().getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).isEmpty(),
+                        "The profession-bearing worker actually climbs the original stair course without a competing job destination");
+                report(scene.level,"managed-workforce",Map.of("body",body.getUUID().toString(),"ticks",ticks[0],
+                        "actual_distance",distance[0],"maximum_step",maximumStep[0],"scope","owned native locomotion component only"));
+                h.succeed();
+            }
+        },scene::close,scene::diagnostic);
+    }
+
+    /** The unchanged native slab stays physical support while Minecraft
+     * itself turns its covered grass substrate into dirt. Component only. */
+    @GameTest(template="empty",batch="huntersgates_native_plaza_ground",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+8)
+    public static void nativePlazaPavingRetainsReceiptAcrossCoveredGrassDecay(GameTestHelper h){
+        var scene=new Scene(h,COLUMN_ORIGIN.offset(0,0,64));boolean[] finished={false};
+        NativeFixtureReadiness.run(h,"native_plaza_covered_grass",scene::ready,8,()->{
+            if(finished[0])return;
+            var at=scene.origin.offset(4,0,0);scene.clearColumn(at);
+            scene.set(at.below(),Blocks.GRASS_BLOCK.defaultBlockState());
+            var paving=Blocks.STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.BOTTOM);
+            scene.set(at,paving);
+            java.util.function.Predicate<BlockState> material=state->state.is(Blocks.STONE_SLAB);
+            var legacy=NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,material);
+            var stable=NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material);
+            h.assertTrue(legacy!=null&&stable!=null&&legacy.surface16()==stable.surface16()
+                    &&stable.surface16()==at.getY()*16+8,"Both receipt versions observe the same actual original dry half-slab geometry");
+            scene.level.getBlockState(at.below()).randomTick(scene.level,at.below(),scene.level.random);
+            h.assertTrue(scene.level.getBlockState(at.below()).is(Blocks.DIRT)&&scene.level.getBlockState(at).equals(paving),
+                    "The actual native grass random tick turns only the covered substrate into dirt");
+            var raw=NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,material);
+            h.assertTrue(!legacy.equals(raw)&&stable.equals(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)),
+                    "The original strict receipt still notices its substrate bytes; explicit version two retains exactly the same paved column");
+            scene.set(at.below(),Blocks.GRAVEL.defaultBlockState());
+            h.assertTrue(!stable.equals(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)),
+                    "Another physically solid substrate is not included in the declared grass/dirt equivalence");
+            scene.set(at.below(),Blocks.DIRT.defaultBlockState());scene.set(at,paving.setValue(SlabBlock.WATERLOGGED,true));
+            h.assertTrue(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)==null,
+                    "Wet paving remains physically refused");
+            scene.set(at,paving);scene.set(at.above(),Blocks.STONE.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)==null,
+                    "Actual standing obstruction remains physically refused");
+            scene.set(at.above(),Blocks.AIR.defaultBlockState());scene.set(at,Blocks.AIR.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)==null,
+                    "Removing the exact approved native paving cannot retain a receipt");
+            scene.set(at,paving);
+            h.assertTrue(stable.equals(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material))
+                    &&NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,state->false)==null,
+                    "Exact dry paving restoration succeeds and the original material refusal remains mandatory");
+            report(scene.level,"covered-soil",Map.of("substrate_before","minecraft:grass_block","substrate_after","minecraft:dirt",
+                    "paving_unchanged",true,"legacy_before",legacy.physicalFingerprint(),"legacy_after",raw.physicalFingerprint(),
+                    "version_two_physical",stable.physicalFingerprint(),"negative_controls",5));
+            finished[0]=true;h.succeed();
+        },scene::close,scene::diagnostic);
     }
 
     private static int standingControls(GameTestHelper h,Scene scene,BlockPos at){

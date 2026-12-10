@@ -95,7 +95,9 @@
     "NativeCollapseManaQuoteMixin",
     "NativeTankerManaMixin",
     "NativeDetectEyeManaMixin",
-    "NativeAssassinManaFloorMixin"
+    "NativeAssassinManaFloorMixin",
+    "NativeShadowManaQuoteMixin",
+    "NativeShadowHealingManaQuoteMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -188,4 +188,49 @@ public final class NativeCheckedManaGameTests {
         }finally{NativeStatProjectionConfig.ENABLED.set(prior);}
         h.succeed();
     }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void checkedNativeShadowQuotesPreserveRosterAndRejectExtremeIntegerSaturation(GameTestHelper h){
+        boolean prior=NativeStatProjectionConfig.ENABLED.get();
+        var shadow=new net.minecraft.nbt.CompoundTag();shadow.putString("type","kamish");shadow.putInt("level",10);
+        try{
+            var method=net.solocraft.util.ShadowMonarchManager.class.getDeclaredMethod("summonManaCost",net.minecraft.nbt.CompoundTag.class);
+            method.setAccessible(true);
+            NativeStatProjectionConfig.ENABLED.set(false);int original=(Integer)method.invoke(null,shadow);
+            NativeStatProjectionConfig.ENABLED.set(true);
+            h.assertTrue((Integer)method.invoke(null,shadow)==original&&original>0,"Ordinary native summon pricing stays identical");
+            shadow.putInt("level",Integer.MAX_VALUE);var before=shadow.copy();
+            h.assertTrue((Integer)method.invoke(null,shadow)==-1&&shadow.equals(before),"Extreme native summon quote is rejected without rewriting the roster");
+            h.assertTrue(net.solocraft.util.ShadowHealingRules.manaCost(Double.MAX_VALUE)==-1
+                    &&net.solocraft.util.ShadowHealingRules.manaCost(Double.NaN)==-1,"Native healing quote cannot saturate or turn malformed work free");
+            h.assertTrue(net.solocraft.util.ShadowHealingRules.manaCost(400)==100&&net.solocraft.util.ShadowHealingRules.manaCost(0)==0,"Ordinary native healing remains unchanged");
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+        finally{NativeStatProjectionConfig.ENABLED.set(prior);}
+        h.succeed();
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void checkedNativeRangerAndShadowPrechecksUseActualRepresentableMp(GameTestHelper h){
+        boolean prior=NativeStatProjectionConfig.ENABLED.get();
+        try(var f=TestHunters.awakened(h)){
+            NativeStatProjectionConfig.ENABLED.set(true);f.state().Intelligence=10;
+            try{
+                var ranger=net.solocraft.util.RangerCombatManager.class.getDeclaredMethod("spendMana",net.minecraft.server.level.ServerPlayer.class,double.class,int.class);
+                var afford=net.solocraft.util.RangerCombatManager.class.getDeclaredMethod("canAffordMana",net.minecraft.server.level.ServerPlayer.class,double.class);
+                var shadow=net.solocraft.util.ShadowMonarchManager.class.getDeclaredMethod("hasSummonMana",net.minecraft.world.entity.player.Player.class,int.class);
+                ranger.setAccessible(true);afford.setAccessible(true);shadow.setAccessible(true);
+                f.state().MP=123.125;
+                h.assertTrue((Boolean)ranger.invoke(null,f.player,20.25d,40)&&f.state().MP==102.875,"Actual native Ranger fraction debits exactly once");
+                for(double balance:new double[]{Double.NaN,Double.POSITIVE_INFINITY,Double.MAX_VALUE}){
+                    f.state().MP=balance;
+                    h.assertTrue(!(Boolean)ranger.invoke(null,f.player,20d,40)&&!(Boolean)afford.invoke(null,f.player,20d)
+                            &&!(Boolean)shadow.invoke(null,f.player,20),"Native ranged/summon admission cannot bypass invalid or unrepresentable MP");
+                    h.assertTrue(Double.doubleToLongBits(f.state().MP)==Double.doubleToLongBits(balance),"Rejected admission never changes the saved bank");
+                }
+                f.state().MP=900;
+                h.assertTrue(!(Boolean)shadow.invoke(null,f.player,-1)&&f.state().MP==900,"Rejected native summon quote is never free");
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+        }finally{NativeStatProjectionConfig.ENABLED.set(prior);}
+        h.succeed();
+    }
 }

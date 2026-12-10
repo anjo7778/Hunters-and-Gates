@@ -37,3 +37,19 @@ proof. Earlier c0b full native receipts do not qualify these changed adapters.
 The Sans ranged redesign and its new attacks/animations remain pending. This
 checkpoint neither activates the new design nor changes any production save,
 managed pack, main branch, remote repository or soundtrack distribution.
+
+## Executed focused runtime follow-up
+
+At `7027afbd18bc6b9579c0f4e7e28aae692db33f36`, all 27 focused native
+progression/payment cases passed with no skips. The compilation checkpoint
+also passed all 1,515 JVM tests and compiled both native and client fixtures.
+
+The subsequent native run passed 28 cases, including actual Shadow summon and
+healing conversion guards. It ran from 7027 plus the exact additional source
+hashes in its receipt. Native Shadow type/rank/level pricing remains original;
+unrepresentable cost no longer saturates. Normal roster bytes and prices are
+covered. A further direct Ranger/Shadow precheck fixture was added afterward
+and awaits the next complete source-bound native runs.
+
+These focused runs do not replace complete native profiles, rendered client,
+restart/adoption or Sans acceptance. No full-client pass is claimed yet.

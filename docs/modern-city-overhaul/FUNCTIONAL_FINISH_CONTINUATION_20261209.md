@@ -1,4 +1,4 @@
-# Functional Building finish continuation — 2026-12-09
+# Functional Building finish continuation â€” 2026-12-09
 
 Status: baseline recovery in progress; not accepted, not merge ready.
 
@@ -380,3 +380,12 @@ The retained original661 local rendered run genuinely boards the international t
 
 
 All changed Java source files, including the new native setup, original-floor dependency, private road index, facility capture and rail observation follow-up, compile fresh against the exact pinned661 dependency/classpath baseline in a standalone bounded incremental check. The actual JUnit5.11.4 engine executes all15 selected native-passenger observation and road geometry/restore cases:15 passed,0 failed/skipped, unchanged source hashes; elapsed23.453s including compilation, one visible processor,512MiB maximum heap, below-normal priority. This is selected incremental compilation/JUnit evidence, not a complete Gradle build or native gameplay pass. The first standalone attempt failed before tests when the runtime MTR JAR advertised a missing shaded GraalVM annotation processor. The corrected harness isolates annotation processing as Gradle does; these ordinary sources need no generated code. Both attempts remain retained on J.
+
+
+### Correct optional-runtime ownership of physical transport fixtures
+
+Both baseline build and city-only cohorts select12 native Automobility-dependent cases while their real runtime omits Automobility. Their original NoClassDefFoundError failures are retained and remain failed cohorts. The existing build already excludes NativeTransport holders and the five-case NativeSocietyRoadArrival holder from no-transport profiles. Extend that same declared boundary to NativeSocietyRoadBoarding (9 cases), NativeSocietyRoadFinalApproach (2 cases) and NativeSocietyHousingJourney (1 case, actual paid taxi move-in). No test method or assertion changes. The runtime-isolation verifier must require all four Society physical-transport holders, all17 original cases, when transport and Society are present, and reject them only in the genuine absence profiles. The full1325-case transport cohort remains the required physical acceptance scope; no absent-engine run may claim native boarding or paid move-in. All source/output exactness and linkage checks remain.
+
+The identical-tree baseline PR rendered journey now completes successfully:1377 checks,58 original frames, all seven paid itineraries plus both private aircraft paths and same-world reload with exact wallet/deed/fleet identity. Its coastal ferry gate passes179 checks and9 frames, both directions and same-world reload. Full originals are retained with artifact hashes; stronger new-frame validation and the isolated Windows train observer correction still require new-source gameplay qualification.
+
+Actual offline Gradle configuration validation passed in all three profiles (one worker,1 GiB, no Minecraft): full transport/Society selects all four physical holders with exact original case counts1+5+9+2=17; without transport and without Society both select none. These are configuration results only; reflective linkage, full compilation and actual native gameplay remain required. Receipts: J:/CodexWork/Functional-Regressions-20261209/evidence/profile-selection-4c6d-working/.

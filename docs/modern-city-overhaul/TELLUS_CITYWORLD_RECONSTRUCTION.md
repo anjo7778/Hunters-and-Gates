@@ -737,3 +737,32 @@ cleans its thread scope on original failures. Optional diagnostic I/O failure
 cannot change the original planner outcome. Full/traffic/startup CI artifacts
 retain this separate diagnostic. Actual coastal trace execution and the
 remaining mandatory positive native water/terrain evidence are still pending.
+
+
+## Retained-plan coastal input diagnosis and fresh proposal follow-up
+
+A separate2d4e8247 directed native diagnostic decoded immutable copies of
+the original be9 country, physical-city and road checkpoints through their
+existing strict owners. The original pinned native projection/scale and all9
+sampled columns of one actual admitted site matched. One unchanged
+CoastalSurvey call produced0harbors with1actual sample call and0complete
+envelope columns; world chunk count stayed1682. Pure post-survey geometry
+checks show191of192candidate boxes fail the original geographic attachment
+check; the single remaining native sample has surface65/floor64, below the
+original four-block minimum. No depth, geography, native-world owner or
+reservation rule was weakened. The original world/checkpoint hashes stayed
+unchanged. This is retained-plan/input diagnosis, not fresh-world admission,
+physical infrastructure, full construction, restart or startup acceptance.
+
+The fresh-only geographic proposal follow-up keeps the complete land core
+inland by one64-block harbor width rather than256blocks. For a320-radius
+regional city, the old576-block setback can put the sampled shoreline
+beyond the original448-block center-based search. The existing complete
+land-footprint check, finite proposals, original24harbor candidates, actual
+terrain suitability, road/city protection and complete native depth/clearance
+checks remain authoritative. Geographic placement policy advances tov2 so
+older frozen candidate geometry cannot silently change; legacy rectangular
+layouts and native terrain/civilization-v1 profiles are unchanged. All52
+focused geography/coastal/survey/full-water JVM controls pass. Actual fresh
+native suitability and complete water input execution for this follow-up are
+still pending; no positive harbor or full candidate acceptance is claimed.

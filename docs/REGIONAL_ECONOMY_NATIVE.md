@@ -5,6 +5,20 @@ It implements regional food delivery and finite paper, book and construction-sti
 explicitly enrolled native parking routes. The prior contract and domain-test
 records remain historical evidence; a domain pass is not a native gameplay pass.
 
+## CI scene diagnosis
+
+The existing regional workflow accepts an explicit `scene_diagnostic=true` manual
+dispatch with a declared `discovery_anchor` such as `4096,4096`. That dispatch
+runs the complete Python regression gate and one untouched native metadata-only
+world instead of the gameplay matrix. The original single120-second metadata
+deadline,4096-block radius,1024 shared queries,64 cases and physical scene limits
+are unchanged. Gradle and the process-result checker still require a normal stop;
+the complete regional reader continues rejecting every metadata-only receipt.
+The job retains its exact source bundle, original reports and failure log.
+Normal PR and manual dispatch defaults keep the full original gameplay matrix.
+This enables CI-first scene diagnosis; adding the job itself supplies no new
+scene, commissioning, enrollment, delivery or recurring-production evidence.
+
 ## Current qualification — 9 December 2026
 
 This workstream remains **incomplete**. The new

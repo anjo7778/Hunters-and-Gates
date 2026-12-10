@@ -140,7 +140,7 @@ def run(root: Path, folder: Path, output: Path, source: str, *, eula: bool = Fal
             "server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\n"
             "level-name=" + compatibility.WORLD_NAME + "\nlevel-seed=9\nlevel-type=minecraft:normal\n"
             "gamemode=survival\ndifficulty=normal\nview-distance=3\nsimulation-distance=3\n"
-            "max-players=1\nenable-query=false\nenable-rcon=false\nspawn-protection=0\nmax-tick-time=180000\n"
+            "max-players=1\nenable-query=false\nenable-rcon=false\nspawn-protection=0\nmax-tick-time=60000\n"
         )
         packlib.atomic(work / "server.properties", properties.encode("utf-8"))
         result["server_properties"] = {"sha256": packlib.file_hash(work / "server.properties"), "text": properties}

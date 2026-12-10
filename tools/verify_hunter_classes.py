@@ -179,6 +179,62 @@ EXPECTED = {
     'skeletalcounterrequiresrealnativeparryandempowersonlyonecommittedhit',
 }
 
+MAX_FILTER_LENGTH = 4096
+_JAVA_COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
+_GAME_METHOD = re.compile(
+    r'@GameTest\b(?:\s*\([^)]*\))?\s*(?:@\w+(?:\([^)]*\))?\s*)*'
+    r'public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\('
+)
+
+
+def diagnostic_filter(root: Path) -> str:
+    """Select the unchanged class inventory within the test mod's finite regex bound.
+
+    Short prefixes are derived against every annotated native method, not copied
+    from an older source whose prefixes might now select unrelated long tests.
+    The original XML reader still requires every exact result once; this source
+    preflight is not evidence that a test registered, ran or passed.
+    """
+    methods = []
+    for path in sorted((Path(root) / 'addon/src/gameTest/java').rglob('*.java')):
+        source = path.read_text(encoding='utf-8')
+        source = _JAVA_COMMENTS.sub(
+            lambda match: '' if match.group().startswith(('//', '/*')) else match.group(), source)
+        declared = [name.lower() for name in _GAME_METHOD.findall(source)]
+        if len(declared) != len(re.findall(r'@GameTest\b', source)):
+            raise ValueError('Unsupported annotated native method in ' + str(path))
+        methods.extend(declared)
+    if len(methods) != len(set(methods)):
+        raise ValueError('Duplicate annotated native method identity')
+    missing = EXPECTED - set(methods)
+    if missing:
+        raise ValueError('Missing required native class methods: ' + ', '.join(sorted(missing)))
+
+    excluded = set(methods) - EXPECTED
+    prefixes, exact = set(), set()
+    for name in sorted(EXPECTED):
+        for length in range(1, len(name) + 1):
+            prefix = name[:length]
+            if not any(other.startswith(prefix) for other in excluded):
+                prefixes.add(prefix)
+                break
+        else:
+            # A required name can itself prefix an unrelated test. Keep that
+            # branch exact instead of silently widening the selected inventory.
+            exact.add(name)
+    alternatives = [re.escape(name) for name in sorted(exact)]
+    if prefixes:
+        # The method-name alphabet excludes namespaced generated test identities.
+        alternatives.append('(?:' + '|'.join(map(re.escape, sorted(prefixes))) + ')[a-z0-9_]*')
+    expression = '^(?:' + '|'.join(alternatives) + ')$'
+    if len(expression) > MAX_FILTER_LENGTH:
+        raise ValueError('Native class selection exceeds the unchanged test-mod filter limit')
+    pattern = re.compile(expression, re.I)
+    if {name for name in methods if pattern.search(name)} != EXPECTED:
+        raise ValueError('Native class selection differs from its required inventory')
+    return expression
+
+
 def verify(report):
     raw = Path(report).read_bytes()
     root = ET.fromstring(raw)

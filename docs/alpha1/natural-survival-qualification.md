@@ -24,11 +24,17 @@ must be checked again if the pack pin changes.
 | Continued play | Spend earned money, craft/equip earned gear, discover/use Waystones, recover from normal death, save and reopen the same world | Existing economy, inventory, equipment, Waystones and persistence owners |
 
 Evaluation is class/rank awakening. It does **not** grant System eligibility.
-An evaluator plus one E Gate therefore cannot establish the complete route.
 The native ordinary Cartenon offer requires 1–3 distinct eligible dungeon boss
-clears, with the count determined from the player's stable UUID. The eligible
-native dungeon paths are D, C, B, A, S and Snow; E does not contribute to this
-offer. Do not write its clear history or spawn an offered Gate as a substitute.
+clear tags, with the count determined from the player's stable UUID. Its native
+guard checks the dimension paths `dungeon_dimension_d`, `_c`, `_b`, `_a`, `_s`
+and `_snow`; it does not check the Gate's displayed rank. In the pinned SLR,
+`DatapackDungeonGateHandler.destinationFor` sends both E and D datapack Gates
+to `dungeon_dimension_d`, so a genuine eligible E datapack boss clear can
+contribute. The original boss-credit and active-participant checks still apply.
+Neither evaluation nor an isolated clear establishes the complete survival
+route. See [the native route owner review](natural-route-owner-review.md) for
+ordinary D team admission, helper attribution, tablet access and earned income.
+Do not write the clear history or spawn an offered Gate as a substitute.
 
 The separate `soloLevelingStoryMode` introduction defaults to false in the
 pinned native gamerules. It has its own world owner and introductory encounter.
@@ -117,6 +123,15 @@ combat/visual acceptance remain their own release gates.
 
 ## Added native evaluator components
 
+The rendered settlement fixture now also drives the real initial contact hold,
+result acceptance and close-record controls in the generated evaluator, then
+the physical Association's `Register` and `Collect license` buttons before any
+fixture funding or relocation. It retains exact before/after native rewards,
+class/rank, registration and bound credentials, with no XP, level, System/job
+or wallet grant. This added route still requires an actual final-source run.
+Its later shopping/travel setup is explicitly controlled, so a complete
+component pass cannot qualify the full natural-survival route.
+
 `Alpha1AwakeningGameTests` adds two required cases under the actual Alpha 1
 policy and original default story setting:
 
@@ -149,6 +164,11 @@ supply historical or prepared eligibility and keep that disclosure.
 
 ## Read-only journey observation
 
+Use the separate [manual natural-client launch and resume instructions](manual-natural-client.md)
+for human play with only this passive observer. That development-source path
+has its own fresh UUID directory and guarded same-source resume. The packaged
+Windows client remains a separate manual installation and qualification.
+
 `Alpha1NaturalJourneyObservation` is included only in the Alpha 1 client test
 source set. It activates for `huntersgates.alpha1Client=true` or an explicit
 `huntersgates.alpha1NaturalObservation=true`, and only records an integrated
@@ -166,6 +186,37 @@ world state or calls a quest/reward mutation. Sampling is once per 20 player
 ticks; routine file flushes are bounded to 200 ticks, with immediate lifecycle
 flushes. At 4,000 events it reports the omitted count instead of silently
 claiming a complete trace.
+
+The state now records `public_currency` separately from private native SLR
+`native_gold`. It reads only an already-existing Credits saved owner through
+the native storage lookup; it never initializes the currency owner, an account,
+or a payout. A healthy builtin owner exposes the player's actual public balance
+and whether the loaded configuration permits payment. Missing or unreadable
+owners are recorded as unavailable without inventing a zero balance. The bank
+backend uses the pinned Lightman's Currency provider's existing server cache.
+Its `hasAccount` check must succeed before the observer reads that
+same existing personal account on the server thread. Only its real main-chain
+balance is reported; the observer never opens an account or invokes the ordinary
+lazy bank reference getter. An unavailable or different provider, missing account,
+unreadable balance or legacy public wallet remains explicitly unobserved. A bank
+balance alone does not certify that all native payment prerequisites are met.
+
+Up to 32 existing native payout receipts belonging to this player are retained
+per state sample, ordered by original receipt ID, with the original owner,
+amount, reason and paid flag. The total and omitted count are explicit. These
+are the existing currency owner's limited native payout liabilities, including
+supported signing bonuses and guild settlements; they are not a complete shop,
+Gate, quest or wage transaction history. An observed balance or payout record
+does not establish how every purchase was funded or prove natural progression.
+
+The Cartenon lookup likewise uses the pinned native saved-data factory with
+`storage.get`. The original `CartenonProgressSavedData.get` creates its owner
+when absent, so the observer no longer calls it. The test-only observer reads
+only the existing private `FACTORY` field once; it does not replace it or invoke
+a private mutation. If that field is inaccessible or no readable original owner
+exists, `cartenon_observation` reports the limitation and the resolved/accepted
+flags remain unobserved. The native quest, class and Vessel accessors used here
+were checked against the pinned binary to avoid changing player progress.
 
 An automated rendered component must call
 `recordFixtureInput(player, description)` before any supplied funds, progression,

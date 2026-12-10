@@ -1,6 +1,10 @@
 package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.currency.CreditsLedger;
+import com.huntersandgates.currency.WorldCreditsSavedData;
+import com.huntersandgates.currency.WorldCurrencyConfig;
+import com.huntersandgates.currency.compat.LightmanCredits;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.release.Alpha1Profile;
 import java.io.IOException;
@@ -15,17 +19,20 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.OptionalLong;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.CommandEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -45,6 +52,11 @@ import net.solocraft.util.JobChangeQuestManager;
 public final class Alpha1NaturalJourneyObservation {
     private static final Map<String, Trace> TRACES = new LinkedHashMap<>();
     private static final int MAX_EVENTS = 4_000;
+    private static final int MAX_PAYOUT_RECEIPTS_PER_SAMPLE = 32;
+    private static final SavedData.Factory<WorldCreditsSavedData> EXISTING_CREDITS =
+            new SavedData.Factory<>(WorldCreditsSavedData::unreadableFile, WorldCreditsSavedData::load, null);
+    private static final String CARTENON_OWNER = "sololeveling_cartenon_progress";
+    private static final SavedData.Factory<CartenonProgressSavedData> EXISTING_CARTENON = cartenonFactory();
     private Alpha1NaturalJourneyObservation() {}
 
     private static boolean enabled() {
@@ -161,7 +173,8 @@ public final class Alpha1NaturalJourneyObservation {
         var nativeState = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null)
                 .orElseThrow(() -> new IllegalStateException("Actual SLR capability missing during the survival observation"));
         var evaluation = player.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation");
-        var cartenon = CartenonProgressSavedData.get(player.server.overworld());
+        var cartenon = EXISTING_CARTENON == null ? null
+                : player.server.overworld().getDataStorage().get(EXISTING_CARTENON, CARTENON_OWNER);
         var attempt = JobChangeQuestManager.activeAttemptId(player);
         var result = new LinkedHashMap<String, Object>();
         result.put("game_mode", player.gameMode.getGameModeForPlayer().getName());
@@ -173,12 +186,17 @@ public final class Alpha1NaturalJourneyObservation {
         result.put("native_level", nativeState.Level);
         result.put("native_xp", nativeState.Xp);
         result.put("native_gold", nativeState.golds);
+        result.put("public_currency", publicCurrency(player));
         result.put("native_job", nativeState.JOB);
         result.put("native_vessel", VesselRegistry.of(player).map(vessel -> vessel.id().toString()).orElse(""));
         result.put("native_dungeoning", NativeHunterAccess.isInDungeon(player));
         result.put("native_dungeon_instance", player.getPersistentData().getString("slr_dungeon_instance"));
-        result.put("cartenon_resolved", cartenon.isResolved(player.getUUID()));
-        result.put("cartenon_accepted", cartenon.accepted(player.getUUID()));
+        result.put("cartenon_observation", EXISTING_CARTENON == null ? "native_factory_unavailable"
+                : cartenon == null ? "no_readable_saved_owner" : "existing_saved_owner");
+        if (cartenon != null) {
+            result.put("cartenon_resolved", cartenon.isResolved(player.getUUID()));
+            result.put("cartenon_accepted", cartenon.accepted(player.getUUID()));
+        }
         result.put("job_change_unlocked", JobChangeQuestManager.isUnlocked(player));
         result.put("job_change_attempt", attempt == null ? "" : attempt.toString());
         result.put("job_change_points", JobChangeQuestManager.advancementPoints(player));
@@ -189,6 +207,104 @@ public final class Alpha1NaturalJourneyObservation {
         result.put("inventory_sha256", digest(player.getInventory().save(new ListTag()).toString()));
         result.put("dimension", player.level().dimension().location().toString());
         return result;
+    }
+
+    /** SLR 1.3.3 exposes only a creating get(). Read its original factory once,
+     * without replacing it or invoking its private decoder ourselves. If the
+     * pinned field is inaccessible, observation stays explicitly unavailable. */
+    @SuppressWarnings("unchecked")
+    private static SavedData.Factory<CartenonProgressSavedData> cartenonFactory() {
+        try {
+            var field = CartenonProgressSavedData.class.getDeclaredField("FACTORY");
+            if (!field.trySetAccessible() || !(field.get(null) instanceof SavedData.Factory<?> factory)) return null;
+            return (SavedData.Factory<CartenonProgressSavedData>) factory;
+        } catch (ReflectiveOperationException | RuntimeException inaccessible) {
+            return null;
+        }
+    }
+
+    /** Read an existing owner only. WorldCredits.balance/available can initialize
+     * its saved owner, and the optional bank getter can create an empty account.
+     * Neither belongs in this observer. Missing data is not a zero balance. */
+    private static Map<String, Object> publicCurrency(ServerPlayer player) {
+        var result = new LinkedHashMap<String, Object>();
+        result.put("owner", WorldCreditsSavedData.NAME);
+        result.put("balance_observed", false);
+        // get, unlike computeIfAbsent/readExisting, never creates or replaces a
+        // currency owner. Its factory constructor is not invoked for absence.
+        var saved = player.server.overworld().getDataStorage().get(EXISTING_CREDITS, WorldCreditsSavedData.NAME);
+        if (saved == null) {
+            result.put("status", "no_readable_saved_owner");
+            return result;
+        }
+        if (!saved.healthy()) {
+            result.put("status", "preserved_unreadable_owner");
+            return result;
+        }
+        var ledger = saved.ledger();
+        result.put("status", "existing_saved_owner");
+        result.put("backend", ledger.backend().id());
+        boolean configured = WorldCurrencyConfig.SPEC.isLoaded();
+        result.put("configuration_observed", configured);
+        boolean matches = configured && saved.usable(WorldCurrencyConfig.configuredFor(ledger.backend()));
+        if (configured) result.put("configuration_matches", matches);
+        if (ledger.backend() == CreditsLedger.Backend.BUILTIN) {
+            result.put("balance_observed", true);
+            result.put("balance", ledger.balance(player.getUUID()));
+            result.put("unit", WorldCreditsSavedData.UNIT);
+            result.put("payments_available", matches);
+        } else if (ledger.backend() == CreditsLedger.Backend.LIGHTMANS_CURRENCY) {
+            boolean pinned = ModList.get().getModContainerById(LightmanCredits.MOD_ID)
+                    .map(mod -> LightmanCredits.VERSION.equals(mod.getModInfo().getVersion().toString())).orElse(false);
+            result.put("pinned_bank_provider_present", pinned);
+            OptionalLong balance = pinned ? ExistingBankObservation.balance(player) : OptionalLong.empty();
+            if (balance.isPresent()) {
+                result.put("balance_observed", true);
+                result.put("balance", balance.getAsLong());
+                result.put("unit", WorldCreditsSavedData.UNIT);
+                result.put("balance_source", "existing_lightman_main_chain_account");
+            } else result.put("balance_limit", "No readable existing personal account on the pinned bank provider; no account was created");
+        } else {
+            result.put("balance_limit", "Legacy public wallet not read through potentially initializing provider APIs; private native Gold is recorded separately");
+        }
+        var receipts = ledger.receipts().stream().filter(receipt -> receipt.owner().equals(player.getUUID()))
+                .sorted(java.util.Comparator.comparing(CreditsLedger.Receipt::id)).toList();
+        result.put("native_payout_receipt_count", receipts.size());
+        result.put("native_payout_receipts_omitted", Math.max(0, receipts.size() - MAX_PAYOUT_RECEIPTS_PER_SAMPLE));
+        result.put("native_payout_receipts", receipts.stream().limit(MAX_PAYOUT_RECEIPTS_PER_SAMPLE)
+                .map(receipt -> Map.of("id", receipt.id(), "owner", receipt.owner().toString(), "amount", receipt.amount(),
+                        "reason", receipt.reason(), "paid", receipt.paid())).toList());
+        return result;
+    }
+
+    /** Link optional bank types only after the exact provider version is present.
+     * In that binary, TYPE.get reads an existing server cache and getAccount
+     * returns its existing entry after hasAccount. Both checks and the read run
+     * on the owning server thread, so no lazy empty account is ever created. */
+    private static final class ExistingBankObservation {
+        private static OptionalLong balance(ServerPlayer player) {
+            if (!player.server.isSameThread()) return OptionalLong.empty();
+            try {
+                var type = io.github.lightman314.lightmanscurrency.common.data.types.BankDataCache.TYPE;
+                if (!type.isLoaded(false)) return OptionalLong.empty();
+                var cache = type.get(false);
+                if (cache == null || !cache.hasAccount(player.getUUID())) return OptionalLong.empty();
+                var account = cache.getAccount(player.getUUID());
+                if (account == null || account.isClient()) return OptionalLong.empty();
+                var unit = io.github.lightman314.lightmanscurrency.api.money.value.builtin.CoinValue.fromNumber(LightmanCredits.CHAIN, 1);
+                if (unit.isInvalid() || unit.isFree() || unit.getCoreValue() != 1) return OptionalLong.empty();
+                var value = account.getMoneyStorage().valueOf(unit.getUniqueName());
+                if (value.isEmpty()) return OptionalLong.of(0);
+                if (!(value instanceof io.github.lightman314.lightmanscurrency.api.money.value.builtin.CoinValue coins)
+                        || !LightmanCredits.CHAIN.equals(coins.getChain()) || coins.isInvalid() || coins.isFree())
+                    return OptionalLong.empty();
+                long amount = coins.getCoreValue();
+                return CreditsLedger.validAmount(amount) && amount <= LightmanCredits.NATIVE_EXACT_MAXIMUM
+                        ? OptionalLong.of(amount) : OptionalLong.empty();
+            } catch (RuntimeException | LinkageError unavailable) {
+                return OptionalLong.empty();
+            }
+        }
     }
 
     private static String digest(String text) {
@@ -262,6 +378,7 @@ public final class Alpha1NaturalJourneyObservation {
             report.put("declared_fixture_inputs", fixtureInputs); report.put("observed_command_roots", commandRoots);
             report.put("observed_non_survival", observedNonSurvival); report.put("dropped_events", droppedEvents);
             report.put("events", events);
+            report.put("public_currency_observation_scope", "Existing builtin or pinned Lightman personal-account public Credits balance and up to 32 owner-matched native payout receipts per sample. These receipt identities cover only payouts recorded by that owner, not every trade, Gate reward or source of funds. Missing, inaccessible or legacy wallet balances are not inferred; a bank balance does not certify payment availability.");
             report.put("acceptance_still_required", List.of(
                     "Independently inspect fresh normal Survival world and all actual inputs; final state is insufficient",
                     "Native Gate entry, normal combat, boss/drop/quest reward and permitted return with causal evidence",

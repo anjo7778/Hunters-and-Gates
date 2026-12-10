@@ -2,7 +2,7 @@
   "schema": 1,
   "profile": "alpha1-awakening-v1",
   "component_only": true,
-  "expected_count": 57,
+  "expected_count": 68,
   "cases": [
     {
       "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
@@ -288,6 +288,61 @@
       "holder": "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
       "method": "staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement",
       "name": "staffedequipmentcounterusesonereallocalconsignmentandnativesettlement"
+    },
+    {
+      "holder": "com.huntersandgates.families.fire.gametest.FireFieldGameTests",
+      "method": "nativeMageResourcesGateItsOwnSpellWhileRetiredWarmthAndPrimordialStayDenied",
+      "name": "nativemageresourcesgateitsownspellwhileretiredwarmthandprimordialstaydenied"
+    },
+    {
+      "holder": "com.huntersandgates.families.fire.gametest.FireFieldGameTests",
+      "method": "actualMageAreaDamageNeedsNoRetiredKindleOrChainedColumnGrant",
+      "name": "actualmageareadamageneedsnoretiredkindleorchainedcolumngrant"
+    },
+    {
+      "holder": "com.huntersandgates.families.fire.gametest.FireFieldGameTests",
+      "method": "nativeTankProtectionIsFiniteAndRetiredFirebreakCannotLeaveAnInvisibleWard",
+      "name": "nativetankprotectionisfiniteandretiredfirebreakcannotleaveaninvisibleward"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeDefenseGameTests",
+      "method": "nativeTankSwordGuardResolvesBlockedDamageSpendsStaminaWithoutRetiredEnergy",
+      "name": "nativetankswordguardresolvesblockeddamagespendsstaminawithoutretiredenergy"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeDefenseGameTests",
+      "method": "nativeTankParryUsesNativeWindowAndStaminaWithoutRetiredEnergy",
+      "name": "nativetankparryusesnativewindowandstaminawithoutretiredenergy"
+    },
+    {
+      "holder": "com.huntersandgates.test.OwnedStatusReentrancyGameTests",
+      "method": "applicableForeignCarrierCannotKeepOwnedHiddenContributionAfterCancel",
+      "name": "applicableforeigncarriercannotkeepownedhiddencontributionaftercancel"
+    },
+    {
+      "holder": "com.huntersandgates.families.ten_shadows.gametest.CreatureSummonGameTests",
+      "method": "nativeHealerRestoresTheWoundedPartyWithoutRevivingRetiredDeer",
+      "name": "nativehealerrestoresthewoundedpartywithoutrevivingretireddeer"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeHunterGameTests",
+      "method": "nativeSlotsRoundTripOnlyLearnedSkillsAndClearOnForget",
+      "name": "nativeslotsroundtriponlylearnedskillsandclearonforget"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeHunterGameTests",
+      "method": "automaticEquipPreservesOccupiedSlotsAndAvoidsDuplicates",
+      "name": "automaticequippreservesoccupiedslotsandavoidsduplicates"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeHunterGameTests",
+      "method": "nativeHotbarControlsCastBeforeSystemUnlock",
+      "name": "nativehotbarcontrolscastbeforesystemunlock"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1OrdinaryClassGameTests",
+      "method": "nativePlayerRangerSlipstreamPaysOnceMovesAndRejectsUnaffordableOrCoolingCasts",
+      "name": "nativeplayerrangerslipstreampaysoncemovesandrejectsunaffordableorcoolingcasts"
     }
   ]
 }

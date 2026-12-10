@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "kind": "alpha1_local_native_attempt_record_v1",
+  "recorded_at_utc": "2026-12-10T19:31:14.001301Z",
+  "status": "not-qualified",
+  "qualification": false,
+  "release_ready": false,
+  "scope": "Two exact-source local native attempts. Neither executed a GameTest; these records do not verify class fixes, natural progression, rendered behavior or release acceptance.",
+  "runs": [
+    {
+      "source_commit": "39f334a3dd6cd839219c9ed5d91369b177520de0",
+      "source_tree": "52375aa076897ef8a40db3e703528424d1b4fd73",
+      "run_id": "0da95e36-fcb8-4e68-85ea-7f1823d0cd68",
+      "profile": "alpha1-awakening-v1",
+      "seed": 9,
+      "generator": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "summary_started_utc": "2026-12-10T19:18:56.603822283Z",
+      "summary_updated_utc": "2026-12-10T19:18:56.644005307Z",
+      "original_summary_status": "blocked",
+      "summary_pid": 237,
+      "expected_cases": 68,
+      "selected_cases": 68,
+      "outcome_rows": 68,
+      "started_cases": 0,
+      "completed_cases": 0,
+      "passed_cases": 0,
+      "failed_cases": 0,
+      "finished_batches": 0,
+      "case_counts_scope": "All outcome rows remain unstarted; zero failed rows does not mean a passing suite.",
+      "original_preparation": {
+        "ready": 0,
+        "stage": "arena",
+        "elapsed_ms": 0,
+        "pending": 0,
+        "columns": 16,
+        "requested": 0,
+        "retained_tickets": 0,
+        "real_ticks": 0,
+        "groups": [
+          {
+            "name": "arena",
+            "columns": 16,
+            "deadline_seconds": 180,
+            "elapsed_ms": 0
+          },
+          {
+            "name": "original_city_life",
+            "columns": 40,
+            "deadline_seconds": 180,
+            "elapsed_ms": 0
+          }
+        ],
+        "runner_started": false
+      },
+      "original_failure": "java.lang.IllegalStateException: Only the two reviewed native city-life cases may use this nine-facility preparation",
+      "qualification": false,
+      "artifacts": [
+        {
+          "role": "original_gradle_launch_log",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-native-39f334a3.log",
+          "size_bytes": 126796,
+          "sha256": "d055286f4b35faf08543a64a9686bb053978d05b67ab429c307d3d2cf6ae8e81"
+        },
+        {
+          "role": "original_native_latest_log",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-build-cf38c219/addon/build/alpha1-native/0da95e36-fcb8-4e68-85ea-7f1823d0cd68/logs/latest.log",
+          "size_bytes": 145745,
+          "sha256": "1758d6a7bfefcb232f30f0272fb8b59147f11d7b4a57405013f5a1b77110600e"
+        },
+        {
+          "role": "original_native_summary",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-build-cf38c219/addon/build/alpha1-native/0da95e36-fcb8-4e68-85ea-7f1823d0cd68/alpha1-native-summary.json",
+          "size_bytes": 41138,
+          "sha256": "57e1e59a406b6d6c7e72eddcbe4e29fccad244b51e0a5289e3cddf27dc933e06"
+        },
+        {
+          "role": "original_runtime_inputs",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-build-cf38c219/addon/build/alpha1-native/0da95e36-fcb8-4e68-85ea-7f1823d0cd68/alpha1-runtime-inputs.json",
+          "size_bytes": 6122,
+          "sha256": "45df97267205b7b1f1e8f3ecc8c8b8c52ca998a3a6b51e88c46fb521f0a66d4b"
+        },
+        {
+          "role": "original_run_marker",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-build-cf38c219/addon/build/alpha1-native/0da95e36-fcb8-4e68-85ea-7f1823d0cd68/alpha1-native.marker",
+          "size_bytes": 37,
+          "sha256": "aaeb8eb40271a5dc4d302f2b196435cd8b678982630206e42a1176645fbd056a"
+        }
+      ],
+      "outcome": "blocked_during_setup_before_test_execution",
+      "launcher": {
+        "original_log_terminal": "BUILD SUCCESSFUL in 3m 31s",
+        "native_pass": false
+      },
+      "diagnosis": {
+        "classification": "confirmed_test_setup_holder_name_mismatch",
+        "source_path": "addon/src/alpha1Test/java/com/huntersandgates/test/Alpha1NativeRunner.java",
+        "normalized_holder": "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
+        "guard_compared_to": "NativeSocietyCityLifeGameTests",
+        "matching_declared_cases": 0,
+        "required_matching_cases": 2,
+        "fixed_in_source_commit": "e1b70fad5354f8cd9999ad5f97572756cbc126d3",
+        "note": "The summary records two declared groups (16+40), but only 16 columns had been assembled when the guard failed; none was requested."
+      }
+    },
+    {
+      "source_commit": "e1b70fad5354f8cd9999ad5f97572756cbc126d3",
+      "source_tree": "ca17b6f07e6691a1fe8b374baccb3498ea89c783",
+      "run_id": "19db2d64-9d38-401a-b6e5-1157eaabd2e1",
+      "profile": "alpha1-awakening-v1",
+      "seed": 9,
+      "generator": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "summary_started_utc": "2026-12-10T19:23:16.170664120Z",
+      "summary_updated_utc": "2026-12-10T19:26:26.276805176Z",
+      "original_summary_status": "preparing",
+      "summary_pid": 184,
+      "expected_cases": 68,
+      "selected_cases": 68,
+      "outcome_rows": 68,
+      "started_cases": 0,
+      "completed_cases": 0,
+      "passed_cases": 0,
+      "failed_cases": 0,
+      "finished_batches": 0,
+      "case_counts_scope": "All outcome rows remain unstarted; zero failed rows does not mean a passing suite.",
+      "original_preparation": {
+        "retained_tickets": 24,
+        "real_ticks": 3800,
+        "groups": [
+          {
+            "deadline_seconds": 180,
+            "elapsed_ms": 111039,
+            "name": "arena",
+            "columns": 16
+          },
+          {
+            "deadline_seconds": 180,
+            "elapsed_ms": 79001,
+            "name": "original_city_life",
+            "columns": 40
+          }
+        ],
+        "runner_started": false,
+        "ready": 20,
+        "stage": "city_life",
+        "elapsed_ms": 190040,
+        "pending": 4,
+        "columns": 56,
+        "requested": 24
+      },
+      "original_failure": null,
+      "qualification": false,
+      "artifacts": [
+        {
+          "role": "original_gradle_launch_log",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-native-canonical-owners.log",
+          "size_bytes": 133369,
+          "sha256": "a1515ec9f39e8d89011b5ee4210894f3bf3c548083c1457fa55546c66b4496f0"
+        },
+        {
+          "role": "original_native_latest_log",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-build-cf38c219/addon/build/alpha1-native/19db2d64-9d38-401a-b6e5-1157eaabd2e1/logs/latest.log",
+          "size_bytes": 154504,
+          "sha256": "d81b45028bd69c0cbbbf64ee1002a4e013096267df4e621bd7e79e868742ec41"
+        },
+        {
+          "role": "original_native_summary",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-build-cf38c219/addon/build/alpha1-native/19db2d64-9d38-401a-b6e5-1157eaabd2e1/alpha1-native-summary.json",
+          "size_bytes": 41031,
+          "sha256": "36d31d28d181c2568156b89c37fc2bd95931d6125878fd7fbe1d280add25b045"
+        },
+        {
+          "role": "original_runtime_inputs",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-build-cf38c219/addon/build/alpha1-native/19db2d64-9d38-401a-b6e5-1157eaabd2e1/alpha1-runtime-inputs.json",
+          "size_bytes": 6122,
+          "sha256": "27f4c0b591cba741503478cd9fdf7d2b3554dfe5347b8b16537b5535aeb5e3a6"
+        },
+        {
+          "role": "original_run_marker",
+          "path": "/workspace/scratch/f03f2ed82af7/alpha1-build-cf38c219/addon/build/alpha1-native/19db2d64-9d38-401a-b6e5-1157eaabd2e1/alpha1-native.marker",
+          "size_bytes": 37,
+          "sha256": "121a1c4a51028d97da5ebb506d0484f9afe579bd54ea1943a47d19bdeacebe02"
+        }
+      ],
+      "outcome": "native_jvm_terminated_during_preparation_before_test_execution",
+      "launcher": {
+        "native_jvm_exit_value": 137,
+        "original_log_terminal": "BUILD FAILED in 6m 24s",
+        "native_pass": false
+      },
+      "diagnosis": {
+        "classification": "termination_cause_undetermined",
+        "preparation_deadline_exceeded": false,
+        "observed_class_assertion_failure": false,
+        "note": "The final persisted summary predates termination and remains preparing. Each recorded stage was below its 180-second deadline; no test or original runner had started. The stopped JVM could not publish a terminal result or ticket cleanup."
+      }
+    }
+  ],
+  "host_context": {
+    "causal_attribution": "undetermined",
+    "oom_counter_observation": {
+      "path": "/proc/vmstat",
+      "counter": "oom_kill",
+      "value": 1,
+      "observed_at_utc": "2026-12-10T19:27:50Z",
+      "provenance": "Direct host observation reported by the root agent in this session; not a native-run receipt.",
+      "limits": "This cumulative counter alone does not identify the victim PID, timing, responsible process or cause of the exit 137 recorded above."
+    },
+    "concurrent_authorized_native_run": {
+      "run_id": "f9d0ba80-7d68-417d-96bd-2e5f51d5d176",
+      "source_commit": "2dd6b228dd678e5e5f49de8a41f46ff661bad69a",
+      "source_tree": "d06594773958d9b63b653987fbcf465e884fcea9",
+      "authorization_context": "Separate authorized continuation reported by the root agent.",
+      "observation": "Its original native log records active preparation around the other run's last 14:26:26 progress record and after that time.",
+      "outcomes_aggregated_with_this_record": false,
+      "original_log_excerpt": [
+        "[10Dec2026 14:26:15.429] [Server thread/INFO] [com.huntersandgates.test.Alpha1NativeRunner$Run/]: HG_ALPHA1_NATIVE_SELECTED: 68 original component cases; run f9d0ba80-7d68-417d-96bd-2e5f51d5d176; source 2dd6b228dd678e5e5f49de8a41f46ff661bad69a",
+        "[10Dec2026 14:26:25.411] [Server thread/INFO] [com.huntersandgates.test.Alpha1NativeRunner$Run/]: HG_ALPHA1_NATIVE_PREPARATION_PROGRESS: 0 of 65 FULL columns; 4 pending; 200 real ticks; 9982 ms",
+        "[10Dec2026 14:26:34.155] [Server thread/INFO] [com.huntersandgates.test.Alpha1NativeRunner$Run/]: HG_ALPHA1_NATIVE_PREPARATION_PROGRESS: 0 of 65 FULL columns; 4 pending; 300 real ticks; 18724 ms"
+      ],
+      "observed_log_prefix": {
+        "path": "/workspace/scratch/325f8aab19b4/alpha1-integration/addon/build/alpha1-native/f9d0ba80-7d68-417d-96bd-2e5f51d5d176/logs/latest.log",
+        "observed_at_utc": "2026-12-10T19:31:14.001301Z",
+        "size_bytes": 161929,
+        "sha256": "c732790468f6a30e454cd5f3e0c206c662666bbbc711356f691a24b986d663c1",
+        "hash_scope": "First size_bytes bytes observed; the separate active log may append afterward. This is not a hash of its eventual complete log."
+      }
+    },
+    "conclusion": "The host counter and overlapping process are context only. No attached evidence proves that either run, a particular process, or memory pressure caused the exit 137."
+  },
+  "next_qualification": {
+    "status": "pending",
+    "required": "A fresh complete exact-source native run with original terminal summary/XML and strict verifier result.",
+    "reported_plan": "Root will serialize the next local native and rendered processes after the other authorized native process finishes and use an isolated hosted CI runner.",
+    "does_not_change_watchdog_case_timeouts_or_preparation_budgets": true
+  }
+}

@@ -1263,6 +1263,19 @@ public final class NativeSocietyCityLifeGameTests {
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
+        /** Pure original geometry, shared with normal-world preparation before any live owner is replaced. */
+        static List<InfrastructurePlan.Facility> facilitiesAt(BlockPos origin,FacilityKind...additional){
+            int x=100_000+Math.floorMod(origin.getX(),1_000)*512;
+            int z=100_000+Math.floorMod(origin.getZ(),1_000)*512;
+            List<InfrastructurePlan.Facility> all=new ArrayList<>(List.of(
+                    facility(FacilityKind.PENTHOUSE,x,z),facility(FacilityKind.TRAINING_CENTER,x+64,z),
+                    facility(FacilityKind.WORKSHOP,x+144,z),facility(FacilityKind.HOTEL,x+208,z),
+                    facility(FacilityKind.SHOP,x+256,z),facility(FacilityKind.HOSPITAL,x+304,z),
+                    facility(FacilityKind.APARTMENT,x+368,z),facility(FacilityKind.POLICE,x+416,z),
+                    facility(FacilityKind.SCHOOL,x+464,z)));
+            for(int index=0;index<additional.length;index++)all.add(facility(additional[index],x+544+index*128,z));
+            return List.copyOf(all);
+        }
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
@@ -1270,14 +1283,9 @@ public final class NativeSocietyCityLifeGameTests {
             state=SocietyServices.state(level.getServer()).cityLife();
             var field=InfrastructureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);active=(Map<ServerLevel,InfrastructureSavedData>)field.get(null);oldInfrastructure=active.remove(level);
             if(!facilities)return;
-            int x=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1_000)*512;
-            int z=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1_000)*512;
-            home=facility(FacilityKind.PENTHOUSE,x,z);training=facility(FacilityKind.TRAINING_CENTER,x+64,z);
-            workshop=facility(FacilityKind.WORKSHOP,x+144,z);hotel=facility(FacilityKind.HOTEL,x+208,z);
-            shop=facility(FacilityKind.SHOP,x+256,z);hospital=facility(FacilityKind.HOSPITAL,x+304,z);
-            apartment=facility(FacilityKind.APARTMENT,x+368,z);police=facility(FacilityKind.POLICE,x+416,z);school=facility(FacilityKind.SCHOOL,x+464,z);
-            List<InfrastructurePlan.Facility> all=new ArrayList<>(List.of(home,training,workshop,hotel,shop,hospital,apartment,police,school));
-            for(int index=0;index<additional.length;index++)all.add(facility(additional[index],x+544+index*128,z));
+            var all=facilitiesAt(helper.absolutePos(BlockPos.ZERO),additional);
+            home=all.get(0);training=all.get(1);workshop=all.get(2);hotel=all.get(3);shop=all.get(4);
+            hospital=all.get(5);apartment=all.get(6);police=all.get(7);school=all.get(8);
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
             var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
             var checkpoint=InfrastructureSavedData.create(plan);state.bind(plan.fingerprint());
@@ -1291,7 +1299,7 @@ public final class NativeSocietyCityLifeGameTests {
             }
             active.put(level,checkpoint);
         }
-        private InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
+        private static InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
             return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){

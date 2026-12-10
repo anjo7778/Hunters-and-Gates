@@ -33,15 +33,74 @@ pre-creation correction of an explicitly unsupported seed. That correction
 must occur while the target world directory is still absent. The exact compact
 country size is 1,024 blocks.
 
+Before the untouched first-spawn image, the fixture waits at least 240 actual
+native HUD ticks for startup announcements to expire. It reads the pinned
+native title and overlay timers and retained chat history: both timers must
+have expired, the chat queue must be empty, and every retained chat message
+must be at least 200 HUD ticks old. It repeats this check when taking the
+frame, leaves the native HUD visible, and never clears titles or chat. The
+`initial_hud_settled` observation records both HUD tick values, their elapsed
+ticks, the remaining timers, retained chat count and youngest age, queue size,
+and the unchanged visible UI policy. The original 180-second step limit still
+applies; missing or continuing announcements cannot be silently hidden.
+
 It reads actual generated counters and their original full-footprint completion
 owner. The player walks through the real Association doorway using ordinary
 native movement input before evaluator interaction, then walks back to the
 public forecourt. Every block interaction must use a real unobstructed native
-outline ray within ordinary survival reach. It opens the generated native SLR evaluator through block interaction,
-observes that evaluator's real session, and renders its native screen. Native
-evaluation acceptance is a separate journey; this fixture grants no class. It
-opens the existing facility-scoped Society Association page through the real
-terminal control.
+outline ray within ordinary survival reach. It opens the generated native SLR
+evaluator through block interaction, holds its real contact chamber through the
+original timers, waits for the native result, and clicks `ACCEPT RESULT` followed
+by `CLOSE RECORD`. It then opens the existing facility-scoped Society Association
+page through the real terminal and clicks `Register` and `Collect license`.
+Those actions occur before any controlled funding, hunger or relocation input.
+No session, timer, class, rank, inventory, registration or progression value is
+assigned by the fixture.
+
+The native evaluator outline extends beyond its owning block. The fixture
+selects aim points from actual outline portions inside that block so the native
+world ray can visit its owner; it accepts only a real unobstructed block hit
+within 4.5 blocks. It does not manufacture a hit result or change the evaluator's
+shape. A failed ray reports the actual eye, target and observed obstruction.
+
+After an observation relocation, the client must receive the actual expected
+lectern, crafting table or native Waystone block before interacting. A matching
+player position or a present client chunk container alone cannot establish
+that its block payload has arrived. These waits retain the original step
+deadline and do not request extra chunks or place replacement blocks.
+
+Native Waystone arrival is observed after the actual player has settled on its
+supported floor. The provider may initially deliver the player one block above
+that floor; the fixture waits for ordinary gravity and grounded state before
+recording the observation position. It never adjusts the arrival or moves the
+player to make a screenshot pass.
+
+While either real menu journey is pending, the fixture publishes a bounded
+diagnostic heartbeat every 20 client ticks. It retains the provider observer's
+original event results and the city generation owners' existing diagnostic
+snapshots, with current server time, actual player position and destination
+chunk availability. These reads do not request chunks, replay generation,
+change guard results, retry travel or complete an arrival. The
+`native_travel_diagnostics` observation is diagnostic only; it contributes no
+success attestation and cannot substitute for either actual destination.
+
+The `onboarding` observation retains before/after native class, rank, original
+reward markers, bound Hunter ID, public registration, bound Association license,
+inventory, private Gold, public Credits, System/job and native XP. Evaluation
+must supply exactly its original unopened class starter-pack item where the
+pinned native reward owner provides one, plus one bound Hunter ID. Registration
+adds exactly one bound Association license. Original SLR 1.3.3 does not provide
+an Assassin starter-pack item through this initial reward path; the fixture
+does not manufacture one. Level, XP and both wallets remain unchanged, System
+and job remain unearned, and the original evaluator session must retire.
+Same-world reopen must retain the accepted class/rank, markers, registration,
+credentials and their native item components.
+
+This is automated qualification of the initial evaluation and registration
+portion. Later supplied money and relocations remain controlled component
+inputs; Gate combat, Cartenon, earned progression and first Job Change are
+separate requirements. The entire receipt still makes no natural-survival or
+human-input acceptance claim.
 
 The following controlled inputs are recorded with exact before/after values:
 
@@ -116,16 +175,19 @@ The required attestation keys are:
 1. `normal_production_world`
 2. `unmodified_association_spawn`
 3. `native_evaluator_opened`
-4. `native_association_view`
-5. `finite_paid_purchases`
-6. `native_equipment_crafted`
-7. `native_block_discovery`
-8. `native_menu_travel`
-9. `native_food_consumed`
-10. `same_world_reopened`
-11. `native_identity_retained`
-12. `private_gold_unchanged`
-13. `clean_shutdown`
+4. `native_evaluation_accepted`
+5. `native_association_view`
+6. `native_association_registered`
+7. `native_onboarding_retained`
+8. `finite_paid_purchases`
+9. `native_equipment_crafted`
+10. `native_block_discovery`
+11. `native_menu_travel`
+12. `native_food_consumed`
+13. `same_world_reopened`
+14. `native_identity_retained`
+15. `private_gold_unchanged`
+16. `clean_shutdown`
 
 The log must contain `HUNTERS_GATES_ALPHA1_CLIENT_PASSED`. A process exit or an
 intermediate `running` receipt is insufficient. Native crashes, missing
@@ -138,8 +200,8 @@ terrain admission remain failures with their actual current step.
 | --- | --- |
 | `01-creation` | Alpha compact settlement creation settings |
 | `02-first-spawn` | Untouched native survival spawn at the actual Association |
-| `03-evaluator` | Actual native SLR evaluator screen and session |
-| `04-association` | Existing physical Association's scoped Society page |
+| `03-evaluator` | Actual native SLR evaluator screen after accepting its original result |
+| `04-association` | Physical Association's scoped Society page after registration and license collection |
 | `05-shop-before` | Actual finite shop services before the purchase |
 | `06-shop-after` | Actual shop response after paid bread purchase |
 | `07-workshop` | Actual workshop services and finite materials |

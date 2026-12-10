@@ -40,6 +40,15 @@ public final class JudgmentVesselClaim {
     /** Wrap the actual native selection entry point; all other Vessel requests pass unchanged. */
     public static void select(ServerPlayer owner,String type,String identity,Runnable original){
         if(!isSoulWarden(identity)){original.run();return;}
+        // This wrapper runs outside the native HEAD policy injection. Refuse a
+        // deferred acquisition before requestSelectionScreen can create native
+        // PlayerPersisted selection state, even for an otherwise qualified player.
+        // Legacy selection and the saved identity/recovery owners remain unchanged.
+        if(!com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement("judgment")){
+            if(owner!=null&&owner.getServer()!=null&&owner.getServer().isSameThread())
+                owner.sendSystemMessage(Component.literal("This class advancement is reserved for a later release. Existing earned jobs are preserved."));
+            return;
+        }
         if(SELECTING.get()!=null||!ready(owner)||!Vessel.Kind.MONARCH.legacyType().equalsIgnoreCase(type==null?"":type)){
             if(owner!=null&&owner.getServer()!=null&&owner.getServer().isSameThread()){
                 owner.sendSystemMessage(Component.literal("Soul Warden requires a native hunter class, earned native Job Change eligibility and a completed Trial of Judgment. Return to the Overworld before claiming."));

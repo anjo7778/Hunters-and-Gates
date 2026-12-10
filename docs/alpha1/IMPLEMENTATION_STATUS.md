@@ -50,3 +50,17 @@ passing build or earlier source does not satisfy another row.
 The Alpha 1 workflow has no publisher and only read permission. Its build job is
 supporting evidence; it cannot by itself approve a release. The original full
 city/transport workflows and inventories remain intact for their existing lanes.
+
+## Retained qualification history
+
+[Source 90093053 / workflow run 48617724151](qualification-90093053.md) has a
+source-bound record and original artifact hashes. Its supporting build and ten
+legacy optional-Society cases passed. Its installed two-process pass used a
+180-second watchdog and does not qualify the restored ordinary limit. Its native
+Alpha inventory was interrupted after five failures, its rendered journey
+failed, and its legacy class selector failed before execution. It remains
+unqualified; none of the acceptance rows above is closed by this record.
+
+The record separately identifies the later original 170-case legacy class pass
+at source `2b7446227099fd190bad1b2547addfcee43c87dd`. That component result applies
+only to its own source and does not replace the remaining Alpha acceptance gates.

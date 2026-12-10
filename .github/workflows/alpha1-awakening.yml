@@ -366,11 +366,11 @@ jobs:
           from pathlib import Path
           import subprocess, sys
           sys.path.insert(0, str(Path('tools').resolve()))
-          from verify_hunter_classes import EXPECTED
+          from verify_hunter_classes import diagnostic_filter
           # The original inventory remains authoritative. This separate legacy
           # pass retains advanced and archival regressions, without exposing
           # those acquisitions in the Alpha 1 production profile.
-          selected = '^(?:' + '|'.join(sorted(EXPECTED)) + ')$'
+          selected = diagnostic_filter(Path.cwd())
           subprocess.run(['./gradlew', '--no-daemon', '-PfullPackRuntime=true',
                           '-PgameTestFilter=' + selected, ':runGameTestServer'],
                          cwd='addon', check=True, timeout=1800)

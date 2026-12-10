@@ -393,6 +393,13 @@ def focusedClasses = 'gameTest-' + gameTestProfile
 def alpha1RunId = UUID.randomUUID().toString()
 def alpha1NativeDirectory = "alpha1-native/${alpha1RunId}"
 def alpha1ClientDirectory = "alpha1-client/${alpha1RunId}"
+def alpha1NaturalRunId = providers.gradleProperty('alpha1NaturalRun').getOrElse(alpha1RunId)
+def alpha1NaturalResume = providers.gradleProperty('alpha1NaturalResume').getOrElse('false')
+if (!(alpha1NaturalRunId ==~ /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/)
+        || !(alpha1NaturalResume in ['true', 'false'])
+        || alpha1NaturalResume == 'true' && !providers.gradleProperty('alpha1NaturalRun').isPresent())
+    throw new GradleException('Natural Alpha resume requires its complete retained UUID and explicit true/false resume selection.')
+def alpha1NaturalDirectory = "alpha1-natural/${alpha1NaturalRunId}"
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
     (fullPackRuntime || it.projectID != null && requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport' || currencyRuntime && it.runtimeGroup == 'currency' || foodRuntime && it.runtimeGroup == 'food') &&
@@ -832,6 +839,16 @@ neoForge {
             systemProperty 'huntersgates.alpha1Source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             systemProperty 'huntersgates.alpha1Run', alpha1RunId
             programArguments.addAll('--username', 'HG_Alpha1_Test', '--width', '1280', '--height', '720')
+        }
+        alpha1NaturalClient {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir(alpha1NaturalDirectory).get().asFile
+            systemProperty 'huntersgates.alpha1NaturalObservation', 'true'
+            systemProperty 'huntersgates.alpha1Source', providers.environmentVariable('GITHUB_SHA').getOrElse('unbound')
+            systemProperty 'huntersgates.alpha1Run', alpha1NaturalRunId
+            programArguments.addAll('--username', 'HG_Alpha1_Play', '--width', '1280', '--height', '720')
         }
         clientSmoke {
             client()
@@ -1695,6 +1712,26 @@ def prepareAlpha1ClientEnvironment = tasks.register('prepareAlpha1ClientEnvironm
     }
 }
 tasks.named('runAlpha1Client').configure { dependsOn prepareAlpha1ClientEnvironment }
+
+// Manual play starts at the normal title screen. Preparation owns only its new
+// directory; an explicit resume verifies retained inputs without replacing any.
+def prepareAlpha1NaturalClientEnvironment = tasks.register('prepareAlpha1NaturalClientEnvironment', Exec) {
+    group = 'verification'
+    description = 'Prepares or verifies an isolated, source-bound Alpha client with passive observation only.'
+    dependsOn verifyPinnedDependencies, generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack,
+            generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack
+    workingDir rootProject.projectDir.parentFile
+    doFirst {
+        if (!alpha1Runtime || currencyBackend != 'preserve')
+            throw new GradleException('Natural Alpha play requires -Palpha1Runtime=true and its unchanged preserve currency policy.')
+        commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                'tools/alpha1_natural_client.py', '--source', providers.environmentVariable('GITHUB_SHA').getOrElse(''),
+                '--run', alpha1NaturalRunId, '--runtime-profile', gameTestProfile,
+                '--runtime-files', groovy.json.JsonOutput.toJson((runtimeMods + alpha1Waystones.mods).collect { it.filename })
+        if (alpha1NaturalResume == 'true') args '--resume'
+    }
+}
+tasks.named('runAlpha1NaturalClient').configure { dependsOn prepareAlpha1NaturalClientEnvironment }
 
 def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
     group = 'verification'

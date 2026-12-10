@@ -106,7 +106,8 @@ public final class Alpha1ClassesGameTests {
         int restoredJobs = 0;
         for (var vessel : VesselRegistry.all()) {
             if (HunterAdvancements.permitsNewVessel(vessel)) continue;
-            try (var original = TestHunters.awakened(helper); var restored = TestHunters.unawakened(helper)) {
+            try (var original = TestHunters.awakened(helper);
+                    var restored = TestHunters.unawakenedForProfile(helper, original.player.getGameProfile())) {
                 var claims = VesselClaimSavedData.get(helper.getLevel().getServer().overworld());
                 UUID owner = original.player.getUUID();
                 try {
@@ -123,9 +124,10 @@ public final class Alpha1ClassesGameTests {
                     preserveUnknownLegacy(original);
                     helper.assertTrue(claims.tryClaim(claimKey(vessel), owner, 0), "Install only this fixture's declared historical native claim");
                     restored.player.load(original.player.saveWithoutId(new CompoundTag()));
-                    helper.assertTrue(restored.player.getUUID().equals(owner)
-                                    && VesselRegistry.of(restored.player).filter(v -> v.id().equals(vessel.id())).isPresent(),
-                            "Actual player NBT restore retains the historical native identity: " + vessel.id());
+                    helper.assertTrue(restored.player.getUUID().equals(owner),
+                            "Actual player NBT restore retains its original authenticated owner: " + vessel.id());
+                    helper.assertTrue(VesselRegistry.of(restored.player).filter(v -> v.id().equals(vessel.id())).isPresent(),
+                            "Actual player NBT restore retains the historical native Vessel: " + vessel.id());
                     var before = Snapshot.capture(restored);
                     helper.assertTrue(HunterAdvancements.permitsAssignment(restored.player, vessel),
                             "The release policy permits recovery of the same persisted earned identity: " + vessel.id());
@@ -275,7 +277,16 @@ public final class Alpha1ClassesGameTests {
                     player.hasData(PowerProfiles.PROGRESSION) ? player.getData(PowerProfiles.PROGRESSION).copy() : new CompoundTag());
         }
         void assertUnchanged(GameTestHelper helper, TestHunters fixture, String operation) {
-            helper.assertTrue(equals(capture(fixture)), operation + " preserves the complete native capability, claim ledger, inventory and legacy progression");
+            var actual = capture(fixture);
+            NativeStateAssertions.exactCompound(helper, nativeState, actual.nativeState, operation + " native capability");
+            NativeStateAssertions.exactCompound(helper, persistent, actual.persistent, operation + " native persistence");
+            NativeStateAssertions.exactCompound(helper, claims, actual.claims, operation + " complete claim ledger");
+            helper.assertTrue(inventory.equals(actual.inventory), operation + " preserves every inventory item and native component");
+            helper.assertTrue(familyPresent == actual.familyPresent && family.equals(actual.family),
+                    operation + " preserves the exact legacy family and attachment presence");
+            helper.assertTrue(progressionPresent == actual.progressionPresent,
+                    operation + " preserves the legacy progression attachment presence");
+            NativeStateAssertions.exactCompound(helper, progression, actual.progression, operation + " legacy progression");
         }
     }
 }

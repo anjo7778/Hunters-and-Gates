@@ -3,10 +3,86 @@ import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import json
+import re
 
-from tools.verify_hunter_classes import EXPECTED, verify
+from tools.verify_hunter_classes import EXPECTED, MAX_FILTER_LENGTH, diagnostic_filter, verify
 from tools.verify_hunter_class_rendered import verify as verify_rendered
 from tools.verify_hunter_class_rendered import ADVANCEMENT_CONTROLS, ROLES, verify_advancement_controls
+
+
+class NativeClassSelectionTests(unittest.TestCase):
+    def write_source(self, root, names, extra=''):
+        path = Path(root) / 'addon/src/gameTest/java/SelectionFixture.java'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('\n'.join('@GameTest(template="empty")\n'
+                                  'public static void ' + name + '(GameTestHelper helper) {}'
+                                  for name in names) + '\n' + extra, encoding='utf-8')
+        return path
+
+    def test_current_source_selects_all_170_without_the_old_prefix_collisions(self):
+        expression = diagnostic_filter(Path(__file__).resolve().parents[1])
+        self.assertLessEqual(len(expression), MAX_FILTER_LENGTH)
+        self.assertEqual(len(EXPECTED), 170)
+        pattern = re.compile(expression, re.I)
+        for name in EXPECTED:
+            self.assertIsNotNone(pattern.search(name))
+            self.assertIsNotNone(pattern.search(name.upper()))
+        # These unrelated cases collided with the older class workflow's fixed
+        # short prefixes. The Alpha selection must not execute them accidentally.
+        excluded = (
+            'configuredStructureAdjacencyAndFlatteningKeepNativeRules',
+            'nativeLongFrameFollowsTwoPhysicalRoadCornersAndPersistsParked',
+            'transformedCityFactorFailsClosedAndPreservesForeignNativeGeneration',
+            'crashedNativeFreightRetainsExactParcelUntilTimedRecoveryAndReturnsOnlyAtTheActualGarage',
+            'configuredMansionAndOutpostUseActualListAndRejectChangedConfiguration',
+            'naturalPlacementPreservesConstructionAndStillWritesOutsideItsVolume',
+            'disabledHungerMakesRealMealsOptionalAndRationsHalveActivityCost',
+            'selectedStreetMarkingsKeepTheOriginalPhysicalDenials',
+            'huntersgates:family_player_fire',
+            'huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket',
+        )
+        for name in excluded:
+            with self.subTest(name=name):
+                self.assertIsNone(pattern.search(name))
+
+    def test_added_neighbor_cannot_widen_a_required_name(self):
+        chosen = min(EXPECTED)
+        excluded = chosen + 'unrelated'
+        with tempfile.TemporaryDirectory() as root:
+            self.write_source(root, sorted(EXPECTED) + [excluded])
+            expression = diagnostic_filter(Path(root))
+            pattern = re.compile(expression)
+            self.assertTrue(all(pattern.search(name) for name in EXPECTED))
+            self.assertIsNone(pattern.search(excluded))
+
+    def test_missing_duplicate_and_unsupported_source_methods_stop_before_launch(self):
+        names = sorted(EXPECTED)
+        scenarios = (
+            (names[:-1], '', 'Missing required'),
+            (names + [names[0]], '', 'Duplicate annotated'),
+            (names, '@GameTest(template="empty") void unsupported(GameTestHelper helper) {}', 'Unsupported annotated'),
+        )
+        for selected, extra, reason in scenarios:
+            with self.subTest(reason=reason), tempfile.TemporaryDirectory() as root:
+                self.write_source(root, selected, extra)
+                with self.assertRaisesRegex(ValueError, reason):
+                    diagnostic_filter(Path(root))
+
+    def test_comments_cannot_supply_a_missing_native_case(self):
+        names = sorted(EXPECTED)
+        with tempfile.TemporaryDirectory() as root:
+            self.write_source(root, names[:-1], '/* @GameTest(template="empty")\n'
+                              'public static void ' + names[-1] + '(GameTestHelper helper) {} */')
+            with self.assertRaisesRegex(ValueError, 'Missing required'):
+                diagnostic_filter(Path(root))
+
+    def test_complete_literal_inventory_cannot_raise_the_native_filter_limit(self):
+        # Making every required name a prefix of an excluded case forces exact
+        # matching again. Fail explicitly instead of loosening the test-mod bound.
+        with tempfile.TemporaryDirectory() as root:
+            self.write_source(root, sorted(EXPECTED) + [name + 'unrelated' for name in sorted(EXPECTED)])
+            with self.assertRaisesRegex(ValueError, 'unchanged test-mod filter limit'):
+                diagnostic_filter(Path(root))
 
 
 class NativeClassReceiptTests(unittest.TestCase):

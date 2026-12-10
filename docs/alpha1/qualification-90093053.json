@@ -1,0 +1,3535 @@
+{
+  "schema": 1,
+  "kind": "alpha1_source_qualification_record_v1",
+  "source_commit": "90093053751e85acca14901397538c73060998e0",
+  "source_tree": "655c9fa95f2d9bd6a6c49d76697294cc6566ef60",
+  "status": "not-qualified",
+  "qualification": false,
+  "release_ready": false,
+  "publication_allowed": false,
+  "main_merge_allowed": false,
+  "studio_activation_allowed": false,
+  "scope": "Historical evidence for one exact source and workflow run; later commits and inferred partial outcomes do not satisfy unfinished gates.",
+  "ci": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "workflow": ".github/workflows/alpha1-awakening.yml",
+    "run_id": 48617724151,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48617724151",
+    "build_artifact_id": 16437804386,
+    "build_artifact_name": "alpha1-build-90093053751e85acca14901397538c73060998e0-1"
+  },
+  "candidate": {
+    "version": "0.7.0-alpha.1",
+    "profile": "alpha1-awakening-v1",
+    "descriptor_sha256": "7dc991dff66a55c06983dc8f701a0609da6e75b7fd0c9a55878d44dabde052d8",
+    "addon_filename": "huntersgates-0.7.0-alpha.1.jar",
+    "addon_sha256": "d6cef110b14abf725391f5abaeef3ca1d78db96dba7c71ade7efedcdaa52c6e3",
+    "addon_size": 21533581,
+    "definition_sha256": {
+      "manifest.json": "400f3826c3db77f494f55c44477fe9afaed25cc0058750609083a01220192861",
+      "pack.lock.json": "ab0c1e1c9d8962896d3eec4c8c70ae68472a05357bc6a380c4afbd56a9f1242b"
+    },
+    "third_party_pins": 24,
+    "status": "prepared-not-accepted",
+    "new_world_only": true
+  },
+  "archives": [
+    {
+      "path": "alpha1-ci-90093053-installed.zip",
+      "size": 194654,
+      "sha256": "946f88c1882bef46e17493ef653be7ae96d6bdd611bf29fe6402ccee0d1967a0",
+      "extracted_members_verified_identical": 9
+    },
+    {
+      "path": "alpha1-ci-90093053-legacy-classes.zip",
+      "size": 11542,
+      "sha256": "ea93be2204aa61cf6bbbe94e37f8f2e81834aa0e4b144bdfc7f49ebf2c4d1710",
+      "extracted_members_verified_identical": 2
+    },
+    {
+      "path": "alpha1-ci-90093053-native.zip",
+      "size": 20307786,
+      "sha256": "9c84a4924c13af10f60a41f7a94adbb08cb33bedf3d048ac61ff5062bfd32d84",
+      "extracted_members_verified_identical": 166
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered.zip",
+      "size": 2052864,
+      "sha256": "b66430c9bdae9ab07e908ead14633581e0e699c4fdfacdeed4787d0a7d638390",
+      "extracted_members_verified_identical": 105
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society.zip",
+      "size": 40678,
+      "sha256": "b67c3a450048da481d72cc5b48e5a87052e59c212230b8caaf4d508d2e1bd7e6",
+      "extracted_members_verified_identical": 10
+    },
+    {
+      "path": "alpha1-hosted-build-90093053.zip",
+      "size": 42246584,
+      "sha256": "fa24e0a702b43b77e6ebcb95ee1572ae98b0979b88ae024b4cbde2fd74748753",
+      "extracted_members_verified_identical": 735
+    }
+  ],
+  "original_files": [
+    {
+      "path": "alpha1-ci-90093053-build-original.log",
+      "size": 645259,
+      "sha256": "d6392ea6f827c04c677b619238349b34efa4ad865ad50b6e84675e62c0c5bc6d"
+    },
+    {
+      "path": "alpha1-hosted-build-90093053/test-results/alpha1/build/candidate-build-identity.json",
+      "size": 478,
+      "sha256": "6defa73905b11a92db83bb3aa135dbdd14bf2761d2552c0bea9179e76e1c6604"
+    },
+    {
+      "path": "alpha1-hosted-build-90093053/addon/build/alpha1-candidate/candidate.json",
+      "size": 15623,
+      "sha256": "7dc991dff66a55c06983dc8f701a0609da6e75b7fd0c9a55878d44dabde052d8"
+    },
+    {
+      "path": "alpha1-hosted-build-90093053/addon/build/libs/huntersgates-0.7.0-alpha.1.jar",
+      "size": 21533581,
+      "sha256": "d6cef110b14abf725391f5abaeef3ca1d78db96dba7c71ade7efedcdaa52c6e3"
+    },
+    {
+      "path": "alpha1-hosted-build-90093053/addon/build/alpha1-candidate/manifest.json",
+      "size": 1628,
+      "sha256": "400f3826c3db77f494f55c44477fe9afaed25cc0058750609083a01220192861"
+    },
+    {
+      "path": "alpha1-hosted-build-90093053/addon/build/alpha1-candidate/pack.lock.json",
+      "size": 16140,
+      "sha256": "ab0c1e1c9d8962896d3eec4c8c70ae68472a05357bc6a380c4afbd56a9f1242b"
+    },
+    {
+      "path": "alpha1-ci-90093053-installed/build-binding.json",
+      "size": 581,
+      "sha256": "8c920f70f210cc0c017d52b6138ef743aa25e02022941aa1d4427bb9828f5ac4"
+    },
+    {
+      "path": "alpha1-ci-90093053-installed/qualification/result.json",
+      "size": 29081,
+      "sha256": "5d23e216c12424333cb3b085b0f8feb0bb30257f6c591cffba861b6514fbed9e"
+    },
+    {
+      "path": "alpha1-ci-90093053-installed/qualification/installer.log",
+      "size": 483927,
+      "sha256": "1996792d5e0d13004bf03debb6d61555651c3dd0019310d8e7f963a7f926a1d9"
+    },
+    {
+      "path": "alpha1-ci-90093053-installed/qualification/server-console.log",
+      "size": 130384,
+      "sha256": "16603944fe843b42497259c30c52536a088299466ad4f3a60ed89bc96f4814f8"
+    },
+    {
+      "path": "alpha1-ci-90093053-installed/qualification/server-reopen-console.log",
+      "size": 84337,
+      "sha256": "b14ddb35e0999261d3ed6d9cd16ecef00ff9ff7923cec6145442f08a326459ec"
+    },
+    {
+      "path": "alpha1-ci-90093053-installed/qualification/junit.xml",
+      "size": 161,
+      "sha256": "08905a16ab42312df6cd7fed592424e7d97f68777f56dc9bae3b7776a48a9789"
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society/test-results/alpha1/optional-society/result.json",
+      "size": 2463,
+      "sha256": "578bc1917ec7f450a08a7f67f432b63d60dde1563dc8048c90502faad2951cc3"
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society/test-results/alpha1/optional-society/launch-console.log",
+      "size": 125907,
+      "sha256": "54ce51377cd390d27ef1b6992015961a52e7a552ad702f3b8548c1842dfe179f"
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society/test-results/alpha1/optional-society/reader-console.log",
+      "size": 67,
+      "sha256": "21975e960022a5ab8f614454acb6ecce05199b0f7dcd5fc99cdd7df1bdafcaa3"
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society/addon/build/gametest-without-society/optional-society.marker",
+      "size": 37,
+      "sha256": "bb2d02278d1ea8f755d436609d799f82918d0f19a89cb49fb4002cab4449c5aa"
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society/addon/build/gametest-without-society/optional-society-host.json",
+      "size": 1336,
+      "sha256": "e899e2995516f6919173e28b32075b8b716893aedd65d2ac1487449ce8d79d77"
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society/addon/build/gametest-without-society/optional-society-runtime.json",
+      "size": 5662,
+      "sha256": "83bbfebb9b03cf2035e7306b528501899f3b1192e94cabe226e55e5b67d3a5e4"
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society/addon/build/gametest-without-society/gametest-results.xml",
+      "size": 1309,
+      "sha256": "9413f72f23415a21b56ced6a0f632d30f4f4429492b3bb4436979246a06434dc"
+    },
+    {
+      "path": "alpha1-ci-90093053-without-society/addon/build/gametest-without-society/logs/latest.log",
+      "size": 63542,
+      "sha256": "1cad2c374a835ae28103828da25ea82d5521e33164f12acfba88631e95612ded"
+    },
+    {
+      "path": "alpha1-ci-90093053-native/addon/build/alpha1-native/4a4e871f-a883-4cff-91ff-2a682cfef4eb/alpha1-native.marker",
+      "size": 37,
+      "sha256": "32d417f8d4081923cfd5b0de1356e2bf1fe5e8c3630b7f1f2dd4468026ff7dbd"
+    },
+    {
+      "path": "alpha1-ci-90093053-native/addon/build/alpha1-native/4a4e871f-a883-4cff-91ff-2a682cfef4eb/alpha1-runtime-inputs.json",
+      "size": 6122,
+      "sha256": "175906530bd6635867812ad875891341d0f1b186a99dc1bd1434c94a96bc48fe"
+    },
+    {
+      "path": "alpha1-ci-90093053-native/addon/build/alpha1-native/4a4e871f-a883-4cff-91ff-2a682cfef4eb/alpha1-native-summary.json",
+      "size": 34092,
+      "sha256": "16dd9eec160201801f7acecc11c0ffe9a5fd594df4b57a3044e40258a1745241"
+    },
+    {
+      "path": "alpha1-ci-90093053-native/addon/build/alpha1-native/4a4e871f-a883-4cff-91ff-2a682cfef4eb/gametest-results.partial.xml",
+      "size": 3610,
+      "sha256": "fd15c591e7b7f49349fefbc2e5d5750d9046037a224cfade8a6a4fd4af331197"
+    },
+    {
+      "path": "alpha1-ci-90093053-native/addon/build/alpha1-native/4a4e871f-a883-4cff-91ff-2a682cfef4eb/server.properties",
+      "size": 1390,
+      "sha256": "ddd4c131e47e7f66165b9fad94317a5e6d8906cf014817a976d0fc1f45176fe3"
+    },
+    {
+      "path": "alpha1-ci-90093053-native/addon/build/alpha1-native/4a4e871f-a883-4cff-91ff-2a682cfef4eb/logs/latest.log",
+      "size": 209462,
+      "sha256": "90e03d693bb16020a50644f8fc9682fb027d6ddea808c5ebbcbf5e61f7db32b1"
+    },
+    {
+      "path": "alpha1-ci-90093053-native/addon/build/alpha1-native/4a4e871f-a883-4cff-91ff-2a682cfef4eb/crash-reports/crash-2026-12-10_18.52.23-server.txt",
+      "size": 54414,
+      "sha256": "f04abcd84675208a04a21e8dfc1f3b63b8f1912bd522dbd84c3d494910c1a84a"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/addon/build/alpha1-client/254c9bd1-1135-41ca-8b78-1d588ae7f6fc/alpha1-client-evidence/result.json",
+      "size": 5537,
+      "sha256": "d22be15a28611f66bbcdcfae1cde60f3edb8283cb0d5ec9cdde064e7b502809f"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/addon/build/alpha1-client/254c9bd1-1135-41ca-8b78-1d588ae7f6fc/alpha1-runtime-inputs.json",
+      "size": 6122,
+      "sha256": "175906530bd6635867812ad875891341d0f1b186a99dc1bd1434c94a96bc48fe"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/addon/build/alpha1-client/254c9bd1-1135-41ca-8b78-1d588ae7f6fc/alpha1-client.marker",
+      "size": 37,
+      "sha256": "2f8972e5ae614f44de47cbb869e4e28d88cd04c738ef2a92d70228769c82a249"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/addon/build/alpha1-client/254c9bd1-1135-41ca-8b78-1d588ae7f6fc/logs/latest.log",
+      "size": 489442,
+      "sha256": "a32f4e9d8907868c5a7508659302965e6930c0b23c005848e44072f040e726e4"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/test-results/alpha1/rendered/build-binding.json",
+      "size": 677,
+      "sha256": "79a49ff48b8fd7ff39b5c6ced14990adc337efe0380f2ac8084ff1c48b79a97b"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/test-results/alpha1/rendered/launch-console.log",
+      "size": 549100,
+      "sha256": "0fd184201bc3aaca66afa08e3db132f78b26232d3de5985ebbd351259523b15b"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/test-results/alpha1/rendered/verifier-console.log",
+      "size": 844,
+      "sha256": "c7109229cae403d9f6058cbc4d78d71d89b01fe661c6bf4c98589fdef0462dc3"
+    },
+    {
+      "path": "alpha1-ci-90093053-legacy-classes/addon/build/gametest-world/logs/latest.log",
+      "size": 27040,
+      "sha256": "371e97600f499dd3591ec6facc95e9e38c6bfbdc10c6a0130c88bbac00e8c8bc"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/addon/build/alpha1-client/254c9bd1-1135-41ca-8b78-1d588ae7f6fc/alpha1-client-evidence/01-creation.png",
+      "size": 105068,
+      "sha256": "e11ec20bcdd392b298b5252dc06d91913c1fcd7db1ad22ee54a372695125f736"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/addon/build/alpha1-client/254c9bd1-1135-41ca-8b78-1d588ae7f6fc/alpha1-client-evidence/02-first-spawn.png",
+      "size": 465607,
+      "sha256": "a98555b92cc81b9be0f55e571462d4e3781570c92abedfbf519ff0847d0de74a"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/addon/build/alpha1-client/254c9bd1-1135-41ca-8b78-1d588ae7f6fc/alpha1-client-evidence/diagnostics/01-failure.json",
+      "size": 702,
+      "sha256": "e0514b40fd67c27a0ac46bf939d7ceca179f39705f3c94d74fe8ad85cd90ea49"
+    },
+    {
+      "path": "alpha1-ci-90093053-rendered/addon/build/alpha1-client/254c9bd1-1135-41ca-8b78-1d588ae7f6fc/alpha1-client-evidence/diagnostics/01-failure.png",
+      "size": 189881,
+      "sha256": "ceb4c4390ebd5ea84733ecf40ad97becd636b5a751e67e142fc4dc6093ffde70"
+    }
+  ],
+  "build": {
+    "status": "passed_supporting_gate_only",
+    "python": {
+      "tests": 1634,
+      "seconds": 163.01,
+      "terminal": "OK",
+      "evidence": "alpha1-ci-90093053-build-original.log"
+    },
+    "jvm": {
+      "suites": 328,
+      "tests": 1517,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_identity_inventory": [
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.AnimatedEffectTest.xml",
+          "sha256": "a1f3c08de56a72884e09cc4e3a83180853f73cade51f06340ef5acfe3d61d262",
+          "size": 1026,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.AppearanceProjectTest.xml",
+          "sha256": "548ef30a5ec2480b295040ea0e0ea84127fc088d8b977ff330fdc3ad1a8cf16b",
+          "size": 1092,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.ClientReceiptClockTest.xml",
+          "sha256": "6d9d8ed6476285969369886bc769a5b14fa470e33b0e445fc46eefddfaec05b5",
+          "size": 939,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.CreatureMeshTest.xml",
+          "sha256": "05608b40854671ce65718f8a0afc9f82d70b70bcdeb6aed85cff062baf15ebe4",
+          "size": 667,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.EffectMeshTest.xml",
+          "sha256": "3c4c38c880435d988e2f56dc8d954ced8b3d3d8f3a80b3280625cc62c6f1c3e5",
+          "size": 1041,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.EquipmentAppearanceTest.xml",
+          "sha256": "4542c11958f629212378a03fc4660687391b384e1c833d77f7090e3cf2e04238",
+          "size": 771,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.EquipmentLayersTest.xml",
+          "sha256": "df0c777e405f4b9eb3252364768ce9a440d1b5e21daafad46376a32abccb07f6",
+          "size": 761,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.FaceAnimationTest.xml",
+          "sha256": "e85fb3207f7ea5481279e24b24cbc1c6f9470d55dffaabe8fb396b6e28bf63b2",
+          "size": 739,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.GateAppearanceTest.xml",
+          "sha256": "6d909ffef197584857187ad366cedc99c13263c0848b89b62f55149c42bce866",
+          "size": 1028,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.GateInspectionTest.xml",
+          "sha256": "ddab153a242bb5d589a4e04c23675f45c7b574dcd50a7020e120594bbceba273",
+          "size": 760,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.MeshPreparationCacheTest.xml",
+          "sha256": "56ab6d8de930e5e7233cc313ef245babf6b66c0e76ab9c1bd9989fab88a2d0aa",
+          "size": 688,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.PaintedJudgmentMaskTest.xml",
+          "sha256": "f36bc7038edceef6d05552b06813eda0f8b7d1a1909fb3e3f4afb22ac41f973f",
+          "size": 634,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.PowerIconCatalogTest.xml",
+          "sha256": "355c939b801de32af801d7f7a42cbb34222f3d5b0875e29289ac334d9111c661",
+          "size": 749,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.SansAppearanceTest.xml",
+          "sha256": "ce8628f1f79052ec3de7e8da4b1b4df8cd83687fc624ea58ba3da58fa93661e2",
+          "size": 913,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.SansEyePulseTest.xml",
+          "sha256": "f6cbe1046334484cf8449ce6f1773380d88cbf072dc562577d7b0b3e059596c1",
+          "size": 754,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.SansEyeSettingsTest.xml",
+          "sha256": "2a037386d4d4631efa035ecb968a6147cda1537e7b3ffcf067cd51861a26b5bc",
+          "size": 1036,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.SkinPngRulesTest.xml",
+          "sha256": "da663fbd2a8a2a7326292e9a82eeda6f2401ca3e4549c96a8f97bbd2637121c6",
+          "size": 861,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.SkinShellEdgesTest.xml",
+          "sha256": "ad6cbc62a0c65eb7f2d62787c2bbf81782acc03c13de3018858988c13dd7d003",
+          "size": 1030,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.appearance.SlsIconPinTest.xml",
+          "sha256": "16df099a5d03d44afbe2bfc948d6e04ac3fc1aec706ad0af3e37b8ca9b113e80",
+          "size": 465,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.bestiary.LargeMonsterRigTest.xml",
+          "sha256": "9997233c3e3656bc2636a772aadfcebd5028a898805b5d4cf87bc5b7e067a7aa",
+          "size": 622,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.bestiary.MonsterAttackCycleTest.xml",
+          "sha256": "025a2357e13295224de1f0391578db054f9db5d3b4a9a578791a4b8ae19e7c13",
+          "size": 928,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.bestiary.SlimeRigTest.xml",
+          "sha256": "467ef48eb9318f209d1db41efdc624ab0704b016dd336ee78fdea3c64d2aa28b",
+          "size": 604,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.city.infrastructure.AwakeningSettlementPolicyTest.xml",
+          "sha256": "54d090ac80a32638fb9b88c8e126df01473d1e8a34b28cf0f6d98104816d65ab",
+          "size": 535,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.city.infrastructure.BoundedIdentityCacheTest.xml",
+          "sha256": "461df6ec7ce08955a578068a47cfa750993b554c4d507f09b21c35cab981379e",
+          "size": 846,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.city.infrastructure.InfrastructureChunkLookupTest.xml",
+          "sha256": "ca5cb56c7e56442848d8dc1023ea30bcf688ecc0ccc90c7a6cb42f16b63b10cc",
+          "size": 709,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.city.infrastructure.ModernFeatureOrderTest.xml",
+          "sha256": "5cedfdd7a737487c36573c7742157a7d977657b90a48502b35de47ad9fcce9df",
+          "size": 1803,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.city.infrastructure.NativeParkingEndpointTest.xml",
+          "sha256": "cd0b13f2eadd98e453ee25595d51fd64572b8ee87b813360f52d9b37b112c647",
+          "size": 1976,
+          "tests": 9
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.citylife.CityHistoryEventsTest.xml",
+          "sha256": "e4e88941014661917c2126b1ed61b4016fab754a88792f1a1c21abbe2d534fc5",
+          "size": 672,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.citylife.CityLifeStateTest.xml",
+          "sha256": "c8a3ac94cf1e7725a3d0597d1adc23a47a5aef2d3b000fd6c06615f7f1f0c878",
+          "size": 3462,
+          "tests": 20
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.citylife.IncidentIntegrationEventsTest.xml",
+          "sha256": "413c5a618fe0658f324e5b14fb6d7b8aeda8c9f4fb56c618288c4fe5d71f5c64",
+          "size": 526,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.classes.ClassArchiveSerializerTest.xml",
+          "sha256": "593e3a1d0dfba738732a0aa98f1c7b230deec520766a1ba441f9fdc389036278",
+          "size": 836,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.classes.HunterRoleTest.xml",
+          "sha256": "9b0e17b89b6eb788318351be293426f606ff3b821a7c644cb4cba6f239eebd08",
+          "size": 1030,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.PhoneCivicLayoutTest.xml",
+          "sha256": "b8d0f205e38304e79b01081840c13cbc77ee9aab4dbf989f0c5eb55647e0dbf3",
+          "size": 617,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.controls.ControlPlanTest.xml",
+          "sha256": "1619f1e8975be3c7b25eb2f2787b83281737cb8d19383556d47f1efa72e6a348",
+          "size": 2542,
+          "tests": 14
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.controls.NativeOptionsFileTest.xml",
+          "sha256": "1aa2f15872ad486aef2fe0ff0316dcd6783afc2973d2837c0bdde4be9d06c1ff",
+          "size": 1489,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.AcademyArchiveTest.xml",
+          "sha256": "6a226e21786606d99549e2de4f02fef5cc951b8379dabca4a22b4e67fb513c38",
+          "size": 1436,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.AvailabilityPresentationTest.xml",
+          "sha256": "3b657a656c0fd42cc3de7376b1399ff449d2236cb2e76351b0a66d018a281d15",
+          "size": 795,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.AwakeningPresentationTest.xml",
+          "sha256": "ebcb247da23f32a3641fc3de9d3896f413bb80a06854c9a03ad28ddb5474a1f8",
+          "size": 649,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.ChoiceLayoutTest.xml",
+          "sha256": "4fa39e7e4c77862d7a8f3a9c248e973669b963747b117698203795021d685492",
+          "size": 479,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.CivicInputStyleTest.xml",
+          "sha256": "9c2c537bbc7b057bcb8dab6095a676d36c191cde2cbb0da8ecc19d3b09f47d6a",
+          "size": 625,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.CivicLayoutTest.xml",
+          "sha256": "05cdf5b749cd1e458dff434cfe350f3ce7464305266c8475333a02a48cbb09e0",
+          "size": 1057,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.CivicStyleTest.xml",
+          "sha256": "caafa8f148fc0e6bdbccabcbc46a1d4b8f8259a0ea182f6b4309d1f72f702072",
+          "size": 750,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.CivicTabsTest.xml",
+          "sha256": "68635af5d27c727acdc58cef374277c955d39e2ad56d4267a1e08637ba798407",
+          "size": 623,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.CountryPresentationTest.xml",
+          "sha256": "0ae13a5d51df446e19ac913bed114df2a4ff85ae08b023f9ca83f0851fa86599",
+          "size": 791,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.IncidentCommandFeedbackTest.xml",
+          "sha256": "703ab5caf56ed7bd2a7db906d765225e29242d4bf63b52071fcb663ce461a168",
+          "size": 659,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.IncidentCommandTest.xml",
+          "sha256": "0c216e51cf2aa093fb81795a8750b11496cacc3c7f9781ad350703a460cbfd29",
+          "size": 771,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.IncidentPickerLayoutTest.xml",
+          "sha256": "80157d40ba2c136f46ac45ca0ae0f3af93d7f4aebf789febb04a9da466ebb63e",
+          "size": 661,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.ItemMetadataTest.xml",
+          "sha256": "e24341eb2d60b6f3e1fc332bb08f5362aca30fcd90c2887bb6fea75a302ada20",
+          "size": 629,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.MarketCurrencyFormatTest.xml",
+          "sha256": "463c13b061870def890e5724e7e6254108601ba768aecd36434781e86e7394b2",
+          "size": 816,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.MarketInspectionTest.xml",
+          "sha256": "f06f683bb86522f7f4277fad24683c5f602d4c7c185a099f9e2856ff97795ea5",
+          "size": 818,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.MasteryPresentationTest.xml",
+          "sha256": "5f1a02fb943424730dd47c28c0aad6cdb4e89996cbdfb40c1fb3ec8b4e9b0d9d",
+          "size": 795,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.NativeCombatLayoutTest.xml",
+          "sha256": "ca24e7085d00f66fda776715abd49e2e9f70b34f518630a41b08dd9de869d6be",
+          "size": 781,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.NativeHubPaletteTest.xml",
+          "sha256": "3a6cc08f30f39bce6cd603ad3b866a5c4069f712c980f6cd8442a13356e45725",
+          "size": 973,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.NativeHubViewportTest.xml",
+          "sha256": "bd3aa06c339d905aff43dcb15580d8559e09c631537a3c06959d8c061a8ea95e",
+          "size": 644,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.ServiceRecordDataTest.xml",
+          "sha256": "b05b84fb4ad87ad77495667c538e6ea0c91c08914b70474185da21efd59de7e8",
+          "size": 679,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SettingsGlyphsTest.xml",
+          "sha256": "936dc0cc446658ad83699b1bfd3555e8654ffb5fcd68ea3707a2276530c4487f",
+          "size": 615,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SettingsLayoutTest.xml",
+          "sha256": "c897eaebc105b078c0feee937c19e4f2bd961235d321ed63a6c926be48316565",
+          "size": 641,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SocietyCardStyleTest.xml",
+          "sha256": "1474695447e3c097db7529904e264ebe5b16fd49e083575711b7d56980088512",
+          "size": 1089,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SocietyDashboardTest.xml",
+          "sha256": "a750842295f18cbf818c433edcb83b27fa8222dba92d94f55bdef49e38a3532a",
+          "size": 797,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SocietyDetailTest.xml",
+          "sha256": "a13c2c5964557b9fb5c2b999f47135a3b94dee47c1181bfc806608d7984dac24",
+          "size": 781,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SocietyNetworkUxTest.xml",
+          "sha256": "3305e8a41157bd1a3bc9d35b42a8696c1ad19966db6ee2117fef4ad293d7d639",
+          "size": 908,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SocietyOverviewTest.xml",
+          "sha256": "a1052c7cb9e4d185375afd13a3089f1c337700d510e33099b34d6609e25c287c",
+          "size": 796,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SocietyPageLayoutTest.xml",
+          "sha256": "64abf2dd1133b741ff460ebbbab953987b6be89f226f19869fcb09ca98a1aa65",
+          "size": 783,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.SocietyTournamentGuildTest.xml",
+          "sha256": "d3dd98593fca9afa1c3ca42d2c61cf42d639bab307d66b2b528a7b1739d489bb",
+          "size": 993,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.TabletHomeDataTest.xml",
+          "sha256": "2dcbbd2efdd0314946de1bd917b42b7526204bf4a3ced9f83650997be1eb99b2",
+          "size": 642,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.client.settings.TabletResponsiveGridTest.xml",
+          "sha256": "efbfd6234c04742eb294785014ab3b23a60f99891270d0569013b39f87f31e0b",
+          "size": 807,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.country.CountryInitialCitySitesTest.xml",
+          "sha256": "677a108d98b7b31be295d5ad6d3430b1542383816d76ea556162dcd9a64d91f7",
+          "size": 1908,
+          "tests": 9
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.country.CountryOriginTest.xml",
+          "sha256": "44f59563f2d9d1d2ae2f37b861e2f7ed4edb640e9b8a60506baf3b1790b8fb56",
+          "size": 1081,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.country.CountryStateTest.xml",
+          "sha256": "4205fefd53109fce5f66dcdee5b8dab117ffac88eac042bdc101b116796e7a6a",
+          "size": 1894,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.country.NewWorldCountryHandoffTest.xml",
+          "sha256": "8f6d5e657efece49a896910d1dd8a5a1b4f1ba7205366132bd8fc29251ee8dc0",
+          "size": 660,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.country.RegionalSimulationMetricsTest.xml",
+          "sha256": "6bc6d9dfd83a67616e3499fe28bc80548a1e628764afe5178ccfa7aabab2ad0f",
+          "size": 1371,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.currency.CreditsLedgerTest.xml",
+          "sha256": "83be3c7e4b64bea29d20da3158c9bd2345dbf1235e67f08325cb2529246c8c42",
+          "size": 1807,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.currency.CurrencyClientLabelsTest.xml",
+          "sha256": "2101f09701940f3a5baa43a53fc267935d12d094a4a634eeec56d34eb04d75de",
+          "size": 798,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.currency.CurrencySelectionTest.xml",
+          "sha256": "28526a4ec4ccadc01e106ef7f62cf738cc73446f7521f79f504b743211088dcc",
+          "size": 1295,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.currency.NewWorldCurrencyHandoffTest.xml",
+          "sha256": "8b91c254caf21b4740c909b2a2d347cbddeae958f70ba2ef6683907068aa977e",
+          "size": 1146,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.currency.compat.ExactCreditsTransactionTest.xml",
+          "sha256": "cc0c1a988e3a4e67846679da1725d2558b740ad625c4262cbe1f5ccce13970a0",
+          "size": 1158,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.destruction.DestructionGateRulesTest.xml",
+          "sha256": "7449ffa536695a77f4309625d65be99445a9f9ec0c021a4100b7efc0cdf9f57e",
+          "size": 987,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.destruction.DestructionLedgerTest.xml",
+          "sha256": "44d24831bbaef3e8f6dd8f704b7c80745295a061174f1cba12c567d79dedef9e",
+          "size": 3749,
+          "tests": 21
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.destruction.DestructionPaymentRulesTest.xml",
+          "sha256": "c21a18310ac3c508a2e4e62ea0e05b49a0973c1b441997e7f002c6bb1431d402",
+          "size": 1553,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.destruction.DestructionPolicyTest.xml",
+          "sha256": "35b3348177db0e660b2cd72a761eee8bb8a5778bc1f8e2769d43d72414bcd027",
+          "size": 829,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.destruction.NewWorldDestructionHandoffTest.xml",
+          "sha256": "f34314868466610a236eaf0cce421382833aab324a07f056dd4b8743cff8a01b",
+          "size": 862,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.endgame.SanctuaryPracticeTest.xml",
+          "sha256": "7821a7655c11985e946283663dcc068c086a66fc2263dc7138d98c5140df7b7b",
+          "size": 496,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.EquipmentPriceRulesTest.xml",
+          "sha256": "34fcce7353035d7c5b30acb8e6f3926cf75053f3e37f096aa619eba813e42728",
+          "size": 790,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.EvolutionRulesTest.xml",
+          "sha256": "ddf5c3cef17699c42b46dcdc6712bee6c216c0967a3f161f3623b93bc764f9b0",
+          "size": 615,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.ExceptionalCrystalRulesTest.xml",
+          "sha256": "c1a67909874cffa85e45e4b571ca38e3a6b84377b23c2e86bced400d85be8597",
+          "size": 628,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.ExceptionalTreasureRulesTest.xml",
+          "sha256": "dd3569a99d1903503ccae4021924f3a23043d3c74c957ed4793ad232a9fc3d16",
+          "size": 497,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.GateDepositPlanTest.xml",
+          "sha256": "aca03cc1c98364fcfe83b8ffba7fac88f50a319eacbd6122824dbba56192b9dc",
+          "size": 774,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.MaterialAssayTest.xml",
+          "sha256": "e28af95811efdd328acf94ca4866bbd9099eb6e2e76120def14655eb7855fb17",
+          "size": 937,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.ReinforcementRulesTest.xml",
+          "sha256": "2e072655d08a84562243e499a6413db23cb4e54c58f9e1a038caef66e4c8e96f",
+          "size": 607,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.UpperOreFaceSurveyTest.xml",
+          "sha256": "481ab63e904b8930d7e1fb294b77b7dd16429bd43a55defc24a3bf53068c1dcc",
+          "size": 950,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.equipment.UpperOreOutcropPlanTest.xml",
+          "sha256": "dc8302c67cffd0b0bd209cc05b6c2cd0c539cbaaf3bd2e1e49849db64c931113",
+          "size": 1115,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.evolution.time.CalendarPositionTest.xml",
+          "sha256": "a74613af3161626c76d4fa8fc1bb77a889be840b67a192742c1ef70b8a24b0e4",
+          "size": 1860,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.evolution.time.CivilCalendarTest.xml",
+          "sha256": "53c690c3cf15e2ccdbbe3c01072c2c5cde302354d91159088443888c883cc982",
+          "size": 760,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.evolution.time.EcologyDayAnchorTest.xml",
+          "sha256": "3e41e2641f3516c037dc9d2b0bd8edd4325264e2cb89a0e75b110c1dfecfa170",
+          "size": 1152,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.evolution.time.LivingTimeEcologyMigrationTest.xml",
+          "sha256": "9577d4c180d016ef8106bdd8d78376161bfe5d783953dc86e5f22747c9c99f24",
+          "size": 739,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.evolution.time.LivingTimeSavedDataTest.xml",
+          "sha256": "d0946e72fed6c76973115c987fa702f2a300385e53e6c3096c0ebdc1050165d9",
+          "size": 1400,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.evolution.time.LivingTimeStateTest.xml",
+          "sha256": "25f41f3affad58cf32ccc1f00e6a06cf04c6e0e58e4ac2673329378b6b76cb63",
+          "size": 2139,
+          "tests": 11
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.fire.FireMasteryJourneyTest.xml",
+          "sha256": "4266d69873963a5ea04e2e3d688b9a9cc455b6a2f705d14330486500b09843c1",
+          "size": 710,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest.xml",
+          "sha256": "8fb0b24081c4fe98de78fc1a70a5a560939a899b30d0d11f5127748c2419be63",
+          "size": 1160,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.BlasterminationTest.xml",
+          "sha256": "07b2f19055381776a15c593d72f604bee7d3352eb1ea47ac2f8d4ff99a404510",
+          "size": 510,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.ColossusBeamGeometryTest.xml",
+          "sha256": "b4781e5487efefd64b7f3b5cc7c400c523d1b930aa18df485bc94dc8abd08553",
+          "size": 523,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.ColossusCombatControllerTest.xml",
+          "sha256": "5561a97c4853bebfe8401b7989f7f108e28c4e989d06d663009911d63fe8f878",
+          "size": 535,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.ColossusLifecycleChecksTest.xml",
+          "sha256": "6f45fd34d74ab2901402063353fced63b43c7220ce3e118398d0070c5372729c",
+          "size": 691,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.ColossusMenuProtocolTest.xml",
+          "sha256": "2ea107ca3d86a007f0518dccdd026db8eda64e3816580ac0fbefdd146747c5af",
+          "size": 539,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.ColossusMotionTest.xml",
+          "sha256": "8869cce091f28a576096054d4c1cbaabd989c86f28d05393090adf7fbd4cb86a",
+          "size": 521,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.ColossusRigTest.xml",
+          "sha256": "7823de07dfcb342586fff683bd6fe68c2b6b7c5d3a51b44d2f51451718bc6dab",
+          "size": 534,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.ColossusRosterTest.xml",
+          "sha256": "52ac1eef3a040c00eb3b2031f4a26ca2bbca97264d987f154d7aa0d386463309",
+          "size": 533,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.ColossusSkillRulesTest.xml",
+          "sha256": "e08ac8b6a015ab622340fadc4892f63529b40b5511ba2bf9c03c897231043392",
+          "size": 541,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.JudgmentArenaLayoutTest.xml",
+          "sha256": "07101b158361959e94b9be19eb2ebf9d8d4fc02c1b44e63c89c5dcee71382a29",
+          "size": 807,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.JudgmentTrialProgressTest.xml",
+          "sha256": "eaba25869900e702fb89cba3994279f3b0f65a130e775a2b99fd62b6c582fd81",
+          "size": 553,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.JudgmentTrialRulesTest.xml",
+          "sha256": "17b2b7a2e8080c2f08af16d05cfe55c78cd925d8c20f1ae3cab83c3a6612b366",
+          "size": 668,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeDormantRulesTest.xml",
+          "sha256": "70f1a20508b61735e29c6533aa65ecac8530c118297ac43842254b1280254069",
+          "size": 546,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeEscrowRulesTest.xml",
+          "sha256": "3266148ee272dfacdc2122c9bbca16c3d069e9a207ed787b398c942785e48c24",
+          "size": 551,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeSkillRulesTest.xml",
+          "sha256": "7d7c941db7ad6ec8962f5bac74c346bc338a6de618bf249fd73f9214e64f98c9",
+          "size": 542,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeStateCodecTest.xml",
+          "sha256": "7502addd985cf2977ac089ce47c67384bab7720fb310e26178f2430539ba62bf",
+          "size": 529,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeSwitchLedgerTest.xml",
+          "sha256": "2cacdf54143a57bbf6c17897e1c89aa8a9e0e022fe3425691ce0e32f2c3912dc",
+          "size": 536,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.SansAdvancedTechniqueTest.xml",
+          "sha256": "1aa77fe6cc04a851e6e12467a4c6764a2e8240b4cedba1aab0856002ad6d65cd",
+          "size": 543,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.SansAimTest.xml",
+          "sha256": "2bb8137b71e3eaa79333591096479d7344c72afe3719dcc3b6d9ec293d267425",
+          "size": 638,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.SansBoneStructureLayoutTest.xml",
+          "sha256": "970c3501d0f42677eef98a12ac688531dfcb651aa093039fa7fd22ea4e13ed85",
+          "size": 677,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.SansBranchMasteryTest.xml",
+          "sha256": "226f9538825a1800ef8977dd16605e96283023ed02f9cc84457b7ccafc299f34",
+          "size": 705,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.SansCastGestureTest.xml",
+          "sha256": "42b973471186f1c157277048242b08b7e5d9c06e58a7aa257a5307a87d20d0e4",
+          "size": 816,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.SansSlowRulesTest.xml",
+          "sha256": "92d302d457f4ff12cb6f0dfc37f29dc11c5ed324c281eeb364bb54b44769cef7",
+          "size": 812,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.SansTechniqueRulesTest.xml",
+          "sha256": "9bca9d4230717bf5f87aecca5048dc07847089d6418f9ef90852a026a6278996",
+          "size": 639,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.families.sans.SkeletalCataclysmRulesTest.xml",
+          "sha256": "f39db684c52c023cbe7ca2a8d734a46b93babf021d2bdb6394762c25f344c38a",
+          "size": 639,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.food.FoodSettingsTest.xml",
+          "sha256": "0371b22dd57a8373c001f972390faab811248c4531196613bd478be08f5424eb",
+          "size": 718,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.food.compat.FoodCompatibilityTest.xml",
+          "sha256": "241ea14d42e9841927a791ffe7c3f2c3c8ea3024d68b6099110bf6c0995f8388",
+          "size": 1241,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.food.compat.FoodSupplyGraphTest.xml",
+          "sha256": "afadd8313a4520ce244c54080b252673088d8d5051ccd773e69597e3507476f7",
+          "size": 1272,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.food.economy.FoodEconomyTest.xml",
+          "sha256": "33ccedb7cf34e59d6a7f8666d83ecb9d683e56bb254f48b613a2b04a1afddec6",
+          "size": 6455,
+          "tests": 39
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.formation.BoneLayoutTest.xml",
+          "sha256": "37937fd759f48152e16e97ea950de40d9bd921031433d269666cb185f6aaa00a",
+          "size": 485,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.formation.FieldLayoutTest.xml",
+          "sha256": "fa2956e33ff2815b9b3bb0bfb4f5aa586c60879f8d3bb0fe2c11611a5fa0678c",
+          "size": 661,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.formation.FormationLayoutTest.xml",
+          "sha256": "23e23211ccbaae5205afb1505c210f3d3a3cf67413eb82c9f5d3905ac0aebf8e",
+          "size": 1119,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.formation.JudgmentAllocationTest.xml",
+          "sha256": "7a3eeabf9cfb1fde5d789878f3cd5d898f9176c3a0cab47b370237f16ea65c4a",
+          "size": 519,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.history.ChronicleInboxTest.xml",
+          "sha256": "f67a771f25e323588ea64101b75156f4de3a35b4b24fa05ef90c8e188acb6367",
+          "size": 1781,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.history.CivicHistoryFactsTest.xml",
+          "sha256": "c60d0f71cb3c8791fb66c4b2f814cdf4e2e8d9a7104dddc386b75b04a23744bb",
+          "size": 639,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.history.DiplomaticChronicleSourceTest.xml",
+          "sha256": "e7cc9c43ee556450a2ed1424827384c45dc5c004a5d360a61a5733f752d181b8",
+          "size": 1007,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.history.HistoricalLegacyTest.xml",
+          "sha256": "e21f23dc799c04dbe4d03b10925e745032b04466d7926f09113c7182a59c9f3a",
+          "size": 973,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.history.HistoricalStoryTest.xml",
+          "sha256": "089e4f754e3d7724a6458ef0cbc00dbccbb27bae4bab8aaa9e36122c62ad9af4",
+          "size": 1232,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.history.HistoryArchiveProjectionTest.xml",
+          "sha256": "0cb174d2dff3bc4117b1484b0188b7baf629a76c93256e3ef6fe408d0e95af65",
+          "size": 698,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.history.MonsterChronicleSourceTest.xml",
+          "sha256": "6129ff67082062a8114a3251434ca6db638d1ada70b21d4edb68473e050a0265",
+          "size": 1336,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.history.WorldChronicleTest.xml",
+          "sha256": "2e7a92d92470c82a0bf8c4f9a56be254b6c1689c0f88ea167e9edb64fd21fa68",
+          "size": 1512,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.CollectorMarketPolicyTest.xml",
+          "sha256": "27e3a0b7d06d209eff2e56089ad0db342314964424ba5d3f27dc5456e8e83236",
+          "size": 641,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.DungeonMaterialPolicyTest.xml",
+          "sha256": "ec76810c6abb8903518c8be0ba33bade132961199e80a663c0aaaf4191c79e49",
+          "size": 952,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.DutyKitTest.xml",
+          "sha256": "925f8f83a16e80c7404850867c31225f362ac8f54326d8cfe140296bb8cc178e",
+          "size": 585,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.EmergencyStagingPolicyTest.xml",
+          "sha256": "de67d0a63525f436b5465db8c0aa2e9382f20f79080bc56894e4fb3aca5cf711",
+          "size": 829,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.FirstAidPolicyTest.xml",
+          "sha256": "6065a95d8cd96187d7678ff3adb8d794d1caec157d8247697504f44e200dbee1",
+          "size": 611,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.GateScannerReadingTest.xml",
+          "sha256": "7b9c516be3a7df1140b7c61db8363b0e23d8cbaca1d02c40227c51e4570c2e0d",
+          "size": 795,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.GuildCrestTest.xml",
+          "sha256": "a267bce1228be48fe574668e180f97716c827c4827331acc70a94766b0b9f925",
+          "size": 616,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.GuildNoticeArtTest.xml",
+          "sha256": "742b4e5c627d6439df81b7d20551f894d23a3209e3ab7e99f72a75e816587735",
+          "size": 619,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.HumanAssessmentReadingTest.xml",
+          "sha256": "bfd0fe65fb21869cda9606f2b1a54fb52db42db4f4216ac43ffb47deebf06c20",
+          "size": 485,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.ImmersionCareersTest.xml",
+          "sha256": "9bfa75c06835804a98b0a684626c6a1468365ed48d663fbb5be68f41c4024447",
+          "size": 647,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.IndustrialMaterialPolicyTest.xml",
+          "sha256": "eec6952e77a6cd2b33aeb6a5d24085510e0e5b889b496fa802a01e16ab48cd47",
+          "size": 616,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.LocalPatrolPolicyTest.xml",
+          "sha256": "b388f9bf76efafca05a7da39b88ed8b64a96073334cc49295810ec35b80b1396",
+          "size": 637,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.ManaPerceptionPolicyTest.xml",
+          "sha256": "544f9ed4f61718bb115b534cd2e3fa385244c25cea0f7d904f9e5fd18a987eb0",
+          "size": 776,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.MiningWorkPolicyTest.xml",
+          "sha256": "6b8fc2b72887287d791234ce6b20b1fcb77eed96bb2b417472a25ffffa4c0a52",
+          "size": 767,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.PublicityOrderTest.xml",
+          "sha256": "b31de46982bc542f44644044d67013013847c200a82beb356f8b7897dd7acb53",
+          "size": 607,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.PublicityRulesTest.xml",
+          "sha256": "04ae578c4056733f2c24086988be4886ff9b9d93f6d2583892d2d9b9c2a3719c",
+          "size": 602,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.SlumberPolicyTest.xml",
+          "sha256": "f568e055c75c4396f5bbd165a64e7b86d8e5682134c7f88e08ef6a5efc8d4e28",
+          "size": 640,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.SpotlightPosterArtTest.xml",
+          "sha256": "95cf6182b9da1fe56a8053a0b5d062bc7b3e67fbf5002355f1a549463fea737d",
+          "size": 632,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.immersion.WardrobeLookTest.xml",
+          "sha256": "519ad0bee64d6863ccb57f0812f22f43a823bed4d0be70d8b17894f87f2571bb",
+          "size": 630,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.CheckpointObservationsTest.xml",
+          "sha256": "a9f8e72211ed48c07fbe7efc6cb446a5d7fd835efbad1e2d3ff6740d9fc1aedb",
+          "size": 999,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.DiagnosticRequestBudgetTest.xml",
+          "sha256": "05398919c83252690430d665ca4c89fc16828ff91c3bf0c95256964830165954",
+          "size": 838,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.FailedEncounterRollbackTest.xml",
+          "sha256": "42bbefcb6f0cf46946a4dfec354ebce12f7a037b25f05ad0accda46da681ed87",
+          "size": 2473,
+          "tests": 13
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.IntegrationDiagnosticProtocolTest.xml",
+          "sha256": "1a656c6c68de210a84860b054019f74809980423206d8c97cab736cb53e45884",
+          "size": 1200,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.IntegrationHealthReportTest.xml",
+          "sha256": "e153f635339cb330003325f22009b2a32243f714baa3aef68354674b9592dc21",
+          "size": 1353,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.IntegrationTickMetricsTest.xml",
+          "sha256": "b84cc08deaa6cb9996cc748a253eaf517994ab022c842b81fd965a4d0b44a54c",
+          "size": 968,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.SaveCheckpointGuardTest.xml",
+          "sha256": "eb24118742b78273c66ad90f9778c97182206c5208616febe2996da47d595692",
+          "size": 973,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.TraversalCastPolicyTest.xml",
+          "sha256": "d331ce13733e0d4d5cff4cdeb9b04e4c06fb15df53717b7f0c6ff217c42ab4b1",
+          "size": 639,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.WorldClockDomainsTest.xml",
+          "sha256": "c2d05342803125b57ec1efb76e4e35782546161579c28deadf5c6b525bf0f9f5",
+          "size": 1932,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.WorldInfrastructureRegistryTest.xml",
+          "sha256": "3b1fa4855be986381d902fb86f5472f2878d7e51844551c441cccd5851227ba0",
+          "size": 1013,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.auras.AuraColorRefreshTest.xml",
+          "sha256": "73ff1c74122616aa6353be1c10d2d75907a3a1173128a0c84431cd8733bbec39",
+          "size": 841,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.auras.MonarchAuraStylesTest.xml",
+          "sha256": "d856b54a1b6b922ca837df2b8040eb775639a6703612471f0f07cd3842994e89",
+          "size": 707,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.integration.auras.SlrAuraPinsTest.xml",
+          "sha256": "0fe06370a92019c915ffba53031027d71e0488d8b4d0a2100a54650775ae4afb",
+          "size": 833,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.mesh.FamilyMeshDataTest.xml",
+          "sha256": "eb1372a8ff72ef0ced51848a612aa60380f2c29f0ddc0780007a751852a274bb",
+          "size": 1768,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml",
+          "sha256": "4516478e2e5abc0d75990c2ab1d012f767c015e86f28406dbb762deb10558585",
+          "size": 1267,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml",
+          "sha256": "0cb8a55f7a5a4cb93c97630954ce667aaf52740e978131ea150e5a74d883d9a0",
+          "size": 801,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml",
+          "sha256": "2adea08ed9847ac1aae4a3f9816e0717d75a8dba7c551ed88ad7d956fa9e8569",
+          "size": 961,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml",
+          "sha256": "f591fddb696b93f49dfc24d7e7c8ac5a37ca6b13acebd61906f8cbf33b9103f6",
+          "size": 985,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml",
+          "sha256": "cbee56ddd3da55619c9c52a93a6b8d4ff98e1d47ab7f9823f01401c720de0c0a",
+          "size": 1273,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml",
+          "sha256": "462eb0d11a1a4810a61ca63e19af2c2961e1df79a59c091cc9af50c6c4a70abb",
+          "size": 1477,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml",
+          "sha256": "0754937953bc66ac5c4c65a532686084ea73698eb4054dc723ee99dab1df4cca",
+          "size": 1121,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.EliteObjectivesTest.xml",
+          "sha256": "6eec2a0f7304c0eac120a26ca1210ff6b147c27be6aaae47e7ca2874df314106",
+          "size": 1472,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.EmergencyOperationsTest.xml",
+          "sha256": "71daa782dc244281846c78d8511a871f4cf68692c792461129c37b288861fb4b",
+          "size": 1549,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.GateEmergencyAdvisoryTest.xml",
+          "sha256": "5a38d747c8257a836c053e81fc617a8a4b26db26d6dd9d4264b80e586be37dd9",
+          "size": 986,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.GateWarningAudioTest.xml",
+          "sha256": "e6b85f22d7c4d6a6ec5001c3144ecd7948f70616c8ae463ff2902bc508aa2f3d",
+          "size": 638,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.MonsterCampaignStateTest.xml",
+          "sha256": "2645b350a073d2e4e8d594b1f38e24a605932d07dd9a106bb6024849a437e09b",
+          "size": 1337,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.MonsterCapacityStateTest.xml",
+          "sha256": "746fad50b91fcf3e4352eae06fd9c544f12dc48e30ea46e02f879e32b08b02d0",
+          "size": 718,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.MonsterCivilRelayTest.xml",
+          "sha256": "fffd3ba089cf3decf5f50633ea5ae55d8aaf58bab1a8b528a47521327a0e179f",
+          "size": 831,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.MonsterDisastersTest.xml",
+          "sha256": "23e3418d9db84341a1156163f7b7ce7932934b30a4b15131f618d5ec62daad71",
+          "size": 1702,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.MonsterIntelligenceClockTest.xml",
+          "sha256": "fd0c44f8fc65cd01cc52c40c5b9b97da3b84e2deb7d7b54bef10218140eea672",
+          "size": 998,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.MonsterIntelligenceSocietyTest.xml",
+          "sha256": "64da86376d94afad051ae12718c821c363464eab6f6c51647edacac0bb355631",
+          "size": 1091,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.MonsterSchemaIntegrationTest.xml",
+          "sha256": "4c9fbf447bb42b3b605f8ff69adbd22d7a390e83267c8e4cc89bf03dd1ea616a",
+          "size": 1302,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.MonsterSocietyStateTest.xml",
+          "sha256": "ee8b392a7dea7728fbf84ec932cc845686abf9671c04013fd2d4e7bf415d672e",
+          "size": 1768,
+          "tests": 11
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.WorldClassThreatsTest.xml",
+          "sha256": "1c14323b2610a6e4ba832feed0fd615d65403032404ce1a075e47ce538a09f5b",
+          "size": 668,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.intelligence.group.GroupIntelligenceTest.xml",
+          "sha256": "c8dda17377c738e6f619657697c2732716fc76699ff096eedf66df2f33b78650",
+          "size": 1141,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.intelligence.hunter.HunterKnowledgeTest.xml",
+          "sha256": "7bd8129fc32824a9af04b01fa98043c39bd24a036e9aefbbf9abaf3d5daacaec",
+          "size": 1035,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.intelligence.model.DormantDevelopmentTest.xml",
+          "sha256": "74edf0a91af93b314b3dd1e306fc7d2b215da2af22b3da88c40a99c40c026979",
+          "size": 539,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.monster.intelligence.model.MonsterMindTest.xml",
+          "sha256": "63ae45a670e718d0a7d67e221eb551a479dd4cd85dd13a72b717cb2564b968ff",
+          "size": 2345,
+          "tests": 14
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.DeviceReadingsTest.xml",
+          "sha256": "38ac93af3c97b16d8862f176f4a1929c66878e57a6241a3da20893405deac510",
+          "size": 1019,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneBankTest.xml",
+          "sha256": "540d63f99f771afc6c84ef043ff62e5c17f60a06eb6797ae1816b7bf97ac4260",
+          "size": 779,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneChatTest.xml",
+          "sha256": "e8c3db20379b6e71d79374ec224d88ddcb13fa8e7576ec03fae0806a0bb9b37c",
+          "size": 1170,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneCivicSourcesTest.xml",
+          "sha256": "d0badf01c1cfe8c43e0b1432a147a30749115815ab036f4619b386bca2f58e6d",
+          "size": 774,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneConversationTest.xml",
+          "sha256": "0fe3120487cf6b8ddd72a49179c1e06de148d0364f193f43108ac8a827dd58db",
+          "size": 497,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneCredentialsTest.xml",
+          "sha256": "a6c1e92e6760f04e20a616376bbfaf9c9a3b4c17dbbe91fc67a0e8578f97de7f",
+          "size": 638,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneEstateTest.xml",
+          "sha256": "6d6f0d276b28d9c37b21b80348bf0f9086c53a185472e2d7cd3ba4e239bd4d6c",
+          "size": 740,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneFeedTest.xml",
+          "sha256": "41a1de6a968669faa8502343f1302db4567c41272e35d92964d66b5cf1a5fe8c",
+          "size": 737,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneFinanceTest.xml",
+          "sha256": "0a287bc8817d8382e3dcba1ddef081a0480bc8dd6a36c15da90600be12ced4e8",
+          "size": 891,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneInboxTest.xml",
+          "sha256": "75f8d147c4af70305d407b987937fdaeb37ebbf32d7294984d6e4e74e9daf479",
+          "size": 715,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneMapTest.xml",
+          "sha256": "61fd1ad09a04022837cb25a1261c0c6cdc1b12ca8b03fee26aecc4aac79f000f",
+          "size": 726,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneMarketTest.xml",
+          "sha256": "cd98d499aa42d042455a0c6e0fb34a8c4018d9eaa079238806dce9c42cbe7bf8",
+          "size": 1429,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhonePreferencesTest.xml",
+          "sha256": "452eef19f9660480bb5b1fe3aa93cb410569a6b0c81fa09b77ba265a34ad0cf6",
+          "size": 615,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhonePublicTest.xml",
+          "sha256": "aa1e6c062b0804c6fd372bd411fd373ec8b8432327309a67db88718eb081f699",
+          "size": 751,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneSafetyTest.xml",
+          "sha256": "4c075deaa7bf04ee97e149a46dacdbe2237e133654ba89bfab55c6c0096fb29e",
+          "size": 1825,
+          "tests": 11
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.phone.PhoneTravelTest.xml",
+          "sha256": "ef396c42389e0f43d56cd626bfc1e395d24c8c4e629a88b5d61d2af8ca7779fa",
+          "size": 1300,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.platform.PowerCatalogTest.xml",
+          "sha256": "bc7545cb1275ba07dab2a04757d05d386187541634c6cd518fcae9294ca300b7",
+          "size": 2307,
+          "tests": 14
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.platform.extensions.ControlWindowTest.xml",
+          "sha256": "9fd2eef4c679509dc0aa0b4691f3b812f45620f76dfc02fdd9c9e002773d73fa",
+          "size": 839,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.platform.extensions.FamilyModuleRegistryTest.xml",
+          "sha256": "4d1059767c4651b12233e65ba5c51b4a6cc54de6be33d6f2a5ab42a0886d9793",
+          "size": 846,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.platform.extensions.NativePercentRulesTest.xml",
+          "sha256": "2e205ff9dc805852422846bd484512683e0ad53f87a7fc654afe2f7877afebf7",
+          "size": 867,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.platform.extensions.StatusRuleTest.xml",
+          "sha256": "13c5bb6697c996aacfdf2f850e03d375064145f7baa47d4e4024c7a0c007db3f",
+          "size": 1112,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.policy.NewWorldPolicyHandoffTest.xml",
+          "sha256": "3fe3b20fa51dd0ec2a9a00858e8015d9db09c839ebab65da15c46be19057f3d4",
+          "size": 658,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.policy.PowerOwnershipTest.xml",
+          "sha256": "1d0292d27f8834ae52889855288dbb97c88c2e1e988ee4cd7e9a240b92e1cb7b",
+          "size": 1096,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.policy.PowerPolicyCodecTest.xml",
+          "sha256": "3c8eac06eb128c66f974a024997f29562ab0116c627fd04e376e0b27da750f07",
+          "size": 1423,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.policy.PowerSelectionTest.xml",
+          "sha256": "cf82d72398fb196c1b57214adc47cc21680e2d2897a3defb0aa7db0e65191afa",
+          "size": 1257,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.power.AwakeningRulesTest.xml",
+          "sha256": "a228155175ce7bfe8443d0ecbc513e871512973005d4ba3004b1c4b28c10b7a3",
+          "size": 1338,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.power.KineticChargeTest.xml",
+          "sha256": "1a4e0062fdfe3f7aaa11f6d54bbdd9de81a505684f4c48b99197f1b04c8d441d",
+          "size": 1770,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.progression.AutomationControlsTest.xml",
+          "sha256": "575456937507963818a12cd6552af552d4a666cf10bd7b9b52f00f9518bb7a04",
+          "size": 680,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.progression.FamilyProgressTest.xml",
+          "sha256": "6d4d98efb2bc28888f065e04ec5f9042f8ebcea5fa3b1f8951249af0cb95de6f",
+          "size": 994,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.progression.PowerMasteryCatalogTest.xml",
+          "sha256": "7a6a7a4762739268baaefee64364314dae449c4fdf4efd8761873961d45aa949",
+          "size": 686,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.release.Alpha1PolicyTest.xml",
+          "sha256": "e6d649e87e0850e2b942bb8422a3af28255c86b032a726c1bb367dad8701f710",
+          "size": 1038,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+          "sha256": "2339b90d49d49c7b8a9edc3490f3f61fcce4021b61494c2d7bd62475318893d7",
+          "size": 1541,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+          "sha256": "3177d524f2787ef929740645ac8679d579b845f893742556c3ba9cd104277836",
+          "size": 805,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeBoundedGrowthTest.xml",
+          "sha256": "4c3fddd327b7359ab511e8162806e1e29b7c7ff8bb21b8d2c1657d875f6d5dd1",
+          "size": 2208,
+          "tests": 11
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeGrowthStateTest.xml",
+          "sha256": "075664308a3c15231140cec0eedbcfd55d58ea29e5c6bdf5974e975d29621a44",
+          "size": 2720,
+          "tests": 15
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml",
+          "sha256": "df821c1426aea6bca4425d681d3cafba53971e02bcfe022c10afec102ae2ba2f",
+          "size": 1908,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NativePowerMigrationTest.xml",
+          "sha256": "ca6dc82519e1af696da36d41f6c403f946437c05ff6e1c8d6208508076eb74b1",
+          "size": 968,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NativePowerStateTest.xml",
+          "sha256": "f64277887e9ad0913663ef5d77fa4818e04305686a5d2ea2f722ca29220df977",
+          "size": 1569,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NpcExperienceLabelsTest.xml",
+          "sha256": "8ac98f62c838f4715e5e938d681c31234eaa14f13c40bd55d15bd025db5fbeee",
+          "size": 668,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NpcGrowthLedgerTest.xml",
+          "sha256": "2c7ce29ec969b0f41eb912e4f328bbfdc7d26b7f5d9a0ba822d7758eeca34f34",
+          "size": 1193,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NpcGrowthProfileTest.xml",
+          "sha256": "6f1875195109c5841f81ad2d139b13870ced3f5891a6bba957737cec73498185",
+          "size": 1303,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.NpcHubProgressionTextTest.xml",
+          "sha256": "aa5d774862382a965c396431c6670cf40b9e51b17582d78e1fb6463f79ceaad4",
+          "size": 834,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.SocietyDirectoryTest.xml",
+          "sha256": "8bb67292ea735b5c134af83137234392d5915033dc6c871e667363247a8336e8",
+          "size": 889,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.WorldCurrencyLabelsTest.xml",
+          "sha256": "054a5129c178cdd38af694ec5819a011717da56d6227f6d8cc3d270d21d972c8",
+          "size": 1111,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.civic.CivicStateTest.xml",
+          "sha256": "c745d31dea9251be0de7c1f46f2e9728b85898b35252f358d34a3d081215d94b",
+          "size": 4657,
+          "tests": 26
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.civic.GateRightsStateTest.xml",
+          "sha256": "f53c2bc0346c4249359ee7fc1bad0ea6856ad103c49d553094d68f1a0bdc067a",
+          "size": 2703,
+          "tests": 14
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.civic.NationalRecognitionRulesTest.xml",
+          "sha256": "c366833e5972e35ebcb97eb14e5a5308e7b193baec3db052d7c3de8676a4b009",
+          "size": 666,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.civic.RecognitionSummitRulesTest.xml",
+          "sha256": "168b9623b82f54625eb6d74390fe2f935557c363aa3738c2809c33041b60351f",
+          "size": 642,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.AgentRecruitmentTermsTest.xml",
+          "sha256": "59711460efc22c280b54a445cb6965e1d05fb47100211fd53a117ebb0695e2f5",
+          "size": 505,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.CommerceRulesTest.xml",
+          "sha256": "1cde2206a361604ed14c85de4c10681c3da54dba7e65edfcd5809104842adc69",
+          "size": 811,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.DungeonMaterialEscrowTest.xml",
+          "sha256": "f3bb0fc96dba77e511808e9d32271be692623549e67d19114ddbcacde2ea6ff6",
+          "size": 1166,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.DutyArmamentPolicyTest.xml",
+          "sha256": "df8322652b751380dbf76de4ebd2379bc12c423071f11d322d044c914d81d1e6",
+          "size": 660,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.GuildFiscalRecoveryTest.xml",
+          "sha256": "57d97d60cef207768d16bd3a3a5f2aad9869b681dfc660af4a393dfacdf832c5",
+          "size": 662,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.IndustrialKnowledgeTest.xml",
+          "sha256": "0256df88b766aedbd527b8a2af16f765ec959b27b7ca9e29a67275b3d6c45398",
+          "size": 807,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.MarketListingDetailsTest.xml",
+          "sha256": "eff4bbdfce6055f207dfcd53c1e6efc538382e464b5c6531d9786006e7ee8b9a",
+          "size": 947,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.RegionalFreightRoutingTest.xml",
+          "sha256": "ed661ffa2d98ffb985780efb969afb718584a0bd705d1af0ae2126988ad253b4",
+          "size": 685,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.RegionalPricePressureTest.xml",
+          "sha256": "148ec94fefa01c4259c09247370b826d4ede82f14be8de4a6cc0664ab9f7dc7f",
+          "size": 509,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopAutonomyTest.xml",
+          "sha256": "511c78b4df1ccbfc221c7687528ca8bed4f491ef45b4a4606f931af7a2e7c435",
+          "size": 683,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopFuelTest.xml",
+          "sha256": "de0a8169f5f1bc0df6ad2e3df6603ba612c452c12d2597d0513fdee844babfe9",
+          "size": 827,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopMotionPlanTest.xml",
+          "sha256": "499013bd162d5bcfaeb0dea4dd831ff4a4aa7eaeb753c77a55b603615d179fec",
+          "size": 817,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopProbeCursorTest.xml",
+          "sha256": "97ac34865d760193088e0e889bbeb07010517e92db907bea611f0605f7645d43",
+          "size": 959,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopReservationsTest.xml",
+          "sha256": "766450d48fc5be7c275c936a4cfa70c074a895848794fccf111030088774cbac",
+          "size": 1335,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+          "sha256": "24eca1c55b44ef2840b720b681944b5e5781db1d8edb0308ad0ef8f6cb750742",
+          "size": 698,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopSupplySelectionTest.xml",
+          "sha256": "d11e333ad770130a1b93b8b9a32d3e6bba0ac7e812d13a78cdc6bdaf25a9da64",
+          "size": 1201,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.FoundingEliteIdentityTest.xml",
+          "sha256": "a220c9128913204f66c748d560b445028d58fda60f44106119d20744bb6c44a1",
+          "size": 712,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.FoundingGuildManifestTest.xml",
+          "sha256": "abe47c0ac2809472734a80aa4e5554d456cc8e9083215d94b81eb33dcfcbd5b0",
+          "size": 683,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.FoundingGuildMemberIdentityTest.xml",
+          "sha256": "d1d759b19c0dc9b0813d529480115a18122f2fe3627d5aa661d8ed440d6f23a5",
+          "size": 528,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.FoundingGuildMemberRosterTest.xml",
+          "sha256": "60e67a4b0ffe5862bdb4c7de653763650f6e2d31a7b61003047107e91d13c393",
+          "size": 708,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.FoundingGuildNamesTest.xml",
+          "sha256": "8d73befed47d57b80219459150236d30bd1d9b444916a953ba6aca91670391c2",
+          "size": 856,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.FoundingIndependentRosterTest.xml",
+          "sha256": "a65986232181c020ba5634fc2601bf9bb625800bbb85817f667d28e6fe6cf67e",
+          "size": 679,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.FoundingPopulationBudgetTest.xml",
+          "sha256": "e23049fee12c477affb8e536a47658e965baf5d5bc6f81cc459ee94b6a486ec1",
+          "size": 525,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.FoundingQuotaAllocationTest.xml",
+          "sha256": "bea4d01eac871061c622f0cedca3caaa3a2aca501ee3838111b06562a70176d6",
+          "size": 705,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.NewWorldSocietyHandoffTest.xml",
+          "sha256": "0859d8e649f9d110833e3837a8c0bae1b1a943752289c73c46b86d8866b83b8a",
+          "size": 844,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.OriginalEliteCandidatesTest.xml",
+          "sha256": "b46937d8be8901e8c9cdaffb19de32185d4fceaf59acfef9fea753b55d56f3aa",
+          "size": 853,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.OriginalSocietyCandidatesTest.xml",
+          "sha256": "4b612baafb85ccb5a29370fb38ba8a32cf3b534df91fe960c3e8cd191ae367ca",
+          "size": 836,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.SocietyGenerationPlanTest.xml",
+          "sha256": "6c8b19227e81939c2fcc4c40ae58e2f9a75b279281dc9d5108bd03a30a217f03",
+          "size": 1111,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.generation.SocietyGenerationSettingsTest.xml",
+          "sha256": "f886d03269cd04f6e0fde5cc7c2298ad63aeb67a7c650b74a9fdcb3eb3fb175b",
+          "size": 823,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.life.AcademyQualificationsTest.xml",
+          "sha256": "5bfff1295cfd9dc0cd361a65ffc90fb8b87e6cea1d25e7e02403bc504ef54644",
+          "size": 499,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.life.FamilyStateTest.xml",
+          "sha256": "e014d0f5bce15aea9e3be6c8902294255fd0117b7390a484294a12f6ca00c3bd",
+          "size": 1444,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.life.LifeStateTest.xml",
+          "sha256": "28750bb02846e5e07ca005820a12fc67b92851b32e2f4253305d47b90afe0d42",
+          "size": 2536,
+          "tests": 14
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.life.PlayerAcademyProgressTest.xml",
+          "sha256": "7764d767b32c20d7c7eec3ab32ecb68ffb8adc0c342798404e6b2fb68d799552",
+          "size": 830,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.raid.EmergencyResponderPolicyTest.xml",
+          "sha256": "c7a1b0b0aef8adddf3210f5268f811d15ae14f237627358c5f4227c2e200ae98",
+          "size": 677,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.raid.RaidDebriefLedgerTest.xml",
+          "sha256": "bb43a120ea7a7250f2ef65477407cce8f3ae09f61a115fb0738488b18fcda0bd",
+          "size": 639,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.raid.TacticalDecisionRulesTest.xml",
+          "sha256": "986f7a839610449801365d08a44fbcde55011461eb91ef09647b5165ec698551",
+          "size": 663,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.society.raid.TacticalRaidAssessmentTest.xml",
+          "sha256": "6c3759b679b12a7fb222784c30e63424ab52a4d4a0d71f852475ebfc8042c1a9",
+          "size": 697,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.BoardingPadProgressTest.xml",
+          "sha256": "6a480932591635af2453a87c3331681ecb9cc442884d5bced0ce73f164644e8d",
+          "size": 793,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.BoardingWaypointProgressTest.xml",
+          "sha256": "b462a30b5dbcf2832bee9f3065be9d207e2ffbdc6a3d9028f99707facbdd89c9",
+          "size": 770,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativeAltarAimTest.xml",
+          "sha256": "b3c0b91b1aa167c7109a7c2d148a7b14a5bedfa524cd69c744ef513c7bd60aa7",
+          "size": 482,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativeAltarStepTest.xml",
+          "sha256": "35f798b8d1a96dd6f9a27f84ec2e948df3671718cfe83be1fb2d503998c60d6d",
+          "size": 616,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativeFailureObservationTest.xml",
+          "sha256": "9453a6a49c04e11875e6cf8f175b988114cb0f4f4b43a817a4cb757cd9b50eb5",
+          "size": 1270,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativeOriginalCoreTraceTest.xml",
+          "sha256": "39dee55f2cea6f41a42f3655e33621b065381a6760859009d961aadad9ca84b1",
+          "size": 2107,
+          "tests": 11
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativePassengerObservationTest.xml",
+          "sha256": "e240f90bd3e9403f1a133ab116a3961a19db4ba85ca4308c9e9936a95cd4c940",
+          "size": 1907,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativeRemoteCueObservationTest.xml",
+          "sha256": "7a94cb0c4b0fc7a3ee2752da7254999732037e49c8d29bf2c98fae4be5510e36",
+          "size": 1362,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativeTimetableBoundTest.xml",
+          "sha256": "f19c811acbd5a0f749edde171f9053941e8ce19119bc960a80582787a9a58f49",
+          "size": 978,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativeWeaponFundsObservationTest.xml",
+          "sha256": "f3ae1736ff15cd42e37e61bd23dd72eaf835cef92a062d639789ea7dbc0bdca7",
+          "size": 1623,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.NativeWeaponSalaryAuditTest.xml",
+          "sha256": "ef3ea8579de20682a7d20374e8552818d6bb8bf641496d15ffa09abeaa87d250",
+          "size": 1488,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.test.RailObserverHistoryTest.xml",
+          "sha256": "6b460dbd9badf39afedd4c7fde10a19a87311e64944e92ccfff91baf39b2f774",
+          "size": 2699,
+          "tests": 15
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.tournament.TournamentStateTest.xml",
+          "sha256": "d3a20d5be9e1493b96fcb2b360f2eef63ce8739fcf50feb16d5b264b0133e9cb",
+          "size": 3576,
+          "tests": 20
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.RoadNetworkPlanTest.xml",
+          "sha256": "e25533716b425330046bac1417705cbf1f561c9a0a718f12a61245b8ebe7cd53",
+          "size": 2417,
+          "tests": 13
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.roads.NativeStreetCorridorTest.xml",
+          "sha256": "a680b9d5ba4e24596d9216038c1533f3fb43e6c81a39ed0d0326352c29c0549b",
+          "size": 1027,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.roads.NativeStreetRouteFinderTest.xml",
+          "sha256": "323975d5c1ead0817057e335cb8bf7820cf17a5553a40d33e820cfec366d606c",
+          "size": 1708,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.roads.NativeStreetStripTest.xml",
+          "sha256": "111697b870c9f25694b9ad27e980a2046b0d20d8fcaa41d7b8588f71aef853c3",
+          "size": 965,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.roads.RoadChunkReservationsTest.xml",
+          "sha256": "6093f128cf4165e1563a476ea9bea6984bc91c549b2bc265458b3e69cb6c75e4",
+          "size": 886,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.roads.RoadConstructionPlanTest.xml",
+          "sha256": "0c76c9bd8538808ad55f4b7118d4a275ba200a0e72ea204ee26504158886f452",
+          "size": 1768,
+          "tests": 8
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.DestructionRoadProjectionTest.xml",
+          "sha256": "08d591566aa2a7a6a6d732d33165eb7762975e0cb95ba19c9a90b43fb42b899f",
+          "size": 2581,
+          "tests": 12
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.IncidentRoadProjectionTest.xml",
+          "sha256": "0ee98b66503050a61a926c69c83aa0df4bcefb9359d81eb09636abe9ed8070d7",
+          "size": 1024,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.NativeFallbackRailGeometryTest.xml",
+          "sha256": "5a38103a43afa21e1da3554e39621c969c32e966ee7c685373d828ed3c45e64f",
+          "size": 1449,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.NativeMountRevocationTest.xml",
+          "sha256": "49ddb08f7885f2ec5dadb75835632846c3b3a745967c0448ea9f0a3d45cea9ba",
+          "size": 967,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.NativeParkingServiceTest.xml",
+          "sha256": "025321081cd6a77c13b065447add5ed318ce6e4f9a8790235c9441c4e5fee855",
+          "size": 912,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.NativeRoadNavigationTest.xml",
+          "sha256": "b0ff47335273cb9942eb65a5a4081be187a881c388ca9f80873c3e93a759cf3a",
+          "size": 668,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.NativeRoadVehicleRouteTest.xml",
+          "sha256": "5305cbb11f0f02be02f07a54eb05bc46e6bcf1b1799e25b5497126434060b2ec",
+          "size": 1963,
+          "tests": 9
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.NativeTransportClockTest.xml",
+          "sha256": "5d11063407811fa8f49a58229ebeea21b583edac63ba7ce1f9239d95dab4ad0e",
+          "size": 1923,
+          "tests": 9
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.RailChunkSamplesTest.xml",
+          "sha256": "8254c4718ddd427c12ba711c2dbcc2c27047604a32f6ffccb31ad1238900d2f6",
+          "size": 833,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.RecoveryProgressTest.xml",
+          "sha256": "7a7edea515d5ba463d407a91c416be5d5cda7d2da5471738084618be2cb92ff6",
+          "size": 804,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.RoadLaneGeometryGoldenTest.xml",
+          "sha256": "e73e6194ab706395f450d1305500ba2c35ca4775095ad068db9e04fa43e3e13e",
+          "size": 530,
+          "tests": 1
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.RoadLaneGeometryTest.xml",
+          "sha256": "060813b90b74154a7bc4109069df307009f67fae89575d91371dbb2b55a51720",
+          "size": 1959,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.RoadVehicleRouteTest.xml",
+          "sha256": "d25398df9cfb0884c157289d4c8b3061fecae3d3fb8f5323aed2700d0c40ce11",
+          "size": 2095,
+          "tests": 10
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.SingleTrackDispatchTest.xml",
+          "sha256": "3fd6adbf16b3d53333c2ef9e753dae88499057c18a94d3b897cfb013629d2978",
+          "size": 1243,
+          "tests": 5
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.TransportDiagnosticsTest.xml",
+          "sha256": "4d559cef8a947b5dc37aa8e2b11d77335e6c721ea7225b15e29e0d5fa0644c98",
+          "size": 1421,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.TransportPaymentSettlementTest.xml",
+          "sha256": "fe6163edddf1a576a2c67d8d33a9eb7806e72929ed7a40713afc2bad7cbe91a1",
+          "size": 3325,
+          "tests": 17
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.TransportReadinessTest.xml",
+          "sha256": "9212743881aa467534855e6c292c5bd6614ac4a8d789d93569541713cc9e138e",
+          "size": 691,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.transport.service.TransportStateTest.xml",
+          "sha256": "b1eab649b615aa123481e187aea9815960e6cb957bee8b26e57b4b1fe6581dab",
+          "size": 6988,
+          "tests": 40
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.CityGenerationDomainsTest.xml",
+          "sha256": "61904a2e0952a965028306fcc4fc53b928ac4f18b8f506de6918f40e92f44147",
+          "size": 1370,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.CityProviderShutdownPolicyTest.xml",
+          "sha256": "a7fc24091626739926f19cab97b743b424d36580e40e05450d547b3db83ce6e8",
+          "size": 978,
+          "tests": 4
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.CitySitePlanTest.xml",
+          "sha256": "e0cb88fd0f1214799685d39f7264a40f6b54d6215a01e073fbfd7181d05a68f2",
+          "size": 1375,
+          "tests": 7
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.CityStreetProviderTest.xml",
+          "sha256": "fc79699f6b1c1865b03954d2d374bc54c303909a968415ddf69327d0103864f4",
+          "size": 666,
+          "tests": 2
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.CityStructureReferenceFactsTest.xml",
+          "sha256": "0464ae8029b0d3444b2028144da188612fac3668f16d5258563f5e1793461de2",
+          "size": 1405,
+          "tests": 6
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.CityTerrainSurveyTest.xml",
+          "sha256": "3bff58ffbabfe6d40ed9780e343af15d9b8264a7848365c5e3879d602e4530c2",
+          "size": 2749,
+          "tests": 15
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.NewWorldCityHandoffTest.xml",
+          "sha256": "edd1c7e7aee08e4092c38f41442e83020f3868967444f20e0556f5892f536d53",
+          "size": 824,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.provider.CityProviderAdmissionTest.xml",
+          "sha256": "37ff95fdf550eb9ddc1e950c77ca74d1f0fc54f4c2dcc47e3a1dccf576cfa790",
+          "size": 850,
+          "tests": 3
+        },
+        {
+          "path": "addon/build/test-results/test/TEST-com.huntersandgates.worldgen.provider.CityProviderBindingTest.xml",
+          "sha256": "b76621c05786abbe6f14ce09f340887369cbc040323fd7bf5516ee591f15d00a",
+          "size": 1033,
+          "tests": 4
+        }
+      ]
+    },
+    "candidate_bytes_independently_rehashed": true
+  },
+  "installed_compatibility": {
+    "status": "passed_scoped_180_second_watchdog",
+    "original_receipt_status": "pass",
+    "source_commit": "90093053751e85acca14901397538c73060998e0",
+    "scope": "installed production candidate; two native dedicated JVMs in the same normal world",
+    "stages": {
+      "exact_installed_artifacts": "pass",
+      "loader_install": "pass",
+      "startup": "pass",
+      "tick_save_shutdown": "pass",
+      "same_world_reopen": "pass",
+      "native_alpha1_normal_world": "pass",
+      "unchanged_installed_archives": "pass"
+    },
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "server_properties": {
+      "sha256": "80f1a238eae125526f438156d805e3d6c21935f2598f831721b682e37118ffe3",
+      "text": "server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-name=disposable-ci-world\nlevel-seed=9\nlevel-type=minecraft:normal\ngamemode=survival\ndifficulty=normal\nview-distance=3\nsimulation-distance=3\nmax-players=1\nenable-query=false\nenable-rcon=false\nspawn-protection=0\nmax-tick-time=180000\n"
+    },
+    "jvm": {
+      "binary_sha256": "75fc4bd3b528a2058a94fa2249a620c73c0717d652e9a072be1e13ba2fcc10dc",
+      "version": "Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError\nopenjdk version \"[IP]\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-[IP]+2 (build [IP]+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-[IP]+2 (build [IP]+2-LTS, mixed mode, sharing)",
+      "inherited_option_sha256": {
+        "JAVA_TOOL_OPTIONS": "cc3d26a2edfe42d359426d4d9d8c1388350c19c31e8c45608a93f73902ef3a13"
+      }
+    },
+    "installer": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-installer.jar",
+      "checksum_url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-installer.jar.sha256",
+      "sha256": "bb971287ab44fc43f27da77ac34e263a3885d73fb842ceeb20ee5c517ff4378c",
+      "size": 6972025,
+      "exit_code": 0,
+      "command": [
+        "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+        "-jar",
+        "installer.jar",
+        "--installServer"
+      ],
+      "log": "installer.log",
+      "log_identity": {
+        "sha256": "1996792d5e0d13004bf03debb6d61555651c3dd0019310d8e7f963a7f926a1d9",
+        "size": 483927
+      }
+    },
+    "launcher": {
+      "argument_file": "libraries/net/neoforged/neoforge/21.1.259/unix_args.txt",
+      "sha256": "29d817504e3e67d2d7f2293039e56b961d35bf96a43d96d47fdefc3d9febd3ff",
+      "size": 6119,
+      "server_arguments": [
+        "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+        "-Xms1G",
+        "-Xmx4G",
+        "@/tmp/hunters-gates-alpha1-installed-jy5y3ml8/libraries/net/neoforged/neoforge/21.1.259/unix_args.txt",
+        "nogui"
+      ]
+    },
+    "installed_mods": [
+      {
+        "filename": "geckolib-neoforge-1.21.1-4.9.5.jar",
+        "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+        "size": 638963,
+        "url": "https://edge.forgecdn.net/files/9843/659/geckolib-neoforge-1.21.1-4.9.5.jar",
+        "side": "both",
+        "mod_ids": [
+          "geckolib"
+        ]
+      },
+      {
+        "filename": "SLR1.3.3.jar",
+        "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+        "size": 42573194,
+        "url": "https://edge.forgecdn.net/files/8845/406/SLR1.3.3.jar",
+        "side": "both",
+        "mod_ids": [
+          "sololeveling"
+        ]
+      },
+      {
+        "filename": "sls-1.2.2.jar",
+        "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+        "size": 349626,
+        "url": "https://edge.forgecdn.net/files/9085/669/sls-1.2.2.jar",
+        "side": "both",
+        "mod_ids": [
+          "sls"
+        ]
+      },
+      {
+        "filename": "slrforge-1.0.0.jar",
+        "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+        "size": 2177802,
+        "url": "https://edge.forgecdn.net/files/9222/309/slrforge-1.0.0.jar",
+        "side": "both",
+        "mod_ids": [
+          "slrforge"
+        ]
+      },
+      {
+        "filename": "slrdungeons-0.34.1-beta.jar",
+        "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+        "size": 89310737,
+        "url": "https://edge.forgecdn.net/files/9144/852/slrdungeons-0.34.1-beta.jar",
+        "side": "both",
+        "mod_ids": [
+          "slrdungeons"
+        ]
+      },
+      {
+        "filename": "SLHS-1.0.11.jar",
+        "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "size": 2664252,
+        "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+        "side": "both",
+        "mod_ids": [
+          "hunter_society"
+        ]
+      },
+      {
+        "filename": "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+        "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+        "size": 8578288,
+        "url": "https://edge.forgecdn.net/files/8175/609/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+        "side": "both",
+        "mod_ids": [
+          "epicfight"
+        ]
+      },
+      {
+        "filename": "WeaponsOfMiracles-2.0.178.jar",
+        "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+        "size": 20941584,
+        "url": "https://edge.forgecdn.net/files/8829/395/WeaponsOfMiracles-2.0.178.jar",
+        "side": "both",
+        "mod_ids": [
+          "wom"
+        ]
+      },
+      {
+        "filename": "ParCool-1.21.1-3.4.3.3-NF.jar",
+        "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+        "size": 1146864,
+        "url": "https://edge.forgecdn.net/files/7760/593/ParCool-1.21.1-3.4.3.3-NF.jar",
+        "side": "both",
+        "mod_ids": [
+          "parcool"
+        ]
+      },
+      {
+        "filename": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+        "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+        "size": 387088,
+        "url": "https://edge.forgecdn.net/files/7490/217/epic%20x%20parcool-neoforge-21.0.0-1.21.1.jar",
+        "side": "both",
+        "mod_ids": [
+          "epicparcool"
+        ]
+      },
+      {
+        "filename": "lostcities-1.21-8.4.8.jar",
+        "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b",
+        "size": 1433676,
+        "url": "https://mediafilez.forgecdn.net/files/9730/707/lostcities-1.21-8.4.8.jar",
+        "side": "both",
+        "mod_ids": [
+          "lostcities"
+        ]
+      },
+      {
+        "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+        "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+        "size": 410690,
+        "url": "https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar",
+        "side": "both",
+        "mod_ids": [
+          "curios"
+        ]
+      },
+      {
+        "filename": "waystones-neoforge-1.21.1-21.1.48.jar",
+        "sha256": "55d35d06bc273a97324c0a24728d199dc9e42f43c57f62d3ec61969eb09bae06",
+        "size": 1254655,
+        "url": "https://edge.forgecdn.net/files/10031/522/waystones-neoforge-1.21.1-21.1.48.jar",
+        "side": "both",
+        "mod_ids": [
+          "waystones"
+        ]
+      },
+      {
+        "filename": "balm-neoforge-1.21.1-21.0.68.jar",
+        "sha256": "41aec12fadabbde86c6cad44b69996d6b23e1b8ac3a64ae64e4affeac82f18c5",
+        "size": 786009,
+        "url": "https://edge.forgecdn.net/files/10032/224/balm-neoforge-1.21.1-21.0.68.jar",
+        "side": "both",
+        "mod_ids": [
+          "balm"
+        ]
+      },
+      {
+        "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+        "sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+        "size": 8073221,
+        "url": "https://cdn.modrinth.com/data/wvMc8AJt/versions/XMHRtEIk/lightmanscurrency-1.21-2.3.0.6.jar",
+        "side": "both",
+        "mod_ids": [
+          "lightmanscurrency"
+        ]
+      },
+      {
+        "filename": "FarmersDelight-1.21.1-1.3.4.jar",
+        "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c",
+        "size": 3160490,
+        "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
+        "side": "both",
+        "mod_ids": [
+          "farmersdelight"
+        ]
+      },
+      {
+        "filename": "KRdelight-neoforge-2.0.0-b1.jar",
+        "sha256": "a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633",
+        "size": 601255,
+        "url": "https://cdn.modrinth.com/data/7RX5NJsV/versions/9L2bKSjm/KRdelight-neoforge-2.0.0-b1.jar",
+        "side": "both",
+        "mod_ids": [
+          "korean_food"
+        ]
+      },
+      {
+        "filename": "culturaldelights-1.21.1-0.19.8.jar",
+        "sha256": "3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc",
+        "size": 1004043,
+        "url": "https://cdn.modrinth.com/data/YttyNOFA/versions/LYCtSz7r/culturaldelights-1.21.1-0.19.8.jar",
+        "side": "both",
+        "mod_ids": [
+          "culturaldelights"
+        ]
+      },
+      {
+        "filename": "youkaisfeasts-1.1.3.jar",
+        "sha256": "c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747",
+        "size": 3964237,
+        "url": "https://cdn.modrinth.com/data/Ohy0TgO2/versions/wO1Dq6PM/youkaisfeasts-1.1.3.jar",
+        "side": "both",
+        "mod_ids": [
+          "youkaisfeasts"
+        ]
+      },
+      {
+        "filename": "[1.21.1] Roll Delight-1.3.0-neoforge.jar",
+        "sha256": "ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a",
+        "size": 143358,
+        "url": "https://cdn.modrinth.com/data/LBa22RMa/versions/DvPAwojw/%5B1.21.1%5D%20Roll%20Delight-1.3.0-neoforge.jar",
+        "side": "both",
+        "mod_ids": [
+          "roll_delight"
+        ]
+      },
+      {
+        "filename": "letsdo-bakery-neoforge-2.1.12.jar",
+        "sha256": "d7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231",
+        "size": 1087926,
+        "url": "https://cdn.modrinth.com/data/oNB5jhlA/versions/DCBD28KS/letsdo-bakery-neoforge-2.1.12.jar",
+        "side": "both",
+        "mod_ids": [
+          "bakery"
+        ]
+      },
+      {
+        "filename": "architectury-13.0.12-neoforge.jar",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+        "size": 584731,
+        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+        "side": "both",
+        "mod_ids": [
+          "architectury"
+        ]
+      },
+      {
+        "filename": "letsdo-farm_and_charm-neoforge-1.1.30.jar",
+        "sha256": "4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd",
+        "size": 2875644,
+        "url": "https://cdn.modrinth.com/data/HJetCzWo/versions/MHwqmUI6/letsdo-farm_and_charm-neoforge-1.1.30.jar",
+        "side": "both",
+        "mod_ids": [
+          "farm_and_charm"
+        ]
+      },
+      {
+        "filename": "letsdo-foundation-neoforge-1.1.0.jar",
+        "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1",
+        "size": 784047,
+        "url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/eJNr3phb/letsdo-foundation-neoforge-1.1.0.jar",
+        "side": "both",
+        "mod_ids": [
+          "foundation"
+        ]
+      }
+    ],
+    "local_addon": {
+      "filename": "huntersgates-0.7.0-alpha.1.jar",
+      "sha256": "d6cef110b14abf725391f5abaeef3ca1d78db96dba7c71ade7efedcdaa52c6e3",
+      "size": 21533581,
+      "embedded_provider": {
+        "runtime": {
+          "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+          "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+          "mod_id": "wukong",
+          "group": "com.p1nero.wukong",
+          "artifact": "wukong-native-staff",
+          "version": "1.0.0-neoforge-staff-port.1",
+          "source_repository": "https://github.com/genkiproject/WukongCompact",
+          "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+          "sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+          "size": 5685075,
+          "classes": 77,
+          "assets": 284,
+          "repaired_assets": 1,
+          "license": "LGPL-2.1-only",
+          "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+          "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+        },
+        "sources": {
+          "path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+          "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+          "version": "1.0.0-neoforge-staff-port.1",
+          "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+          "sha256": "46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a",
+          "size": 5651042,
+          "java_sources": 61,
+          "rebuild_files": 11,
+          "provider_sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+          "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+          "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+        }
+      }
+    },
+    "server_passes": [
+      {
+        "phase": "initial",
+        "world": "disposable-ci-world",
+        "timeout_seconds": 600,
+        "tick_seconds": 15,
+        "storage": "huntersgates_release:published_pack_reopen",
+        "witness": "7fdaaff00ec036424bee72af4916179c",
+        "log": "server-console.log",
+        "status": "pass",
+        "process_id": 2717,
+        "startup": true,
+        "commands": [
+          "list",
+          "data modify storage huntersgates_release:published_pack_reopen witness set value \"7fdaaff00ec036424bee72af4916179c\"",
+          "data get storage huntersgates_release:published_pack_reopen witness",
+          "save-all flush",
+          "stop"
+        ],
+        "native_storage_write": true,
+        "native_witness_confirmed": true,
+        "native_save_confirmed": true,
+        "native_replies": [
+          "Modified storage huntersgates_release:published_pack_reopen",
+          "Storage huntersgates_release:published_pack_reopen has the following contents: \"7fdaaff00ec036424bee72af4916179c\"",
+          "Saved the game"
+        ],
+        "exit_code": 0,
+        "log_sha256": "16603944fe843b42497259c30c52536a088299466ad4f3a60ed89bc96f4814f8"
+      },
+      {
+        "phase": "reopen",
+        "world": "disposable-ci-world",
+        "timeout_seconds": 600,
+        "tick_seconds": 15,
+        "storage": "huntersgates_release:published_pack_reopen",
+        "witness": "7fdaaff00ec036424bee72af4916179c",
+        "log": "server-reopen-console.log",
+        "status": "pass",
+        "saved_world_before_spawn": {
+          "level.dat": {
+            "size": 6384,
+            "sha256": "95700b1604047f5a78978cc25824ffba1de2400c696c05c7b0b55c5f2227ef04"
+          },
+          "data/command_storage_huntersgates_release.dat": {
+            "size": 125,
+            "sha256": "516284c3d598dd03bd76b3d26e62f1bb7bc1a6a964266c1aed402b30f5e8a32b"
+          }
+        },
+        "process_id": 2857,
+        "startup": true,
+        "commands": [
+          "list",
+          "data get storage huntersgates_release:published_pack_reopen witness",
+          "save-all flush",
+          "stop"
+        ],
+        "native_storage_write": false,
+        "native_witness_confirmed": true,
+        "native_save_confirmed": true,
+        "native_replies": [
+          "Storage huntersgates_release:published_pack_reopen has the following contents: \"7fdaaff00ec036424bee72af4916179c\"",
+          "Saved the game"
+        ],
+        "exit_code": 0,
+        "log_sha256": "b14ddb35e0999261d3ed6d9cd16ecef00ff9ff7923cec6145442f08a326459ec"
+      }
+    ],
+    "retained_world_observations": {
+      "world": "disposable-ci-world",
+      "level": {
+        "sha256": "aaec5dacf9e51017e14ba7f6358b1fd3b74be8bcd0faaebedc50b5698c371d00",
+        "size": 6385
+      },
+      "profile_marker": {
+        "sha256": "b44feb2548894d97695bd99ffe6a7ce7277f7624e48efc779b6e99b52e49087c",
+        "size": 93
+      },
+      "seed": 9,
+      "generator": "minecraft:noise",
+      "settings": "minecraft:overworld",
+      "gametype": "survival",
+      "native_data_after_reopen": {
+        "data/command_storage_huntersgates_release.dat": {
+          "sha256": "516284c3d598dd03bd76b3d26e62f1bb7bc1a6a964266c1aed402b30f5e8a32b",
+          "size": 125
+        },
+        "data/hunter_society.dat": {
+          "sha256": "2244bdd69c4396a06c51b8cefc5f98d8b662e434547a4a94c8b9e205a7bb7802",
+          "size": 822432
+        },
+        "data/huntersgates_city_structure_oracle.dat": {
+          "sha256": "b49940b0e0de1d4ab72e6ee232ff06b0f2f14b0e14b98c2f7862bffcc11e4a41",
+          "size": 2172
+        },
+        "data/huntersgates_countries.dat": {
+          "sha256": "11ff64f311c3076310ce0286be562979742db8bd172f53facbab9aba1ab4b6e8",
+          "size": 100172
+        },
+        "data/huntersgates_destruction.dat": {
+          "sha256": "6b74e75d2bbd25bea327bd29adb88161ac2f919386e84ce731b142ba09b4dd7e",
+          "size": 156
+        },
+        "data/huntersgates_food_economy.dat": {
+          "sha256": "eb114235643aea884606459e578a9be102b96ed4e802c6cc10f5da944700e523",
+          "size": 28705
+        },
+        "data/huntersgates_infrastructure.dat": {
+          "sha256": "f783adb5d0afb78c5f5f04e93e458d73fb44cd04de0d22b3c938410d20d8f912",
+          "size": 2130
+        },
+        "data/huntersgates_modern_generation_quarantine.dat": {
+          "sha256": "32343b7f43a0714fed3cfa14c136f926309c25cbcf75725f3d9cdb4f5210a87b",
+          "size": 90
+        },
+        "data/huntersgates_modern_world.dat": {
+          "sha256": "f27222df8f9b406878e1d623294419d7f3da11ac9e3713dec91a70bdbd7bd0eb",
+          "size": 319
+        },
+        "data/huntersgates_physical_cities.dat": {
+          "sha256": "71592da55335d0774464eef2810c445db3dce81b4b7e45bd8af26f1c4346831e",
+          "size": 661
+        },
+        "data/huntersgates_release_profile.dat": {
+          "sha256": "b44feb2548894d97695bd99ffe6a7ce7277f7624e48efc779b6e99b52e49087c",
+          "size": 93
+        },
+        "data/huntersgates_road_construction.dat": {
+          "sha256": "085c06cc6576d8103af0a76cab5801839efab412694c759463982170172cf204",
+          "size": 3428
+        },
+        "data/huntersgates_road_network.dat": {
+          "sha256": "dcebd474f3c2237be1970a1ed511150e123dbe10d0c86dab7bd0d15a90fe0bf7",
+          "size": 1382
+        },
+        "data/huntersgates_tournaments.dat": {
+          "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8",
+          "size": 190
+        },
+        "data/huntersgates_world_credits.dat": {
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d",
+          "size": 153
+        },
+        "data/huntersgates_world_powers.dat": {
+          "sha256": "b2b67bc2b65b49c019ed91b840e93a3050437f7e020359db6b38739ad9115e6d",
+          "size": 955
+        },
+        "data/lightmanscurrency_trader_data.dat": {
+          "sha256": "c1c1390d3cec4e6511e8a32be3ef708ddc755f17a03ed2900e6e71572b6c65ca",
+          "size": 580
+        },
+        "data/lostcities_data.dat": {
+          "sha256": "57e42cd4308c91849032904fedaf9a1eed66db90fddeb0db5a907356cb7065b9",
+          "size": 89
+        },
+        "data/neoforge_data_attachments.dat": {
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+          "size": 48
+        },
+        "data/raids.dat": {
+          "sha256": "a4cbc33ab2a28ca36a3341f7a1fbadc1f9bed60010e031c500a850eea6c96762",
+          "size": 90
+        },
+        "data/scoreboard.dat": {
+          "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c",
+          "size": 246
+        },
+        "data/slrdungeons_monarch_defaults.dat": {
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+          "size": 48
+        },
+        "data/slrdungeons_raid.dat": {
+          "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7",
+          "size": 199
+        },
+        "data/solocraft_guilds.dat": {
+          "sha256": "9fc79f37bca0c1799e8aef88473e084fbffbdf3d5677e18f17520a592b96e6e2",
+          "size": 197220
+        },
+        "data/sololeveling_mapvars.dat": {
+          "sha256": "0391bca7f0ded3091c3e5f50354c8a6dd9d7d4e3926643d42703362f3efbf8ef",
+          "size": 166
+        },
+        "data/waystones.dat": {
+          "sha256": "df8a46aa6db4a8242e94cb5824347741420965aad578fabca9458b8f6c6bef94",
+          "size": 297
+        }
+      },
+      "runtime_config_identity": {
+        "config/huntersgates-release.toml": {
+          "sha256": "440e242f41be760663074ed9dae94bc73ec552ad533813dc6e58586bf4af63a3",
+          "size": 247
+        },
+        "config/waystones-common.toml": {
+          "sha256": "c32c2a93a25ef81d5b9f5d1b5fe0c88f2fab821e909ee74b93a24307a0b98181",
+          "size": 6361
+        }
+      }
+    },
+    "saved_world_after_initial_shutdown": {
+      "level.dat": {
+        "size": 6384,
+        "sha256": "95700b1604047f5a78978cc25824ffba1de2400c696c05c7b0b55c5f2227ef04"
+      },
+      "data/command_storage_huntersgates_release.dat": {
+        "size": 125,
+        "sha256": "516284c3d598dd03bd76b3d26e62f1bb7bc1a6a964266c1aed402b30f5e8a32b"
+      }
+    },
+    "saved_world_after_reopen_shutdown": {
+      "level.dat": {
+        "size": 6385,
+        "sha256": "aaec5dacf9e51017e14ba7f6358b1fd3b74be8bcd0faaebedc50b5698c371d00"
+      },
+      "data/command_storage_huntersgates_release.dat": {
+        "size": 125,
+        "sha256": "516284c3d598dd03bd76b3d26e62f1bb7bc1a6a964266c1aed402b30f5e8a32b"
+      }
+    },
+    "elapsed_seconds": 295.41,
+    "original_tool_sha256": {
+      "alpha1_installed_compatibility.py": "79a7221bd87a4919cfcb9c5ddca59f99ddeee3ce82e47844db1c4af5e7b5dc0c",
+      "alpha1_candidate_delivery.py": "7e01866884ca4a2a0174656164ed8027d28cb486d3ab9a4bbfe62c579af0cbc1",
+      "alpha1_profile.py": "7a381d1694a50042c5f4b264e32287c5760db699b77f28d1896c4c6e43944943",
+      "compatibility.py": "a545c4a866831142212d8289fb9c720c6b0399efd97971248f2f3ce774c72181",
+      "packlib.py": "c763a50d68b1a2dd71f1218f5426f3ef626b86ad2504a14fcf5047866598da43",
+      "publish_power_release.py": "26c8e20187a13d414409aeed0cf116451bfe84da752464032aafe5d113cefa0d",
+      "verify_native_parking_commission.py": "c102d4b1071233737a044af008eef529b0385b6f63930fcd6cd81b44e1e2bdf3"
+    },
+    "raw_installed_world_uploaded": false,
+    "limits": [
+      "Actual immutable packaged JAR and 24 third-party pins; two different dedicated JVMs, native witness read on reopen without rewrite.",
+      "max-tick-time=180000 differs from the ordinary 60000 ms watchdog; this run does not qualify the restored default.",
+      "Headless startup, tick, save and reopen only; no client gameplay, natural survival, Windows or ordinary singleplayer performance acceptance.",
+      "Saved-world identities are recorded by the original tool; original process logs are retained, but the disposable installed world was intentionally excluded from the artifact."
+    ]
+  },
+  "optional_society_absence": {
+    "status": "passed_component_only",
+    "profile": "legacy",
+    "runtime_profile": "pack-no-cities-no-transport-no-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "run_id": "e58ad6fb-5cef-4b71-9ccc-5a884dfad4cd",
+    "pid": 3840,
+    "case_names": [
+      "nativeworkshopactivationhonorsdefaultsandoptout",
+      "missingnativesocietyproducessafereadonlyportal",
+      "regionaldiagnosticsobserverealtickswithoutchangingworldstate",
+      "nativesnapshotcannotloadsavedownersorchunks",
+      "firstuseexplainsawakeningwithoutgrantingprogress",
+      "classreconciliationusesnativeslotsandpreservesnativeprogress",
+      "diagnosticclasscastusesnativemanacooldownandclass",
+      "areceiptfollowsrealpaymentandcooldownwithoutarecentcastcache",
+      "zeromanaandunlearnedrefusalscannotpublish",
+      "retiredskillarchivesurvivesactualsaveanddeathclone"
+    ],
+    "cases": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "witness_status": "stopped",
+    "absence_rechecked_after_tests": true,
+    "unavailable_classes": {
+      "test": [
+        "com.nexshey.huntersociety.data.HunterSocietySavedData",
+        "com.nexshey.huntersociety.data.SocietyHunterProfile",
+        "com.nexshey.huntersociety.presence.HunterPresenceManager"
+      ],
+      "production": [
+        "com.nexshey.huntersociety.data.HunterSocietySavedData",
+        "com.nexshey.huntersociety.data.SocietyHunterProfile",
+        "com.nexshey.huntersociety.presence.HunterPresenceManager"
+      ],
+      "context": [
+        "com.nexshey.huntersociety.data.HunterSocietySavedData",
+        "com.nexshey.huntersociety.data.SocietyHunterProfile",
+        "com.nexshey.huntersociety.presence.HunterPresenceManager"
+      ]
+    },
+    "loaded_mods": {
+      "wom": "2.0.178",
+      "sls": "1.2.0",
+      "wukong": "1.0.0-neoforge-staff-port.1",
+      "geckolib": "4.9.5",
+      "huntersgates_test": "0.7.0-alpha.1",
+      "sololeveling": "1.3.3",
+      "epicparcool": "21.0.0",
+      "playeranimator": "2.0.4+1.21.1",
+      "parcool": "3.4.3.3",
+      "epicfight": "21.17.3.1",
+      "curios": "9.5.1+1.21.1",
+      "minecraft": "1.21.1",
+      "neoforge": "21.1.259",
+      "slrforge": "1.0.0",
+      "slrdungeons": "0.34.1-beta",
+      "huntersgates": "0.7.0-alpha.1"
+    },
+    "scope": "Ten original loaded-core legacy components with actual optional Society absence; not Alpha or natural survival acceptance"
+  },
+  "legacy_classes": {
+    "status": "failed_before_cases",
+    "expected_original_inventory": 170,
+    "started": 0,
+    "passed": 0,
+    "native_error": "Diagnostic GameTest filter is too large",
+    "scope": "Historical source 90093053 native boot failed during diagnostic selection; no legacy class pass is inferred."
+  },
+  "native_components": {
+    "status": "failed_incomplete",
+    "component_only": true,
+    "run_id": "4a4e871f-a883-4cff-91ff-2a682cfef4eb",
+    "pid": 3561,
+    "seed": 9,
+    "generator": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+    "selected": 57,
+    "started": 56,
+    "completed_from_serial_log": 55,
+    "successful_from_serial_log": 50,
+    "failures": 5,
+    "started_without_terminal": 1,
+    "not_started": 1,
+    "direct_partial_xml": {
+      "cases": 20,
+      "passed": 15,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "diagnostic_only": true
+    },
+    "pass_inference": "57 checked required nonflaky one-attempt functions run in ordered singleton native batches. The original log enters the first56 in exact order. Entry into the next batch proves the preceding case terminated. The original reporter logs every failure; exactly5 occur among the completed55. Thus50 completed without failure, of which15 are directly retained in the partial XML and35 are inferred from serial advancement. This is diagnostic evidence, not a final gate result.",
+    "original_summary_status": "running",
+    "original_summary_updated_utc": "2026-12-10T18:48:42.517360793Z",
+    "original_summary_finished_batches": 0,
+    "original_summary_done_count": 0,
+    "final_xml_present": false,
+    "native_finished_marker_present": false,
+    "preparation": {
+      "real_ticks": 2378,
+      "ready": 16,
+      "runner_started": true,
+      "requested": 16,
+      "columns": 16,
+      "retained_tickets": 16,
+      "elapsed_ms": 118887,
+      "pending": 0
+    },
+    "termination": {
+      "kind": "native_server_watchdog",
+      "max_tick_time_ms": 60000,
+      "log_utc_time": "2026-12-10T18:52:23.041Z",
+      "active_method": "NativeSocietyCityLifeGameTests.playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare",
+      "native_stack": "NativeSocietyCityLifeGameTests.Fixture -> Level.getChunk -> ServerChunkCache.getChunk -> managedBlock",
+      "next_not_started": "NativeSocietyCityLifeGameTests.staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement"
+    },
+    "outcomes": [
+      {
+        "name": "activatedphysicalstonesmoveactualsurvivalplayerwithoutchargingorgranting",
+        "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+        "method": "activatedPhysicalStonesMoveActualSurvivalPlayerWithoutChargingOrGranting",
+        "batch": "alpha1_waystones_security",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "undiscovereddestinationisrejectedbeforecostsandneveractivated",
+        "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+        "method": "undiscoveredDestinationIsRejectedBeforeCostsAndNeverActivated",
+        "batch": "alpha1_waystones_security",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "nativegatependinginstanceandjobchangestatesdenywithoutmutation",
+        "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+        "method": "nativeGatePendingInstanceAndJobChangeStatesDenyWithoutMutation",
+        "batch": "alpha1_waystones_security",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "portableunboundcarriedentitiesandnativecombatcannotescape",
+        "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+        "method": "portableUnboundCarriedEntitiesAndNativeCombatCannotEscape",
+        "batch": "alpha1_waystones_security",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "forcedproviderteleportstillchecksnativetrialandactualboundary",
+        "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+        "method": "forcedProviderTeleportStillChecksNativeTrialAndActualBoundary",
+        "batch": "alpha1_waystones_security",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "blockednativearrivalrefusesbeforerequirementsareconsumed",
+        "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+        "method": "blockedNativeArrivalRefusesBeforeRequirementsAreConsumed",
+        "batch": "alpha1_waystones_security",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "enteringtrialduringasyncpreparationcancelsbeforerequirementsconsume",
+        "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+        "method": "enteringTrialDuringAsyncPreparationCancelsBeforeRequirementsConsume",
+        "batch": "alpha1_waystones_security",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "leavingsourceduringasyncpreparationcancelswithoutcharges",
+        "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+        "method": "leavingSourceDuringAsyncPreparationCancelsWithoutCharges",
+        "batch": "alpha1_waystones_security",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "originalnativeblockentityreloadretainsoneusablehubidentity",
+        "holder": "com.huntersandgates.test.Alpha1WaystoneHubGameTests",
+        "method": "originalNativeBlockEntityReloadRetainsOneUsableHubIdentity",
+        "batch": "alpha1_waystone_hub",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "nativehubidentityreconcileswithoutduplicatesandsurvivesnativeserialization",
+        "holder": "com.huntersandgates.test.Alpha1WaystoneHubGameTests",
+        "method": "nativeHubIdentityReconcilesWithoutDuplicatesAndSurvivesNativeSerialization",
+        "batch": "alpha1_waystone_hub",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "occupiedunsupportedandmissingrecordedhubsitesareneverreplaced",
+        "holder": "com.huntersandgates.test.Alpha1WaystoneHubGameTests",
+        "method": "occupiedUnsupportedAndMissingRecordedHubSitesAreNeverReplaced",
+        "batch": "alpha1_waystone_hub",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "ordinarynativeclasscannotsubstituteforsystemandthefirstjobtrial",
+        "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+        "method": "ordinaryNativeClassCannotSubstituteForSystemAndTheFirstJobTrial",
+        "batch": "alpha1_classes",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "everydeferredvesselrejectsselectionandbothlowernativeassignmentapis",
+        "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+        "method": "everyDeferredVesselRejectsSelectionAndBothLowerNativeAssignmentApis",
+        "batch": "alpha1_classes",
+        "status": "failed",
+        "evidence": "original_failure_log_and_partial_xml",
+        "error": "(16384, 199, 16384) Native selector for huntersgates:soul_warden preserves the complete native capability, claim ledger, inventory and legacy progression"
+      },
+      {
+        "name": "historicaldeferrednativeidentitiessurviveactualsaveloadandnativereconciliation",
+        "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+        "method": "historicalDeferredNativeIdentitiesSurviveActualSaveLoadAndNativeReconciliation",
+        "batch": "alpha1_classes",
+        "status": "failed",
+        "evidence": "original_failure_log_and_partial_xml",
+        "error": "(16384, 199, 16384) Actual player NBT restore retains the historical native identity: sololeveling:christopher_reed"
+      },
+      {
+        "name": "preparedlevelfortyshadowselectionusesthenativeclaimandkeepsnativeprogression",
+        "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+        "method": "preparedLevelFortyShadowSelectionUsesTheNativeClaimAndKeepsNativeProgression",
+        "batch": "alpha1_first_job",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "deferredjudgmentcontrolsrejectnewentrywithouterasingsavedtrialorrecovery",
+        "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+        "method": "deferredJudgmentControlsRejectNewEntryWithoutErasingSavedTrialOrRecovery",
+        "batch": "alpha1_classes",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "everynewnpcmonarchstaysdeferredevenwhenexistingworldrulesallowthejob",
+        "holder": "com.huntersandgates.test.Alpha1SocietyAdvancementGameTests",
+        "method": "everyNewNpcMonarchStaysDeferredEvenWhenExistingWorldRulesAllowTheJob",
+        "batch": "alpha1_society_advancement",
+        "status": "passed",
+        "evidence": "original_partial_xml"
+      },
+      {
+        "name": "historicalnpcsovereigntyrepairsonlyitsownclaimandretainscanonicalidentity",
+        "holder": "com.huntersandgates.test.Alpha1SocietyAdvancementGameTests",
+        "method": "historicalNpcSovereigntyRepairsOnlyItsOwnClaimAndRetainsCanonicalIdentity",
+        "batch": "alpha1_society_advancement",
+        "status": "failed",
+        "evidence": "original_failure_log_and_partial_xml",
+        "error": "(16384, 199, 16384) Claim repair does not rewrite native resources, class, career or retained sovereign records"
+      },
+      {
+        "name": "nativeevaluatorcommitsoneinitialclasswithoutgrantingsystemorprogression",
+        "holder": "com.huntersandgates.test.Alpha1AwakeningGameTests",
+        "method": "nativeEvaluatorCommitsOneInitialClassWithoutGrantingSystemOrProgression",
+        "batch": "alpha1_native_evaluation",
+        "status": "failed",
+        "evidence": "original_failure_log_and_partial_xml",
+        "error": "(16384, 199, 16384) Native player save/load retains the actual awakening identity, inventory and reward marker"
+      },
+      {
+        "name": "nativeevaluatorrejectsforgedoutofrangeandmissingstationactionsatcommit",
+        "holder": "com.huntersandgates.test.Alpha1AwakeningGameTests",
+        "method": "nativeEvaluatorRejectsForgedOutOfRangeAndMissingStationActionsAtCommit",
+        "batch": "alpha1_native_evaluation_guards",
+        "status": "failed",
+        "evidence": "original_failure_log_and_partial_xml",
+        "error": "(16384, 199, 16384) Native player save/load retains the actual awakening identity, inventory and reward marker"
+      },
+      {
+        "name": "twolimitedsettlementsretainrealserviceroomsandstableidentity",
+        "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",
+        "method": "twoLimitedSettlementsRetainRealServiceRoomsAndStableIdentity",
+        "batch": "alpha1_settlement",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "completionandoriginalwaystonebindingsurvivenativecodecandrejectforeignpayloads",
+        "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",
+        "method": "completionAndOriginalWaystoneBindingSurviveNativeCodecAndRejectForeignPayloads",
+        "batch": "alpha1_settlement",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "activationbindsexistingcityandroadownerswithoutinventingrailproof",
+        "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",
+        "method": "activationBindsExistingCityAndRoadOwnersWithoutInventingRailProof",
+        "batch": "alpha1_settlement",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "selectedservicesuseonefinitetreasuryandpaidrestockacrossreopen",
+        "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",
+        "method": "selectedServicesUseOneFiniteTreasuryAndPaidRestockAcrossReopen",
+        "batch": "alpha1_settlement",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "awakeninghubforecourtkeepsnativefoundationandseparatedoorwayforeveryfacing",
+        "holder": "com.huntersandgates.test.InfrastructureConstructionGameTests",
+        "method": "awakeningHubForecourtKeepsNativeFoundationAndSeparateDoorwayForEveryFacing",
+        "batch": "alpha1_settlement",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "nativenpcsteplookupusesthewholeclassandrejectsretiredorcopiedsteps",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "nativeNpcStepLookupUsesTheWholeClassAndRejectsRetiredOrCopiedSteps",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "nativeclasskitsdonotassignanindependentpowerfamily",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "nativeClassKitsDoNotAssignAnIndependentPowerFamily",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "retiredskillsarearchivedbeforenativeslotsarecleared",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "retiredSkillsAreArchivedBeforeNativeSlotsAreCleared",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "classchangesrevokeoldskillswithoutdrawingpowers",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "classChangesRevokeOldSkillsWithoutDrawingPowers",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "healerskillpaysnativemanaonceandkeepsitscooldown",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "healerSkillPaysNativeManaOnceAndKeepsItsCooldown",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "retiredskillarchivesurvivesactualsaveanddeathclone",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "retiredSkillArchiveSurvivesActualSaveAndDeathClone",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "unreadablemigrationarchivenevererasesoriginalnativeskills",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "unreadableMigrationArchiveNeverErasesOriginalNativeSkills",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "managednpckitsfollownativeclassratherthanarchivedfamily",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "managedNpcKitsFollowNativeClassRatherThanArchivedFamily",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "runetechniquesrespectclassandpreserveearnedskillsanditems",
+        "holder": "com.huntersandgates.test.HunterClassesGameTests",
+        "method": "runeTechniquesRespectClassAndPreserveEarnedSkillsAndItems",
+        "batch": "hunter_classes",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "firstuseexplainsawakeningwithoutgrantingprogress",
+        "holder": "com.huntersandgates.test.PowerCommandGameTests",
+        "method": "firstUseExplainsAwakeningWithoutGrantingProgress",
+        "batch": "defaultBatch",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "operatorpermissioncannotimpersonatetheworldowner",
+        "holder": "com.huntersandgates.test.PowerCommandGameTests",
+        "method": "operatorPermissionCannotImpersonateTheWorldOwner",
+        "batch": "defaultBatch",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "classreconciliationusesnativeslotsandpreservesnativeprogress",
+        "holder": "com.huntersandgates.test.PowerCommandGameTests",
+        "method": "classReconciliationUsesNativeSlotsAndPreservesNativeProgress",
+        "batch": "defaultBatch",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "statusexplainsnativeslotsmodesandcooldowns",
+        "holder": "com.huntersandgates.test.PowerCommandGameTests",
+        "method": "statusExplainsNativeSlotsModesAndCooldowns",
+        "batch": "defaultBatch",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "statuspreservesunknownsavedfamilyandunslottedskills",
+        "holder": "com.huntersandgates.test.PowerCommandGameTests",
+        "method": "statusPreservesUnknownSavedFamilyAndUnslottedSkills",
+        "batch": "defaultBatch",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "diagnosticclasscastusesnativemanacooldownandclass",
+        "holder": "com.huntersandgates.test.PowerCommandGameTests",
+        "method": "diagnosticClassCastUsesNativeManaCooldownAndClass",
+        "batch": "defaultBatch",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "areceiptfollowsrealpaymentandcooldownwithoutarecentcastcache",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "aReceiptFollowsRealPaymentAndCooldownWithoutARecentCastCache",
+        "batch": "class_job_nativecastcommitgametests_d24cd752a61f",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "truenoeffectreturnisnotapaiduseandcannotleavependingstate",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "trueNoEffectReturnIsNotAPaidUseAndCannotLeavePendingState",
+        "batch": "class_job_nativecastcommitgametests_b39f81df13a4",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "zeromanaandunlearnedrefusalscannotpublish",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "zeroManaAndUnlearnedRefusalsCannotPublish",
+        "batch": "class_job_nativecastcommitgametests_d0a5717b2529",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "failedspendafterreentrantresourcechangerunsnodeferredwork",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "failedSpendAfterReentrantResourceChangeRunsNoDeferredWork",
+        "batch": "class_job_nativecastcommitgametests_4005b9931f69",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "nestednativecastsuseexactcontextsandfinallyclearbothscopes",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "nestedNativeCastsUseExactContextsAndFinallyClearBothScopes",
+        "batch": "class_job_nativecastcommitgametests_8636c6cc8c2c",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "executorexceptionandreentrantsessionrevocationpublishnothing",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "executorExceptionAndReentrantSessionRevocationPublishNothing",
+        "batch": "class_job_nativecastcommitgametests_08726bbaf023",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "subscriptionsarefiniteandanexpiredobservercannotwitness",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "subscriptionsAreFiniteAndAnExpiredObserverCannotWitness",
+        "batch": "class_job_nativecastcommitgametests_71d1e276c03f",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "qualifiedobservationrequiresbothnativeentryandcommitboundary",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "qualifiedObservationRequiresBothNativeEntryAndCommitBoundary",
+        "batch": "class_job_nativecastcommitgametests_12e128b09a59",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "qualifiedobserversrunbeforedeferredworkmovesthesource",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "qualifiedObserversRunBeforeDeferredWorkMovesTheSource",
+        "batch": "class_job_nativecastcommitgametests_e806e5aec80f",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "losingnativespectatoreligibilitywithoutchangingsessioncannotmint",
+        "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+        "method": "losingNativeSpectatorEligibilityWithoutChangingSessionCannotMint",
+        "batch": "class_job_nativecastcommitgametests_96fb103f69d9",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "everyordinaryrunestonehasnativereciperegistryandpaidlearning",
+        "holder": "com.huntersandgates.test.SkillRunestoneGameTests",
+        "method": "everyOrdinaryRunestoneHasNativeRecipeRegistryAndPaidLearning",
+        "batch": "equipment_techniques",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "learnedtechniqueusesnativemanaandsharedcooldownacrossgrades",
+        "holder": "com.huntersandgates.test.SkillRunestoneGameTests",
+        "method": "learnedTechniqueUsesNativeManaAndSharedCooldownAcrossGrades",
+        "batch": "equipment_techniques",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "exceptionalskillsrequirepaidprerequisitechainandhavenorecipe",
+        "holder": "com.huntersandgates.test.SkillRunestoneGameTests",
+        "method": "exceptionalSkillsRequirePaidPrerequisiteChainAndHaveNoRecipe",
+        "batch": "equipment_techniques",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "rangerclassslipstreamfollowsfreshnativemovementandpaysonce",
+        "holder": "com.huntersandgates.test.NativeSocietySquadGameTests",
+        "method": "rangerClassSlipstreamFollowsFreshNativeMovementAndPaysOnce",
+        "batch": "class_ranger_slipstream_paid",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "rangerslipstreamrejectsstaleorforeignnativeintentwithoutpayment",
+        "holder": "com.huntersandgates.test.NativeSocietySquadGameTests",
+        "method": "rangerSlipstreamRejectsStaleOrForeignNativeIntentWithoutPayment",
+        "batch": "class_ranger_slipstream_refusal",
+        "status": "passed_inferred",
+        "evidence": "serial_singleton_next_batch_started_without_failure_marker"
+      },
+      {
+        "name": "playergroceriesusenativeinventorystockandoncedailypaidmedicalcare",
+        "holder": "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
+        "method": "playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare",
+        "batch": "huntersgates_citylife",
+        "status": "started_incomplete",
+        "evidence": "original_last_batch_log_and_watchdog_fixture_stack"
+      },
+      {
+        "name": "staffedequipmentcounterusesonereallocalconsignmentandnativesettlement",
+        "holder": "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
+        "method": "staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement",
+        "batch": "huntersgates_citylife",
+        "status": "not_started",
+        "evidence": "no_batch_start_after_watchdog"
+      }
+    ]
+  },
+  "rendered_components": {
+    "status": "failed",
+    "run_id": "254c9bd1-1135-41ca-8b78-1d588ae7f6fc",
+    "scope": "Exact-source development client; this client did not execute the packaged candidate JAR.",
+    "candidate_jar_executed_by_this_client": false,
+    "failure_step": "interact with genuine evaluator",
+    "error": "java.lang.IllegalStateException: An actual world block obstructs the native interaction ray",
+    "required_frames": 12,
+    "retained_success_frames": 2,
+    "frame_names": [
+      "01-creation",
+      "02-first-spawn"
+    ],
+    "required_attestations": 13,
+    "recorded_attestations": {
+      "normal_production_world": true,
+      "unmodified_association_spawn": true
+    },
+    "native_transactions": 0,
+    "native_waystone_ids": {
+      "f/0/0/association/0": "da1222bd-e9d4-4788-93ee-7cfe6bfebdd0"
+    },
+    "world": {
+      "regional_sites": 1,
+      "country_size": 1024,
+      "country_count": 1,
+      "planned_facilities": 24,
+      "preset": "minecraft:normal",
+      "commands": false,
+      "seed": 9,
+      "spawn": [
+        -193,
+        72,
+        95
+      ],
+      "plan_fingerprint": "825a0347ec9067b676e832818e1fa51c22c733c9f13bb5636d727dfc5f8d9d12"
+    },
+    "native_first_hub": {
+      "base": [
+        -193,
+        72,
+        92
+      ],
+      "lower_owner": "304c0353-139a-3409-84a0-1dc5ed7970e5",
+      "lower_native_id": "da1222bd-e9d4-4788-93ee-7cfe6bfebdd0",
+      "upper_block": "waystones:waystone",
+      "native_id": "da1222bd-e9d4-4788-93ee-7cfe6bfebdd0",
+      "expected_owner": "304c0353-139a-3409-84a0-1dc5ed7970e5",
+      "lower_block": "waystones:waystone",
+      "dimension": "minecraft:overworld",
+      "owner": "304c0353-139a-3409-84a0-1dc5ed7970e5",
+      "upper_half": "upper",
+      "upper_native_id": "da1222bd-e9d4-4788-93ee-7cfe6bfebdd0",
+      "upper_owner": "304c0353-139a-3409-84a0-1dc5ed7970e5",
+      "anchor": [
+        -193,
+        73,
+        92
+      ],
+      "lower_half": "lower"
+    },
+    "strict_reader_status": "rejected_failure_receipt",
+    "strict_reader_error": "Terminal rendered receipt has missing, unknown or failure-only fields",
+    "natural_progression": "not_claimed",
+    "human_visual_acceptance": "pending"
+  },
+  "later_corrections_not_qualified_by_this_run": [
+    {
+      "source_commit": "60586010cb29e0f84182f13bf73cc88eb86c16d4",
+      "change": "Restore installed compatibility max-tick-time to 60000; requires a fresh packaged-candidate run."
+    },
+    {
+      "source_commit": "f2697da2a6e024dfa8ccff75e51f0906cff8cc12",
+      "change": "Bounded prewarming includes the original CityLife fixture geometry; no pass supplied by source 90093053."
+    },
+    {
+      "source_commit": "8b1693c72841aa2438d25eaf9b74b254e5cc0495",
+      "change": "Restore evaluator fixture NBT into the same authenticated GameProfile; original 90093053 failures remain failures."
+    },
+    {
+      "source_commit": "3082eeb0a56a3f0db5e6f11a58afb4c18719bfe8",
+      "change": "Aim rendered interactions through genuine block outline; no rendered pass supplied by source 90093053."
+    },
+    {
+      "source_commit": "e80874bde945b7f553d653d3771b5382837442e1",
+      "change": "Wait for actual client block contents before rendered interactions; no rendered pass supplied by source 90093053."
+    }
+  ],
+  "separate_followup_evidence": [
+    {
+      "source_commit": "2b7446227099fd190bad1b2547addfcee43c87dd",
+      "status": "passed_component_only",
+      "cases": 170,
+      "seconds_from_native_log": 36.11,
+      "xml_sha256": "e6945d0322c7c1285abe210d1d6922ee985251042f3ae8bb6ed0ee728652a40b",
+      "reader_result": {
+        "path": "alpha1-legacy-classes-2b744622-result.json",
+        "size": 11770,
+        "sha256": "eef18509bfb4585e4c9cbcb95896735a88387e2d2f8c982138a68a06e6ecdfb7"
+      },
+      "launch_log": {
+        "path": "alpha1-legacy-classes-2b744622.log",
+        "size": 693912,
+        "sha256": "7c1e9c0b40822563f041e6c520c8416f39872195470b209cfc1960f34f8faa47"
+      },
+      "native_xml": {
+        "path": "alpha1-build-cf38c219/addon/build/gametest-world/gametest-results.xml",
+        "size": 21779,
+        "sha256": "e6945d0322c7c1285abe210d1d6922ee985251042f3ae8bb6ed0ee728652a40b"
+      },
+      "scope": "Focused native class component only; full regression, rendered, transit and release gates remain required",
+      "applies_to_historical_source": false
+    }
+  ],
+  "remaining_acceptance": [
+    "Fresh exact-candidate complete native Alpha inventory, including 5 original failed assertions and 2 CityLife cases without terminal outcomes.",
+    "Fresh exact-candidate installed two-process qualification under the ordinary 60000 ms watchdog.",
+    "Fresh complete rendered report, all required frames and attestations, actual travel both directions and same-world reopen.",
+    "Natural survival progression without fixture funding, relocations, hunger changes or character grants.",
+    "Windows singleplayer delivery and measured ordinary performance.",
+    "Applicable original full-profile regression gates, interruption/death/recovery and authoritative progression controls.",
+    "Final user acceptance and explicit permission before main merge, publication or Test Studio activation."
+  ]
+}

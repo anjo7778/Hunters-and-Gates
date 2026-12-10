@@ -51,8 +51,13 @@ public final class TestHunters implements AutoCloseable {
     }
 
     private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing) {
+        this(helper, level, opposing, new GameProfile(UUID.randomUUID(),
+                opposing ? "HG_PvP_" + Integer.toUnsignedString(++opposingNames, 36) : "HG_Test"));
+    }
+
+    private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level,
+                        boolean opposing, GameProfile profile) {
         opposingLogin=opposing;
-        var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
@@ -79,6 +84,14 @@ public final class TestHunters implements AutoCloseable {
 
     public static TestHunters unawakened(GameTestHelper helper) {
         return new TestHunters(helper);
+    }
+
+    /** Controlled persistence component for the same authenticated player identity.
+     * Vanilla Player.readAdditionalSaveData restores the GameProfile UUID, so a
+     * different random profile is not a save-reopen fixture for the original owner.
+     * This does not register another login or grant any native character state. */
+    static TestHunters unawakenedForProfile(GameTestHelper helper, GameProfile profile) {
+        return new TestHunters(helper, helper.getLevel(), false, profile);
     }
 
     static TestHunters awakened(GameTestHelper helper) {

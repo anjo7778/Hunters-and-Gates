@@ -81,8 +81,13 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
                       "regional_sites": 1, "planned_facilities": 24, "plan_fingerprint": "c" * 64,
                       "spawn": [100, 65, 100], "commands": False},
             "original_private_gold": 0.0,
-            "evaluation": {"session": str(uuid.uuid4()), "phase": 0, "station": [100, 65, 96],
-                           "acceptance": "covered separately by native evaluation journey"},
+            "initial_hud_settled": {"gui_tick_started": 100, "gui_tick_observed": 340, "waited_gui_ticks": 240,
+                                    "title_ticks_remaining": 0, "overlay_ticks_remaining": 0,
+                                    "youngest_chat_age_ticks": 220, "retained_chat_messages": 3,
+                                    "queued_chat_messages": 0, "native_ui_cleared": False, "hide_gui": False},
+            "evaluation": {"session": str(uuid.uuid4()), "phase": 8, "station": [100, 65, 96],
+                           "acceptance": "native contact hold and accepted original result",
+                           "observed_phases": ["BOOT", "CONTACT", "SCAN", "CLASS_REVEAL", "RANK_REVEAL", "DECISION", "COMPLETE"]},
             "equipment": {"item": "minecraft:iron_sword", "count": 1,
                           "source": "native 3x3 recipe from purchased finite materials", "native_hunter_drop_progression": "not_claimed"},
             "food": {"item": "minecraft:bread", "paid_quantity": 1, "remaining": 0, "hunger_after": 13,
@@ -90,7 +95,23 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             "native_warp_cost_policy": {"configuration": "production Alpha disables Waystone costs",
                                         "fixture_xp_grant": 0, "native_xp_before": {"level": 0, "total": 0, "progress": 0.0}},
             "reopen_native_item_components_equal": True,
+            "reopen_onboarding_identity_equal": True,
         }
+        player = str(uuid.uuid4())
+        before = {"native_class": 0, "native_rank": 0, "level": 1.0, "xp": 0.0, "private_gold": 0.0,
+                  "public_credits": 0, "native_xp": {"level": 0, "total": 0, "progress": 0.0}, "system": False, "job": 0.0,
+                  "initial_complete": False, "rewards_applied": False, "hunter_id_count": 0, "hunter_id_holder": "",
+                  "license_count": 0, "license_holder": "", "registered": False, "registered_rank": "", "inventory": {}}
+        evaluated = deepcopy(before)
+        evaluated.update(native_class=3, native_rank=1, initial_complete=True, rewards_applied=True,
+                         hunter_id_count=1, hunter_id_holder=player,
+                         inventory={"sololeveling:hunter_id": 1, "sololeveling:fighter_starterpack": 1})
+        registered = deepcopy(evaluated)
+        registered.update(registered=True, registered_rank="E", license_count=1, license_holder=player)
+        registered["inventory"]["huntersgates:hunter_license"] = 1
+        observations["onboarding"] = {"player": player, "before": before, "after_evaluation": evaluated, "after_registration": registered,
+            "method": "native evaluator mouse hold and buttons; generated Association row controls",
+            "fixture_inputs_before": 0, "relocations_before": 0, "explicit_chunk_requests_before": 0, "session_retired": True}
         for name, (kind, at) in facilities.items():
             observations["facility_" + name] = {"kind": kind, "entrance": at, "terminal": [at[0] + 3, at[1], at[2]],
                                                 "construction_complete": True, "native_counter": True}
@@ -99,6 +120,16 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             observations["discovery_" + str(index)] = {"facility": hub, "native_id": waystones[hub],
                 "method": "native client useItemOn block interaction", "api_activation": False}
             at = facilities[hub][1]
+            base = [at[0] - 3, at[1], at[2]]
+            owner = reader._hub_owner(observations["world"]["plan_fingerprint"], hub)
+            observations["native_hub_" + hub] = {
+                "native_id": waystones[hub], "lower_native_id": waystones[hub], "upper_native_id": waystones[hub],
+                "owner": owner, "lower_owner": owner, "upper_owner": owner, "expected_owner": owner,
+                "dimension": "minecraft:overworld", "base": base,
+                "anchor": [base[0], base[1] + index, base[2]],
+                "lower_block": "waystones:waystone", "upper_block": "waystones:waystone",
+                "lower_half": "lower", "upper_half": "upper",
+            }
             observations["first_warp" if index == 0 else "reopened_warp"] = {
                 "native_id": waystones[hub], "position": [at[0] - 3, at[1], at[2]], "experience_level": 0,
                 "experience_unchanged": True, "method": "native discovered Waystone menu"}
@@ -120,7 +151,7 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             transactions.append({"facility": facility, "item": "minecraft:" + item, "quantity": 1, "price": price,
                                  "stock_before": stock, "stock_after": stock - 1, "wallet_before": wallet, "wallet_after": wallet - price})
             wallet -= price
-        snapshot = {"public_credits": wallet, "inventory": {"minecraft:iron_sword": 1}, "food": 13, "saturation": 6.0,
+        snapshot = {"public_credits": wallet, "inventory": {**registered["inventory"], "minecraft:iron_sword": 1}, "food": 13, "saturation": 6.0,
                     "experience_level": 0, "experience_total": 0, "experience_progress": 0.0}
         observations["before_save"], observations["after_reopen"] = deepcopy(snapshot), deepcopy(snapshot)
         captures = {}
@@ -173,7 +204,7 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
 
     def test_success_decodes_twelve_actual_pngs_and_remains_component_only(self):
         result = self.verify()
-        self.assertEqual((result["frames"], result["attestations"], result["native_purchases"], result["native_waystones"]), (12, 13, 4, 2))
+        self.assertEqual((result["frames"], result["attestations"], result["native_purchases"], result["native_waystones"]), (12, 16, 4, 2))
         self.assertFalse(result["qualification"])
         self.assertFalse(result["release_ready"])
         self.assertEqual(result["natural_progression"], "not_claimed")
@@ -229,6 +260,29 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             ("unearned acceptance", lambda r: r["observations"]["evaluation"].update(acceptance="natural passed")),
         ])
 
+    def test_first_spawn_requires_complete_untouched_native_hud_timing(self):
+        self.reject_changes([
+            ("missing native HUD", lambda r: r["observations"].pop("initial_hud_settled")),
+            ("missing native timer", lambda r: r["observations"]["initial_hud_settled"].pop("title_ticks_remaining")),
+            ("unknown native field", lambda r: r["observations"]["initial_hud_settled"].update(accepted=True)),
+            ("missing settling checkpoint", lambda r: r["checks"].remove("native startup announcements expired")),
+        ])
+
+    def test_first_spawn_rejects_unexpired_manipulated_or_inconsistent_hud(self):
+        self.reject_changes([(field, lambda r, field=field, value=value: r["observations"]["initial_hud_settled"].update({field: value}))
+                             for field, value in (
+            ("gui_tick_started", -1), ("gui_tick_started", True), ("gui_tick_observed", 99),
+            ("gui_tick_observed", 341), ("waited_gui_ticks", 239), ("waited_gui_ticks", 240.0),
+            ("title_ticks_remaining", 1), ("overlay_ticks_remaining", 1), ("title_ticks_remaining", False),
+            ("youngest_chat_age_ticks", 199), ("youngest_chat_age_ticks", -1),
+            ("retained_chat_messages", 101), ("retained_chat_messages", 0), ("retained_chat_messages", True),
+            ("queued_chat_messages", 1), ("native_ui_cleared", True), ("hide_gui", True), ("hide_gui", 0))])
+
+    def test_first_spawn_accepts_an_original_empty_chat_history(self):
+        self.report["observations"]["initial_hud_settled"].update(retained_chat_messages=0, youngest_chat_age_ticks=-1)
+        self.save()
+        self.assertFalse(self.verify()["release_ready"])
+
     def test_funding_relocations_hunger_and_no_xp_grant_are_explicit(self):
         self.reject_changes([
             ("XP input", lambda r: r["fixture_inputs"].append({"kind": "test_waystone_experience", "amount": 30})),
@@ -247,6 +301,48 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             ("relocation overrun", lambda r: r.update(relocations=13)),
             ("invented budget", lambda r: r.update(relocation_limit=13)),
         ])
+
+    def test_original_onboarding_requires_real_initial_result_before_any_setup(self):
+        self.reject_changes([
+            ("missing onboarding", lambda r: r["observations"].pop("onboarding")),
+            ("missing native phase", lambda r: r["observations"]["evaluation"]["observed_phases"].remove("SCAN")),
+            ("pending result", lambda r: r["observations"]["evaluation"].update(phase=6)),
+            ("wrong input path", lambda r: r["observations"]["onboarding"].update(method="assigned by fixture")),
+            ("supplied funding", lambda r: r["observations"]["onboarding"].update(fixture_inputs_before=1)),
+            ("supplied relocation", lambda r: r["observations"]["onboarding"].update(relocations_before=1)),
+            ("supplied chunk", lambda r: r["observations"]["onboarding"].update(explicit_chunk_requests_before=True)),
+            ("unretired session", lambda r: r["observations"]["onboarding"].update(session_retired=False)),
+            ("already awakened", lambda r: r["observations"]["onboarding"]["before"].update(native_class=3)),
+            ("already registered", lambda r: r["observations"]["onboarding"]["before"].update(registered=True)),
+            ("unearned system", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(system=True)),
+            ("unearned job", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(job=1)),
+            ("unearned XP", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(xp=1.0)),
+            ("unearned level", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(level=40.0)),
+            ("private gold grant", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(private_gold=1.0)),
+            ("public credit grant", lambda r: r["observations"]["onboarding"]["after_registration"].update(public_credits=1000)),
+            ("missing reward marker", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(rewards_applied=False)),
+            ("duplicate native ID", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(hunter_id_count=2)),
+            ("foreign native ID", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(hunter_id_holder=str(uuid.uuid4()))),
+            ("changed class", lambda r: r["observations"]["onboarding"]["after_registration"].update(native_class=2)),
+            ("changed rank", lambda r: r["observations"]["onboarding"]["after_registration"].update(registered_rank="S")),
+            ("foreign license", lambda r: r["observations"]["onboarding"]["after_registration"].update(license_holder=str(uuid.uuid4()))),
+            ("missing license", lambda r: r["observations"]["onboarding"]["after_registration"].update(license_count=0)),
+            ("early license", lambda r: r["observations"]["onboarding"]["after_evaluation"].update(license_count=1)),
+            ("invented reward", lambda r: r["observations"]["onboarding"]["after_evaluation"]["inventory"].update({"minecraft:diamond": 1})),
+            ("missing starter", lambda r: r["observations"]["onboarding"]["after_evaluation"]["inventory"].pop("sololeveling:fighter_starterpack")),
+            ("lost reopening identity", lambda r: r["observations"].update(reopen_onboarding_identity_equal=False)),
+            ("lost reopening card", lambda r: [r["observations"][name]["inventory"].pop("sololeveling:hunter_id") for name in ("before_save", "after_reopen")]),
+        ])
+
+    def test_original_assassin_reward_route_does_not_invent_a_starter_pack(self):
+        for name in ("after_evaluation", "after_registration"):
+            state = self.report["observations"]["onboarding"][name]
+            state["native_class"] = 1
+            state["inventory"].pop("sololeveling:fighter_starterpack")
+        for name in ("before_save", "after_reopen"):
+            self.report["observations"][name]["inventory"].pop("sololeveling:fighter_starterpack")
+        self.save()
+        self.assertFalse(self.verify()["natural_progression"] == "accepted")
 
     def test_four_purchase_identity_price_wallet_and_finite_stock_arithmetic(self):
         self.reject_changes([
@@ -301,6 +397,53 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             ("reopen XP amount", lambda r: r["observations"]["reopened_warp"].update(experience_level=1)),
             ("menu bypass", lambda r: r["observations"]["reopened_warp"].update(method="fixture teleport")),
         ])
+
+    def test_native_hubs_accept_either_actual_half_as_the_shared_row_anchor(self):
+        for above in (0, 1):
+            with self.subTest(above=above):
+                for facility in reader.HUBS:
+                    hub = self.report["observations"]["native_hub_" + facility]
+                    base = hub["base"]
+                    hub["anchor"] = [base[0], base[1] + above, base[2]]
+                self.save()
+                self.assertEqual(self.verify()["native_waystones"], 2)
+
+    def test_native_hubs_require_exactly_two_complete_original_block_pair_proofs(self):
+        key = "native_hub_" + reader.HUBS[0]
+        self.reject_changes([
+            ("missing first pair", lambda r: r["observations"].pop(key)),
+            ("missing second pair", lambda r: r["observations"].pop("native_hub_" + reader.HUBS[1])),
+            ("extra pair", lambda r: r["observations"].update({"native_hub_foreign": deepcopy(r["observations"][key])})),
+            ("missing half proof", lambda r: r["observations"][key].pop("upper_native_id")),
+            ("unknown proof field", lambda r: r["observations"][key].update(trusted=True)),
+        ])
+
+    def test_native_hub_identity_and_all_owner_fields_are_independently_bound(self):
+        key = "native_hub_" + reader.HUBS[0]
+        changes = [(field, lambda r, field=field: r["observations"][key].update({field: str(uuid.uuid4())}))
+                   for field in ("native_id", "lower_native_id", "upper_native_id", "owner", "lower_owner", "upper_owner", "expected_owner")]
+        changes.extend([
+            ("other hub's identity", lambda r: r["observations"][key].update(upper_native_id=r["native_waystone_ids"][reader.HUBS[1]])),
+            ("forged consistent owner", lambda r: r["observations"][key].update(dict.fromkeys(
+                ("owner", "lower_owner", "upper_owner", "expected_owner"), str(uuid.uuid4())))),
+            ("changed plan", lambda r: r["observations"]["world"].update(plan_fingerprint="d" * 64)),
+        ])
+        self.reject_changes(changes)
+
+    def test_native_hub_geometry_blocks_and_half_properties_cannot_be_substituted(self):
+        key = "native_hub_" + reader.HUBS[0]
+        self.reject_changes([(field, lambda r, field=field, value=value: r["observations"][key].update({field: value}))
+                             for field, value in (
+            ("dimension", "minecraft:the_nether"), ("base", [100, 65, 100]),
+            ("base", [97, True, 100]), ("anchor", [97, 67, 100]), ("anchor", [97, 64, 100]),
+            ("anchor", [98, 65, 100]), ("anchor", [97, 65.0, 100]),
+            ("lower_block", "minecraft:stone"), ("upper_block", "waystones:mossy_waystone"),
+            ("lower_half", "upper"), ("upper_half", "lower"))])
+
+    def test_native_hub_owner_matches_java_name_uuid_without_a_namespace(self):
+        self.assertEqual(reader._hub_owner(
+            "825a0347ec9067b676e832818e1fa51c22c733c9f13bb5636d727dfc5f8d9d12", reader.HUBS[0]),
+            "304c0353-139a-3409-84a0-1dc5ed7970e5")
 
     def test_runtime_source_missing_duplicate_changed_and_transport_inputs_fail(self):
         original = deepcopy(self.runtime)

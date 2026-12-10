@@ -3,7 +3,7 @@ package com.huntersandgates.test.client;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 
-/** Selects one explicitly isolated fixture; never ships in the production addon. */
+/** Selects one explicitly isolated client mode; never ships in the production addon. */
 @Mod(value = "huntersgates_client_test", dist = Dist.CLIENT)
 public final class ClientTestEntrypoint {
     public ClientTestEntrypoint() {
@@ -14,9 +14,16 @@ public final class ClientTestEntrypoint {
         boolean modern = Boolean.getBoolean("huntersgates.modernSmoke");
         boolean food = Boolean.getBoolean("huntersgates.foodSmoke");
         boolean alpha1 = Boolean.getBoolean("huntersgates.alpha1Client");
-        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (food ? 1 : 0) + (locomotion ? 1 : 0) + (alpha1 ? 1 : 0) != 1)
+        boolean natural = Boolean.getBoolean("huntersgates.alpha1NaturalObservation");
+        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (food ? 1 : 0) + (locomotion ? 1 : 0) + (alpha1 ? 1 : 0) + (natural ? 1 : 0) != 1)
             throw new IllegalStateException("Select exactly one isolated client test profile.");
-        if (alpha1) {
+        if (natural) {
+            // The @EventBusSubscriber records native events itself. Do not
+            // construct a fixture, watchdog, screen, world or player action.
+            try { Class.forName("com.huntersandgates.test.client.Alpha1NaturalJourneyObservation"); }
+            catch (ReflectiveOperationException failure) { throw new IllegalStateException("Natural observation requires the Alpha 1 client source set", failure); }
+        }
+        else if (alpha1) {
             try { Class.forName("com.huntersandgates.test.client.RenderedAlpha1SettlementSmoke").getConstructor().newInstance(); }
             catch (ReflectiveOperationException failure) { throw new IllegalStateException("Alpha 1 requires its isolated client source set", failure); }
         }

@@ -6,9 +6,11 @@ import com.huntersandgates.city.infrastructure.AwakeningSettlementPolicy;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernFeatureCoordinator;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.classes.HunterClassAccess;
 import com.huntersandgates.client.settings.CityTerminalScreen;
 import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
@@ -18,8 +20,13 @@ import com.huntersandgates.client.settings.SocietyScreen;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.currency.WorldCredits;
+import com.huntersandgates.immersion.HunterLicenseCard;
+import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.release.Alpha1Profile;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.worldgen.WorldCityServer;
+import com.huntersandgates.worldgen.CityGenerationCoordinator;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -29,6 +36,7 @@ import java.time.Instant;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
@@ -48,9 +56,12 @@ import net.blay09.mods.waystones.api.WaystoneTypes;
 import net.blay09.mods.waystones.api.WaystonesAPI;
 import net.blay09.mods.waystones.client.gui.screen.WaystoneSelectionScreen;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.GuiMessage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.components.TabButton;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -80,6 +91,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -89,6 +101,10 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.init.SololevelingModItems;
+import net.solocraft.util.HunterEvaluationRules;
+import net.solocraft.util.HunterEvaluationRules.Phase;
+import net.solocraft.util.ItemStackData;
 import org.slf4j.Logger;
 
 /**
@@ -97,6 +113,8 @@ import org.slf4j.Logger;
  * explicitly retained; this is component/rendered evidence, not earned survival
  * progression. The fixture never places a facility, evaluator, item or Waystone,
  * marks construction complete, activates a destination by API, or grants a class.
+ * Initial awakening and registration use actual native client controls before
+ * any controlled input; the later funded component is not a natural hunt.
  */
 public final class RenderedAlpha1SettlementSmoke {
     private static final Logger LOG=LogUtils.getLogger();
@@ -105,7 +123,8 @@ public final class RenderedAlpha1SettlementSmoke {
             "05-shop-before","06-shop-after","07-workshop","08-crafted-equipment","09-native-waystones",
             "10-waystone-arrival","11-food-recovery","12-reopened");
     private static final List<String> REQUIRED=List.of("normal_production_world","unmodified_association_spawn",
-            "native_evaluator_opened","native_association_view","finite_paid_purchases","native_equipment_crafted",
+            "native_evaluator_opened","native_evaluation_accepted","native_association_view","native_association_registered",
+            "native_onboarding_retained","finite_paid_purchases","native_equipment_crafted",
             "native_block_discovery","native_menu_travel","native_food_consumed","same_world_reopened",
             "native_identity_retained","private_gold_unchanged","clean_shutdown");
     private static final long TOTAL_LIMIT=1_200_000_000_000L, STEP_LIMIT=180_000_000_000L;
@@ -120,6 +139,7 @@ public final class RenderedAlpha1SettlementSmoke {
     private final List<String> passed=new ArrayList<>();
     private final Map<String,Object> screenshots=new LinkedHashMap<>();
     private final Map<String,Object> observed=new ConcurrentHashMap<>();
+    private final Map<String,Map<String,Object>> travelGeneration=new ConcurrentHashMap<>();
     private final Map<String,Boolean> attestations=new ConcurrentHashMap<>();
     private final List<Map<String,Object>> inputs=new CopyOnWriteArrayList<>(),transactions=new CopyOnWriteArrayList<>();
     private final Map<String,UUID> stoneIds=new ConcurrentHashMap<>();
@@ -131,12 +151,18 @@ public final class RenderedAlpha1SettlementSmoke {
     private volatile Snapshot saved;
     private volatile Purchase purchase;
     private volatile Xp warpXp;
+    private volatile Map<String,Object> onboardingBefore,onboardingEvaluated,onboardingRegistered;
+    private volatile Map<String,Integer> onboardingInventory=Map.of();
+    private volatile UUID evaluationId;
+    private final EnumSet<Phase> evaluationPhases=EnumSet.noneOf(Phase.class);
+    private volatile int evaluatedClass,evaluatedRank;
     private volatile int relocations,chunkRequests;
+    private volatile String travelWaitKey;
     private UUID playerId;
     private String folder="alpha1-settlements-"+run;
     private Step current;
     private long token,stepStartedAt;
-    private int ticks,frames,worldFrames,lastGuiFrame=-1,diagnosticFrames;
+    private int ticks,frames,worldFrames,lastGuiFrame=-1,diagnosticFrames,initialHudStarted=-1,nextTravelReportTick;
     private boolean finished,inTick,creating,reloading,eating,deadlineFrameSaved;
     private String captureName;
     private boolean captureGui;
@@ -216,23 +242,56 @@ public final class RenderedAlpha1SettlementSmoke {
         action("close release settings",()->click("Done"));
         action("create native survival world",()->{creating=true;click(Component.translatable("selectWorld.create").getString());});
         waitFor("native world joined",this::joined);
-        action("retain player identity",()->{playerId=mc.player.getUUID();creating=false;});
+        action("retain player identity",()->{playerId=mc.player.getUUID();Alpha1WaystoneObservation.install(source,run,playerId);creating=false;});
         serverAction("attest production world and untouched first spawn",this::beginWorld);
         serverAwait("first real Association and native hub ready",p->ready(p,hubs.getFirst())&&rememberHub(p,hubs.getFirst()));
         waitFor("first spawn synchronized",this::observationReady);
+        waitFor("native startup announcements expired",this::initialAnnouncementsExpired);
         capture("02-first-spawn",false);
         walkTo("walk through the real Association doorway",()->hubs.getFirst().entrance().relative(hubs.getFirst().facing().getOpposite(),2));
         action("interact with genuine evaluator",()->interact(AwakeningSettlementPolicy.evaluatorPosition(hubs.getFirst())));
         waitFor("native evaluator screen opened",()->mc.screen!=null&&mc.screen.getClass().getName().equals(EVALUATOR_SCREEN));
         serverAction("observe native evaluation session without grants",p->{
-            var session=p.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation").getCompound("Session");
+            var session=evaluation(p).getCompound("Session");
             check(session.hasUUID("Id"),"Native evaluator did not create its authoritative session");
-            observed.put("evaluation",Map.of("session",session.getUUID("Id").toString(),"phase",session.getInt("Phase"),
-                    "station",position(AwakeningSettlementPolicy.evaluatorPosition(hubs.getFirst())),"acceptance","covered separately by native evaluation journey"));
+            evaluationId=session.getUUID("Id");evaluationPhase(p);
             attest("native_evaluator_opened");
         });
+        serverAwait("native evaluation contact phase ready",p->evaluationPhase(p)==Phase.CONTACT);
+        waitFor("hold the native evaluator contact chamber",()->{
+            if(mc.screen==null||!mc.screen.getClass().getName().equals(EVALUATOR_SCREEN))return false;
+            var point=evaluationContactPoint();return mc.screen.mouseClicked(point[0],point[1],0);
+        });
+        serverAwait("native evaluation reaches its original decision",p->{
+            var phase=evaluationPhase(p);assertNoOnboardingProgression(p);
+            if(phase!=Phase.DECISION)return false;
+            var session=evaluation(p).getCompound("Session");evaluatedClass=session.getInt("Class");evaluatedRank=session.getInt("Rank");
+            check(evaluationPhases.containsAll(EnumSet.of(Phase.BOOT,Phase.CONTACT,Phase.SCAN,Phase.CLASS_REVEAL,Phase.RANK_REVEAL,Phase.DECISION)),
+                    "The actual evaluator must traverse its original initial phases and timers");
+            check(!evaluation(p).getBoolean("InitialComplete")&&!evaluation(p).getBoolean("RewardsApplied")
+                    &&variables(p).Classes==0&&variables(p).HunterRank==0,"Unaccepted native evaluation must not commit class, rank or rewards");
+            return true;
+        });
+        action("release completed native evaluator contact",()->{var point=evaluationContactPoint();mc.screen.mouseReleased(point[0],point[1],0);});
+        waitFor("native accept-result button ready",()->widget("ACCEPT RESULT")!=null&&widget("ACCEPT RESULT").active);
+        action("accept the original native evaluation result",()->click("ACCEPT RESULT"));
+        serverAwait("native evaluation committed one original result",p->{
+            if(evaluationPhase(p)!=Phase.COMPLETE)return false;
+            verifyEvaluationIdentity(p);assertNoOnboardingProgression(p);
+            check(snapshot(p).inventory().equals(expectedOnboardingInventory(false)),"Native evaluation must issue only its original unopened starter pack and bound Hunter ID");
+            onboardingEvaluated=onboardingState(p);
+            observed.put("evaluation",Map.of("session",evaluationId.toString(),"phase",Phase.COMPLETE.ordinal(),
+                    "station",position(AwakeningSettlementPolicy.evaluatorPosition(hubs.getFirst())),
+                    "acceptance","native contact hold and accepted original result","observed_phases",evaluationPhases.stream().map(Enum::name).toList()));
+            attest("native_evaluation_accepted");return true;
+        });
         capture("03-evaluator",true);
-        action("close native evaluator",()->mc.screen.onClose());
+        waitFor("native close-record button ready",()->widget("CLOSE RECORD")!=null&&widget("CLOSE RECORD").active);
+        action("close accepted native evaluation record",()->click("CLOSE RECORD"));
+        serverAwait("native evaluation session retired",p->{
+            if(evaluation(p).contains("Session"))return false;
+            verifyEvaluationIdentity(p);assertNoOnboardingProgression(p);return true;
+        });
         waitFor("evaluation screen closed",this::joined);
         walkTo("walk back to the public forecourt",()->hubs.getFirst().entrance());
         action("open actual Association lectern",()->interact(hubs.getFirst().terminal()));
@@ -243,12 +302,38 @@ public final class RenderedAlpha1SettlementSmoke {
             var s=(SocietyScreen)mc.screen;check(s.facility().equals(hubs.getFirst().id()),"Association lost its physical owner scope");
             attest("native_association_view");
         });
+        waitFor("native Association register control ready",()->societyActionReady("register","Register"));
+        action("register through the actual Association control",()->click("Register"));
+        serverAwait("native Association registration committed",p->{
+            var registration=SocietyServices.state(p.server).civic().registration(p.getUUID());
+            if(registration==null||registration.status()!=CivicState.LicenseStatus.ACTIVE)return false;
+            check(registration.player()&&registration.rank().equals(HunterEvaluationRules.rankName(evaluatedRank)),
+                    "Association registration must preserve the original evaluated native rank");
+            assertNoOnboardingProgression(p);verifyEvaluationIdentity(p);return true;
+        });
+        waitFor("native Association license control ready",()->societyActionReady("license_card","Collect license"));
+        action("collect the actual Association license",()->click("Collect license"));
+        serverAwait("native Association license delivered once",p->{
+            if(boundLicenseCount(p)==0)return false;
+            check(boundLicenseCount(p)==1&&snapshot(p).inventory().equals(expectedOnboardingInventory(true)),
+                    "The Association must deliver exactly one original bound license without supplying other items");
+            assertNoOnboardingProgression(p);verifyEvaluationIdentity(p);
+            check(inputs.isEmpty()&&relocations==0&&chunkRequests==0,"Ordinary generated onboarding must precede every fixture grant or relocation");
+            onboardingRegistered=onboardingState(p);
+            observed.put("onboarding",Map.of("player",p.getUUID().toString(),"before",onboardingBefore,
+                    "after_evaluation",onboardingEvaluated,"after_registration",onboardingRegistered,
+                    "method","native evaluator mouse hold and buttons; generated Association row controls",
+                    "fixture_inputs_before",0,"relocations_before",0,"explicit_chunk_requests_before",0,"session_retired",!evaluation(p).contains("Session")));
+            attest("native_association_registered");return true;
+        });
+        waitFor("registered Association response ready",()->mc.screen instanceof SocietyScreen s&&!s.pending()&&s.snapshot()!=null&&s.snapshot().healthy());
         capture("04-association",true);
         action("close Society view",()->mc.screen.onClose());
         action("close Association terminal",()->{if(mc.screen!=null)mc.screen.onClose();});
         serverAction("record explicit public test funding",p->{
             Alpha1NaturalJourneyObservation.recordFixtureInput(p,"Rendered component setup: add 1000 public test Credits; this money is not earned progression.");
-            long before=WorldCredits.balance(p);check(WorldCredits.usesCredits(p)&&WorldCredits.add(p,1000),"Explicit Credits fixture funding failed");
+            long before=WorldCredits.balance(p);check(Long.valueOf(before).equals(onboardingRegistered.get("public_credits")),"The first controlled funding must retain the original onboarding balance");
+            check(WorldCredits.usesCredits(p)&&WorldCredits.add(p,1000),"Explicit Credits fixture funding failed");
             inputs.add(Map.of("kind","test_public_funding","amount",1000,"before",before,"after",WorldCredits.balance(p),"earned",false));
             verifyPrivateGold(p);
         });
@@ -272,7 +357,7 @@ public final class RenderedAlpha1SettlementSmoke {
             var table=craftingTable();check(p.serverLevel().getBlockState(table).is(Blocks.CRAFTING_TABLE),"Generated workshop lacks its real crafting table");
             relocate(p,table.north(),Direction.SOUTH.toYRot(),"native crafting interaction");
         });
-        waitFor("crafting observer synchronized",this::observationReady);
+        waitFor("crafting observer synchronized",()->clientBlockReady(craftingTable(),"minecraft:crafting_table"));
         action("open native crafting table",()->interact(craftingTable()));
         waitFor("actual crafting menu ready",()->mc.screen instanceof CraftingScreen&&mc.player.containerMenu instanceof CraftingMenu);
         action("place paid ingredients through native slots",()->{
@@ -337,7 +422,7 @@ public final class RenderedAlpha1SettlementSmoke {
         action("reopen exact saved native world",()->mc.createWorldOpenFlows().openWorld(folder,()->fail(new IllegalStateException("Native reopen was cancelled"))));
         waitFor("saved native world joined",this::joined);
         serverAction("attest same world and retained authorities",this::reopened);
-        waitFor("reopened observer synchronized",this::observationReady);
+        waitFor("reopened observer synchronized",()->clientBlockReady(AwakeningSettlementEvents.hubPosition(hubs.getFirst()),"waystones:waystone"));
         action("open retained first Waystone",()->interact(AwakeningSettlementEvents.hubPosition(hubs.getFirst())));
         waitFor("retained native menu ready",()->mc.screen instanceof WaystoneSelectionScreen);
         action("select retained second Association",()->click(stoneNames.get(hubs.getLast().id())));
@@ -374,6 +459,84 @@ public final class RenderedAlpha1SettlementSmoke {
         observed.put("world",Map.of("seed",seed,"preset","minecraft:normal","country_count",1,"country_size",AwakeningSettlementPolicy.COUNTRY_SIZE,"regional_sites",1,
                 "plan_fingerprint",plan.fingerprint(),"planned_facilities",plan.facilities().size(),"spawn",position(player.blockPosition()),"commands",false));
         observed.put("original_private_gold",privateGold);attest("normal_production_world");attest("unmodified_association_spawn");
+        var state=variables(player);
+        check(!NativeHunterAccess.isAwakened(player)&&!state.Player&&state.Classes==0&&state.HunterRank==0&&state.JOB==0
+                &&!evaluation(player).getBoolean("InitialComplete")&&!evaluation(player).getBoolean("RewardsApplied")
+                &&count(player,SololevelingModItems.HUNTER_ID.get())==0&&boundLicenseCount(player)==0,
+                "The generated onboarding route must start with an unevaluated ordinary survival player");
+        onboardingInventory=snapshot(player).inventory();onboardingBefore=onboardingState(player);
+        check(Boolean.FALSE.equals(onboardingBefore.get("registered")),"A fresh player must register through the actual Association control");
+    }
+
+    private static net.minecraft.nbt.CompoundTag evaluation(ServerPlayer player) {
+        return player.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation");
+    }
+    private Phase evaluationPhase(ServerPlayer player) {
+        var session=evaluation(player).getCompound("Session");
+        check(session.hasUUID("Id")&&session.getUUID("Id").equals(evaluationId)
+                &&session.getInt("Mode")==HunterEvaluationRules.Mode.INITIAL.ordinal(),"Original initial evaluator session changed");
+        var phase=Phase.fromId(session.getInt("Phase"));evaluationPhases.add(phase);return phase;
+    }
+    private double[] evaluationContactPoint() {
+        check(mc.screen!=null&&mc.screen.getClass().getName().equals(EVALUATOR_SCREEN),"Original evaluator screen required for contact");
+        var transform=net.solocraft.client.gui.ResponsiveGuiScale.fit(mc.screen.width,mc.screen.height,346,326);
+        // SLR 1.3.3 uses a 340x320 panel, with chamber y=panelY+62..198.
+        return new double[]{transform.screenX((mc.screen.width-340)/2+170),transform.screenY((mc.screen.height-320)/2+130)};
+    }
+    private boolean societyActionReady(String verb,String label) {
+        if(!(mc.screen instanceof SocietyScreen screen)||screen.pending()||screen.snapshot()==null||!screen.snapshot().healthy()
+                ||!screen.facility().equals(hubs.getFirst().id()))return false;
+        return screen.snapshot().rows().stream().anyMatch(row->row.id().equals("license")
+                &&row.actions().stream().anyMatch(a->a.verb().equals(verb)&&a.label().equals(label)))
+                &&widget(label)!=null&&widget(label).active&&widget(label).getX()>0&&widget(label).getY()>0;
+    }
+    private Map<String,Object> onboardingState(ServerPlayer player) {
+        var state=variables(player);var registration=SocietyServices.state(player.server).civic().registration(player.getUUID());
+        boolean registered=registration!=null&&registration.status()==CivicState.LicenseStatus.ACTIVE;
+        var result=new LinkedHashMap<String,Object>();
+        result.put("native_class",(int)state.Classes);result.put("native_rank",(int)state.HunterRank);
+        result.put("level",state.Level);result.put("xp",state.Xp);result.put("private_gold",state.golds);
+        result.put("public_credits",WorldCredits.balance(player));result.put("native_xp",Xp.of(player).asMap());
+        result.put("system",state.Player);result.put("job",state.JOB);
+        result.put("initial_complete",evaluation(player).getBoolean("InitialComplete"));result.put("rewards_applied",evaluation(player).getBoolean("RewardsApplied"));
+        result.put("hunter_id_count",count(player,SololevelingModItems.HUNTER_ID.get()));result.put("hunter_id_holder",nativeIdHolder(player));
+        result.put("license_count",boundLicenseCount(player));result.put("license_holder",boundLicenseCount(player)==0?"":player.getUUID().toString());
+        result.put("registered",registered);result.put("registered_rank",registered?registration.rank():"");
+        result.put("inventory",snapshot(player).inventory());return Map.copyOf(result);
+    }
+    private void assertNoOnboardingProgression(ServerPlayer player) {
+        var state=onboardingState(player);
+        for(String key:List.of("level","xp","private_gold","public_credits","native_xp"))
+            check(state.get(key).equals(onboardingBefore.get(key)),"Native onboarding changed unearned "+key);
+        check(Boolean.FALSE.equals(state.get("system"))&&variables(player).JOB==0
+                &&player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&!player.hasPermissions(2),
+                "Native evaluation/registration must not grant System, a job or administrative access");
+    }
+    private static int boundLicenseCount(ServerPlayer player) {
+        return player.getInventory().items.stream().filter(stack->player.getUUID().equals(HunterLicenseCard.holder(stack)))
+                .mapToInt(net.minecraft.world.item.ItemStack::getCount).sum();
+    }
+    private static String nativeIdHolder(ServerPlayer player) {
+        var card=player.getInventory().items.stream().filter(stack->stack.is(SololevelingModItems.HUNTER_ID.get())).findFirst();
+        if(card.isEmpty())return "";
+        var data=ItemStackData.copy(card.get());return data.hasUUID("EvaluationOwner")?data.getUUID("EvaluationOwner").toString():"";
+    }
+    private void verifyEvaluationIdentity(ServerPlayer player) {
+        var state=variables(player);
+        check(evaluatedClass>=1&&evaluatedClass<=6&&evaluatedRank>=1&&evaluatedRank<=6
+                &&state.Classes==evaluatedClass&&state.HunterRank==evaluatedRank&&NativeHunterAccess.isAwakened(player)
+                &&HunterClassAccess.role(player).isPresent()&&evaluation(player).getBoolean("InitialComplete")
+                &&evaluation(player).getBoolean("RewardsApplied")&&count(player,SololevelingModItems.HUNTER_ID.get())==1
+                &&player.getUUID().toString().equals(nativeIdHolder(player)),"Original accepted class, rank and single bound native Hunter ID must be retained");
+    }
+    private Map<String,Integer> expectedOnboardingInventory(boolean license) {
+        var expected=new TreeMap<>(onboardingInventory);expected.merge(BuiltInRegistries.ITEM.getKey(SololevelingModItems.HUNTER_ID.get()).toString(),1,Integer::sum);
+        Item pack=switch(evaluatedClass){case 2->SololevelingModItems.MAGE_STARTERPACK.get();case 3->SololevelingModItems.FIGHTER_STARTERPACK.get();
+            case 4->SololevelingModItems.TANKER_STARTERPACK.get();case 5->SololevelingModItems.HEALER_STARTERPACK.get();
+            case 6->SololevelingModItems.RANGER_STARTERPACK.get();default->null;};
+        if(pack!=null)expected.merge(BuiltInRegistries.ITEM.getKey(pack).toString(),1,Integer::sum);
+        if(license)expected.merge(BuiltInRegistries.ITEM.getKey(com.huntersandgates.immersion.ImmersionItems.HUNTER_LICENSE.get()).toString(),1,Integer::sum);
+        return Map.copyOf(expected);
     }
 
     private boolean ready(ServerPlayer player,InfrastructurePlan.Facility facility) {
@@ -428,7 +591,7 @@ public final class RenderedAlpha1SettlementSmoke {
     private void visit(String label,java.util.function.Supplier<InfrastructurePlan.Facility> facility) {
         serverAction("relocate observation to "+label,p->relocate(p,facility.get().entrance(),facility.get().facing().getOpposite().toYRot(),label));
         serverAwait(label+" genuine service ready",p->ready(p,facility.get()));
-        waitFor(label+" client synchronized",this::observationReady);
+        waitFor(label+" client synchronized",()->clientBlockReady(facility.get().terminal(),"minecraft:lectern"));
     }
     private void walkTo(String label,java.util.function.Supplier<BlockPos> target) {
         class Walk implements BooleanSupplier {
@@ -455,6 +618,7 @@ public final class RenderedAlpha1SettlementSmoke {
         player.teleportTo(level,at.getX()+.5,at.getY(),at.getZ()+.5,yaw,12);player.fallDistance=0;observation=player.position();
     }
     private void discover(int index) {
+        waitFor("native hub "+index+" client block synchronized",()->clientBlockReady(AwakeningSettlementEvents.hubPosition(hubs.get(index)),"waystones:waystone"));
         action("discover native hub "+index+" by block interaction",()->interact(AwakeningSettlementEvents.hubPosition(hubs.get(index))));
         serverAwait("native hub "+index+" activation recorded",p->{
             var stone=nativeStone(p,hubs.get(index));if(!WaystonesAPI.isWaystoneActivated(p,stone))return false;
@@ -463,11 +627,32 @@ public final class RenderedAlpha1SettlementSmoke {
         });
     }
     private boolean arrived(ServerPlayer player,InfrastructurePlan.Facility destination,String key) {
+        travelWaitKey=key;
+        observeTravelGeneration(player,destination,key);
         if(player.serverLevel().dimension()!=Level.OVERWORLD||player.position().distanceToSqr(Vec3.atBottomCenterOf(AwakeningSettlementEvents.hubPosition(destination)))>16)return false;
+        // A native destination can initially be one block above its safe floor.
+        // Observe the actual settled arrival; do not freeze the camera witness
+        // at the provider's transient airborne position or move the player.
+        var floor=player.blockPosition().below();
+        if(!player.onGround()||!player.serverLevel().getBlockState(floor).isFaceSturdy(player.serverLevel(),floor,Direction.UP))return false;
         check(warpXp!=null&&warpXp.equals(Xp.of(player)),"Production Alpha Waystone travel charged or changed native experience");
         nativeStone(player,destination);observation=player.position();
         observed.put(key,Map.of("native_id",stoneIds.get(destination.id()).toString(),"position",position(player.blockPosition()),"experience_level",player.experienceLevel,
-                "experience_unchanged",true,"method","native discovered Waystone menu"));attest("native_menu_travel");return true;
+                "experience_unchanged",true,"method","native discovered Waystone menu"));attest("native_menu_travel");travelWaitKey=null;return true;
+    }
+
+    /** Diagnose an actual native wait without admitting chunks or changing either generation owner. */
+    private void observeTravelGeneration(ServerPlayer player,InfrastructurePlan.Facility destination,String key) {
+        check(key.equals("first_warp")||key.equals("reopened_warp"),"Unknown bounded native travel observation");
+        var level=player.serverLevel();long now=level.getGameTime();var previous=travelGeneration.get(key);
+        if(previous!=null&&now-((Number)previous.get("server_game_time")).longValue()<20)return;
+        BlockPos target=AwakeningSettlementEvents.hubPosition(destination);
+        travelGeneration.put(key,Map.of("server_game_time",now,"player_position",position(player.blockPosition()),
+                "dimension",level.dimension().location().toString(),"destination",position(target),"destination_loaded",level.hasChunkAt(target),
+                "city_generation",CityGenerationCoordinator.diagnostics(level),"modern_features",ModernFeatureCoordinator.diagnostics(level)));
+    }
+    private Map<String,Object> travelDiagnostics() {
+        return Map.of("status","diagnostic_only","provider",Alpha1WaystoneObservation.snapshot(),"generation",Map.copyOf(travelGeneration));
     }
 
     private void buy(String good,Item item,java.util.function.Supplier<InfrastructurePlan.Facility> facility) {
@@ -536,11 +721,27 @@ public final class RenderedAlpha1SettlementSmoke {
     private void interact(BlockPos at) {
         check(joined()&&mc.gameMode!=null,"Native interaction requires the actual world");
         Vec3 eye=mc.player.getEyePosition();
-        Vec3 point=mc.level.getBlockState(at).getShape(mc.level,at).toAabbs().stream().map(b->b.getCenter().add(at.getX(),at.getY(),at.getZ()))
-                .min(Comparator.comparingDouble(eye::distanceToSqr)).orElseThrow(()->new IllegalStateException("Native interaction block has no physical outline"));
-        check(eye.distanceToSqr(point)<=4.5*4.5,"Native interaction target must be within ordinary survival reach");
-        BlockHitResult hit=mc.level.clip(new ClipContext(eye,point,ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,mc.player));
-        check(hit.getType()==HitResult.Type.BLOCK&&hit.getBlockPos().equals(at),"An actual world block obstructs the native interaction ray");
+        // The native evaluator's outline reaches outside its owning block. A
+        // ray ending in that external part may never visit the owning voxel.
+        // Aim only at genuine outline portions inside the owner and let the
+        // actual world ray choose whether any of them is visibly reachable.
+        var cell=new AABB(0,0,0,1,1,1);
+        var points=mc.level.getBlockState(at).getShape(mc.level,at).toAabbs().stream()
+                .filter(b->b.intersects(cell)).map(b->b.intersect(cell).getCenter().add(at.getX(),at.getY(),at.getZ()))
+                .distinct().sorted(Comparator.comparingDouble(eye::distanceToSqr)).toList();
+        check(!points.isEmpty(),"Native interaction block has no physical outline in its owning voxel: "+at+", state="+mc.level.getBlockState(at));
+        BlockHitResult hit=null;Vec3 point=null;var refused=new ArrayList<String>();
+        for(var candidate:points) {
+            if(eye.distanceToSqr(candidate)>4.5*4.5)continue;
+            var traced=mc.level.clip(new ClipContext(eye,candidate,ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,mc.player));
+            if(traced.getType()==HitResult.Type.BLOCK&&traced.getBlockPos().equals(at)) {
+                hit=traced;point=candidate;break;
+            }
+            if(refused.size()<8)refused.add(traced.getType()+" at "+traced.getBlockPos());
+        }
+        check(hit!=null,"No unobstructed native interaction ray within ordinary survival reach: target="+at+", eye="+eye+", observed="+refused);
+        check(eye.distanceToSqr(hit.getLocation())<=4.5*4.5,"Actual native interaction hit exceeds ordinary survival reach");
+        LOG.info("Alpha 1 native block interaction: target={}, eye={}, aim={}, hit={}, rejected={}",at,eye,point,hit.getLocation(),refused);
         Vec3 aim=point.subtract(eye);mc.player.setYRot((float)(Math.toDegrees(Math.atan2(aim.z,aim.x))-90));
         mc.player.setXRot((float)-Math.toDegrees(Math.atan2(aim.y,Math.sqrt(aim.x*aim.x+aim.z*aim.z))));
         var result=mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,hit);
@@ -563,6 +764,12 @@ public final class RenderedAlpha1SettlementSmoke {
         }
         nativeStone(player,hubs.getFirst());verifyPrivateGold(player);observation=player.position();observed.put("after_reopen",after.asMap());
         observed.put("reopen_native_item_components_equal",true);
+        verifyEvaluationIdentity(player);var reopenedOnboarding=onboardingState(player);
+        for(String key:List.of("native_class","native_rank","level","xp","system","job","initial_complete","rewards_applied",
+                "hunter_id_count","hunter_id_holder","license_count","license_holder","registered","registered_rank"))
+            check(reopenedOnboarding.get(key).equals(onboardingRegistered.get(key)),"Native onboarding identity changed on reopen: "+key);
+        check(!evaluation(player).contains("Session"),"Accepted evaluator session returned after same-world reopen");
+        observed.put("reopen_onboarding_identity_equal",true);attest("native_onboarding_retained");
         warpXp=Xp.of(player);
         attest("same_world_reopened");
     }
@@ -586,6 +793,22 @@ public final class RenderedAlpha1SettlementSmoke {
     private boolean joined(){return mc.player!=null&&mc.level!=null&&mc.getSingleplayerServer()!=null&&mc.screen==null;}
     private boolean closed(){return mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null;}
     private boolean observationReady(){return joined()&&observation!=null&&mc.player.position().distanceToSqr(observation)<1&&mc.level.hasChunkAt(mc.player.blockPosition());}
+    private boolean initialAnnouncementsExpired() {
+        if(!observationReady())return false;
+        if(initialHudStarted<0)initialHudStarted=mc.gui.getGuiTicks();
+        var hud=NativeHudObservation.read(mc);
+        int elapsed=hud.guiTick()-initialHudStarted;
+        if(elapsed<240||hud.titleTicks()!=0||hud.overlayTicks()!=0||hud.queuedChat()!=0
+                ||hud.chatMessages()>0&&hud.youngestChatAge()<200)return false;
+        check(!mc.options.hideGui,"Native startup UI must remain visible while its announcements expire");
+        observed.put("initial_hud_settled",Map.of("gui_tick_started",initialHudStarted,"gui_tick_observed",hud.guiTick(),
+                "waited_gui_ticks",elapsed,"title_ticks_remaining",hud.titleTicks(),"overlay_ticks_remaining",hud.overlayTicks(),
+                "youngest_chat_age_ticks",hud.youngestChatAge(),"retained_chat_messages",hud.chatMessages(),
+                "queued_chat_messages",hud.queuedChat(),"native_ui_cleared",false,"hide_gui",mc.options.hideGui));
+        return true;
+    }
+    private boolean clientBlockReady(BlockPos at,String id){return observationReady()&&mc.level.hasChunkAt(at)
+            &&BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(at).getBlock()).toString().equals(id);}
     private void disconnect(){mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());}
 
     private static List<AbstractWidget> widgets(List<? extends GuiEventListener> children) {
@@ -597,6 +820,10 @@ public final class RenderedAlpha1SettlementSmoke {
         var screen=mc.screen;check(screen!=null&&widget.visible&&widget.active&&widget.getX()>=0&&widget.getY()>=0
                 &&widget.getRight()<=screen.width&&widget.getBottom()<=screen.height,"Native button is not visible");
         double x=widget.getX()+widget.getWidth()/2.0,y=widget.getY()+widget.getHeight()/2.0;
+        if(screen.getClass().getName().equals(EVALUATOR_SCREEN)){
+            var transform=net.solocraft.client.gui.ResponsiveGuiScale.fit(screen.width,screen.height,346,326);
+            x=transform.screenX(x);y=transform.screenY(y);
+        }
         check(screen.mouseClicked(x,y,0),"Native screen rejected its real widget");screen.mouseReleased(x,y,0);
         if(widget instanceof TabButton tab)check(tab.isSelected(),"Native tab did not select");
     }
@@ -626,6 +853,7 @@ public final class RenderedAlpha1SettlementSmoke {
         }
         if(captureName==null)return;
         if(captureGui?(frames<captureAfter||mc.screen==null):(worldFrames<captureAfter||!observationReady()))return;
+        if(captureName.equals("02-first-spawn")&&!initialAnnouncementsExpired())return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             check(image.getWidth()==1280&&image.getHeight()==720,"Exact 1280x720 rendered framebuffer required");
             var colors=new HashSet<Integer>();for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)colors.add(image.getPixelRGBA(x,y));
@@ -655,6 +883,7 @@ public final class RenderedAlpha1SettlementSmoke {
                 stepStartedAt=System.nanoTime();token=watchdog.beginStep(current.name(),stepStartedAt);if(token<0)return;LOG.info("Alpha 1 rendered verification: {}",current.name());report("running",null);current.begin().run();
             }
             if(current.done().getAsBoolean()){if(!watchdog.completeStep(token))return;passed.add(current.name());current=null;if(mc.screen!=null)lastGuiFrame=frames;}
+            if(current!=null&&travelWaitKey!=null&&ticks>=nextTravelReportTick){nextTravelReportTick=ticks+20;report("running",null);}
         }catch(Throwable failure){fail(failure);}finally{inTick=false;}
     }
     private boolean dismissTutorial(){
@@ -683,6 +912,7 @@ public final class RenderedAlpha1SettlementSmoke {
             detail.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
             detail.put("render_frame",frames);detail.put("world_frame",worldFrames);detail.put("screen",mc.screen==null?"native_world":mc.screen.getClass().getName());
             if(mc.player!=null)detail.put("actual_player_position",position(mc.player.blockPosition()));if(error!=null)detail.put("error",error.toString());
+            if(playerId!=null)detail.put("native_travel_diagnostics",travelDiagnostics());
             Files.writeString(directory.resolve(name+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(detail));
         }catch(Throwable diagnosticFailure){LOG.warn("Cannot retain native Alpha failure framebuffer",diagnosticFailure);}
     }
@@ -691,8 +921,9 @@ public final class RenderedAlpha1SettlementSmoke {
             var report=new LinkedHashMap<String,Object>();report.put("schema",1);report.put("kind","alpha1_rendered_settlement_components_v1");report.put("status",status);
             report.put("source_commit",source);report.put("run_id",run);report.put("recorded_at",Instant.now().toString());report.put("world_folder",folder);
             report.put("natural_progression","not_claimed");report.put("human_visual_acceptance","pending");
-            report.put("scope","production normal world, real generated services, native evaluator screen, Society view, finite payments, native crafting/food, native discovered Waystone menus, save/reopen");
-            report.put("fixture_inputs",List.copyOf(inputs));report.put("observations",new TreeMap<>(observed));report.put("transactions",List.copyOf(transactions));
+            report.put("scope","production normal world, ordinary native evaluation and Association registration before setup, controlled finite payments/crafting/food, native discovered Waystone menus, save/reopen; no natural hunting or human-input acceptance");
+            var observations=new TreeMap<>(observed);if(playerId!=null)observations.put("native_travel_diagnostics",travelDiagnostics());
+            report.put("fixture_inputs",List.copyOf(inputs));report.put("observations",observations);report.put("transactions",List.copyOf(transactions));
             report.put("required_attestations",REQUIRED);report.put("attestations",new TreeMap<>(attestations));report.put("required_frames",FRAMES);report.put("screenshots",Map.copyOf(screenshots));
             report.put("checks",List.copyOf(passed));report.put("relocations",relocations);report.put("relocation_limit",MAX_RELOCATIONS);
             report.put("explicit_chunk_requests",chunkRequests);report.put("explicit_chunk_limit",MAX_CHUNK_REQUESTS);
@@ -703,6 +934,26 @@ public final class RenderedAlpha1SettlementSmoke {
         }catch(Exception failure){LOG.error("Cannot write Alpha rendered evidence",failure);}
     }
     private static void check(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
+    /** Pinned 1.21.1 HUD timers and retained chat are observed without writing native UI state. */
+    private record NativeHudObservation(int guiTick,int titleTicks,int overlayTicks,int youngestChatAge,int chatMessages,long queuedChat) {
+        private static final java.lang.reflect.Field TITLE=field(Gui.class,"titleTime"),OVERLAY=field(Gui.class,"overlayMessageTime"),
+                MESSAGES=field(ChatComponent.class,"allMessages");
+        private static java.lang.reflect.Field field(Class<?> owner,String name) {
+            try {var field=owner.getDeclaredField(name);check(field.trySetAccessible(),"Cannot observe pinned native HUD field: "+name);return field;}
+            catch(ReflectiveOperationException error){throw new IllegalStateException("Pinned native HUD field is absent: "+name,error);}
+        }
+        private static NativeHudObservation read(Minecraft minecraft) {
+            try {
+                int tick=minecraft.gui.getGuiTicks(),youngest=Integer.MAX_VALUE;
+                Object stored=MESSAGES.get(minecraft.gui.getChat());
+                check(stored instanceof List<?>,"Pinned native chat history has changed");
+                var messages=(List<?>)stored;
+                for(Object entry:messages){check(entry instanceof GuiMessage,"Pinned native chat entry has changed");youngest=Math.min(youngest,tick-((GuiMessage)entry).addedTime());}
+                return new NativeHudObservation(tick,TITLE.getInt(minecraft.gui),OVERLAY.getInt(minecraft.gui),
+                        messages.isEmpty()?-1:youngest,messages.size(),minecraft.getChatListener().queueSize());
+            }catch(IllegalAccessException error){throw new IllegalStateException("Cannot observe native announcement expiry",error);}
+        }
+    }
     private record Step(String name,Runnable begin,BooleanSupplier done){}
     private record Purchase(String facility,String good,long price,int stock,long wallet,int inventory){}
     private record Xp(int level,int total,float progress) {

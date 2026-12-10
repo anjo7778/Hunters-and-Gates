@@ -66,7 +66,9 @@ public final class Alpha1NativeRunner {
     private static final BlockPos ARENA_ORIGIN = new BlockPos(16384, 200, 16384);
     private static final TicketType<ChunkPos> PREPARATION_TICKET = TicketType.create(
             "huntersgates_alpha1_native_preparation", Comparator.comparingLong(ChunkPos::toLong));
-    private static final int PREPARATION_COLUMNS_LIMIT = 16;
+    private static final int ARENA_COLUMNS = 16;
+    private static final int CITY_LIFE_COLUMNS = 40;
+    private static final int PREPARATION_COLUMNS_LIMIT = ARENA_COLUMNS + CITY_LIFE_COLUMNS;
     private static final int PREPARATION_REQUESTS_PER_TICK = 2;
     private static final int PREPARATION_PENDING_LIMIT = 4;
     private static final long PREPARATION_LIMIT_NANOS = TimeUnit.MINUTES.toNanos(3);
@@ -112,7 +114,11 @@ public final class Alpha1NativeRunner {
                 && RANGER_OBSERVERS.contains(helper.testInfo.getTestName());
     }
 
-    private record Case(String holder, String method) {}
+    private record Case(String holder, String method) {
+        private Case {
+            if (!holder.contains(".")) holder = "com.huntersandgates.test." + holder;
+        }
+    }
 
     /** This is an explicit reviewed inventory; source additions never silently broaden acceptance. */
     private static List<Case> inventory() {
@@ -187,6 +193,26 @@ public final class Alpha1NativeRunner {
         add(cases, "NativeSocietyCityLifeGameTests",
                 "playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare",
                 "staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement");
+        // These unchanged ordinary-class fixtures run under the actual reduced
+        // profile as well as their historical legacy inventory. None qualifies
+        // a deferred job or weakens the native owner's costs and cast checks.
+        add(cases, "com.huntersandgates.families.fire.gametest.FireFieldGameTests",
+                "nativeMageResourcesGateItsOwnSpellWhileRetiredWarmthAndPrimordialStayDenied",
+                "actualMageAreaDamageNeedsNoRetiredKindleOrChainedColumnGrant",
+                "nativeTankProtectionIsFiniteAndRetiredFirebreakCannotLeaveAnInvisibleWard");
+        add(cases, "NativeDefenseGameTests",
+                "nativeTankSwordGuardResolvesBlockedDamageSpendsStaminaWithoutRetiredEnergy",
+                "nativeTankParryUsesNativeWindowAndStaminaWithoutRetiredEnergy");
+        add(cases, "OwnedStatusReentrancyGameTests",
+                "applicableForeignCarrierCannotKeepOwnedHiddenContributionAfterCancel");
+        add(cases, "com.huntersandgates.families.ten_shadows.gametest.CreatureSummonGameTests",
+                "nativeHealerRestoresTheWoundedPartyWithoutRevivingRetiredDeer");
+        add(cases, "NativeHunterGameTests",
+                "nativeSlotsRoundTripOnlyLearnedSkillsAndClearOnForget",
+                "automaticEquipPreservesOccupiedSlotsAndAvoidsDuplicates",
+                "nativeHotbarControlsCastBeforeSystemUnlock");
+        add(cases, "Alpha1OrdinaryClassGameTests",
+                "nativePlayerRangerSlipstreamPaysOnceMovesAndRejectsUnaffordableOrCoolingCasts");
         return List.copyOf(cases);
     }
 
@@ -209,8 +235,9 @@ public final class Alpha1NativeRunner {
         GameTestRunner runner;
         String run, source;
         int batches;
-        int preparationRequested, preparationTicks;
-        long preparationStartedNanos, preparationElapsedMillis;
+        int preparationRequested, preparationTicks, preparationStage;
+        long preparationStartedNanos, preparationStageStartedNanos, preparationElapsedMillis;
+        final long[] preparationStageMillis = new long[2];
         boolean finished, reportOwned, runnerStarted;
         String violation;
 
@@ -255,7 +282,7 @@ public final class Alpha1NativeRunner {
                 require(declared.size() == CASES.size(), "Versioned component inventory must retain every checked case");
                 for (int i = 0; i < CASES.size(); i++) {
                     var row = declared.get(i).getAsJsonObject(); var item = CASES.get(i);
-                    require(row.get("holder").getAsString().equals("com.huntersandgates.test." + item.holder())
+                    require(row.get("holder").getAsString().equals(item.holder())
                                     && row.get("method").getAsString().equals(item.method())
                                     && row.get("name").getAsString().equals(item.method().toLowerCase(Locale.ROOT)),
                             "Versioned component inventory differs from the exact original method at row " + i);
@@ -269,12 +296,12 @@ public final class Alpha1NativeRunner {
             var functions = new ArrayList<TestFunction>();
             var names = new java.util.HashSet<String>();
             for (Case item : CASES) {
-                Class<?> holder = Class.forName("com.huntersandgates.test." + item.holder());
+                Class<?> holder = Class.forName(item.holder());
                 var method = holder.getDeclaredMethod(item.method(), GameTestHelper.class);
                 var annotation = method.getAnnotation(GameTest.class);
                 require(annotation != null && Modifier.isStatic(method.getModifiers()) && Modifier.isPublic(method.getModifiers()),
                         "Reviewed original native test method is absent: " + item);
-                String name = (GameTestHooks.prefixGameTestTemplate(method) ? item.holder() + "." : "")
+                String name = (GameTestHooks.prefixGameTestTemplate(method) ? holder.getSimpleName() + "." : "")
                         .concat(item.method()).toLowerCase(Locale.ROOT);
                 var matches = registered.stream().filter(test -> test.testName().equals(name)).toList();
                 require(names.add(name) && matches.size() == 1, "Reviewed native test must resolve exactly once: " + name);
@@ -288,7 +315,7 @@ public final class Alpha1NativeRunner {
                 selected.add(Map.of("holder", holder.getName(), "method", item.method(), "name", name,
                         "template", test.structureName(), "batch", test.batchName(), "timeout_ticks", test.maxTicks()));
             }
-            require(functions.size() == 57, "The reviewed Alpha 1 component inventory is exactly 57 original cases");
+            require(functions.size() == 68, "The reviewed Alpha 1 component inventory is exactly 68 native cases");
 
             // Singleton native batches serialize temporary fixture owners. Every original
             // before/after batch hook still executes through the original batch factory.
@@ -319,16 +346,23 @@ public final class Alpha1NativeRunner {
                 public void testBatchStarting(GameTestBatch batch) {}
                 public void testBatchFinished(GameTestBatch batch) {
                     if (!finishedBatches.add(batch)) violation = "Original native batch finished more than once";
+                    // Preserve original terminal outcomes after their actual afterBatch
+                    // hook, even if later native terrain or gameplay subsequently stops.
+                    // Only observe() may publish passed after every selected batch and XML.
+                    write("running", violation);
+                    com.mojang.logging.LogUtils.getLogger().info(
+                            "HG_ALPHA1_NATIVE_BATCH_FINISHED: {} of {} batches; {} original cases passed; {}",
+                            finishedBatches.size(), batches, infos.keySet().stream().filter(GameTestInfo::hasSucceeded).count(), batch.name());
                 }
             });
             planPreparation();
-            preparationStartedNanos = System.nanoTime();
+            preparationStartedNanos = preparationStageStartedNanos = System.nanoTime();
             write("preparing", null);
             com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA1_NATIVE_SELECTED: {} original component cases; run {}; source {}",
                     functions.size(), run, source);
             com.mojang.logging.LogUtils.getLogger().info(
-                    "HG_ALPHA1_NATIVE_PREPARING: {} original arena columns; at most {} requests per real tick, {} pending; native watchdog and case limits unchanged",
-                    preparationColumns.size(), PREPARATION_REQUESTS_PER_TICK, PREPARATION_PENDING_LIMIT);
+                    "HG_ALPHA1_NATIVE_PREPARING: {} arena + {} original city-life columns; separate three-minute stages; at most {} requests per real tick, {} pending; native watchdog and case limits unchanged",
+                    ARENA_COLUMNS, CITY_LIFE_COLUMNS, PREPARATION_REQUESTS_PER_TICK, PREPARATION_PENDING_LIMIT);
             // ServerStartedEvent must return before any cold terrain is requested. The
             // original spawner synchronously force-loads its columns, so invoking it
             // here can exhaust the watchdog before the first normal server tick.
@@ -353,19 +387,41 @@ public final class Alpha1NativeRunner {
                 require(cleared.minY() >= level.getMinBuildHeight() && cleared.maxY() < level.getMaxBuildHeight(),
                         "Original fixture bounds must fit the normal Overworld");
                 cleared.intersectingChunks().forEach(required::add);
-                require(required.size() <= PREPARATION_COLUMNS_LIMIT,
+                require(required.size() <= ARENA_COLUMNS,
                         "Original fixture footprint exceeds the reviewed 16-column preparation budget");
             }
-            require(!required.isEmpty(), "Original fixtures must have a real preparation footprint");
+            require(required.size() == ARENA_COLUMNS, "Original arena must retain its reviewed 16-column footprint");
             preparationColumns.addAll(required.stream()
                     .sorted(Comparator.comparingInt((ChunkPos pos) -> pos.x).thenComparingInt(pos -> pos.z)).toList());
+            // The two selected city-life tests use the exact same nine-facility legacy
+            // component geometry. Derive it from their constructor's pure owner;
+            // never instantiate that fixture while asynchronous preparation runs.
+            var services = NativeSocietyCityLifeGameTests.Fixture.facilitiesAt(ARENA_ORIGIN);
+            require(services.size() == 9 && CASES.stream().filter(item -> item.holder().equals(NativeSocietyCityLifeGameTests.class.getName())).count() == 2,
+                    "Only the two reviewed native city-life cases may use this nine-facility preparation");
+            var serviceColumns = new LinkedHashSet<ChunkPos>();
+            for (var facility : services) {
+                var footprint = facility.footprint();
+                for (int x = Math.floorDiv(footprint.minX(), 16); x <= Math.floorDiv(footprint.maxX(), 16); x++)
+                    for (int z = Math.floorDiv(footprint.minZ(), 16); z <= Math.floorDiv(footprint.maxZ(), 16); z++) {
+                        serviceColumns.add(new ChunkPos(x, z));
+                        require(serviceColumns.size() <= CITY_LIFE_COLUMNS, "Original city-life geometry exceeds its reviewed 40-column budget");
+                    }
+            }
+            require(serviceColumns.size() == CITY_LIFE_COLUMNS && java.util.Collections.disjoint(required, serviceColumns),
+                    "Original city-life geometry must retain its separate 40-column footprint");
+            preparationColumns.addAll(serviceColumns.stream()
+                    .sorted(Comparator.comparingInt((ChunkPos pos) -> pos.x).thenComparingInt(pos -> pos.z)).toList());
+            require(preparationColumns.size() == PREPARATION_COLUMNS_LIMIT, "Preparation is exactly 16 + 40 original columns");
         }
 
         void prepareOnTick() {
             preparationTicks++;
-            preparationElapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - preparationStartedNanos);
-            require(System.nanoTime() - preparationStartedNanos < PREPARATION_LIMIT_NANOS,
-                    "Original arena terrain preparation exceeded three minutes before any case began; ready="
+            long now = System.nanoTime();
+            preparationElapsedMillis = TimeUnit.NANOSECONDS.toMillis(now - preparationStartedNanos);
+            preparationStageMillis[preparationStage] = TimeUnit.NANOSECONDS.toMillis(now - preparationStageStartedNanos);
+            require(now - preparationStageStartedNanos < PREPARATION_LIMIT_NANOS,
+                    "Original " + (preparationStage == 0 ? "arena" : "city-life") + " terrain preparation exceeded its declared three-minute stage before any case began; ready="
                             + preparationReady.size() + "/" + preparationColumns.size() + ", pending=" + preparationPending.keySet());
             var source = level.getChunkSource();
             for (var entry : List.copyOf(preparationPending.entrySet())) {
@@ -382,7 +438,8 @@ public final class Alpha1NativeRunner {
                 preparationPending.remove(entry.getKey());
             }
             int admitted = 0;
-            while (preparationRequested < preparationColumns.size()
+            int stageEnd = preparationStage == 0 ? ARENA_COLUMNS : PREPARATION_COLUMNS_LIMIT;
+            while (preparationRequested < stageEnd
                     && preparationPending.size() < PREPARATION_PENDING_LIMIT
                     && admitted++ < PREPARATION_REQUESTS_PER_TICK) {
                 var position = preparationColumns.get(preparationRequested++);
@@ -405,15 +462,24 @@ public final class Alpha1NativeRunner {
                         preparationReady.size(), preparationColumns.size(), preparationPending.size(),
                         preparationTicks, preparationElapsedMillis);
             }
+            if (preparationStage == 0 && preparationReady.size() == ARENA_COLUMNS && preparationPending.isEmpty()) {
+                preparationStage = 1;
+                preparationStageStartedNanos = System.nanoTime();
+                write("preparing", null);
+                com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_ALPHA1_NATIVE_PREPARATION_STAGE: arena FULL after {} ms; starting original 40-column city-life geometry",
+                        preparationStageMillis[0]);
+                return;
+            }
             if (preparationReady.size() != preparationColumns.size()) return;
             require(preparationPending.isEmpty() && preparationRequested == preparationColumns.size()
                             && preparationColumns.stream().allMatch(pos -> source.getChunkNow(pos.x, pos.z) != null)
                             && infos.keySet().stream().noneMatch(GameTestInfo::hasStarted),
-                    "Every original arena column must be genuinely FULL before the original first case begins");
+                    "All 56 original fixture columns must be genuinely FULL before the original first case begins");
             runnerStarted = true;
             write("running", null);
             com.mojang.logging.LogUtils.getLogger().info(
-                    "HG_ALPHA1_NATIVE_PREPARED: {} original arena columns in {} real ticks, {} ms; starting all {} original cases",
+                    "HG_ALPHA1_NATIVE_PREPARED: {} original fixture columns in {} real ticks, {} ms; starting all {} original cases",
                     preparationReady.size(), preparationTicks, preparationElapsedMillis, infos.size());
             runner.start();
         }
@@ -474,7 +540,12 @@ public final class Alpha1NativeRunner {
                 report.put("preparation", Map.of("columns", preparationColumns.size(), "requested", preparationRequested,
                         "ready", preparationReady.size(), "pending", preparationPending.size(),
                         "real_ticks", preparationTicks, "elapsed_ms", preparationElapsedMillis,
-                        "retained_tickets", preparationTickets.size(), "runner_started", runnerStarted));
+                        "retained_tickets", preparationTickets.size(), "runner_started", runnerStarted,
+                        "stage", runnerStarted ? "complete" : preparationStage == 0 ? "arena" : "city_life",
+                        "groups", List.of(Map.of("name", "arena", "columns", ARENA_COLUMNS, "deadline_seconds", 180,
+                                        "elapsed_ms", preparationStageMillis[0]),
+                                Map.of("name", "original_city_life", "columns", CITY_LIFE_COLUMNS, "deadline_seconds", 180,
+                                        "elapsed_ms", preparationStageMillis[1]))));
                 var outcomes = new ArrayList<Map<String, Object>>();
                 infos.keySet().stream().sorted(java.util.Comparator.comparing(GameTestInfo::getTestName)).forEach(info -> {
                     var result = new LinkedHashMap<String, Object>();

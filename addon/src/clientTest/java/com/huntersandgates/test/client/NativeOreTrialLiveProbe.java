@@ -276,16 +276,21 @@ public final class NativeOreTrialLiveProbe {
                 check(f.level.getBlockState(foot).isAir()&&f.level.getBlockState(foot.above()).isAir(),"Safe authored mining approach");
                 player.teleportTo(f.level,foot.getX()+.5,foot.getY(),foot.getZ()+.5,0F,0F);
                 var held=player.getMainHandItem().copy();
+                if(held.is(raw(metal)))com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_PHASE6_MINING_HELD_STACK_CUSTODY rank={} metal={} held_count={} baseline={} observation_after_restore=true",
+                        f.trial.rank(),metal,held.getCount(),f.originalInventory.get(raw(metal)));
                 try{
                     player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(
                         metal==GateDepositPlan.Metal.ARGENTITE||metal==GateDepositPlan.Metal.MITHRIL?Items.IRON_PICKAXE:Items.DIAMOND_PICKAXE));
                     check(player.gameMode.destroyBlock(pos),"Actual survival-player block break: "+metal);
-                    check(f.level.getBlockState(pos).isAir()&&f.acquired(player,raw(metal))==1,
+                }finally{player.setItemInHand(InteractionHand.MAIN_HAND,held);}
+                // Observe after restoring the original held stack. It is part
+                // of the baseline inventory, even when it is an earlier ore.
+                check(f.level.getBlockState(pos).isAir()&&f.acquired(player,raw(metal))==1,
                         "Exactly one actual raw material from mining "+metal+": acquired="+f.acquired(player,raw(metal))
                                 +", inventory="+player.getInventory().countItem(raw(metal))+", baseline="+f.originalInventory.get(raw(metal))
                                 +", entity_io="+f.level.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(pos).toLong())
                                 +", ticking="+f.level.isPositionEntityTicking(pos)+", position="+pos);
-                }finally{player.setItemInHand(InteractionHand.MAIN_HAND,held);}
                 f.mined.put(metal,pos);
             }
             for(UUID id:List.copyOf(f.normal.trackedMobs())){

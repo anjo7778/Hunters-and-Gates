@@ -146,6 +146,55 @@ public final class NativeSocietyMunicipalPresenceGameTests {
         },f::close,f::diagnostic);
     }
 
+    /** Admission only. One explicitly authored pre-existing carried bucket is
+     * debited from its original native barrel before declaring saved custody.
+     * This does not claim extraction, pickup travel or a completed delivery. */
+    @GameTest(template="empty",batch="huntersgates_distant_municipal_loaded_transit",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+61)
+    public static void distantPaidLoadedRepairDutyCannotFinishBeforePhysicalArrival(GameTestHelper helper)throws Exception{
+        var f=new Fixture(helper);
+        NativeFixtureReadiness.run(helper,"distant_municipal_loaded_transit",()->f.ready(60),60,()->{
+            try{
+                f.requireCycle(60);f.declareDuty();f.state.density(1);
+                var cistern=MunicipalWaterFixtures.cistern(f.source,0);f.put(cistern,Blocks.CAULDRON.defaultBlockState());
+                var observe=MunicipalWaterMaintenance.class.getDeclaredMethod("observe",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,long.class);observe.setAccessible(true);
+                observe.invoke(null,f.level,f.state,f.plan,CityLifeService.cycle(f.level.getServer()));
+                var job=f.state.repairs().stream().filter(j->j.facility().equals(f.source.id())
+                        &&j.work()==CityLifeState.RepairWork.WATER_REFILL).findFirst().orElseThrow();
+                var supplierStock=(BarrelBlockEntity)f.level.getBlockEntity(MunicipalRepairSupply.locker(f.supplier));
+                helper.assertTrue(supplierStock.isEmpty(),"The declared carried component begins with no hidden supplier item");
+                supplierStock.setItem(0,new ItemStack(Items.WATER_BUCKET));
+                var held=supplierStock.removeItem(0,1);supplierStock.setChanged();
+                helper.assertTrue(held.is(Items.WATER_BUCKET)&&held.getCount()==1&&supplierStock.isEmpty(),
+                        "One declared native item is removed exactly once before saved component custody, never duplicated");
+                field(job,"repairWorker",f.worker.id());
+                var cargo=new CityLifeState.RepairCargo(f.supplier.id(),f.worker.id(),"minecraft:water_bucket",job.cursor());
+                field(job,"repairCargo",cargo);
+                field(f.worker,"location",f.supplier.id());field(f.worker,"destination","");
+                var boarding=f.supplier.entrance();
+                field(f.worker,"position",new CityLifeState.Position(boarding.getX(),boarding.getY(),boarding.getZ()));
+                var transport=TransportService.state(f.level.getServer());
+                transport.register(new TransportState.Route("municipal/transit/loaded-admission",f.supplier.id(),f.source.id(),
+                        TransportState.Mode.TAXI,0,256,1,64,1,TransportState.ServiceStatus.READY,"authored-loaded-admission-only",List.of()));
+                long before=f.worker.gold();
+                var purchase=TransportService.requestTrip(f.level.getServer(),f.worker.id(),TransportState.ActorKind.CIVILIAN,
+                        f.supplier.id(),f.source.id(),TransportState.Purpose.COMMUTE,1);
+                helper.assertTrue(purchase.ok()&&f.worker.gold()==before-1,"The original carrier actually pays its native taxi fare");
+                field(f.worker,"trip",purchase.tripId());field(f.worker,"destination",f.source.id());field(f.worker,"routine",CityLifeState.Routine.COMMUTING);
+                f.assertDistantCustomer();long total=f.state.totalGold();var stock=f.nativeOwners();
+                helper.assertTrue(!CityLifeService.mayAdvanceOffscreen(f.level.getServer(),purchase.tripId()),
+                        "The exact still-assigned finite cargo carrier cannot finish its paid remote leg logically before physical arrival");
+                var body=CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding);
+                helper.assertTrue(body!=null&&body.getUUID().equals(f.worker.id())&&body.isAlive()
+                                &&f.level.getEntity(f.worker.id())==body,
+                        "The loaded original carrier remains eligible to board at its real original supplier");
+                helper.assertTrue(job.repairCargo().equals(cargo)&&supplierStock.isEmpty()&&stock.equals(f.nativeOwners())
+                                &&f.state.totalGold()==total&&f.level.getBlockState(cistern).is(Blocks.CAULDRON),
+                        "Transit admission neither delivers nor consumes the retained bucket, supplies water, or spends another fare");
+                f.close();helper.succeed();
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+        },f::close,f::diagnostic);
+    }
+
     private static final class Journey {
         final GameTestHelper h;
         final Fixture f;

@@ -272,9 +272,13 @@ sourceSets {
             java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
         if (!transportRuntime) {
             java.exclude '**/NativeTransport*GameTests.java'
-            // This Society arrival holder directly imports Automobility bodies.
-            // Its five native cases belong to the physical transport profile.
+            // These Society road holders directly import Automobility bodies.
+            // Arrival, first-seat custody and final approach all require the
+            // physical transport profile; city-only and base retain their
+            // original nonphysical Society and housing journey coverage.
             java.exclude '**/NativeSocietyRoadArrivalGameTests.java'
+            java.exclude '**/NativeSocietyRoadBoardingGameTests.java'
+            java.exclude '**/NativeSocietyRoadFinalApproachGameTests.java'
         }
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'

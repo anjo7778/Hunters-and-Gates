@@ -32,7 +32,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyRoadBoardingGameTests {
     private NativeSocietyRoadBoardingGameTests(){}
-    private enum Case { LARGE, SMALL_THEN_JUMP, CANCELLED, MARKER_CHANGED, OWNER_CHANGED, VEHICLE_JUMP, BEFORE_SEAT_JUMP,
+    private enum Case { LARGE, SMALL_THEN_JUMP, CANCELLED, CANCELLED_NO_AI, CANCELLED_NEW_BODY, MARKER_CHANGED, OWNER_CHANGED, VEHICLE_JUMP, BEFORE_SEAT_JUMP,
         CANCELLED_RETRIES, WAITING_RETRIES }
 
     @GameTest(template="empty",batch="huntersgates_native_boarding_large",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
@@ -41,6 +41,10 @@ public final class NativeSocietyRoadBoardingGameTests {
     public static void smallFirstNativeSeatCannotAuthorizeALaterRiderRelocation(GameTestHelper h)throws Exception{run(h,Case.SMALL_THEN_JUMP);}
     @GameTest(template="empty",batch="huntersgates_native_boarding_cancel",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
     public static void cancelledNativeMountCannotAuthorizeARelocatedBody(GameTestHelper h)throws Exception{run(h,Case.CANCELLED);}
+    @GameTest(template="empty",batch="huntersgates_native_boarding_cancel_no_ai",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
+    public static void cancelledNativeMountPreservesAnAlreadyDisabledOriginalAi(GameTestHelper h)throws Exception{run(h,Case.CANCELLED_NO_AI);}
+    @GameTest(template="empty",batch="huntersgates_native_boarding_cancel_new_body",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
+    public static void cancelledFirstNativeMountLeavesPublishedCivilianWithOrdinaryAi(GameTestHelper h)throws Exception{run(h,Case.CANCELLED_NEW_BODY);}
     @GameTest(template="empty",batch="huntersgates_native_boarding_marker",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
     public static void changedPassengerMarkerCannotBorrowTheFirstNativeSeatWrite(GameTestHelper h)throws Exception{run(h,Case.MARKER_CHANGED);}
     @GameTest(template="empty",batch="huntersgates_native_boarding_owner",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
@@ -69,6 +73,7 @@ public final class NativeSocietyRoadBoardingGameTests {
         final Consumer<EntityMountEvent> cancel=this::cancelMount;
         Map<String,Object> deniedCheckpoint=Map.of();
         NativeJourneyVillager body;AutomobileEntity auto;Trip ticket;Vehicle registration;
+        net.minecraft.world.entity.npc.Villager createdBody;
         Vec3 initial,previous;long previousTick,started=-1,money,workerGold,inflow,outflow,revenue;
         int stage,cancelled;boolean listening,passed,closed;
 
@@ -78,7 +83,12 @@ public final class NativeSocietyRoadBoardingGameTests {
         }
 
         void cancelMount(EntityMountEvent event){
-            if((kind==Case.CANCELLED||kind==Case.CANCELLED_RETRIES)&&event.isMounting()&&event.getLevel()==j.level
+            if(kind==Case.CANCELLED_NEW_BODY&&event.isMounting()&&event.getLevel()==j.level
+                    &&event.getEntityMounting() instanceof net.minecraft.world.entity.npc.Villager candidate
+                    &&candidate.getUUID().equals(j.worker.id())&&event.getEntityBeingMounted()==auto){
+                createdBody=candidate;cancelled++;event.setCanceled(true);return;
+            }
+            if((kind==Case.CANCELLED||kind==Case.CANCELLED_NO_AI||kind==Case.CANCELLED_RETRIES)&&event.isMounting()&&event.getLevel()==j.level
                     &&event.getEntityMounting()==body&&event.getEntityBeingMounted()==auto){cancelled++;event.setCanceled(true);}
         }
 
@@ -119,14 +129,18 @@ public final class NativeSocietyRoadBoardingGameTests {
                     kind==Case.WAITING_RETRIES?VehicleStatus.PARKED:VehicleStatus.TRAVELLING);
             ticket=transport.trip(ticket.id());registration=transport.vehicle(id);
             h.assertTrue(j.level.addFreshEntity(auto)&&j.level.getEntity(entity)==auto,"The original road join guard admits the exact registered native automobile");
+            if(kind==Case.CANCELLED_NEW_BODY){verifyNewBodyDenial();return;}
             j.state.density(1);body=new NativeJourneyVillager(j.level,j.state);j.body=body;body.setUUID(j.worker.id());body.setPersistenceRequired();
             initial=kind==Case.SMALL_THEN_JUMP?parked:parked.add(-.83008373,0,3.4907697946);
             body.setPos(initial);body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
             body.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,ticket.id());
             h.assertTrue(!body.isNoAi()&&!body.isNoGravity()&&j.level.addFreshEntity(body)&&j.level.getEntity(j.worker.id())==body,
                     "Only initial setup publishes the same original civilian with ordinary native AI and gravity");
+            // This negative component declares an independently disabled body;
+            // a failed boarding attempt must not enable its existing AI.
+            if(kind==Case.CANCELLED_NO_AI)body.setNoAi(true);
             previous=initial;previousTick=j.level.getGameTime();
-            if(kind==Case.CANCELLED||kind==Case.CANCELLED_RETRIES){NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,EntityMountEvent.class,cancel);listening=true;}
+            if(kind==Case.CANCELLED||kind==Case.CANCELLED_NO_AI||kind==Case.CANCELLED_RETRIES){NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,EntityMountEvent.class,cancel);listening=true;}
             var board=RoadTrafficServer.class.getDeclaredMethod("materializeCivilian",ServerLevel.class,Trip.class,AutomobileEntity.class);board.setAccessible(true);
             money=j.state.totalGold();workerGold=j.worker.gold();inflow=j.state.externalInflow();outflow=j.state.externalOutflow();revenue=transport.revenue(0);
             if(retries()){
@@ -138,8 +152,8 @@ public final class NativeSocietyRoadBoardingGameTests {
                     // unforced native API. Only the original city guard denies
                     // the WAITING control; it has no test cancellation listener.
                     boolean mounted=kind==Case.WAITING_RETRIES?body.startRiding(auto):(Boolean)board.invoke(null,j.level,ticket,auto);
-                    h.assertTrue(!mounted&&!body.isPassenger()&&!auto.getPassengers().contains(body)&&body.position().equals(initial),
-                            "Each of the 65 actual native denials retains both missing passenger edges and the unchanged original body");
+                    h.assertTrue(!mounted&&!body.isPassenger()&&!auto.getPassengers().contains(body)&&body.position().equals(initial)&&!body.isNoAi(),
+                            "Each of the 65 actual native denials retains both missing passenger edges, original walking AI and the unchanged original body");
                 }
                 var still=sample();deniedCheckpoint=body.observation();
                 deniedCheckpoint.put("large_position_writes",List.copyOf((List<?>)deniedCheckpoint.get("large_position_writes")));
@@ -169,24 +183,45 @@ public final class NativeSocietyRoadBoardingGameTests {
                 }
             }
             Vec3 beforeMount=body.position();
+            boolean originalNoAi=body.isNoAi();
             boolean boarded=(Boolean)board.invoke(null,j.level,ticket,auto);
             h.assertTrue(body.position().equals(beforeMount),"The original mount owner attaches the edge without positioning or relocating the rider");
-            if(kind==Case.CANCELLED){
-                h.assertTrue(!boarded&&cancelled==1&&!body.isPassenger()&&!auto.getPassengers().contains(body),
-                        "One actual cancelled native mount preserves its original unmounted body and pending ticket");
+            if(kind==Case.CANCELLED||kind==Case.CANCELLED_NO_AI){
+                h.assertTrue(!boarded&&cancelled==1&&!body.isPassenger()&&!auto.getPassengers().contains(body)&&body.isNoAi()==originalNoAi,
+                        "One actual cancelled native mount preserves its original unmounted body, prior AI state and pending ticket");
                 body.setPos(body.position().add(4,0,0));var fault=sample();
                 h.assertTrue(fault.nativeBoardings()==0&&fault.ordinaryDistance()>1.5&&!body.observedBoarding(ticket.id()),
                         "A cancelled mounting event cannot excuse a declared unrelated body relocation");
                 unchangedMoney();finish();return;
             }
-            h.assertTrue(boarded&&body.getVehicle()==auto&&auto.getPassengers().contains(body),
-                    "The real original RoadTraffic owner completed its delegated native mount and both passenger edges");
-            if(kind==Case.MARKER_CHANGED)body.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,UUID.randomUUID());
+            h.assertTrue(boarded&&body.getVehicle()==auto&&auto.getPassengers().contains(body)&&body.isNoAi(),
+                    "The real original RoadTraffic owner completed its delegated native mount, both passenger edges and native passenger AI control");
+            // An invalid civilian marker may legitimately retire its view on a
+            // Society cursor pass. Scope this declared fault to the actual seat
+            // write so the control always observes that write on the same body.
+            if(kind==Case.MARKER_CHANGED)body.faultNextNativeSeatMarker(ticket.id(),UUID.randomUUID());
             if(kind==Case.OWNER_CHANGED)h.assertTrue(transport.dematerialize(ticket.id(),registration.id(),cycle),
                     "The explicit ownership fault uses the real original dematerialization operation");
             if(kind==Case.VEHICLE_JUMP)auto.setPos(auto.position().add(8,0,0));
             if(kind==Case.BEFORE_SEAT_JUMP)body.setPos(body.position().add(4,0,0));
             stage=1;
+        }
+
+        private void verifyNewBodyDenial()throws Exception{
+            h.assertTrue(j.level.getEntity(j.worker.id())==null&&CityLifeService.mayPublishView(j.level,j.worker.id(),auto.blockPosition()),
+                    "The original paid civilian has no live or hidden body before its native first publication");
+            j.state.density(1);
+            money=j.state.totalGold();workerGold=j.worker.gold();inflow=j.state.externalInflow();outflow=j.state.externalOutflow();revenue=transport.revenue(0);
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,EntityMountEvent.class,cancel);listening=true;
+            var board=RoadTrafficServer.class.getDeclaredMethod("materializeCivilian",ServerLevel.class,Trip.class,AutomobileEntity.class);board.setAccessible(true);
+            boolean mounted=(Boolean)board.invoke(null,j.level,ticket,auto);
+            j.body=createdBody;
+            h.assertTrue(!mounted&&cancelled==1&&createdBody!=null&&j.level.getEntity(j.worker.id())==createdBody
+                            &&createdBody.isAlive()&&!createdBody.isRemoved()&&!createdBody.isPassenger()
+                            &&!auto.getPassengers().contains(createdBody)&&!createdBody.isNoAi()&&!createdBody.isNoGravity()
+                            &&createdBody.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG).equals(ticket.id()),
+                    "A real cancelled first mount keeps its sole newly published original civilian alive with ordinary AI and the unchanged pending ticket");
+            unchangedMoney();finish();
         }
 
         void step()throws Exception{
@@ -200,6 +235,20 @@ public final class NativeSocietyRoadBoardingGameTests {
                     h.assertTrue(frame.nativeBoardings()==0&&frame.nativeExitDistance()==0,"No seating boundary is invented before the actual native passenger tick");return;
                 }
                 if(kind!=Case.LARGE&&kind!=Case.SMALL_THEN_JUMP&&!retries()){
+                    if(kind==Case.MARKER_CHANGED){
+                        var fault=body.nativeSeatMarkerFault();var seat=frame.boardings().getFirst();
+                        h.assertTrue(frame.boardings().size()==1&&Integer.valueOf(1).equals(fault.get("injections"))
+                                        &&Integer.valueOf(1).equals(fault.get("restorations"))
+                                        &&fault.get("invalid_marker").equals(seat.get("seat_body_marker_before"))
+                                        &&fault.get("invalid_marker").equals(seat.get("seat_body_marker_after"))
+                                        &&fault.get("tick").equals(seat.get("seat_tick"))
+                                        &&fault.get("entity_tick").equals(seat.get("seat_entity_tick"))
+                                        &&Boolean.TRUE.equals(seat.get("mount_returned"))&&Boolean.TRUE.equals(seat.get("joined_mount"))
+                                        &&Boolean.FALSE.equals(seat.get("joined_seat"))&&"".equals(seat.get("error"))
+                                        &&((List<?>)seat.get("seat_before")).size()==3&&((List<?>)seat.get("seat_after")).size()==3
+                                        &&ticket.id().equals(body.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG)),
+                                "Exactly one real native first seat observed the declared invalid marker on both sides, then restored its original marker");
+                    }
                     h.assertTrue(!frame.valid()&&frame.nativeBoardings()==0&&!body.observedBoarding(ticket.id())
                             &&frame.nativeExits()==0&&!body.observedArrival(ticket.id()),
                             "Changed original identity or a pre-seating relocation cannot borrow a real native seating write: "+kind+"/"+frame);
@@ -253,6 +302,14 @@ public final class NativeSocietyRoadBoardingGameTests {
                 var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("case",kind);
                 report.put("scope","Declared original-road paid boarding checkpoint; actual native mount and passenger ticks, plus explicit denial faults. No full journey or arrival claim.");
                 report.put("frames",frames);report.put("observation",body==null?Map.of():body.observation());report.put("diagnostic",diagnostic());
+                if(body!=null)report.put("body_state",Map.of("registered",j.level.getEntity(body.getUUID())==body,
+                        "alive",body.isAlive(),"removed",body.isRemoved(),"removal_reason",String.valueOf(body.getRemovalReason()),
+                        "health",body.getHealth(),"no_ai",body.isNoAi(),"no_gravity",body.isNoGravity(),"passenger",body.isPassenger()));
+                if(auto!=null)report.put("vehicle_state",Map.of("registered",j.level.getEntity(auto.getUUID())==auto,
+                        "removed",auto.isRemoved(),"removal_reason",String.valueOf(auto.getRemovalReason()),
+                        "contains_original_body",body!=null&&auto.getPassengers().contains(body)));
+                if(createdBody!=null)report.put("new_body_denial",Map.of("uuid",createdBody.getUUID(),"registered",j.level.getEntity(createdBody.getUUID())==createdBody,
+                        "alive",createdBody.isAlive(),"no_ai",createdBody.isNoAi(),"passenger",createdBody.isPassenger(),"cancelled",cancelled));
                 if(!deniedCheckpoint.isEmpty())report.put("denied_mount_checkpoint",deniedCheckpoint);
                 var folder=Path.of("native-arrival-evidence");Files.createDirectories(folder);
                 Files.writeString(folder.resolve("boarding-"+kind.name().toLowerCase(Locale.ROOT)+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));

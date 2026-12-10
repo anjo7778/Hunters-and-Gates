@@ -34,7 +34,51 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyMunicipalWaterReturnGameTests {
     private static final String BATCH="huntersgates_municipal_water_return";
+    // GameTest batches can reuse a helper origin while earlier native blocks
+    // remain in the same world. Give each fixture its own bounded lane so a
+    // new logical owner never inherits or clears a previous fixture's stock.
+    private static final java.util.concurrent.atomic.AtomicInteger NEXT_LANE=new java.util.concurrent.atomic.AtomicInteger();
+    private static BlockPos nextLane(){
+        int lane=NEXT_LANE.getAndIncrement();
+        if(lane<0||lane>=4096)throw new IllegalStateException("Exhausted distinct municipal fixture lanes");
+        return new BlockPos(-1_900_000+(lane%64)*1024,80,-1_900_000+(lane/64)*1024);
+    }
     private NativeSocietyMunicipalWaterReturnGameTests(){}
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
+    public static void repeatedMunicipalFixtureOriginsKeepIndependentNativeStock(GameTestHelper h)throws Exception{
+        BlockPos previousSource,previousDestination;
+        CompoundTag sourceInventory,destinationInventory;
+        try(var first=new Fixture(h,InfrastructurePlan.RAIN_WATER_SUPPLIER_TEMPLATE_POLICY,false)){
+            previousSource=MunicipalRepairSupply.locker(first.source);
+            previousDestination=MunicipalRepairSupply.locker(first.civic);
+            first.origin.setItem(0,new ItemStack(Items.BUCKET));
+            first.destination.setItem(0,new ItemStack(Items.WATER_BUCKET));
+            sourceInventory=first.origin.saveWithFullMetadata(first.level.registryAccess());
+            destinationInventory=first.destination.saveWithFullMetadata(first.level.registryAccess());
+        }
+        try(var second=new Fixture(h,InfrastructurePlan.RAIN_WATER_SUPPLIER_TEMPLATE_POLICY,false)){
+            var currentSource=MunicipalRepairSupply.locker(second.source);
+            var currentDestination=MunicipalRepairSupply.locker(second.civic);
+            h.assertTrue(!currentSource.equals(previousSource)&&!currentSource.equals(previousDestination)
+                    &&!currentDestination.equals(previousSource)&&!currentDestination.equals(previousDestination)
+                    &&(Math.abs((long)currentSource.getX()-previousSource.getX())>=1024
+                        ||Math.abs((long)currentSource.getZ()-previousSource.getZ())>=1024),
+                    "Even the same GameTest helper must obtain a different non-overlapping native municipal lane");
+            h.assertTrue(count(second.origin,Items.GOLD_INGOT)==5&&count(second.origin,Items.BUCKET)==0
+                    &&count(second.origin,Items.WATER_BUCKET)==0&&second.destination.isEmpty(),
+                    "The second fixture starts with only its original declared stock, not the prior fixture's inventory");
+            for(var position:List.of(previousSource,previousDestination))
+                second.level.getChunk(Math.floorDiv(position.getX(),16),Math.floorDiv(position.getZ(),16));
+            var oldSource=second.level.getBlockEntity(previousSource);
+            var oldDestination=second.level.getBlockEntity(previousDestination);
+            h.assertTrue(oldSource instanceof BarrelBlockEntity sourceBarrel
+                    &&oldDestination instanceof BarrelBlockEntity destinationBarrel
+                    &&sourceInventory.equals(sourceBarrel.saveWithFullMetadata(second.level.registryAccess()))
+                    &&destinationInventory.equals(destinationBarrel.saveWithFullMetadata(second.level.registryAccess())),
+                    "The earlier actual native inventory owners and contents are not cleared, replaced or consumed to make a new fixture pass");
+        }h.succeed();
+    }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void oneNativeBucketReturnsThroughSavedCargoAndSuppliesBothFiniteReservoirs(GameTestHelper h)throws Exception{
@@ -317,7 +361,7 @@ public final class NativeSocietyMunicipalWaterReturnGameTests {
         }
         Fixture(GameTestHelper helper,String supplierPolicy,boolean publishBody)throws Exception{
             h=helper;original=new NativeSocietyCityLifeGameTests.Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,
-                    supplierPolicy,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
+                    supplierPolicy,nextLane(),FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
             level=original.level;state=original.state;
             try{
             state.density(0);plan=InfrastructureServer.planFor(level).orElseThrow();
@@ -327,7 +371,10 @@ public final class NativeSocietyMunicipalWaterReturnGameTests {
             reservoirs=MunicipalWaterReservoir.cells(source);for(var p:reservoirs)author(level,source,p);
             tanks=MunicipalWaterFixtures.cells(civic).stream().filter(c->c.block()==Blocks.WATER_CAULDRON).map(MunicipalWaterFixtures.Cell::position).toList();
             origin=locker(level,source);destination=locker(level,civic);
-            h.assertTrue(origin.isEmpty()&&destination.isEmpty(),"Declared original native lockers begin empty");origin.setItem(4,new ItemStack(Items.GOLD_INGOT,5));
+            h.assertTrue(origin.isEmpty()&&destination.isEmpty(),"Declared original native lockers begin empty: source="
+                    +MunicipalRepairSupply.locker(source)+", destination="+MunicipalRepairSupply.locker(civic)
+                    +", sourceEmpty="+origin.isEmpty()+", destinationEmpty="+destination.isEmpty());
+            origin.setItem(4,new ItemStack(Items.GOLD_INGOT,5));
             for(var person:state.civilians())field(person,"routine",CityLifeState.Routine.SHELTERED);
             worker=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
             h.assertTrue(state.employ(worker.id(),source.id()),"The component uses an existing original supplier engineer");

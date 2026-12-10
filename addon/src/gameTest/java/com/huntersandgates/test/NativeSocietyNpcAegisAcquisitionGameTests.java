@@ -601,6 +601,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
         boolean observedMissingReturn,observedUncollectedCore;
+        final List<java.util.Map<String,Object>> postDiscoveryObservations=new ArrayList<>();
         /** A controlled approach to the original delayed entity, never a direct
          * collection call. Preserve native distance/LOS/AI/ownership admission. */
         Vec3 coreApproach(ItemEntity drop){
@@ -639,6 +640,18 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("npc_no_ai",raidBody.isNoAi());row.put("npc_tick_count",raidBody.tickCount);
             row.put("npc_velocity",coordinates(raidBody.getDeltaMovement()));
             row.put("npc_has_live_target",raidBody.getTarget()!=null&&raidBody.getTarget().isAlive());
+            row.put("npc_same_loaded_body",dungeon.getEntity(raidBody.getUUID())==raidBody);
+            row.put("npc_entity_ticking",dungeon.isPositionEntityTicking(raidBody.blockPosition()));
+            row.put("npc_in_original_instance",originalInstancePosition(raidBody.blockPosition()));
+            row.put("player_in_original_instance",originalInstancePosition(hunter.player.blockPosition()));
+            row.put("npc_inside_native_party_room",instance.rooms().stream().anyMatch(room->room.bounds().contains(raidBody.blockPosition())));
+            row.put("player_inside_native_party_room",instance.rooms().stream().anyMatch(room->room.bounds().contains(hunter.player.blockPosition())));
+            row.put("player_same_native_level",hunter.player.level()==dungeon);
+            row.put("finder_profile_status",finderProfile.status.name());
+            row.put("finder_operational_state",finderProfile.operationalState.name());
+            row.put("finder_retirement_requested",finderProfile.retirementRequested);
+            row.put("finder_is_current_profile",civic.data.getHunterProfile(finder())==finderProfile);
+            row.put("native_helper_roster_rows",hunter.player.getPersistentData().getList("hs_active_gate_helpers",Tag.TAG_COMPOUND).size());
             row.put("native_active_roster_rows",hunter.player.getPersistentData().getList("hs_active_gate_npcs",Tag.TAG_COMPOUND).size());
             if(original!=null){
                 row.put("original_drop",java.util.Map.of("position",coordinates(original.position()),"velocity",coordinates(original.getDeltaMovement()),
@@ -662,6 +675,22 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("scan_truncated",inspected>1024);row.put("loaded_return_portals",total);
             row.put("loaded_native_cartenon_gate_positions",alternate);row.put("loaded_same_instance_portals",scoped);row.put("portal_details",portals);
             LogUtils.getLogger().info("HG_RETURN_PORTAL_OBSERVATION {}",new GsonBuilder().create().toJson(row));
+            // Keep the original read-only operands outside the bounded log-line
+            // scrubber too. These are diagnostic rows, never an acceptance
+            // receipt or a replacement for the native acquisition verdict.
+            if(postDiscoveryObservations.size()==4)postDiscoveryObservations.remove(3);
+            postDiscoveryObservations.add(row);
+            try{
+                Files.writeString(Path.of("npc-aegis-post-discovery-observations.json"),
+                    new GsonBuilder().setPrettyPrinting().create().toJson(java.util.Map.of(
+                        "schema",1,"scope","OBSERVATION_ONLY_NO_ACCEPTANCE","observations",postDiscoveryObservations))+"\n");
+            }catch(java.io.IOException failure){
+                LogUtils.getLogger().error("Could not retain original post-discovery observations",failure);
+            }
+            for(var entry:row.entrySet()){
+                var value=new GsonBuilder().create().toJson(entry.getValue());
+                if(value.length()<=768)LogUtils.getLogger().info("HG_RETURN_PORTAL_OPERAND trigger={} key={} value={}",trigger,entry.getKey(),value);
+            }
         }
         @Override boolean afterDrops(long now)throws Exception{
             if(afterPhase==0&&now-stageTick>=4000)observeMissingReturn("original_post_discovery_deadline");

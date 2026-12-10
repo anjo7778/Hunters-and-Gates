@@ -393,13 +393,26 @@ public final class RoadTrafficServer {
             if(civilian.isPassenger())return false;
             civilian.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
             if(civilian.distanceToSqr(auto)>16){civilian.setNoAi(false);civilian.getNavigation().moveTo(auto,1.0);return false;}
-            civilian.getNavigation().stop();civilian.setNoAi(true);return civilian.startRiding(auto,true);
+            return mountCivilian(civilian,auto);
         }
         if(!CityLifeService.mayPublishView(level,trip.actor().id(),auto.blockPosition()))return false;
         Villager passenger=EntityType.VILLAGER.create(level);if(passenger==null)return false;
-        passenger.setUUID(trip.actor().id());passenger.setPos(auto.position());passenger.setNoAi(true);passenger.setPersistenceRequired();
+        passenger.setUUID(trip.actor().id());passenger.setPos(auto.position());passenger.setPersistenceRequired();
         passenger.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);passenger.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
-        return level.addFreshEntity(passenger)&&passenger.startRiding(auto,true);
+        return level.addFreshEntity(passenger)&&mountCivilian(passenger,auto);
+    }
+
+    private static boolean mountCivilian(Villager civilian,AutomobileEntity auto){
+        boolean previousNoAi=civilian.isNoAi();
+        civilian.getNavigation().stop();civilian.setNoAi(true);
+        boolean mounted=false;
+        try{return mounted=civilian.startRiding(auto,true);}
+        finally{
+            // A denied native mount owns no passenger movement. Restore
+            // only the original unmounted body's prior AI setting; a
+            // real passenger edge acquired by a callback keeps its owner.
+            if(!mounted&&!civilian.isPassenger())civilian.setNoAi(previousNoAi);
+        }
     }
 
     /** Only the real empty outbound body can acknowledge cancellation; the native tick retires it at rest. */

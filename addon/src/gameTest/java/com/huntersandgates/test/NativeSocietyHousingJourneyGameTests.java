@@ -564,7 +564,8 @@ public final class NativeSocietyHousingJourneyGameTests {
          * actual body and physical vehicle. Original boarding controls walking
          * AI while seated; that native behavior is not a fixture bypass. */
         private boolean ownedResidentRide(net.minecraft.world.entity.npc.Villager body,CityLifeState.Civilian person){
-            if(person==null||person.trip()==null||body==null||!body.isPassenger())return false;
+            if(person==null||person.trip()==null||body==null||!body.isPassenger()
+                    ||!net.neoforged.fml.ModList.get().isLoaded("automobility"))return false;
             var transport=TransportService.state(level.getServer());var ticket=transport==null?null:transport.trip(person.trip());
             if(ticket==null||ticket.terminal()||!ticket.materialized()||ticket.vehicle()==null
                     ||!ticket.actor().equals(new Actor(ActorKind.CIVILIAN,person.id()))
@@ -1113,6 +1114,12 @@ public final class NativeSocietyHousingJourneyGameTests {
          * neighbourhood without allocating a route, body or registration. */
         private Map<String,Object> waitingVehicleObservations(Villager resident,TransportState transport){
             var result=new LinkedHashMap<String,Object>();result.put("radius",8);result.put("limit",4);
+            boolean nativeRuntime=net.neoforged.fml.ModList.get().isLoaded("automobility");
+            result.put("native_runtime_present",nativeRuntime);
+            // This read-only diagnostic also runs in the base/city-only
+            // housing journey, where the optional road engine is absent.
+            // Do not link its adapter merely to inspect unrelated entities.
+            if(!nativeRuntime)return result;
             var area=resident.getBoundingBox().inflate(8);boolean loaded=true;
             for(int x=Math.floorDiv((int)Math.floor(area.minX),16);loaded&&x<=Math.floorDiv((int)Math.floor(area.maxX),16);x++)
                 for(int z=Math.floorDiv((int)Math.floor(area.minZ),16);z<=Math.floorDiv((int)Math.floor(area.maxZ),16);z++)

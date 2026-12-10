@@ -237,7 +237,7 @@ public final class RenderedModernWorldSmoke {
         if(orderProbe!=null){planOrder();return;}
         if(FERRY_ONLY){planFerry();return;}
 
-        municipalCommissioning=new RenderedMunicipalCommissioning(watchdog::active,this::exploreChunk);
+        municipalCommissioning=new RenderedMunicipalCommissioning(watchdog::active,this::exploreChunk,observerProtection);
         serverAction("resolve original generated municipal source, supplier and residents",p->{
             var facilities=municipalCommissioning.resolve(p,infrastructure,selected.get(FacilityKind.SUPERMARKET),selected.get(FacilityKind.HOSPITAL));
             exploration.clear();var chunks=new LinkedHashSet<ChunkPos>();
@@ -247,6 +247,10 @@ public final class RenderedModernWorldSmoke {
             exploration.addAll(chunks);
         });
         serverAwait("explore original municipal reservations through ordinary FULL requests",this::explore);
+        // This exact disposable observer has no combat role in commissioning.
+        // Reuse the existing transport-only Mob filter; all NPCs, vehicle/fall/
+        // world damage and actual customer service actions remain unprotected.
+        serverAction("isolate the passive municipal observer from mob attacks",p->observerProtection.begin(p,ModernObserverProtection.Phase.MUNICIPAL_INITIAL));
         serverAwait("observe original municipal employment",municipalCommissioning::workforceReady);
         serverAction("retain one complete cold observation of the original native municipal owners",p->{
             // Normal FULL requests for these two original reservations run in
@@ -273,6 +277,7 @@ public final class RenderedModernWorldSmoke {
             serverAwait("observe original municipal "+milestone,p->municipalCommissioning.milestone(p,milestone));
         }
         serverAwait("observe native generation and live allocations for the original paid services",p->municipalCommissioning.supplied(p,"initial generated startup"));
+        serverAction("remove passive commissioning isolation before physical customer actions",observerProtection::end);
 
         for(FacilityKind kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.AIRPORT,
                 FacilityKind.PENTHOUSE,FacilityKind.TRAINING_CENTER,FacilityKind.HOSPITAL,FacilityKind.SUPERMARKET,FacilityKind.PARKING)){
@@ -298,8 +303,10 @@ public final class RenderedModernWorldSmoke {
         });
         capture("property_owned",true);action("close property terminal",()->click("Close"));
 
+        serverAction("isolate only passive municipal observation before grocery",p->observerProtection.begin(p,ModernObserverProtection.Phase.MUNICIPAL_BEFORE_GROCERY));
         serverAction("return the observer to current original municipal work before retail",p->municipalCommissioning.begin(p,"before grocery"));
         serverAwait("observe current native municipal supply before the grocery purchase",p->municipalCommissioning.supplied(p,"before grocery"));
+        serverAction("remove observer isolation before the real grocery counter",observerProtection::end);
         openTerminal(FacilityKind.SUPERMARKET);
         action("open actual shop services",()->click("Services"));waitFor("shop offers received",()->section(CityTerminalNetwork.Section.SERVICES));
         // Retain the real native menu while its disposable observer temporarily
@@ -377,8 +384,10 @@ public final class RenderedModernWorldSmoke {
         serverAction("verify real goods and debit",p->{check(PlayerGuildFunds.balance(p)<walletBefore,"Shop did not debit native gold");check(p.getInventory().countItem(Items.BREAD)>breadBefore,"Shop did not deliver its advertised bread");municipalCommissioning.afterService(p,"grocery");});
         capture("shop_purchase",true);action("close shop terminal",()->click("Close"));
 
+        serverAction("isolate only passive municipal observation before medical",p->observerProtection.begin(p,ModernObserverProtection.Phase.MUNICIPAL_BEFORE_MEDICAL));
         serverAction("observe original municipal work before patient treatment",p->municipalCommissioning.begin(p,"before medical"));
         serverAwait("observe current native municipal supply before medical treatment",p->municipalCommissioning.supplied(p,"before medical"));
+        serverAction("remove observer isolation before the real medical counter",observerProtection::end);
         openTerminal(FacilityKind.HOSPITAL);
         serverAction("give disposable patient a bounded injury",p->p.setHealth(Math.max(1,p.getMaxHealth()-8)));
         action("open medical services",()->click("Services"));waitFor("medical services received",()->section(CityTerminalNetwork.Section.SERVICES));

@@ -387,6 +387,8 @@ def validate(result):
         customer = identity
         for observation in (before, after):
             require(observation.get("alive") is True and observation.get("spectator") is False, "The actual paid customer was not a living survival customer.")
+            require(all(observation.get(key) is False for key in ("observer_guard_active", "entity_invulnerable", "ability_invulnerable")),
+                    "Actual paid services require an unprotected native customer; passive observer isolation cannot qualify treatment.")
             integer(observation.get("gold"), 0, MAX, "Actual customer balance")
             integer(observation.get("bread"), 0, 2304, "Actual customer bread")
             position(observation.get("position"))

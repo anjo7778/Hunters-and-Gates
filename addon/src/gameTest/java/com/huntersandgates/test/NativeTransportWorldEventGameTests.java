@@ -40,6 +40,57 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportWorldEventGameTests {
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void passiveObserverIsolationCannotProtectOtherActorsHazardsOrPaidCustomerState(GameTestHelper helper) {
+        var active=new java.util.concurrent.atomic.AtomicBoolean(true);
+        com.huntersandgates.test.client.ModernObserverProtection guard;
+        String property="huntersgates.modernSmoke",previous=System.getProperty(property);
+        // Construct the same test-only registered handler in a headless native
+        // fixture; restore the selection property before any damage observation.
+        try {System.setProperty(property,"true");guard=new com.huntersandgates.test.client.ModernObserverProtection(active::get);}
+        finally {if(previous==null)System.clearProperty(property);else System.setProperty(property,previous);}
+        try(var observer=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)) {
+            var player=observer.player;var mob=EntityType.ZOMBIE.create(helper.getLevel());
+            helper.assertTrue(mob!=null,"Original native mob source is required");
+            guard.begin(player,com.huntersandgates.test.client.ModernObserverProtection.Phase.MUNICIPAL_INITIAL);
+            float health=player.getHealth();
+            var incoming=new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(player,
+                    new net.neoforged.neoforge.common.damagesource.DamageContainer(player.damageSources().mobAttack(mob),2));
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(incoming);
+            helper.assertTrue(incoming.isCanceled()&&((Number)guard.snapshot().get("cancelled_mob_damage_events")).longValue()==1,
+                    "The real registered filter must isolate exactly its noncombat observer");
+            // Exercise the same callback with native events directly so other
+            // integrations' legitimate cancellations are not attributed to it.
+            var foreign=new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(other.player,
+                    new net.neoforged.neoforge.common.damagesource.DamageContainer(player.damageSources().mobAttack(mob),2));
+            guard.incoming(foreign);helper.assertTrue(!foreign.isCanceled(),"Another native actor is never protected");
+            var worker=EntityType.VILLAGER.create(helper.getLevel());helper.assertTrue(worker!=null,"A native NPC is required");
+            var npc=new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(worker,
+                    new net.neoforged.neoforge.common.damagesource.DamageContainer(player.damageSources().mobAttack(mob),2));
+            guard.incoming(npc);helper.assertTrue(!npc.isCanceled(),"Native employees remain outside observer isolation");
+            for(var source:List.of(player.damageSources().fall(),player.damageSources().drown(),
+                    player.damageSources().generic(),player.damageSources().playerAttack(other.player))) {
+                var event=new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(player,
+                        new net.neoforged.neoforge.common.damagesource.DamageContainer(source,2));
+                guard.incoming(event);helper.assertTrue(!event.isCanceled(),"World hazards and player damage remain authoritative");
+            }
+            helper.assertTrue(player.getHealth()==health&&!player.isInvulnerable()&&!player.getAbilities().invulnerable
+                    &&!player.isCreative()&&!player.isSpectator(),"Isolation must not heal or grant native abilities");
+            guard.end(player);
+            var after=new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(player,
+                    new net.neoforged.neoforge.common.damagesource.DamageContainer(player.damageSources().mobAttack(mob),2));
+            guard.incoming(after);helper.assertTrue(!after.isCanceled()&&!guard.activeFor(player),"Paid customer state is outside the guard");
+            guard.begin(player,com.huntersandgates.test.client.ModernObserverProtection.Phase.MUNICIPAL_BEFORE_GROCERY);
+            active.set(false);
+            var expired=new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(player,
+                    new net.neoforged.neoforge.common.damagesource.DamageContainer(player.damageSources().mobAttack(mob),2));
+            guard.incoming(expired);helper.assertTrue(!expired.isCanceled(),"The original fixture deadline immediately disables isolation");
+            helper.assertTrue(((List<?>)guard.snapshot().get("completed_phases")).size()==1,
+                    "The original completed municipal phase and its attack receipts remain retained");
+        } finally {active.set(false);guard.abandon();}
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 2400, batch = "huntersgates_native_incident_private")
     public static void nativeCollisionCreatesOneIncidentAndAuthorizedNpcRecoveryPreservesCargoAndOtherClosures(GameTestHelper helper) throws Exception {
         var f = new NativeTransportRecoveryGameTests.Fixture(helper); prepareCollisionScene(f); var life = f.society.state; var level = f.level;

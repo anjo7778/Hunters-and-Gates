@@ -8,6 +8,28 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Continued full acceptance: isolate the noncombat observer
+
+The user requested correction of the observer-death blocker and completion of
+the original lifecycle. The existing test-only Mob-damage guard began only at
+transport observation, after municipal commissioning. It now brackets passive
+municipal observation in three named phases and is removed before each real
+customer counter. Four bounded, immutable phase receipts retain actual Mob
+attack counts; the native fixture deadline disables the guard immediately.
+It never guards employees, another player, vehicles, fall/drowning/world damage
+or player attacks, and never changes health, abilities, gamemode or world rules.
+The production addon excludes this test helper.
+
+The customer-side native assertions and independent reader are stronger: both
+sides of grocery and medical transactions must explicitly report no observer
+guard and no entity/ability invulnerability. Actual gold, goods, native healing,
+original employee movement/custody, clocks and every acceptance budget remain
+unchanged. A native event-bus regression exercises the registered guard and
+checks exact observer scope, excluded actors/hazards, cleanup and expiry.
+All 126 selected reader controls pass, including protected/missing-state
+rejections. The full lifecycle, broader native gates and current CI must earn
+fresh results; earlier observer deaths remain failed historical attempts.
+
 ## Source-bound qualification checkpoint — December 9, 2026
 
 Gameplay source `379544b24567119fa834d6009c4044188ef433f9` now passes the

@@ -61,6 +61,7 @@ final class RenderedMunicipalCommissioning {
     private final Map<String,Object> witnesses=new LinkedHashMap<>(),services=new LinkedHashMap<>();
     private final List<Map<String,Object>> observations=new ArrayList<>(),ready=new ArrayList<>();
     private final List<Map<String,Object>> vehicleHistory=new ArrayList<>();
+    private final ModernObserverProtection observerProtection;
     private final MunicipalObserverFollowPolicy observerPolicy=new MunicipalObserverFollowPolicy();
     private final List<Map<String,Object>> observerReacquisitions=new ArrayList<>();
     private int observerObstructionMoves;
@@ -79,7 +80,7 @@ final class RenderedMunicipalCommissioning {
     private List<String> originalRefillIds=List.of();
     private final List<Map<String,Object>> refillProgress=new ArrayList<>();
 
-    RenderedMunicipalCommissioning(BooleanSupplier active,BiConsumer<ServerPlayer,ChunkPos> explore){this.active=active;this.explore=explore;}
+    RenderedMunicipalCommissioning(BooleanSupplier active,BiConsumer<ServerPlayer,ChunkPos> explore,ModernObserverProtection observerProtection){this.active=active;this.explore=explore;this.observerProtection=observerProtection;}
 
     List<InfrastructurePlan.Facility> resolve(ServerPlayer player,InfrastructurePlan original,
                                              InfrastructurePlan.Facility retail,InfrastructurePlan.Facility clinic){
@@ -389,8 +390,15 @@ final class RenderedMunicipalCommissioning {
         return Map.of("facility",facility.id(),"power",power.status().name(),"power_available",power.available(),"power_capacity",power.capacity(),"power_allocated",power.allocated(),
                 "water",water.status().name(),"water_available",water.available(),"water_capacity",water.capacity(),"water_allocated",water.allocated());
     }
-    private static Map<String,Object> customer(ServerPlayer player){return Map.of("uuid",player.getUUID().toString(),"game_tick",player.serverLevel().getGameTime(),"gold",PlayerGuildFunds.balance(player),
-            "bread",player.getInventory().countItem(Items.BREAD),"health",player.getHealth(),"max_health",player.getMaxHealth(),"alive",player.isAlive(),"spectator",player.isSpectator(),"position",vector(player.position()));}
+    private Map<String,Object> customer(ServerPlayer player){
+        require(!observerProtection.activeFor(player)&&!player.isInvulnerable()&&!player.getAbilities().invulnerable,
+                "Real municipal services require the original unprotected customer");
+        var result=new LinkedHashMap<String,Object>(Map.of("uuid",player.getUUID().toString(),"game_tick",player.serverLevel().getGameTime(),"gold",PlayerGuildFunds.balance(player),
+            "bread",player.getInventory().countItem(Items.BREAD),"health",player.getHealth(),"max_health",player.getMaxHealth(),"alive",player.isAlive(),"spectator",player.isSpectator(),"position",vector(player.position())));
+        result.put("observer_guard_active",observerProtection.activeFor(player));
+        result.put("entity_invulnerable",player.isInvulnerable());result.put("ability_invulnerable",player.getAbilities().invulnerable);
+        return Map.copyOf(result);
+    }
 
     private void follow(ServerPlayer player){
         var state=state(player);var wanted=new LinkedHashSet<UUID>();

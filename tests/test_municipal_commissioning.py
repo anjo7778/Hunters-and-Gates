@@ -90,7 +90,8 @@ def synthetic():
     def service(name, facility, tick, gold):
         before = {"uuid": customer, "game_tick": tick, "gold": gold, "bread": 0 if name == "grocery" else 1,
                   "health": 20 if name == "grocery" else 12, "max_health": 20, "alive": True,
-                  "spectator": False, "position": [facility["entrance"][0], 72, 0]}
+                  "spectator": False, "position": [facility["entrance"][0], 72, 0],
+                  "observer_guard_active": False, "entity_invulnerable": False, "ability_invulnerable": False}
         after = deepcopy(before)
         after.update(game_tick=tick + 2, gold=gold - (4 if name == "grocery" else 40), health=20, bread=1)
         before_utility, after_utility = deepcopy(latest), deepcopy(latest)
@@ -175,6 +176,17 @@ class MunicipalCommissioningControls(unittest.TestCase):
         mutate(result)
         with self.assertRaises(ValueError):
             gate.validate(result)
+
+    def test_paid_services_reject_active_or_unreported_observer_protection(self):
+        for service in ("grocery", "medical"):
+            for boundary in ("before", "after"):
+                for key in ("observer_guard_active", "entity_invulnerable", "ability_invulnerable"):
+                    with self.subTest(service=service, boundary=boundary, key=key):
+                        result=synthetic()
+                        result["municipal_commissioning"]["services"][service][boundary][key]=True
+                        with self.assertRaises(ValueError):gate.validate(result)
+                        del result["municipal_commissioning"]["services"][service][boundary][key]
+                        with self.assertRaises(ValueError):gate.validate(result)
 
     def test_complete_synthetic_reader_input(self):
         self.assertEqual(gate.validate(synthetic())["paid_municipal_services"], 2)

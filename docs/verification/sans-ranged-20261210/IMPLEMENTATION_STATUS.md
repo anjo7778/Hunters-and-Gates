@@ -298,3 +298,25 @@ Twenty-seven synthetic evidence controls and the focused API compile passed;
 actual current-source CI/core-counterplay and rendered acceptance remain needed.
 The original beginner/advanced gravity and600-tick deadlines remain unchanged.
 Evasion observation/Gaster-windup WIP remains external to this correction.
+
+
+At2b4e828,162 JVM/native31/original beginner journey passed. The advanced
+run failed its unchanged no-motion-before-charge check BEFORE reaching the new
+prison counter-hit. The retained original report shows source age4, no admitted
+gravity targets and native voluntary jump/sideways motion. Integration-added
+goals can appear after construction, so an empty registerGoals was insufficient
+to enforce this explicitly controlled physics fixture. It now removes those
+test-body goals/navigation/voluntary inputs before ordinary native aiStep while
+retaining NoAI=false, gravity and all external velocity. It additionally requires
+eight consecutive real stationary ground ticks before casting, within the same
+60-tick setup and600-tick overall guards. The strict actual charge/motion/debit/
+replay/cleanup gates remain intact; no production AI or movement code changes.
+This test-only body is not an NPC availability, authored-boss or earned-trial
+qualification. Failed2b4 originals/worlds/logs remain retained. Focused compile
+passed19.328s; actual current-source prison counterplay remains unqualified.
+
+Independent2f9 byte review also passed:3524 exact immutable Git source blobs,
+all5957 compiled outputs per original journey ZIP (4347 classes/1610 resources),
+162 original JVM tests/51 suites,31 native cases and both three-process worlds,
+including actual native Well movement/debit/flags/custody. No compiled resource
+bytes were missing from those original ZIPs. This remains component proof.

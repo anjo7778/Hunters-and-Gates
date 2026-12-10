@@ -102,6 +102,14 @@ public final class NativeSansRangedJourneyServer {
     private static final class PhysicsTarget extends Zombie {
         PhysicsTarget(net.minecraft.world.level.Level level){super(EntityType.ZOMBIE,level);}
         @Override protected void registerGoals(){}
+        @Override public void aiStep(){
+            // Integrations may add goals after native construction/join. This
+            // fixture measures externally issued physics, not voluntary AI.
+            // Keep ordinary NoAI=false travel and all actual external velocity.
+            goalSelector.removeAllGoals(goal->true);targetSelector.removeAllGoals(goal->true);
+            getNavigation().stop();setTarget(null);setJumping(false);xxa=0;yya=0;zza=0;
+            super.aiStep();
+        }
     }
     private static final class Scenario {
         final MinecraftServer server;final Path directory,world;final String run,source,stage,development;final boolean advanced;final UUID owner;
@@ -112,7 +120,7 @@ public final class NativeSansRangedJourneyServer {
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> boneFacts=new ArrayList<>();final List<NativeCastCommits.Receipt> boneReceipts=new ArrayList<>();
         int boneAt,boneNativeTick;double boneBeforeMana;float boneBeforeHealth;boolean boneSourceObserved;
-        int gravityAt,gravityNativeTick,firstGravityMotion,gravitySettlingAt;double gravityBeforeMana,settleMana;net.minecraft.world.phys.Vec3 gravityOrigin;
+        int gravityAt,gravityNativeTick,firstGravityMotion,gravitySettlingAt,gravityStableTicks;double gravityBeforeMana,settleMana;net.minecraft.world.phys.Vec3 gravityOrigin;
         final List<NativeCastCommits.Receipt> gravityReceipts=new ArrayList<>();boolean gravitySourceObserved,gravityBeforeNoAi,gravityBeforeNoGravity;
         RangedGravityController gravitySource;final List<Map<String,Object>> gravitySamples=new ArrayList<>();
         int prisonAt;double prisonBeforeMana;RangedBoneController prisonSource;RangedPrisonCore prisonCore;
@@ -191,8 +199,10 @@ public final class NativeSansRangedJourneyServer {
             if(gravitySettlingAt>0){
                 check(ticks-gravitySettlingAt<60,"Native physics fixture must settle naturally within its bounded setup");
                 check(HunterMana.current(player.p)==settleMana&&FamilyConstructs.count(player.p)==0,"Settling admits no source or native debit");
-                if(target.onGround()&&target.getDeltaMovement().horizontalDistanceSqr()<1e-6){
-                    report.put("gravity_native_settling_ticks",ticks-gravitySettlingAt);gravitySettlingAt=0;beginGravity();
+                if(target.onGround()&&target.getDeltaMovement().horizontalDistanceSqr()<1e-6)gravityStableTicks++;else gravityStableTicks=0;
+                if(gravityStableTicks>=8){
+                    report.put("gravity_native_settling_ticks",ticks-gravitySettlingAt);report.put("gravity_stationary_native_ticks_before_cast",gravityStableTicks);
+                    gravitySettlingAt=0;beginGravity();
                 }
                 return;
             }

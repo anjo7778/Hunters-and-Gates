@@ -153,7 +153,7 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
             minimumY=Math.min(minimumY,body.getY());
             helper.assertTrue(delta<=1.5,"Every position after initial setup comes from bounded ordinary native movement");
             helper.assertTrue(body.getY()>=target.groundY()+1-.001&&body.fallDistance<.1,
-                    "Actual ordinary motion remains above the original foundation without falling through its unsupported outer edge");
+                    "Actual ordinary motion remains above the original foundation without falling through its unsupported outer edge"+"/"+diagnostics()+"/fallDistance="+body.fallDistance+"/velocity="+body.getDeltaMovement());
             if(!walking){
                 if(!body.onGround())return;
                 Vec3 queryPosition=body.position();
@@ -180,6 +180,11 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
                         &&actualTarget.getY()==target.groundY()+1&&target.footprint().contains(actualTarget.getX(),actualTarget.getZ())
                         &&body.position().equals(queryPosition)&&project.cursor()==PREFIX&&project.escrow()==escrow&&cargoCount()==4,
                         "The original work owner admits an actual supported native alternate route without moving, consuming or paying during selection");
+                var brain=body.getBrain();
+                var workIntent=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);
+                helper.assertTrue(workIntent!=null&&workIntent.getTarget().currentBlockPosition().equals(actualTarget)
+                        &&brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH).orElse(null)==path,
+                        "The admitted paid-work endpoint and exact supported path are also the native Brain intent between work-owner updates");
                 walking=true;workStarted=level.getGameTime();return;
             }
             if((level.getGameTime()-workStarted)%10==0)physical.invoke(null,level,fixture.state,worker,body);

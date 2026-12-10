@@ -1,7 +1,6 @@
-name: Rendered hunter client
+name: Isolated native caster diagnostic
 
 on:
-  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -18,6 +17,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -36,64 +36,36 @@ jobs:
         run: python tools/family_content.py generate --check
       - name: Inspect exact pinned SLS artwork resolver
         run: python tools/inspect_sls_icons.py
-      - name: Exercise rendered client and real native skill connection
-        working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke
-      - name: Require current successful client evidence
-        run: python tools/verify_client_smoke.py
-      - name: Assemble indexed optional visual ZIP collection
+      - name: Record isolated scope and unchanged production source
         run: |
-          mkdir -p dist/full-visual-bundle
-          cp addon/build/client-test-world/resourcepacks/HG-*.zip dist/full-visual-bundle/
-          python visuals/build_pack.py --output dist/full-visual-bundle/HG-Visual-Starter.zip
-          python visuals/index_packs.py dist/full-visual-bundle/ --profile full
-      - name: Upload indexed optional visual ZIP collection
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: hg-optional-visual-bundle-${{ github.sha }}
-          path: dist/full-visual-bundle/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Upload verified optional SLR compatibility artwork
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: hg-slr-compatibility-art-${{ github.sha }}
-          path: addon/build/slr-art-fixture/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Upload verified optional Forgeworks materials
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: hg-forgeworks-compatibility-art-${{ github.sha }}
-          path: addon/build/forgeworks-art-fixture/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Upload verified optional combat skill artwork
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: hg-combat-compatibility-art-${{ github.sha }}
-          path: addon/build/combat-art-fixture/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Upload verified optional Hunter Society materials
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: hg-society-office-materials-${{ github.sha }}
-          path: addon/build/society-art-fixture/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Require current weighted body geometry and appearance evidence
-        run: python tools/verify_phase2_appearance.py
-      - name: Require current Phase 3.17 history gameplay and archive evidence
-        run: python tools/verify_history_client.py
-      - name: Collect bounded scrubbed client diagnostics
-        if: always()
-        run: python tools/verify_client_smoke.py --collect-only
-      - name: Upload bounded client evidence
+          git rev-parse HEAD
+          git diff 78f96b8c1e746fc8f7456a52134d5ae60607de20 -- addon/src/main addon/src/gameTest
+          test -z "$(git diff --name-only 78f96b8c1e746fc8f7456a52134d5ae60607de20 -- addon/src/main addon/src/gameTest)"
+      - name: Exercise original two native gallery scenarios
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PclientSmokeGallery=sans_blaster_wall,sans_twin_blasters :runClientSmoke 2>&1 | tee "$RUNNER_TEMP/caster-gallery.log"
+      - name: Require original focused receipt without claiming full acceptance
+        shell: python
+        run: |
+          import json, pathlib
+          p=pathlib.Path('addon/build/client-gallery-test-world/client-evidence/result.json')
+          r=json.loads(p.read_text())
+          assert r['status']=='focused_passed', r.get('error')
+          assert r['verification_scope']=='focused_gallery'
+          assert r['gallery_selection']==['sans_blaster_wall','sans_twin_blasters']
+          assert r['source_commit']==__import__('os').environ['GITHUB_SHA']
+          print('Original focused gallery passed; complete client acceptance not run.')
+      - name: Upload all focused native receipts and passive state logs
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: huntersgates-rendered-client-${{ github.sha }}
-          path: addon/build/client-test-world/client-evidence/
+          name: functional-caster-diagnostic-${{ github.sha }}
+          path: |
+            addon/build/client-gallery-test-world/client-evidence/
+            addon/build/client-gallery-test-world/logs/
+            ${{ runner.temp }}/caster-gallery.log
           if-no-files-found: warn
           retention-days: 7

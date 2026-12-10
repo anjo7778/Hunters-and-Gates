@@ -30,6 +30,8 @@ public final class SansCastClientProbe implements FamilyClientProbe {
         if(techniques.supports(ability)){techniques.beforeCast(host,ability);return;}
         if(OsteoforgeSkillRules.ID.equals(ability.id())){osteoforge.beforeCast(host);return;}
         if(ColossusSkillRules.ID.equals(ability.id())){menu.beforeCast(host);return;}
+        host.serverAction("begin passive caster diagnosis "+ability.id(),player->SansCasterDiagnostic.begin(player,ability.id()));
+        host.observeFrames(SansCasterDiagnostic::frame);
         var sample=new Sample();samples.put(ability.id(),sample);boolean nativeRig=!ability.id().equals("sans_blue_soul");
         host.serverAction("prepare native caster render mode "+ability.id(),player->{
             var patch=EpicFightCapabilities.getServerPlayerPatch(player);sample.wasVanilla=patch.isVanillaMode();

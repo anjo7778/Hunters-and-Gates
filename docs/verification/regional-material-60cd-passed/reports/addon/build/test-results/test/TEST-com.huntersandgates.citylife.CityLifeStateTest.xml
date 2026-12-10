@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.citylife.CityLifeStateTest" tests="38" skipped="0" failures="0" errors="0" timestamp="2026-12-10T13:13:03.556Z" hostname="runnervm5g69j" time="0.073">
+  <properties/>
+  <testcase name="municipalPowerObservationsAreBoundedAndRetainLegacySaveCompatibility()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003"/>
+  <testcase name="finiteFoodIntakeSettlesStockAndPaymentOnceAcrossSave()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003"/>
+  <testcase name="lockedPropertiesCheckOwnerRentalDeadlineAndRevocableGuests()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.0"/>
+  <testcase name="unpaidRepairCargoSurvivesCompletionUntilReturnAndRejectsConflictingCustody()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003"/>
+  <testcase name="nativeAirlinePassengersKeepActualCruisingAltitudeAcrossCheckpoint()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="realConsumerPurchasePaysBusinessOncePerDay()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="fullCheckpointKeepsCivilianLocationTripEmploymentAndSessionIdentity()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="legacyWageAttemptShapeLoadsWithoutInventingSuccessOrPayingTwice()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="civilianBasketUsesExactAlternativeAndPreservesOtherGoods()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.0"/>
+  <testcase name="malformedOrFutureSuccessfulWageReceiptsAreQuarantined()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.005"/>
+  <testcase name="sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="exactSchemaRejectsMissingUnknownWrongTypesAndOversizedLists()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="automaticHouseholdsHaveIndependentCivilianIdentityAndConservedCapital()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="unfundedAttemptCannotSupplyAProductionWageReceiptOrReplayAfterReload()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="finiteOreReceiptRetainsSingleOriginalSourceAndRejectsReplay()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="wagesRequireActualWorkAndCannotReplayOnSameOrOlderCycle()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="installedSharedWorkshopPolicyFollowsPaidDeedAndRejectsPrivateOrInvalidOwnership()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="practiceReportsCannotDuplicateAndCarryNoCurrencyOrRaidReward()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="emptyLegacyMigrationIsAnExactStableEmptyState()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.0"/>
+  <testcase name="savedFiniteSupplierCannotFallBackOrRebindAfterReopen()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003"/>
+  <testcase name="nativeHunterJourneyKeepsOperationViewAndTicketWithoutDuplicateIdentity()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003"/>
+  <testcase name="finiteFoodDemandIsBoundedReadOnlyAndDoesNotOrderDuringPublicRepair()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="repeatedCommissioningCannotMintCapitalOrRerollPeople()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="civilianBasketShortageDoesNotConsumePartialStockOrDailyReceipt()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="finiteFoodIntakeRejectsFullUnfundedOrRepairHeldDestinationWithoutConsumption()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.004"/>
+  <testcase name="supplierEnrollmentPreflightIsReadOnlyAndKeepsOneWayAuthority()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="incidentIdempotencyKeepsActualSourceAndBoundedAffectedResidents()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="aPreviousWageCannotQualifyAFailedCurrentCycle()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <testcase name="interruptedParcelKeepsExactEscrowAndActualReturnTerminalAcrossCheckpoint()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.004"/>
+  <testcase name="forgedMoneyAndBrokenHouseholdReferencesAreRejected()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.002"/>
+  <testcase name="repairCrewAssignmentsAreOptionalAndCannotBeDuplicatedAcrossJobs()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.003"/>
+  <testcase name="municipalWaterObservationRoundTripAndStrictBounds()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.004"/>
+  <testcase name="finiteFoodSupplyPolicyNeverCreatesFoodOrChargesForIt()" classname="com.huntersandgates.citylife.CityLifeStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

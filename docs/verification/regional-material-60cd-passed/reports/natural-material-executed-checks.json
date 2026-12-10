@@ -1,0 +1,14 @@
+{
+  "source": "60cd29324b1a77d8cb0203e4a95a4984df9ae7c4",
+  "ordinary": {
+    "tests": 1876,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_compatibility_cases": 4,
+  "natural_stance_geometry_cases": 1,
+  "funded_supplier_native_cases": 11,
+  "funded_receiver_native_cases": 1,
+  "scope": "Complete ordinary regression and original native compatibility components; natural generation/extraction, freight and combined acceptance remain separate."
+}

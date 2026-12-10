@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-10T13:13:02.510Z" hostname="runnervm5g69j" time="0.707">
+  <properties/>
+  <testcase name="oneBedPartialBedsOverlapAndWrongFloorCannotAuthorizeTwoResidents()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.605"/>
+  <testcase name="mixedSchemaThreePreservesExistingShopAndWorkshopRowsExactly()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.045"/>
+  <testcase name="corruptedDowngradedOrInventedNativeUseReceiptsArePreservedVerbatim()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.005"/>
+  <testcase name="changedUseBedOrOriginalNativeMetadataCannotReplaceExistingOwner()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.035"/>
+  <testcase name="houseAndPoliceBootstrapUseOnlyOriginalHouseholdTreasuryAndBusinesses()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.009"/>
+  <testcase name="nativeRestoreRejectsPlaceholderReceiverHouseAndRetainsTheOriginalTypedHousehold()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.004"/>
+  <testcase name="nonretailUsesKeepActualTypeSeparateFromRetailAndPreserveOriginalRoot()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.001"/>
+  <testcase name="schoolsAndMissingOrWrongCivicFixturesCannotAuthorizePoliceUse()" classname="com.huntersandgates.city.infrastructure.NativeBuildingUseTest" time="0.001"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

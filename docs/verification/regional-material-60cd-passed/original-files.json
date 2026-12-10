@@ -1,0 +1,26 @@
+{
+  "artifact-original.json": {
+    "bytes": 801,
+    "sha256": "4066351497e2965998f9b2b112ac83f6c5b9104a9757fb0cf4f18361f845f8e4"
+  },
+  "retained-original.json": {
+    "bytes": 79787,
+    "sha256": "97727cb22f62f14725ccfdfd0c8fecee6f9ab1779753b5cbf8a49d80e171f966"
+  },
+  "reports/natural-material-executed-checks.json": {
+    "bytes": 469,
+    "sha256": "4001757cb6fb9426d1747aba0c1fda032ebaf7f9de95381b2529c1468f96f572"
+  },
+  "reports/addon/build/gametest-world-ci-natural-48539650756-1/gametest-results.xml": {
+    "bytes": 2226,
+    "sha256": "0eb288e6c9f233de4659c33cd648d984424e87c1e32ab14778af9b079c48727c"
+  },
+  "reports/addon/build/test-results/test/TEST-com.huntersandgates.city.infrastructure.NativeBuildingUseTest.xml": {
+    "bytes": 1858,
+    "sha256": "01515a8874274ee88d5aab553dbd1de65b7674144df5630d71307ce7d1210cb3"
+  },
+  "reports/addon/build/test-results/test/TEST-com.huntersandgates.citylife.CityLifeStateTest.xml": {
+    "bytes": 6279,
+    "sha256": "8f35aef713a75d638a90f91599f820458955815d81a185eec15b48209b6ebf8a"
+  }
+}

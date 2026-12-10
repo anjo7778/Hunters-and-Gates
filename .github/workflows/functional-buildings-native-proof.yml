@@ -20,7 +20,7 @@ jobs:
     env:
       EXACT_SOURCE: ${{ github.sha }}
       PROOF_ROOT: work/evidence/functional-buildings-native-proof
-      EXPECTED_SOFTWARE_SHA: 42cb730538e86b86cfb7a66ff0ff7874161ab7912f06d3c11fa4eadf1bb0044c
+      EXPECTED_SOFTWARE_SHA: 401b54673e50848da3241922b23e3eee5990af89b39cc8264812e2dc45d5a57b
       CITY_NATIVE_SHA: 45b5f1b60671f2ca9b9b709860ca7c2275c41970b235d456f20d66aa69707748
     defaults:
       run:
@@ -137,7 +137,7 @@ jobs:
                    'software_count':len(hashes),'software_sha256':aggregate,'resources':resources(),
                    'external_input_mode':input_mode()}
               write(label+'-source.json',row)
-              assert len(hashes)==3933 and aggregate==os.environ['EXPECTED_SOFTWARE_SHA'],'Tested software changed'
+              assert len(hashes)==3935 and aggregate==os.environ['EXPECTED_SOFTWARE_SHA'],'Tested software changed'
               assert os.environ['GITHUB_RUN_ATTEMPT']=='1','A rerun needs a separately reviewed source publication'
               for name in ('_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS',
                            'HG_VALIDATION_MAX_HEAP_MB','HG_VALIDATION_CPU_COUNT'):

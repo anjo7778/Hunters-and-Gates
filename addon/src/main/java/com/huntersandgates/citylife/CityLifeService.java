@@ -333,6 +333,7 @@ public final class CityLifeService {
         // A hidden section is still the native owner. Do not allocate a speculative second body.
         if(existing==null&&knownView(level,person.id)){active.add(person.id);return;}
         if (existing != null && (!(existing instanceof Villager) || !existing.getPersistentData().getBoolean(CIVILIAN_TAG))) return;
+        if(person.trip==null&&existing instanceof Villager body)CityInteriorNavigation.release(body);
         var location = plan.facility(person.location).orElse(null);
         if(person.trip!=null&&existing==null&&state.density>0){
             var transport=com.huntersandgates.transport.service.TransportService.state(server);
@@ -370,8 +371,8 @@ public final class CityLifeService {
                 }
                 var origin=service==null?null:plan.facility(service.origin()).orElse(null);
                 if(origin!=null&&level.hasChunkAt(origin.entrance())){
-                    if(Math.abs(traveler.getY()-origin.entrance().getY())<=.1
-                            &&waitInsideForTaxi(level,state,person,traveler,origin,ticket,service))return;
+                    if(CityInteriorNavigation.towards(level,traveler,origin,origin.entrance()))return;
+                    if(waitInsideForRoad(level,state,person,traveler,origin,ticket,service))return;
                     if(service.mode()==TransportState.Mode.TAXI&&ticket.leg()==0&&ticket.elapsed()==0&&approachApartmentExit(level,traveler,origin))return;
                     Vec3 point=Vec3.atBottomCenterOf(origin.entrance());
                     if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler.position(),point))traveler.getNavigation().stop();
@@ -520,36 +521,27 @@ public final class CityLifeService {
         }
     }
 
-    /** The entrance is also the road endpoint. Waiting in its center prevents
-     * other paid vehicles from leaving or arriving. Use a supported stance in
-     * the resident's own accessible lobby until the real taxi takes over.
-     * No ticket, seat, location, AI ownership or arrival is granted here. */
-    private static boolean waitInsideForTaxi(ServerLevel level,CityLifeState state,Civilian person,Villager traveler,
+    /** Only an unmaterialized road passenger with access may wait inside.
+     * Keep the original household's distinct waiting sides on its first paid
+     * taxi leg. The actual vehicle takes over its own physical approach. */
+    private static boolean waitInsideForRoad(ServerLevel level,CityLifeState state,Civilian person,Villager traveler,
             InfrastructurePlan.Facility origin,TransportState.Trip ticket,TransportState.Route route){
-        if(origin.kind()!=FacilityKind.APARTMENT||!origin.id().equals(person.home())
-                ||!origin.id().equals(person.location())||!origin.id().equals(ticket.origin())
-                ||route.mode()!=TransportState.Mode.TAXI||ticket.purpose()!=TransportState.Purpose.COMMUTE
+        if(!Set.of(TransportState.Mode.TAXI,TransportState.Mode.BUS,TransportState.Mode.CAR).contains(route.mode())
                 ||(ticket.status()!=TransportState.Status.WAITING&&ticket.status()!=TransportState.Status.TRAVELLING)
-                ||ticket.leg()!=0||ticket.elapsed()!=0
                 ||ticket.materialized()||traveler.isNoAi()||traveler.getTarget()!=null
                 ||traveler.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)
+                ||Math.abs(traveler.getY()-origin.entrance().getY())>.1
                 ||traveler.distanceToSqr(Vec3.atBottomCenterOf(origin.entrance()))>16*16)return false;
         var deed=state.property(origin.id());
+        if(deed==null||!deed.mayEnter(person.id(),cycle(level.getServer()))||!InfrastructureServer.isReady(level,origin.id()))return false;
+        if(origin.kind()!=FacilityKind.APARTMENT||route.mode()!=TransportState.Mode.TAXI
+                ||ticket.purpose()!=TransportState.Purpose.COMMUTE)return CityRoadWaiting.navigate(level,traveler,origin,route);
         var family=state.households.get(person.household());
-        if(deed==null||!deed.mayEnter(person.id(),cycle(level.getServer()))||family==null
-                ||!family.home().equals(origin.id())||!family.members().contains(person.id())
-                ||!InfrastructureServer.isReady(level,origin.id()))return false;
+        if(!origin.id().equals(person.home())||!origin.id().equals(person.location())||!origin.id().equals(ticket.origin())
+                ||ticket.leg()!=0||ticket.elapsed()!=0||family==null
+                ||!family.home().equals(origin.id())||!family.members().contains(person.id()))return false;
         int side=family.members().indexOf(person.id())%2==0?1:-1;
-        for(int depth=5;depth>=3;depth--){
-            var center=origin.entrance().relative(origin.facing().getOpposite(),depth);
-            for(int offset:new int[]{side,0,-side}){
-                var at=center.relative(origin.facing().getClockWise(),offset);
-                if(!origin.usableBounds().contains(Vec3.atBottomCenterOf(at))||!safeSpawn(level,at,traveler))continue;
-                HunterCityTravel.navigateTransit(level,traveler,at,.75);
-                return true;
-            }
-        }
-        return false;
+        return CityRoadWaiting.navigate(level,traveler,origin,route,side);
     }
 
     private static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
@@ -734,9 +726,11 @@ public final class CityLifeService {
     }
 
     /** Native automobiles may collect nearby mobs themselves. A registered city vehicle
-     * may collect this original civilian only for its current authoritative seat or crew duty. */
+     * may collect an original civilian or Hunter only for its current authoritative seat or crew duty. */
     static boolean mayBoardRoadVehicle(ServerLevel level,Entity rider,Entity vehicle){
-        if(!(rider instanceof Villager body)||!body.getPersistentData().getBoolean(CIVILIAN_TAG)||vehicle==null
+        boolean civilian=rider instanceof Villager&&rider.getPersistentData().getBoolean(CIVILIAN_TAG);
+        boolean hunter=rider instanceof net.solocraft.entity.HunterEntity;
+        if((!civilian&&!hunter)||vehicle==null
                 ||!BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).equals(ResourceLocation.parse("automobility:automobile")))return true;
         var transport=TransportService.state(level.getServer());
         var tag=vehicle.getPersistentData();
@@ -750,6 +744,8 @@ public final class CityLifeService {
                     .filter(v->v.entityId().equals(vehicle.getUUID())).findFirst().orElse(null);
             if(registration==null)return true; // Unmanaged native vehicles retain their own rules.
         }
+        if(hunter)return TransportHunterBridge.mayBoardRoadVehicle(level,(net.solocraft.entity.HunterEntity)rider,vehicle,registration);
+        var body=(Villager)rider;
         var city=state(level.getServer());var person=city==null?null:city.civilian(body.getUUID());
         if(person==null||person.health()<=0||!body.isAlive()||body.isRemoved()||vehicle.isRemoved()
                 ||body.level()!=level||vehicle.level()!=level||level.getEntity(body.getUUID())!=body

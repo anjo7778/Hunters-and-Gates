@@ -44,6 +44,7 @@ NATIVE_FIXTURE_GROUPS = (
     ("world/development-inventory-evidence", "*.json"),
     ("world/development-entry-delay-evidence", "*.json"),
     ("world/copper-development-evidence", "*.json"),
+    ("native-arrival-evidence", "*.json"),
 )
 
 

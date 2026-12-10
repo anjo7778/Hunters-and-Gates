@@ -192,8 +192,109 @@ public final class NativeSocietyHousingJourneyGameTests {
         }
     }
 
+    /** The transport-only boarding holder calls into this shared authored scene.
+     * Ordinary apartment walking and the full HOUSE journey also run without Automobility. */
+    static void startPaidStairDeparture(GameTestHelper helper)throws Exception{
+        new StairDeparture(helper).start();
+    }
+
+    /** Original authored scene, one original person, actual fare and native
+     * taxi. This isolates departure; complete HOUSE occupancy remains separate. */
+    private static final class StairDeparture implements AutoCloseable {
+        final GameTestHelper h;final Journey j;final CityLifeState.Civilian person;
+        final java.util.Set<BlockPos> stairContacts=new java.util.LinkedHashSet<>();
+        final List<Map<String,Object>> trace=new ArrayList<>();
+        NativeJourneyVillager body;Trip ticket;Vec3 previous;long previousTick,started=-1;
+        long originalGold,fare;double walked,largestStep;boolean lowerDeparture,passed,closed;
+        StairDeparture(GameTestHelper h)throws Exception{
+            this.h=h;j=new Journey(h,"upper-floor-departure-scene.json");
+            person=j.state.civilian(j.household.members().getFirst());
+        }
+        void start(){NativeFixtureReadiness.run(h,"original_upper_floor_paid_departure",
+                ()->NativeFixtureReadiness.ready(j.level,j.chunks,j.apartment.groundY()+1)
+                        &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(j.level.getServer())
+                        &&j.society.data.isWorldAgeInitialized(),800,
+                ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},
+                this::close,()->j.diagnostics()+"/stair_contacts="+stairContacts.size()+"/walked="+walked);}
+        void publish()throws ReflectiveOperationException{
+            started=j.level.getGameTime();originalGold=person.gold();
+            var transport=TransportService.state(j.level.getServer());
+            var quote=TransportService.quote(j.level.getServer(),j.apartment.id(),j.source.id(),person.gold(),Set.of(Mode.TAXI));
+            h.assertTrue(quote.available()&&quote.legs().size()==1&&quote.fare()>0,"Original completed facilities admit one funded native departure quote");
+            fare=quote.fare();var actor=new Actor(ActorKind.CIVILIAN,person.id());long clock=TransportService.clock(j.level.getServer());
+            h.assertTrue(transport.canBook(actor,quote.legs(),clock)&&CityLifeService.spendCivilian(j.level.getServer(),person.id(),fare),
+                    "The existing original resident pays its finite actual native taxi fare once");
+            ticket=transport.book(UUID.randomUUID(),actor,Purpose.COMMUTE,quote.legs(),clock,"");
+            field(person,"location",j.apartment.id());field(person,"destination",j.source.id());
+            field(person,"routine",CityLifeState.Routine.COMMUTING);field(person,"trip",ticket.id());
+            h.assertTrue(person.gold()==originalGold-fare&&ticket.paid()==fare&&ticket.refundable()==fare,
+                    "The actual original paid ticket and wallet retain the complete refundable fare");
+            var initial=j.apartment.entrance().relative(j.apartment.facing().getOpposite(),3).atY(j.apartment.groundY()+6);
+            j.state.density(1);body=(NativeJourneyVillager)j.publishBody(person,initial);j.residentBodies.put(person.id(),body);
+            h.assertTrue(ticket.id().equals(body.getPersistentData().getUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG)),
+                    "The active paid marker survives native publication without a second write");
+            previous=body.position();previousTick=j.level.getGameTime();capture("published_once_on_original_upper_floor");
+        }
+        void step()throws ReflectiveOperationException{
+            if(body==null){publish();return;}
+            h.assertTrue(j.level.getEntity(person.id())==body&&body.isAlive()&&!body.isRemoved()&&!body.isNoGravity(),
+                    "The upper-floor resident keeps its exact original living native body and gravity");
+            var frame=body.movement(previous,previousTick);previous=body.position();previousTick=j.level.getGameTime();
+            h.assertTrue(frame.valid()&&frame.ordinaryDistance()<=1.5&&frame.nativeExits()==0,
+                    "Every actual stair step retains the unchanged ordinary displacement bound and no invented native exit");
+            walked+=frame.ordinaryDistance();largestStep=Math.max(largestStep,frame.ordinaryDistance());
+            var under=BlockPos.containing(body.getX(),body.getY()-.05,body.getZ());
+            var state=j.level.getBlockState(under);var footprint=j.apartment.footprint();
+            if(body.onGround()&&state.is(Blocks.SMOOTH_QUARTZ_STAIRS)
+                    &&state.getValue(net.minecraft.world.level.block.StairBlock.FACING)==Direction.SOUTH
+                    &&under.getY()>j.apartment.groundY()&&under.getY()<=j.apartment.groundY()+5
+                    &&under.getZ()>=footprint.minZ()+4&&under.getZ()<=footprint.minZ()+8
+                    &&(under.getX()==footprint.maxX()-5||under.getX()==footprint.maxX()-6))stairContacts.add(under);
+            if(!body.isPassenger()&&body.onGround()&&nearDeparture(body.position()))lowerDeparture=true;
+            for(var boarding:frame.boardings()){
+                var point=(List<?>)boarding.get("before");
+                if(point!=null&&point.size()==3&&nearDeparture(new Vec3(((Number)point.get(0)).doubleValue(),
+                        ((Number)point.get(1)).doubleValue(),((Number)point.get(2)).doubleValue())))lowerDeparture=true;
+            }
+            var current=TransportService.state(j.level.getServer()).trip(ticket.id());
+            h.assertTrue(current!=null&&!current.terminal()&&current.id().equals(ticket.id())&&current.paid()==fare&&current.refundable()==fare,
+                    "The original departure cannot settle or replace its paid ticket before actual boarding");
+            if((j.level.getGameTime()-started)%20==0||body.observedBoarding(ticket.id()))capture("ordinary_native_departure");
+            if(!body.observedBoarding(ticket.id()))return;
+            var registration=TransportService.state(j.level.getServer()).vehicle(current.vehicle());var vehicle=body.getVehicle();
+            h.assertTrue(lowerDeparture&&stairContacts.size()>=2&&walked>20&&body.isPassenger()&&vehicle!=null
+                            &&vehicle.getPassengers().contains(body)&&registration!=null&&registration.entityId().equals(vehicle.getUUID())
+                            &&frame.nativeBoardings()==1&&frame.nativeExits()==0,
+                    "Real supported stair contacts and ordinary walking reach the original lower departure before genuine native taxi seating");
+            passed=true;capture("passed_original_stairs_and_first_native_seat");close();h.succeed();
+        }
+        boolean nearDeparture(Vec3 point){return Math.abs(point.y-(j.apartment.groundY()+1))<=1
+                &&point.distanceToSqr(Vec3.atBottomCenterOf(j.apartment.entrance()))<=36;}
+        void capture(String stage){
+            var row=new LinkedHashMap<String,Object>();row.put("stage",stage);row.put("tick",j.level.getGameTime());
+            row.put("position",body==null?List.of():List.of(body.getX(),body.getY(),body.getZ()));row.put("walked",walked);
+            row.put("stair_contacts",List.copyOf(stairContacts));row.put("lower_departure",lowerDeparture);
+            row.put("observation",body==null?Map.of():body.observation());trace.add(row);
+        }
+        @Override public void close(){
+            if(closed)return;closed=true;RuntimeException failure=null;
+            try{
+                capture(passed?"passed_before_cleanup":"failed_before_cleanup");
+                var row=new LinkedHashMap<String,Object>();row.put("passed",passed);row.put("native_tick_limit",800);
+                row.put("scope","Original seven-template component scene; one original resident initially on its supported upper apartment floor, finite paid taxi, real stair contacts and first native seat. No complete HOUSE, arrival, natural generation or restart claim.");
+                row.put("person",person.id());row.put("original_gold",originalGold);row.put("fare",fare);row.put("ticket",ticket);
+                row.put("largest_ordinary_step",largestStep);row.put("walked",walked);row.put("trace",trace);
+                var folder=Path.of("housing-journey-evidence");Files.createDirectories(folder);
+                Files.writeString(folder.resolve("upper-floor-paid-departure.json"),new GsonBuilder().setPrettyPrinting().create().toJson(row));
+            }catch(Exception problem){failure=new IllegalStateException("Original upper-floor departure requires its native receipt",problem);}
+            finally{j.close();}
+            if(failure!=null)throw failure;
+        }
+    }
+
     private static final class Journey implements AutoCloseable {
         final GameTestHelper helper;
+        final String receiptName;
         final NativeSocietyCityLifeGameTests.Fixture society;
         final ServerLevel level;
         final CityLifeState state;
@@ -255,8 +356,10 @@ public final class NativeSocietyHousingJourneyGameTests {
         boolean closed, passed, roadsInstalled, demandCreated;
         String lastStage = "preparation";
 
-        Journey(GameTestHelper helper) throws Exception {
-            this.helper = helper;
+        Journey(GameTestHelper helper) throws Exception {this(helper,"full-house-occupancy.json");}
+        Journey(GameTestHelper helper,String receiptName) throws Exception {
+            if(!Set.of("full-house-occupancy.json","upper-floor-departure-scene.json").contains(receiptName))throw new IllegalArgumentException("Unknown native scene receipt");
+            this.receiptName=receiptName;this.helper = helper;
             society = new NativeSocietyCityLifeGameTests.Fixture(helper, false);
             level = society.level; state = society.state;
             try {
@@ -343,7 +446,10 @@ public final class NativeSocietyHousingJourneyGameTests {
         }
 
         private void createPlans() throws ReflectiveOperationException {
-            int x = 1_400_000 + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(), 128) * 1_024;
+            // Batch origins may repeat. Keep the paid departure's original workshop
+            // and finite commissioned tool separate from the full HOUSE scene.
+            int originX = receiptName.equals("upper-floor-departure-scene.json") ? 1_662_144 : 1_400_000;
+            int x = originX + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(), 128) * 1_024;
             int z = 1_400_000 + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(), 128) * 1_024;
             var countries = List.of(new Country(0, "Full house fixture", "Council", "Association",
                     new Bounds(x - 1_024, z - 1_024, x + 1_024, z + 1_024),
@@ -567,7 +673,10 @@ public final class NativeSocietyHousingJourneyGameTests {
             var safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,net.minecraft.world.entity.Entity.class);safe.setAccessible(true);
             helper.assertTrue((Boolean)safe.invoke(null,level,feet,entity),"Only a loaded original supported initial stance admits this body");
             entity.setUUID(person.id());entity.setPersistenceRequired();entity.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);entity.setPos(Vec3.atBottomCenterOf(feet));
-            helper.assertTrue(level.addFreshEntity(entity)&&level.getEntity(person.id())==entity&&!entity.isNoAi()&&!entity.isNoGravity(),
+            // A declared active paid checkpoint must carry its original marker
+            // before the production EntityJoinLevel guard observes publication.
+            if(person.trip()!=null)entity.getPersistentData().putUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG,person.trip());
+            helper.assertTrue(level.addFreshEntity(entity)&&level.getEntity(person.id())==entity&&entity.isAlive()&&!entity.isRemoved()&&!entity.isNoAi()&&!entity.isNoGravity(),
                     "Initial publication uses the original UUID and ordinary native AI/gravity exactly once");return entity;
         }
 
@@ -1482,12 +1591,13 @@ public final class NativeSocietyHousingJourneyGameTests {
 
         @Override public void close() {
             if (closed) return; closed = true;
-            if (!passed) observeResidentFailure();
+            if (!passed && receiptName.equals("full-house-occupancy.json")) observeResidentFailure();
             RuntimeException receiptFailure = null; var cleanupFailures = new ArrayList<Throwable>();
             try {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");
                 var evidence = new LinkedHashMap<String, Object>();
                 evidence.put("passed", passed);
+                evidence.put("whole_house_journey_entrypoint",receiptName.equals("full-house-occupancy.json"));
                 evidence.put("scope", "Authored seven-template street, finite completed prior SHOP receipt, exact finite HOUSE inputs and existing household savings. HOUSE begins at zero paid prefix; all later construction, deed, travel and occupancy are original-owner work. No natural generation, upstream production, regional expansion or restart claim.");
                 evidence.put("infrastructure", plan == null ? "" : plan.fingerprint()); evidence.put("roads", road == null ? "" : road.fingerprint());
                 evidence.put("route", path == null ? "" : path.fingerprint()); evidence.put("route_distance", path == null ? 0 : path.distance());
@@ -1522,7 +1632,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 evidence.put("last_native_movement_ticks", List.copyOf(movementTail));
                 evidence.put("movement_diagnostic_limits", Map.of("ticks", 256, "nodes_per_path", 512, "edge_columns", 25, "nearby_entities", 16));
                 var folder = Path.of("housing-journey-evidence"); Files.createDirectories(folder);
-                Files.writeString(folder.resolve("full-house-occupancy.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
+                Files.writeString(folder.resolve(receiptName), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));
             } catch (Exception failure) {
                 com.mojang.logging.LogUtils.getLogger().error("Could not preserve full house occupancy evidence", failure);
                 if (passed) receiptFailure = new IllegalStateException("Successful full-house construction and occupancy requires its promised receipt", failure);

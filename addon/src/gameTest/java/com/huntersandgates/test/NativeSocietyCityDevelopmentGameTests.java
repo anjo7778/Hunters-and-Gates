@@ -60,7 +60,7 @@ public final class NativeSocietyCityDevelopmentGameTests {
     // This fixture owns the Society service and its original engineer across
     // 21 live ticks. The synchronous custody fixtures reuse those civilian
     // UUIDs and discard their views on close, so they cannot share this batch.
-    @GameTest(template="empty",batch="huntersgates_city_development_retained_custody",timeoutTicks=600)
+    @GameTest(template="empty",batch="huntersgates_city_development_demand_recovery",timeoutTicks=600)
     public static void realDemandFundsAttendedConstructionAndCannotReplayOrOverwrite(GameTestHelper helper)throws Exception{
         var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);var retained=new RetainedConstructionFixture(fixture);boolean scheduled=false;
         try{

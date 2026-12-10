@@ -130,6 +130,7 @@ jobs:
                   ('work-cargo-retry-evidence', '*/*.json'),
                   ('housing-journey-evidence', '*.json'),
                   ('development-journey-evidence', '*.json'),
+                  ('native-arrival-evidence', '*.json'),
               ):
                   folder = source / directory
                   candidates = sorted(folder.glob(pattern))

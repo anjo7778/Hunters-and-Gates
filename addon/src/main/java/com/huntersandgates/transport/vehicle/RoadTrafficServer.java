@@ -2,6 +2,7 @@ package com.huntersandgates.transport.vehicle;
 
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.citylife.CityInteriorNavigation;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.citylife.TransportHunterBridge;
@@ -448,15 +449,19 @@ public final class RoadTrafficServer {
         Entity existing=level.getEntity(trip.actor().id());
         if(existing!=null){
             if(!(existing instanceof Villager civilian)||!civilian.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)||!civilian.isAlive())return false;
-            if(civilian.getVehicle()==auto)return true;
+            if(civilian.getVehicle()==auto){CityInteriorNavigation.release(civilian);return true;}
             if(civilian.isPassenger())return false;
             civilian.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
             if(civilian.distanceToSqr(auto)>16){
+                var transport=TransportService.state(level.getServer());var route=transport==null?null:transport.route(trip.currentRoute());
+                var origin=route==null?null:InfrastructureServer.facility(level,route.origin()).orElse(null);
                 civilian.setNoAi(false);
-                if(trip.elapsed()!=0||trip.leg()!=0||!CityLifeService.approachApartmentExit(level,civilian,
-                        InfrastructureServer.facility(level,trip.origin()).orElse(null)))civilian.getNavigation().moveTo(auto,1.0);
+                if(CityInteriorNavigation.towards(level,civilian,origin,auto.blockPosition()))return false;
+                if(trip.elapsed()!=0||trip.leg()!=0||!CityLifeService.approachApartmentExit(level,civilian,origin))
+                    civilian.getNavigation().moveTo(auto,1.0);
                 return false;
             }
+            CityInteriorNavigation.release(civilian);
             return mountCivilian(civilian,auto);
         }
         if(!CityLifeService.mayPublishView(level,trip.actor().id(),auto.blockPosition()))return false;

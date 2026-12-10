@@ -33,7 +33,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyRoadBoardingGameTests {
     private NativeSocietyRoadBoardingGameTests(){}
     private enum Case { LARGE, SMALL_THEN_JUMP, CANCELLED, CANCELLED_NO_AI, CANCELLED_NEW_BODY, MARKER_CHANGED, OWNER_CHANGED, VEHICLE_JUMP, BEFORE_SEAT_JUMP,
-        CANCELLED_RETRIES, WAITING_RETRIES }
+        CANCELLED_RETRIES, WAITING_RETRIES, UNASSIGNED_HUNTER }
 
     @GameTest(template="empty",batch="huntersgates_native_boarding_large",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
     public static void paidNativeBoardingSeparatesOnlyItsFirstActualSeatWrite(GameTestHelper h)throws Exception{run(h,Case.LARGE);}
@@ -58,6 +58,18 @@ public final class NativeSocietyRoadBoardingGameTests {
     @GameTest(template="empty",batch="huntersgates_native_boarding_waiting_retries",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
     public static void repeatedUnownedMountsCannotConsumeNativeSeatingAuthority(GameTestHelper h)throws Exception{run(h,Case.WAITING_RETRIES);}
 
+    @GameTest(template="empty",batch="huntersgates_native_boarding_unassigned_hunter",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+41)
+    public static void unrelatedNativeHunterCannotOccupyTheOriginalPaidCivilianSeat(GameTestHelper h)throws Exception{run(h,Case.UNASSIGNED_HUNTER);}
+
+    /** This case requires a real Automobility taxi and first passenger tick.
+     * Register it here so the shared housing holder keeps its foot journeys
+     * in profiles that deliberately omit the physical transport runtime. */
+    @GameTest(template="empty",batch="huntersgates_original_upper_floor_paid_departure",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+801)
+    public static void nativeUpperFloorResidentDescendsOriginalStairsBeforePaidTaxiSeating(GameTestHelper helper)throws Exception{
+        NativeSocietyHousingJourneyGameTests.startPaidStairDeparture(helper);
+    }
+
     private static void run(GameTestHelper h,Case kind)throws Exception{
         var run=new Boarding(h,kind);
         NativeFixtureReadiness.run(h,"original_native_boarding_"+kind,
@@ -75,7 +87,8 @@ public final class NativeSocietyRoadBoardingGameTests {
         NativeJourneyVillager body;AutomobileEntity auto;Trip ticket;Vehicle registration;
         net.minecraft.world.entity.npc.Villager createdBody;
         Vec3 initial,previous;long previousTick,started=-1,money,workerGold,inflow,outflow,revenue;
-        int stage,cancelled;boolean listening,passed,closed;
+        int stage,cancelled,deniedUnassignedHunterMounts;boolean listening,passed,closed;
+        Map<String,Object> unassignedHunterCheckpoint=Map.of();
 
         Boarding(GameTestHelper h,Case kind)throws Exception{
             this.h=h;this.kind=kind;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true);
@@ -182,6 +195,36 @@ public final class NativeSocietyRoadBoardingGameTests {
                     ticket=transport.trip(ticket.id());registration=transport.vehicle(id);
                 }
             }
+            if(kind==Case.UNASSIGNED_HUNTER){
+                var unrelated=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(j.level);
+                h.assertTrue(unrelated!=null,"The original native Hunter factory supplies the unrelated finite pickup control");
+                try{
+                    unrelated.setPos(parked.add(0,0,3));
+                    h.assertTrue(!unrelated.isNoAi()&&!unrelated.isNoGravity()&&j.level.addFreshEntity(unrelated)
+                                    &&j.level.getEntity(unrelated.getUUID())==unrelated,
+                            "The unrelated original Hunter retains native identity, AI and gravity at its one declared initial stance");
+                    unrelated.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,ticket.id());
+                    var pose=unrelated.position();
+                    var guard=CityLifeService.class.getDeclaredMethod("mayBoardRoadVehicle",ServerLevel.class,
+                            net.minecraft.world.entity.Entity.class,net.minecraft.world.entity.Entity.class);guard.setAccessible(true);
+                    h.assertTrue(!(Boolean)guard.invoke(null,j.level,unrelated,auto),
+                            "The original production seat predicate rejects an unrelated Hunter even with this civilian's exact forged trip marker");
+                    for(int attempt=0;attempt<65;attempt++){
+                        h.assertTrue(!unrelated.startRiding(auto)&&!unrelated.isPassenger()&&!auto.getPassengers().contains(unrelated)
+                                        &&unrelated.position().equals(pose),
+                                "Each unforced original native pickup rejects the unassigned Hunter without movement or a passenger edge");
+                        deniedUnassignedHunterMounts++;
+                    }
+                    h.assertTrue(deniedUnassignedHunterMounts==65&&j.level.getEntity(unrelated.getUUID())==unrelated
+                                    &&unrelated.isAlive()&&!unrelated.isRemoved()&&!unrelated.isNoAi()&&!unrelated.isNoGravity()
+                                    &&auto.getPassengers().isEmpty()&&ticket.equals(transport.trip(ticket.id())),
+                            "Denied unrelated pickup preserves the original paid seat and exact ticket for its actual owner");
+                    unchangedMoney();
+                    unassignedHunterCheckpoint=Map.of("native_uuid",unrelated.getUUID(),"denied_mounts",deniedUnassignedHunterMounts,
+                            "position",List.of(pose.x,pose.y,pose.z),"ai_enabled",!unrelated.isNoAi(),"gravity_enabled",!unrelated.isNoGravity(),
+                            "passenger",unrelated.isPassenger(),"vehicle_passengers",auto.getPassengers().size(),"paid_ticket",ticket.id());
+                }finally{unrelated.discard();}
+            }
             Vec3 beforeMount=body.position();
             boolean originalNoAi=body.isNoAi();
             boolean boarded=(Boolean)board.invoke(null,j.level,ticket,auto);
@@ -234,7 +277,7 @@ public final class NativeSocietyRoadBoardingGameTests {
                 if(frame.boardings().isEmpty()){
                     h.assertTrue(frame.nativeBoardings()==0&&frame.nativeExitDistance()==0,"No seating boundary is invented before the actual native passenger tick");return;
                 }
-                if(kind!=Case.LARGE&&kind!=Case.SMALL_THEN_JUMP&&!retries()){
+                if(kind!=Case.LARGE&&kind!=Case.UNASSIGNED_HUNTER&&kind!=Case.SMALL_THEN_JUMP&&!retries()){
                     if(kind==Case.MARKER_CHANGED){
                         var fault=body.nativeSeatMarkerFault();var seat=frame.boardings().getFirst();
                         h.assertTrue(frame.boardings().size()==1&&Integer.valueOf(1).equals(fault.get("injections"))
@@ -258,7 +301,7 @@ public final class NativeSocietyRoadBoardingGameTests {
                         &&body.observedBoarding(ticket.id())&&!body.observedArrival(ticket.id())
                         &&ticket.equals(transport.trip(ticket.id()))&&body.getVehicle()==auto,
                         "The first native passenger-tick write joins only its own successful original paid mount, with no arrival or settled fare");
-                h.assertTrue(kind==Case.LARGE?frame.nativeBoardingDistance()>1.5
+                h.assertTrue(kind==Case.LARGE||kind==Case.UNASSIGNED_HUNTER?frame.nativeBoardingDistance()>1.5
                                 :frame.nativeBoardingDistance()>0&&(retries()||frame.nativeBoardingDistance()<=1.5),
                         "The declared large/small control measures the actual first native seat displacement");
                 if(retries())h.assertTrue(((Number)body.observation().get("boarding_calls")).longValue()==66
@@ -301,6 +344,13 @@ public final class NativeSocietyRoadBoardingGameTests {
             try{
                 var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("case",kind);
                 report.put("scope","Declared original-road paid boarding checkpoint; actual native mount and passenger ticks, plus explicit denial faults. No full journey or arrival claim.");
+                if(!unassignedHunterCheckpoint.isEmpty())report.put("unassigned_native_hunter",unassignedHunterCheckpoint);
+                if(body!=null&&!body.nativeSeatMarkerFault().isEmpty()){
+                    var fault=body.nativeSeatMarkerFault();
+                    report.put("explicit_native_marker_fault",Map.of("tick",fault.get("tick"),"entity_tick",fault.get("entity_tick"),
+                            "original_ticket",fault.get("original_marker"),"wrong_marker",fault.get("invalid_marker"),
+                            "actual_passenger_tick",Integer.valueOf(1).equals(fault.get("injections"))));
+                }
                 report.put("frames",frames);report.put("observation",body==null?Map.of():body.observation());report.put("diagnostic",diagnostic());
                 if(body!=null)report.put("body_state",Map.of("registered",j.level.getEntity(body.getUUID())==body,
                         "alive",body.isAlive(),"removed",body.isRemoved(),"removal_reason",String.valueOf(body.getRemovalReason()),

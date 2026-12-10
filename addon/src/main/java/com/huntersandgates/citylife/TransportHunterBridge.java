@@ -100,6 +100,28 @@ public final class TransportHunterBridge {
             CityHunterPresenceInvoker.hg$save(profile,hunter,level.getGameTime());}
         city.changed();SocietyServices.changed(level.getServer());return hunter;
     }
+    /** Native nearby-mob pickup cannot occupy another actor's finite city
+     * taxi seat. This reads original profile/journey/ticket/native owners;
+     * it neither assigns a Hunter nor moves or dismisses an unknown body. */
+    static boolean mayBoardRoadVehicle(ServerLevel level,HunterEntity hunter,Entity vehicle,TransportState.Vehicle registration){
+        if(!level.getServer().isSameThread()||hunter==null||!hunter.isAlive()||hunter.isRemoved()||vehicle.isRemoved()
+                ||hunter.level()!=level||vehicle.level()!=level||level.getEntity(hunter.getUUID())!=hunter
+                ||!registration.entityId().equals(vehicle.getUUID())||level.getEntity(vehicle.getUUID())!=vehicle
+                ||registration.status()!=TransportState.VehicleStatus.TRAVELLING)return false;
+        var nativeData=SocietyServices.nativeData(level.getServer());var profile=HunterPresenceManager.profileFor(nativeData,hunter);
+        var city=CityLifeService.state(level.getServer());var journey=profile==null||city==null?null:city.hunterJourney(profile.hunterId);
+        var transport=TransportService.state(level.getServer());var ticket=journey==null||transport==null?null:transport.trip(journey.trip);
+        if(profile==null||profile.status!=HunterLifeStatus.ACTIVE||journey==null||journey.stage!=JourneyStage.TRAVELLING
+                ||HunterCityTravel.view(level,profile,journey)!=hunter||ticket==null||ticket.terminal()||!ticket.materialized()
+                ||ticket.actor().kind()!=TransportState.ActorKind.HUNTER||!ticket.actor().id().equals(profile.hunterId)
+                ||!registration.id().equals(ticket.vehicle())||!assignmentActive(level.getServer(),ticket.id())
+                ||!hunter.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+                ||!ticket.id().equals(hunter.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG)))return false;
+        var route=transport.route(ticket.currentRoute());
+        return route!=null&&java.util.Set.of(TransportState.Mode.TAXI,TransportState.Mode.BUS,TransportState.Mode.CAR).contains(route.mode())
+                &&(TransportState.sharedRoad(registration)||ticket.id().equals(registration.trip()));
+    }
+
     public static boolean materializePassenger(ServerLevel level,UUID hunterId,UUID tripId,Entity vehicle){
         var city=CityLifeService.state(level.getServer());var journey=city==null?null:city.hunterJourney(hunterId);
         var transport=TransportService.state(level.getServer());var trip=transport==null?null:transport.trip(tripId);

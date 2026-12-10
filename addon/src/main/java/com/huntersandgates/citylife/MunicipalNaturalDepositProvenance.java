@@ -71,7 +71,7 @@ public final class MunicipalNaturalDepositProvenance {
         chunk.setData(CENSUS,census.encode());chunk.setUnsaved(true);
     }
     static Optional<MunicipalNaturalDepositCensus> original(ServerLevel level,ChunkAccess chunk){
-        if(!chunk.hasData(CENSUS))return Optional.empty();
+        if(level==null||chunk==null||!chunk.hasData(CENSUS))return Optional.empty();
         var geometry=WorldCityServer.planFor(level).orElse(null);if(geometry==null)return Optional.empty();
         var cp=chunk.getPos();return MunicipalNaturalDepositCensus.decode(chunk.getData(CENSUS),level.getSeed(),geometry.fingerprint(),cp.x,cp.z);
     }

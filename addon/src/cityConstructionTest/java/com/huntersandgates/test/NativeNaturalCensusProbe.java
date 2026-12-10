@@ -45,6 +45,7 @@ public final class NativeNaturalCensusProbe {
     private static final Path DIRECTORY=FMLPaths.GAMEDIR.get();
     private static final Gson JSON=new GsonBuilder().setPrettyPrinting().create();
     private static final List<ChunkPos> CHUNKS=new ArrayList<>();
+    private static final Set<ChunkPos> PINNED=new LinkedHashSet<>();
     private static final List<Map<String,Object>> OBSERVATIONS=new ArrayList<>();
     private static ServerLevel level;private static long began;private static int cursor;private static boolean finished;
     private static InfrastructurePlan.Facility donor;
@@ -102,6 +103,12 @@ public final class NativeNaturalCensusProbe {
             if(cursor<CHUNKS.size()){
                 var cp=CHUNKS.get(cursor);
                 require(MunicipalNaturalDepositProvenance.unreservedWilderness(level,cp.x,cp.z),"Original protected reservations changed");
+                // Fixture-only tickets, at most the six declared chunks.
+                // Production discovery and extraction never force a chunk.
+                if(!level.getForcedChunks().contains(cp.toLong())){
+                    require(PINNED.size()<6,"Original fixture ticket cap exceeded");
+                    level.setChunkForced(cp.x,cp.z,true);PINNED.add(cp);
+                }
                 var chunk=level.getChunk(cp.x,cp.z,ChunkStatus.FULL,true);
                 var census=MunicipalNaturalDepositProvenance.observeExisting(level,chunk).orElseThrow(()->new IllegalStateException("Actual original FEATURES census did not survive native FULL chunk construction"));
                 require(census.cells().size()<=32,"Original cell cap changed");
@@ -165,6 +172,9 @@ public final class NativeNaturalCensusProbe {
         report.put("chunks",CHUNKS.stream().map(cp->List.of(cp.x,cp.z)).toList());report.put("observations",OBSERVATIONS);
         report.put("donor",donor==null?"":donor.id());report.put("mutation",mutation);report.put("total_gold",SocietyServices.publishedCityState(level.getServer()).map(CityLifeState::totalGold).orElse(-1L));report.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         if(REOPEN)report.put("previous_sha256",previousHash==null?"":previousHash);
+        report.put("ticket_limit",6);report.put("owned_ticket_chunks",PINNED.stream().map(cp->List.of(cp.x,cp.z)).toList());
+        for(var cp:PINNED)level.setChunkForced(cp.x,cp.z,false);
+        report.put("remaining_owned_ticket_count",PINNED.stream().filter(cp->level.getForcedChunks().contains(cp.toLong())).count());
         if(failure!=null){report.put("failure",failure.toString());failure.printStackTrace();}
         try{
             if(failure==null)NativeStopEvidence.observe(level.getServer(),()->{

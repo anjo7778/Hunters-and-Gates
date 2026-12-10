@@ -16,6 +16,7 @@ def sample():
     return dict(schema=1,status='passed',source=SOURCE,phase='fresh',scope=reader.SCOPE,production_acceptance=False,
         normal_stop_completed=True,elapsed_ms=500,process_id=123,session='00000000-0000-0000-0000-000000000001',
         inputs_sha256=INPUTS,chunks=chunks,observations=observations,donor='f/0/1/government/0',
+        ticket_limit=6,owned_ticket_chunks=copy.deepcopy(chunks),remaining_owned_ticket_count=0,
         mutation=dict(x=10,z=20,index=0,block='minecraft:stone',position=[162,70,322],original_census=original(10,20),
                       immutable_sha256=fingerprint,economic_state_unchanged=True,source='fixture_external_native_mutation_no_material_credit'))
 class NativeNaturalCensusReaderControls(unittest.TestCase):
@@ -29,6 +30,11 @@ class NativeNaturalCensusReaderControls(unittest.TestCase):
             with self.subTest(key=key):
                 report=sample();report[key]=value
                 with self.assertRaises((ValueError,KeyError,TypeError)):reader.validate_report(report,SOURCE,INPUTS,'fresh')
+    def test_undeclared_duplicate_or_retained_fixture_tickets_are_rejected(self):
+        for key,value in [('ticket_limit',7),('remaining_owned_ticket_count',1),
+                          ('owned_ticket_chunks',[[999,999]]),('owned_ticket_chunks',[[10,20],[10,20]])]:
+            report=sample();report[key]=value
+            with self.assertRaises(ValueError):reader.validate_report(report,SOURCE,INPUTS,'fresh')
     def test_duplicate_expanded_or_mismatched_native_chunks_are_rejected(self):
         for mutation in ('duplicate','expanded','observation','empty'):
             report=sample()

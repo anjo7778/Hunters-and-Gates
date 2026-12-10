@@ -111,6 +111,12 @@ def validate_report(report,source,inputs_hash,phase):
     chunks=report.get('chunks');require(type(chunks) is list and len(chunks)==6,'Original six-chunk cap changed')
     require(all(type(cp) is list and len(cp)==2 and all(integer(n,-125000,125000) for n in cp) for cp in chunks),'Invalid native chunk coordinates')
     require(len({tuple(cp) for cp in chunks})==6,'Duplicate original requested chunk')
+    require(type(report.get('ticket_limit')) is int and report['ticket_limit']==6
+            and type(report.get('remaining_owned_ticket_count')) is int and report['remaining_owned_ticket_count']==0,
+            'Original fixture ticket limit or cleanup changed')
+    tickets=report.get('owned_ticket_chunks');require(type(tickets) is list and len(tickets)<=6
+            and all(type(cp) is list and cp in chunks for cp in tickets)
+            and len({tuple(cp) for cp in tickets})==len(tickets),'Fixture acquired an undeclared or duplicate chunk ticket')
     observations=report.get('observations');require(type(observations) is list and len(observations)==6,'Missing actual original generated observations')
     for cp,row in zip(chunks,observations):
         require(row.get('chunk')==cp,'Original observation changed chunk order')

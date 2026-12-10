@@ -52,7 +52,9 @@ public abstract class RetreatLanePreparationMixin {
         boolean monarch=net.neoforged.fml.ModList.get().isLoaded("hunter_society")
                 &&(batch.startsWith("monarch_solo_")||batch.startsWith("monarch_npc_succession"));
         boolean remoteCue="sans_remote_cue".equals(batch);
-        if (!retreat&&!monarch&&!remoteCue) {
+        boolean fire="huntersgates_native_ecology_fire".equals(batch)
+                &&net.neoforged.fml.ModList.get().isLoaded("hunter_society");
+        if (!retreat&&!monarch&&!remoteCue&&!fire) {
             return original.call(chunks, nativeReady);
         }
         var required = chunks.toList();
@@ -89,9 +91,30 @@ public abstract class RetreatLanePreparationMixin {
                 }
             ready&=huntersgates$remotePendingChunks==0;
         }
+        if(fire){
+            // NativeSocietyCityLifeGameTests.Fixture places its finite shop
+            // from this exact structure-derived base. Include its footprint
+            // plus the fire fixture's six-block margin before actors/clock.
+            var origin=new GameTestHelper((GameTestInfo)(Object)this).absolutePos(net.minecraft.core.BlockPos.ZERO);
+            int x=100_000+Math.floorMod(origin.getX(),1_000)*512+256;
+            int z=100_000+Math.floorMod(origin.getZ(),1_000)*512;
+            var kind=com.huntersandgates.city.infrastructure.FacilityKind.SHOP;
+            var key=new net.minecraft.core.BlockPos(x,80,z);
+            huntersgates$remotePendingChunks=0;
+            for(int cx=(x-16)>>4;cx<=(x+kind.width()+16)>>4;cx++)
+                for(int cz=(z-16)>>4;cz<=(z+kind.depth()+16)>>4;cz++){
+                    var chunk=new ChunkPos(cx,cz);
+                    getLevel().getChunkSource().addRegionTicket(net.minecraft.server.level.TicketType.PORTAL,chunk,2,key);
+                    getLevel().getChunk(cx,cz);
+                    if(!getLevel().areEntitiesLoaded(chunk.toLong())
+                            ||!getLevel().isPositionEntityTicking(new net.minecraft.core.BlockPos(cx<<4,80,cz<<4)))
+                        huntersgates$remotePendingChunks++;
+                }
+            ready&=huntersgates$remotePendingChunks==0;
+        }
         long elapsed = System.nanoTime() - huntersgates$retreatPreparationStarted;
         if (huntersgates$retreatPreparationChecks++ == 0 || ready) {
-            System.out.println((retreat?"HG_RETREAT_NATIVE_PREPARATION":remoteCue?"HG_REMOTE_CUE_NATIVE_PREPARATION":"HG_MONARCH_NATIVE_PREPARATION")+" chunks=" + required.size()
+            System.out.println((retreat?"HG_RETREAT_NATIVE_PREPARATION":fire?"HG_FIRE_NATIVE_PREPARATION":remoteCue?"HG_REMOTE_CUE_NATIVE_PREPARATION":"HG_MONARCH_NATIVE_PREPARATION")+" chunks=" + required.size()
                     + " loaded=" + loaded + " ticking=" + ticking + " ready=" + ready
                     + " remotePending=" + huntersgates$remotePendingChunks
                     + " checks=" + huntersgates$retreatPreparationChecks
@@ -102,7 +125,7 @@ public abstract class RetreatLanePreparationMixin {
                             || !getLevel().areEntitiesLoaded(chunk.toLong()))
                     .map(chunk -> chunk + "/loaded=" + getLevel().areEntitiesLoaded(chunk.toLong())
                             + "/ticking=" + nativeReady.test(chunk)).toList().toString();
-            fail(new GameTestAssertException("Native "+(retreat?"retreat":remoteCue?"remote cue":"Monarch")
+            fail(new GameTestAssertException("Native "+(retreat?"retreat":fire?"fire":remoteCue?"remote cue":"Monarch")
                     +" preparation stalled for 30 seconds before actors: " + pending+" remotePending="+huntersgates$remotePendingChunks));
             // The native tick body is skipped by this false preparation result.
             // Deliver its normal failure notification here, exactly once; fail()

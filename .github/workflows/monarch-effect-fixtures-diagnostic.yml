@@ -1,0 +1,47 @@
+name: Monarch controlled native effect fixtures
+on:
+  push:
+    branches: ['diagnostic/monarch-effect-fixtures-20261210']
+permissions:
+  contents: read
+jobs:
+  native-effects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise all four unchanged Judgment effect controls and native fire custody
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true
+          '-PgameTestFilter=^(?:partialNativeReprieveUsesActualWoundedAllyAndOneOriginalReturnReserve|completeNativeSentenceUsesTheActualAggressorAndExpiresThroughNativeControl|nativePoisonRemovalVetoAndSourceRetirementPreventLaterSentenceOrRefund|nativeControlImmunityDeniesSentenceWithoutChangingTheExistingPaidAid|actualFireDispatchRequiresPresentFundedFirefighterAndPreservesPrivateProperty)$'
+          :runGameTestServer
+      - name: Require all five actual original cases
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as E
+          p=E.parse('addon/build/gametest-world/gametest-results.xml')
+          names=[c.get('name') for c in p.iter('testcase')]
+          expected={'partialnativereprieveusesactualwoundedallyandoneoriginalreturnreserve','completenativesentenceusestheactualaggressorandexpiresthroughnativecontrol','nativepoisonremovalvetoandsourceretirementpreventlatersentenceorrefund','nativecontrolimmunitydeniessentencewithoutchangingtheexistingpaidaid','actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty'}
+          assert len(names)==5 and set(names)==expected
+          assert not any(list(p.iter(k)) for k in ('failure','error','skipped','disabled'))
+          print('Verified five native effect cases')
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: monarch-native-effect-fixtures
+          path: |
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+          retention-days: 7

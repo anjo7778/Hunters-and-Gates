@@ -233,7 +233,17 @@ public final class NativeTransportOwnershipGameTests {
         helper.onEachTick(()->{
             if(closed[0])return;
             try {
-                helper.assertTrue(System.nanoTime()-started<java.util.concurrent.TimeUnit.SECONDS.toNanos(90),"Bounded native expiry-owner fixture; no world/transport clock edits");
+                long wallElapsed=System.nanoTime()-started;
+                boolean withinWallGuard=wallElapsed<java.util.concurrent.TimeUnit.SECONDS.toNanos(90);
+                if(!withinWallGuard)new NativeFailureObservation("charter_expiry_owner_wall_guard",line->com.mojang.logging.LogUtils.getLogger().info(line)).capture(()->{
+                    var facts=new java.util.LinkedHashMap<String,Object>();
+                    facts.put("wall_nanos",wallElapsed);facts.put("world_tick",city.level.getGameTime());facts.put("transport_clock",TransportService.clock(city.level.getServer()));facts.put("created_clock",created);
+                    facts.put("loaded_chunks",city.level.getChunkSource().getLoadedChunksCount());facts.put("forced_chunks",city.level.getForcedChunks().size());facts.put("players",city.level.players().size());
+                    facts.put("tick_rate",city.level.getServer().tickRateManager().tickrate());facts.put("booking_saved",saved[0]);facts.put("boundary_observed",boundary[0]);
+                    var retained=state[0].trip(ticket);facts.put("trip_status",retained==null?"missing":retained.status().name());facts.put("native_wallet",com.nexshey.huntersociety.market.PlayerGuildFunds.balance(customer.player));
+                    return facts;
+                });
+                helper.assertTrue(withinWallGuard,"Bounded native expiry-owner fixture; no world/transport clock edits");
                 long elapsed=TransportService.clock(city.level.getServer())-created;
                 if(city.level.getGameTime()%10==0)PrivateAirService.advance(city.level,state[0],fleet);
                 if(elapsed>=205&&!saved[0]){

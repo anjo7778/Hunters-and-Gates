@@ -73,6 +73,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
@@ -149,6 +150,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
         Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
+        Consumer<ItemEntityPickupEvent.Post> originalPickupObserver;
+        UUID originalCorePlayerPicker;
         Consumer<LivingIncomingDamageEvent> helperSurvivalControl;
         final Set<String> protectedDamageTypes=new java.util.TreeSet<>();
         SocietyHunterProfile finderProfile;
@@ -219,8 +222,24 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             helperRemovalObserver=event->{
                 if(event.getEntity()==raidBody)LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
                     StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
+                if(event.getLevel()==dungeon&&event.getEntity() instanceof ItemEntity drop
+                        &&originalDrops.stream().anyMatch(original->original==drop)
+                        &&(drop.getUUID().equals(originalDrop)||drop.getItem().is(ArtifactContent.AEGIS_CORE.get())))
+                    observeOriginalCustody("original_drop_leaving",drop,java.util.Map.of());
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,helperRemovalObserver);
+            originalPickupObserver=event->{
+                var drop=event.getItemEntity();
+                if(drop.level()==dungeon&&originalDrops.stream().anyMatch(original->original==drop)
+                        &&event.getOriginalStack().is(ArtifactContent.AEGIS_CORE.get())){
+                    originalCorePlayerPicker=event.getPlayer().getUUID();
+                    observeOriginalCustody("original_drop_player_pickup",drop,java.util.Map.of(
+                        "picker",event.getPlayer().getUUID(),"picker_is_original_entrant",event.getPlayer()==hunter.player,
+                        "picked_original_item",net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(event.getOriginalStack().getItem()).toString(),
+                        "picked_original_count",event.getOriginalStack().getCount()));
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,ItemEntityPickupEvent.Post.class,originalPickupObserver);
         }
         @Override void confirmEntry(){
             GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"public_team");
@@ -600,8 +619,98 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
-        boolean observedMissingReturn,observedUncollectedCore;
+        boolean observedMissingReturn,observedUncollectedCore,observedMissingCoreWaitingGeometry;
+        int coreWaitingMoves,coreOutsidePlayerPickupChecks;
         final List<java.util.Map<String,Object>> postDiscoveryObservations=new ArrayList<>();
+        final List<java.util.Map<String,Object>> originalCustodyObservations=new ArrayList<>();
+        int omittedOriginalCustodyObservations;
+
+        /** Only actual original-core events are retained, including collection
+         * that empties the stack before removal. Never alter pickup or custody. */
+        void observeOriginalCustody(String trigger,ItemEntity drop,java.util.Map<String,Object> event){
+            try{
+                if(originalCustodyObservations.size()>=16){omittedOriginalCustodyObservations++;writePostDiscoveryObservations();return;}
+                var row=new LinkedHashMap<String,Object>();row.put("trigger",trigger);row.put("event",event);
+                row.put("world_tick",home.getGameTime());row.put("stage",stage);row.put("npc_phase",afterPhase);
+                row.put("drop_uuid",drop.getUUID());row.put("original_core_uuid",originalDrop);
+                row.put("drop_position",coordinates(drop.position()));row.put("drop_tick_count",drop.tickCount);
+                row.put("removed",drop.isRemoved());row.put("removal_reason",String.valueOf(drop.getRemovalReason()));
+                row.put("registered_same_entity",dungeon.getEntity(drop.getUUID())==drop);
+                row.put("remaining_item",net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(drop.getItem().getItem()).toString());
+                row.put("remaining_count",drop.getItem().getCount());row.put("matches_original_core",originalCore!=null&&ItemStack.matches(drop.getItem(),originalCore));
+                var nativeItem=new CompoundTag();drop.addAdditionalSaveData(nativeItem);
+                row.put("native_item_health",nativeItem.getShort("Health"));row.put("native_item_age",nativeItem.getShort("Age"));
+                row.put("native_pickup_delay",nativeItem.getShort("PickupDelay"));row.put("native_item_lifespan",nativeItem.getInt("Lifespan"));
+                var services=SocietyServices.state(server);
+                row.put("fixture_commerce_is_current",services!=null&&services.commerce()==commerce);
+                row.put("lot_exists_at_event",services!=null&&services.commerce().lot(drop.getUUID())!=null);
+                row.put("player_core_inventory",playerCoreInventory());row.put("native_helper_equipment",helperEquipment());
+                row.put("caller",StackWalker.getInstance().walk(frames->frames.limit(40).map(Object::toString).toList()));
+                originalCustodyObservations.add(row);
+                LogUtils.getLogger().info("HG_NPC_ORIGINAL_CUSTODY_OBSERVATION {}",new GsonBuilder().create().toJson(row));
+                writePostDiscoveryObservations();
+            }catch(Exception failure){LogUtils.getLogger().error("Could not observe original native item custody",failure);}
+        }
+        java.util.Map<String,Object> playerCoreInventory(){
+            var rows=new ArrayList<java.util.Map<String,Object>>();int total=0;var inventory=hunter.player.getInventory();
+            for(int slot=0;slot<inventory.getContainerSize();slot++){
+                var stack=inventory.getItem(slot);if(!stack.is(ArtifactContent.AEGIS_CORE.get()))continue;
+                total+=stack.getCount();rows.add(java.util.Map.of("slot",slot,"count",stack.getCount(),
+                    "matches_original_core",originalCore!=null&&ItemStack.matches(stack,originalCore)));
+            }
+            return java.util.Map.of("player",hunter.player.getUUID(),"position",coordinates(hunter.player.position()),"count",total,"slots",rows);
+        }
+        List<java.util.Map<String,Object>> helperEquipment(){
+            var rows=new ArrayList<java.util.Map<String,Object>>();
+            for(var body:nativeHelpers.stream().sorted(java.util.Comparator.comparing(Entity::getUUID)).limit(8).toList()){
+                var equipment=new ArrayList<java.util.Map<String,Object>>();
+                for(var slot:net.minecraft.world.entity.EquipmentSlot.values()){
+                    var stack=body.getItemBySlot(slot);if(stack.isEmpty())continue;
+                    equipment.add(java.util.Map.of("slot",slot.name(),"item",net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
+                        "count",stack.getCount(),"matches_original_core",originalCore!=null&&ItemStack.matches(stack,originalCore)));
+                }
+                rows.add(java.util.Map.of("body",body.getUUID(),"finder_body",body==raidBody,"alive",body.isAlive(),
+                    "removed",body.isRemoved(),"no_ai",body.isNoAi(),"can_pick_up_loot",body.canPickUpLoot(),
+                    "position",coordinates(body.position()),"equipment",equipment));
+            }
+            return rows;
+        }
+        /** The NPC-first fixture keeps the original survival player outside
+         * ordinary player pickup reach while the original native delay elapses.
+         * Choose only existing supported lair geometry reachable by one of the
+         * unchanged four-block party-navigation steps; never move the item. */
+        boolean keepPlayerOutsideCorePickup(ItemEntity drop)throws Exception{
+            helper.assertTrue(!hunter.player.isPassenger(),"The original survival entrant waits on foot for native NPC core pickup");
+            var coreBounds=drop.getBoundingBox().inflate(.5,0,.5);
+            if(!hunter.player.getBoundingBox().inflate(1,.5,1).intersects(coreBounds)){
+                coreOutsidePlayerPickupChecks++;return true;
+            }
+            var candidates=new ArrayList<Vec3>();double floor=Math.floor(drop.getY());
+            for(double y:new double[]{hunter.player.getY(),floor-1,floor,floor+1,floor+2})for(var offset:List.of(
+                    new Vec3(2.5,0,0),new Vec3(-2.5,0,0),new Vec3(0,0,2.5),new Vec3(0,0,-2.5),
+                    new Vec3(2,0,2),new Vec3(-2,0,2),new Vec3(2,0,-2),new Vec3(-2,0,-2),
+                    new Vec3(3.5,0,0),new Vec3(-3.5,0,0),new Vec3(0,0,3.5),new Vec3(0,0,-3.5))){
+                var position=new Vec3(drop.getX()+offset.x,y,drop.getZ()+offset.z);
+                var block=BlockPos.containing(position);
+                var box=hunter.player.getBoundingBox().move(position.subtract(hunter.player.position()));
+                if(position.distanceToSqr(hunter.player.position())>16||!lair.bounds().contains(block)||!dungeon.hasChunkAt(block)
+                        ||box.inflate(1,.5,1).intersects(coreBounds)||!dungeon.noCollision(hunter.player,box)
+                        ||!dungeon.getBlockCollisions(hunter.player,box.move(0,-.05,0)).iterator().hasNext())continue;
+                candidates.add(position);
+            }
+            var position=candidates.stream().min(java.util.Comparator.comparingDouble(value->value.distanceToSqr(hunter.player.position()))).orElse(null);
+            if(position==null){
+                if(!observedMissingCoreWaitingGeometry){observedMissingCoreWaitingGeometry=true;observeMissingReturn("no_supported_original_core_waiting_stance");}
+                return false;
+            }
+            if(!moveWithinOriginalParty(position))return false;
+            helper.assertTrue(lair.bounds().contains(hunter.player.blockPosition())
+                    &&!hunter.player.getBoundingBox().inflate(1,.5,1).intersects(drop.getBoundingBox())
+                    &&dungeon.noCollision(hunter.player,hunter.player.getBoundingBox())
+                    &&dungeon.getBlockCollisions(hunter.player,hunter.player.getBoundingBox().move(0,-.05,0)).iterator().hasNext(),
+                "The same original player waits on native room support outside the original core's actual pickup reach");
+            coreWaitingMoves++;coreOutsidePlayerPickupChecks++;return true;
+        }
         /** A controlled approach to the original delayed entity, never a direct
          * collection call. Preserve native distance/LOS/AI/ownership admission. */
         Vec3 coreApproach(ItemEntity drop){
@@ -653,6 +762,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("finder_is_current_profile",civic.data.getHunterProfile(finder())==finderProfile);
             row.put("native_helper_roster_rows",hunter.player.getPersistentData().getList("hs_active_gate_helpers",Tag.TAG_COMPOUND).size());
             row.put("native_active_roster_rows",hunter.player.getPersistentData().getList("hs_active_gate_npcs",Tag.TAG_COMPOUND).size());
+            row.put("player_core_inventory",playerCoreInventory());
             if(original!=null){
                 row.put("original_drop",java.util.Map.of("position",coordinates(original.position()),"velocity",coordinates(original.getDeltaMovement()),
                     "loaded",dungeon.getEntity(original.getUUID())==original,"removed",original.isRemoved(),"alive",original.isAlive(),
@@ -680,16 +790,21 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             // receipt or a replacement for the native acquisition verdict.
             if(postDiscoveryObservations.size()==4)postDiscoveryObservations.remove(3);
             postDiscoveryObservations.add(row);
-            try{
-                Files.writeString(Path.of("npc-aegis-post-discovery-observations.json"),
-                    new GsonBuilder().setPrettyPrinting().create().toJson(java.util.Map.of(
-                        "schema",1,"scope","OBSERVATION_ONLY_NO_ACCEPTANCE","observations",postDiscoveryObservations))+"\n");
-            }catch(java.io.IOException failure){
-                LogUtils.getLogger().error("Could not retain original post-discovery observations",failure);
-            }
+            writePostDiscoveryObservations();
             for(var entry:row.entrySet()){
                 var value=new GsonBuilder().create().toJson(entry.getValue());
                 if(value.length()<=768)LogUtils.getLogger().info("HG_RETURN_PORTAL_OPERAND trigger={} key={} value={}",trigger,entry.getKey(),value);
+            }
+        }
+        void writePostDiscoveryObservations(){
+            try{
+                Files.writeString(Path.of("npc-aegis-post-discovery-observations.json"),
+                    new GsonBuilder().setPrettyPrinting().create().toJson(java.util.Map.of(
+                        "schema",1,"scope","OBSERVATION_ONLY_NO_ACCEPTANCE","observations",postDiscoveryObservations,
+                        "original_item_event_limit",16,"helper_equipment_limit",8,
+                        "original_item_events",originalCustodyObservations,"omitted_original_item_events",omittedOriginalCustodyObservations))+"\n");
+            }catch(java.io.IOException failure){
+                LogUtils.getLogger().error("Could not retain original post-discovery observations",failure);
             }
         }
         @Override boolean afterDrops(long now)throws Exception{
@@ -699,6 +814,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
                 var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)
                     ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();
+                if(originalCorePlayerPicker!=null||hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())!=0){
+                    observeMissingReturn("original_core_acquired_by_player_before_npc");
+                    helper.assertTrue(false,"The original NPC must acquire the authentic core before any player pickup: "+status());
+                }
                 if(originalDrop==null){
                     originalDrop=drop.getUUID();
                     helper.assertTrue(dungeon.getEntity(originalDrop)==drop,"The witnessed original core joined the native level");
@@ -717,6 +836,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
                 }
                 raidBody.setTarget(null);
+                core=commerce.lot(originalDrop);
+                if(core==null&&!keepPlayerOutsideCorePickup(drop))return false;
                 var pickup=coreApproach(drop);
                 if(pickup!=null)raidBody.teleportTo(pickup.x,pickup.y,pickup.z);
                 core=commerce.lot(originalDrop);
@@ -726,6 +847,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 }
                 helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))
                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
+                    &&originalCorePlayerPicker==null&&coreOutsidePlayerPickupChecks>0
                     &&!UniqueAegisLedger.get(server).issued(),
                     "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
                 if(corePickupTick==0)corePickupTick=home.getGameTime();
@@ -1009,6 +1131,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("native_npc_damage_hits",nativeHits);row.put("native_npc_damage",damage);row.put("actual_death_events",realDeaths);row.put("actual_drop_events",realDrops);
             row.put("instance",instance.id().toString());row.put("boss",boss.getStringUUID());row.put("encounter",encounter.key());row.put("marker",marker.id());
             row.put("original_core_drop",originalDrop.toString());row.put("core_collected_before_player",true);row.put("copied_drop_denied",copiedDropDenied);
+            row.put("core_waiting_player_moves",coreWaitingMoves);row.put("core_outside_player_pickup_checks",coreOutsidePlayerPickupChecks);
+            row.put("core_player_waiting_policy","original_supported_lair_geometry_within_existing_four_block_party_navigation");
             row.put("missing_native_body_membership_denied",missingRosterDenied);row.put("native_return",nativeReturn);row.put("native_returning_presence",homeBody.getStringUUID());
             row.put("prerequisite_stock_preprovisioned",true);row.put("actual_funded_frame_price",framePaid);row.put("original_frame_lot",frame.id.toString());
             row.put("original_core_and_frame_consumed",true);row.put("npc_first_owner",true);row.put("actual_npc_ward",wardObserved);
@@ -1046,6 +1170,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         @Override public void close(){
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
+            if(originalPickupObserver!=null)NeoForge.EVENT_BUS.unregister(originalPickupObserver);
             if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);
             if(threat!=null&&!threat.isRemoved())threat.discard();
             for(var p:profiles){HunterPresenceManager.clearProfile(server,p);civic.data.allHunterProfiles().remove(p);}

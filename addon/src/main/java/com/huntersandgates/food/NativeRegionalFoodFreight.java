@@ -523,26 +523,7 @@ public final class NativeRegionalFoodFreight {
     }
     private static boolean at(Entity body,Vec3 point){return body!=null&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&body.distanceToSqr(point)<=1.4*1.4;}
     private static Entity carrierBody(Context c,TransportState.Trip trip,UUID vehicleId,String terminal){
-        var vehicle=c.transport.vehicle(vehicleId);var facility=c.plan.facility(terminal).orElse(null);
-        if(vehicle==null||facility==null||!facility.nativeParking()||!NativeParkingAccess.ready(c.level,facility)
-                ||!trip.equals(c.transport.trip(trip.id()))||!trip.materialized()
-                ||!vehicleId.equals(trip.vehicle())||!trip.id().equals(vehicle.trip()))return null;
-        var body=c.level.getEntity(vehicle.entityId());var berth=facility.nativeEndpoint().berth();
-        var point=new Vec3(berth.x()+.5,berth.y(),berth.z()+.5);
-        if(!(body instanceof io.github.foundationgames.automobility.entity.AutomobileEntity auto)
-                ||!auto.isAlive()||auto.isRemoved()||auto.isPassenger()||!auto.getPassengers().isEmpty()
-                ||!(Math.abs(auto.getHSpeed())<.08)||auto.distanceToSqr(point)>16)return null;
-        var live=auto.getPersistentData();long generation=live.getLong("huntersgates_generation");
-        if(generation<1||!live.hasUUID(AutomobilityAdapter.VEHICLE_TAG)||!live.hasUUID(AutomobilityAdapter.TRIP_TAG)
-                ||!vehicleId.equals(live.getUUID(AutomobilityAdapter.VEHICLE_TAG))
-                ||!trip.id().equals(live.getUUID(AutomobilityAdapter.TRIP_TAG)))return null;
-        try{
-            var saved=TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData");
-            return saved.getLong("huntersgates_generation")==generation
-                    &&saved.hasUUID(AutomobilityAdapter.VEHICLE_TAG)&&saved.hasUUID(AutomobilityAdapter.TRIP_TAG)
-                    &&vehicleId.equals(saved.getUUID(AutomobilityAdapter.VEHICLE_TAG))
-                    &&trip.id().equals(saved.getUUID(AutomobilityAdapter.TRIP_TAG))?auto:null;
-        }catch(Exception malformed){return null;}
+        return NativeCarrier.carrierBody(c,trip,vehicleId,terminal);
     }
     public static boolean acceptLoadingHandoff(ServerLevel level,TransportState.Trip trip,UUID vehicleId){
         if(level==null||trip==null||vehicleId==null)return false;
@@ -577,50 +558,10 @@ public final class NativeRegionalFoodFreight {
         return s.phase()==CargoPhase.CARRIER&&update(c,s,s.with(CargoPhase.AT_DESTINATION,s.driverLeg(),s.recovery(),s.carrier()));
     }
     public static boolean interruptRoadFreight(ServerLevel level,UUID vehicleId,UUID incidentId,long generation,String nativeData){
-        var c=level==null?null:context(level.getServer());if(c==null||c.level!=level||vehicleId==null||incidentId==null||generation<1)return false;
-        var incident=c.city.incident(incidentId);var original=c.transport.vehicle(vehicleId);
-        if(incident==null||incident.kind()!=CityLifeState.IncidentKind.ROAD_ACCIDENT||incident.nativeResolved()
-                ||incident.status()==CityLifeState.IncidentStatus.CLOSED||!incident.source().equals("native-vehicle:"+vehicleId)||original==null)return false;
-        var body=level.getEntity(original.entityId());
-        if(!(body instanceof io.github.foundationgames.automobility.entity.AutomobileEntity automobile)
-                ||!body.isAlive()||body.isRemoved()||!body.getPassengers().isEmpty()||!body.getPersistentData().hasUUID("huntersgates_vehicle")
-                ||!vehicleId.equals(body.getPersistentData().getUUID("huntersgates_vehicle"))
-                ||body.getPersistentData().getLong("huntersgates_generation")!=generation
-                ||!body.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
-                ||!incidentId.equals(body.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)))return false;
-        var tickets=c.transport.passengers(vehicleId);if(tickets.size()!=1)return false;
-        var trip=tickets.getFirst();var key=BusinessFreightManifest.parse(trip.cargo());
-        var s=key==null?null:c.food.economy().regionalShipment(key.sequence()).orElse(null);
-        if(s==null||!matches(s,trip)||!Set.of(CargoPhase.CARRIER,CargoPhase.AT_DESTINATION,CargoPhase.RECOVERY).contains(s.phase()))return false;
-        if(c.transport.changes()>Long.MAX_VALUE-2||nativeData==null||nativeData.isBlank()||nativeData.length()>131_072)return false;
-        if(!com.huntersandgates.transport.vehicle.NativeRegionalVehicleCheckpoint.markObserved(
-                automobile,vehicleId,incidentId,generation,trip.id()))return false;
-        // A source recovery reference must never outlive an unsaved incident
-        // identity. Retain the actual original body snapshot and incident in
-        // Society before Food can point at them, then cancel the paid ticket.
-        String snapshot;
-        try{
-            var observed=AutomobilityAdapter.capture(automobile);
-            var marker=com.huntersandgates.transport.service.RegionalVehicleCheckpoint.marker(observed).orElse(null);
-            if(marker==null||!com.huntersandgates.transport.service.RegionalVehicleCheckpoint.complete(observed,marker))return false;
-            snapshot=observed.toString();
-            // Both saved cuts retain one actual observation and the same
-            // components. Detaching the ticket cannot normalize attachments
-            // or reuse the caller's older pre-checkpoint body serialization.
-            var detached=observed.copy();detached.getCompound("NeoForgeData").remove(AutomobilityAdapter.TRIP_TAG);
-            nativeData=detached.toString();
-        }
-        catch(Exception unavailable){return false;}
-        if(snapshot.length()>131_072||nativeData.length()>131_072)return false;
-        c.transport.captureVehicle(vehicleId,snapshot,
-                original.odometer(),original.condition(),original.status());
-        SocietyServices.changed(level.getServer());
-        if(!c.checkpoint.saveSociety())return false;
-        var recovery=new RegionalShipment.Recovery(trip.id(),trip.cargo(),trip.origin(),trip.destination(),vehicleId,incidentId,generation,"");
-        if(s.phase()==CargoPhase.RECOVERY){if(!recovery.equals(s.recovery())||!c.checkpoint.saveFood())return false;}
-        else if(!update(c,s,s.with(CargoPhase.RECOVERY,s.driverLeg(),recovery,s.carrier())))return false;
-        if(!c.transport.interruptPhysicalPublicFreight(vehicleId,TransportService.clock(level.getServer()),nativeData))return false;
-        SocietyServices.changed(level.getServer());return c.checkpoint.saveSociety();
+        // Do not link the optional native automobile implementation while
+        // ordinary CityLife reads its existing Food reservation ownership.
+        if(level==null||context(level.getServer())==null)return false;
+        return NativeCarrier.interruptRoadFreight(level,vehicleId,incidentId,generation,nativeData);
     }
 
     /** A native disk row can predate the independently saved actual accident
@@ -826,5 +767,79 @@ public final class NativeRegionalFoodFreight {
             VERIFIED.getOrDefault(c.level.getServer(),new HashMap<>()).remove(carrier.trip());
         }
         if(c.food.economy().forgetRegionalTerminal(s))c.checkpoint.saveFood();
+    }
+
+    /** JVM verification resolves AutomobileEntity before entering an outer
+     * method. Keep those physical operations behind the existing enabled
+     * context; receiver reservation reads remain valid with the mod absent. */
+    private static final class NativeCarrier {
+        private static Entity carrierBody(Context c,TransportState.Trip trip,UUID vehicleId,String terminal){
+            var vehicle=c.transport.vehicle(vehicleId);var facility=c.plan.facility(terminal).orElse(null);
+            if(vehicle==null||facility==null||!facility.nativeParking()||!NativeParkingAccess.ready(c.level,facility)
+                    ||!trip.equals(c.transport.trip(trip.id()))||!trip.materialized()
+                    ||!vehicleId.equals(trip.vehicle())||!trip.id().equals(vehicle.trip()))return null;
+            var body=c.level.getEntity(vehicle.entityId());var berth=facility.nativeEndpoint().berth();
+            var point=new Vec3(berth.x()+.5,berth.y(),berth.z()+.5);
+            if(!(body instanceof io.github.foundationgames.automobility.entity.AutomobileEntity auto)
+                    ||!auto.isAlive()||auto.isRemoved()||auto.isPassenger()||!auto.getPassengers().isEmpty()
+                    ||!(Math.abs(auto.getHSpeed())<.08)||auto.distanceToSqr(point)>16)return null;
+            var live=auto.getPersistentData();long generation=live.getLong("huntersgates_generation");
+            if(generation<1||!live.hasUUID(AutomobilityAdapter.VEHICLE_TAG)||!live.hasUUID(AutomobilityAdapter.TRIP_TAG)
+                    ||!vehicleId.equals(live.getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                    ||!trip.id().equals(live.getUUID(AutomobilityAdapter.TRIP_TAG)))return null;
+            try{
+                var saved=TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData");
+                return saved.getLong("huntersgates_generation")==generation
+                        &&saved.hasUUID(AutomobilityAdapter.VEHICLE_TAG)&&saved.hasUUID(AutomobilityAdapter.TRIP_TAG)
+                        &&vehicleId.equals(saved.getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                        &&trip.id().equals(saved.getUUID(AutomobilityAdapter.TRIP_TAG))?auto:null;
+            }catch(Exception malformed){return null;}
+        }
+        public static boolean interruptRoadFreight(ServerLevel level,UUID vehicleId,UUID incidentId,long generation,String nativeData){
+            var c=level==null?null:context(level.getServer());if(c==null||c.level!=level||vehicleId==null||incidentId==null||generation<1)return false;
+            var incident=c.city.incident(incidentId);var original=c.transport.vehicle(vehicleId);
+            if(incident==null||incident.kind()!=CityLifeState.IncidentKind.ROAD_ACCIDENT||incident.nativeResolved()
+                    ||incident.status()==CityLifeState.IncidentStatus.CLOSED||!incident.source().equals("native-vehicle:"+vehicleId)||original==null)return false;
+            var body=level.getEntity(original.entityId());
+            if(!(body instanceof io.github.foundationgames.automobility.entity.AutomobileEntity automobile)
+                    ||!body.isAlive()||body.isRemoved()||!body.getPassengers().isEmpty()||!body.getPersistentData().hasUUID("huntersgates_vehicle")
+                    ||!vehicleId.equals(body.getPersistentData().getUUID("huntersgates_vehicle"))
+                    ||body.getPersistentData().getLong("huntersgates_generation")!=generation
+                    ||!body.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
+                    ||!incidentId.equals(body.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)))return false;
+            var tickets=c.transport.passengers(vehicleId);if(tickets.size()!=1)return false;
+            var trip=tickets.getFirst();var key=BusinessFreightManifest.parse(trip.cargo());
+            var s=key==null?null:c.food.economy().regionalShipment(key.sequence()).orElse(null);
+            if(s==null||!matches(s,trip)||!Set.of(CargoPhase.CARRIER,CargoPhase.AT_DESTINATION,CargoPhase.RECOVERY).contains(s.phase()))return false;
+            if(c.transport.changes()>Long.MAX_VALUE-2||nativeData==null||nativeData.isBlank()||nativeData.length()>131_072)return false;
+            if(!com.huntersandgates.transport.vehicle.NativeRegionalVehicleCheckpoint.markObserved(
+                    automobile,vehicleId,incidentId,generation,trip.id()))return false;
+            // A source recovery reference must never outlive an unsaved incident
+            // identity. Retain the actual original body snapshot and incident in
+            // Society before Food can point at them, then cancel the paid ticket.
+            String snapshot;
+            try{
+                var observed=AutomobilityAdapter.capture(automobile);
+                var marker=com.huntersandgates.transport.service.RegionalVehicleCheckpoint.marker(observed).orElse(null);
+                if(marker==null||!com.huntersandgates.transport.service.RegionalVehicleCheckpoint.complete(observed,marker))return false;
+                snapshot=observed.toString();
+                // Both saved cuts retain one actual observation and the same
+                // components. Detaching the ticket cannot normalize attachments
+                // or reuse the caller's older pre-checkpoint body serialization.
+                var detached=observed.copy();detached.getCompound("NeoForgeData").remove(AutomobilityAdapter.TRIP_TAG);
+                nativeData=detached.toString();
+            }
+            catch(Exception unavailable){return false;}
+            if(snapshot.length()>131_072||nativeData.length()>131_072)return false;
+            c.transport.captureVehicle(vehicleId,snapshot,
+                    original.odometer(),original.condition(),original.status());
+            SocietyServices.changed(level.getServer());
+            if(!c.checkpoint.saveSociety())return false;
+            var recovery=new RegionalShipment.Recovery(trip.id(),trip.cargo(),trip.origin(),trip.destination(),vehicleId,incidentId,generation,"");
+            if(s.phase()==CargoPhase.RECOVERY){if(!recovery.equals(s.recovery())||!c.checkpoint.saveFood())return false;}
+            else if(!update(c,s,s.with(CargoPhase.RECOVERY,s.driverLeg(),recovery,s.carrier())))return false;
+            if(!c.transport.interruptPhysicalPublicFreight(vehicleId,TransportService.clock(level.getServer()),nativeData))return false;
+            SocietyServices.changed(level.getServer());return c.checkpoint.saveSociety();
+        }
     }
 }

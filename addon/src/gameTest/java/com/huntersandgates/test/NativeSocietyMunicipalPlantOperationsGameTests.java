@@ -82,6 +82,8 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
      * employees come from the original declared component population. */
     private static final class WorkerReplacement {
         final GameTestHelper h;final PlantFixture f;final CityLifeState.Civilian replacement;final boolean loaded;
+        boolean prepared;int initialNativeTick;MunicipalPlantCustody.Job original;CityLifeState.Business company;
+        Set<UUID> employees;long total,treasury,sales,wages;
         WorkerReplacement(GameTestHelper h,boolean loaded)throws Exception{
             this.h=h;this.loaded=loaded;f=new PlantFixture(h);
             try{
@@ -98,6 +100,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
                 f::close,()->"loaded="+loaded+"/worker="+f.worker.id()+"/health="+f.worker.health()
                         +"/job="+(f.job()==null?"none":f.job().worker()+":"+f.job().phase()+":"+f.job().count()));}
         void prove()throws ReflectiveOperationException{
+            if(!prepared){
             f.onDutyAt(MunicipalRepairSupply.locker(f.source),false);f.watch(h);
             field(replacement,"location",f.source.id());field(replacement,"destination","");
             field(replacement,"routine",CityLifeState.Routine.WORKING);
@@ -105,13 +108,22 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
             // Declared finite component stock; this never qualifies generated
             // procurement. No item is supplied after the native death.
             f.stock.setItem(0,new ItemStack(Items.OAK_LOG,12));f.stock.setChanged();
-            var company=f.state.business(f.employer.id());var employees=Set.copyOf(company.employees());
-            long total=f.state.totalGold(),treasury=f.state.publicBalance(f.source.countryId()),sales=company.totalSales(),wages=company.totalWages();
-            f.advance();var original=f.job();
+            company=f.state.business(f.employer.id());employees=Set.copyOf(company.employees());
+            total=f.state.totalGold();treasury=f.state.publicBalance(f.source.countryId());sales=company.totalSales();wages=company.totalWages();
+            f.advance();original=f.job();
             h.assertTrue(original!=null&&original.worker().equals(f.worker.id())
                             &&original.phase()==MunicipalPlantCustody.Phase.PICKUP&&original.count()==0,
                     "The original living engineer exclusively reserves an unladen pickup");
+            prepared=true;initialNativeTick=f.body.tickCount;
+            }
+            // A freshly registered body has not necessarily entered native
+            // entity ticking. Wait within this same unchanged 40-tick window;
+            // never manufacture a pickup or bypass physical attendance.
+            if(loaded&&f.body.tickCount<=initialNativeTick)return;
             if(loaded){MunicipalPlantOperations.duty(f.level,f.state,f.worker);
+                if(f.job()==original&&original.phase()==MunicipalPlantCustody.Phase.PICKUP&&original.count()==0){
+                    h.assertTrue(count(f.stock,Items.OAK_LOG)==12,"An unconfirmed native pickup cannot remove source stock");return;
+                }
                 h.assertTrue(f.job()==original&&original.phase()==MunicipalPlantCustody.Phase.CARRY&&original.count()==8
                                 &&count(f.stock,Items.OAK_LOG)==4,"Only an actual attended native pickup creates the eight-item cargo");}
             h.assertTrue(f.body.hurt(f.level.damageSources().genericKill(),Float.MAX_VALUE)&&!f.body.isAlive()

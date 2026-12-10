@@ -121,8 +121,8 @@ class ModernNativeReportTests(unittest.TestCase):
             source_case_inventory(self.root)
         water.write_text(original)
         fire = next(self.root / relative for relative in MULTIPLICITY_HOLDERS if relative.name == "FireMasteryGameTests.java")
-        fire.write_text(fire.read_text().replace("nativeCinderHitsEarnControlWhileMissesAndTemporaryVictimsDoNot",
-                                              "allSixStagesAreEarnedByNativeOutcomesAcrossRealEncounterWindows"))
+        fire.write_text(fire.read_text().replace("nativeMageCinderHitsPreserveArchivedFireWithoutIndependentProgression",
+                                              "nativeMageCombatPreservesRetiredFireResearchAcrossOriginalEncounterWindows"))
         with self.assertRaisesRegex(ValueError, "Duplicate authored native test"):
             source_case_inventory(self.root)
 

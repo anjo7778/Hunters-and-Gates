@@ -83,6 +83,21 @@ class NativeClassCatalogueEvidenceTests(unittest.TestCase):
         self.rejected(lambda e:e['class_admission']['players']['fire_1'].update(kind='guarded_native_job',native_job='frost'))
         self.rejected(lambda e:e['retired_class_denied']['players'].update(fire_1=next(iter(e['retired_class_denied']['players'].values()))))
 
+    def test_native_shadow_route_requires_shadow_without_granting_other_sans_techniques(self):
+        from hunter_class_contract import verify_admission
+        active,retired=inventory(self.catalog)
+        key='sans_dimensional_shortcut'
+        self.assertEqual(active[key]['native_job'],'shadow')
+        self.assertEqual(active['sans_bone_spikes']['native_job'],'judgment')
+        proof={'kind':'guarded_native_job','native_class':'sololeveling:fighter',
+            'native_job':'shadow','native_vessel':'sololeveling:ashborn','native_claim_confirmed':True,
+            'owner_uuid':'00000000-0000-0000-0000-000000000001','progression_playthrough':False}
+        verify_admission({key:proof},{key},active)
+        for changes in ({'native_job':'judgment','native_vessel':'huntersgates:soul_warden'},
+                        {'native_claim_confirmed':False}):
+            with self.subTest(changes=changes),self.assertRaises(ValueError):
+                verify_admission({key:{**proof,**changes}},{key},active)
+
     def test_advanced_techniques_require_the_exact_native_job_vessel_and_claim(self):
         for fields in ({'native_job':'iron_body'},{'native_vessel':'huntersgates:iron_body'},
                 {'native_claim_confirmed':False},{'native_claim_confirmed':1},

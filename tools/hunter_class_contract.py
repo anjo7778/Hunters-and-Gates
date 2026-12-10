@@ -24,6 +24,9 @@ JOB_FAMILIES = {
     'creation': frozenset(('creation', 'weapon_projection', 'spirit_arsenal')),
     'void': frozenset(('dimensional_manipulation', 'portals', 'teleportation')),
 }
+# Exact native-route ownership takes precedence over a stable legacy family ID.
+JOB_SKILLS = {'sans_dimensional_shortcut': 'shadow'}
+
 JOB_VESSELS = {
     'shadow':'sololeveling:ashborn','destruction':'sololeveling:antares',
     'judgment':'huntersgates:soul_warden','frost':'sololeveling:sillad',
@@ -53,7 +56,7 @@ def inventory(catalog):
         if key in ordinary:
             active[key] = {'kind': 'ordinary_class', 'native_class': ordinary[key], 'native_job': ''}
             continue
-        jobs = [job for job, values in JOB_FAMILIES.items() if ability['family'] in values]
+        jobs = [JOB_SKILLS[key]] if key in JOB_SKILLS else [job for job, values in JOB_FAMILIES.items() if ability['family'] in values]
         if len(jobs) > 1:
             raise ValueError('Ambiguous native job ownership: ' + key)
         if jobs:

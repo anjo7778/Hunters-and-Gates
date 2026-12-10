@@ -1,0 +1,92 @@
+{
+  "source": "e4187da1eb447a2f0009a4e2d42adfe28f286ed0",
+  "scope": "Read-only original native frame/endpoint observations, not a changed world or a passed daily scenario",
+  "failure": "java.lang.IllegalStateException: Native population proof exceeded 20 minutes at stage 3",
+  "home_entrance": [
+    1231,
+    65,
+    -805
+  ],
+  "original_walk_limit": 96,
+  "original_frame_limit": 12000,
+  "people": [
+    {
+      "job": "ENGINEER",
+      "person": "b20c0717-f700-39b3-b385-9a7999820d91",
+      "arrived_during_phase": false,
+      "frame_count": 5428,
+      "furthest_pending_home_frame": {
+        "tick": 12005,
+        "day_time": 12532,
+        "position": [
+          1289.1072612506653,
+          83.5,
+          -727.5186341934118
+        ],
+        "location": "native-storefront/202a14e05928f26af67eb47fcaae19c9928811ca0f0cae4e18752b1343265436",
+        "destination": "native-building/aa92b8f8b99a8b81964f3c330b49cb30807cbb163957c4e4365c156ff6294753",
+        "routine": "SHOPPING",
+        "paid_cycle": 1,
+        "employer_total_wages": 45,
+        "loaded_bodies": 1,
+        "entity": "b20c0717-f700-39b3-b385-9a7999820d91"
+      },
+      "furthest_pending_home_distance": 97.91311061471873,
+      "last_observed_frame": {
+        "tick": 26300,
+        "day_time": 26827,
+        "position": [
+          1286.496530997553,
+          66.0,
+          -727.4999857779259
+        ],
+        "location": "native-storefront/202a14e05928f26af67eb47fcaae19c9928811ca0f0cae4e18752b1343265436",
+        "destination": "",
+        "routine": "WORKING",
+        "paid_cycle": 2,
+        "employer_total_wages": 90,
+        "loaded_bodies": 1,
+        "entity": "b20c0717-f700-39b3-b385-9a7999820d91"
+      }
+    },
+    {
+      "job": "POLICE",
+      "person": "9c089d10-f227-35e3-82d0-db4b6e37fb1b",
+      "arrived_during_phase": true,
+      "frame_count": 7535,
+      "furthest_pending_home_frame": {
+        "tick": 12067,
+        "day_time": 12594,
+        "position": [
+          1173.4945336739356,
+          65.0,
+          -814.2518333406936
+        ],
+        "location": "native-building/119bd590c10193a995a64ae90c5c9c7f04c191aa3b5fa79031cfb9aa2e19e50a",
+        "destination": "native-building/aa92b8f8b99a8b81964f3c330b49cb30807cbb163957c4e4365c156ff6294753",
+        "routine": "SHOPPING",
+        "paid_cycle": 1,
+        "employer_total_wages": 40,
+        "loaded_bodies": 1,
+        "entity": "9c089d10-f227-35e3-82d0-db4b6e37fb1b"
+      },
+      "furthest_pending_home_distance": 58.81948977344883,
+      "last_observed_frame": {
+        "tick": 26300,
+        "day_time": 26827,
+        "position": [
+          1174.4979386742714,
+          68.0,
+          -797.3000000119209
+        ],
+        "location": "native-building/119bd590c10193a995a64ae90c5c9c7f04c191aa3b5fa79031cfb9aa2e19e50a",
+        "destination": "",
+        "routine": "WORKING",
+        "paid_cycle": 2,
+        "employer_total_wages": 80,
+        "loaded_bodies": 1,
+        "entity": "9c089d10-f227-35e3-82d0-db4b6e37fb1b"
+      }
+    }
+  ]
+}

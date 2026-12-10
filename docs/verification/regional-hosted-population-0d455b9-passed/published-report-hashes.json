@@ -1,0 +1,70 @@
+{
+  "scope": "Byte-exact original report subset; complete original ZIP/world/source retained on E and GitHub.",
+  "archive_sha256": "6002aff6d5d2ce6a4c0f44a5241a9f14f252c0911922241052cf292c14605742",
+  "reports": {
+    "population-fresh-stopped.json": {
+      "bytes": 5004,
+      "sha256": "be98dfae22e4aecbb046bfc4f64c4e377f7d1686a743504ec960bf14db82e672"
+    },
+    "population-fresh.json": {
+      "bytes": 63797,
+      "sha256": "f0010e763d044ee9011a26c79efb2ea94cad2f95006a8cbf737fc7b7bee6f4d0"
+    },
+    "population-original-owners/fresh/hunter_society.dat": {
+      "bytes": 722361,
+      "sha256": "1c4f72a993cccb552b51b6b18790a496cdbd8773ad8cd4630af119c42af9ad8f"
+    },
+    "population-original-owners/fresh/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "population-original-owners/fresh/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "population-original-owners/fresh/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "population-original-owners/reopen/hunter_society.dat": {
+      "bytes": 867356,
+      "sha256": "59043e6a748c00d3244d2b81ba1d33be5ab21559638fbec66b6c425f9e428bd8"
+    },
+    "population-original-owners/reopen/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "population-original-owners/reopen/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "population-original-owners/reopen/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "population-progress.json": {
+      "bytes": 110279,
+      "sha256": "945a3a6df6ca6007b458bd1ff636bc3ca6924a8c28ef9122176f7d511372bded"
+    },
+    "population-reopen-stopped.json": {
+      "bytes": 4840,
+      "sha256": "4efa0e99f8e1ce8f804e0851b58fdfa90158831f0bc998777de7a8db4d3327cd"
+    },
+    "population-reopen.json": {
+      "bytes": 187758,
+      "sha256": "a093be70b5aea430e2a9d566ed49d2ae73c8d1988b2e6436fadb4554b9b78bc8"
+    },
+    "population-source.json": {
+      "bytes": 1270520,
+      "sha256": "a68779c7f9be1a84d33c63878d31b8a49f6062bd39b48639672c092fba992a62"
+    },
+    "verified.json": {
+      "bytes": 1427,
+      "sha256": "b41c1df4c74771ed3d50793f79f125d54ded688d7d8f887e9c01bbc92a400d59"
+    }
+  },
+  "published_zip": {
+    "bytes": 1989951,
+    "sha256": "c9a24988427e073242b3a2bc0cd5d6b6132a45d0432225c669966feb8813bff3"
+  }
+}

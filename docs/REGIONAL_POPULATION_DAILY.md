@@ -48,3 +48,6 @@ At04b690aee6206cee092a9ba254fbc3528b4be8ea, both original workers completed thei
 
 
 The [complete four-process original proof](verification/regional-daily-04b690a-four-process/README.md) now passes the corrected independent reader: native source04b690aee6206cee092a9ba254fbc3528b4be8ea/checker0d455b948f377a4c241b3b56ac74a8682c6427b8, four distinct normal process stops, real evening return and next-day workplace walks, exactly one new40/45gold salary per original worker and1,000,000conserved gold. Original old-reader Gradle failures remain retained and are not relabeled. Full current-source CI and the remaining freight, production, recovery and combined workstreams remain required.
+
+
+The broad04b native run subsequently exposed three ordinary sleep regressions from applying the join/tick managed brain to all CityLife views. The binding is now restricted to registered native-home profiles; ordinary city residents retain their vanilla brains, with five unchanged worksite sleep controls added to CI. [Original failures and exact scope](verification/regional-sleep-04b690a-regression/README.md) remain separate from the complete04b four-process schedule proof and the passing0d hosted two-process component. Current-source compatibility and complete daily CI remain required.

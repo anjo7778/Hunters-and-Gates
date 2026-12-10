@@ -19,3 +19,6 @@ Actual qualified-worker extraction after founding exhaustion, sufficient reachab
 ## Actual payroll before regional production
 
 The original registered working clerk must now have a successful current-cycle wage receipt in the existing Civilian owner before the existing regional production path can use them. A legacy lastPaidCycle attempt with zero transferred money no longer qualifies. [Implementation, conservative legacy behavior, controls and pending CI](verification/regional-funded-supplier-source/README.md) preserve original payroll/account/material ownership and distinguish these controls from actual post-founding production acceptance.
+
+
+The [exact f9f467e hosted native ore proof](verification/regional-natural-ores-f9f467e-passed/README.md) passed fresh and distinct-process reopen with two surviving original iron and eight coal witnesses. Original source, actual saved blocks, primary owners and depletion evidence remain retained. This generation/persistence component does not qualify reachable mining, sufficient replacement-tool iron, worker production or post-founding recurring supply.

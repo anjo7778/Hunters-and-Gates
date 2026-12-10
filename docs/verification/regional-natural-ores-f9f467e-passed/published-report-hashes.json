@@ -1,0 +1,38 @@
+{
+  "scope": "Byte-exact original report subset; complete original ZIP/world/source retained on E and GitHub.",
+  "archive_sha256": "066b0695de222f7e4f43da7f88a6e0f2770825c5d30a91e071e945e0a3c04bae",
+  "reports": {
+    "addon/build/city-provider-native-ci-natural-48509280601-1/fresh-ore-verified.json": {
+      "bytes": 338,
+      "sha256": "5ab8825489f544eb96a9950acc1d6cd3cb99a7822296467698a5b9fad8da27f6"
+    },
+    "addon/build/city-provider-native-ci-natural-48509280601-1/natural-census-fresh.json": {
+      "bytes": 31121,
+      "sha256": "4173c52b3fb76c983acc2dd6e55eb13815fa1eced2c2c88cef32d963d2d90f6a"
+    },
+    "addon/build/city-provider-native-ci-natural-48509280601-1/natural-census-inputs.json": {
+      "bytes": 1633015,
+      "sha256": "f9d1a6ac7b2b3812a39a9f5020d766b404b3c37ab2c7ad2879bda19051b39123"
+    },
+    "addon/build/city-provider-native-ci-natural-48509280601-1/natural-census-reopen.json": {
+      "bytes": 31210,
+      "sha256": "b6ae0d0a41dbfa894402b70f9de78ca876afa2c4b984cf9c61cae46232b9c20a"
+    },
+    "addon/build/city-provider-native-ci-natural-48509280601-1/natural-census-runtime-paths.json": {
+      "bytes": 17099,
+      "sha256": "b38b0ea1256d480f3bd77bb61bf4ad95cb9c1d5d8b526d15cd4725e93993f6fd"
+    },
+    "addon/build/city-provider-native-ci-natural-48509280601-1/reopen-ore-verified.json": {
+      "bytes": 339,
+      "sha256": "791378180eb34d35ae4c7b7f05f93b293f8a2d7047cd1d3cd1894fe44f0d2b5e"
+    },
+    "work/vendor-build/natural-deposits/hg-terrain-build.json": {
+      "bytes": 2783,
+      "sha256": "3dc41870b975528396c915640e88211c3230bdbbe4d4685aa0610d66620a317f"
+    }
+  },
+  "published_zip": {
+    "bytes": 509656,
+    "sha256": "4c8921bb7bb30f1e6771199b4345497c06082c85926bf2167322ea28d766c867"
+  }
+}

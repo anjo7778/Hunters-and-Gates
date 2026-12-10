@@ -18,7 +18,7 @@ import net.solocraft.util.CooldownManager;
 public final class FamilyPreparationHookGameTests {
     private static final String PREPARE="arsenal_citadel",ACTION="arsenal_recall";
 
-    @GameTest(template="empty",setupTicks=4,timeoutTicks=20)
+    @GameTest(template="empty",setupTicks=4,timeoutTicks=20,batch="class_job_familypreparationhookgametests_886d11926262")
     public static void reviewedMovementMetadataIsScopedWithoutGrantingRuntimeNpcIntent(GameTestHelper h){
         var movement=new FamilyModule.Handler(){
             public Set<String> parameters(){return Set.of();}
@@ -47,7 +47,7 @@ public final class FamilyPreparationHookGameTests {
         h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=260)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=260,batch="class_job_familypreparationhookgametests_1ca35efeaecf")
     public static void setupRunsOnceBeforePaidPrerequisiteAndSurvivesReadinessRetries(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
         var parent=PowerCatalog.get().abilities().get(ACTION);
@@ -97,7 +97,7 @@ public final class FamilyPreparationHookGameTests {
         },cleanup,()->probe.beforePreparation(context));
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_familypreparationhookgametests_a7a86b67e855")
     public static void noPrerequisiteSetupAlsoRunsOnceAcrossFinalReadinessRetries(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
         var ability=PowerCatalog.get().abilities().get(PREPARE);
@@ -116,7 +116,7 @@ public final class FamilyPreparationHookGameTests {
         },cleanup,()->setups[0]++);
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=40)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=40,batch="class_job_familypreparationhookgametests_a3f62ed93210")
     public static void failedSetupCleansUpBeforeAnyNativePayment(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
         var context=new FamilyGameTestProbe.Context(h,actor,target,PowerCatalog.get().abilities().get(ACTION),false);
@@ -134,7 +134,7 @@ public final class FamilyPreparationHookGameTests {
         h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_familypreparationhookgametests_509deb2ecbad")
     public static void failedControlledCastSetupCleansPaidStateWithoutRefundOrAction(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
         var context=new FamilyGameTestProbe.Context(h,actor,target,PowerCatalog.get().abilities().get(ACTION),false);
@@ -167,8 +167,12 @@ public final class FamilyPreparationHookGameTests {
         boolean[] closed={false};return ()->{if(!closed[0]){closed[0]=true;PowerCombat.clear(fixture.player);target.discard();fixture.close();}};
     }
     private static FamilyTestFixture prepare(GameTestHelper h){
-        var fixture=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT);var actor=fixture.player;
-        PowerProfiles.assignForTest(actor,PowerFamily.SPIRIT_ARSENAL);
+        var fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);var actor=fixture.player;
+        fixture.qualifyNativeJob(h,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
+        h.assertTrue(!actor.hasData(PowerProfiles.FAMILY)
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(actor).filter(job->job.id().equals("creation")).isPresent(),
+                "Preparation hook fixture owns its guarded native Creation job and claim");
+        // This explicitly seeded research tests original paid mechanics only.
         var portfolio=PowerProgression.get(actor).orElseThrow();var old=portfolio.families().get("spirit_arsenal");
         h.assertTrue(PowerProgression.updatePlayer(actor,portfolio.revision(),portfolio.progress("spirit_arsenal",old.preserveLegacy(PowerMastery.TRANSCENDENT,old.legacyAbilities()))),"Independent fixture admits existing Arsenal skills");
         PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);

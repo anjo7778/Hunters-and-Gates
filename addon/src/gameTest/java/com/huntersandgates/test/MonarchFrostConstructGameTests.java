@@ -158,8 +158,8 @@ public final class MonarchFrostConstructGameTests {
                         "The visible guardian uses real native health and can be damaged by a hostile");
             });
             scene.later(70, () -> {
-                var saved = player.getData(PowerProfiles.PROGRESSION).copy();
-                player.setData(PowerProfiles.PROGRESSION, saved.copy());
+                var saved = player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy();
+                player.setData(PowerProfiles.CLASS_ADVANCEMENTS, saved.copy());
                 helper.assertTrue(MonarchFrostDevelopment.has(player, MonarchFrostDevelopment.GUARDIANS)
                                 && scene.progress().evidence().containsKey(MonarchFrostDevelopment.BASTION),
                         "Original progression attachment bytes retain learned construction and observed guardian evidence");
@@ -167,8 +167,11 @@ public final class MonarchFrostConstructGameTests {
             });
             scene.later(74, () -> {
                 helper.assertTrue(guardian.isRemoved() && scene.bodies().isEmpty() && scene.payments.size() == 1
-                                && scene.progress().completed().contains(MonarchFrostDevelopment.GUARDIANS),
-                        "Lost native identity retires the paid body without another debit or deleting its earned record");
+                                &&com.huntersandgates.classes.HunterAdvancements.definition(player).isEmpty()
+                                &&com.huntersandgates.progression.PowerPortfolioNbt.read(player.getData(PowerProfiles.CLASS_ADVANCEMENTS)
+                                    .getCompound("jobs").getCompound("sololeveling:sillad")).families().get("ice")
+                                    .completed().contains(MonarchFrostDevelopment.GUARDIANS),
+                        "Lost native identity retires the paid body without another debit; its preserved class research grants no live job permission");
                 scene.finish();
             });
         });
@@ -244,12 +247,10 @@ public final class MonarchFrostConstructGameTests {
             var player = fixture.player; helper.getLevel().addNewPlayer(player);
             for (int i = 0; i < 61; i++) player.tick();
             player.setNoGravity(true); fixture.state().Intelligence = 100;
-            PowerProfiles.assignForTest(player, PowerFamily.fromId("ice").orElseThrow());
-            var portfolio = PowerProgression.get(player).orElseThrow(); var ice = portfolio.families().get("ice");
-            helper.assertTrue(PowerProgression.updatePlayer(player, portfolio.revision(),
-                            portfolio.progress("ice", ice.preserveLegacy(PowerMastery.MASTER, ice.legacyAbilities()))),
-                    "The isolated effect fixture explicitly supplies earned Master prerequisites");
             qualification = MonarchQualificationFixture.prepare(player, MonarchTechniques.FROST_MANIFESTATION);
+            helper.assertTrue(PowerProgression.earned(player,"ice")==PowerMastery.MASTER
+                            &&!player.hasData(PowerProfiles.FAMILY),
+                    "The actual earned native job supplies its advanced class baseline without a family draw");
             PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server),
                     PowerPolicyServer.policy(player.server).withMonarchs(new MonarchRules(MonarchRules.Mode.UNIQUE, false, 0)));
             PowerProfiles.ensureAwakening(player);

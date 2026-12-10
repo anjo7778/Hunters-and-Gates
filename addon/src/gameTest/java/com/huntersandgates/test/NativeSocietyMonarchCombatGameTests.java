@@ -62,10 +62,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.util.VesselClaimSavedData;
 
 /**
- * Real managed Hunters, native claims and paid effects. Four short authored fixture milestones
- * exercise the actual mastery owner using confirmed combat damage; they do not replace or claim
- * acceptance of the production multi-encounter mastery timetable. Career counters represent
- * settled native training/raid outcomes and pass through the real native XP award observation.
+ * Real managed classes, native claims and paid effects. The two ascension scenes
+ * explicitly supply an earlier level80 native XP checkpoint four points below
+ * level81. Four confirmed paid damage outcomes award those four fixture XP through
+ * the ORIGINAL native award owner; ordinary classes cannot gain family research.
+ * This is a controlled earlier-character combat fixture, not a natural progression
+ * playthrough or a replacement for native career/claim/world-cap requirements.
  */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
@@ -228,9 +230,9 @@ public final class NativeSocietyMonarchCombatGameTests {
             var caster = fixture.hunter;
             var feet = caster.blockPosition();
             var body = caster.getBoundingBox();
-            helper.assertTrue("Fighter".equals(caster.getEntityData().get(net.solocraft.entity.HunterEntity.DATA_HunterClass))
-                            && "Fighter".equals(((SocietyHunterProfile) fixture.profile).hunterClass),
-                    "The original native Fighter role is retained for the isolated Winter source");
+            helper.assertTrue("Mage".equals(caster.getEntityData().get(net.solocraft.entity.HunterEntity.DATA_HunterClass))
+                            && "Mage".equals(((SocietyHunterProfile) fixture.profile).hunterClass),
+                    "The actual native Mage role is retained for the isolated earned Winter source");
             helper.assertTrue(body.minX >= feet.getX() && body.maxX <= feet.getX() + 1
                             && body.minZ >= feet.getZ() && body.maxZ <= feet.getZ() + 1
                             && body.minY >= feet.getY() && body.maxY <= feet.getY() + 2,
@@ -427,6 +429,7 @@ public final class NativeSocietyMonarchCombatGameTests {
         final List<NativeSocietyCombatGameTests.Fixture> fixtures = new ArrayList<>();
         final List<Float> sovereignDamage = new ArrayList<>();
         final List<String> masteryTrace = new ArrayList<>();
+        final Map<UUID,Integer> confirmedClassOutcomes=new LinkedHashMap<>();
         final Set<ChunkPos> forcedChunks = new java.util.HashSet<>();
         final Consumer<LivingDamageEvent.Post> outcomes = this::outcome;
         final Consumer<MobEffectEvent.Added> bystanderEffects = this::bystanderEffect;
@@ -469,16 +472,28 @@ public final class NativeSocietyMonarchCombatGameTests {
                 helper.assertTrue(MonarchTechniques.npcReady(monarch), "The tested Monarch has its actual registered NPC combat kit");
                 main = fixture(0);
                 rival = fixture(24);
-                helper.assertTrue(PowerPolicyServer.ownedFamilies(server, PowerHolder.nativeHunter(main.profile().hunterId)).contains(family),
-                        "The real native acquisition owner recognizes the primary family");
+                helper.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(main.hunter()).isPresent()
+                                &&PowerPolicyServer.ownedFamilies(server,PowerHolder.nativeHunter(main.profile().hunterId)).isEmpty()
+                                &&NativePowerStorage.state(main.hunter()).orElseThrow().portfolio().families().isEmpty(),
+                        "The actual native class owns ordinary skills without an independent family acquisition or research portfolio");
                 completeCareer(main);
                 helper.assertTrue(carrier(main).hg$getMonarch().stage() == NativeMonarchState.Stage.TRIAL_COMPLETE
                                 && NativeSocietyMonarchAccess.identity(server, main.profile()).isEmpty(),
                         "A completed native career trial alone cannot promote an ordinary family holder");
                 rejectedSovereign(main);
 
-                // Keep acquisition paused while real ordinary combat earns the fixture milestones.
-                // Existing family ownership and paid ordinary skills remain available.
+                // Explicit earlier native character history, before any paid
+                // combat in this scene. No independent family stage is seeded.
+                for(var fixture:fixtures){
+                    fixture.profile().level=80;
+                    fixture.profile().xp=HunterProgressionRules.xpForNextLevel(80)-4;
+                    com.huntersandgates.society.NativeSocietyPowerBridge.observeMastery(fixture.profile());
+                    helper.assertTrue(PowerProgression.earned(fixture.hunter(),family)==PowerMastery.EXPERT
+                                    &&NativeSocietyMonarchAccess.identity(fixture.hunter()).isEmpty(),
+                            "The declared earlier native checkpoint is below Master and grants no rare job");
+                }
+                // Pause future NPC job acquisition while the real paid sources
+                // supply the four native fixture-XP observations below.
                 policy(MonarchRules.Mode.PLAYER_EXCLUSIVE, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
                 NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, LivingDamageEvent.Post.class, outcomes);
                 NeoForge.EVENT_BUS.addListener(MobEffectEvent.Added.class, bystanderEffects);
@@ -509,8 +524,8 @@ public final class NativeSocietyMonarchCombatGameTests {
         }
 
         void awaitConfirmedMastery(long firstPaidCast) {
-            boolean confirmed = fixtures.stream().allMatch(fixture ->
-                    PowerProgression.earned(fixture.hunter(), family) == PowerMastery.MASTER);
+            boolean confirmed=fixtures.stream().allMatch(fixture->confirmedClassOutcomes.getOrDefault(fixture.profile().hunterId,0)==4
+                    &&fixture.profile().level==81&&PowerProgression.earned(fixture.hunter(),family)==PowerMastery.MASTER);
             long now = server.overworld().getGameTime();
             if (!confirmed) {
                 if (now - firstPaidCast >= 120) {
@@ -598,12 +613,17 @@ public final class NativeSocietyMonarchCombatGameTests {
                         traceBystander("neutral during actual winter pulse=" + neutralWinterPulses);
                     }
                 }
-                if (PowerProgression.earned(fixture.hunter(), family).ordinal() >= PowerMastery.MASTER.ordinal()
-                        || !PowerRuntime.activeTechniques(fixture.hunter(), frost() ? PowerCatalog.Operator.DOMAIN : PowerCatalog.Operator.BUFF).contains(ordinary)) return;
-                var kind = frost() ? MasteryEvidence.Kind.DOMAIN : MasteryEvidence.Kind.HIT;
-                PowerProgression.observe(fixture.hunter(), family, milestones,
-                        new MasteryEvidence(UUID.randomUUID(), fixture.hunter().getUUID(), fixture.target().getUUID(), ordinary,
-                                kind, server.overworld().getGameTime(), event.getNewDamage(), true, false, false));
+                if(confirmedClassOutcomes.getOrDefault(fixture.profile().hunterId,0)>=4
+                        ||!PowerRuntime.activeTechniques(fixture.hunter(),frost()?PowerCatalog.Operator.DOMAIN:PowerCatalog.Operator.BUFF).contains(ordinary))return;
+                var kind=frost()?MasteryEvidence.Kind.DOMAIN:MasteryEvidence.Kind.HIT;
+                helper.assertTrue(!PowerProgression.observe(fixture.hunter(),family,milestones,
+                        new MasteryEvidence(UUID.randomUUID(),fixture.hunter().getUUID(),fixture.target().getUUID(),ordinary,
+                                kind,server.overworld().getGameTime(),event.getNewDamage(),true,false,false)),
+                        "Even real paid ordinary-class damage cannot revive independent family research");
+                confirmedClassOutcomes.merge(fixture.profile().hunterId,1,Integer::sum);
+                HunterProgressionRules.awardXp(fixture.profile(),1);
+                helper.assertTrue(NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty(),
+                        "The original native XP owner advances the declared class checkpoint without manufacturing family mastery");
                 return;
             }
         }
@@ -653,14 +673,13 @@ public final class NativeSocietyMonarchCombatGameTests {
 
         void qualify() {
             for (var fixture : fixtures) {
-                var progress = PowerProgression.get(fixture.hunter()).orElseThrow().families().get(family);
-                if (progress.earned() != PowerMastery.MASTER)
-                    com.mojang.logging.LogUtils.getLogger().error("Monarch fixture mastery diagnostics: {}", masteryTrace);
-                helper.assertTrue(progress.earned() == PowerMastery.MASTER && progress.completed().size() == 4
-                                && !progress.legacyAbilities().contains(sovereign)
-                                && !progress.legacyAbilities().contains(manifestation),
-                        "Four confirmed paid-combat milestones earn Master through the real individual progression owner: " + progress
-                                + " / " + diagnostic(fixture, ordinary));
+                helper.assertTrue(confirmedClassOutcomes.getOrDefault(fixture.profile().hunterId,0)==4
+                                &&fixture.profile().level==81&&fixture.profile().xp==0
+                                &&PowerProgression.earned(fixture.hunter(),family)==PowerMastery.MASTER
+                                &&NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty()
+                                &&!PowerCombat.canUseAbility(fixture.hunter(),sovereign)
+                                &&!PowerCombat.canUseAbility(fixture.hunter(),manifestation),
+                        "Four real paid outcomes complete the explicit earlier native XP checkpoint; Master alone still grants neither family research nor sovereign skills: "+diagnostic(fixture,ordinary));
                 PowerRuntime.clear(fixture.hunter());
             }
             // Earning a stage is not permission to ignore a lower effective world cap.
@@ -872,8 +891,9 @@ public final class NativeSocietyMonarchCombatGameTests {
             var existing = families.get(family);
             families.put(family, new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED, existing.rarity(),
                     existing.playerWeight(), existing.npcWeight(), true, false, new PowerPolicy.MasteryRule(mastery, cap)));
-            var next = new PowerPolicy(families, before.playerPools(), before.npcPools(), before.npcMastery(), before.playerStart(),
-                    new MonarchRules(mode, false, 1_000_000));
+            var next=com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture.restrictOtherAdvancements(
+                    new PowerPolicy(families,before.playerPools(),before.npcPools(),before.npcMastery(),before.playerStart(),
+                            new MonarchRules(mode,false,1_000_000)),monarch);
             PowerPolicyServer.update(server, PowerPolicyServer.revision(server), next);
             helper.assertTrue(PowerPolicyServer.policy(server).equals(next), "The isolated test world policy commits through its existing owner");
         }

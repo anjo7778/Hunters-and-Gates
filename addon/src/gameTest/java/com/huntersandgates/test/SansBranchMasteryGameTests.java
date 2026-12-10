@@ -12,7 +12,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansBranchMasteryGameTests {
     private static final String ID="sans_blaster_wall",CERT="sans_cert_blaster_beams";
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sansbranchmasterygametests_0ed6e21de798")
     public static void paidFormationOutcomeCountsButFarmAndDuplicateTargetsDoNot(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.MASTER)){
             var p=f.player;

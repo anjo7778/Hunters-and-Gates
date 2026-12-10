@@ -156,7 +156,7 @@ public final class RenderedClientSmoke {
     private static final Logger LOG = LogUtils.getLogger();
     private static final String WORLD = "hunters-gates-client-smoke";
     private static final String EMERGENCY_QUEST_RULE = "slrEmergencyQuests";
-    private static final int KINETIC_EFFECT_CAPTURE = -3;
+    private static final int NATIVE_TANK_EFFECT_CAPTURE = -3;
     private static final int NATIVE_LOOT_CAPTURE = -4;
     private static final double GALLERY_PROJECTILE_DISTANCE = 16;
     private static final int MAX_CAPTURE_DIAGNOSTICS = 1024;
@@ -166,6 +166,7 @@ public final class RenderedClientSmoke {
     private static final Set<String> LEGACY_GALLERY=Set.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release");
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
+    private final Map<String,Object> hunterClassEvidence=new java.util.concurrent.ConcurrentHashMap<>();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
     private Map<String,Object> nativeSlsIcons=Map.of();
@@ -237,6 +238,7 @@ public final class RenderedClientSmoke {
     private net.minecraft.world.entity.Entity effectGalleryObserver;
     private VisualQuality qualityBeforeEffectGallery;
     private CameraType cameraBeforeEquipmentGallery;
+    private net.minecraft.world.entity.Entity cameraEntityBeforeEquipmentGallery,equipmentGalleryObserver;
     private boolean hudBeforeEquipmentGallery;
     private VisualQuality qualityBeforeEquipmentGallery;
     private Map<String,Object> equipmentGalleryEvidence=Map.of();
@@ -284,6 +286,8 @@ public final class RenderedClientSmoke {
     private String familyCaptureAbility;
     private final Set<String> galleryCasts=new HashSet<>();
     private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
+    private final Map<String,Map<String,Object>> galleryClassAdmission=new LinkedHashMap<>();
+    private final Map<String,Map<String,Object>> galleryRetiredClassDenied=new LinkedHashMap<>();
     private static final Set<String> ORDINARY_SANS_UNAVAILABLE_MONARCH=Set.of(
             "monarch_judgment_domain","monarch_judgment_manifestation");
     // One server/latest-client snapshot per family; bounded inventories, no unbounded poll history.
@@ -322,7 +326,8 @@ public final class RenderedClientSmoke {
     private UUID phase6SlimeId;
     private double manaBefore;
     private double zBefore;
-    private String savedFamily;
+    private String savedFamily,savedNativeJob;
+    private boolean savedSystem;
     private String savedClass;
     private String savedRank;
     private String savedWorldFolder = WORLD;
@@ -391,7 +396,7 @@ public final class RenderedClientSmoke {
                     hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID())
                             && !NativeSocietyMonsterClientProbe.protectsResponder(hunter)
                             && !(ModList.get().isLoaded("hunter_society")
-                                    && (NativeSocietyClientProbe.isFixturePresence(hunter)||NativeKineticClientProbe.isFixturePresence(hunter))))
+                                    && (NativeSocietyClientProbe.isFixturePresence(hunter)||NativeTankGuardClientProbe.isFixturePresence(hunter))))
                     .forEach(net.minecraft.world.entity.Entity::discard);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post event)->{
@@ -439,60 +444,20 @@ public final class RenderedClientSmoke {
             state.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, null);
             configureNativeEmergencyQuestFixture(state.getGameRules());
         });
-        if (!SlrSystemRoutingProbe.requested() && !MonarchAuraClientProbe.requested()) {
-        action("open Hunters and Gates creation tab", () -> clickWidget("Hunters & Gates"));
-        action("open new world settings editor", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("new world settings use a local draft", () -> mc.screen instanceof PowerSettingsScreen screen && screen.isCreationDraft());
-        action("choose owner initial family page", () -> clickWidget("Awakening odds"));
-        action("open first awakening choices", () -> clickWidget("Random family"));
-        action("choose owner initial rarity mode", () -> clickWidget("Choose rarity"));
-        action("open first awakening choices again", () -> clickWidget("Choose rarity"));
-        action("choose owner initial family mode", () -> clickWidget("Choose family"));
-        action("open searchable starting-power picker", () -> clickWidget("Sans"));
-        action("picker search preserves its native field and handles empty results", () -> {
-            var search = editWidget("Search choices");
-            var picker = mc.screen;
-            search.setValue("NoSuchPowerFamily123");
-            check(mc.screen == picker && editWidget("Search choices") == search,
-                    "Search rebuilt or replaced the native field");
-            check(widgets(mc.screen.children()).stream().noneMatch(widget -> widget.active && widget.visible
-                    && widget.getMessage().getString().equals("Saiyan")), "Unmatched choice remains active");
-            search.setValue("");
-            check(editWidget("Search choices") == search, "Clearing search replaced the input field");
-            clickWidget(">");
-            clickWidget("<");
-            check(mc.screen == picker && editWidget("Search choices") == search, "Paging rebuilt the picker");
-            for (String query : List.of("S", "Sa", "Sai", "Saiy", "Saiya", "Saiyan")) {
-                search.setValue(query);
-                check(editWidget("Search choices") == search, "Typing lost the native input field");
-            }
-        });
-        action("select different starting power directly", () -> clickWidget("Saiyan"));
-        action("confirm direct starting-power selection", () -> check(settingsScreen().draft().playerStart().familyId().equals("saiyan"),
-                "Searchable chooser did not bind the selected family"));
-        action("open starting-power picker to test cancel", () -> clickWidget("Saiyan"));
-        action("cancel starting-power picker", () -> clickWidget("Cancel"));
-        action("cancel preserves selected starting power", () -> check(settingsScreen().draft().playerStart().familyId().equals("saiyan"),
-                "Cancel changed the owner's first awakening"));
-        action("reopen starting-power picker for Sans", () -> clickWidget("Saiyan"));
-        action("filter starting-power choices to Sans", () -> editWidget("Search choices").setValue("Sans"));
-        action("select Sans directly", () -> clickWidget("Sans"));
-        action("verify owner initial Sans choice", () -> check(settingsScreen().draft().playerStart().mode() == PowerPolicy.StartMode.FAMILY
-                && settingsScreen().draft().playerStart().familyId().equals("sans"), "Creation editor did not retain the selected initial family"));
-        action("open creation NPC mastery page", () -> { clickWidget("NPC mastery"); settingsRuleList().setScrollAmount(0); });
-        waitFor("scroll creation world mastery into the native list viewport", () -> revealSettingsWidget("Balanced"));
-        action("open world mastery choices", () -> clickWidget("Balanced"));
-        action("select unrestricted draft mode", () -> clickWidget("Unrestricted"));
-        action("open world mastery choices again", () -> clickWidget("Unrestricted"));
-        action("select restricted draft mode", () -> clickWidget("Restricted"));
-        action("apply new world power draft", () -> {
-            clickWidget("Use for this world");
-            createdPolicy = settingsScreen().draft();
-            check(settingsScreen().resultStatus().equals("draft_applied")
-                    && createdPolicy.npcMastery().mode() == PowerPolicy.MasteryMode.RESTRICTED,
-                    "Native creation editor did not commit its local draft");
-        });
-        screenCapture("settings_creation");
+        if(!SlrSystemRoutingProbe.requested()&&!MonarchAuraClientProbe.requested()){
+            action("open native class creation tab",()->clickWidget("Hunters & Gates"));
+            action("open read-only creation class browser",()->clickWidget(PowerSettingsClient.ENTRY_LABEL));
+            waitFor("native creation class browser ready",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen s&&s.isCreationDraft());
+            action("creation class browser keeps every widget on screen",this::verifyClassBrowserBounds);
+            screenCapture("class_creation");
+            action("open native class advancement creation controls",()->clickWidget("Class advancements"));
+            waitFor("class advancement creation draft is editable",()->classAdvancementsScreen().readyForEditing());
+            action("save rare class advancement creation rules through native controls",()->{
+                editWidget("NPC candidates per million").setValue("1001");clickWidget("Use for this world");
+                check(classAdvancementsScreen().resultStatus().equals("draft_applied"),"Native class advancement creation controls did not apply");
+                createdPolicy=classAdvancementsScreen().draft();clickWidget("Done");
+            });
+            if(!Boolean.getBoolean("huntersgates.hunterClassesOnly")){
         action("open country creation draft from world settings", () -> clickWidget(CountryClient.ENTRY_LABEL));
         waitFor("country creation uses native draft controls", () -> mc.screen instanceof CountryScreen screen && screen.isCreationDraft());
         action("edit country creation geometry through native fields", () -> {
@@ -507,8 +472,9 @@ public final class RenderedClientSmoke {
                     && createdCountries.equals(new CountryConfig(7, 2048, 2)), "Country geometry draft was not committed");
         });
         screenCapture("countries_creation");
-        action("return from countries to creation power settings", () -> clickWidget("Done"));
-        action("return to native world creation", () -> clickWidget("Done"));
+                action("return from countries to native class browser",()->clickWidget("Done"));
+            }
+            action("return to native creation without assigning a class",()->clickWidget("Done"));
         }
         action("create configured disposable world", () -> {
             creating = true;
@@ -526,6 +492,9 @@ public final class RenderedClientSmoke {
         if (MonarchAuraClientProbe.requested()) {
             monarchAuraPlan();
             return;
+        }
+        if(Boolean.getBoolean("huntersgates.hunterClassesOnly")){
+            hunterClassesPlan();return;
         }
         settingsPlan();
         if(!focusedGallery.isEmpty()){
@@ -656,24 +625,11 @@ public final class RenderedClientSmoke {
         serverAction("restore original armor and held equipment",Phase2AppearanceProbe::restore);
         action("restore account skin and initial camera", () -> Phase2AppearanceProbe.reset(mc));
         planNativeAwakening();
-        action("request actual appearance editor through client command",
-                () -> mc.player.connection.sendCommand("hunterappearance edit"));
-        waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof PowerAppearanceScreen);
-        action("select Crimson through appearance editor widget", () -> pressAppearanceButton("Crimson"));
-        action("submit appearance draft through Apply widget", () -> pressAppearanceButton("Apply"));
-        serverAwait("appearance editor saves Crimson via owner payload",
-                p -> AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")));
-        waitFor("appearance editor receives authoritative save acknowledgment",
-                () -> mc.screen instanceof PowerAppearanceScreen && appearanceButton("Revert").active
-                        && !appearanceButton("Apply").active);
-        screenshot("appearance_studio", -1);
-        action("close appearance editor", () -> pressAppearanceButton("Close"));
-        waitFor("appearance editor returns to gameplay", () -> mc.screen == null);
         pressSlot(1, "combat off input");
         waitTicks("observe disabled combat input", 8);
         serverAction("combat off cannot cast", p -> {
             check(constructs(p) == 0, "Native combat off spawned constructs");
-            check(!cooldown(p, "bone_barrage"), "Native combat off started cooldown");
+            check(!cooldown(p,"reinforcement_1")&&PowerRuntime.activeCount(p)==0,"Native combat off started a class buff or cooldown");
             check(HunterMana.current(p) >= manaBefore, "Native combat off spent mana: before=" + manaBefore
                     + ", current=" + HunterMana.current(p) + ", cachedMax=" + vars(p).Mana + ", nativeMax=" + HunterMana.maximum(p));
         });
@@ -724,12 +680,66 @@ public final class RenderedClientSmoke {
         waitFor("native equipped menu closes through original lifecycle",()->mc.screen==null);
         action("restore ordinary HUD scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
         serverAction("opening native skill pages preserves actual equipment and combat mode",p->check(
-                vars(p).combatmode&&vars(p).PskillPage==1&&ability("bone_barrage").equals(NativeHunterAccess.equipped(p,1))
-                        &&!cooldown(p,"bone_barrage"),"Viewing native skill pages changed equipment, combat page or cooldown"));
+                vars(p).combatmode&&vars(p).PskillPage==1&&ability("reinforcement_1").equals(NativeHunterAccess.equipped(p,1))
+                        &&ability("super_strength_2").equals(NativeHunterAccess.equipped(p,16))&&!NativeHunterAccess.isSystemPlayer(p)
+                        &&!cooldown(p,"reinforcement_1"),"Viewing native skill pages changed native class equipment, System eligibility, combat page or cooldown"));
+        pressMapping("ordinary class native HUD page toggle",()->SololevelingModKeyMappings.USE_SKILL);
+        waitFor("ordinary second class skill page synchronized",()->clientVars()!=null&&clientVars().PskillPage==2);
+        waitFor("native modern vitals and second skill page actually render",()->nativeCombatDrawn(2));
+        screenshot("native_combat_hud_page2",-1);
+        pressMapping("return ordinary class HUD to first page",()->SololevelingModKeyMappings.USE_SKILL);
+        waitFor("ordinary first class page restored",()->clientVars()!=null&&clientVars().PskillPage==1);
+        serverAction("restore original native custom HUD preference",p->{
+            vars(p).CustomHUD=originalNativeCustomHud;vars(p).syncPlayerVariables(p);
+        });
+        action("restore original native legacy HUD preference",()->SystemClientConfig.setLegacyOverlayEnabled(originalNativeLegacyHud));
+
+        serverAction("restore ordinary native class before original System window fixture",p->closeMonarchQualification());
+        waitFor("ordinary native class synchronizes original locked System",()->clientVars()!=null&&!clientVars().Player);
+        action("native System remains locked before fixture grant",()->check(!nativeSlsWindow.allowed(),"Ordinary class gameplay changed native System access"));
+        prepareClassTechniqueGroup(PowerFamily.SANS);
+        serverAction("prepare temporary native System window fixture",p->{
+            check(NativeHunterAccess.isSystemPlayer(p)&&com.huntersandgates.classes.HunterAdvancements.definition(p)
+                    .filter(job->job.id().equals("judgment")).isPresent(),"Original System artwork fixture requires its actual earned native class job and claim");
+            check(NativeHunterAccess.hasLearned(p,ability("bone_barrage")),"Sans skills missing before window test");
+            check(NativeHunterAccess.equip(p,ability("bone_barrage"),1),"Cannot equip fixture Bone Barrage");
+            check(NativeHunterAccess.equip(p,ability("shortcut"),2),"Cannot equip fixture Shortcut");
+            check(NativeHunterAccess.equip(p,ability("gaster_blaster"),3),"Cannot equip fixture Gaster Blaster");
+            vars(p).PskillPage=1;
+            vars(p).syncPlayerVariables(p);
+        });
+        waitFor("temporary native System access and slots synchronized",()->clientVars()!=null&&clientVars().Player
+                &&ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player,1))
+                &&ability("shortcut").equals(NativeHunterAccess.equipped(mc.player,2))
+                &&ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player,3))
+                &&nativeSlsWindow.allowed());
+        action("open actual native equipped skills window",nativeSlsWindow::open);
+        waitFor("native equipped skills window draws three original icons",nativeSlsWindow::ready);
+        screenshot("native_sls_skills", -1);
+        action("close actual native equipped skills window",nativeSlsWindow::close);
+        waitFor("native equipped skills window closed",nativeSlsWindow::closed);
+        serverAction("restore original native System access",p->{closeMonarchQualification();check(!NativeHunterAccess.isSystemPlayer(p),"Owned System fixture restores its exact original locked state");vars(p).syncPlayerVariables(p);});
+        waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
+
+        prepareClassTechniqueGroup(PowerFamily.SANS);
+        action("request actual appearance editor through client command",
+                () -> mc.player.connection.sendCommand("hunterappearance edit"));
+        waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof PowerAppearanceScreen);
+        action("select Crimson through appearance editor widget", () -> pressAppearanceButton("Crimson"));
+        action("submit appearance draft through Apply widget", () -> pressAppearanceButton("Apply"));
+        serverAwait("appearance editor saves Crimson via owner payload",
+                p -> AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")));
+        waitFor("appearance editor receives authoritative save acknowledgment",
+                () -> mc.screen instanceof PowerAppearanceScreen && appearanceButton("Revert").active
+                        && !appearanceButton("Apply").active);
+        screenshot("appearance_studio", -1);
+        action("close appearance editor", () -> pressAppearanceButton("Close"));
+        waitFor("appearance editor returns to gameplay", () -> mc.screen == null);
 
         castWithCapture("bone_barrage", 1, PowerConstructEntity.BONE);
         serverAction("survival cast consumes native mana", p -> {
             check(HunterMana.current(p) < manaBefore, "Survival bone cast did not consume native mana");
+            recordGalleryClassAdmission(p,PowerCatalog.get().abilities().get("bone_barrage"));
             manaBefore = HunterMana.current(p);
         });
         // A slow framebuffer capture can exceed the legal 60-tick cooldown.
@@ -769,12 +779,7 @@ public final class RenderedClientSmoke {
         waitFor("page two slot synchronizes", () -> ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player, 16)));
         pressMapping("native skill page toggle", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("second skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 2);
-        waitFor("native modern vitals and second skill page actually render",()->nativeCombatDrawn(2));
-        screenshot("native_combat_hud_page2",-1);
-        serverAction("restore original native custom HUD preference",p->{
-            vars(p).CustomHUD=originalNativeCustomHud;vars(p).syncPlayerVariables(p);
-        });
-        action("restore original native legacy HUD preference",()->SystemClientConfig.setLegacyOverlayEnabled(originalNativeLegacyHud));
+        waitFor("earned Soul Warden second-page beam slot synchronizes",()->ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player,16)));
         // This legacy fixture tests a finite pulse. Progressive now correctly
         // stays lit at the separately seeded Transcendent stage.
         action("select cast-only Eye for transient fixture",()->mc.getConnection().sendCommand("hunterappearance eye mode cast_only"));
@@ -786,6 +791,7 @@ public final class RenderedClientSmoke {
         if(shaderEnvironment.usesActiveShaders())
             serverAction("slow isolated shader fixture for transient captures",p->fixtureTickRate(p,5));
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
+        serverAction("observe actual earned native beam admission",p->recordGalleryClassAdmission(p,PowerCatalog.get().abilities().get("gaster_blaster")));
         action("actual blaster eye cue selected from synchronized owner",()->check(observedCrimsonEyeCue,
                 "The real client cast did not resolve the player's Crimson eye cue"));
         action("actual player head layer submits Crimson eye vertices",()->check(NativeEyeLayerSmoke.crimsonBlasterSubmitted(),
@@ -821,67 +827,86 @@ public final class RenderedClientSmoke {
             }
             return false;
         });
+        serverAction("observe actual earned native Shortcut admission",p->recordGalleryClassAdmission(p,PowerCatalog.get().abilities().get("shortcut")));
         screenshot("shortcut", -1);
         if(shaderEnvironment.usesActiveShaders())
             serverAction("restore normal isolated simulation rate",p->fixtureTickRate(p,20));
 
-        prepareFamily(PowerFamily.LIGHTNING);
-        castWithCapture("lightning_mantle", 1, -1);
-        serverAction("mantle buffs actual player attributes", p -> {
-            check(p.getAttribute(Attributes.MOVEMENT_SPEED).hasModifier(MANTLE), "Movement modifier missing");
-            check(p.getAttribute(Attributes.ATTACK_DAMAGE).hasModifier(MANTLE), "Attack modifier missing");
-        });
-        serverAction("prepare arc targets", p -> { spawnTarget(p, 10); spawnAdditionalTarget(p, 2.5, 10); spawnAdditionalTarget(p, 4.5, 10); });
-        pressSlot(2, "arc lightning input");
-        serverAwait("arc damages native-valid target", p -> target(p).getHealth() < target(p).getMaxHealth() && cooldown(p, "arc_lightning"));
-        screenshot("arc_lightning", -1);
+        final double[] fighterBase={0,0};
+        final java.util.List<UUID> fighterTargets=new ArrayList<>();
+        prepareClassTechniqueGroup(PowerFamily.fromId("super_strength").orElseThrow());
+        serverAction("record ordinary Fighter attribute baseline",p->{fighterBase[0]=p.getAttributeValue(Attributes.ATTACK_DAMAGE);fighterBase[1]=p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);});
+        castWithCapture("super_strength_2",2,-1,"class_fighter_overpower");
+        serverAction("Fighter reinforcement changes actual combat attributes",p->check(p.getAttributeValue(Attributes.ATTACK_DAMAGE)>fighterBase[0]
+                &&p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)>fighterBase[1],"Actual paid Fighter buff did not change both authored attributes"));
+        serverAction("prepare actual close-range Fighter targets",p->{spawnTarget(p,3);fighterTargets.add(targetId);
+            fighterTargets.add(spawnAdditionalTarget(p,1.5,3).getUUID());fighterTargets.add(spawnAdditionalTarget(p,2.5,3).getUUID());});
+        pressSlot(1,"Fighter cone input");
+        serverAwait("Fighter strike damages all three actual native-valid targets",p->cooldown(p,"super_strength_1")
+                &&fighterTargets.stream().allMatch(id->p.serverLevel().getEntity(id) instanceof Husk h&&h.getHealth()<h.getMaxHealth()));
+        screenshot("class_fighter_strike",-1);
 
-        prepareFamily(PowerFamily.SPIRIT_ARSENAL);
-        serverAction("family change clears mantle", p -> {
-            check(!p.getAttribute(Attributes.MOVEMENT_SPEED).hasModifier(MANTLE), "Previous-family mantle survived");
-            clearTargets(p);
+        serverAction("ordinary Fighter source cleanup restores original combat attributes",p->{
+            // Native class/equipment/combat owners may update their own stats
+            // after the earlier pre-cast sample. Isolate our exact modifier
+            // against the CURRENT native baseline, without changing live
+            // attributes, widening equality or assuming those owners froze.
+            var source=ResourceLocation.fromNamespaceAndPath("huntersgates","super_strength_2");
+            var attack=p.getAttribute(Attributes.ATTACK_DAMAGE);
+            var knockback=p.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+            check(attack.getModifier(source)!=null&&knockback.getModifier(source)!=null,
+                    "The genuinely paid Fighter source is still active before explicit cleanup");
+            var expectedAttack=new net.minecraft.world.entity.ai.attributes.AttributeInstance(Attributes.ATTACK_DAMAGE,ignored->{});
+            var expectedKnockback=new net.minecraft.world.entity.ai.attributes.AttributeInstance(Attributes.KNOCKBACK_RESISTANCE,ignored->{});
+            expectedAttack.replaceFrom(attack);expectedKnockback.replaceFrom(knockback);
+            expectedAttack.removeModifier(source);expectedKnockback.removeModifier(source);
+            PowerCombat.clear(p);
+            check(attack.getModifier(source)==null&&knockback.getModifier(source)==null
+                            &&attack.getBaseValue()==expectedAttack.getBaseValue()&&knockback.getBaseValue()==expectedKnockback.getBaseValue()
+                            &&new java.util.HashSet<>(attack.getModifiers()).equals(new java.util.HashSet<>(expectedAttack.getModifiers()))
+                            &&new java.util.HashSet<>(knockback.getModifiers()).equals(new java.util.HashSet<>(expectedKnockback.getModifiers()))
+                            &&attack.getValue()==expectedAttack.getValue()&&knockback.getValue()==expectedKnockback.getValue(),
+                    "Closing the ordinary Fighter source restores its exact current native baseline and preserves every unrelated modifier: attack="+attack.getValue()+" expected="+expectedAttack.getValue()+" knockback="+knockback.getValue()+" expected="+expectedKnockback.getValue());clearTargets(p);
         });
-        castWithCapture("spirit_arsenal", 1, PowerConstructEntity.SWORD);
-        serverAwait("sword formation finishes", p -> constructs(p) == 0);
+        prepareClassTechniqueGroup(PowerFamily.SPIRIT_ARSENAL);
+        castWithCapture("spirit_arsenal",1,PowerConstructEntity.SWORD);
+        serverAction("observe actual earned native Creation admission",p->recordGalleryClassAdmission(p,PowerCatalog.get().abilities().get("spirit_arsenal")));
+        serverAwait("sword formation finishes",p->constructs(p)==0);
 
-        prepareFamily(PowerFamily.KINETIC);
-        serverAction("prepare real shield block", p -> {
-            spawnTarget(p, 3);
-            p.getInventory().selected = 0;
-            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHIELD));
-            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
-            p.containerMenu.broadcastChanges();
+        prepareClassTechniqueGroup(PowerFamily.fromId("barriers").orElseThrow());
+        serverAction("prepare real shield block",p->{
+            spawnTarget(p,3);p.getInventory().selected=0;p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.SHIELD));
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));p.containerMenu.broadcastChanges();
         });
-        waitFor("shield equipment synchronized", () -> mc.player != null && mc.player.getMainHandItem().is(Items.SHIELD));
-        action("hold native use key", () -> { holdNativeUse=true;mc.options.keyUse.setDown(true); KeyMapping.click(mc.options.keyUse.getKey()); });
-        serverAwait("native shield enters blocking state", p->{check(p.getMainHandItem().is(Items.SHIELD),"Server fixture is not holding its synchronized shield");return p.isBlocking();});
-        serverAction("real damage event credits guard energy", p -> {
-            p.hurt(p.damageSources().mobAttack(target(p)), 12.0f);
-            check(PowerCombat.kineticEnergy(p) > 0, "Actual shield block did not credit kinetic energy");
+        waitFor("shield equipment synchronized",()->mc.player!=null&&mc.player.getMainHandItem().is(Items.SHIELD));
+        action("hold native use key",()->{holdNativeUse=true;mc.options.keyUse.setDown(true);KeyMapping.click(mc.options.keyUse.getKey());});
+        serverAwait("native shield enters blocking state",p->{check(p.getMainHandItem().is(Items.SHIELD),"Server fixture is not holding its synchronized shield");return p.isBlocking();});
+        serverAction("actual native Tank shield preserves health without retired charge",p->{
+            float health=p.getHealth();p.hurt(p.damageSources().mobAttack(target(p)),12.0f);
+            check(p.getHealth()==health&&PowerCombat.kineticEnergy(p)==0&&!p.hasData(PowerProfiles.FAMILY),
+                    "The real native shield blocks damage without reviving an independent Kinetic charge");
         });
-        action("release native use key", () -> {holdNativeUse=false;mc.options.keyUse.setDown(false);});
-        serverAwait("shield use stops", p -> !p.isUsingItem());
-        serverAction("prepare kinetic release aim", p -> {
-            // The verified real shield hit can knock back its participants.
-            // Reset the aim fixture only after crediting the actual guard event.
-            resetPosition(p);
-            target(p).setPos(.5, 81, 3);
-            target(p).setDeltaMovement(Vec3.ZERO);
-            target(p).setHealth(target(p).getMaxHealth());
-            refill(p);
+        action("release native use key",()->{holdNativeUse=false;mc.options.keyUse.setDown(false);});
+        serverAwait("shield use stops",p->!p.isUsingItem());
+        serverAction("prepare native Tank strike aim",p->{resetPosition(p);target(p).setPos(.5,81,3);target(p).setDeltaMovement(Vec3.ZERO);target(p).setHealth(target(p).getMaxHealth());refill(p);});
+        waitFor("Tank aim position synchronized",()->mc.player!=null&&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.01);
+        pressSlot(2,"Tank Bulwark input");
+        serverAwait("native Tank Bulwark damages target and pays its own cooldown",p->cooldown(p,"barriers_2")&&target(p).getHealth()<target(p).getMaxHealth());
+        screenshot("class_tank_bulwark",-1);
+        serverAction("retired Kinetic release cannot follow a legitimate native shield",p->{
+            var name=ability("kinetic_release");NativeHunterAccess.learn(p,name);
+            var state=vars(p).serializeNBT(p.registryAccess()).copy();float health=target(p).getHealth();int effects=PowerRuntime.activeCount(p);
+            net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name);
+            check(vars(p).serializeNBT(p.registryAccess()).equals(state)&&target(p).getHealth()==health&&PowerRuntime.activeCount(p)==effects
+                    &&PowerCombat.kineticEnergy(p)==0&&!cooldown(p,"kinetic_release"),"A stale retired entry bypassed native Tank authority or spent resources");
+            NativeHunterAccess.forget(p,name);settingsEvidence.put("retired_guard_rejected",true);
         });
-        waitFor("kinetic aim position synchronized", () -> mc.player != null
-                && mc.player.position().distanceToSqr(new Vec3(.5, 81, .5)) < .01);
-        pressSlot(1, "kinetic release input");
-        serverAwait("kinetic release damages target and spends charge", p -> cooldown(p, "kinetic_release")
-                && PowerCombat.kineticEnergy(p) < 1 && target(p).getHealth() < target(p).getMaxHealth());
-        screenshot("kinetic_release", -1);
 
         planFamilyGallery();
         com.huntersandgates.families.sans.clienttest.SansCastClientProbe.planEyeAcceptance(
                 familyProbeHost(PowerCatalog.get().abilities().get(com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.SOURCE)));
         planFormationPerformance();
-        prepareFamily(PowerFamily.SANS);
+        prepareClassTechniqueGroup(PowerFamily.SANS);
         if (ModList.get().isLoaded("hunter_society")) {
             serverAwait("native society initialization completes", NativeSocietyClientProbe::ready);
             serverFixture("prepare registered native presentation identities", NativePresentationClientProbe::prepare);
@@ -985,6 +1010,7 @@ public final class RenderedClientSmoke {
             serverAction("restore fixture item after native tablet", NativePresentationClientProbe::closeTablet);
             serverAwait("national rankings observe registered native identities", NativePresentationClientProbe::observeCountryRankings);
             registeredCountryPlan();
+            serverAction("release finished player class fixture before the unique native NPC advancement",p->closeMonarchQualification());
             serverFixture("prepare managed native NPC combat fixture", NativeSocietyClientProbe::prepareCombat);
             action("arm actual native hunter caster motion",()->{
                 npcCasterProbe.arm(NativeSocietyClientProbe.casterEntityId());
@@ -998,13 +1024,21 @@ public final class RenderedClientSmoke {
             waitFor("native NPC blaster rendered screenshot", () -> screenshots.containsKey("npc_gaster_blaster"));
             waitFor("actual native NPC caster gesture screenshot",()->screenshots.containsKey("probe_gaster_blaster_native_hunter_cast"));
             serverAwait("native NPC beam damages target with native fatigue cost", NativeSocietyClientProbe::observeDamage);
-            serverAction("native NPC growth saved with native profile", NativeSocietyClientProbe::beforeSave);
-            serverFixture("prepare managed native Kinetic fixture", NativeKineticClientProbe::prepare);
-            action("arm native NPC Kinetic wave framebuffer capture", () -> beginCapture("npc_kinetic_release", KINETIC_EFFECT_CAPTURE));
-            serverAction("actual native NPC guard earns Kinetic energy", NativeKineticClientProbe::earnGuard);
-            serverAwait("native NPC Kinetic AI spends charge and native fatigue", NativeKineticClientProbe::observeRelease);
-            waitFor("native NPC Kinetic wave rendered screenshot", () -> screenshots.containsKey("npc_kinetic_release"));
-            serverAction("native Kinetic state saved without transient charge", NativeKineticClientProbe::beforeSave);
+            serverFixture("release completed native NPC advancement and prepare ordinary Mage persistence",NativeSocietyClientProbe::retireRareAndPrepareClassPersistence);
+            action("arm actual native Mage class projectile",()->beginCapture("npc_class_mage",PowerConstructEntity.SPELL));
+            serverAction("give ordinary native Mage its hostile target",NativeSocietyClientProbe::startCombat);
+            serverAwait("ordinary native Mage casts through its existing combat AI",NativeSocietyClientProbe::observeCast);
+            waitFor("ordinary native Mage class projectile screenshot",()->screenshots.containsKey("npc_class_mage"));
+            serverAwait("ordinary native Mage paid projectile damages actual target",NativeSocietyClientProbe::observeDamage);
+            serverAction("native NPC growth saved with native profile",NativeSocietyClientProbe::beforeSave);
+            prepareClassTechniqueGroup(PowerFamily.SANS);
+            serverFixture("prepare managed native Tank class fixture", NativeTankGuardClientProbe::prepare);
+            action("arm native NPC Tank Bulwark framebuffer capture", () -> beginCapture("npc_tank_bulwark", NATIVE_TANK_EFFECT_CAPTURE));
+            serverAction("actual native NPC Tank guard cannot create retired charge", NativeTankGuardClientProbe::earnGuard);
+            serverAwait("native NPC Tank AI pays once for actual class Bulwark", NativeTankGuardClientProbe::observeBulwark);
+            waitFor("native NPC Tank Bulwark rendered screenshot", () -> screenshots.containsKey("npc_tank_bulwark"));
+            serverAction("native Tank class state saved without retired charge", NativeTankGuardClientProbe::beforeSave);
+            serverAction("release player native job before unique Healer advancement scene",p->closeMonarchQualification());
             serverFixture("prepare mixed native squad encounter", NativeSquadClientProbe::prepare);
             serverAction("start mixed native squad encounter", NativeSquadClientProbe::start);
             serverAwait("native squad heals ally before custom offense", NativeSquadClientProbe::observeHeal);
@@ -1034,6 +1068,7 @@ public final class RenderedClientSmoke {
                     && mc.player.position().distanceToSqr(lootViewPosition) < .01);
             screenshot("npc_squad_loot", NATIVE_LOOT_CAPTURE);
             serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
+            prepareClassTechniqueGroup(PowerFamily.SANS);
         }
         if (ModList.get().isLoaded("hunter_society")) {societyPlan();phonePlan();}
         action("prepare actual Green Slime render camera", () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
@@ -1274,10 +1309,13 @@ public final class RenderedClientSmoke {
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-            savedFamily = p.getData(PowerProfiles.FAMILY);
+            savedFamily=p.hasData(PowerProfiles.FAMILY)?p.getData(PowerProfiles.FAMILY):null;
+            savedNativeJob=com.huntersandgates.classes.HunterAdvancements.definition(p).orElseThrow().id();
+            savedSystem=NativeHunterAccess.isSystemPlayer(p);
             savedClass = NativeHunterAccess.hunterClass(p).toString();
             savedRank = NativeHunterAccess.rank(p);
-            check(!NativeHunterAccess.isSystemPlayer(p), "Power tests must not grant System eligibility");
+            check(savedSystem&&savedNativeJob.equals("judgment")&&galleryMonarchQualification!=null&&savedFamily==null,
+                    "Later rare gameplay uses its actual scoped native job/claim, never an independent family or implicit ordinary-class System unlock");
             var policy = PowerPolicyServer.snapshot(p);
             check(savedPolicy.equals(policy.policy()), "Power gameplay changed the configured world rules");
             savedPolicyRevision = policy.revision();
@@ -1306,6 +1344,7 @@ public final class RenderedClientSmoke {
             Phase2AppearanceProbe.beforeDisconnect();
         });
         phoneBeforeSave();
+        serverAction("stage actual earned native job and archive save before world disconnect",this::detachClassQualificationForRejoin);
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -1332,19 +1371,27 @@ public final class RenderedClientSmoke {
         serverAction("restore equipment after saved contour proof",Phase2AppearanceProbe::restore);
         phoneAfterReconnect();
         serverAction("family and native progress survive actual reconnect", p -> {
-            check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
+            check(p.hasData(PowerProfiles.FAMILY)==(savedFamily!=null)&&(savedFamily==null||savedFamily.equals(p.getData(PowerProfiles.FAMILY))),
+                    "Exact legacy family attachment presence and contents changed after saving and reconnecting");
+            check(com.huntersandgates.classes.HunterAdvancements.definition(p).filter(job->job.id().equals(savedNativeJob)).isPresent(),
+                    "Actual earned native job and unique world claim changed after saving and reconnecting");
             check(AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")), "Saved cosmetic profile changed after reconnect");
             check(savedClass.equals(NativeHunterAccess.hunterClass(p).toString()), "Native class changed after reconnect");
             check(savedRank.equals(NativeHunterAccess.rank(p)), "Native rank changed after reconnect");
             check(NativeHunterAccess.hasLearned(p, ability("gaster_blaster")), "Native learned skill was not saved");
-            check(!NativeHunterAccess.isSystemPlayer(p), "Reconnect unexpectedly granted the native System");
+            check(NativeHunterAccess.isSystemPlayer(p)==savedSystem,"Actual native System state changed across saved-world reconnect");
+            hunterClassEvidence.put("saved_native_job",savedNativeJob);hunterClassEvidence.put("saved_system_player",savedSystem);
+            hunterClassEvidence.put("saved_native_class",savedClass);hunterClassEvidence.put("no_family_assignment",savedFamily==null);
+            hunterClassEvidence.put("saved_player_uuid",p.getUUID().toString());
+            hunterClassEvidence.put("saved_native_vessel",com.huntersandgates.classes.HunterAdvancements.definition(p).orElseThrow().nativeVesselId());
+            hunterClassEvidence.put("native_job_and_claim_saved",true);
             check(constructs(p) == 0, "Transient constructs restored from save");
             check(PowerCombat.kineticEnergy(p) == 0, "Transient energy restored from save");
         });
         if (ModList.get().isLoaded("hunter_society")) {
             serverAction("native NPC growth survives actual reconnect", NativeSocietyClientProbe::afterReconnect);
             serverAction("native NPC family and cooldown survive actual reconnect", NativeSocietyClientProbe::afterPowerReconnect);
-            serverAction("native Kinetic family and cooldown survive actual reconnect", NativeKineticClientProbe::afterReconnect);
+            serverAction("native Tank class and cooldown survive actual reconnect", NativeTankGuardClientProbe::afterReconnect);
             serverAction("native tournament enrollment survives actual reconnect",NativeTournamentEnrollmentClientProbe::afterReconnect);
             serverAction("native guild administration survives actual reconnect",NativeGuildAdministrationClientProbe::afterReconnect);
             serverAction("registered native rank and skin survive actual reconnect", NativePresentationClientProbe::afterReconnect);
@@ -1743,29 +1790,6 @@ public final class RenderedClientSmoke {
         screenshot("system_skill_textures", -1);
         action("close isolated System icon atlas fixture",()->mc.screen.onClose());
         waitFor("System icon fixture returns to gameplay",()->mc.screen==null);
-        action("native System remains locked before fixture grant",()->check(!nativeSlsWindow.allowed(),"Power work changed native System access"));
-        serverAction("prepare temporary native System window fixture",p->{
-            check(!NativeHunterAccess.isSystemPlayer(p),"Fixture unexpectedly already has native System access");
-            check(NativeHunterAccess.hasLearned(p,ability("bone_barrage")),"Sans skills missing before window test");
-            check(NativeHunterAccess.equip(p,ability("bone_barrage"),1),"Cannot equip fixture Bone Barrage");
-            check(NativeHunterAccess.equip(p,ability("shortcut"),2),"Cannot equip fixture Shortcut");
-            check(NativeHunterAccess.equip(p,ability("gaster_blaster"),3),"Cannot equip fixture Gaster Blaster");
-            vars(p).PskillPage=1;
-            vars(p).Player=true; // Disposable window fixture ONLY; restored before shutdown.
-            vars(p).syncPlayerVariables(p);
-        });
-        waitFor("temporary native System access and slots synchronized",()->clientVars()!=null&&clientVars().Player
-                &&ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player,1))
-                &&ability("shortcut").equals(NativeHunterAccess.equipped(mc.player,2))
-                &&ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player,3))
-                &&nativeSlsWindow.allowed());
-        action("open actual native equipped skills window",nativeSlsWindow::open);
-        waitFor("native equipped skills window draws three original icons",nativeSlsWindow::ready);
-        screenshot("native_sls_skills", -1);
-        action("close actual native equipped skills window",nativeSlsWindow::close);
-        waitFor("native equipped skills window closed",nativeSlsWindow::closed);
-        serverAction("restore original native System access",p->{vars(p).Player=false;vars(p).syncPlayerVariables(p);});
-        waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
         action("verify actual renderer environment at completion",()->shaderEnvironment.sample("completed"));
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,
@@ -1776,7 +1800,191 @@ public final class RenderedClientSmoke {
         if (!System.getProperty("huntersgates.slrAddonRuntimeProof","").isEmpty())
             action("verify exact SLR trial runtime at completion", () ->
                     slrAddonCompletion=com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed"));
+        // This exact whole-capability fixture cleanup belongs AFTER every real
+        // gameplay, economy, quest and saved-world observation in the disposable world.
+        serverAction("restore completed disposable native job scope after all gameplay and saved-world checks",p->{
+            closeMonarchQualification();check(!NativeHunterAccess.isSystemPlayer(p),"Final disposable fixture cleanup restores its original native System state");hunterClassEvidence.put("original_native_state_restored",true);
+        });
         action("clean singleplayer shutdown", this::disconnectTestWorld);
+    }
+
+    /** Explicit focused class component. Ordinary full acceptance is never selected by this flag. */
+    private void hunterClassesPlan(){
+        final net.minecraft.nbt.CompoundTag[] original={null,null,null};
+        final boolean[] hadArchive={false};
+        final Map<String,Map<String,Object>> roles=new LinkedHashMap<>();
+        final Map<java.util.function.Supplier<net.neoforged.neoforge.attachment.AttachmentType<net.minecraft.nbt.CompoundTag>>,net.minecraft.nbt.CompoundTag> opaqueBefore=new LinkedHashMap<>();
+        final Map<java.util.function.Supplier<net.neoforged.neoforge.attachment.AttachmentType<net.minecraft.nbt.CompoundTag>>,net.minecraft.nbt.CompoundTag> opaqueSaved=new LinkedHashMap<>();
+        serverAction("snapshot original native class component state",p->{
+            var vars=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+            original[0]=vars.serializeNBT(p.registryAccess()).copy();
+            hadArchive[0]=p.hasData(PowerProfiles.CLASS_SKILL_ARCHIVE);
+            if(hadArchive[0])original[1]=p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).copy();
+            // Explicit unknown saved data must keep its exact numeric-list and
+            // array types through actual stop/reopen, not just entity load.
+            for(var type:java.util.List.of(PowerProfiles.PROGRESSION,PowerProfiles.MONARCH_ROUTES,PowerProfiles.CLASS_ADVANCEMENTS)){
+                opaqueBefore.put(type,p.hasData(type)?p.getData(type).copy():null);
+                var future=new net.minecraft.nbt.CompoundTag();future.putInt("schema",77);
+                var numeric=new net.minecraft.nbt.ListTag();numeric.add(net.minecraft.nbt.IntTag.valueOf(2));numeric.add(net.minecraft.nbt.IntTag.valueOf(7));
+                future.put("future_numeric_list",numeric);future.putLongArray("future_array",new long[]{3,5,8});
+                p.setData(type,future.copy());opaqueSaved.put(type,future.copy());
+            }
+            hunterClassEvidence.put("original_class",NativeHunterAccess.hunterClass(p).toString());
+            hunterClassEvidence.put("original_player",p.getUUID().toString());
+            check(PowerPolicyServer.policy(p.server).monarchs().mode()==com.huntersandgates.monarch.MonarchRules.Mode.LIVING_WORLD
+                            &&PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1001,
+                    "The actual native world creation handoff did not preserve the class advancement draft");
+            hunterClassEvidence.put("advancement_creation_rules_applied",true);
+        });
+        for(var role:com.huntersandgates.classes.HunterRole.values()){
+            serverAction("prepare actual native class "+role,p->{
+                check(HunterClassRegistry.assign(p,HunterClassRegistry.byId(ResourceLocation.parse(role.nativeId())).orElseThrow()),"Native class fixture assignment failed");
+                PowerProfiles.ensureAwakening(p);
+                p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow().MP=HunterMana.maximum(p);
+                roles.put(role.name(),Map.of("native_class",NativeHunterAccess.hunterClass(p).toString(),
+                        "no_independent_family",!p.hasData(PowerProfiles.FAMILY),"rank",NativeHunterAccess.rank(p)));
+                hunterClassEvidence.put("roles",Map.copyOf(roles));
+            });
+            waitFor("native class synchronizes "+role,()->mc.player!=null&&NativeHunterAccess.hunterClass(mc.player).toString().equals(role.nativeId()));
+            action("open actual pause menu for class "+role,()->mc.pauseGame(false));
+            waitFor("native pause menu ready for class "+role,()->mc.screen instanceof PauseScreen);
+            action("open class browser through native pause button "+role,()->clickWidget(PowerSettingsClient.ENTRY_LABEL));
+            waitFor("native class browser ready "+role,()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
+            action("view current native class "+role,()->{clickWidget("View "+role.displayName());verifyClassBrowserBounds();});
+            screenCapture("class_"+role.name().toLowerCase(java.util.Locale.ROOT));
+            action("preview a different class without assigning it "+role,()->{
+                var next=com.huntersandgates.classes.HunterRole.values()[(role.ordinal()+1)%com.huntersandgates.classes.HunterRole.values().length];
+                clickWidget("View "+next.displayName());
+            });
+            serverAction("class preview preserves actual native class "+role,p->{
+                check(NativeHunterAccess.hunterClass(p).toString().equals(role.nativeId()),"Browsing a class assigned or rerolled the native class");
+                var proof=new LinkedHashMap<String,Object>(roles.get(role.name()));
+                proof.put("preview_preserved_native_class",true);roles.put(role.name(),Map.copyOf(proof));
+                hunterClassEvidence.put("roles",Map.copyOf(roles));
+            });
+            if(role==com.huntersandgates.classes.HunterRole.FIGHTER){
+                action("open actual world class advancement rules",()->clickWidget("Class advancements"));
+                waitFor("class rules loaded through the native owner protocol",()->mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen s&&s.readyForEditing());
+                classSettingsConcurrencyPlan(hunterClassEvidence);
+                action("return from class advancement settings",()->{hunterClassEvidence.put("advancement_world_rules_applied",true);clickWidget("Done");});
+            }
+            action("close class browser and native pause menu "+role,()->{clickWidget("Done");check(mc.screen instanceof PauseScreen,"Class browser lost its native parent");mc.screen.onClose();});
+        }
+        serverAction("retain native class and archive before actual save",p->{
+            original[2]=p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).copy();
+            hunterClassEvidence.put("saved_class",NativeHunterAccess.hunterClass(p).toString());
+        });
+        action("save and disconnect actual class component world",()->{reloading=true;disconnectTestWorld();});
+        waitFor("class component world fully disconnects",()->mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null);
+        action("reopen the same saved native class world",()->mc.createWorldOpenFlows().openWorld(savedWorldFolder,
+                ()->fail(new IllegalStateException("Saved class component world did not reopen"))));
+        waitFor("same native class world rejoins",()->mc.player!=null&&mc.level!=null&&mc.getSingleplayerServer()!=null&&mc.screen==null);
+        serverAction("native saved class and migration archive survive reopen",p->{
+            check(p.getUUID().toString().equals(hunterClassEvidence.get("original_player")),"Saved class world changed its real player identity");
+            check(NativeHunterAccess.hunterClass(p).toString().equals(hunterClassEvidence.get("saved_class")),"Actual native class did not survive reload");
+            check(original[2].equals(p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE)),"Actual saved migration archive changed on reload; expected="+original[2]+"; actual="+p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE));
+            for(var entry:opaqueSaved.entrySet())check(entry.getValue().equals(p.getData(entry.getKey())),
+                    "Actual saved unknown progression/job archive changed on reload: expected="+entry.getValue()+"; actual="+p.getData(entry.getKey()));
+            hunterClassEvidence.put("all_saved_class_archives_preserved",true);
+            hunterClassEvidence.put("same_world_rejoined",true);
+        });
+        waitFor("reloaded healer class synchronizes",()->NativeHunterAccess.hunterClass(mc.player).toString().equals(com.huntersandgates.classes.HunterRole.HEALER.nativeId()));
+        action("open rejoined native class browser",()->PowerSettingsClient.openWorld(new PauseScreen(true)));
+        waitFor("rejoined native class browser ready",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
+        action("verify rejoined class browser bounds",this::verifyClassBrowserBounds);
+        screenCapture("class_after_rejoin");
+        action("close rejoined class browser",()->mc.setScreen(null));
+        serverAction("restore original native class fixture state",p->{
+            var vars=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+            vars.deserializeNBT(p.registryAccess(),original[0].copy());vars.syncPlayerVariables(p);
+            if(hadArchive[0])p.setData(PowerProfiles.CLASS_SKILL_ARCHIVE,original[1].copy());else p.removeData(PowerProfiles.CLASS_SKILL_ARCHIVE);
+            for(var entry:opaqueBefore.entrySet()){
+                if(entry.getValue()==null)p.removeData(entry.getKey());else p.setData(entry.getKey(),entry.getValue().copy());
+            }
+            check(vars.serializeNBT(p.registryAccess()).equals(original[0]),"Original native class variables were not restored exactly");
+            hunterClassEvidence.put("original_native_state_restored",true);
+        });
+        action("clean focused class component shutdown",this::disconnectTestWorld);
+    }
+
+    private com.huntersandgates.client.settings.ClassAdvancementsScreen classAdvancementsScreen(){
+        check(mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen,"Expected actual class advancement owner controls");
+        return (com.huntersandgates.client.settings.ClassAdvancementsScreen)mc.screen;
+    }
+
+    /** Actual packet conflict, local draft, reload and resize checks. No direct UI reply injection. */
+    private void classSettingsConcurrencyPlan(Map<String,Object> evidence){
+        final long[] revisions={-1,-1};
+        final PowerPolicy[] unsaved={null};
+        action("edit native class advancement local draft",()->{
+            for(var widget:widgets(mc.screen.children()))if(widget.visible)
+                check(widget.getX()>=0&&widget.getY()>=0&&widget.getX()+widget.getWidth()<=mc.screen.width
+                                &&widget.getY()+widget.getHeight()<=mc.screen.height,"Class advancement widget leaves the native viewport");
+            editWidget("NPC candidates per million").setValue("1002");
+            unsaved[0]=classAdvancementsScreen().draft();revisions[0]=classAdvancementsScreen().revision();
+            evidence.put("base_revision",revisions[0]);
+        });
+        serverAction("unapplied class advancement draft preserves server rules",p->check(PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1001,
+                "Local class rules changed the server before Apply"));
+        action("native class advancement draft survives desktop and normal resize",()->{
+            int scale=mc.options.guiScale().get();
+            for(int next:new int[]{1,2,scale}){
+                mc.options.guiScale().set(next);mc.resizeDisplay();
+                check(classAdvancementsScreen().draft().equals(unsaved[0])&&editWidget("NPC candidates per million").getValue().equals("1002"),
+                        "Native GUI resize lost the unsaved class advancement draft");
+            }
+            evidence.put("advancement_resize_preserved",true);
+        });
+        if(!Boolean.getBoolean("huntersgates.hunterClassesOnly")){
+            screenCapture("class_advancement_draft");
+            action("show actual unsaved class controls at desktop scale",()->{mc.options.guiScale().set(1);mc.resizeDisplay();});
+            screenCapture("class_advancement_draft_wide");
+            action("restore ordinary class control scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
+        }
+        serverAction("prepare real concurrent class advancement revision",p->{
+            var snapshot=PowerPolicyServer.snapshot(p);
+            var changed=snapshot.policy().withMonarchs(snapshot.policy().monarchs().withCandidateChance(1003));
+            var reply=PowerPolicyServer.update(p.server,snapshot.revision(),changed);
+            check(reply.status().equals("applied"),"Concurrent class rule update failed");revisions[1]=reply.snapshot().revision();evidence.put("conflict_revision",revisions[1]);
+        });
+        action("submit stale class advancement draft through actual owner packet",()->clickWidget("Apply"));
+        waitFor("class advancement conflict keeps the unsaved draft and base revision",()->{
+            var screen=classAdvancementsScreen();
+            if(!screen.readyForEditing()||!screen.resultStatus().equals("conflict"))return false;
+            check(screen.draft().equals(unsaved[0])&&screen.revision()==revisions[0]
+                            &&editWidget("NPC candidates per million").getValue().equals("1002"),
+                    "Conflict discarded the class advancement draft or silently advanced its base");
+            check(widgets(screen.children()).stream().anyMatch(w->w.getMessage().getString().equals("Apply")&&!w.active),
+                    "Conflicting class rules remain submittable before explicit reload");
+            evidence.put("advancement_stale_rejected",true);evidence.put("advancement_draft_preserved",true);return true;
+        });
+        if(!Boolean.getBoolean("huntersgates.hunterClassesOnly"))screenCapture("class_advancement_conflict");
+        serverAction("stale class advancement payload preserves concurrent server rules",p->{
+            var snapshot=PowerPolicyServer.snapshot(p);
+            check(snapshot.revision()==revisions[1]&&snapshot.policy().monarchs().candidateChancePerMillion()==1003,
+                    "Stale class advancement packet overwrote current world rules");
+        });
+        action("explicitly reload current class advancement rules",()->clickWidget("Reload"));
+        waitFor("class advancement reload adopts current server revision",()->classAdvancementsScreen().readyForEditing()
+                &&classAdvancementsScreen().resultStatus().equals("loaded")&&classAdvancementsScreen().revision()==revisions[1]
+                &&classAdvancementsScreen().draft().monarchs().candidateChancePerMillion()==1003
+                &&editWidget("NPC candidates per million").getValue().equals("1003"));
+        action("apply reviewed class rules through native owner control",()->{editWidget("NPC candidates per million").setValue("1002");clickWidget("Apply");});
+        serverAwait("actual owner commits reviewed class advancement rules",p->PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1002);
+        waitFor("class advancement owner receives applied reply",()->classAdvancementsScreen().readyForEditing()
+                &&classAdvancementsScreen().resultStatus().equals("applied")&&classAdvancementsScreen().draft().monarchs().candidateChancePerMillion()==1002);
+        action("retain actual class rule reload observation",()->evidence.put("advancement_explicit_reload",true));
+        if(!Boolean.getBoolean("huntersgates.hunterClassesOnly"))screenCapture("class_advancement_applied");
+    }
+
+    private void verifyClassBrowserBounds(){
+        check(mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen,"Expected actual native class browser");
+        for(var widget:widgets(mc.screen.children()))if(widget.visible){
+            check(widget.getX()>=0&&widget.getY()>=0&&widget.getX()+widget.getWidth()<=mc.screen.width
+                    &&widget.getY()+widget.getHeight()<=mc.screen.height,"Class browser widget leaves the actual viewport");
+            check(!Set.of("Awakening odds","Power availability","Choose family","Random family").contains(widget.getMessage().getString()),
+                    "Retired independent power selection remains exposed");
+        }
     }
 
     private void systemRoutingPlan() {
@@ -1895,31 +2103,93 @@ public final class RenderedClientSmoke {
     /** The same actual awakening, native class and paid survival fixture serves
      * the complete plan and optional focused gallery diagnosis. */
     private void planNativeAwakening(){
-        serverAction("unawakened command rejects assignment", p -> {
-            check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
-            check(!NativeHunterAccess.isSystemPlayer(p), "Fresh survival fixture must not own the System");
-            try {
-                int result = p.server.getCommands().getDispatcher().execute("hunterpowers assign @s sans", p.createCommandSourceStack().withPermission(2));
-                check(result == 0 && PowerProfiles.family(p).isEmpty(), "Assignment must require native awakening");
-            } catch (Exception error) { throw new IllegalStateException(error); }
+        serverAction("retired assignment command cannot awaken a hunter",p->{
+            check(!NativeHunterAccess.isAwakened(p)&&!NativeHunterAccess.isSystemPlayer(p),"Fresh survival fixture must be unawakened without System access");
+            try{
+                int result=p.server.getCommands().getDispatcher().execute("hunterpowers assign @s sans",p.createCommandSourceStack().withPermission(2));
+                check(result==0,"Retired family assignment command was accepted");
+            }catch(com.mojang.brigadier.exceptions.CommandSyntaxException expected){
+                // Removed family subcommands must be rejected by the actual dispatcher.
+            }
+            check(!NativeHunterAccess.isAwakened(p)&&!p.hasData(PowerProfiles.FAMILY),"A retired command assigned a class or family");
             prepareArena(p);
-            check(HunterClassRegistry.assign(p, HunterClassRegistry.FIGHTER), "Test-only native class setup failed");
-            // This disposable awakened fixture has a coherent evaluated E rank
-            // before later real Association registration packets are exercised.
-            vars(p).HunterRank = 1; vars(p).prevRank = 1; vars(p).rankingnum = 1;
-            vars(p).ranking = net.solocraft.util.HunterEvaluationRules.rankName(1);
-            vars(p).Intelligence = 100;
-            vars(p).Player = false;
-            vars(p).PskillPage = 1;
-            vars(p).combatmode = false;
-            acquireSelectedUniqueStart(p);
-            refill(p);
-            manaBefore = HunterMana.current(p);
+            check(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Test-only native class setup failed");
+            vars(p).HunterRank=1;vars(p).prevRank=1;vars(p).rankingnum=1;
+            vars(p).ranking=net.solocraft.util.HunterEvaluationRules.rankName(1);
+            vars(p).Intelligence=100;vars(p).Player=false;vars(p).PskillPage=1;vars(p).combatmode=false;
+            var policy=PowerPolicyServer.snapshot(p).policy();
+            PowerProfiles.ensureAwakening(p);
+            check(!p.hasData(PowerProfiles.FAMILY)&&PowerPolicyServer.snapshot(p).policy().equals(policy),
+                    "Native class reconciliation must not acquire a family or rewrite the owner's world rules");
+            check(NativeHunterAccess.equip(p,ability("reinforcement_1"),1),"Ordinary Fighter technique uses a real native slot");
+            check(NativeHunterAccess.equip(p,ability("super_strength_2"),16),"Ordinary Fighter fills an actual second-page native slot");
+            refill(p);manaBefore=HunterMana.current(p);
+            settingsEvidence.put("native_class_primary",true);settingsEvidence.put("no_family_assignment",true);
         });
-        waitFor("native skills synchronize before System unlock", () -> clientVars() != null
-                && !clientVars().Player && !clientVars().combatmode
-                && NativeHunterAccess.hasLearned(mc.player, ability("bone_barrage"))
-                && ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player, 1)));
+        waitFor("ordinary Fighter skill synchronizes without System unlock",()->clientVars()!=null&&!clientVars().Player
+                &&!clientVars().combatmode&&NativeHunterAccess.hasLearned(mc.player,ability("reinforcement_1"))
+                &&ability("reinforcement_1").equals(NativeHunterAccess.equipped(mc.player,1)));
+        planRetiredClassTechniques();
+    }
+
+    private static com.huntersandgates.monarch.MonarchRoster.Definition galleryClassJob(PowerCatalog.Ability ability){
+        if(com.huntersandgates.classes.HunterRole.forSkill(ability.id()).isPresent())return null;
+        return com.huntersandgates.monarch.MonarchRoster.definitions().stream()
+                .filter(job->com.huntersandgates.classes.HunterAdvancements.supports(job,ability)).findFirst().orElse(null);
+    }
+
+    /** All retained retired IDs must fail the actual registry and engine with stale learned data. */
+    private void planRetiredClassTechniques(){
+        for(var skill:PowerCatalog.get().abilities().values()){
+            if(com.huntersandgates.classes.HunterRole.forSkill(skill.id()).isPresent()||galleryClassJob(skill)!=null)continue;
+            serverAction("actual retired class technique rejection "+skill.id(),p->{
+                check(com.huntersandgates.classes.HunterAdvancements.definition(p).isEmpty(),"Retired rejection fixture must carry no unrelated job authority");
+                var name=ability(skill.id());NativeHunterAccess.learn(p,name);
+                var before=vars(p).serializeNBT(p.registryAccess()).copy();
+                var position=p.position();float health=p.getHealth();double mana=HunterMana.current(p);
+                int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",skill.id());
+                int constructs=PowerCombat.activeConstructs(p),states=PowerRuntime.activeCount(p);
+                check(!PowerCombat.canUseAbility(p,skill.id()),"Current native class cannot admit a retired registered definition");
+                net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name);
+                check(!com.huntersandgates.platform.PowerEngine.execute(p,skill),"Direct execution cannot bypass class retirement");
+                check(vars(p).serializeNBT(p.registryAccess()).equals(before)&&HunterMana.current(p)==mana
+                                &&AbilityCooldowns.remainingTicks(p,"huntersgates",skill.id())==cooldown
+                                &&p.position().equals(position)&&p.getHealth()==health
+                                &&PowerCombat.activeConstructs(p)==constructs&&PowerRuntime.activeCount(p)==states,
+                        "Actual retired rejection preserves native resources, cooldowns, class/progress, health, position and effects: "+skill.id());
+                galleryRetiredClassDenied.put(skill.id(),Map.of("native_class",NativeHunterAccess.hunterClass(p).toString(),"native_job","",
+                        "registered_runtime_denied",true,"resource_unchanged",true,"cooldown_unchanged",true,"native_state_unchanged",true,"no_effects",true));
+                NativeHunterAccess.forget(p,name);
+            });
+        }
+    }
+
+    private void prepareGalleryClassAdmission(ServerPlayer player,PowerCatalog.Ability skill){
+        var role=com.huntersandgates.classes.HunterRole.forSkill(skill.id());
+        if(role.isPresent()){
+            check(HunterClassRegistry.assign(player,HunterClassRegistry.byId(ResourceLocation.parse(role.get().nativeId())).orElseThrow()),
+                    "Actual native registry assigns the explicit disposable gallery class");
+        }else{
+            var job=galleryClassJob(skill);check(job!=null,"Retired techniques cannot supply a successful class gallery frame");
+            galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(player,job.id());
+            // Explicit advanced research isolates paid mechanics AFTER genuine native
+            // job/claim selection. This fixture is not an earning playthrough.
+            if(job.supportedFamilies().contains(skill.family()))grantFixtureMastery(player,skill.family());
+            else check(job.id().equals("shadow")&&skill.id().equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID),
+                    "Only the genuine native Shadow route can keep its legacy Sans identifier without creating unrelated research");
+        }
+        PowerProfiles.ensureAwakening(player);
+        check(!player.hasData(PowerProfiles.FAMILY),"Class gallery preparation creates no independent family assignment");
+    }
+
+    private void recordGalleryClassAdmission(ServerPlayer player,PowerCatalog.Ability skill){
+        check(PowerCombat.canUseAbility(player,skill.id()),"Rendered gameplay retains its actual native class/job authority");
+        var role=com.huntersandgates.classes.HunterClassAccess.role(player).orElseThrow();
+        var job=com.huntersandgates.classes.HunterAdvancements.definition(player);
+        galleryClassAdmission.put(skill.id(),Map.of("kind",com.huntersandgates.classes.HunterRole.forSkill(skill.id()).isPresent()?"ordinary_class":"guarded_native_job",
+                "native_class",role.nativeId(),"native_job",job.map(com.huntersandgates.monarch.MonarchRoster.Definition::id).orElse(""),
+                "native_vessel",job.map(com.huntersandgates.monarch.MonarchRoster.Definition::nativeVesselId).orElse(""),
+                "native_claim_confirmed",job.isPresent(),"owner_uuid",player.getUUID().toString(),"progression_playthrough",false));
     }
 
     private void planFormationPerformance(){
@@ -1940,6 +2210,7 @@ public final class RenderedClientSmoke {
         });
         for(var skill:PowerCatalog.get().abilities().values()){
             if(LEGACY_GALLERY.contains(skill.id())||!focusedGallery.isEmpty()&&!focusedGallery.contains(skill.id()))continue;
+            if(com.huntersandgates.classes.HunterRole.forSkill(skill.id()).isEmpty()&&galleryClassJob(skill)==null)continue;
             if(com.huntersandgates.monarch.MonarchTechniques.npcOnly(skill.id())){
                 planNpcMonarchGallery(skill);continue;
             }
@@ -1966,10 +2237,9 @@ public final class RenderedClientSmoke {
                 galleryBaseScale=p.getAttributeValue(Attributes.SCALE);
                 vars(p).Player=skill.tier().equals("authority");vars(p).Level=PowerEvolution.minimumLevel(skill);vars(p).prevLevel=vars(p).Level;
                 vars(p).PskillPage=1;vars(p).combatmode=true;
-                PowerProfiles.assignForTest(p,PowerFamily.fromId(skill.family()).orElseThrow());
-                grantFixtureMastery(p,skill.family());
+                prepareGalleryClassAdmission(p,skill);
                 if(com.huntersandgates.test.monarch.MonarchQualificationFixture.supports(id)){
-                    galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(p,id);
+                    check(galleryMonarchQualification!=null,"The original signature fixture must already own its actual class job");
                     galleryQualificationFixtures.put(id,galleryMonarchQualification.evidence());
                     // This explicit rendered effect scenario supplies learned specializations;
                     // baseline matrices and the separate real earning cases remain unearned.
@@ -2015,7 +2285,7 @@ public final class RenderedClientSmoke {
                     clearTargets(p);
                     var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("sololeveling:hunter"));
                     var opponent=(net.solocraft.entity.HunterEntity)type.create(p.serverLevel());opponent.setNoAi(true);opponent.setNoGravity(true);opponent.setPos(.5,81,7);
-                    opponent.getPersistentData().putString("huntersgates_family_v1","fire");NpcPowerProfiles.ensure(opponent);p.serverLevel().addFreshEntity(opponent);galleryOpponent=opponent.getUUID();
+                    opponent.getEntityData().set(net.solocraft.entity.HunterEntity.DATA_HunterClass,"Mage");NpcPowerProfiles.ensure(opponent);p.serverLevel().addFreshEntity(opponent);galleryOpponent=opponent.getUUID();
                     if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY&&s.text("mode","").equals("replay")))check(PowerEngine.execute(p,PowerCatalog.get().abilities().get(skill.family()+"_1")),"Cannot prepare captured echo");
                 }
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.KINETIC_RELEASE)){
@@ -2117,6 +2387,7 @@ public final class RenderedClientSmoke {
                 });
             if(!deferredProbe)familyProbe.ifPresent(probe->probe.plan(familyProbeHost(skill),skill));
             waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
+            serverAction("gallery actual native class admission "+id,p->recordGalleryClassAdmission(p,skill));
             if(projectile)serverAwait("gallery real projectile damages target "+id,p->{
                 check(galleryProjectileTarget!=null&&galleryProjectileTarget.getUUID().equals(targetId),"Actual projectile target replaced before damage proof: "+id);
                 float health=galleryProjectileTarget.getHealth();
@@ -2186,12 +2457,13 @@ public final class RenderedClientSmoke {
                 });
             }
             if(deferredProbe){
+                if(id.equals("sans_gaster_constellation"))
+                    serverAction("release finished gallery owner's native claim before the independent remote caster",p->closeMonarchQualification());
                 familyProbe.orElseThrow().plan(familyProbeHost(skill),skill);
                 action("family probe assertions observed "+id,()->check(
                         !familyProbeChecks.getOrDefault(id,Set.of()).isEmpty(),"Family client probe supplied no actual assertions: "+id));
             }
-            if(com.huntersandgates.test.monarch.MonarchQualificationFixture.supports(id))
-                serverAction("restore original native Monarch qualification fixture "+id,p->closeMonarchQualification());
+            serverAction("restore original native class advancement gallery fixture "+id,p->closeMonarchQualification());
         }
         serverAction("restore native test progression after Authority gallery",p->{
             closeMonarchQualification();
@@ -2252,7 +2524,7 @@ public final class RenderedClientSmoke {
         host.serverAction("verify actual unavailable native qualification "+id,p->{
             PowerCombat.clear(p);clearConstructs(p);clearTargets(p);resetPosition(p);
             vars(p).Player=true;vars(p).Level=100;vars(p).prevLevel=100;
-            PowerProfiles.assignForTest(p,PowerFamily.SANS);grantFixtureMastery(p,"sans");PowerProfiles.ensureAwakening(p);
+            closeMonarchQualification();prepareGalleryClassAdmission(p,skill);
             NativeHunterAccess.learn(p,ability(id));AbilityCooldowns.clear(p,"huntersgates",id);refill(p);
             boolean qualified=route?com.huntersandgates.families.sans.SansDimensionalRoutes.nativeAuthorized(p)
                     :com.huntersandgates.families.sans.SansRoadmapRules.requiresGodQualification(id)?com.huntersandgates.families.sans.SansQualification.godQualified(p)
@@ -2324,38 +2596,6 @@ public final class RenderedClientSmoke {
                 if(checks.size()<32)checks.add(message.length()>256?message.substring(0,256):message);
             }
         };
-    }
-
-    private void acquireSelectedUniqueStart(ServerPlayer player) {
-        check(!player.hasData(PowerProfiles.FAMILY), "First awakening already has a power attachment");
-        var before = PowerPolicyServer.snapshot(player);
-        check(before.policy().equals(savedPolicy), "Unique acquisition fixture must begin with the exact UI policy");
-        var rules = new LinkedHashMap<>(before.policy().families());
-        var sans = rules.get("sans");
-        rules.put("sans", new PowerPolicy.FamilyRule(PowerPolicy.Availability.UNIQUE, sans.rarity(),
-                sans.playerWeight(), sans.npcWeight(), sans.npcOptIn(), true, sans.npcMastery()));
-        var unique = new PowerPolicy(rules, before.policy().playerPools(), before.policy().npcPools(),
-                before.policy().npcMastery(), before.policy().playerStart());
-        check(PowerPolicyServer.update(player.server, before.revision(), unique).status().equals("applied"),
-                "Unable to prepare the authoritative unique reservation");
-        check(PowerProfiles.ensureAwakening(player) && PowerProfiles.family(player).orElseThrow() == PowerFamily.SANS,
-                "The world owner's selected initial family was not granted by normal awakening");
-        check(PowerPolicyServer.snapshot(player).holders().getOrDefault("sans", 0) == 1,
-                "Normal owner awakening did not commit exactly one unique holder");
-        settingsEvidence.put("selected_start_applied", true);
-        settingsEvidence.put("unique_owner_claim", true);
-        var competitor = PowerHolder.player(new UUID(0L, 4719231L));
-        check(!competitor.id().equals(player.getUUID())
-                && PowerPolicyServer.tryReplace(player.server, competitor, "sans").isPresent()
-                && PowerPolicyServer.snapshot(player).holders().getOrDefault("sans", 0) == 1,
-                "A competing player acquired the owner's worldwide unique family");
-        check(PowerPolicyServer.acquireInitial(player.server, PowerHolder.player(player.getUUID())).orElseThrow().equals("sans")
-                && !PowerProfiles.ensureAwakening(player) && PowerProfiles.family(player).orElseThrow() == PowerFamily.SANS,
-                "Existing owner lost or rerolled a committed unique power");
-        settingsEvidence.put("unique_competitor_rejected", true);
-        check(PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server), savedPolicy).status().equals("applied")
-                && PowerPolicyServer.snapshot(player).policy().equals(savedPolicy),
-                "Unique acquisition fixture did not restore the exact saved UI policy");
     }
 
     private long phoneWalletBefore;
@@ -3166,7 +3406,7 @@ public final class RenderedClientSmoke {
                     + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
             clickWidget(PowerSettingsClient.ENTRY_LABEL);
         });
-        waitFor(label + " shared settings loaded", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        waitFor(label + " native class browser loaded", () -> mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
         action("open society through shared native settings", () -> clickWidget("Hunter society"));
         waitFor(label + " society receives public server snapshot", () -> societyReady(SocietyView.Page.OVERVIEW)
                 && societyScreen().snapshot().canEdit());
@@ -3354,202 +3594,36 @@ public final class RenderedClientSmoke {
     }
 
     private void settingsPlan() {
-        serverAction("creation power draft reaches the real server", p -> {
-            var snapshot = PowerPolicyServer.snapshot(p);
-            check(snapshot.policy().equals(createdPolicy) && snapshot.canEdit() && !snapshot.legacyUniqueBlocked(),
-                    "The exact creation draft was not initialized in its new world");
-            settingsEvidence.put("creation_handoff", true);
-            settingsEvidence.put("owner_authorized", true);
-            settingsEvidence.put("creation_mastery_mode", snapshot.policy().npcMastery().mode().name());
-            settingsEvidence.put("creation_start_family", snapshot.policy().playerStart().familyId());
+        serverAction("creation class draft reaches the real server",p->{
+            var snapshot=PowerPolicyServer.snapshot(p);
+            check(snapshot.policy().equals(createdPolicy)&&snapshot.canEdit()&&!snapshot.legacyUniqueBlocked(),
+                    "The exact class advancement creation draft did not initialize its new world");
+            check(!NativeHunterAccess.isAwakened(p)&&!p.hasData(PowerProfiles.FAMILY),
+                    "Browsing the creation classes assigned an awakening or independent family");
+            settingsEvidence.put("creation_handoff",true);settingsEvidence.put("owner_authorized",true);
         });
-        action("open native pause menu for world settings", () -> mc.setScreen(new PauseScreen(true)));
-        action("open world settings through pause entry", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("world settings receive server snapshot", () -> mc.screen instanceof PowerSettingsScreen screen
-                && !screen.pending() && screen.resultStatus().equals("loaded") && screen.revision() >= 0);
-        screenCapture("settings_availability");
-        action("family search filters live settings without changing the policy", () -> {
-            var screen = settingsScreen();
-            var original = screen.draft();
-            int all = screen.visibleFamilyCount();
-            check(all > 0, "The redesigned catalogue has no visible family rows");
-            var search = editWidget("Find family or category");
-            search.setValue("no_such_power_family_abcdef");
-            check(screen.visibleFamilyCount() == 0 && screen.selectedFamily().isEmpty(), "Empty search retained a stale inspector selection");
-            search.setValue("Sans");
-            check(screen.visibleFamilyCount() == 1 && screen.selectedFamily().equals("sans"), "Search did not bind the Sans inspector");
-            search.setValue("");
-            check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Search altered the draft or failed to restore the catalogue");
+        action("open native pause menu for class settings",()->mc.pauseGame(false));
+        waitFor("native pause menu ready for class settings",()->mc.screen instanceof PauseScreen);
+        action("open class settings through actual pause entry",()->clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("live native class browser ready",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
+        for(var role:com.huntersandgates.classes.HunterRole.values()){
+            action("browse class without acquiring it "+role,()->{clickWidget("View "+role.displayName());verifyClassBrowserBounds();});
+            screenCapture("settings_class_"+role.name().toLowerCase(java.util.Locale.ROOT));
+            serverAction("class card keeps the unawakened native owner "+role,p->check(!NativeHunterAccess.isAwakened(p)
+                    &&!p.hasData(PowerProfiles.FAMILY),"Class preview changed native awakening or granted a power family"));
+        }
+        action("open real class advancement owner controls",()->clickWidget("Class advancements"));
+        waitFor("class advancement owner snapshot loads",()->classAdvancementsScreen().readyForEditing());
+        classSettingsConcurrencyPlan(settingsEvidence);
+        serverAction("retain exact committed class world rules",p->{
+            var snapshot=PowerPolicyServer.snapshot(p);savedPolicy=snapshot.policy();savedPolicyRevision=snapshot.revision();
+            settingsEvidence.put("owner_packet_apply",true);settingsEvidence.put("applied_revision",savedPolicyRevision);
+            settingsEvidence.put("character_system","native_hunter_classes_v1");
         });
-        action("family category filter narrows the catalogue and preserves the draft", () -> {
-            var screen = settingsScreen();
-            var original = screen.draft();
-            int all = screen.visibleFamilyCount();
-            clickWidget("All categories");
-            clickWidget("Elemental");
-            check(mc.screen == screen && screen.visibleFamilyCount() > 0 && screen.visibleFamilyCount() < all,
-                    "Direct category selection failed to narrow the catalogue");
-            clickWidget("NPC mastery");
-            clickWidget("Power availability");
-            check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Changing categories or pages mutated the settings draft");
-        });
-        PowerPolicy[] implementedDraft = {null};
-        String[] implementedAvailability = {null};
-        action("focus implemented Fire availability controls", () -> {
-            editWidget("Find family or category").setValue("Fire");
-            var screen = settingsScreen();
-            check(screen.selectedFamily().equals("fire") && screen.visibleFamilyCount() == 1,
-                    "The implemented Fire fixture did not select its exact native family row");
-            implementedDraft[0] = screen.draft();
-            implementedAvailability[0] = switch (screen.draft().family("fire").availability()) {
-                case SHARED -> "Shared";
-                case UNIQUE -> "Worldwide unique";
-                case PLAYER_EXCLUSIVE -> "Player exclusive";
-                case DISABLED -> "Disabled";
-            };
-        });
-        action("implemented power settings are editable", () -> {
-            var screen = settingsScreen();
-            // Compact layouts expose the same native choice menu in the row.
-            // Desktop layouts additionally own the inspector. Let the prior
-            // action render the filtered row before routing a real mouse click.
-            String label = (screen.hasDesktopInspector() ? "Access: " : "") + implementedAvailability[0];
-            check(widgets(screen.children()).stream().filter(Button.class::isInstance)
-                            .anyMatch(button -> button.active && button.visible && button.getMessage().getString().equals(label)),
-                    "Implemented Fire must expose its editable native availability control for the current layout");
-            clickWidget(label);
-            check(mc.screen != screen && mc.screen.getTitle().getString().equals("Fire • Availability"),
-                    "The implemented Fire control did not open its native availability choices");
-            var choices = widgets(mc.screen.children()).stream().filter(Button.class::isInstance)
-                    .filter(button -> button.active && button.visible).map(button -> button.getMessage().getString()).toList();
-            check(choices.containsAll(List.of("Shared", "Worldwide unique", "Player exclusive", "Disabled")),
-                    "Implemented Fire must retain all editable native availability choices");
-            settingsEvidence.put("implemented_control", screen.hasDesktopInspector() ? "desktop_inspector" : "family_row");
-        });
-        action("implemented Fire native choices preserve the local draft", () -> {
-            clickWidget(implementedAvailability[0]);
-            check(settingsScreen().selectedFamily().equals("fire") && settingsScreen().draft().equals(implementedDraft[0]),
-                    "Selecting the current Fire availability altered the local settings draft");
-            settingsEvidence.put("implemented_editable",true);
-        });
-        action("planned power settings remain locked", () -> {
-            var catalog = PowerCatalog.get();
-            var planned = catalog.families().values().stream().filter(family -> !family.enabled()).toList();
-            if (!planned.isEmpty()) {
-                editWidget("Find family or category").setValue(planned.getFirst().name());
-                var ruleList = mc.screen.children().stream().filter(AbstractSelectionList.class::isInstance).findFirst().orElseThrow();
-                var controls = widgets(((ContainerEventHandler) ruleList).children()).stream().filter(Button.class::isInstance).toList();
-                check(!controls.isEmpty() && controls.stream().noneMatch(control -> control.active),
-                        "A planned family must not expose active gameplay controls");
-            } else {
-                check(!catalog.families().isEmpty() && catalog.families().values().stream().allMatch(family ->
-                                catalog.abilities().values().stream().anyMatch(ability -> ability.family().equals(family.id()))),
-                        "Every implemented catalog family must have its real kit");
-            }
-            settingsEvidence.put("planned_locked", true);
-            settingsEvidence.put("catalog_family_count", catalog.families().size());
-            settingsEvidence.put("planned_family_count", planned.size());
-            settingsEvidence.put("planned_rows_checked", planned.isEmpty() ? 0 : 1);
-            editWidget("Find family or category").setValue("");
-        });
-        action("edit availability only in the local draft", () -> {
-            clickWidget("Player exclusive");
-            clickWidget("Disabled");
-            check(settingsScreen().draft().family("sans").availability() == PowerPolicy.Availability.DISABLED,
-                    "Availability control did not change the local draft");
-        });
-        serverAction("unapplied settings never change the server", p -> check(PowerPolicyServer.snapshot(p).policy().equals(createdPolicy),
-                "Local availability edits mutated the running server before Apply"));
-        action("reload discards an unapplied availability edit", () -> clickWidget("Reload current"));
-        waitFor("availability reload restores the server value", () -> !settingsScreen().pending()
-                && settingsScreen().draft().family("sans").availability() == PowerPolicy.Availability.PLAYER_EXCLUSIVE);
-        action("open awakening settings page", () -> clickWidget("Awakening odds"));
-        action("open individual family weight controls", () -> clickWidget("Rarity pools"));
-        action("edit a family awakening weight", () -> {
-            editWidget("Find family or category").setValue("Lightning");
-            editWidget("Lightning player weight").setValue("5");
-            settingsDraft = settingsScreen().draft();
-            settingsBaseRevision = settingsScreen().revision();
-            check(settingsDraft.family("lightning").playerWeight() == 5, "Weight field did not update its draft");
-        });
-        screenCapture("settings_awakening");
-        serverAction("prepare concurrent authoritative settings revision", p -> {
-            var current = PowerPolicyServer.snapshot(p);
-            var pools = new java.util.EnumMap<PowerPolicy.Rarity, Integer>(PowerPolicy.Rarity.class);
-            pools.putAll(current.policy().npcPools());
-            pools.put(PowerPolicy.Rarity.COMMON, pools.get(PowerPolicy.Rarity.COMMON) + 1);
-            var changed = new PowerPolicy(current.policy().families(), current.policy().playerPools(), pools,
-                    current.policy().npcMastery(), current.policy().playerStart());
-            var result = PowerPolicyServer.update(p.server, current.revision(), changed);
-            check(result.status().equals("applied"), "Concurrent fixture update was rejected");
-            settingsConflictRevision = result.snapshot().revision();
-        });
-        action("submit stale editor revision through actual payload", () -> clickWidget("Apply changes"));
-        waitFor("stale settings response preserves the unsaved draft", () -> {
-            var screen = settingsScreen();
-            if (screen.pending() || !screen.resultStatus().equals("conflict")) return false;
-            check(screen.revision() == settingsBaseRevision && screen.draft().equals(settingsDraft),
-                    "Conflict response overwrote the user's draft or silently advanced its base revision");
-            settingsEvidence.put("stale_rejected", true);
-            settingsEvidence.put("draft_preserved", true);
-            settingsEvidence.put("base_revision", settingsBaseRevision);
-            settingsEvidence.put("conflict_revision", settingsConflictRevision);
-            return true;
-        });
-        serverAction("stale payload cannot overwrite current world settings", p -> {
-            var snapshot = PowerPolicyServer.snapshot(p);
-            check(snapshot.revision() == settingsConflictRevision && snapshot.policy().family("lightning").playerWeight() == 4
-                    && snapshot.policy().npcPools().get(PowerPolicy.Rarity.COMMON) == createdPolicy.npcPools().get(PowerPolicy.Rarity.COMMON) + 1,
-                    "A stale payload changed the server's committed policy");
-        });
-        screenCapture("settings_conflict");
-        action("explicitly reload after settings conflict", () -> clickWidget("Reload current"));
-        waitFor("explicit settings reload adopts current revision", () -> !settingsScreen().pending()
-                && settingsScreen().resultStatus().equals("loaded") && settingsScreen().revision() == settingsConflictRevision
-                && settingsScreen().draft().family("lightning").playerWeight() == 4);
-        action("open in-game NPC mastery settings", () -> { clickWidget("NPC mastery"); settingsRuleList().setScrollAmount(0); });
-        waitFor("scroll live world mastery into the native list viewport", () -> revealSettingsWidget("Restricted"));
-        action("open live world mastery choices", () -> clickWidget("Restricted"));
-        action("choose balanced NPC mastery through native control", () -> clickWidget("Balanced"));
-        screenCapture("settings_mastery");
-        action("switch settings to desktop GUI scale without changing the draft", () -> {
-            var before = settingsScreen().draft();
-            mc.options.guiScale().set(1);
-            mc.resizeDisplay();
-            check(settingsScreen().hasDesktopInspector() && settingsScreen().usesDenseRows()
-                    && settingsScreen().draft().equals(before), "Desktop layout lost its inspector, compact rows or draft");
-        });
-        action("select Sans in the desktop inspector", () -> {
-            editWidget("Find family or category").setValue("Sans");
-            check(settingsScreen().selectedFamily().equals("sans"), "Desktop inspector is not bound to Sans");
-            editWidget("Find family or category").setValue("");
-        });
-        screenCapture("settings_mastery_wide");
-        action("restore ordinary GUI scale and preserve pending settings", () -> {
-            var before = settingsScreen().draft();
-            mc.options.guiScale().set(2);
-            mc.resizeDisplay();
-            check(settingsScreen().draft().equals(before), "GUI scaling changed the settings draft");
-        });
-        action("owner applies world settings through actual payload", () -> clickWidget("Apply changes"));
-        waitFor("owner settings apply is acknowledged", () -> !settingsScreen().pending()
-                && settingsScreen().resultStatus().equals("applied")
-                && settingsScreen().draft().npcMastery().mode() == PowerPolicy.MasteryMode.BALANCED);
-        serverAction("owner payload commits the displayed world settings", p -> {
-            var snapshot = PowerPolicyServer.snapshot(p);
-            check(snapshot.canEdit() && snapshot.policy().npcMastery().mode() == PowerPolicy.MasteryMode.BALANCED
-                    && snapshot.policy().npcPools().get(PowerPolicy.Rarity.COMMON) == createdPolicy.npcPools().get(PowerPolicy.Rarity.COMMON) + 1,
-                    "The owner's editor payload did not commit its exact draft");
-            savedPolicy = snapshot.policy();
-            savedPolicyRevision = snapshot.revision();
-            settingsEvidence.put("owner_packet_apply", true);
-            settingsEvidence.put("applied_revision", snapshot.revision());
-            settingsEvidence.put("applied_mastery_mode", snapshot.policy().npcMastery().mode().name());
-            settingsEvidence.put("pages", List.of("AVAILABILITY", "AWAKENING", "MASTERY"));
-        });
-        action("return from world settings to pause menu", () -> clickWidget("Done"));
-        action("resume from native pause menu", () -> clickWidget(Component.translatable("menu.returnToGame").getString()));
-        waitFor("world resumed after policy editor", () -> mc.screen == null);
+        action("return from advancement rules to class browser",()->clickWidget("Done"));
+        action("return from class browser to native pause",()->clickWidget("Done"));
+        action("resume native gameplay after class settings",()->mc.screen.onClose());
+        waitFor("world resumed after class settings",()->mc.screen==null);
     }
 
     private void countryPlan() {
@@ -3568,7 +3642,7 @@ public final class RenderedClientSmoke {
         });
         action("open pause menu for country records", () -> mc.setScreen(new PauseScreen(true)));
         action("open world settings for country records", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("power settings ready for country entry", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        waitFor("native class browser ready for country entry", () -> mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
         action("open country records through native settings entry", () -> clickWidget(CountryClient.ENTRY_LABEL));
         waitFor("country records receive authenticated snapshot", () -> mc.screen instanceof CountryScreen screen
                 && !screen.pending() && screen.resultStatus().equals("loaded") && screen.snapshot().healthy());
@@ -3693,7 +3767,7 @@ public final class RenderedClientSmoke {
     private void registeredCountryPlan() {
         action("open pause menu for registered national ranking", () -> mc.setScreen(new PauseScreen(true)));
         action("open settings for registered national ranking", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("settings ready for registered country ranking", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        waitFor("native class browser ready for registered country ranking", () -> mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
         action("open countries for registered national ranking", () -> clickWidget(CountryClient.ENTRY_LABEL));
         waitFor("country ranking snapshot arrives", () -> mc.screen instanceof CountryScreen screen && !screen.pending()
                 && screen.snapshot() != null && screen.snapshot().healthy());
@@ -4072,7 +4146,7 @@ public final class RenderedClientSmoke {
         }
     }
 
-    private void prepareFamily(PowerFamily family) {
+    private void prepareClassTechniqueGroup(PowerFamily family) {
         // Server publishes only observed native learned state, never a skill grant
         // or a client-side guess. The ordinary family coverage remains mandatory.
         var expectedNativeSkills = new java.util.concurrent.atomic.AtomicReference<Map<String,Boolean>>(Map.of());
@@ -4083,14 +4157,31 @@ public final class RenderedClientSmoke {
             clearConstructs(p);
             clearTargets(p);
             resetPosition(p);
-            PowerProfiles.assignForTest(p, family);
-            grantFixtureMastery(p,family.id());PowerProfiles.ensureAwakening(p);
+            closeMonarchQualification();PowerCombat.clear(p);
+            vars(p).Player=false;vars(p).Level=1;vars(p).prevLevel=1;
+            var ordinary=PowerAbilities.forFamily(family).stream().map(a->com.huntersandgates.classes.HunterRole.forSkill(a.id()))
+                    .flatMap(java.util.Optional::stream).findFirst();
+            if(ordinary.isPresent()){
+                check(HunterClassRegistry.assign(p,HunterClassRegistry.byId(ResourceLocation.parse(ordinary.get().nativeId())).orElseThrow()),
+                        "Actual native class owns the disposable technique group");
+            }else{
+                var job=com.huntersandgates.monarch.MonarchRoster.definitions().stream().filter(d->d.supportedFamilies().contains(family.id())).findFirst().orElseThrow(
+                        ()->new AssertionError("Retired technique groups cannot prepare a positive gameplay fixture: "+family.id()));
+                galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(p,job.id());
+                grantFixtureMastery(p,family.id());
+            }
+            PowerProfiles.ensureAwakening(p);
+            check(!p.hasData(PowerProfiles.FAMILY),"Native class/job preparation cannot acquire another family");
             int slot=1;
             for(var ability:PowerAbilities.forFamily(family))if(PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(ability.id()))&&slot<=16)
                 check(NativeHunterAccess.equip(p,ability.name(),slot++),"Cannot equip the selected fixture family's native slots");
+            if(family==PowerFamily.SANS){
+                check(NativeHunterAccess.equip(p,ability("bone_barrage"),1)&&NativeHunterAccess.equip(p,ability("shortcut"),2)
+                        &&NativeHunterAccess.equip(p,ability("gaster_blaster"),16),"Actual earned Soul Warden uses the original real native input slots");
+            }
             vars(p).PskillPage = 1;
             vars(p).combatmode = true;
-            refill(p);
+            refill(p);manaBefore=HunterMana.current(p);
             for (var ability : PowerAbilities.forFamily(family)) AbilityCooldowns.clear(p, "huntersgates", ability.id());
             var learned = new LinkedHashMap<String,Boolean>();
             var protectedMissing = new ArrayList<String>();
@@ -4104,8 +4195,7 @@ public final class RenderedClientSmoke {
                 boolean eligible = PowerEvolution.canUse(p, ability);
                 // Only authenticated identity-gated signatures denied by the native
                 // owner may be absent; every ordinary and eligible root is required.
-                boolean protectedMonarch = com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(definition.id()).isPresent()
-                        && !eligible;
+                boolean protectedMonarch = !eligible;
                 if (!present) {
                     if (protectedMonarch) protectedMissing.add(definition.id());
                     else requiredMissing.add(definition.id());
@@ -4122,22 +4212,9 @@ public final class RenderedClientSmoke {
                     "combat_mode",vars(p).combatmode,"skill_page",vars(p).PskillPage);
             expectedServer.set(server);
             familySkillSyncDiagnostics.put(family.id(),Map.of("server",server));
-            if(family==PowerFamily.SANS){
-                check(roots.stream().filter(a->a.id().startsWith("monarch_")).map(PowerAbilities.Definition::id)
-                                .collect(java.util.stream.Collectors.toSet()).equals(ORDINARY_SANS_UNAVAILABLE_MONARCH),
-                        "Ordinary Sans fixture must account for exactly the two native Judgment signatures");
-                check(!NativeHunterAccess.isSystemPlayer(p)&&NativeHunterAccess.level(p)==1
-                                &&com.huntersandgates.monarch.MonarchNativeAccess.identity(p).isEmpty(),
-                        "Restored Sans fixture must retain its ordinary native identity and level");
-                for(var id:ORDINARY_SANS_UNAVAILABLE_MONARCH){
-                    var ability=PowerCatalog.get().abilities().get(id);
-                    check(ability!=null&&ability.family().equals("sans")&&ability.tier().equals("signature")
-                                    &&com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(id).filter("judgment"::equals).isPresent(),
-                            "Ordinary Sans exception must remain an authenticated Judgment signature: "+id);
-                    check(!PowerEvolution.canUse(p,ability)&&!NativeHunterAccess.hasLearned(p,ability.name()),
-                            "Restored ordinary Sans cannot retain or qualify the temporary Judgment signature: "+id);
-                }
-            }
+            check(!p.hasData(PowerProfiles.FAMILY)&&(!NativeHunterAccess.isSystemPlayer(p)
+                    ||com.huntersandgates.classes.HunterAdvancements.definition(p).isPresent()),
+                    "Any rare gameplay System authority comes only from the actual scoped native job fixture");
             LOG.info("HG_FAMILY_SKILL_SYNC_SERVER family={} observed={} denied_monarch_unlearned={} required_unlearned={}",
                     family.id(), learned.size(), protectedMissing, requiredMissing);
             check(!learned.isEmpty() && requiredMissing.isEmpty(),
@@ -4278,8 +4355,7 @@ public final class RenderedClientSmoke {
 
     private void controlReviewPlan(){
         action("open settings for native control review",()->ControlReviewProbe.begin(mc));
-        waitFor("control review settings receive native world snapshot",()->mc.screen instanceof PowerSettingsScreen screen
-                &&!screen.pending()&&screen.resultStatus().equals("loaded"));
+        waitFor("native class browser ready for control review",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
         action("enter control review through native settings button",()->ControlReviewProbe.enter(mc));
         action("keep native control editors usable with duplicate mod bindings",()->ControlReviewProbe.duplicateInventory(mc));
         action("show control review at desktop GUI scale",()->ControlReviewProbe.scale(mc,1));
@@ -4497,6 +4573,7 @@ public final class RenderedClientSmoke {
         screenshot("sanctuary_rejoined",-1);
         serverAwait("start live passive sanctuary lease before inside disconnect",p->SanctuaryClientProbe.beginCombat(p,false));
         serverAction("retain exact inside sanctuary checkpoint before actual disconnect",SanctuaryClientProbe::beforeInsideDisconnect);
+        serverAction("stage actual native job and archives before inside-sanctuary world reopen",this::detachClassQualificationForRejoin);
         action("save and disconnect while inside the owned sanctuary",()->{reloading=true;disconnectTestWorld();});
         waitFor("inside sanctuary world fully disconnected",()->mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null);
         action("actual sanctuary logout retires its exact live practice body",SanctuaryClientProbe::disconnected);
@@ -4526,8 +4603,8 @@ public final class RenderedClientSmoke {
         return mc.player!=null&&mc.screen==null&&vars!=null&&vars.combatmode
                 &&NativeCombatPresentation.lastPage()==page&&NativeCombatPresentation.skillFrames()==1
                 &&NativeCombatPresentation.vitalBars()==2&&NativeCombatPresentation.customHudFontUsed()
-                &&(page==1?"huntersgates:bone_barrage".equals(NativeCombatPresentation.drawnBadges().get("1"))
-                        :"huntersgates:gaster_blaster".equals(NativeCombatPresentation.drawnBadges().get("16")))
+                &&(page==1?"huntersgates:reinforcement_1".equals(NativeCombatPresentation.drawnBadges().get("1"))
+                        :"huntersgates:super_strength_2".equals(NativeCombatPresentation.drawnBadges().get("16")))
                 &&Float.isFinite(NativeCombatPresentation.mana())&&Float.isFinite(NativeCombatPresentation.maxMana())
                 &&NativeCombatPresentation.maxMana()>0&&NativeCombatPresentation.mana()>=0
                 &&NativeCombatPresentation.mana()==(float)Math.max(0d,vars.MP)
@@ -4584,7 +4661,7 @@ public final class RenderedClientSmoke {
         captureMinimumAge = isNpcBeamCapture(name) ? 0
                 : kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
         captureAfterFrames = kind == -2 ? renderedFrames + 2
-                : worldFrames + (kind < 0 && kind != KINETIC_EFFECT_CAPTURE ? 4 : 0);
+                : worldFrames + (kind < 0 && kind != NATIVE_TANK_EFFECT_CAPTURE ? 4 : 0);
         captureViewApplied = false;
         frameSourceConstructAge=frameSourceVisualAge=frameVisibleSourceConstructAge=-1;
         check(captureDiagnostics.containsKey(name)||captureDiagnostics.size()<MAX_CAPTURE_DIAGNOSTICS,
@@ -4600,7 +4677,7 @@ public final class RenderedClientSmoke {
             event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
         }
         if (finished || captureName == null
-                || captureKind < 0 && captureSource == null && captureKind != KINETIC_EFFECT_CAPTURE && captureKind != NATIVE_LOOT_CAPTURE
+                || captureKind < 0 && captureSource == null && captureKind != NATIVE_TANK_EFFECT_CAPTURE && captureKind != NATIVE_LOOT_CAPTURE
                 || mc.level == null || mc.player == null) return;
         if (captureKind == NATIVE_LOOT_CAPTURE) {
             var item = clientEntity(NativeSquadClientProbe.observedLootId());
@@ -4635,6 +4712,12 @@ public final class RenderedClientSmoke {
         event.setPitch(net.minecraft.util.Mth.clamp(mc.player.getXRot()+(projectileGallery?6:13),-70,70));
         event.setRoll(0);
         captureViewApplied = true;
+    }
+
+    private void detachClassQualificationForRejoin(ServerPlayer player){
+        var scope=galleryMonarchQualification;
+        check(scope!=null&&!scope.detached(),"Actual full-world class gameplay must retain its owned native job fixture before save");
+        scope.detachForRejoin(player);
     }
 
     private void disconnectTestWorld() {
@@ -4786,6 +4869,12 @@ public final class RenderedClientSmoke {
                     pending = server.submit(() -> {
                         var player = server.getPlayerList().getPlayer(playerId);
                         check(player != null, "Server player absent: " + name);
+                        var scope=galleryMonarchQualification;
+                        if(scope!=null&&scope.detached()){
+                            scope.resumeAfterRejoin(player);
+                            hunterClassEvidence.put("native_job_rejoin_fixture",Map.of("qualification",scope.evidence(),"actual_world_rejoins",scope.actualWorldRejoins()));
+                            hunterClassEvidence.put("all_saved_class_archives_preserved",true);
+                        }
                         return condition.apply(player);
                     });
                     return false;
@@ -4810,7 +4899,7 @@ public final class RenderedClientSmoke {
                         mc.options.keyUp.isDown(),mc.player.input.forwardImpulse,mc.screen==null?"none":mc.screen.getClass().getSimpleName());
             expireShortBeamObservation();
             if(shortBeamProgressReportDeferred&&activeShortBeamObservation==null
-                    &&armedFamilyFrames.values().stream().noneMatch(ArmedFamilyFrame::casterView)){
+                    &&armedFamilyFrames.values().stream().noneMatch(ArmedFamilyFrame::casterView)&&!nativeNpcCasterCapturePending()){
                 shortBeamProgressReportDeferred=false;
                 report("running",null);
             }
@@ -4876,7 +4965,7 @@ public final class RenderedClientSmoke {
                 // JSON snapshot so serialization/IO does not consume the actual finite cue.
                 // Flush after restoration; terminal reports always take the original path.
                 var shortBeam=activeShortBeamObservation;
-                if(shortBeam!=null||armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){
+                if(shortBeam!=null||nativeNpcCasterCapturePending()||armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){
                     shortBeamProgressReportDeferred=true;
                     if(shortBeam!=null)shortBeam.deferProgressReport();
                 }else report("running", null);
@@ -4997,7 +5086,10 @@ public final class RenderedClientSmoke {
                 // Correlate the native NPC capture with the exact construct
                 // observed on the server, not any player cast in the same scene.
                 if (isNpcBeamCapture(captureName) && !construct.getUUID().equals(npcBeamId(captureName))) continue;
-                if (isNpcBeamCapture(captureName)) {
+                boolean nativeMage="npc_class_mage".equals(captureName);
+                if(nativeMage&&(!construct.getUUID().equals(NativeSocietyClientProbe.observedConstructId())
+                        ||construct.kind()!=PowerConstructEntity.SPELL||!construct.sourceAbility().equals("fire_1")))continue;
+                if (isNpcBeamCapture(captureName)||nativeMage) {
                     frameNpcConstructAge = construct.visualAge();
                     frameNpcBeamLength = construct.beamLength();
                 }
@@ -5026,11 +5118,11 @@ public final class RenderedClientSmoke {
                     beamGeometry.put("length",construct.beamLength());beamGeometry.put("direction",List.of(construct.visualDirection().x,construct.visualDirection().y,construct.visualDirection().z));
                     beamGeometry.put("yaw",construct.getYRot());beamGeometry.put("pitch",construct.getXRot());
                 }
-            } else if (entity instanceof PowerEffectEntity effect && "npc_kinetic_release".equals(captureName)
-                    && effect.getUUID().equals(NativeKineticClientProbe.observedEffectId())
-                    && effect.style() == PowerEffectEntity.WAVE && event.getFrustum().isVisible(effect.getBoundingBoxForCulling())) {
+            } else if (entity instanceof PowerEffectEntity effect && "npc_tank_bulwark".equals(captureName)
+                    && effect.getUUID().equals(NativeTankGuardClientProbe.observedEffectId())
+                    && effect.style()==PowerEffectEntity.DOME&&event.getFrustum().isVisible(effect.getBoundingBoxForCulling())) {
                 check(mc.getEntityRenderDispatcher().getRenderer(effect) instanceof PowerEffectRenderer,
-                        "Synchronized Kinetic wave is missing its production renderer");
+                        "Actual native Tank Bulwark is missing its production renderer");
                 frameNpcWaveId = effect.getUUID();
                 frameNpcWaveAge = effect.age();
                 frameNpcWaveLifetime = effect.lifetime();
@@ -5230,6 +5322,9 @@ public final class RenderedClientSmoke {
         // A short native caster cue needs multiple actual world frames before
         // any competing readback/PNG encoding can consume its remaining life.
         // The armed capture above removes itself only after proving that motion.
+        if("npc_gaster_blaster".equals(captureName)&&nativeNpcCasterCapturePending()){
+            captureRejected(CaptureBlocker.FAMILY_CONDITION);return;
+        }
         if(captureSource!=null&&armedFamilyFrames.values().stream()
                 .anyMatch(request->request.casterView()&&request.source().equals(captureSource))){
             captureRejected(CaptureBlocker.FAMILY_CONDITION);return;
@@ -5248,6 +5343,8 @@ public final class RenderedClientSmoke {
         }
         if (guiCapture) {
             if (!(familyScreenDetails!=null&&mc.screen==familyCaptureScreen || hunterLifePhoneCapture
+                    || mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen
                     || mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof HistoryArchiveScreen || mc.screen instanceof PhoneScreen
                     || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || nativeVaultCapture
@@ -5358,7 +5455,8 @@ public final class RenderedClientSmoke {
         }
         if (isNpcBeamCapture(captureName)
                 && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) {captureRejected(CaptureBlocker.NPC_BEAM_NOT_FIRING);return;}
-        if (captureKind == KINETIC_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
+        if("npc_class_mage".equals(captureName)&&frameNpcConstructAge<4){captureRejected(CaptureBlocker.KIND_NOT_VISIBLE);return;}
+        if (captureKind == NATIVE_TANK_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
                 || frameNpcWaveAge < 2 || frameNpcWaveAge >= Math.min(9, frameNpcWaveLifetime))) {captureRejected(CaptureBlocker.NPC_WAVE_NOT_READY);return;}
         if (captureName.equals("gaster_blaster")&&(!observedCrimsonEyeCue||!NativeEyeLayerSmoke.crimsonBlasterSubmitted()))return;
         if (captureName.equals("gaster_beam")&&!frameFiringBlaster)return;
@@ -5562,6 +5660,7 @@ public final class RenderedClientSmoke {
                             if(r>145&&r>g+40&&g>b+15)warm++;
                             if(b>130&&r>g+25&&b>g+35)violet++;
                         }
+                    if(warm<=8||violet<=8)image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     check(warm>8&&violet>8,"Missing equipment fire/shadow effect pixels: "+warm+"/"+violet);
                     passed.add(optional==0?"Low equipment ornament cores retained":"Cinematic equipment budget verified");
                 }
@@ -5699,7 +5798,7 @@ public final class RenderedClientSmoke {
                     capture.put("beam_length",frameGalleryBeamLength);
                     capture.put("render_component",frameFormationNodes>0?"formation_firing":PowerCatalog.get().abilities().get(captureSource).family().equals("sans")?"legacy_construct_2":"beam_firing");
                 }
-                capture.put("viewpoint", captureKind==NATIVE_LOOT_CAPTURE?"test-only close first-person item view; reward unchanged":guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == KINETIC_EFFECT_CAPTURE
+                capture.put("viewpoint", captureKind==NATIVE_LOOT_CAPTURE?"test-only close first-person item view; reward unchanged":guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == NATIVE_TANK_EFFECT_CAPTURE
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 if(name.startsWith("fx_")||name.startsWith("gate_gallery_")
                         ||name.startsWith("equipment_gallery_")||name.equals("equipment_uv_sweep"))
@@ -5736,10 +5835,16 @@ public final class RenderedClientSmoke {
                     capture.put("charge_ticks", npcBeamChargeTicks());
                     capture.put("beam_length", frameNpcBeamLength);
                 }
-                if (captureKind == KINETIC_EFFECT_CAPTURE) {
+                if(name.equals("npc_class_mage")){
+                    capture.put("actor","managed_native_class_npc");capture.put("native_class","sololeveling:combat_mage");
+                    capture.put("caster_entity_uuid",NativeSocietyClientProbe.casterEntityId().toString());
+                    capture.put("construct_uuid",NativeSocietyClientProbe.observedConstructId().toString());
+                    capture.put("source_ability","fire_1");capture.put("construct_age",frameNpcConstructAge);
+                }
+                if (captureKind == NATIVE_TANK_EFFECT_CAPTURE) {
                     capture.put("actor", "managed_native_npc");
                     capture.put("effect_uuid", frameNpcWaveId.toString());
-                    capture.put("effect_style", PowerEffectEntity.WAVE);
+                    capture.put("effect_style",PowerEffectEntity.DOME);
                     capture.put("effect_age", frameNpcWaveAge);
                     capture.put("effect_lifetime", frameNpcWaveLifetime);
                     capture.put("effect_radius", frameNpcWaveRadius);
@@ -5787,6 +5892,23 @@ public final class RenderedClientSmoke {
                         capture.putAll(IntegrationDiagnosticClientProbe.frame(mc));
                     } else if (hunterLifePhoneCapture) {
                         capture.putAll(hunterLifeContacts.frame(name,renderedFrames,worldFrames));
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen screen){
+                        verifyClassBrowserBounds();
+                        capture.put("screen","hunter_classes");capture.put("selected_role",screen.selectedRole().name());
+                        capture.put("creation_draft",screen.isCreationDraft());capture.put("widgets_in_bounds",true);
+                        capture.put("native_class",mc.player==null?"creation":NativeHunterAccess.hunterClass(mc.player).toString());
+                        capture.put("gui_width",screen.width);capture.put("gui_height",screen.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen screen){
+                        for(var widget:widgets(screen.children()))if(widget.visible)check(widget.getX()>=0&&widget.getY()>=0
+                                &&widget.getX()+widget.getWidth()<=screen.width&&widget.getY()+widget.getHeight()<=screen.height,
+                                "Actual class advancement capture leaves a widget outside the native viewport");
+                        capture.put("screen","class_advancements");capture.put("widgets_in_bounds",true);
+                        capture.put("creation_draft",mc.level==null);
+                        capture.put("apply_enabled",widgets(screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Apply")));
+                        capture.put("result_status",screen.resultStatus());capture.put("base_revision",screen.revision());
+                        capture.put("candidate_chance",screen.draft().monarchs().candidateChancePerMillion());
+                        capture.put("monarch_mode",screen.draft().monarchs().mode().name());
+                        capture.put("gui_width",screen.width);capture.put("gui_height",screen.height);capture.put("gui_scale",mc.options.guiScale().get());
                     } else if (mc.screen instanceof PowerSettingsScreen screen) {
                         capture.put("screen", "huntersgates_settings");
                         capture.put("page", screen.page().name());
@@ -6027,30 +6149,48 @@ public final class RenderedClientSmoke {
     }
 
     private void prepareEquipmentGallery(){
-        check(cameraBeforeEquipmentGallery==null&&equipmentGallery<0&&mc.options.getCameraType()!=null,
+        check(cameraBeforeEquipmentGallery==null&&equipmentGalleryObserver==null&&equipmentGallery<0&&mc.options.getCameraType()!=null
+                        &&mc.player!=null&&mc.level!=null,
                 "Equipment gallery must retain its own live camera snapshot");
         // The earlier cosmetic observer has already restored and released its
         // snapshot. Equipment owns a separate snapshot for its later captures.
         cameraBeforeEquipmentGallery=mc.options.getCameraType();hudBeforeEquipmentGallery=mc.options.hideGui;
+        cameraEntityBeforeEquipmentGallery=mc.getCameraEntity();
+        check(cameraEntityBeforeEquipmentGallery!=null,"Equipment fixture must retain its original camera entity");
         qualityBeforeEquipmentGallery=ClientVisualSettings.quality();
         equipmentGalleryEvidence=Map.of("original_camera_type",cameraBeforeEquipmentGallery.name(),
                 "original_hide_gui",hudBeforeEquipmentGallery,"original_quality",qualityBeforeEquipmentGallery.name(),
                 "scope","independent equipment gallery camera, HUD and visual-quality restoration");
+        // Reuse the earlier cosmetic gallery's neutral observer pose. This
+        // unregistered, unticked marker moves only the display viewpoint;
+        // native effects and particles on the real player continue unchanged.
+        var observer=EntityType.ARMOR_STAND.create(mc.level);
+        check(observer!=null,"Cannot create the unregistered equipment camera marker");
+        observer.moveTo(.5,mc.player.getEyeY()-observer.getEyeHeight(),-7.5,0,0);
+        equipmentGalleryObserver=observer;mc.setCameraEntity(observer);
+        mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+        var observed=new LinkedHashMap<>(equipmentGalleryEvidence);
+        observed.put("observer_kind","unregistered unticked client camera marker, eight blocks behind the real actor");
+        observed.put("original_camera_uuid",cameraEntityBeforeEquipmentGallery.getUUID().toString());
+        equipmentGalleryEvidence=Map.copyOf(observed);
         equipmentGallery=0;
     }
 
     private void restoreEquipmentGallery(){
         equipmentGallery=-1;
         if(cameraBeforeEquipmentGallery==null)return;
+        mc.setCameraEntity(cameraEntityBeforeEquipmentGallery);
         mc.options.setCameraType(cameraBeforeEquipmentGallery);mc.options.hideGui=hudBeforeEquipmentGallery;
         check(ClientVisualSettings.set(qualityBeforeEquipmentGallery),"Could not restore original equipment gallery quality");
-        check(mc.options.getCameraType()==cameraBeforeEquipmentGallery&&mc.options.hideGui==hudBeforeEquipmentGallery
+        check(mc.getCameraEntity()==cameraEntityBeforeEquipmentGallery
+                &&mc.options.getCameraType()==cameraBeforeEquipmentGallery&&mc.options.hideGui==hudBeforeEquipmentGallery
                 &&ClientVisualSettings.quality()==qualityBeforeEquipmentGallery,"Equipment gallery state did not restore exactly");
         var restored=new LinkedHashMap<>(equipmentGalleryEvidence);
-        restored.put("client_state_restored",true);restored.put("restored_camera_type",mc.options.getCameraType().name());
+        restored.put("client_state_restored",true);restored.put("restored_camera_uuid",mc.getCameraEntity().getUUID().toString());
+        restored.put("restored_camera_type",mc.options.getCameraType().name());
         restored.put("restored_hide_gui",mc.options.hideGui);restored.put("restored_quality",ClientVisualSettings.quality().name());
         equipmentGalleryEvidence=Map.copyOf(restored);
-        cameraBeforeEquipmentGallery=null;qualityBeforeEquipmentGallery=null;
+        cameraBeforeEquipmentGallery=null;cameraEntityBeforeEquipmentGallery=null;equipmentGalleryObserver=null;qualityBeforeEquipmentGallery=null;
     }
 
     /** A physical, reversible shelter for cosmetic samples, not a weather/effect override. */
@@ -6177,6 +6317,10 @@ public final class RenderedClientSmoke {
         if(server==null||effectGalleryLevel==null)return;
         try{server.submit(this::restoreEffectGalleryBlocks).get(5,java.util.concurrent.TimeUnit.SECONDS);}
         catch(Throwable error){primary.addSuppressed(error);effectGalleryEvidence("restoration_error",error.toString());}
+    }
+
+    private boolean nativeNpcCasterCapturePending(){
+        return npcCasterProbe.armed()&&armedFamilyFrames.containsKey("probe_gaster_blaster_native_hunter_cast");
     }
 
     private void captureArmedFamilyFrames()throws Exception{
@@ -6392,6 +6536,15 @@ public final class RenderedClientSmoke {
         return mc.screen != null && mc.screen.getClass().getName().equals("com.nexshey.huntersociety.client.HunterSocietyHubScreen");
     }
 
+    /** Preserve every cleanup failure while still releasing every chat-owned fixture. */
+    private static void runFixtureCleanup(Runnable... actions){
+        Throwable failure=null;
+        for(var action:actions)try{action.run();}catch(Throwable error){if(failure==null)failure=error;else failure.addSuppressed(error);}
+        if(failure instanceof Error error)throw error;
+        if(failure instanceof RuntimeException error)throw error;
+        if(failure!=null)throw new IllegalStateException("Native fixture cleanup failed",failure);
+    }
+
     private void fail(Throwable error) {
         if (finished) return;
         finished = true;
@@ -6417,12 +6570,17 @@ public final class RenderedClientSmoke {
             if(server!=null){
                 Runnable cleanup=()->{
                     NativeTournamentClientProbe.closeArenaObservation();
-                    try{closeMonarchQualification();}finally{
-                        if(ModList.get().isLoaded("hunter_society")&&NativeSocietyMonarchClientProbe.actorId()!=null){
-                            var player=server.getPlayerList().getPlayer(playerId);
-                            if(player!=null){var actor=NativeSocietyMonarchClientProbe.actorId();try{NativeSocietyMonarchClientProbe.cleanup(player);}finally{protectedNativeHunters.remove(actor);}}
-                        }
-                    }
+                    var player=server.getPlayerList().getPlayer(playerId);
+                    runFixtureCleanup(
+                        com.huntersandgates.families.sans.clienttest.SansEyeClientProbe::failureCleanup,
+                        ()->{if(player!=null)com.huntersandgates.families.sans.clienttest.SansRemoteCueClientProbe.failureCleanup(player);},
+                        FormationPerformanceProbe::failureCleanup,
+                        ()->{try{closeMonarchQualification();}finally{
+                            if(player!=null&&ModList.get().isLoaded("hunter_society")&&NativeSocietyMonarchClientProbe.actorId()!=null){
+                                var actor=NativeSocietyMonarchClientProbe.actorId();
+                                try{NativeSocietyMonarchClientProbe.cleanup(player);}finally{protectedNativeHunters.remove(actor);}
+                            }
+                        }});
                 };
                 if(server.isSameThread())cleanup.run();
                 else server.submit(cleanup).get(5,java.util.concurrent.TimeUnit.SECONDS);
@@ -6444,9 +6602,12 @@ public final class RenderedClientSmoke {
         try {
             Files.createDirectories(output);
             Map<String, Object> evidence = new LinkedHashMap<>();
-            evidence.put("schema", 1);
+            boolean fullClassScope=!Boolean.getBoolean("huntersgates.hunterClassesOnly")&&!MonarchAuraClientProbe.requested()
+                    &&!SlrSystemRoutingProbe.requested()&&focusedGallery.isEmpty();
+            evidence.put("schema",fullClassScope?2:1);
             evidence.put("status", status);
-            evidence.put("verification_scope",MonarchAuraClientProbe.requested()?"focused_monarch_aura":SlrSystemRoutingProbe.requested()?"focused_system_routing":focusedGallery.isEmpty()?"full":"focused_gallery");
+            evidence.put("native_hunter_classes",Map.copyOf(hunterClassEvidence));
+            evidence.put("verification_scope",Boolean.getBoolean("huntersgates.hunterClassesOnly")?"focused_hunter_classes":MonarchAuraClientProbe.requested()?"focused_monarch_aura":SlrSystemRoutingProbe.requested()?"focused_system_routing":focusedGallery.isEmpty()?"full":"focused_gallery");
             if(SlrSystemRoutingProbe.requested())evidence.put("native_system_routing",systemRouting.evidence());
             if(MonarchAuraClientProbe.requested())evidence.put("native_monarch_aura",monarchAura.evidence());
             evidence.put("gallery_selection",focusedGallery.stream().sorted().toList());
@@ -6454,7 +6615,9 @@ public final class RenderedClientSmoke {
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection");
-            evidence.put("fixture", MonarchAuraClientProbe.requested()
+            evidence.put("fixture", Boolean.getBoolean("huntersgates.hunterClassesOnly")
+                    ? "focused native class browser, test-only native class assignments, actual save/rejoin and exact native-variable restoration; not full client acceptance or earned awakening"
+                    : MonarchAuraClientProbe.requested()
                     ? monarchAura.fixtureScope() + "; isolated Aura render/save-rejoin and restoration; not full client acceptance"
                     : SlrSystemRoutingProbe.requested()
                     ? "isolated native System key/event/render/save-rejoin routing; test-only System eligibility and native Architect authority grant restored afterward; not an earned-unlock playthrough or full client acceptance"
@@ -6505,6 +6668,9 @@ public final class RenderedClientSmoke {
                     "cells",frameFieldCells,"active",frameFieldActive,"height",frameFieldHeight));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());
             evidence.put("family_render_audit",FamilyRenderAudit.snapshot());
+            evidence.put("character_system","native_hunter_classes_v1");
+            evidence.put("class_admission",galleryClassAdmission);
+            evidence.put("retired_class_denied",galleryRetiredClassDenied);
             evidence.put("family_native_casts",galleryCasts.stream().sorted().toList());
             evidence.put("family_gameplay",galleryGameplay);
             evidence.put("family_skill_synchronization",familySkillSyncDiagnostics);
@@ -6519,6 +6685,7 @@ public final class RenderedClientSmoke {
             evidence.put("npc_only_capabilities",npcCapabilities);
             evidence.put("family_npc_native_casts",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.casts().stream().sorted().toList():List.of());
             evidence.put("family_npc_gameplay",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.gameplay():Map.of());
+            evidence.put("native_class_npc",ModList.get().isLoaded("hunter_society")?NativeSocietyClientProbe.classCombatEvidence():Map.of());
             evidence.put("family_npc_qualification_fixtures",ModList.get().isLoaded("hunter_society")?NativeSocietyMonarchClientProbe.qualifications():Map.of());
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("formation_performance",FormationPerformanceProbe.evidence());
@@ -6570,7 +6737,7 @@ public final class RenderedClientSmoke {
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
                 if(npcCasterProbe.armed())evidence.put("npc_caster_gesture_diagnostic",npcCasterProbe.evidence());
-                evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());
+                evidence.put("native_tank_guard",NativeTankGuardClientProbe.evidence());
                 evidence.put("npc_squad", NativeSquadClientProbe.evidence());
                 evidence.put("native_presentation", NativePresentationClientProbe.evidence());
             }

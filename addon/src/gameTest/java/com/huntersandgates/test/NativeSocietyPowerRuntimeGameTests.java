@@ -49,7 +49,7 @@ import net.solocraft.util.MageCombatHelper;
 public final class NativeSocietyPowerRuntimeGameTests {
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void rejectedConstructSpawnsDoNotSpendNativeResources(GameTestHelper helper) {
-        try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
+        try (Fixture fixture = fixture(helper, PowerFamily.fromId("fire").orElseThrow())) {
             LivingEntity target = fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2)));
             fixture.hunter.setTarget(target);
             fixture.hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
@@ -62,9 +62,8 @@ public final class NativeSocietyPowerRuntimeGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, reject);
             try {
-                for (String id : List.of("bone_barrage", "gaster_blaster", "spirit_arsenal")) {
+                for (String id : List.of("fire_1", "ice_1", "wind_1")) {
                     var ability = PowerCatalog.get().abilities().get(id);
-                    setFixtureFamily(fixture, ability.family());
                     var before = NativePowerStorage.state(fixture.hunter).orElseThrow();
                     int attempted = rejected.size();
                     helper.assertTrue(!PowerEngine.castNpc(fixture.hunter, ability),
@@ -107,12 +106,13 @@ public final class NativeSocietyPowerRuntimeGameTests {
             };
             NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, observe);
             try {
-                helper.assertTrue(PowerRuntime.chain(fixture.hunter, original), "Managed chain executes against its native target");
+                helper.assertTrue(!PowerRuntime.chain(fixture.hunter, original),
+                        "A retained retired Lightning definition cannot authorize a chain for the actual native Mage");
             } finally { NeoForge.EVENT_BUS.unregister(observe); }
-            helper.assertTrue(!hits.isEmpty() && hits.getFirst()==target && target.getHealth()<targetHealth,
-                    "The primary target stays the native selected enemy, not the nearest enemy");
-            helper.assertTrue(neutral.getHealth() == neutralHealth,
-                    "A nearby neutral civilian/animal is not selected as an incidental power target");
+            helper.assertTrue(hits.isEmpty()&&target.getHealth()==targetHealth&&closer.getHealth()==closerHealth
+                            &&neutral.getHealth()==neutralHealth&&fixture.hunter.getTarget()==target
+                            &&fixture.profile.combatFatigue==0&&fixture.profile.combatSkillsUsed==0,
+                    "Denied retired chains preserve the real native target, every hostile/bystander and actual resources");
         }
         helper.succeed();
     }
@@ -175,24 +175,24 @@ public final class NativeSocietyPowerRuntimeGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void familyChangesAndInactiveCharactersInvalidateTemporaryCombat(GameTestHelper helper) {
-        try (Fixture fixture = fixture(helper, PowerFamily.LIGHTNING)) {
+        try (Fixture fixture = fixture(helper, PowerFamily.fromId("super_speed").orElseThrow())) {
             var movement = fixture.hunter.getAttribute(Attributes.MOVEMENT_SPEED);
             double originalMovement = movement.getValue();
-            var buff = PowerCatalog.get().abilities().get("lightning_mantle").steps().getFirst();
-            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "lightning_mantle", buff)
+            var buff = PowerCatalog.get().abilities().get("super_speed_2").steps().getFirst();
+            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "super_speed_2", buff)
                             && movement.getValue() > originalMovement,
                     "Managed hunter receives the temporary native attribute modifier");
-            setFixtureFamily(fixture, PowerFamily.SANS.id());
+            setFixtureClass(fixture,"Fighter");
             PowerRuntime.tick(new ServerTickEvent.Post(() -> true, helper.getLevel().getServer()));
             helper.assertTrue(PowerRuntime.activeCount(fixture.hunter) == 0
                             && Math.abs(movement.getValue() - originalMovement) < .000001,
-                    "Changing the authoritative family clears previous timed effects and restores attributes");
+                    "Changing the actual native class clears its now-invalid timed effects and restores attributes");
 
             LivingEntity target = fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2)));
             fixture.hunter.setTarget(target);
-            helper.assertTrue(!PowerRuntime.buff(fixture.hunter, "lightning_mantle", buff), "Another family's buff cannot bypass its assigned family");
-            setFixtureFamily(fixture, PowerFamily.LIGHTNING.id());
-            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "lightning_mantle", buff), "Second permitted fixture effect begins");
+            helper.assertTrue(!PowerRuntime.buff(fixture.hunter, "super_speed_2", buff), "An off-class Assassin buff cannot bypass the current native Fighter");
+            setFixtureClass(fixture,"Assassin");
+            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "super_speed_2", buff), "Second permitted fixture effect begins");
             UUID buffSession = PowerCombat.castSession(fixture.hunter);
             fixture.profile.status = HunterLifeStatus.RETIRED;
             PowerCombat.npcTick(new EntityTickEvent.Post(fixture.hunter));
@@ -201,8 +201,8 @@ public final class NativeSocietyPowerRuntimeGameTests {
                             && Math.abs(movement.getValue()-originalMovement)<.000001,
                     "Retirement removes its own timed modifiers and invalidates the session");
             fixture.profile.status = HunterLifeStatus.ACTIVE;
-            setFixtureFamily(fixture, PowerFamily.SANS.id());
-            helper.assertTrue(PowerEngine.execute(fixture.hunter, PowerCatalog.get().abilities().get("bone_barrage")),
+            setFixtureClass(fixture,"Mage");
+            helper.assertTrue(PowerEngine.execute(fixture.hunter, PowerCatalog.get().abilities().get("fire_1")),
                     "Constructs begin while the native character is active");
             UUID session = PowerCombat.castSession(fixture.hunter);
             var constructs = constructs(helper, fixture.hunter);
@@ -221,61 +221,42 @@ public final class NativeSocietyPowerRuntimeGameTests {
                 hunter.getBoundingBox().inflate(32), construct -> construct.ownedBy(hunter));
     }
 
-    private static Fixture fixture(GameTestHelper helper, PowerFamily family) {
-        var data = HunterSocietySavedData.get(helper.getLevel().getServer().overworld());
-        var profile = new SocietyHunterProfile(UUID.randomUUID(), null, "HG disposable runtime hunter", "E", "Mage");
-        profile.status = HunterLifeStatus.ACTIVE;
-        profile.awakeningPower = 100;
-        profile.powerCeiling = 200;
-        profile.power = 100;
-        profile.potential = 50;
-        profile.level = 41;
-        var carrier = (NativeGrowthCarrier) (Object) profile;
-        carrier.hg$setGrowth(NativeGrowthState.enroll(profile.hunterId, NpcGrowthProfile.HumanRank.E,
-                100, 200, 50, 0, 0, 0, 0));
-        carrier.hg$setPowers(new NativePowerState(profile.hunterId, family.id(), 0, Map.of()).observeMastery(profile.level));
-        data.putHunterProfile(profile);
-        var hunter = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
-        if (hunter == null) throw new AssertionError("Missing native hunter entity type");
-        var position = helper.absolutePos(new BlockPos(2, 2, 2));
-        hunter.setPos(position.getX() + .5, position.getY(), position.getZ() + .5);
-        hunter.setNoGravity(true);
-        hunter.getPersistentData().putBoolean(HunterPresenceManager.TAG_MANAGED, true);
-        hunter.getPersistentData().putString(HunterPresenceManager.TAG_PROFILE_ID, profile.hunterId.toString());
-        hunter.getPersistentData().putDouble("int", 100);
-        // Initialize the actual native resource fields before holding fixture decisions.
-        HunterCombatAIManager.applyProfile(hunter, profile);
-        hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
-        hunter.getEntityData().set(HunterEntity.DATA_Rank, "E");
-        hunter.getEntityData().set(HunterEntity.DATA_HunterClass, "Mage");
-        profile.presenceEntityId = hunter.getUUID();
-        helper.getLevel().addFreshEntity(hunter);
-        helper.assertTrue(PowerCombat.eligible(hunter, family), "Fixture is an eligible native managed hunter");
-        return new Fixture(data, profile, hunter, new ArrayList<>());
+    private static Fixture fixture(GameTestHelper helper,PowerFamily family){
+        var original=NativeSocietyCombatGameTests.fixture(helper,family);
+        var fixture=new Fixture(original.data(),original.profile(),original.hunter(),new ArrayList<>(),original);
+        try{
+            var role=java.util.Arrays.stream(com.huntersandgates.classes.HunterRole.values())
+                    .filter(r->r.skills().stream().map(id->PowerCatalog.get().abilities().get(id)).anyMatch(a->a.family().equals(family.id())))
+                    .findFirst().orElse(com.huntersandgates.classes.HunterRole.MAGE);
+            setFixtureClass(fixture,role==com.huntersandgates.classes.HunterRole.TANKER?"Tanker":role.displayName());
+            fixture.profile.level=41;
+            if(family==PowerFamily.SPIRIT_ARSENAL||family==PowerFamily.SANS){
+                fixture.profile.level=100;
+                NativeSocietyMonarchFixtures.qualifyWithExplicitNpcOptIn(helper,fixture.hunter,family==PowerFamily.SANS?"judgment":"creation");
+            }
+            com.huntersandgates.society.NativeSocietyPowerBridge.observeMastery(fixture.profile);
+            fixture.hunter.getPersistentData().putDouble("int",100);
+            fixture.hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY,Long.MAX_VALUE);
+            fixture.hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION,Long.MAX_VALUE);
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.eligible(fixture.hunter)
+                            &&com.huntersandgates.classes.HunterClassAccess.role(fixture.hunter).isPresent(),
+                    "Fixture is an actual native managed class with canonical identity and resources");
+            return fixture;
+        }catch(RuntimeException|Error failure){fixture.close();throw failure;}
     }
-
-    /** Deliberate fixture fabrication; production mutation cannot replace an assigned family. */
-    private static void setFixtureFamily(Fixture fixture,String family) {
-        var carrier = (NativeGrowthCarrier) (Object) fixture.profile;
-        carrier.hg$setPowers(new NativePowerState(fixture.profile.hunterId,family,0,Map.of())
-                .observeMastery(fixture.profile.level));
-        com.huntersandgates.society.SocietyPowerAccess.portfolio(fixture.hunter);
+    private static void setFixtureClass(Fixture fixture,String role){
+        fixture.profile.hunterClass=role;fixture.hunter.getEntityData().set(HunterEntity.DATA_HunterClass,role);
     }
 
     private record Fixture(HunterSocietySavedData data, SocietyHunterProfile profile,
-                           HunterEntity hunter, List<LivingEntity> others) implements AutoCloseable {
+                           HunterEntity hunter, List<LivingEntity> others,NativeSocietyCombatGameTests.Fixture nativeFixture) implements AutoCloseable {
         <T extends LivingEntity> T track(T entity) {
             entity.setNoGravity(true);
             others.add(entity);
             return entity;
         }
         @Override public void close() {
-            PowerCombat.clear(hunter);
-            hunter.discard();
-            others.forEach(Entity::discard);
-            SocietyHunterProfile current = data.getHunterProfile(profile.hunterId);
-            if (current != null) data.allHunterProfiles().remove(current);
-            data.setDirty();
+            try{others.forEach(Entity::discard);}finally{nativeFixture.close();}
         }
     }
 }

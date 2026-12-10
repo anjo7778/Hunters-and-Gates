@@ -63,7 +63,14 @@ public final class NativeDefenseGameTests {
                 p.setPos(origin.getX()+3.5,origin.getY()+2,origin.getZ()+3.5);
                 p.setNoGravity(true);
                 helper.getLevel().addNewPlayer(p);
-                PowerProfiles.assignForTest(p,PowerFamily.KINETIC);
+                helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(p,
+                        net.solocraft.api.hunter.HunterClassRegistry.byId(net.minecraft.resources.ResourceLocation.parse("sololeveling:tanker")).orElseThrow()),
+                        "The actual native Tank class owns this disposable defense fixture");
+                p.setData(PowerProfiles.FAMILY,"1:kinetic");
+                PowerProfiles.ensureAwakening(p);
+                helper.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(p)
+                                .filter(role->role==com.huntersandgates.classes.HunterRole.TANKER).isPresent(),
+                        "Historical Kinetic data cannot replace the native Tank class");
                 p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
                 p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
                 p.setYRot(0);p.setXRot(0);
@@ -127,7 +134,7 @@ public final class NativeDefenseGameTests {
     }
 
     @GameTest(template="empty",timeoutTicks=80)
-    public static void nativeSwordGuardResolvesBlockedDamageSpendsStaminaAndCreditsKinetic(GameTestHelper helper){
+    public static void nativeTankSwordGuardResolvesBlockedDamageSpendsStaminaWithoutRetiredEnergy(GameTestHelper helper){
         try(var d=new Defense(helper)){
             d.hold(false);
             float health=d.p.getHealth(),stamina=d.patch.getStamina();
@@ -136,7 +143,7 @@ public final class NativeDefenseGameTests {
                     "Native GuardSkill must resolve the actual front hit as a normal block");
             helper.assertTrue(!d.resolved.resultType.dealtDamage(),"Native guard must reject damage before health application");
             helper.assertTrue(d.patch.getStamina()<stamina,"A native guard must pay stamina");
-            helper.assertTrue(PowerCombat.kineticEnergy(d.p)==6,"Actual native guard must credit half the blocked damage exactly once");
+            helper.assertTrue(PowerCombat.kineticEnergy(d.p)==0,"An actual native Tank guard must not revive retired Kinetic energy");
             LOG.info("PHASE2_NATIVE_DEFENSE guard health={} -> {}, stamina={} -> {}, kinetic={}, nativeAnimation={}",
                 health,d.p.getHealth(),stamina,d.patch.getStamina(),PowerCombat.kineticEnergy(d.p),
                 d.patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName());
@@ -146,7 +153,7 @@ public final class NativeDefenseGameTests {
     }
 
     @GameTest(template="empty",timeoutTicks=80)
-    public static void nativeParryResolutionUsesNativeWindowAndCreditsKinetic(GameTestHelper helper){
+    public static void nativeTankParryUsesNativeWindowAndStaminaWithoutRetiredEnergy(GameTestHelper helper){
         try(var d=new Defense(helper)){
             d.hold(true);
             float health=d.p.getHealth(),stamina=d.patch.getStamina();
@@ -154,7 +161,7 @@ public final class NativeDefenseGameTests {
             helper.assertTrue(d.observed.canceled&&d.observed.result==AttackResult.ResultType.BLOCKED&&d.observed.parried,
                     "Actual timely front hit must use the native parry window");
             helper.assertTrue(!d.resolved.resultType.dealtDamage()&&d.patch.getStamina()<stamina,"Native parry must reject damage and pay stamina");
-            helper.assertTrue(PowerCombat.kineticEnergy(d.p)==6,"Native parry must produce one Kinetic credit");
+            helper.assertTrue(PowerCombat.kineticEnergy(d.p)==0,"A native Tank parry must not revive retired Kinetic energy");
             LOG.info("PHASE2_NATIVE_DEFENSE parry health={} -> {}, stamina={} -> {}, kinetic={}, nativeAnimation={}",
                 health,d.p.getHealth(),stamina,d.patch.getStamina(),PowerCombat.kineticEnergy(d.p),
                 d.patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName());

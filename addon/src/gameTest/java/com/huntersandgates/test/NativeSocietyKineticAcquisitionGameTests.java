@@ -31,141 +31,102 @@ import net.solocraft.init.SololevelingModEntities;
 public final class NativeSocietyKineticAcquisitionGameTests {
     private static final String BATCH = "huntersgates_kinetic_acquisition";
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
-    public static void kineticOnlyPoolRequiresAVerifiedManagedNativeBlockClass(GameTestHelper helper) {
-        try (var policy = PowerAcquisitionGameTests.policyScope(helper)) {
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
+    public static void kineticOnlyPoolRequiresAVerifiedManagedNativeBlockClass(GameTestHelper h){
+        try(var policy=PowerAcquisitionGameTests.policyScope(h)){
             policy.only("kinetic");
-            for (String nativeClass : new String[]{"Tanker", "Fighter", "Assassin", null, " \t"}) {
-                try (var fixture = fresh(helper, nativeClass)) {
-                    NativePowerStorage.ensure(fixture.hunter());
-                    helper.assertTrue(NativePowerStorage.state(fixture.hunter()).orElseThrow()
-                                    .familyId().equals("kinetic"),
-                            "A native class with a real block producer can receive the only eligible power: " + nativeClass);
-                    helper.assertTrue(PowerPolicyServer.acquireInitial(helper.getLevel().getServer(),
-                                    PowerHolder.nativeHunter(fixture.profile().hunterId), ignored -> false)
-                                    .orElseThrow().equals("kinetic"),
-                            "A successful class-filtered acquisition records its ownership claim");
+            for(String name:new String[]{"Tanker","Fighter","Assassin",null," \t","Mage","Ranger","Healer","fighter","Tanker "}){
+                try(var f=fresh(h,name)){
+                    var role=com.huntersandgates.classes.HunterRole.fromSocietyClass(name);
+                    long revision=PowerPolicyServer.revision(h.getLevel().getServer());
+                    NativePowerStorage.ensure(f.hunter());var state=NativePowerStorage.state(f.hunter());
+                    h.assertTrue(role.isPresent()?state.isPresent()&&state.get().familyId().equals(
+                                    com.huntersandgates.classes.HunterClassAccess.primaryFamily(role.get()).orElseThrow())
+                                    &&state.get().portfolio().families().isEmpty():state.isEmpty(),
+                            "Only the actual normalized native class supplies a compatibility key; retired pools cannot assign Kinetic: "+name);
+                    h.assertTrue(PowerPolicyServer.acquireInitial(h.getLevel().getServer(),PowerHolder.nativeHunter(f.profile().hunterId),ignored->false).isEmpty()
+                                    &&PowerPolicyServer.ownedFamilies(h.getLevel().getServer(),PowerHolder.nativeHunter(f.profile().hunterId)).isEmpty()
+                                    &&PowerPolicyServer.revision(h.getLevel().getServer())==revision,
+                            "No native class, including a blocking Tank, draws an independent family or creates its ownership claim");
+                    h.assertTrue(carrier(f.profile()).hg$getGrowth()!=null,"Native innate growth survives retired-pool refusal");
                 }
             }
-            for (String nativeClass : new String[]{"Mage", "Ranger", "Healer", "fighter", "Tanker "}) {
-                try (var fixture = fresh(helper, nativeClass)) {
-                    long revision = PowerPolicyServer.revision(helper.getLevel().getServer());
-                    NativePowerStorage.ensure(fixture.hunter());
-                    helper.assertTrue(NativePowerStorage.state(fixture.hunter()).isEmpty()
-                                    && carrier(fixture.profile()).hg$getGrowth() != null,
-                            "A class without a verified physical block stays unassigned without losing innate growth: " + nativeClass);
-                    helper.assertTrue(PowerPolicyServer.acquireInitial(helper.getLevel().getServer(),
-                                    PowerHolder.nativeHunter(fixture.profile().hunterId), ignored -> false).isEmpty()
-                                    && PowerPolicyServer.revision(helper.getLevel().getServer()) == revision,
-                            "A rejected class draw creates no hidden ownership claim or policy revision");
-                }
-            }
-            var unmanaged = newHunter(helper);
-            try {
-                NpcPowerProfiles.ensure(unmanaged);
-                helper.assertTrue(NpcPowerProfiles.family(unmanaged).isEmpty()
-                                && !unmanaged.getPersistentData().contains("huntersgates_family_v1")
-                                && NpcPowerProfiles.potential(unmanaged).isPresent(),
-                        "An unmanaged hunter without the verified native block adapter cannot draw fresh Kinetic");
-                helper.assertTrue(PowerPolicyServer.acquireInitial(helper.getLevel().getServer(),
-                                PowerHolder.entityHunter(unmanaged.getUUID()), ignored -> false).isEmpty(),
-                        "Rejected unmanaged acquisition also creates no ownership claim");
-            } finally { unmanaged.discard(); }
-        }
-        helper.succeed();
+            var unmanaged=newHunter(h);
+            try{
+                unmanaged.getEntityData().set(HunterEntity.DATA_HunterClass,"Tanker");NpcPowerProfiles.ensure(unmanaged);
+                h.assertTrue(NpcPowerProfiles.family(unmanaged).filter(f->f.id().equals("barriers")).isPresent()
+                                &&!unmanaged.getPersistentData().contains("huntersgates_family_v1")&&NpcPowerProfiles.potential(unmanaged).isPresent()
+                                &&PowerPolicyServer.acquireInitial(h.getLevel().getServer(),PowerHolder.entityHunter(unmanaged.getUUID()),ignored->false).isEmpty(),
+                        "An unmanaged actual Tank retains its native barrier kit and hidden ceiling without an independent retired acquisition");
+            }finally{unmanaged.discard();}
+        }h.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
-    public static void pendingUnassignedMigrationUsesClassFilterWithoutLosingMetadata(GameTestHelper helper) {
-        try (var policy = PowerAcquisitionGameTests.policyScope(helper)) {
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
+    public static void pendingUnassignedMigrationUsesClassFilterWithoutLosingMetadata(GameTestHelper h){
+        try(var policy=PowerAcquisitionGameTests.policyScope(h)){
             policy.only("kinetic");
-            try (var fixture = fresh(helper, "Mage")) {
-                var owner = carrier(fixture.profile());
-                long deadline = helper.getLevel().getGameTime() + 160;
-                owner.hg$setPendingPowers(NativePowerMigration.unassigned(fixture.profile().hunterId,
-                        Map.of("kinetic_release", deadline), NpcGrowthProfile.HumanRank.A));
-                NativePowerStorage.bindPending(fixture.profile());
-                var pending = owner.hg$getPendingPowers();
-                helper.assertTrue(owner.hg$getPowers() == null && pending != null && !pending.hasFamily()
-                                && pending.previousPotential() == null
-                                && pending.unassigned().readyAt().get("kinetic_release") == deadline
-                                && owner.hg$getGrowth().growth().potentialCeiling() == NpcGrowthProfile.HumanRank.A,
-                        "Blocked pending acquisition consumes inherited potential but preserves the unassigned form and deadlines");
-                helper.assertTrue(PowerPolicyServer.acquireInitial(helper.getLevel().getServer(),
-                                PowerHolder.nativeHunter(fixture.profile().hunterId), ignored -> false).isEmpty(),
-                        "An unsupported pending native character cannot reserve Kinetic invisibly");
-                NativePowerStorage.ensure(fixture.hunter());
-                helper.assertTrue(pending.equals(owner.hg$getPendingPowers()) && owner.hg$getPowers() == null,
-                        "The physical ensure route cannot bypass the pending acquisition's class filter");
-
-                fixture.profile().hunterClass = "Fighter";
-                NativePowerStorage.ensure(fixture.hunter());
-                var assigned = NativePowerStorage.state(fixture.hunter()).orElseThrow();
-                helper.assertTrue(assigned.familyId().equals("kinetic") && owner.hg$getPendingPowers() == null
-                                && assigned.readyAt().get("kinetic_release") == deadline
-                                && owner.hg$getGrowth().growth().potentialCeiling() == NpcGrowthProfile.HumanRank.A,
-                        "Once the actual native class supports blocking, assignment completes without discarding prior metadata");
+            try(var f=fresh(h,"Mage")){
+                var owner=carrier(f.profile());long deadline=h.getLevel().getGameTime()+160;
+                owner.hg$setPendingPowers(NativePowerMigration.unassigned(f.profile().hunterId,
+                        Map.of("kinetic_release",deadline),NpcGrowthProfile.HumanRank.A));
+                NativePowerStorage.bindPending(f.profile());var bound=owner.hg$getPowers();
+                h.assertTrue(bound!=null&&bound.familyId().equals("fire")&&owner.hg$getPendingPowers()==null
+                                &&bound.readyAt().get("kinetic_release")==deadline&&bound.portfolio().families().isEmpty()
+                                &&owner.hg$getGrowth().growth().potentialCeiling()==NpcGrowthProfile.HumanRank.A,
+                        "Actual Mage binding consumes inherited potential and preserves the exact old deadline without acquiring retired Kinetic");
+                NativePowerStorage.ensure(f.hunter());h.assertTrue(bound.equals(owner.hg$getPowers()),"Repeated physical reconciliation does not rewrite migrated metadata");
+                f.profile().hunterClass="Fighter";NativePowerStorage.ensure(f.hunter());
+                h.assertTrue(bound.equals(owner.hg$getPowers())&&owner.hg$getGrowth().growth().potentialCeiling()==NpcGrowthProfile.HumanRank.A
+                                &&!com.huntersandgates.power.PowerCombat.canUseAbility(f.hunter(),"kinetic_release")
+                                &&PowerPolicyServer.acquireInitial(h.getLevel().getServer(),PowerHolder.nativeHunter(f.profile().hunterId),ignored->false).isEmpty(),
+                        "Changing the real native class preserves migrated cooldown/cache history without reviving an independent retired draw");
             }
-        }
-        helper.succeed();
+        }h.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
-    public static void unsupportedClassesKeepLegacyPendingAndRecoveredLedgerHoldings(GameTestHelper helper) {
-        try (var policy = PowerAcquisitionGameTests.policyScope(helper)) {
-            // Existing ownership is recovered before either availability or class filtering.
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
+    public static void unsupportedClassesKeepLegacyPendingAndRecoveredLedgerHoldings(GameTestHelper h){
+        try(var policy=PowerAcquisitionGameTests.policyScope(h)){
             policy.only(null);
-            try (var fixture = fresh(helper, "Mage")) {
-                fixture.hunter().getPersistentData().putString("huntersgates_family_v1", "kinetic");
-                NativePowerStorage.ensure(fixture.hunter());
-                helper.assertTrue(NativePowerStorage.state(fixture.hunter()).orElseThrow().familyId().equals("kinetic"),
-                        "A native Mage's legacy Kinetic identity is preserved rather than rerolled");
+            try(var f=fresh(h,"Mage")){
+                f.hunter().getPersistentData().putString("huntersgates_family_v1","kinetic");NativePowerStorage.ensure(f.hunter());
+                h.assertTrue(NativePowerStorage.state(f.hunter()).orElseThrow().familyId().equals("kinetic")
+                                &&f.hunter().getPersistentData().getString("huntersgates_family_v1").equals("kinetic")
+                                &&!com.huntersandgates.power.PowerCombat.canUseAbility(f.hunter(),"kinetic_release"),
+                        "An actual old assigned identity is preserved as history and cannot authorize the retired ability");
             }
-            try (var fixture = fresh(helper, "Ranger")) {
-                var saved = new NativePowerState(fixture.profile().hunterId, "kinetic", 120,
-                        Map.of("kinetic_release", 180L));
-                carrier(fixture.profile()).hg$setPendingPowers(new NativePowerMigration(saved, null));
-                NativePowerStorage.bindPending(fixture.profile());
-                helper.assertTrue(saved.equals(carrier(fixture.profile()).hg$getPowers())
-                                && carrier(fixture.profile()).hg$getPendingPowers() == null,
-                        "A migration with an assigned family bypasses new-draw filters and preserves its deadlines");
+            try(var f=fresh(h,"Ranger")){
+                var saved=new NativePowerState(f.profile().hunterId,"kinetic",120,Map.of("kinetic_release",180L));
+                carrier(f.profile()).hg$setPendingPowers(new NativePowerMigration(saved,null));NativePowerStorage.bindPending(f.profile());
+                h.assertTrue(saved.equals(carrier(f.profile()).hg$getPowers())&&carrier(f.profile()).hg$getPendingPowers()==null,
+                        "An already assigned migration retains its exact identity and both native deadlines");
             }
-            try (var fixture = fresh(helper, "Healer")) {
-                PowerPolicyServer.observeExisting(helper.getLevel().getServer(),
-                        PowerHolder.nativeHunter(fixture.profile().hunterId), "kinetic");
-                NativePowerStorage.ensure(fixture.hunter());
-                helper.assertTrue(NativePowerStorage.state(fixture.hunter()).orElseThrow().familyId().equals("kinetic"),
-                        "A missing native family save recovers an existing ledger claim before class filtering");
+            for(String role:new String[]{"Healer","Mage"})try(var f=fresh(h,role)){
+                long deadline=h.getLevel().getGameTime()+160;var holder=PowerHolder.nativeHunter(f.profile().hunterId);
+                if(role.equals("Mage"))carrier(f.profile()).hg$setPendingPowers(NativePowerMigration.unassigned(f.profile().hunterId,Map.of("kinetic_release",deadline),null));
+                PowerPolicyServer.observeExisting(h.getLevel().getServer(),holder,"kinetic");NativePowerStorage.ensure(f.hunter());
+                var state=NativePowerStorage.state(f.hunter()).orElseThrow();
+                h.assertTrue(state.familyId().equals(role.equals("Mage")?"fire":"healing")
+                                &&PowerPolicyServer.ownedFamilies(h.getLevel().getServer(),holder).contains("kinetic")
+                                &&(!role.equals("Mage")||state.readyAt().get("kinetic_release")==deadline)
+                                &&!com.huntersandgates.power.PowerCombat.canUseAbility(f.hunter(),"kinetic_release"),
+                        "Ledger-only history and staged deadlines remain intact while the actual native class supplies its active kit");
             }
-            try (var fixture = fresh(helper, "Mage")) {
-                long deadline = helper.getLevel().getGameTime() + 160;
-                carrier(fixture.profile()).hg$setPendingPowers(NativePowerMigration.unassigned(
-                        fixture.profile().hunterId, Map.of("kinetic_release", deadline), null));
-                PowerPolicyServer.observeExisting(helper.getLevel().getServer(),
-                        PowerHolder.nativeHunter(fixture.profile().hunterId), "kinetic");
-                NativePowerStorage.bindPending(fixture.profile());
-                var recovered = carrier(fixture.profile()).hg$getPowers();
-                helper.assertTrue(recovered != null && recovered.familyId().equals("kinetic")
-                                && recovered.readyAt().get("kinetic_release") == deadline,
-                        "Unassigned migration also recovers committed ledger ownership before applying new-draw restrictions");
-            }
-            var legacy = newHunter(helper);
-            var recovered = newHunter(helper);
-            try {
-                legacy.getPersistentData().putString("huntersgates_family_v1", "kinetic");
-                NpcPowerProfiles.ensure(legacy);
-                PowerPolicyServer.observeExisting(helper.getLevel().getServer(),
-                        PowerHolder.entityHunter(recovered.getUUID()), "kinetic");
-                NpcPowerProfiles.ensure(recovered);
-                helper.assertTrue(NpcPowerProfiles.family(legacy).orElseThrow() == PowerFamily.KINETIC
-                                && NpcPowerProfiles.family(recovered).orElseThrow() == PowerFamily.KINETIC,
-                        "Unmanaged legacy and recovered assignments remain intact despite the restriction on fresh Kinetic draws");
-            } finally {
-                legacy.discard();
-                recovered.discard();
-            }
-        }
-        helper.succeed();
+            var legacy=newHunter(h);var recovered=newHunter(h);
+            try{
+                for(var hunter:new HunterEntity[]{legacy,recovered})hunter.getEntityData().set(HunterEntity.DATA_HunterClass,"Tanker");
+                legacy.getPersistentData().putString("huntersgates_family_v1","kinetic");
+                var holder=PowerHolder.entityHunter(recovered.getUUID());PowerPolicyServer.observeExisting(h.getLevel().getServer(),holder,"kinetic");
+                NpcPowerProfiles.ensure(legacy);NpcPowerProfiles.ensure(recovered);
+                h.assertTrue(legacy.getPersistentData().getString("huntersgates_family_v1").equals("kinetic")
+                                &&PowerPolicyServer.ownedFamilies(h.getLevel().getServer(),holder).contains("kinetic")
+                                &&NpcPowerProfiles.family(legacy).filter(f->f.id().equals("barriers")).isPresent()
+                                &&NpcPowerProfiles.family(recovered).filter(f->f.id().equals("barriers")).isPresent()
+                                &&!recovered.getPersistentData().contains("huntersgates_family_v1"),
+                        "Unmanaged native Tanks preserve original archival tags/ledger history without converting them into active power selection");
+            }finally{legacy.discard();recovered.discard();}
+        }h.succeed();
     }
 
     private static NativeGrowthCarrier carrier(SocietyHunterProfile profile) {

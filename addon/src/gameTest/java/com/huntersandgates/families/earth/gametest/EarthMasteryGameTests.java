@@ -14,68 +14,98 @@ import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
-/** Real native casts, incoming damage and encounter windows; no mastery receipts
- * are injected. Mana/health refill and cooldown cleanup are explicit fixture setup,
- * so these tests establish outcome reachability rather than natural resource balance. */
+/** Actual Mage projectile hits and Tank prevention preserve retired Earth research.
+ * Original real encounter windows, thresholds and test budgets remain; class
+ * fixture resource recovery is explicit and no retired milestone is earned. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class EarthMasteryGameTests {
     @GameTest(template="empty", timeoutTicks=18000, batch="elemental_earth_journey")
-    public static void allSixEarthStagesRequireNativeSpearHitsAndBastionPrevention(GameTestHelper helper) {
+    public static void nativeMageAndTankPreserveArchivedEarthAcrossOriginalEncounterWindows(GameTestHelper helper) {
         new Journey(helper).start();
     }
 
     @GameTest(template="empty", timeoutTicks=240)
-    public static void idleEnvironmentalAndTemporaryAttacksCannotFarmBastionMastery(GameTestHelper helper) {
+    public static void nativeTankPreventionCannotReviveArchivedEarthResearch(GameTestHelper helper) {
         new GuardTrial(helper).start();
     }
 
     private abstract static class Trial {
         final GameTestHelper h;
         final FamilyTestFixture fixture;
+        final FamilyTestFixture tank;
+        net.minecraft.nbt.CompoundTag expectedArchive;
         LivingEntity target;
-        Trial(GameTestHelper h) { this.h=h; fixture=FamilyTestFixture.awakened(h); }
+        Trial(GameTestHelper h) {
+            this.h=h;fixture=FamilyTestFixture.awakened(h);
+            try{tank=FamilyTestFixture.awakened(h);}catch(RuntimeException|Error failure){fixture.close();throw failure;}
+        }
         void start() { guard(() -> {
             var actor=fixture.player; var pos=h.absolutePos(new BlockPos(3,2,1));
             actor.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
             actor.setYRot(0); actor.setXRot(0); actor.setNoGravity(true);
             h.getLevel().addNewPlayer(actor); fixture.state().Intelligence=100;
-            PowerProfiles.assignForTest(actor,PowerFamily.fromId("earth").orElseThrow());
+            h.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(actor,net.solocraft.api.hunter.HunterClassRegistry.COMBAT_MAGE)
+                            &&net.solocraft.api.hunter.HunterClassRegistry.assign(tank.player,net.solocraft.api.hunter.HunterClassRegistry.TANKER),
+                    "Separate actual native Mage and Tank own their respective actions");
+            fixture.state().Level=1;fixture.state().prevLevel=1;tank.state().Level=1;tank.state().prevLevel=1;tank.state().Intelligence=100;
+            expectedArchive=PowerPortfolioNbt.write(PowerPortfolio.EMPTY.acquire("earth"));
+            for(var owner:java.util.List.of(fixture,tank)){owner.player.setData(PowerProfiles.FAMILY,"1:earth");owner.player.setData(PowerProfiles.PROGRESSION,expectedArchive.copy());PowerProfiles.ensureAwakening(owner.player);}
+            tank.player.setPos(actor.position());tank.player.setNoGravity(true);h.getLevel().addNewPlayer(tank.player);
+            tank.player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);tank.player.setHealth(500);
             actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500); actor.setHealth(500);
             // Let the actual joined player's native initial damage grace expire.
             h.runAfterDelay(65,() -> guard(this::begin));
         }); }
         abstract void begin();
-        FamilyProgress progress() { return PowerProgression.get(fixture.player).orElseThrow().families().get("earth"); }
+        FamilyProgress progress() { return PowerPortfolioNbt.read(fixture.player.getData(PowerProfiles.PROGRESSION)).families().get("earth"); }
+        void assertArchive() {for(var owner:java.util.List.of(fixture,tank))h.assertTrue(
+                expectedArchive.equals(owner.player.getData(PowerProfiles.PROGRESSION))&&owner.player.getData(PowerProfiles.FAMILY).equals("1:earth")
+                        &&PowerProgression.get(owner.player).isEmpty(),"Paid class projectiles/prevention preserve both complete historical records without independent progression");}
         void spawn(boolean temporary) {
             target=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(3,2,4)); target.setNoGravity(true);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500); target.setHealth(500);
             if(temporary) target.getPersistentData().putString("huntersgates_summoner",UUID.randomUUID().toString());
         }
         void cast(String id) {
-            PowerCombat.clear(fixture.player); AbilityCooldowns.clear(fixture.player,"huntersgates",id);
-            fixture.state().MP=HunterMana.maximum(fixture.player); double before=HunterMana.current(fixture.player);
-            HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(id).name());
-            h.assertTrue(AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)
-                    && HunterMana.current(fixture.player)<before,"Native SLR admits and pays Earth action "+id);
+            boolean guarding=id.equals("earth_2");var owner=guarding?tank:fixture;
+            PowerCombat.clear(owner.player);
+            if(!com.huntersandgates.classes.HunterClassAccess.permits(owner.player,id)){
+                AbilityCooldowns.clear(owner.player,"huntersgates",id);owner.state().MP=HunterMana.maximum(owner.player);
+                var retired=PowerAbilities.byId(id);NativeHunterAccess.learn(owner.player,retired.name());
+                var before=owner.state().serializeNBT(owner.player.registryAccess()).copy();
+                HunterAbilityRegistry.cast(owner.player,retired.name());
+                h.assertTrue(owner.state().serializeNBT(owner.player.registryAccess()).equals(before)
+                                &&!AbilityCooldowns.isOnCooldown(owner.player,"huntersgates",id)
+                                &&com.huntersandgates.platform.PowerRuntime.activeCount(owner.player)==0&&PowerCombat.activeConstructs(owner.player)==0,
+                        "An archived/copy-learned technique cannot authorize payment or effects");
+                NativeHunterAccess.forget(owner.player,retired.name());
+            }
+            String actual=guarding?"reinforcement_2":"earth_1";
+            AbilityCooldowns.clear(owner.player,"huntersgates",actual);owner.state().MP=HunterMana.maximum(owner.player);
+            double before=HunterMana.current(owner.player);HunterAbilityRegistry.cast(owner.player,PowerAbilities.byId(actual).name());
+            h.assertTrue(AbilityCooldowns.isOnCooldown(owner.player,"huntersgates",actual)
+                            &&HunterMana.current(owner.player)==before-HunterMana.cost(owner.player,PowerAbilities.byId(actual).cost()),
+                    "The actual native class owns and pays exactly once for "+actual);assertArchive();
         }
         float incoming(boolean environmental) {
-            var actor=fixture.player; actor.removeAllEffects(); actor.setAbsorptionAmount(0);
+            var actor=tank.player; actor.removeAllEffects(); actor.setAbsorptionAmount(0);
             actor.invulnerableTime=0; actor.setHealth(actor.getMaxHealth());
             float before=actor.getHealth();
             actor.hurt(environmental?actor.damageSources().genericKill():actor.damageSources().mobAttack(target),12);
             return before-actor.getHealth();
         }
         void guard(Runnable action) { try { action.run(); } catch(Throwable failure) { close(); throw failure; } }
-        void close() { PowerCombat.clear(fixture.player); if(target!=null)target.discard(); fixture.close(); }
+        void close() { PowerCombat.clear(fixture.player);PowerCombat.clear(tank.player);if(target!=null)target.discard();try{fixture.close();}finally{tank.close();} }
     }
 
     private static final class Journey extends Trial {
-        final double level;
-        final String rank;
+        double level;
+        String rank;
         int stage=1,index;
         Journey(GameTestHelper h) { super(h); level=fixture.state().Level; rank=NativeHunterAccess.rank(fixture.player); }
         void begin() {
-            h.assertTrue(progress().earned()==PowerMastery.BEGINNER,"Earth begins at Beginner without seeded mastery");
+            level=fixture.state().Level;rank=NativeHunterAccess.rank(fixture.player);
+            h.assertTrue(progress().earned()==PowerMastery.BEGINNER,"Earth begins at Beginner as an explicit old-save record");
             nextOutcome();
         }
         MasteryChallenge challenge() {
@@ -105,24 +135,21 @@ public final class EarthMasteryGameTests {
             h.assertTrue(unprotected>0,"The live hostile attack damages the unprotected native player");
             cast("earth_2");
             float protectedDamage=incoming(false);
-            h.assertTrue(protectedDamage<unprotected,"The paid native Bastion prevents actual incoming hostile damage: "+unprotected+" -> "+protectedDamage);
+            h.assertTrue(protectedDamage<unprotected,"The genuinely paid native Tank fortification prevents actual incoming hostile damage: "+unprotected+" -> "+protectedDamage);
             finishOutcome();
         }
         void finishOutcome() { guard(() -> {
-            target.discard(); PowerCombat.clear(fixture.player);
+            target.discard(); PowerCombat.clear(fixture.player);PowerCombat.clear(tank.player);
             var c=challenge(); index++;
-            var record=progress().evidence().get(c.id());
-            h.assertTrue(progress().completed().contains(c.id())||record!=null&&record.outcomes()>=index,
-                    "The exact authored Earth milestone accepts its useful native outcome: "+c.id()+" #"+index);
+            assertArchive();h.assertTrue(progress().equals(FamilyProgress.BEGINNER),"Actual class hits and prevention cannot revive old family stages");
             if(index<c.outcomes()) {
                 h.runAfterDelay(index%2==0?650:Math.max(125,c.minimumInterval()+30),() -> nextOutcome()); return;
             }
-            h.assertTrue(progress().earned()==PowerMastery.values()[stage],"Earth earns only the next stage: "+stage);
-            var restored=PowerPortfolioNbt.read(PowerPortfolioNbt.write(PowerProgression.get(fixture.player).orElseThrow()));
-            h.assertTrue(restored.families().get("earth").equals(progress()),"Earned Earth progression survives the native save codec");
-            com.mojang.logging.LogUtils.getLogger().info("Earth native journey earned {} through {} useful outcomes",PowerMastery.values()[stage],index);
+            assertArchive();
+            var restored=PowerPortfolioNbt.read(fixture.player.getData(PowerProfiles.PROGRESSION).copy());
+            h.assertTrue(restored.families().get("earth").equals(progress()),"Exact archived data survives the native save codec");
             if(++stage<PowerMastery.values().length) { index=0; h.runAfterDelay(650,() -> nextOutcome()); return; }
-            h.assertTrue(progress().completed().size()==5,"All five stable Earth milestones were earned");
+            h.assertTrue(progress().completed().isEmpty(),"All original Earth encounter windows finish without a retired stage grant");
             h.assertTrue(fixture.state().Level==level&&NativeHunterAccess.rank(fixture.player).equals(rank)
                     &&!NativeHunterAccess.isSystemPlayer(fixture.player),"Earth mastery grants no native level, rank or System");
             close(); h.succeed();
@@ -132,25 +159,23 @@ public final class EarthMasteryGameTests {
     private static final class GuardTrial extends Trial {
         GuardTrial(GameTestHelper h) { super(h); }
         void begin() {
-            // This separate negative test isolates the Advanced guard milestone.
-            // The full journey above earns Intermediate without a seed.
-            var portfolio=PowerProgression.get(fixture.player).orElseThrow();
-            var old=portfolio.families().get("earth");
-            h.assertTrue(PowerProgression.updatePlayer(fixture.player,portfolio.revision(),
-                    portfolio.progress("earth",old.preserveLegacy(PowerMastery.INTERMEDIATE,old.legacyAbilities()))),
-                    "Seed Intermediate only in this independent negative guard fixture");
+            // Explicit old-save Intermediate record is archival, not a live entitlement.
+            expectedArchive=PowerPortfolioNbt.write(PowerPortfolio.EMPTY.acquire("earth").progress("earth",
+                    FamilyProgress.BEGINNER.preserveLegacy(PowerMastery.INTERMEDIATE,java.util.Set.of())));
+            for(var owner:java.util.List.of(fixture,tank))owner.player.setData(PowerProfiles.PROGRESSION,expectedArchive.copy());
+            assertArchive();
             cast("earth_2");
             h.runAfterDelay(12,() -> guard(() -> {
-                h.assertTrue(progress().evidence().isEmpty(),"Paying for idle Bastion is not a guard outcome");
+                h.assertTrue(progress().evidence().isEmpty(),"Paying for idle class protection cannot alter archived research");
                 incoming(true);
                 h.assertTrue(progress().evidence().isEmpty(),"Blocked environmental damage has no eligible hostile witness");
                 spawn(true); incoming(false);
                 h.assertTrue(progress().evidence().isEmpty(),"A temporary attacker cannot farm guard mastery");
-                target.discard(); spawn(false); incoming(false);
-                var record=progress().evidence().get("earth_advanced");
-                h.assertTrue(record!=null&&record.outcomes()==1,"Only confirmed prevention against a genuine hostile credits Bastion");
-                incoming(false);
-                h.assertTrue(progress().evidence().get("earth_advanced").outcomes()==1,"Repeated same-tick attacks cannot bypass the native milestone interval");
+                target.discard();spawn(false);cast("earth_2");
+                float protectedDamage=incoming(false);
+                PowerCombat.clear(tank.player);float unprotected=incoming(false);
+                h.assertTrue(unprotected>0&&protectedDamage<unprotected,"Fresh genuinely paid native Tank protection prevents actual hostile damage");
+                assertArchive();incoming(false);assertArchive();
                 close(); h.succeed();
             }));
         }

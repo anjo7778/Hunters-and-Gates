@@ -42,7 +42,11 @@ public final class NativeActionCastGameTests {
             p.setPos(origin.getX()+3.5,origin.getY()+2,origin.getZ()+1.5);
             p.setYRot(0);p.setXRot(0);p.setNoGravity(true);
             helper.getLevel().addNewPlayer(p);p.setOnGround(true);
-            PowerProfiles.assignForTest(p,PowerFamily.SANS);
+            fixture.qualifyJob(helper,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+            PowerProfiles.ensureAwakening(p);
+            helper.assertTrue(!p.hasData(PowerProfiles.FAMILY)
+                            &&com.huntersandgates.classes.HunterAdvancements.definition(p).filter(job->job.id().equals("judgment")).isPresent(),
+                    "Traversal/action fixture owns its guarded native job and claim without independent family selection");
             fixture.state().Intelligence=100;
             fixture.state().Mana=HunterMana.maximum(p);fixture.state().MP=fixture.state().Mana;
             helper.assertTrue(HunterMana.current(p)>0&&!HunterMana.isFree(p),"Fixture must pay native mana");
@@ -68,7 +72,7 @@ public final class NativeActionCastGameTests {
         helper.assertTrue(HunterMana.current(p)<mana&&bones(p)==3&&AbilityCooldowns.isOnCooldown(p,"huntersgates",ID),
             "Recovered cast must execute normally with native mana/cooldown ownership");
     }
-    @GameTest(template="empty",timeoutTicks=80)
+    @GameTest(template="empty",timeoutTicks=80,batch="class_job_nativeactioncastgametests_1b4f3deea247")
     public static void guardOverlapDoesNotBurnNativePowerCooldown(GameTestHelper helper){
         try(var fixture=player(helper)){
             var p=fixture.player;
@@ -87,7 +91,7 @@ public final class NativeActionCastGameTests {
         }
         helper.succeed();
     }
-    @GameTest(template="empty",timeoutTicks=80)
+    @GameTest(template="empty",timeoutTicks=80,batch="class_job_nativeactioncastgametests_e3ea8747d335")
     public static void crawlOverlapDoesNotBurnNativePowerCooldown(GameTestHelper helper){
         try(var fixture=player(helper)){
             if(!ModList.get().isLoaded("parcool")){
@@ -98,7 +102,7 @@ public final class NativeActionCastGameTests {
         }
         helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativeactioncastgametests_5a0ddb034622")
     public static void newSansManualMovementKeepsNativeTraversalOwnership(GameTestHelper helper){
         try(var fixture=FormationGameTests.prepare(helper,com.huntersandgates.policy.PowerMastery.MASTER)){
             var p=fixture.player;fixture.state().Level=100;fixture.state().prevLevel=100;PowerProfiles.ensureAwakening(p);
@@ -117,9 +121,9 @@ public final class NativeActionCastGameTests {
         helper.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativeactioncastgametests_77aff368dade")
     public static void alreadyPaidLegacyDodgePreservesLaterNativeCrawlWithoutDeferredMovement(GameTestHelper h){lateDefense(h,"sans_instinctive_dodge");}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativeactioncastgametests_f60f25355539")
     public static void alreadyPaidEmergencyShortcutPreservesLaterNativeCrawlWithoutDeferredMovement(GameTestHelper h){lateDefense(h,"sans_emergency_shortcut");}
     private static void lateDefense(GameTestHelper h,String id){
         if(!ModList.get().isLoaded("parcool")){h.succeed();return;}

@@ -49,7 +49,7 @@ public final class SansRemoteCueClientProbe {
         host.observeFrames(f::observerFrame);
         host.action("apply native eight-chunk view for the remote tracking boundary",f::prepareView);
         host.serverAwait("actual client information and integrated server view distance are synchronized",player->f.viewSynchronized(player,VIEW_CHUNKS));
-        host.serverAction("prepare a second actual survival Sans caster and bounded loaded ray corridor",f::prepare);
+        host.serverAwait("prepare a second actual survival Sans caster and bounded loaded ray corridor",f::prepare);
         host.await("owner-near native source appears on the actual client",()->{
             var mc=Minecraft.getInstance();return mc.level!=null&&mc.level.getEntity(f.sourceId) instanceof SansGasterController source
                     &&source.getUUID().equals(f.sourceUuid)&&FamilyRenderAudit.inFrame(ID,"paid_gaster_nodes_12");
@@ -93,10 +93,13 @@ public final class SansRemoteCueClientProbe {
         host.await("actual remote warning framebuffer saved at "+distance,()->f.warningCaptured.contains(distance));
         host.await("actual remote firing framebuffer saved at "+distance,()->f.firingCaptured.contains(distance));
     }
+    /** Existing global smoke cleanup calls this on the server thread after a failed step. */
+    public static void failureCleanup(ServerPlayer viewer){var f=activeFixture;if(f!=null&&!f.closed)f.close(viewer);}
     private static final class Fixture {
         private record PaidVolley(int distance,int serial,int sourceAge,UUID target,List<Integer> slots,double cost,Map<String,Object> admission) {}
         private record Volley(PaidVolley paid,long born) {}
         ServerPlayer owner;EmbeddedChannel transport;SansGasterController source;Husk target;
+        com.huntersandgates.test.monarch.MonarchQualificationFixture.Scope nativeJob;
         PlayerTeam team,priorTeam;Vec3 returned;float yaw,pitch;boolean gravity;CameraType camera;int previousRenderDistance;
         final Set<Long> forced=new HashSet<>();final Set<Integer> warningCaptured=new HashSet<>(),firingCaptured=new HashSet<>();
         final Map<Integer,Long> warningFrames=new HashMap<>();
@@ -104,6 +107,8 @@ public final class SansRemoteCueClientProbe {
         volatile int sourceId=-1,lastVolley=-100;volatile UUID sourceUuid;volatile Vec3 observerPoint=Vec3.ZERO,origin=Vec3.ZERO;
         volatile double deploymentPaid,volleyPaid;volatile Map<String,Object> qualification=Map.of(),nativeView=Map.of(),lastAdmission=Map.of();volatile boolean nearCaptured;
         int volleySerial;PaidVolley pendingVolley;volatile Volley currentVolley;
+        long ownerJoinedAt;int ownerJoinedAge;boolean deploymentAttempted;
+        volatile Map<String,Object> deploymentState=Map.of();
         ServerPlayer observer;volatile int observationDistance;volatile Vec3 lookPoint=Vec3.ZERO;volatile boolean closed;
         int observerDistance,settledFrames;long observerFrame=-1;
         Map<String,Object> observerState=Map.of();
@@ -121,7 +126,8 @@ public final class SansRemoteCueClientProbe {
         boolean viewSynchronized(ServerPlayer viewer,int distance){
             return viewer.requestedViewDistance()==distance&&viewer.server.getPlayerList().getViewDistance()==distance;
         }
-        void prepare(ServerPlayer viewer){
+        boolean prepare(ServerPlayer viewer){
+            if(owner==null){
             observer=viewer;
             require(viewSynchronized(viewer,VIEW_CHUNKS),"Remote fixture uses actual synchronized native view settings");
             returned=viewer.position();yaw=viewer.getYRot();pitch=viewer.getXRot();gravity=viewer.isNoGravity();priorTeam=viewer.getTeam();
@@ -145,9 +151,33 @@ public final class SansRemoteCueClientProbe {
             owner.connection=new ServerGamePacketListenerImpl(viewer.server,connection,owner,cookie);owner.setGameMode(GameType.SURVIVAL);
             owner.getAbilities().instabuild=false;owner.getAbilities().invulnerable=false;owner.setPos(origin);owner.setNoGravity(true);owner.setYRot(0);owner.setXRot(0);
             require(HunterClassRegistry.assign(owner,HunterClassRegistry.FIGHTER),"Second caster has the original native class");level.addNewPlayer(owner);
-            for(int i=0;i<61;i++)owner.tick();
+            ownerJoinedAt=level.getGameTime();ownerJoinedAge=owner.tickCount;
+            return false;
+            }
+            // Keep the original host step and its deadline. The original 61-player-
+            // tick precondition must run under the world owner, allowing native
+            // entity sections to settle before the one paid registry invocation.
+            var level=viewer.serverLevel();
+            boolean entitiesLoaded=level.areEntitiesLoaded(new ChunkPos(owner.blockPosition()).toLong());
+            boolean entityTicking=level.isPositionEntityTicking(owner.blockPosition());
+            var deployment=new LinkedHashMap<String,Object>();
+            deployment.put("world_ticks_since_join",level.getGameTime()-ownerJoinedAt);
+            deployment.put("owner_ticks_since_join",owner.tickCount-ownerJoinedAge);
+            deployment.put("owner_entity_present",level.getEntity(owner.getUUID())==owner);
+            deployment.put("entities_loaded",entitiesLoaded);deployment.put("entity_ticking",entityTicking);
+            deployment.put("owner_uuid",owner.getUUID().toString());deployment.put("owner_alive",owner.isAlive());
+            deployment.put("owner_position",point(owner.position()));deployment.put("owner_no_gravity",owner.isNoGravity());
+            deploymentState=Map.copyOf(deployment);
+            require(owner.isAlive()&&!owner.isRemoved()&&owner.serverLevel()==level,"The original remote caster remains live in its native world");
+            if(level.getGameTime()-ownerJoinedAt<61||owner.tickCount-ownerJoinedAge<61
+                    ||level.getEntity(owner.getUUID())!=owner||!entitiesLoaded||!entityTicking)return false;
+            require(!deploymentAttempted,"The remote fixture invokes the original paid registry only once");deploymentAttempted=true;
             var state=owner.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
-            state.Level=100;state.prevLevel=100;state.Intelligence=100;PowerProfiles.assignForTest(owner,PowerFamily.SANS);PowerProfiles.ensureAwakening(owner);
+            state.Level=100;state.prevLevel=100;state.Intelligence=100;
+            nativeJob=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(owner,"judgment");
+            PowerProfiles.ensureAwakening(owner);
+            require(com.huntersandgates.classes.HunterAdvancements.definition(owner).filter(job->job.id().equals("judgment")).isPresent()
+                    &&!owner.hasData(PowerProfiles.FAMILY),"The separate paid remote caster owns the actual native Soul Warden job and unique claim");
             qualification=SansClientQualificationFixture.prepare(owner,ID);PowerProfiles.ensureAwakening(owner);
             state.Mana=HunterMana.maximum(owner);state.MP=state.Mana;net.solocraft.util.CooldownManager.set(owner,"mana_refresh",12000);
             require(SansBlasterProfiles.preferred(owner,SansBlasterProfiles.Profile.TITAN)&&SansBlasterProfiles.extended(owner,true),"Earned Titan range preference");
@@ -162,7 +192,10 @@ public final class SansRemoteCueClientProbe {
             require(level.addFreshEntity(target),"The original remote hostile entered the actual server world");
             double before=HunterMana.current(owner);HunterAbilityRegistry.cast(owner,PowerCatalog.get().abilities().get(ID).name());
             var sources=level.getEntitiesOfClass(SansGasterController.class,owner.getBoundingBox().inflate(8),e->e.ownedBy(owner));
-            require(sources.size()==1,"The native registry admitted exactly one real paid controller");source=sources.getFirst();sourceId=source.getId();sourceUuid=source.getUUID();
+            deployment.put("registry_invocations",1);deployment.put("controllers",sources.size());
+            deployment.put("mana_before",before);deployment.put("mana_after",HunterMana.current(owner));
+            deploymentState=Map.copyOf(deployment);
+            require(sources.size()==1,"The native registry admitted exactly one real paid controller; native setup="+deploymentState);source=sources.getFirst();sourceId=source.getId();sourceUuid=source.getUUID();
             int nativeRange=viewer.server.getScaledTrackingDistance(source.getType().clientTrackingRange()*16);
             int trackingRange=Math.min(nativeRange,Math.min(viewer.requestedViewDistance(),viewer.server.getPlayerList().getViewDistance())*16);
             require(trackingRange==128,"Native eight-chunk tracking includes110 blocks and excludes180 without injected tracking");
@@ -171,6 +204,7 @@ public final class SansRemoteCueClientProbe {
                     "entity_native_range_blocks",nativeRange,"effective_tracking_blocks",trackingRange);
             deploymentPaid=before-HunterMana.current(owner);require(deploymentPaid==Math.ceil(HunterMana.maximum(owner)*.1),"Original exact10% native deployment payment");
             move(viewer,origin.add(0,0,-8),origin.add(0,3.5,0));
+            return true;
         }
         void observe(ServerPlayer viewer,int distance){
             observerPoint=origin.add(6,2,distance);lookPoint=origin.add(0,3.5,166);move(viewer,observerPoint,lookPoint);observationDistance=distance;
@@ -231,7 +265,7 @@ public final class SansRemoteCueClientProbe {
             out.put("observer",observerState);out.put("first_readiness",Map.copyOf(firstReadiness));out.put("latest_readiness",Map.copyOf(lastReadiness));
             out.put("first_same_volley_charging_draw",Map.copyOf(firstPaidDraw));out.put("paid_draw_age_ranges",Map.copyOf(paidAgeRanges));
             out.put("rejection_counts",Map.copyOf(rejectionCounts));out.put("server",serverState);out.put("server_windows",serverWindows);
-            out.put("latest_native_admission",lastAdmission);return Map.copyOf(out);
+            out.put("latest_native_admission",lastAdmission);out.put("native_deployment_setup",deploymentState);return Map.copyOf(out);
         }
         private static List<Double> point(Vec3 p){return List.of(p.x,p.y,p.z);}
         boolean targetReady(){
@@ -366,6 +400,7 @@ public final class SansRemoteCueClientProbe {
         Map<String,Object> details(String phase,boolean tracked){
             var volley=currentVolley;
             var result=new LinkedHashMap<String,Object>();result.put("phase",phase);result.put("source",ID);result.put("source_uuid",sourceUuid.toString());
+            result.put("native_job_fixture",nativeJob.evidence());
             result.put("native_paid_deployment",deploymentPaid);result.put("native_paid_volley",volley==null?0:volley.paid().cost());result.put("qualification_fixture",qualification);
             result.put("real_client_observer",true);result.put("second_survival_server_player",true);result.put("allied_observer_hostile_husk_target",true);
             result.put("native_source_expected_present",tracked);result.put("source_owner_stationary",true);result.put("production_draws",FamilyRenderAudit.snapshot().getOrDefault(ID,Set.of()));
@@ -389,7 +424,7 @@ public final class SansRemoteCueClientProbe {
         }
         void close(ServerPlayer viewer){
             closed=true;
-            if(owner!=null){PowerCombat.clear(owner);owner.discard();}if(target!=null)target.discard();
+            if(owner!=null){try{PowerCombat.clear(owner);}finally{try{var scope=nativeJob;nativeJob=null;if(scope!=null)scope.close();}finally{owner.discard();}}}if(target!=null)target.discard();
             if(team!=null){var board=viewer.serverLevel().getScoreboard();board.removePlayerFromTeam(viewer.getScoreboardName(),team);if(priorTeam!=null)board.addPlayerToTeam(viewer.getScoreboardName(),priorTeam);board.removePlayerTeam(team);}
             terrain.forEach((pos,state)->viewer.serverLevel().setBlock(pos,state,2));terrain.clear();
             for(long key:forced)viewer.serverLevel().setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);

@@ -2,8 +2,6 @@ package com.huntersandgates.appearance;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.NativeHunterAccess;
-import com.huntersandgates.power.PowerFamily;
-import com.huntersandgates.power.PowerProfiles;
 import com.mojang.serialization.Codec;
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -15,7 +13,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-/** Persist cosmetic settings separately from SLR and the awakening family. */
+/** Persist personal job cosmetics separately from native class, job ownership and progression. */
 public final class AppearanceProfiles {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, HuntersGates.ID);
@@ -35,7 +33,7 @@ public final class AppearanceProfiles {
     }
 
     public static SansEyeSettings changeEye(ServerPlayer player, UnaryOperator<SansEyeSettings> edit) {
-        if(!canCustomize(player))throw new IllegalStateException("A living, awakened Sans-family hunter is required.");
+        if(!canCustomize(player))throw new IllegalStateException("A living Soul Warden with an earned native job is required.");
         if(player.hasData(SANS_EYE)&&SansEyeSettings.decode(player.getData(SANS_EYE)).isEmpty())
             throw new IllegalStateException("Saved eye version is not recognized; original data preserved.");
         SansEyeSettings next=Objects.requireNonNull(edit.apply(eyeSettings(player)));
@@ -46,7 +44,8 @@ public final class AppearanceProfiles {
     public static boolean canCustomize(ServerPlayer player) {
         return player.isAlive() && !player.isRemoved() && !player.isSpectator()
                 && NativeHunterAccess.isAwakened(player)
-                && PowerProfiles.family(player).filter(PowerFamily.SANS::equals).isPresent();
+                &&com.huntersandgates.classes.HunterAdvancements.definition(player)
+                    .filter(job->job.id().equals("judgment")).isPresent();
     }
 
     public static boolean hasUnreadableData(Player player) {
@@ -88,7 +87,7 @@ public final class AppearanceProfiles {
      */
     public static SansAppearance change(ServerPlayer player, UnaryOperator<SansAppearance> edit) {
         if (!canCustomize(player)) {
-            throw new IllegalStateException("A living, awakened Sans-family hunter is required. Use /hunterpowers status.");
+            throw new IllegalStateException("Earn the native Soul Warden class advancement first. Use /hunterclasses status.");
         }
         if (hasUnreadableData(player)) {
             throw new IllegalStateException("Saved appearance version is not recognized; original data preserved.");

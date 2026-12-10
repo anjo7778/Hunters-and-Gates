@@ -36,6 +36,19 @@ class ModernNativeReportTests(unittest.TestCase):
             destination.write_bytes((REPOSITORY / relative).read_bytes())
         self.prepare_valid()
 
+    def use_historical_declaration_fixture(self):
+        # Only archived-format unit tests select this explicit historical source
+        # projection. Real CLI verification still reads the checked-out current
+        # source; old native XML cannot qualify a changed class build.
+        import hashlib
+        fixture=json.loads((REPOSITORY/'tests/fixtures/historical_native_multiplicity_declarations.json').read_text())
+        self.assertIs(fixture['fixture_only'],True);self.assertIs(fixture['runtime_acceptance'],False)
+        self.assertEqual(set(fixture['files']),{p.as_posix() for p in MULTIPLICITY_HOLDERS})
+        for relative,entry in fixture['files'].items():
+            raw=entry['declaration_only_source'].encode()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),entry['declaration_sha256'])
+            (self.root/relative).write_bytes(raw)
+
     def prepare_valid(self):
         for profile in PROFILES:
             begin_profile(self.root, profile, IDENTITY)
@@ -56,6 +69,7 @@ class ModernNativeReportTests(unittest.TestCase):
                             result["profiles"]["without-society"]["xml_sha256"])
 
     def test_original_full_and_absence_xml_preserve_distinct_authored_holders(self):
+        self.use_historical_declaration_fixture()
         # These retained reports are format fixtures, not new native execution or
         # a current-source acceptance receipt. Each has legitimate repeated names.
         original = REPOSITORY / "docs/verification/monarch-npc-20261206"
@@ -87,6 +101,7 @@ class ModernNativeReportTests(unittest.TestCase):
                     self.assert_rejected()
 
     def test_retained_reports_reject_one_dropped_case_from_each_repeated_identity(self):
+        self.use_historical_declaration_fixture()
         original = REPOSITORY / "docs/verification/monarch-npc-20261206"
         inventory = source_case_inventory(self.root)
         for profile, folder in (("full", "native-core"), ("without-society", "without-society")):
@@ -112,6 +127,13 @@ class ModernNativeReportTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "missing a distinct authored holder"):
                         verify_reports(self.root, IDENTITY)
 
+    def test_current_class_sources_cannot_borrow_historical_native_multiplicities(self):
+        original=REPOSITORY/'docs/verification/monarch-npc-20261206'
+        for profile,folder in (('full','native-core'),('without-society','without-society')):
+            report_path(self.root,profile).write_bytes((original/folder/'gametest-results.xml').read_bytes())
+        with self.assertRaisesRegex(ValueError,'exceeds its distinct authored holders'):
+            verify_reports(self.root,IDENTITY)
+
     def test_inventory_rejects_duplicate_authored_holder_and_method_identities(self):
         water = self.root / MULTIPLICITY_HOLDERS[1]
         original = water.read_text()
@@ -121,8 +143,8 @@ class ModernNativeReportTests(unittest.TestCase):
             source_case_inventory(self.root)
         water.write_text(original)
         fire = next(self.root / relative for relative in MULTIPLICITY_HOLDERS if relative.name == "FireMasteryGameTests.java")
-        fire.write_text(fire.read_text().replace("nativeCinderHitsEarnControlWhileMissesAndTemporaryVictimsDoNot",
-                                              "allSixStagesAreEarnedByNativeOutcomesAcrossRealEncounterWindows"))
+        fire.write_text(fire.read_text().replace("nativeMageCinderHitsPreserveArchivedFireWithoutIndependentProgression",
+                                              "nativeMageCombatPreservesRetiredFireResearchAcrossOriginalEncounterWindows"))
         with self.assertRaisesRegex(ValueError, "Duplicate authored native test"):
             source_case_inventory(self.root)
 

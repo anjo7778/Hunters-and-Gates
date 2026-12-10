@@ -41,29 +41,29 @@ import net.solocraft.init.SololevelingModEntities;
 public final class NativeSocietyMasteryGameTests {
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void nativeRewardDuringExecutionCannotLosePaymentOrEarnedCheckpoint(GameTestHelper helper) {
-        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.LIGHTNING)) {
+        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.fromId("super_strength").orElseThrow())) {
             fixture.profile().level=20;
             fixture.profile().xp=HunterProgressionRules.xpForNextLevel(20)-1;
             boolean[] rewarded={false};
-            var challenge=new MasteryChallenge("native_chain_trial",PowerMastery.INTERMEDIATE,Set.of(MasteryEvidence.Kind.CHAIN),Set.of("arc_lightning"),1,1,1,20,1,false);
+            var challenge=new MasteryChallenge("native_chain_trial",PowerMastery.INTERMEDIATE,Set.of(MasteryEvidence.Kind.CHAIN),Set.of("super_strength_1"),1,1,1,20,1,false);
             Consumer<LivingIncomingDamageEvent> reward=event->{
                 if(!rewarded[0]&&event.getEntity()==fixture.target()&&event.getSource().getEntity()==fixture.hunter()){
                     rewarded[0]=true;
                     HunterProgressionRules.awardXp(fixture.profile(),1);
-                    helper.assertTrue(PowerProgression.observe(fixture.hunter(),"lightning",List.of(challenge),new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),fixture.target().getUUID(),"arc_lightning",MasteryEvidence.Kind.CHAIN,helper.getLevel().getGameTime(),event.getAmount(),true,false,false)),"Actual outgoing native damage can complete its authored milestone during the resource commit");
+                    helper.assertTrue(!PowerProgression.observe(fixture.hunter(),"super_strength",List.of(challenge),new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),fixture.target().getUUID(),"super_strength_1",MasteryEvidence.Kind.CHAIN,helper.getLevel().getGameTime(),event.getAmount(),true,false,false)),"Actual outgoing native damage awards native XP without creating ordinary-class family mastery");
                 }
             };
             NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class,reward);
             try {
-                helper.assertTrue(PowerEngine.castNpc(fixture.hunter(),PowerCatalog.get().abilities().get("arc_lightning")),
-                        "A successful native attack can synchronously advance native XP and independent family mastery");
+                helper.assertTrue(PowerEngine.castNpc(fixture.hunter(),PowerCatalog.get().abilities().get("super_strength_1")),
+                        "The actual Fighter class strike can synchronously advance native XP during native payment");
             } finally { NeoForge.EVENT_BUS.unregister(reward); }
             var state=NativePowerStorage.state(fixture.hunter()).orElseThrow();
             helper.assertTrue(rewarded[0]&&fixture.profile().level==21&&fixture.profile().xp==0
-                            &&state.earnedMastery()==PowerMastery.INTERMEDIATE
-                            &&!state.ready("arc_lightning",helper.getLevel().getServer().overworld().getGameTime())
+                            &&state.earnedMastery()==PowerMastery.INTERMEDIATE&&state.portfolio().families().isEmpty()
+                            &&!state.ready("super_strength_1",helper.getLevel().getServer().overworld().getGameTime())
                             &&fixture.profile().combatFatigue>0&&fixture.profile().combatSkillsUsed==1,
-                    "Reentrant native rewards preserve the earned checkpoint and the same action's fatigue/cooldown commit");
+                    "Reentrant native rewards preserve the native level checkpoint and empty class portfolio and the same action's fatigue/cooldown commit");
         }
         helper.succeed();
     }
@@ -71,6 +71,7 @@ public final class NativeSocietyMasteryGameTests {
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void restrictedAbilitiesCannotBypassSharedOrDirectEntryPoints(GameTestHelper helper) {
         try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
+            qualifyJob(helper,policy,fixture,"judgment");
             fixture.profile().level=41;
             NativeSocietyPowerBridge.observeMastery(fixture.profile());
             policy.set("sans",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.BEGINNER);
@@ -103,6 +104,7 @@ public final class NativeSocietyMasteryGameTests {
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void loweringCapCancelsOnlyHigherConstructsAndKeepsTheirPayment(GameTestHelper helper) {
         try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
+            qualifyJob(helper,policy,fixture,"judgment");
             fixture.profile().level=41;
             NativeSocietyPowerBridge.observeMastery(fixture.profile());
             policy.set("sans",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
@@ -131,33 +133,41 @@ public final class NativeSocietyMasteryGameTests {
 
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void capsKeepLowerBuffsAndNeverRestrictPlayers(GameTestHelper helper) {
-        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.LIGHTNING);
+        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.fromId("super_strength").orElseThrow());
             var player=TestHunters.awakened(helper)) {
+            qualifyJob(helper,policy,fixture,"iron_body");
             fixture.profile().level=41;
             NativeSocietyPowerBridge.observeMastery(fixture.profile());
-            policy.set("lightning",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
-            double base=fixture.hunter().getAttributeValue(Attributes.MOVEMENT_SPEED);
-            helper.assertTrue(PowerEngine.execute(fixture.hunter(),PowerCatalog.get().abilities().get("lightning_mantle")),"Native mantle begins");
-            policy.set("lightning",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.BEGINNER);
+            policy.set("super_strength",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
+            var advanced=PowerCatalog.get().abilities().get(com.huntersandgates.monarch.MonarchTechniques.IRON_REBUKE);
+            try(var lineage=com.huntersandgates.test.monarch.MonarchLineageFixture.prepare(fixture.hunter(),advanced.id())){
+            helper.assertTrue(PowerCombat.canUseAbility(fixture.hunter(),advanced.id()),
+                    "The actual earned Iron Body identity and exact earlier research admit its registered later technique before the cap");
+            double base=fixture.hunter().getAttributeValue(Attributes.ATTACK_DAMAGE);
+            helper.assertTrue(PowerEngine.execute(fixture.hunter(),PowerCatalog.get().abilities().get("super_strength_2")),"Actual native Fighter buff begins");
+            policy.set("super_strength",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.BEGINNER);
             helper.assertTrue(PowerRuntime.activeCount(fixture.hunter())==1
-                            &&fixture.hunter().getAttributeValue(Attributes.MOVEMENT_SPEED)>base
-                            &&!PowerEngine.execute(fixture.hunter(),PowerCatalog.get().abilities().get("arc_lightning")),
-                    "A permitted lower-stage buff survives while the higher-stage lightning attack is locked");
+                            &&fixture.hunter().getAttributeValue(Attributes.ATTACK_DAMAGE)>base
+                            &&!PowerEngine.execute(fixture.hunter(),advanced),
+                    "A permitted lower-stage buff survives while the later Iron Body technique is locked");
             policy.set("sans",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.BEGINNER);
             helper.getLevel().addNewPlayer(player.player);
-            PowerProfiles.assignForTest(player.player,PowerFamily.SANS);
+            player.qualifyJob(helper,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+            PowerProfiles.ensureAwakening(player.player);
             helper.assertTrue(PowerEngine.execute(player.player,PowerCatalog.get().abilities().get("gaster_blaster")),
                     "NPC mastery settings do not restrict the player's native ability path");
             PowerCombat.clear(player.player);
+            }
         }
         helper.succeed();
     }
 
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void nativeAwardPersistsEarnedStagesSeparatelyFromConfiguredCap(GameTestHelper helper) {
-        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
-            grantEarned(fixture.hunter(),PowerMastery.INTERMEDIATE);
-            policy.set("sans",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.BEGINNER);
+        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.fromId("fire").orElseThrow())) {
+            helper.assertTrue(NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty(),
+                    "Ordinary native Mage starts without independent family research");
+            policy.set("fire",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.BEGINNER);
             fixture.profile().level=20;
             fixture.profile().xp=HunterProgressionRules.xpForNextLevel(20)-1;
             long sessions=fixture.profile().trainingSessions;
@@ -165,39 +175,40 @@ public final class NativeSocietyMasteryGameTests {
             var earned=NativePowerStorage.state(fixture.hunter()).orElseThrow();
             helper.assertTrue(fixture.profile().level==21&&fixture.profile().xp==0
                             &&fixture.profile().trainingSessions==sessions&&earned.earnedMastery()==PowerMastery.INTERMEDIATE
-                            &&NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.BEGINNER,
-                    "Native XP changes native level while the already earned individual stage stays saved under a lower access cap");
+                            &&NativeSocietyPowerBridge.effectiveMastery(fixture.hunter(),"fire").orElseThrow()==PowerMastery.BEGINNER,
+                    "Actual native XP advances the native class level while a lower access cap remains independent");
             var loaded=SocietyHunterProfile.load(fixture.profile().save());
             helper.assertTrue(((NativeGrowthCarrier)(Object)loaded).hg$getPowers().equals(earned),
                     "Native serialization keeps earned mastery and cooldown state together");
             loaded.level=1;
             fixture.data().putHunterProfile(loaded);
             NativeSocietyPowerBridge.observeMastery(loaded);
-            policy.set("sans",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
+            policy.set("fire",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
             helper.assertTrue(NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.INTERMEDIATE
-                            &&NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.INTERMEDIATE,
-                    "Same-character replacement and lifting a cap preserve earned progress without granting unearned stages");
+                            &&NativeSocietyPowerBridge.effectiveMastery(fixture.hunter(),"fire").orElseThrow()==PowerMastery.BEGINNER
+                            &&NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty(),
+                    "Same-character replacement retains the native observation archive; current native class level remains authoritative for access");
         }
         helper.succeed();
     }
 
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void balancedNaturalCapAndUnrestrictedEarnedStageRemainDistinct(GameTestHelper helper) {
-        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
-            grantEarned(fixture.hunter(),PowerMastery.TRANSCENDENT);
-            fixture.profile().level=1;
+        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.fromId("fire").orElseThrow())) {
+            fixture.profile().level=100;
             NativeSocietyPowerBridge.observeMastery(fixture.profile());
             long xp=fixture.profile().xp;
-            policy.set("sans",PowerPolicy.MasteryMode.BALANCED,PowerMastery.MASTER);
-            helper.assertTrue(NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.ADVANCED,
+            policy.set("fire",PowerPolicy.MasteryMode.BALANCED,PowerMastery.MASTER);
+            helper.assertTrue(NativeSocietyPowerBridge.effectiveMastery(fixture.hunter(),"fire").orElseThrow()==PowerMastery.ADVANCED,
                     "Balanced uses this character's immutable native aptitude50 rather than rank or family rarity");
-            policy.set("sans",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
-            helper.assertTrue(NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.TRANSCENDENT,
-                    "Unrestricted permits earned Transcendence independently of the native level");
-            policy.set("sans",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.MASTER);
-            helper.assertTrue(NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.MASTER
+            policy.set("fire",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
+            helper.assertTrue(NativeSocietyPowerBridge.effectiveMastery(fixture.hunter(),"fire").orElseThrow()==PowerMastery.TRANSCENDENT,
+                    "Unrestricted projects the actual native level100 without inventing an ordinary family portfolio");
+            policy.set("fire",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.MASTER);
+            helper.assertTrue(NativeSocietyPowerBridge.effectiveMastery(fixture.hunter(),"fire").orElseThrow()==PowerMastery.MASTER
                             &&NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.TRANSCENDENT
-                            &&fixture.profile().rank.equals("E")&&fixture.profile().xp==xp,
+                            &&fixture.profile().rank.equals("E")&&fixture.profile().xp==xp
+                            &&NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty(),
                     "A mastery cap neither erases progress nor promotes Hunter rank or creates XP");
         }
         helper.succeed();
@@ -209,33 +220,31 @@ public final class NativeSocietyMasteryGameTests {
             policy.set("sans",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
             var hunter=(HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             helper.assertTrue(hunter!=null,"Native hunter entity exists");
+            hunter.getEntityData().set(HunterEntity.DATA_HunterClass,"Tanker");
             hunter.getPersistentData().putString("huntersgates_family_v1","sans");
             hunter.getPersistentData().putInt("level",100);
-            helper.assertTrue(PowerCombat.canUseAbility(hunter,"bone_barrage")&&!PowerCombat.canUseAbility(hunter,"gaster_blaster"),
-                    "Unmanaged hunters retain only Beginner support; arbitrary entity tags cannot impersonate native mastery");
+            com.huntersandgates.platform.NpcPowerProfiles.ensure(hunter);
+            helper.assertTrue(!PowerCombat.canUseAbility(hunter,"bone_barrage")&&!PowerCombat.canUseAbility(hunter,"gaster_blaster")
+                            &&PowerCombat.canUseAbility(hunter,"barriers_1"),
+                    "An unmanaged native Tank retains its class barrier; archived Sans and level tags grant neither a job nor its techniques");
             hunter.discard();
         }
         helper.succeed();
     }
 
-    private static void grantEarned(HunterEntity hunter,PowerMastery stage){
-        var state=NativePowerStorage.state(hunter).orElseThrow();var portfolio=state.portfolio();var old=portfolio.families().get(state.familyId());
-        NativePowerStorage.setState(hunter,state.withPortfolio(portfolio.progress(state.familyId(),old.preserveLegacy(stage,Set.of()))));
-    }
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void earnedTranscendentMasteryNeverGrantsPlayerAuthority(GameTestHelper helper) {
-        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
+        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.fromId("fire").orElseThrow())) {
             fixture.profile().level=100;
             NativeSocietyPowerBridge.observeMastery(fixture.profile());
-            grantEarned(fixture.hunter(),PowerMastery.TRANSCENDENT);
-            policy.set("sans",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
+            policy.set("fire",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
             var authority=PowerCatalog.get().abilities().get("sans_authority");
             var before=NativePowerStorage.state(fixture.hunter()).orElseThrow();
             int fatigue=fixture.profile().combatFatigue;
             long skills=fixture.profile().combatSkillsUsed;
             helper.assertTrue(authority!=null&&authority.tier().equals("authority")
-                            &&NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.TRANSCENDENT,
-                    "The real native hunter has earned the unrestricted highest NPC mastery stage");
+                            &&NativeSocietyPowerBridge.effectiveMastery(fixture.hunter(),"fire").orElseThrow()==PowerMastery.TRANSCENDENT,
+                    "The actual native Mage has level100 under unrestricted class access");
             helper.assertTrue(!NativeSocietyPowerBridge.canUseAbility(fixture.hunter(),authority)
                             &&!PowerEngine.castNpc(fixture.hunter(),authority)
                             &&!PowerEngine.execute(fixture.hunter(),authority)
@@ -243,10 +252,21 @@ public final class NativeSocietyMasteryGameTests {
                     "NPC Transcendent mastery cannot enter any player-only Authority execution route");
             helper.assertTrue(before.equals(NativePowerStorage.state(fixture.hunter()).orElseThrow())
                             &&fatigue==fixture.profile().combatFatigue&&skills==fixture.profile().combatSkillsUsed
-                            &&NativeSocietyCombatGameTests.constructs(fixture.hunter()).isEmpty(),
+                            &&NativeSocietyCombatGameTests.constructs(fixture.hunter()).isEmpty()
+                            &&NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty(),
                     "Rejected Authority attempts preserve native resources, progression and effects");
         }
         helper.succeed();
+    }
+
+    /** Explicit earlier-job fixture: real native candidacy, career, selection and claim, not an independent family grant. */
+    private static void qualifyJob(GameTestHelper helper,PolicyScope policy,NativeSocietyCombatGameTests.Fixture fixture,String job){
+        var definition=com.huntersandgates.monarch.MonarchRoster.byId(job).orElseThrow();
+        policy.set(definition.npcFamilyId(),PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
+        fixture.profile().level=100;
+        NativeSocietyPowerBridge.observeMastery(fixture.profile());
+        NativeSocietyMonarchFixtures.qualifyWithExplicitNpcOptIn(helper,fixture.hunter(),job);
+        helper.assertTrue(PowerProgression.get(fixture.hunter()).isPresent(),"Actual earlier job owns its class research checkpoint");
     }
 
     private static final class PolicyScope implements AutoCloseable {
@@ -260,7 +280,7 @@ public final class NativeSocietyMasteryGameTests {
             var rule=families.get(family);
             families.put(family,new PowerPolicy.FamilyRule(rule.availability(),rule.rarity(),rule.playerWeight(),rule.npcWeight(),
                     rule.npcOptIn(),rule.reservePlayer(),new PowerPolicy.MasteryRule(mode,cap)));
-            var next=new PowerPolicy(families,before.playerPools(),before.npcPools(),before.npcMastery(),before.playerStart());
+            var next=new PowerPolicy(families,before.playerPools(),before.npcPools(),before.npcMastery(),before.playerStart(),before.monarchs());
             PowerPolicyServer.update(server,PowerPolicyServer.revision(server),next);
             helper.assertTrue(PowerPolicyServer.policy(server).equals(next),"Trusted test policy commits atomically");
         }

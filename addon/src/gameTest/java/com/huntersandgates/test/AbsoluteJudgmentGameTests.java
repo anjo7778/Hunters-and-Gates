@@ -23,14 +23,14 @@ public final class AbsoluteJudgmentGameTests {
         net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",12000);
         HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ID).name());return FormationGameTests.only(h,fixture.player);
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_0e8b2ae9c84b")
     public static void weakThreatsGetSmallMixedAllocationsAndManualWallRemainsManual(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(30);target.setHealth(30);
-            fixture.state().Player=false;fixture.state().Level=1;fixture.state().prevLevel=1;
+            fixture.state().Level=40;fixture.state().prevLevel=40;PowerProfiles.ensureAwakening(actor);
             double mana=HunterMana.current(actor);var stance=cast(h,fixture);
-            h.assertTrue(!fixture.state().Player&&fixture.state().Level==1&&stance.isAutonomous()&&stance.nodeCount()==3,
-                    "Transcendence uses earned family mastery and a small threat-appropriate allocation, without System ownership or a high native level; nodes="+stance.nodeCount()+", system="+fixture.state().Player+", level="+fixture.state().Level);
+            h.assertTrue(fixture.state().Player&&fixture.state().Level==40&&stance.isAutonomous()&&stance.nodeCount()==3,
+                    "An actual earned level40 Soul Warden retains its System and claim while allocating only three nodes against a small threat; nodes="+stance.nodeCount()+", system="+fixture.state().Player+", level="+fixture.state().Level);
             double initial=HunterMana.current(actor);h.assertTrue(initial<mana,"The native skill registry pays the stance activation");
             for(int i=0;i<18;i++)stance.tick();
             h.assertTrue(target.getHealth()<30&&stance.autonomousVolleys()==1&&HunterMana.current(actor)==initial-HunterMana.cost(actor,AbilityCost.NOMINAL),
@@ -46,7 +46,7 @@ public final class AbsoluteJudgmentGameTests {
         }catch(com.mojang.brigadier.exceptions.CommandSyntaxException error){throw new AssertionError(error);}
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_88d2e4807727")
     public static void nativeResourceReserveStopsOffenseAndDefenseWithoutFreeImmunity(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);var stance=cast(h,fixture);
@@ -60,7 +60,7 @@ public final class AbsoluteJudgmentGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_bcfd61816fcc")
     public static void defenseOnlyCountersRequireAnActualHostileInterception(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);
@@ -78,7 +78,7 @@ public final class AbsoluteJudgmentGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_06c6123197ac")
     public static void nearbyPartyAllyProtectionSpendsTheOwnersNativeMana(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var ally=TestHunters.awakened(h)){
             var actor=fixture.player;fixture.state().party="absolute_party";ally.state().party="absolute_party";
@@ -96,7 +96,7 @@ public final class AbsoluteJudgmentGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_f5f29562ea2f")
     public static void realCriticalAttackTriggersOnePaidSafeEmergencyEscape(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var actor=fixture.player;var enemy=FormationGameTests.enemy(h);
         enemy.setPos(actor.position().add(0,0,2));configure(actor,AutomationControls.DEFAULT.toggle("offense",false).toggle("counters",false));
@@ -114,10 +114,11 @@ public final class AbsoluteJudgmentGameTests {
             PowerCombat.clear(actor);enemy.discard();h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_d0554cdb4ca7")
     public static void nativeHunterUpkeepUsesExistingFatigueAndExactCanonicalLease(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
         try(var fixture=new ManagedFamilyFixture(h,PowerFamily.SANS)){
+            fixture.qualifyMonarch(PowerCatalog.get().abilities().get(ID));fixture.reset();
             var actor=fixture.hunter;configure(actor,AutomationControls.DEFAULT.limits(16,4,0));
             h.assertTrue(PowerEngine.castNpc(actor,PowerCatalog.get().abilities().get(ID)),"The native policy-admitted Transcendent Hunter activates its own stance");
             var stance=FormationGameTests.only(h,actor);int fatigue=fixture.fatigue();for(int i=0;i<16;i++)stance.tick();

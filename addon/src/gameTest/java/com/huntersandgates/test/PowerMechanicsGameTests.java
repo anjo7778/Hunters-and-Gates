@@ -34,46 +34,44 @@ public final class PowerMechanicsGameTests {
 
     private PowerMechanicsGameTests() {}
 
-    @GameTest(template = "empty", timeoutTicks = 40)
-    public static void awakeningFamilySurvivesSaveAndDeathClone(GameTestHelper helper) {
-        try (var original = TestHunters.awakened(helper);
-             var restored = TestHunters.unawakened(helper);
-             var respawn = TestHunters.unawakened(helper)) {
-            PowerProfiles.assignForTest(original.player, PowerFamily.SPIRIT_ARSENAL);
-            PowerProfiles.assignForTest(original.player, PowerFamily.fromId("fire").orElseThrow());
-            var challenge=new com.huntersandgates.progression.MasteryChallenge("controlled_flame",com.huntersandgates.policy.PowerMastery.INTERMEDIATE,
-                    java.util.Set.of(com.huntersandgates.progression.MasteryEvidence.Kind.HIT),java.util.Set.of("fire_1"),1,1,1,20,1,false);
-            helper.assertTrue(com.huntersandgates.progression.PowerProgression.observe(original.player,"fire",java.util.List.of(challenge),
-                    new com.huntersandgates.progression.MasteryEvidence(java.util.UUID.randomUUID(),java.util.UUID.randomUUID(),java.util.UUID.randomUUID(),
-                            "fire_1",com.huntersandgates.progression.MasteryEvidence.Kind.HIT,100,4,true,false,false)),"Server-observed family progress is committed");
-            PowerProfiles.assignForTest(original.player, PowerFamily.SPIRIT_ARSENAL);
-            var powers=com.huntersandgates.progression.PowerProgression.get(original.player).orElseThrow();
-            CompoundTag saved = original.player.saveWithoutId(new CompoundTag());
-            restored.player.load(saved);
-            helper.assertTrue(PowerProfiles.family(restored.player).orElseThrow() == PowerFamily.SPIRIT_ARSENAL,
-                    "The actual entity save/load pipeline must preserve the family");
-
-            EventHooks.onPlayerClone(respawn.player, original.player, true);
-            helper.assertTrue(PowerProfiles.family(respawn.player).orElseThrow() == PowerFamily.SPIRIT_ARSENAL,
-                    "NeoForge death cloning must copy the saved family attachment");
-            helper.assertTrue(com.huntersandgates.progression.PowerProgression.get(restored.player).orElseThrow().equals(powers)
-                            &&com.huntersandgates.progression.PowerProgression.get(respawn.player).orElseThrow().equals(powers),
-                    "Actual save/load and death clone preserve all acquired powers, independent mastery, witnesses and selected family");
-            helper.assertTrue(powers.families().get("fire").earned()==com.huntersandgates.policy.PowerMastery.INTERMEDIATE
-                            &&powers.families().get("spirit_arsenal").earned()==com.huntersandgates.policy.PowerMastery.BEGINNER
-                            &&PowerCombat.eligible(original.player,PowerFamily.fromId("fire").orElseThrow()),
-                    "Training one family does not raise another; selecting the arsenal retains access to acquired Fire");
-            helper.assertTrue(!PowerProfiles.ensureAwakening(original.player),
-                    "An existing family must not be assigned again by reevaluation");
-            helper.assertTrue(PowerProfiles.family(original.player).orElseThrow() == PowerFamily.SPIRIT_ARSENAL,
-                    "Reevaluation must leave the original assignment unchanged");
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_nativeclassandarchivedfamiliessurviveactualsaveanddeathclone")
+    public static void nativeClassAndArchivedFamiliesSurviveActualSaveAndDeathClone(GameTestHelper helper) {
+        try(var original=TestHunters.awakened(helper);var restored=TestHunters.unawakened(helper);var respawn=TestHunters.unawakened(helper)){
+            helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(original.player,
+                    net.solocraft.api.hunter.HunterClassRegistry.COMBAT_MAGE),"Actual native Mage fixture assignment");
+            // Explicit historical-save fixture data, never an acquisition or an
+            // earning playthrough in the current native class system.
+            var legacy=com.huntersandgates.progression.PowerPortfolio.EMPTY.acquire("spirit_arsenal").acquire("fire");
+            legacy=legacy.progress("fire",legacy.families().get("fire").preserveLegacy(
+                    com.huntersandgates.policy.PowerMastery.INTERMEDIATE,java.util.Set.of("fire_1")));
+            var archived=com.huntersandgates.progression.PowerPortfolioNbt.write(legacy);
+            original.player.setData(PowerProfiles.FAMILY,"1:spirit_arsenal");
+            original.player.setData(PowerProfiles.PROGRESSION,archived.copy());
+            PowerProfiles.ensureAwakening(original.player);
+            var saved=original.player.saveWithoutId(new CompoundTag());restored.player.load(saved);
+            EventHooks.onPlayerClone(respawn.player,original.player,true);
+            for(var fixture:java.util.List.of(original,restored,respawn)){
+                var player=fixture.player;
+                helper.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(player)
+                                .filter(role->role==com.huntersandgates.classes.HunterRole.MAGE).isPresent()
+                                &&player.getData(PowerProfiles.FAMILY).equals("1:spirit_arsenal")
+                                &&player.getData(PowerProfiles.PROGRESSION).equals(archived),
+                        "Actual save/load and death clone retain native Mage ownership and exact historical family data");
+                helper.assertTrue(com.huntersandgates.progression.PowerProgression.get(player).isEmpty()
+                                &&PowerCombat.canUseAbility(player,"fire_1")&&!PowerCombat.canUseAbility(player,"spirit_arsenal"),
+                        "A saved family portfolio cannot grant a Creation job or replace native class skill admission");
+            }
+            PowerProfiles.ensureAwakening(original.player);
+            helper.assertTrue(original.player.getData(PowerProfiles.PROGRESSION).equals(archived)
+                            &&com.huntersandgates.classes.HunterClassAccess.role(original.player).orElseThrow()==com.huntersandgates.classes.HunterRole.MAGE,
+                    "Reevaluation preserves exact archived progression without rerolling the native class");
         }
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_nativebonecaststopsatsolidwall")
     public static void nativeBoneCastStopsAtSolidWall(GameTestHelper helper) {
-        try (var fixture = hunterInWorld(helper, PowerFamily.SANS, 3.5, 1.5)) {
+        try (var fixture = hunterInWorld(helper, FixtureClass.SOUL_WARDEN, 3.5, 1.5)) {
             wall(helper, 3, Blocks.STONE.defaultBlockState());
             Zombie target = zombie(helper, 3, 2, 5);
             float before = target.getHealth();
@@ -87,10 +85,10 @@ public final class PowerMechanicsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_boneprojectilesrespectpartymembersandstillhithostiles")
     public static void boneProjectilesRespectPartyMembersAndStillHitHostiles(GameTestHelper helper) {
-        try (var caster = hunterInWorld(helper, PowerFamily.SANS, 3.5, 1.5);
-             var ally = hunterInWorld(helper, PowerFamily.LIGHTNING, 3.5, 3.0)) {
+        try (var caster = hunterInWorld(helper, FixtureClass.SOUL_WARDEN, 3.5, 1.5);
+             var ally = hunterInWorld(helper, FixtureClass.FIGHTER, 3.5, 3.0)) {
             caster.state().party = "Hunters Mechanics Test Party";
             ally.state().party = "Hunters Mechanics Test Party";
             Zombie target = zombie(helper, 3, 2, 5);
@@ -108,8 +106,8 @@ public final class PowerMechanicsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
-    public static void arcLightningCannotReachInflatedHitBoxesBehindThinWalls(GameTestHelper helper) {
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_nativefighterstrikecannotreachinflatedhitboxesbehindthinwalls")
+    public static void nativeFighterStrikeCannotReachInflatedHitBoxesBehindThinWalls(GameTestHelper helper) {
         BlockState pane = Blocks.GLASS_PANE.defaultBlockState()
                 .setValue(BlockStateProperties.EAST, true).setValue(BlockStateProperties.WEST, true);
         wall(helper, 3, pane);
@@ -118,16 +116,16 @@ public final class PowerMechanicsGameTests {
         // Actual body clears the pane; the generous targeting box reaches through it.
         target.setPos(origin.getX() + 3.5, origin.getY() + 2, origin.getZ() + 3.9375);
         float before = target.getHealth();
-        String ability = PowerAbilities.byId("arc_lightning").name();
-        try (var fixture = hunterInWorld(helper, PowerFamily.LIGHTNING, 3.5, 1.5)) {
+        String ability = PowerAbilities.byId("super_strength_1").name();
+        try (var fixture = hunterInWorld(helper, FixtureClass.FIGHTER, 3.5, 1.5)) {
             HunterAbilityRegistry.cast(fixture.player, ability);
             helper.assertTrue(target.getHealth() == before,
-                    "Arc Lightning must not select a target whose inflated hit box reaches through a thin wall");
+                    "A native Fighter strike must not select an inflated hit box through the original thin wall");
             PowerCombat.clear(fixture.player);
         }
         wall(helper, 3, Blocks.AIR.defaultBlockState());
         // SLR starts cooldown even after noEffect(); a fresh caster keeps this a targeting check.
-        try (var fixture = hunterInWorld(helper, PowerFamily.LIGHTNING, 3.5, 1.5)) {
+        try (var fixture = hunterInWorld(helper, FixtureClass.FIGHTER, 3.5, 1.5)) {
             HunterAbilityRegistry.cast(fixture.player, ability);
             helper.assertTrue(target.getHealth() < before,
                     "Removing the wall must let the same learned native ability hit that target");
@@ -136,9 +134,9 @@ public final class PowerMechanicsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_orbitingspiritbladescannotlaunchbeyondthinwalls")
     public static void orbitingSpiritBladesCannotLaunchBeyondThinWalls(GameTestHelper helper) {
-        try (var fixture = hunterInWorld(helper, PowerFamily.SPIRIT_ARSENAL, 3.5, 3.0)) {
+        try (var fixture = hunterInWorld(helper, FixtureClass.CREATION, 3.5, 3.0)) {
             BlockState pane = Blocks.GLASS_PANE.defaultBlockState()
                     .setValue(BlockStateProperties.EAST, true).setValue(BlockStateProperties.WEST, true);
             wall(helper, 3, pane);
@@ -160,9 +158,9 @@ public final class PowerMechanicsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_chargedbeamfiresonceandstopsatwalls")
     public static void chargedBeamFiresOnceAndStopsAtWalls(GameTestHelper helper) {
-        try (var fixture = hunterInWorld(helper, PowerFamily.SANS, 3.5, 1.5)) {
+        try (var fixture = hunterInWorld(helper, FixtureClass.SOUL_WARDEN, 3.5, 1.5)) {
             Zombie exposed = zombie(helper, 3, 2, 3);
             Zombie covered = zombie(helper, 3, 2, 6);
             wall(helper, 5, Blocks.STONE.defaultBlockState());
@@ -187,10 +185,10 @@ public final class PowerMechanicsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_pendingbeamscannotsurvivelogoutdimensionchangeordeath")
     public static void pendingBeamsCannotSurviveLogoutDimensionChangeOrDeath(GameTestHelper helper) {
         for (int lifecycle = 0; lifecycle < 3; lifecycle++) {
-            try (var fixture = hunterInWorld(helper, PowerFamily.SANS, 3.5, 1.5)) {
+            try (var fixture = hunterInWorld(helper, FixtureClass.SOUL_WARDEN, 3.5, 1.5)) {
                 Zombie target = zombie(helper, 3, 2, 4);
                 float before = target.getHealth();
                 PowerConstructEntity beam = beam(helper, fixture.player);
@@ -215,30 +213,31 @@ public final class PowerMechanicsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
-    public static void kineticGuardNotificationsAreDeduplicatedAndEnergyIsSpentOnce(GameTestHelper helper) {
-        try (var fixture = hunterInWorld(helper, PowerFamily.KINETIC, 3.5, 1.5)) {
-            Zombie target = zombie(helper, 3, 2, 3);
-            PowerCombat.recordGuard(fixture.player, 20.0F);
-            PowerCombat.recordGuard(fixture.player, 20.0F);
-            helper.assertTrue(Math.abs(PowerCombat.kineticEnergy(fixture.player) - 10.0) < 0.0001,
-                    "Native guard and shield callbacks in the same tick must not double the charge");
-            float before = target.getHealth();
-            helper.assertTrue(PowerCombat.releaseKinetic(fixture.player), "Stored guard energy must enable one release");
-            helper.assertTrue(target.getHealth() < before, "The kinetic release must actually damage its target");
-            helper.assertTrue(PowerCombat.kineticEnergy(fixture.player) == 0.0, "The release must consume its energy");
-            target.invulnerableTime = 0;
-            float after = target.getHealth();
-            helper.assertTrue(!PowerCombat.releaseKinetic(fixture.player), "The spent energy cannot enable a second release");
-            helper.assertTrue(target.getHealth() == after, "Rejected repeated release must deal no damage");
-            PowerCombat.clear(fixture.player);
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_nativetankguardcannotaccumulateorreleaseretiredkineticenergy")
+    public static void nativeTankGuardCannotAccumulateOrReleaseRetiredKineticEnergy(GameTestHelper helper){
+        try(var fixture=hunterInWorld(helper,FixtureClass.TANKER,3.5,1.5)){
+            var target=zombie(helper,3,2,3);float health=target.getHealth();double mana=HunterMana.current(fixture.player);
+            fixture.player.setData(PowerProfiles.FAMILY,"1:kinetic");
+            PowerCombat.recordGuard(fixture.player,20);PowerCombat.recordGuard(fixture.player,20);
+            helper.assertTrue(PowerCombat.kineticEnergy(fixture.player)==0
+                            &&!PowerCombat.releaseKinetic(fixture.player)&&!PowerCombat.releaseKinetic(fixture.player),
+                    "Repeated native guard callbacks cannot restore the retired charge or authorize a release");
+            com.huntersandgates.integration.NativeHunterAccess.learn(fixture.player,PowerAbilities.byId("kinetic_release").name());
+            HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId("kinetic_release").name());
+            helper.assertTrue(target.getHealth()==health&&HunterMana.current(fixture.player)==mana
+                            &&!net.solocraft.api.AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates","kinetic_release")
+                            &&PowerCombat.activeConstructs(fixture.player)==0
+                            &&com.huntersandgates.platform.PowerRuntime.activeCount(fixture.player)==0,
+                    "A stale registered Kinetic skill cannot damage, spend native resources, start cooldown or create effects");
+            helper.assertTrue(fixture.player.getData(PowerProfiles.FAMILY).equals("1:kinetic"),"Retired history remains archived");
+            PowerCombat.clear(fixture.player);target.discard();
         }
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40, batch="class_mechanics_shortcutrequiressupportedcleargroundbeforethewall")
     public static void shortcutRequiresSupportedClearGroundBeforeTheWall(GameTestHelper helper) {
-        try (var fixture = hunterInWorld(helper, PowerFamily.SANS, 3.5, 1.5)) {
+        try (var fixture = hunterInWorld(helper, FixtureClass.SOUL_WARDEN, 3.5, 1.5)) {
             wall(helper, 3, Blocks.STONE.defaultBlockState());
             Vec3 destination = PowerCombat.shortcutDestination(fixture.player);
             helper.assertTrue(destination != null, "There must be safe supported ground in front of the wall; "
@@ -261,7 +260,9 @@ public final class PowerMechanicsGameTests {
         helper.succeed();
     }
 
-    private static TestHunters hunterInWorld(GameTestHelper helper, PowerFamily family, double x, double z) {
+    private enum FixtureClass { FIGHTER,TANKER,SOUL_WARDEN,CREATION }
+
+    private static TestHunters hunterInWorld(GameTestHelper helper, FixtureClass role, double x, double z) {
         TestHunters fixture = TestHunters.awakened(helper);
         BlockPos origin = helper.absolutePos(BlockPos.ZERO);
         // GameTest's helper origin is the structure block, one below this template's floor.
@@ -274,7 +275,17 @@ public final class PowerMechanicsGameTests {
                 "Construct ownership must resolve to a real player registered in the level");
         helper.assertTrue(helper.getLevel().noCollision(fixture.player, fixture.player.getBoundingBox()),
                 "World fixture must stand in clear air above the template floor");
-        PowerProfiles.assignForTest(fixture.player, family);
+        switch(role){
+            case SOUL_WARDEN -> fixture.qualifyJob(helper,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+            case CREATION -> fixture.qualifyJob(helper,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
+            case TANKER -> helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(fixture.player,
+                    net.solocraft.api.hunter.HunterClassRegistry.byId(net.minecraft.resources.ResourceLocation.parse("sololeveling:tanker")).orElseThrow()),
+                    "Native Tank fixture assignment");
+            case FIGHTER -> helper.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(fixture.player)
+                    .filter(r->r==com.huntersandgates.classes.HunterRole.FIGHTER).isPresent(),"Ordinary native Fighter fixture");
+        }
+        PowerProfiles.ensureAwakening(fixture.player);
+        helper.assertTrue(!fixture.player.hasData(PowerProfiles.FAMILY),"Class/job setup creates no independent family assignment");
         fixture.state().MP = HunterMana.maximum(fixture.player);
         return fixture;
     }
@@ -309,7 +320,11 @@ public final class PowerMechanicsGameTests {
     }
 
     private static PowerConstructEntity beam(GameTestHelper helper, ServerPlayer player) {
-        PowerConstructEntity beam = PowerConstructEntity.create(player, PowerConstructEntity.BLASTER,
+        // Direct physical source fixture: retain original eye origin, damage,
+        //24-tick charge and7-tick visual lifetime, with its real canonical job authority.
+        // A null current-registry source is deliberately rejected by class admission.
+        helper.assertTrue(PowerCombat.canUseAbility(player,"gaster_blaster"),"Actual earned native job owns this direct physics source");
+        PowerConstructEntity beam = PowerConstructEntity.create(player,PowerFamily.SANS,"gaster_blaster",PowerConstructEntity.BLASTER,
                 player.getEyePosition(), FORWARD, 4.0F, 0);
         helper.assertTrue(helper.getLevel().addFreshEntity(beam), "The charged beam must be added to the level");
         return beam;

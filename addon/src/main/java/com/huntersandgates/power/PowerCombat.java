@@ -119,10 +119,10 @@ public final class PowerCombat {
         if(!(player instanceof ServerPlayer serverPlayer))return player instanceof net.solocraft.entity.HunterEntity hunter
                 && player.isAlive()&&!player.isRemoved()
                 &&(!SocietyPowerAccess.isManaged(hunter)||SocietyPowerAccess.eligible(hunter))
-                &&com.huntersandgates.progression.PowerProgression.owns(hunter,family.id());
+                &&com.huntersandgates.classes.HunterClassAccess.permitsFamily(hunter,family.id());
         return player.isAlive() && !player.isSpectator() && !player.isRemoved()
                 && NativeHunterAccess.isAwakened(player)
-                && com.huntersandgates.progression.PowerProgression.owns(serverPlayer,family.id());
+                && com.huntersandgates.classes.HunterClassAccess.permitsFamily(serverPlayer,family.id());
     }
 
     /** NPC-only ability admission; the player's native progression and resource rules remain authoritative. */
@@ -130,7 +130,11 @@ public final class PowerCombat {
         if (actor==null||com.huntersandgates.endgame.PrivateSanctuary.isSanctuary(actor.level())) return false;
         if (EntityDepartureCleanup.pending(actor)) return false;
         if (!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, abilityId)) return false;
-        if (!(actor instanceof HunterEntity hunter)) return true;
+        var permitted = operationAbility(abilityId);
+        if (permitted == null || !com.huntersandgates.classes.HunterClassAccess.permits(actor, permitted.id())) return false;
+        if (!(actor instanceof HunterEntity hunter)) return actor instanceof ServerPlayer player
+                && eligible(player, PowerFamily.fromId(permitted.family()).orElse(null))
+                && com.huntersandgates.platform.PowerEvolution.canUse(player, permitted);
         if (!(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()) return false;
         var ability = operationAbility(abilityId);
         if (ability == null || !eligible(hunter, PowerFamily.fromId(ability.family()).orElse(null))
@@ -144,7 +148,7 @@ public final class PowerCombat {
 
     /** Only an already-issued REVIVE lease uses this during the native lethal-damage event. */
     public static boolean canUseAbilityAtDeath(LivingEntity actor,String abilityId,PowerFamily family){
-        if(EntityDepartureCleanup.pending(actor))return false;
+        if(EntityDepartureCleanup.pending(actor)||!com.huntersandgates.classes.HunterClassAccess.permits(actor,abilityId))return false;
         if(com.huntersandgates.tournament.TournamentSuppression.limited(actor))return false;
         if(actor==null||family==null||actor.isRemoved()||!(actor.level() instanceof ServerLevel level)
                 ||!level.getServer().isSameThread())return false;
@@ -170,7 +174,6 @@ public final class PowerCombat {
             if (!com.huntersandgates.platform.PowerEngine.definesStep(actor, parent, step)
                     || !com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, parent)) return false;
         }
-        if (!(actor instanceof HunterEntity)) return true;
         String parent=com.huntersandgates.platform.PowerEngine.authorizationId(actor,abilityId,step);
         return com.huntersandgates.platform.PowerEngine.definesStep(actor,parent,step)
                 && canUseAbility(actor,parent);
@@ -190,10 +193,8 @@ public final class PowerCombat {
         String current=com.huntersandgates.platform.PowerEngine.currentAbility(actor);
         if(current!=null&&com.huntersandgates.platform.PowerEngine.definesStep(actor,current,step))return current;
         if (!(actor instanceof HunterEntity hunter)) return null;
-        var family = NpcPowerProfiles.family(hunter).orElse(null);
-        if (family == null) return null;
-        return PowerCatalog.get().abilities().values().stream()
-                .filter(ability -> ability.family().equals(family.id())
+        return com.huntersandgates.classes.HunterClassAccess.skills(hunter).stream()
+                .filter(ability -> canUseAbility(hunter,ability.id())
                         && ability.steps().stream().anyMatch(candidate -> candidate == step))
                 .map(PowerCatalog.Ability::id).findFirst().orElse(null);
     }
@@ -482,6 +483,27 @@ public final class PowerCombat {
         if(actor instanceof ServerPlayer player)clearMantle(player);
         State state=STATES.remove(actor);
         if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.formations).forEach(Entity::discard);List.copyOf(state.fields).forEach(Entity::discard);List.copyOf(state.armaments).forEach(Entity::discard);List.copyOf(state.decoys).forEach(Entity::discard);}
+    }
+
+    /** Revoke only skills the current native class/job no longer admits.
+     * A valid earned-job source keeps its original session, payment and lifetime
+     * when the ordinary class changes. Logout/death/explicit clear still revoke all. */
+    public static void refreshClassSkills(ServerPlayer player) {
+        if(player==null||!player.server.isSameThread())return;
+        com.huntersandgates.platform.extensions.FamilyConstructs.refresh(player);
+        com.huntersandgates.platform.PowerRuntime.refreshClassSkills(player);
+        State state=STATES.get(player);
+        if(state==null)return;
+        List.copyOf(state.constructs).stream().filter(e->!canUseAbility(player,e.abilityId())).forEach(Entity::discard);
+        List.copyOf(state.effects).stream().filter(e->!canUseAbility(player,e.abilityId())).forEach(Entity::discard);
+        List.copyOf(state.formations).stream().filter(e->!canUseAbility(player,e.sourceAbility())).forEach(Entity::discard);
+        List.copyOf(state.fields).stream().filter(e->!canUseAbility(player,e.sourceAbility())).forEach(Entity::discard);
+        List.copyOf(state.armaments).stream().filter(e->!canUseAbility(player,e.sourceAbility())).forEach(Entity::discard);
+        List.copyOf(state.decoys).stream().filter(e->!canUseAbility(player,e.sourceAbility())).forEach(Entity::discard);
+        state.constructs.removeIf(Entity::isRemoved);state.effects.removeIf(Entity::isRemoved);
+        state.formations.removeIf(Entity::isRemoved);state.fields.removeIf(Entity::isRemoved);
+        state.armaments.removeIf(Entity::isRemoved);state.decoys.removeIf(Entity::isRemoved);
+        if(state.mantleUntil>0&&!canUseAbility(player,"lightning_mantle"))clearMantle(player);
     }
 
     /** Called after a committed world-policy update; retain lower-stage effects from the same family. */

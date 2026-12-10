@@ -193,7 +193,7 @@ public final class RenderedCitySmoke {
         });
         action("open Hunters and Gates creation tab", () -> clickWidget("Hunters & Gates"));
         action("open native creation settings", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("creation settings ready", () -> mc.screen instanceof PowerSettingsScreen screen && screen.isCreationDraft());
+        waitFor("creation settings ready", () -> mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen screen && screen.isCreationDraft());
         action("open country creation editor", () -> clickWidget(CountryClient.ENTRY_LABEL));
         waitFor("country creation editor ready", () -> mc.screen instanceof CountryScreen screen && screen.isCreationDraft());
         action("edit country and regional-site counts", () -> {

@@ -38,8 +38,8 @@ import net.solocraft.util.ShadowExchangeManager;
 public final class SansDimensionalShortcutGameTests {
     private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
     private static FamilyTestFixture prepare(GameTestHelper h){
-        var fixture=FamilyTestFixture.formationArena(h,PowerMastery.MASTER);var owner=fixture.player;
-        fixture.state().Level=95;fixture.state().prevLevel=95;PowerProfiles.ensureAwakening(owner);
+        var fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);var owner=fixture.player;
+        fixture.state().Level=100;fixture.state().prevLevel=100;PowerProfiles.ensureAwakening(owner);
         var feet=h.absolutePos(new BlockPos(8,2,8));h.getLevel().setBlockAndUpdate(feet.below(),Blocks.STONE.defaultBlockState());
         owner.setNoGravity(false);owner.connection.teleport(feet.getX()+.5,feet.getY(),feet.getZ()+.5,0,0);
         NativeHunterAccess.learn(owner,PowerAbilities.byId(SansDimensionalRoutes.ID).name());
@@ -48,7 +48,13 @@ public final class SansDimensionalShortcutGameTests {
     }
     private static Vec3 nativeRoute(GameTestHelper h,FamilyTestFixture fixture,BlockPos destination){
         var owner=fixture.player;var source=owner.position();
-        h.assertTrue(VesselRegistry.assign(owner,VesselRegistry.byLegacyJobId(1).orElseThrow()),"Fixture assigns the real native Shadow Monarch vessel, never a substitute job flag");
+        fixture.qualifyNativeJobIdentity(h,"shadow");
+        h.assertTrue(com.huntersandgates.classes.HunterAdvancements.definition(owner).filter(j->j.id().equals("shadow")).isPresent()
+                        &&com.huntersandgates.classes.HunterAdvancements.supports(com.huntersandgates.monarch.MonarchRoster.byId("shadow").orElseThrow(),
+                                com.huntersandgates.platform.PowerCatalog.get().abilities().get(SansDimensionalRoutes.ID))
+                        &&!com.huntersandgates.classes.HunterAdvancements.supports(com.huntersandgates.monarch.MonarchRoster.byId("judgment").orElseThrow(),
+                                com.huntersandgates.platform.PowerCatalog.get().abilities().get(SansDimensionalRoutes.ID)),
+                "The actual selector and exclusive claim assign this native route only to Shadow, never to an incompatible second job");
         var stone=new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("sololeveling:runestone_shadow_exchange")));
         h.assertTrue(!stone.isEmpty(),"The pinned native runestone must exist");owner.setItemInHand(InteractionHand.MAIN_HAND,stone);
         stone.getItem().use(h.getLevel(),owner,InteractionHand.MAIN_HAND);
@@ -69,7 +75,7 @@ public final class SansDimensionalShortcutGameTests {
         try(var fixture=prepare(h)){
             var owner=fixture.player;double mana=HunterMana.current(owner);var at=owner.position();
             var job=VesselRegistry.of(owner);
-            h.assertTrue(!SansDimensionalRoutes.nativeAuthorized(owner)&&!SansDimensionalRoutes.select(owner,1),"Sans ownership alone cannot create native Shadow Monarch permission or a waypoint");
+            h.assertTrue(!SansDimensionalRoutes.nativeAuthorized(owner)&&!SansDimensionalRoutes.select(owner,1),"An ordinary native class cannot create Shadow advancement permission or a waypoint");
             var receipts=new java.util.ArrayList<com.huntersandgates.power.NativeCastCommits.Receipt>();
             h.assertTrue(HunterAbilityRegistry.byName(PowerAbilities.byId(SansDimensionalRoutes.ID).name()).isPresent(),"The actual native registry retains the route root");
             try(var watch=com.huntersandgates.power.NativeCastCommits.observe(owner,20,()->true,receipts::add).orElseThrow()){

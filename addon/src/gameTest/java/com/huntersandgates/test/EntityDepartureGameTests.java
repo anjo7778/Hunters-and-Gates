@@ -40,7 +40,7 @@ public final class EntityDepartureGameTests {
     public static void chunkDemotionRetiresNpcEffectsAfterTraversalAndRejectsRapidReuse(GameTestHelper h) {
         var f = new Fixture(h);
         try {
-            var ability = PowerCatalog.get().abilities().get("bone_barrage");
+            var ability = PowerCatalog.get().abilities().get("fire_1");
             var lease = PowerEngine.lease(f.actor, ability.id(), ability.steps().getFirst());
             var session = PowerCombat.castSession(f.actor);
             h.assertTrue(lease != null && lease.valid(f.actor), "Original NPC effect lease is live before native demotion");
@@ -196,15 +196,16 @@ public final class EntityDepartureGameTests {
                 @Override public void testFailed(GameTestInfo test, GameTestRunner runner) { close(); }
                 @Override public void testAddedForRerun(GameTestInfo oldTest, GameTestInfo newTest, GameTestRunner runner) { close(); }
             });
+            actor.getEntityData().set(HunterEntity.DATA_HunterClass,"Mage");
             actor.getPersistentData().putString("huntersgates_family_v1", PowerFamily.SANS.id());
             NpcPowerProfiles.ensure(actor);
             h.assertTrue(level.addFreshEntity(actor), "Native Hunter is admitted to the actual section manager");
             bodies.add(actor); visibility(Visibility.TICKING);
-            h.assertTrue(level.getEntity(actor.getUUID()) == actor && PowerCombat.canUseAbility(actor, "bone_barrage"),
-                    "The original unmanaged starter permission is available in the loaded native section");
+            h.assertTrue(level.getEntity(actor.getUUID()) == actor && PowerCombat.canUseAbility(actor, "fire_1"),
+                    "The actual unmanaged native Mage class permission is available in the loaded section; its old Sans tag grants no job");
         }
         PowerEffectEntity effect() {
-            var effect = PowerEffectEntity.spawn(actor, "bone_barrage", PowerEffectEntity.SIGIL, actor.position(), actor.position(), .2f, 100);
+            var effect = PowerEffectEntity.spawn(actor, "fire_1", PowerEffectEntity.SIGIL, actor.position(), actor.position(), .2f, 100);
             h.assertTrue(effect != null && !effect.isRemoved(), "Original owned effect enters the same native entity section");
             bodies.add(effect); return effect;
         }

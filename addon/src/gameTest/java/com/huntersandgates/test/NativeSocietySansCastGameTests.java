@@ -11,6 +11,7 @@ public final class NativeSocietySansCastGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
     public static void managedNativeHunterKeepsIdentityFatigueAndBodyOwner(GameTestHelper h){
         var fixture=new ManagedFamilyFixture(h,PowerFamily.SANS);var actor=fixture.hunter;
+        fixture.qualifyMonarch(PowerCatalog.get().abilities().get("bone_barrage"));
         boolean ai=actor.isNoAi(),gravity=actor.isNoGravity(),physics=actor.noPhysics;
         h.assertTrue(PowerEngine.castNpc(actor,PowerCatalog.get().abilities().get("bone_barrage")),"Managed native hunter performs the real paid skill");
         var cue=SansCastMotions.cue(actor).orElseThrow();

@@ -1,0 +1,156 @@
+name: Native hunter class component
+
+on:
+  push:
+    branches: ['class/hunter-primary-20261209']
+  pull_request:
+    paths:
+      - 'addon/src/main/java/com/huntersandgates/classes/**'
+      - 'addon/src/main/java/com/huntersandgates/power/**'
+      - 'addon/src/main/java/com/huntersandgates/society/**'
+      - 'addon/src/main/java/com/huntersandgates/client/settings/**'
+      - 'addon/src/main/java/com/huntersandgates/command/PowerCommands.java'
+      - 'addon/src/main/java/com/huntersandgates/platform/**'
+      - 'addon/src/main/java/com/huntersandgates/integration/NativeHunterAccess.java'
+      - 'addon/src/main/java/com/huntersandgates/equipment/SkillRunestoneContent.java'
+      - 'addon/src/main/java/com/huntersandgates/policy/PowerPolicyServer.java'
+      - 'addon/src/test/java/com/huntersandgates/classes/**'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/HunterClassesGameTests.java'
+      - 'tools/verify_hunter_classes.py'
+      - 'tools/verify_hunter_class_rendered.py'
+      - 'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java'
+      - 'addon/build.gradle'
+      - 'tests/test_hunter_classes.py'
+      - '.github/workflows/hunter-classes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  class-native-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the original pinned full native pack
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run the entire original native regression inventory without a filter
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer
+      - name: Preserve original full native failures and successful cases
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hunter-class-native-regressions-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/
+            addon/build/gametest-world/crash-reports/
+  class-component:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record exact component source
+        run: |
+          mkdir -p test-results/hunter-classes
+          git rev-parse HEAD > test-results/hunter-classes/source-commit.txt
+          git rev-parse 'HEAD^{tree}' > test-results/hunter-classes/source-tree.txt
+      - name: Fetch the original pinned full pack dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify raw receipt rejection cases
+        run: |
+          python -m unittest discover -s tests -p test_hunter_classes.py -v
+          python -m unittest discover -s tests -p test_hunter_class_family_evidence.py -v
+          python -m unittest discover -s tests -p test_hunter_class_rendered_inventory.py -v
+          python -m unittest discover -s tests -p test_hunter_class_full_evidence.py -v
+          python -m unittest discover -s tests -p test_hunter_class_full_reader.py -v
+          python -m unittest discover -s tests -p test_client_evidence.py -v
+          python -m unittest discover -s tests -p test_modern_native_reports.py -v
+          python -m unittest discover -s tests -p test_family_evidence.py -v
+          python -m unittest discover -s tests -p test_slr_monarch_auras.py -v
+      - name: Run complete JVM suite and compile native and client fixtures
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :test :clientTestClasses :gameTestClasses
+      - name: Exercise actual native classes and retired-skill migration
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=^(?:actualea|actualmagea|actualmagec|actualmaged|actualmagef|ai|alle|allth|ami|ane|appe|appl|archived|arec|aur|authore|bar|blasterm|bonep|canceledd|canceledn|canceli|chargedb|classc|classreconciliationu|cleanuppreservesl|cleanuppreservess|cleanupr|confi|constructs|counte|cra|creations|cro|del|depe|diagn|disa|earnedcl|earnede|earneds|edito|ena|eng|everyord|exactcont|exacte|exceptionals|exe|existings|explicitnativer|ey|failedcontrola|failedcontroll|failedse|failedsp|firsttrialb|firstu|freshnativec|guardo|heal|incompatiblen|invalido|invalidt|ir|lear|legacyf|leve|losingn|lowa|managednp|met|missingg|monsterintelligenced|monsterintelligencelearnsact|monsterintelligencer|nativeab|nativebon|nativeclassan|nativeclassk|nativedas|nativedeb|nativedec|nativedod|nativefighters|nativefro|nativehealerres|nativel|nativemageci|nativemaged|nativemagefirep|nativemagefires|nativemageh|nativemager|nativemages|nativenpcs|nativerea|nativereco|nativeresourcew|nativese|nativetankg|nativetankpa|nativetankpreventioncannotrevivearchivedc|nativetankpreventioncannotrevivearchivede|nativetankpro|nativetanks|natu|nestednativec|nestednativeh|nop|npcp|ob|ope|orb|overl|ownedsummonintelligenced|ownedsummonintelligencel|ownercon|paido|pendingb|pendingm|plag|plan|prisonc|prisond|qualifiedobserva|qualifiedobserve|rangerc|rangers|rar|realnativebo|realnativec|realpa|repeatedr|resi|restora|retireda|retiredc|retiredf|retiredk|retiredskilla|retiredskills|retiredtreasuryn|retiredtreasuryr|reviewedm|revokedd|run|sele|seq|set|shortcutc|shortcutrequiress|ske|sourcec|sourcer|statuse|statusp|sub|sum|survi|tac|transfo|tru|une|unknownst|unreadablem|voids|wallc|wallu|z)' :runGameTestServer
+      - name: Require every original raw class component case
+        run: python tools/verify_hunter_classes.py --source "$GITHUB_SHA" --report addon/build/gametest-world/gametest-results.xml --output test-results/hunter-classes/component.json
+      - name: Preserve successful and failed component evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-hunter-classes-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            test-results/hunter-classes/
+            addon/build/test-results/test/
+            addon/build/reports/tests/test/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/
+            addon/build/gametest-world/crash-reports/
+  class-rendered-component:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record exact rendered component source
+        run: |
+          mkdir -p test-results/hunter-classes-rendered
+          git rev-parse HEAD > test-results/hunter-classes-rendered/source-commit.txt
+          git rev-parse 'HEAD^{tree}' > test-results/hunter-classes-rendered/source-tree.txt
+      - name: Prepare original pinned client pack and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+          python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise actual class browser and native saved-world reload
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PhunterClassesOnly=true :runClientSmoke
+      - name: Require all eight original frames and actual native class observations
+        run: python tools/verify_hunter_class_rendered.py --source "$GITHUB_SHA" --evidence addon/build/hunter-classes-client-test-world/client-evidence --output test-results/hunter-classes-rendered/component.json
+      - name: Preserve successful and failed rendered class evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rendered-hunter-classes-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            test-results/hunter-classes-rendered/
+            addon/build/hunter-classes-client-test-world/client-evidence/
+            addon/build/hunter-classes-client-test-world/logs/
+            addon/build/hunter-classes-client-test-world/saves/*/level.dat*
+            addon/build/hunter-classes-client-test-world/saves/*/playerdata/*.dat*

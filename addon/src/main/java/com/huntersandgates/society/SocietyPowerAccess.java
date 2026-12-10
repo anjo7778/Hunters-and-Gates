@@ -24,6 +24,9 @@ public final class SocietyPowerAccess {
     public static Optional<UUID> identity(HunterEntity hunter){
         return loaded()?NativeSocietyPowerBridge.identity(hunter):Optional.empty();
     }
+    public static String hunterClass(HunterEntity hunter) {
+        return loaded() ? NativeSocietyPowerBridge.hunterClass(hunter) : "";
+    }
     public static void ensure(HunterEntity hunter) { if (loaded()) NativePowerStorage.ensure(hunter); }
     public static Optional<PowerFamily> family(HunterEntity hunter) {
         return loaded() ? NativeSocietyPowerBridge.family(hunter) : Optional.empty();
@@ -57,6 +60,7 @@ public final class SocietyPowerAccess {
     public static boolean allied(HunterEntity hunter,LivingEntity target){
         return loaded()&&NativeSocietyPowerBridge.allied(hunter,target);
     }
+    public static Optional<net.minecraft.world.phys.Vec3> classDashMotion(HunterEntity hunter,String ability){return loaded()?NativeSocietyPowerBridge.classDashMotion(hunter,ability):Optional.empty();}
     public static boolean mayAdvance(HunterEntity hunter){return loaded()&&NativeSocietyPowerBridge.mayAdvance(hunter);}
     public static boolean sustain(HunterEntity hunter,String ability,int reserve){return loaded()&&NativeSocietyPowerBridge.sustain(hunter,ability,reserve);}
     public static boolean validTarget(HunterEntity hunter, LivingEntity target) {

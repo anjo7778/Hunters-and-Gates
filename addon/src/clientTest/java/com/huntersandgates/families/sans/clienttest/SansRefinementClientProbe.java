@@ -101,7 +101,7 @@ final class SansRefinementClientProbe implements FamilyClientProbe {
         Fixture(PowerCatalog.Ability ability){this.ability=ability;mode=SansSustainedProfiles.forRoot(ability.id());}
         void prepare(Host host,ServerPlayer p){
             PowerCombat.clear(p);var vars=vars(p);level=vars.Level;previousLevel=vars.prevLevel;
-            progression=p.getData(PowerProfiles.PROGRESSION).copy();trial=p.getData(JudgmentStoreClientTestAccess.state().get());
+            requireNativeJob(p);progression=p.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy();trial=p.getData(JudgmentStoreClientTestAccess.state().get());
             vars.Level=100;vars.prevLevel=100;
             if(mode==Mode.LEGION)qualification=SansClientQualificationFixture.prepareLegionRefinement(p);
             else qualification=Map.of("setup","synthetic_existing_gallery_mastery_and_level100","progression_playthrough",false);
@@ -137,7 +137,7 @@ final class SansRefinementClientProbe implements FamilyClientProbe {
         }
         void restore(Host host,ServerPlayer p){
             PowerCombat.clear(p);p.getPersistentData().put("PlayerPersisted",priorPreferences.copy());
-            p.setData(PowerProfiles.PROGRESSION,progression.copy());p.setData(JudgmentStoreClientTestAccess.state().get(),trial);
+            p.setData(PowerProfiles.CLASS_ADVANCEMENTS,progression.copy());p.setData(JudgmentStoreClientTestAccess.state().get(),trial);
             var vars=vars(p);vars.Level=level;vars.prevLevel=previousLevel;
             // Restore the original source for the surrounding gallery's existing defensive checks.
             SansSustainedProfiles.select(p,mode,false);AbilityCooldowns.clear(p,"huntersgates",ability.id());
@@ -145,6 +145,10 @@ final class SansRefinementClientProbe implements FamilyClientProbe {
             HunterAbilityRegistry.cast(p,ability.name());
             host.check(AbilityCooldowns.isOnCooldown(p,"huntersgates",ability.id()),"The original finite root remains native-castable after selected-source cleanup");
             p.getPersistentData().put("PlayerPersisted",priorPreferences.copy());net.solocraft.util.CooldownManager.set(p,"mana_refresh",0);
+        }
+        private static void requireNativeJob(ServerPlayer p){
+            if(com.huntersandgates.classes.HunterAdvancements.definition(p).filter(job->job.id().equals("judgment")).isEmpty())
+                throw new AssertionError("Selected refinement requires its actual earlier earned native Soul Warden job/claim");
         }
         private static SololevelingModVariables.PlayerVariables vars(ServerPlayer p){return p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();}
     }

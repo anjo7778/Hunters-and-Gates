@@ -4,6 +4,12 @@ This note records the API inspected in the exact dependency files pinned by
 `pack.lock.json`. The Java bridge is original addon code; third-party binaries
 and inspection output stay outside the source tree.
 
+The current [hunter class contract](HUNTER_CLASSES.md) replaces independent
+family selection. Ordinary contributed abilities bind to their exact registered
+native class. Shared utility runes and guarded rare-job techniques may have
+classless registry metadata; every execution still checks actual class/job
+eligibility. Saved family identifiers are archival compatibility data.
+
 ## Inspected dependencies
 
 | File | SHA-256 |
@@ -50,9 +56,11 @@ HunterAbilityRegistry.register(
 );
 ```
 
-`owningClass = null` makes the addon ability classless, so its awakening family
-can coexist with the native class. The addon must still enforce the saved family
-inside every executor. Registry keys use unique display names, not just resource
+`owningClass = null` in this original API example makes an ability classless.
+Current ordinary class skills supply the actual native class ID instead. A
+classless entry never authorizes a retired skill or an unearned job: executors
+must enforce the current native class or authenticated job and claim. Registry
+keys use unique display names, not just resource
 IDs; avoid names already used by native skills.
 
 `AbilityExecutor.AbilityContext` provides the server player, server level and

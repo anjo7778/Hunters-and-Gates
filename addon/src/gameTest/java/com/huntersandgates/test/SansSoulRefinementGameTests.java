@@ -21,7 +21,7 @@ public final class SansSoulRefinementGameTests {
         net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);return f;
     }
     private static void cast(TestHunters f,String id){HunterAbilityRegistry.cast(f.player,PowerCatalog.get().abilities().get(id).name());}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=180)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=180,batch="class_job_sanssoulrefinementgametests_27d419f1650a")
     public static void soulShatterRequiresPaidOutcomesAndExpiresEachStackIndependently(GameTestHelper h){
         var f=prepare(h);var target=FormationGameTests.enemy(h);target.setPos(f.player.position().add(0,0,3));
         target.getAttribute(Attributes.ARMOR).setBaseValue(0);target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(.5);
@@ -47,7 +47,7 @@ public final class SansSoulRefinementGameTests {
             }catch(RuntimeException|Error error){close.run();throw error;}});
         }catch(RuntimeException|Error error){close.run();throw error;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sanssoulrefinementgametests_d1cbcbd43d19")
     public static void marionetteUsesCapturedViewAndFreedomAfterActualControl(GameTestHelper h){
         var f=prepare(h);var target=FormationGameTests.enemy(h);
         Runnable close=()->{PowerCombat.clear(f.player);target.discard();f.close();};

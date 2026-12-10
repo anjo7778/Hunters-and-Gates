@@ -44,8 +44,18 @@ final class ManagedFamilyFixture implements AutoCloseable {
         PowerCombat.clear(hunter);
         var old=NativePowerStorage.state(hunter).orElseThrow();
         var portfolio=old.portfolio();
-        var progress=portfolio.families().get(old.familyId());
-        portfolio=portfolio.progress(old.familyId(),progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+        if(!portfolio.families().isEmpty()){
+            if(!portfolio.owns(old.familyId()))throw new AssertionError("Existing archived native portfolio lost its own primary key");
+            // This explicit mechanics matrix supplies already-earned research
+            // for EVERY actual job group, not only the old class-derived cache
+            // key. No production entitlement, native class or claim is granted.
+            for(String family:new java.util.TreeSet<>(portfolio.families().keySet())){
+                var progress=portfolio.families().get(family);
+                portfolio=portfolio.progress(family,progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+            }
+        }
+        // An ordinary class intentionally has no portfolio. Reset only declared
+        // fixture cooldowns/resources; do not manufacture another power owner.
         NativePowerStorage.setState(hunter,new NativePowerState(old.hunterId(),old.familyId(),0,Map.of(),PowerMastery.TRANSCENDENT,portfolio));
         // Use the exact pinned native names through reflection, not guessed resource tags.
         nativeTag("TAG_FATIGUE",0);nativeTag("TAG_GLOBAL_READY",0L);
@@ -64,7 +74,9 @@ final class ManagedFamilyFixture implements AutoCloseable {
         try{
             boolean impact=ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH)
                     &&ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.AREA_ATTACK);
-            String role=impact?"Tanker":"Fighter";
+            String role=com.huntersandgates.classes.HunterRole.forSkill(ability.id())
+                    .map(r->r==com.huntersandgates.classes.HunterRole.TANKER?"Tanker":r.displayName())
+                    .orElse(impact?"Tanker":"Fighter");
             profile.getClass().getField("hunterClass").set(profile,role);profile.getClass().getField("combatPersonality").set(profile,"AGGRESSIVE");profile.getClass().getField("combatStrategy").set(profile,"PRESSURE");
             hunter.getEntityData().set(HunterEntity.DATA_HunterClass,role);hunter.setHealth(hunter.getMaxHealth());
             var movement=Class.forName("com.nexshey.huntersociety.combat.HunterCombatMovementManager");
@@ -72,7 +84,9 @@ final class ManagedFamilyFixture implements AutoCloseable {
             // Native tactics can legitimately choose a strafe or evasion even for
             // an aggressive Fighter. Observe a later decision window instead of
             // overwriting its intent or assuming a random seed means CHASE.
-            return SocietyPowerAccess.mayAdvance(hunter);
+            return "wind_2".equals(ability.id())&&com.huntersandgates.classes.HunterClassAccess.role(hunter)
+                    .filter(r->r==com.huntersandgates.classes.HunterRole.RANGER).isPresent()
+                    ?SocietyPowerAccess.classDashMotion(hunter,ability.id()).isPresent():SocietyPowerAccess.mayAdvance(hunter);
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot prepare the native movement fixture",e);}
     }
     /** Ordinary AI may clear its opponent between scheduled native windows,
@@ -84,12 +98,36 @@ final class ManagedFamilyFixture implements AutoCloseable {
         return true;
     }
     boolean cooldown(String id){return !NativePowerStorage.state(hunter).orElseThrow().ready(id,hunter.getServer().overworld().getGameTime());}
+    void nativeClass(com.huntersandgates.classes.HunterRole role){
+        String name=role==com.huntersandgates.classes.HunterRole.TANKER?"Tanker":role.displayName();
+        try{profile.getClass().getField("hunterClass").set(profile,name);hunter.getEntityData().set(HunterEntity.DATA_HunterClass,name);}
+        catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot prepare the actual native class fixture",error);}
+    }
+    void deniedWithoutPayment(Runnable action){
+        var old=NativePowerStorage.state(hunter).orElseThrow();int before=fatigue();
+        try{
+            long uses=profile.getClass().getField("combatSkillsUsed").getLong(profile);
+            int level=profile.getClass().getField("level").getInt(profile);
+            Object rank=profile.getClass().getField("rank").get(profile),role=profile.getClass().getField("hunterClass").get(profile);
+            action.run();
+            helper.assertTrue(old.equals(NativePowerStorage.state(hunter).orElseThrow())&&fatigue()==before
+                            &&uses==profile.getClass().getField("combatSkillsUsed").getLong(profile)
+                            &&level==profile.getClass().getField("level").getInt(profile)
+                            &&java.util.Objects.equals(rank,profile.getClass().getField("rank").get(profile))
+                            &&java.util.Objects.equals(role,profile.getClass().getField("hunterClass").get(profile)),
+                    "A denied class technique preserves actual native fatigue, counters, cooldown state, level, rank and class");
+        }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot inspect the native denied-cast fixture",error);}
+    }
     void qualifyMonarch(com.huntersandgates.platform.PowerCatalog.Ability ability){
         var required=com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(ability.id());
+        if(required.isEmpty()&&com.huntersandgates.classes.HunterRole.forSkill(ability.id()).isEmpty())
+            required=com.huntersandgates.monarch.MonarchRoster.definitions().stream()
+                    .filter(job->com.huntersandgates.classes.HunterAdvancements.supports(job,ability))
+                    .map(com.huntersandgates.monarch.MonarchRoster.Definition::id).findFirst();
         if(required.isEmpty()||required.get().equals(qualifiedMonarch))return;
         try{
             Class.forName("com.huntersandgates.test.NativeSocietyMonarchFixtures")
-                    .getMethod("qualify",GameTestHelper.class,HunterEntity.class,String.class)
+                    .getMethod("qualifyWithExplicitNpcOptIn",GameTestHelper.class,HunterEntity.class,String.class)
                     .invoke(null,helper,hunter,required.get());
             qualifiedMonarch=required.get();
         }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot qualify the real native Monarch fixture",error);}

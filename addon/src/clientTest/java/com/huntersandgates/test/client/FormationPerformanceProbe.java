@@ -28,6 +28,7 @@ public final class FormationPerformanceProbe {
     private static final Map<String,Object> RESULTS=new LinkedHashMap<>();
     private static volatile Sample active;
     private static UUID targetId;
+    private static com.huntersandgates.test.monarch.MonarchQualificationFixture.Scope nativeJob;
     private static final class Sample {
         final String id;final int expected;final UUID owner;final List<Double> frames=new ArrayList<>(),firingFrames=new ArrayList<>(),ticks=new ArrayList<>();
         final boolean noGravityBefore;
@@ -39,7 +40,13 @@ public final class FormationPerformanceProbe {
         if(active!=null||!CASES.containsKey(id))throw new AssertionError("A bounded benchmark must finish before the next case");
         PowerCombat.clear(actor);actor.serverLevel().getEntitiesOfClass(Husk.class,actor.getBoundingBox().inflate(96)).forEach(Husk::discard);
         var definition=PowerCatalog.get().abilities().get(id);String family=definition.family();
-        PowerProfiles.assignForTest(actor,PowerFamily.fromId(family).orElseThrow());var p=PowerProgression.get(actor).orElseThrow();var old=p.families().get(family);
+        if(nativeJob!=null)throw new AssertionError("Previous benchmark retained native job ownership");
+        String job=family.equals("spirit_arsenal")?"creation":"judgment";
+        nativeJob=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(actor,job);
+        PowerProfiles.ensureAwakening(actor);
+        if(com.huntersandgates.classes.HunterAdvancements.definition(actor).filter(d->d.id().equals(job)).isEmpty()
+                ||actor.hasData(PowerProfiles.FAMILY))throw new AssertionError("Native benchmark requires its actual earned class job and claim");
+        var p=PowerProgression.get(actor).orElseThrow();var old=p.families().get(family);
         var next=p.progress(family,old.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,old.legacyAbilities()));
         if(!next.equals(p)&&!PowerProgression.updatePlayer(actor,p.revision(),next))throw new AssertionError("Cannot prepare existing family mastery");
         if(family.equals("spirit_arsenal")){
@@ -79,10 +86,14 @@ public final class FormationPerformanceProbe {
             result.put("heap_before_bytes",sample.heapBefore);result.put("heap_after_bytes",usedMemory());result.put("heap_max_bytes",Runtime.getRuntime().maxMemory());
             result.put("duration_ticks",actor.level().getGameTime()-sample.start);result.put("controller_leaks",PowerCombat.activeConstructs(actor));
             result.put("no_gravity_before",sample.noGravityBefore);result.put("no_gravity_after",actor.isNoGravity());
+            result.put("native_class",com.huntersandgates.integration.NativeHunterAccess.hunterClass(actor).toString());
+            result.put("native_job",com.huntersandgates.classes.HunterAdvancements.definition(actor).orElseThrow().id());
+            result.put("native_job_fixture",nativeJob.evidence());
             result.put("frame_cap",120);result.put("scope","Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.");
             RESULTS.put(sample.id,Map.copyOf(result));
         }
-        active=null;if(actor.serverLevel().getEntity(targetId)instanceof Husk target)target.discard();targetId=null;return true;
+        active=null;if(actor.serverLevel().getEntity(targetId)instanceof Husk target)target.discard();targetId=null;
+        var scope=nativeJob;nativeJob=null;scope.close();return true;
     }
     public static void rendered(RenderLevelStageEvent event){
         var sample=active;var mc=Minecraft.getInstance();if(sample==null||event.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES||mc.level==null||mc.screen!=null)return;
@@ -106,6 +117,8 @@ public final class FormationPerformanceProbe {
     }
     public static Map<String,Object> evidence(){return Map.copyOf(RESULTS);}
     public static boolean active(){return active!=null;}
+    /** Called by the existing server-thread failure cleanup; never clears another actor's scope. */
+    public static void failureCleanup(){var scope=nativeJob;nativeJob=null;if(scope!=null)scope.close();active=null;}
     private static Map<String,Object> stats(List<Double> values){
         if(values.isEmpty())return Map.of("samples",0);var sorted=values.stream().sorted().toList();
         return Map.of("samples",sorted.size(),"mean",sorted.stream().mapToDouble(Double::doubleValue).average().orElseThrow(),"p50",sorted.get((sorted.size()-1)/2),

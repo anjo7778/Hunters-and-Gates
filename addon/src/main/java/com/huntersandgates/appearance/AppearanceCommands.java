@@ -57,21 +57,21 @@ public final class AppearanceCommands {
     }
 
     private static int help(CommandSourceStack source) {
-        success(source, "Sans cosmetics (no power or stat changes): /hunterappearance status");
+        success(source, "Soul Warden cosmetics: /hunterappearance status");
         success(source, "/hunterappearance preset <classic|crimson|void|divine|frost>");
         success(source, "/hunterappearance color <channel> <RRGGBB> (or quoted \"#RRGGBB\")");
         success(source, "/hunterappearance intensity <10-100> | /hunterappearance reset");
         success(source, "/hunterappearance edit opens the cosmetic editor on a compatible client.");
         success(source, "/hunterappearance eye mode <progressive|cast_only|combat_only|always_on|off>");
         success(source, "/hunterappearance eye side <left|right>");
-        success(source, "Saved settings apply to newly summoned Sans bones and blasters.");
+        success(source, "Saved settings apply to newly summoned bones and blasters.");
         return 1;
     }
 
     private static int openEditor(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         if (!AppearanceProfiles.canCustomize(player)) {
-            return fail(source, "Your assigned family must be Sans. Use /hunterpowers status.");
+            return fail(source, "Earn the native Soul Warden class advancement first. Use /hunterclasses status.");
         }
         if (AppearanceProfiles.hasUnreadableData(player)) {
             return fail(source, "Saved appearance version is not recognized; original data preserved.");
@@ -85,7 +85,7 @@ public final class AppearanceCommands {
     private static int status(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         if (!AppearanceProfiles.canCustomize(player)) {
-            return fail(source, "Your assigned family must be Sans. Use /hunterpowers status.");
+            return fail(source, "Earn the native Soul Warden class advancement first. Use /hunterclasses status.");
         }
         if (AppearanceProfiles.hasUnreadableData(player)) {
             return fail(source, "Saved appearance version is not recognized; original data preserved.");

@@ -25,67 +25,31 @@ public final class PowerProfiles {
                     .serialize(Codec.STRING).copyOnDeath().build());
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> PROGRESSION=ATTACHMENTS.register(
             "family_progression",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
-                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
+                .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> MONARCH_ROUTES=ATTACHMENTS.register(
             "monarch_routes",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
-                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
+                .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
+    public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> CLASS_SKILL_ARCHIVE=ATTACHMENTS.register(
+            "retired_class_skills",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
+                .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
+    public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> CLASS_ADVANCEMENTS=ATTACHMENTS.register(
+            "class_advancements",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
+                .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
 
     private PowerProfiles() {}
 
     public static Optional<PowerFamily> family(Player player) {
-        if (!player.hasData(FAMILY)) return Optional.empty();
-        String saved = player.getData(FAMILY);
-        // Unknown versions/ids are preserved, never silently rerolled.
-        return saved.startsWith("1:") ? PowerFamily.fromId(saved.substring(2)) : Optional.empty();
+        return com.huntersandgates.classes.HunterClassAccess.primaryFamily(player)
+                .flatMap(PowerFamily::fromId);
     }
 
     public static boolean ensureAwakening(ServerPlayer player) {
-        if (!player.server.isSameThread()) return false;
-        var holder = PowerHolder.player(player.getUUID());
-        if (player.hasData(FAMILY)) {
-            String saved = player.getData(FAMILY);
-            if (saved.startsWith("1:")) PowerPolicyServer.observeExisting(player.server, holder, saved.substring(2));
-        }
-        if (!player.isAlive() || player.isRemoved() || player.isSpectator() || !NativeHunterAccess.isAwakened(player)) {
-            return false;
-        }
-        boolean newlyAssigned = !player.hasData(FAMILY);
-        if (newlyAssigned) {
-            var acquired = PowerPolicyServer.acquireInitial(player.server, holder);
-            if (acquired.isEmpty()) return false;
-            player.setData(FAMILY, "1:" + acquired.get());
-            family(player).ifPresent(family -> player.displayClientMessage(Component.literal(
-                    "Awakened power: " + family.displayName() + ". New abilities use your native hunter skill slots."
-                    + " Use /hunterpowers status for your abilities and /hunterpowers help for controls."), false));
-        }
-        com.huntersandgates.progression.PowerProgression.ensurePlayer(player,!newlyAssigned);
-        var portfolio=com.huntersandgates.progression.PowerProgression.get(player);
-        var owned=portfolio.map(p->p.families().keySet()).orElseGet(()->family(player).map(f->java.util.Set.of(f.id())).orElse(java.util.Set.of()));
-        owned.forEach(family->PowerPolicyServer.observeExisting(player.server,holder,family));
-        owned.stream().map(PowerFamily::fromId).flatMap(Optional::stream).forEach(family -> PowerAbilities.forFamily(family).forEach(ability -> {
-            if(!com.huntersandgates.platform.PowerEvolution.canUse(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id())))return;
-            if (NativeHunterAccess.learn(player, ability.name())) {
-                NativeHunterAccess.equipFirstFree(player, ability.name());
-            }
-        }));
-        return newlyAssigned;
+        return com.huntersandgates.classes.HunterClassAccess.ensurePlayer(player);
     }
 
     /** The owner command validates its caller; every replacement still obeys world acquisition policy. */
     public static void assignForTest(ServerPlayer player, PowerFamily family) {
-        if (!player.server.isSameThread()) throw new IllegalStateException("Power assignment requires the server thread.");
-        if (!NativeHunterAccess.isAwakened(player)) {
-            throw new IllegalStateException("Complete the native hunter awakening first.");
-        }
-        var holder = PowerHolder.player(player.getUUID());
-        if (player.hasData(FAMILY)) {
-            String saved = player.getData(FAMILY);
-            if (saved.startsWith("1:")) PowerPolicyServer.observeExisting(player.server, holder, saved.substring(2));
-        }
-        com.huntersandgates.progression.PowerProgression.acquireAndSelect(player,family.id());
-        // A refusal above leaves both the saved family and all native skills/effects intact.
-        PowerCombat.clear(player);
-        ensureAwakening(player);
+        throw new IllegalStateException("Independent power families are retired. Complete the native hunter class assessment instead.");
     }
 
     @SubscribeEvent

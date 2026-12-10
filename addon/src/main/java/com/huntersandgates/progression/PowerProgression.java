@@ -2,79 +2,47 @@ package com.huntersandgates.progression;
 
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.policy.*;
-import com.huntersandgates.power.PowerProfiles;
-import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.society.SocietyPowerAccess;
-import com.mojang.logging.LogUtils;
 import java.util.*;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.solocraft.entity.HunterEntity;
 
 /** Server-only extension of existing character storage; owns no XP, inventory, identity or energy. */
 public final class PowerProgression{
-    private record Parsed(CompoundTag source,PowerPortfolio value){}
-    private static final Map<ServerPlayer,Parsed> CACHE=new WeakHashMap<>();
     private PowerProgression(){}
     public static Optional<PowerPortfolio> get(LivingEntity actor){
         if(actor.getServer()==null||!actor.getServer().isSameThread())return Optional.empty();
         if(actor instanceof ServerPlayer player){
-            if(!player.hasData(PowerProfiles.PROGRESSION))return Optional.empty();
-            var tag=player.getData(PowerProfiles.PROGRESSION);var cached=CACHE.get(player);
-            if(cached!=null&&cached.source().equals(tag))return projectionMatches(player,cached.value())?Optional.of(cached.value()):Optional.empty();
-            try{var value=PowerPortfolioNbt.read(tag);CACHE.put(player,new Parsed(tag.copy(),value));return projectionMatches(player,value)?Optional.of(value):Optional.empty();}
-            catch(RuntimeException invalid){
-                // Keep the original native attachment. No reset, draw, reward or partial overwrite.
-                CACHE.put(player,new Parsed(tag.copy(),null));LogUtils.getLogger().warn("Preserved unreadable family progression; new progression is suspended: {}",invalid.getMessage());return Optional.empty();
-            }
+            return com.huntersandgates.classes.HunterAdvancements.definition(player).isPresent()
+                    ?com.huntersandgates.classes.HunterAdvancements.portfolio(player):Optional.empty();
         }
-        if(actor instanceof HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter))return SocietyPowerAccess.portfolio(hunter);
+        if(actor instanceof HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter)
+                &&com.huntersandgates.classes.HunterAdvancements.definition(hunter).isPresent())return SocietyPowerAccess.portfolio(hunter);
         return Optional.empty();
     }
     public static void ensurePlayer(ServerPlayer player,boolean legacy){
         requireThread(player);
-        if(player.hasData(PowerProfiles.PROGRESSION)||!player.hasData(PowerProfiles.FAMILY))return;
-        String raw=player.getData(PowerProfiles.FAMILY);
-        if(!raw.startsWith("1:"))return;
-        String family=raw.substring(2);
-        try{
-            var portfolio=PowerPortfolio.EMPTY.acquire(family);
-            if(legacy){
-                var learned=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)
-                        &&NativeHunterAccess.hasLearned(player,a.name())).map(PowerCatalog.Ability::id).toList();
-                portfolio=portfolio.progress(family,FamilyProgress.BEGINNER.preserveLegacy(PowerMastery.BEGINNER,learned));
-            }
-            writePlayer(player,portfolio);
-        }catch(IllegalArgumentException invalid){LogUtils.getLogger().warn("Preserved unsupported legacy family; no progression reroll was attempted.");}
+        if(com.huntersandgates.classes.HunterAdvancements.definition(player).isPresent())
+            com.huntersandgates.classes.HunterAdvancements.portfolio(player);
     }
     /** Called only after the shared world owner has already validated and committed acquisition. */
     public static void selectAcquired(ServerPlayer player,String family){
-        requireThread(player);ensurePlayer(player,true);
-        var existing=get(player).orElseThrow(()->new IllegalStateException("Saved power progression is unavailable."));
-        var holder=PowerHolder.player(player.getUUID());
-        if(!PowerPolicyServer.ownedFamilies(player.server,holder).contains(family))throw new IllegalStateException("No authoritative acquisition claim.");
-        writePlayer(player,existing.acquire(family).select(family));
+        requireThread(player);
+        throw new IllegalStateException("Independent family selection is retired; use the native hunter class and earned job.");
     }
     public static void acquireAndSelect(ServerPlayer player,String family){
-        requireThread(player);ensurePlayer(player,true);
-        var existing=get(player).orElse(player.hasData(PowerProfiles.PROGRESSION)?null:PowerPortfolio.EMPTY);
-        if(existing==null)throw new IllegalStateException("Saved power progression is quarantined; acquisition was not changed.");
-        var next=existing.acquire(family).select(family);
-        var encoded=PowerPortfolioNbt.write(next); // Validate bounded storage before claiming a unique family.
-        var denial=PowerPolicyServer.tryAcquireAdditional(player.server,PowerHolder.player(player.getUUID()),family);
-        if(denial.isPresent())throw new IllegalStateException(denial.get());
-        player.setData(PowerProfiles.PROGRESSION,encoded);CACHE.put(player,new Parsed(encoded.copy(),next));
-        player.setData(PowerProfiles.FAMILY,"1:"+family);
+        requireThread(player);
+        throw new IllegalStateException("Independent family acquisition is retired; complete native class advancement instead.");
     }
     public static boolean owns(LivingEntity actor,String family){
-        var portfolio=get(actor);if(portfolio.isPresent())return portfolio.get().owns(family);
-        if(actor instanceof ServerPlayer p&&p.hasData(PowerProfiles.PROGRESSION))return false;
-        return actor instanceof ServerPlayer p?PowerProfiles.family(p).filter(f->f.id().equals(family)).isPresent()
-                :actor instanceof HunterEntity h&&com.huntersandgates.platform.NpcPowerProfiles.family(h).filter(f->f.id().equals(family)).isPresent();
+        if(com.huntersandgates.classes.HunterClassAccess.role(actor).stream().flatMap(r->r.skills().stream())
+                .map(id->PowerCatalog.get().abilities().get(id)).anyMatch(a->a!=null&&a.family().equals(family)))return true;
+        return get(actor).map(p->p.owns(family)).orElse(false);
     }
     public static PowerMastery earned(LivingEntity actor,String family){return get(actor).map(p->p.families().get(family)).map(FamilyProgress::earned).orElse(PowerMastery.BEGINNER);}
     public static PowerMastery effective(LivingEntity actor,String family){
+        if(get(actor).isEmpty())return PowerMastery.BEGINNER;
         if(actor instanceof HunterEntity hunter)return SocietyPowerAccess.effectiveMastery(hunter,family).orElse(PowerMastery.BEGINNER);
         return earned(actor,family);
     }
@@ -110,11 +78,12 @@ public final class PowerProgression{
         writePlayer(player,next);return true;
     }
     private static void writePlayer(ServerPlayer player,PowerPortfolio portfolio){
-        var tag=PowerPortfolioNbt.write(portfolio);player.setData(PowerProfiles.PROGRESSION,tag);CACHE.put(player,new Parsed(tag.copy(),portfolio));
-        player.setData(PowerProfiles.FAMILY,"1:"+portfolio.primary());
-    }
-    private static boolean projectionMatches(ServerPlayer player,PowerPortfolio value){
-        return value!=null&&player.hasData(PowerProfiles.FAMILY)&&player.getData(PowerProfiles.FAMILY).equals("1:"+value.primary());
+        if(com.huntersandgates.classes.HunterAdvancements.definition(player).isPresent()){
+            if(!com.huntersandgates.classes.HunterAdvancements.write(player,portfolio))
+                throw new IllegalStateException("Saved class advancement is unavailable; original data was preserved.");
+            return;
+        }
+        throw new IllegalStateException("Ordinary classes have no independent family progression owner.");
     }
     private static void requireThread(LivingEntity actor){if(actor.getServer()==null||!actor.getServer().isSameThread())throw new IllegalStateException("Power progression requires its owning server thread.");}
 }

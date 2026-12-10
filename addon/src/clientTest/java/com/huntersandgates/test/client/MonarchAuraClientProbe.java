@@ -10,13 +10,8 @@ import com.huntersandgates.integration.auras.MonarchAuraBridge;
 import com.huntersandgates.integration.auras.SlrAuraPins;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchVessels;
-import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicyServer;
-import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
-import com.huntersandgates.progression.MasteryEvidence;
-import com.huntersandgates.progression.PowerMasteryCatalog;
-import com.huntersandgates.progression.PowerProgression;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.security.MessageDigest;
@@ -58,7 +53,7 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
  * its prerequisite certificate is explicitly synthetic, never earned evidence.
  * Nothing here is included in the production addon. */
 public final class MonarchAuraClientProbe {
-    public static final String FIXTURE_SCOPE = "prepared native Fighter, level and Sans ownership; synthetic Job Change certificate; actual guarded native Soul Warden selection; not earned progression";
+    public static final String FIXTURE_SCOPE = "prepared native Fighter and level; synthetic Job Change certificate; actual guarded native Soul Warden class advancement; not earned progression";
     public static final String AUTOMATIC_REFRESH_SCOPE = "active registered Soul Warden: native RED to AUTO config change without explicit resync, reload event or new key input";
     private record Scenario(String id, String family, String name, String palette) {
         String nativeId() { return "huntersgates:" + id; }
@@ -95,6 +90,8 @@ public final class MonarchAuraClientProbe {
     private CameraType originalCamera;
     private Object originalColor, originalSmoke;
     private CompoundTag originalVariables, originalPersistent, originalProgression, originalClaims, originalRules;
+    private CompoundTag originalClassArchive,originalClassAdvancements;
+    private boolean hadClassArchive,hadClassAdvancements;
     private CompoundTag claimedClaims;
     private String originalFamily, originalTrial;
     private boolean hadFamily, hadProgression, hadTrial, serverRestored, clientRestored;
@@ -110,9 +107,8 @@ public final class MonarchAuraClientProbe {
 
     String monarchName() { return scenario.name(); }
     String fixtureScope() {
-        return scenario.soulWarden() ? FIXTURE_SCOPE : "prepared native Fighter, level and " + scenario.family()
-                + " ownership; synthetic Master history and Job Change eligibility; actual guarded native "
-                + scenario.name() + " selection; not earned progression";
+        return scenario.soulWarden() ? FIXTURE_SCOPE : "prepared native Fighter and level; synthetic Job Change eligibility; actual guarded native "
+                + scenario.name() + " class advancement; not earned progression";
     }
     private String automaticRefreshScope() {
         return "active registered " + scenario.name()
@@ -210,15 +206,16 @@ public final class MonarchAuraClientProbe {
         state.prevLevel = state.Level;
         state.Player = false;
         state.combatmode = false;
-        PowerProfiles.assignForTest(player, PowerFamily.fromId(scenario.family()).orElseThrow());
         PowerProfiles.ensureAwakening(player);
-        require(PowerProgression.owns(player, scenario.family()), "The actual prepared family owner is required");
+        require(!player.hasData(PowerProfiles.FAMILY)&&!player.hasData(PowerProfiles.PROGRESSION),
+                "Native class preparation must not acquire an independent power family");
         var combat = EpicFightCapabilities.getServerPlayerPatch(player);
         require(combat != null, "Actual Epic Fight player owner is required");
         combat.toEpicFightMode(true);
         state.syncPlayerVariables(player);
         observations.put("fixture_scope", fixtureScope());
-        observations.put("prepared_family", scenario.family());
+        observations.put("prepared_class", "sololeveling:fighter");
+        observations.put("independent_family_absent", true);
         observations.put("earned_progression_playthrough", false);
         observations.put("unregistered_monarchs_qualified", false);
         observations.put("automatic_identity_death_or_respawn_refresh_qualified", false);
@@ -239,6 +236,10 @@ public final class MonarchAuraClientProbe {
         originalFamily = hadFamily ? player.getData(PowerProfiles.FAMILY) : null;
         hadProgression = player.hasData(PowerProfiles.PROGRESSION);
         originalProgression = hadProgression ? player.getData(PowerProfiles.PROGRESSION).copy() : null;
+        hadClassArchive=player.hasData(PowerProfiles.CLASS_SKILL_ARCHIVE);
+        originalClassArchive=hadClassArchive?player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).copy():null;
+        hadClassAdvancements=player.hasData(PowerProfiles.CLASS_ADVANCEMENTS);
+        originalClassAdvancements=hadClassAdvancements?player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy():null;
         var trial = JudgmentStoreClientTestAccess.state().get();
         hadTrial = player.hasData(trial);
         originalTrial = hadTrial ? player.getData(trial) : null;
@@ -310,35 +311,12 @@ public final class MonarchAuraClientProbe {
         if (scenario.soulWarden()) {
             player.setData(JudgmentStoreClientTestAccess.state().get(), new JudgmentTrialProgress(player.getUUID(),
                     JudgmentTrialProgress.Trial.JOB_CHANGE.bit(), null, null, 0).encode());
-        } else {
-            prepareSyntheticMaster(player);
         }
         state.syncPlayerVariables(player);
         withSelectionPolicy(player, () -> require(ready(player)
                 && (!scenario.soulWarden() || JudgmentTrialStore.canRequestNativeJob(player)),
                 "Disclosed synthetic eligibility does not satisfy the original native selection guard"));
         observations.put("synthetic_certificate_setup", true);
-    }
-
-    /** Authored prerequisite history only; this never claims an earned playthrough. */
-    private void prepareSyntheticMaster(ServerPlayer player) {
-        var challenges = PowerMasteryCatalog.challenges(scenario.family());
-        require(!challenges.isEmpty() && PowerProgression.owns(player, scenario.family()),
-                "Actual authored mastery catalog and prepared family owner are required");
-        long tick = 100;
-        for (var challenge : challenges) {
-            if (challenge.unlocks().ordinal() > PowerMastery.MASTER.ordinal()) continue;
-            for (int outcome = 0; outcome < challenge.outcomes(); outcome++) {
-                tick += Math.max(1, challenge.minimumInterval());
-                require(PowerProgression.observe(player, scenario.family(), challenges, new MasteryEvidence(
-                        UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID(), challenge.abilities().iterator().next(),
-                        challenge.kinds().iterator().next(), tick, 10, true, false, false, challenge.tactics())),
-                        "Synthetic authored mastery history failed its actual prerequisite owner");
-            }
-        }
-        require(PowerProgression.earned(player, scenario.family()) == PowerMastery.MASTER,
-                "Synthetic prerequisite history must retain the actual Master certificate");
-        observations.put("synthetic_mastery_setup", true);
     }
 
     void claimNative(ServerPlayer player) {
@@ -376,6 +354,7 @@ public final class MonarchAuraClientProbe {
                 && NativeContributedVesselClaims.ownsCanonicalClaim(player)
                 && claimedClaims.equals(claims(player)) && JobChangeQuestManager.isFinished(player),
                 "Actual native claim changed while its ordinary owner ticks settled");
+        PowerProfiles.ensureAwakening(player);
         claimedProgression = progression(player);
         observations.put("native_claim_settled_before_aura_input", true);
     }
@@ -509,6 +488,8 @@ public final class MonarchAuraClientProbe {
         result.put("combat_mode", state.combatmode);
         result.put("family", player.hasData(PowerProfiles.FAMILY) ? player.getData(PowerProfiles.FAMILY) : "<absent>");
         result.put("progression", player.hasData(PowerProfiles.PROGRESSION) ? player.getData(PowerProfiles.PROGRESSION).copy() : "<absent>");
+        result.put("class_archive",player.hasData(PowerProfiles.CLASS_SKILL_ARCHIVE)?player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).copy():"<absent>");
+        result.put("class_advancements",player.hasData(PowerProfiles.CLASS_ADVANCEMENTS)?player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy():"<absent>");
         var trial = JudgmentStoreClientTestAccess.state().get();
         result.put("trial", player.hasData(trial) ? player.getData(trial) : "<absent>");
         return Map.copyOf(result);
@@ -592,6 +573,8 @@ public final class MonarchAuraClientProbe {
         require(originalClaims.equals(claims(player)), "Releasing only the fixture UUID did not restore the complete native claim ledger");
         if (hadFamily) player.setData(PowerProfiles.FAMILY, originalFamily); else player.removeData(PowerProfiles.FAMILY);
         if (hadProgression) player.setData(PowerProfiles.PROGRESSION, originalProgression.copy()); else player.removeData(PowerProfiles.PROGRESSION);
+        if(hadClassArchive)player.setData(PowerProfiles.CLASS_SKILL_ARCHIVE,originalClassArchive.copy());else player.removeData(PowerProfiles.CLASS_SKILL_ARCHIVE);
+        if(hadClassAdvancements)player.setData(PowerProfiles.CLASS_ADVANCEMENTS,originalClassAdvancements.copy());else player.removeData(PowerProfiles.CLASS_ADVANCEMENTS);
         var trial = JudgmentStoreClientTestAccess.state().get();
         if (hadTrial) player.setData(trial, originalTrial); else player.removeData(trial);
         var persistent = player.getPersistentData();
@@ -604,6 +587,8 @@ public final class MonarchAuraClientProbe {
                 && originalPersistent.equals(player.getPersistentData()) && originalRules.equals(player.level().getGameRules().createTag())
                 && player.hasData(PowerProfiles.FAMILY) == hadFamily && (!hadFamily || originalFamily.equals(player.getData(PowerProfiles.FAMILY)))
                 && player.hasData(PowerProfiles.PROGRESSION) == hadProgression && (!hadProgression || originalProgression.equals(player.getData(PowerProfiles.PROGRESSION)))
+                && player.hasData(PowerProfiles.CLASS_SKILL_ARCHIVE)==hadClassArchive&&(!hadClassArchive||originalClassArchive.equals(player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE)))
+                && player.hasData(PowerProfiles.CLASS_ADVANCEMENTS)==hadClassAdvancements&&(!hadClassAdvancements||originalClassAdvancements.equals(player.getData(PowerProfiles.CLASS_ADVANCEMENTS)))
                 && player.hasData(trial) == hadTrial && (!hadTrial || originalTrial.equals(player.getData(trial)))
                 && VesselRegistry.of(player).isEmpty() && MonarchAuraBridge.mappedIdentity(player).isEmpty(),
                 "Native variables, persistent data, registered attachments or rules were not exactly restored");

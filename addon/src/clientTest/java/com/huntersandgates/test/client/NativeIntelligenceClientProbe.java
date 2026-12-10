@@ -54,13 +54,14 @@ public final class NativeIntelligenceClientProbe {
     private static volatile Map<String, Object> serverEvidence = Map.of();
     private static final Map<String, Object> clientEvidence = new LinkedHashMap<>();
     private static final List<Map<String, Object>> decisions = new ArrayList<>();
-    private static PowerFamily previousFamily;
+    private static String previousNativeClass,previousNativeJob;
     private static Vec3 previousPosition;
     private static float previousYaw, previousPitch, previousHealth;
     private static boolean previousNoGravity;
     private static double previousMana, previousMp;
     private static Tag previousManaRefresh;
     private static long preparedAt, spawnedAt, castAt = -1, lastSample = -1, nativeFacingSince = -1;
+    private static int preCastChecks, offGroundChecks, unseenChecks;
     private static long pendingAt = -1, dodgeAt = -1, firstObservedAt = -1;
     private static UUID cueOpponentId;
     private static int reactionTicks;
@@ -108,14 +109,17 @@ public final class NativeIntelligenceClientProbe {
         require(MonsterIntelligenceRuntime.data(player.serverLevel()).enabled(),
                 "The world's actual intelligence configuration must already be enabled");
         originalSettings = MonsterIntelligenceRuntime.settings(player.serverLevel());
-        previousFamily = PowerProfiles.family(player).orElseThrow();
+        previousNativeClass=com.huntersandgates.integration.NativeHunterAccess.hunterClass(player).toString();
+        previousNativeJob=com.huntersandgates.classes.HunterAdvancements.definition(player).orElseThrow().id();
+        require(previousNativeJob.equals("judgment")&&!player.hasData(PowerProfiles.FAMILY),
+                "Existing full-client fixture owns the actual native Soul Warden job/claim before this separately paid cognition scene");
         previousPosition = player.position(); previousYaw = player.getYRot(); previousPitch = player.getXRot();
         previousNoGravity = player.isNoGravity(); previousHealth = player.getHealth();
         var vars = variables(player);
         previousMana = vars.Mana; previousMp = vars.MP;
         Tag refresh = player.getPersistentData().get("cd_mana_refresh");
         previousManaRefresh = refresh == null ? null : refresh.copy();
-        PowerProfiles.assignForTest(player, PowerFamily.SANS);
+        PowerProfiles.ensureAwakening(player);
         AbilityCooldowns.clear(player, "huntersgates", ABILITY);
         player.setNoGravity(true);
         player.setHealth(player.getMaxHealth());
@@ -126,6 +130,7 @@ public final class NativeIntelligenceClientProbe {
         vars.syncPlayerVariables(player);
         preparedAt = now(player); active = true;
         nativeFacingSince = -1;
+        preCastChecks = offGroundChecks = unseenChecks = 0;
         sampledDecisionTick=-1;cueDecisionSamples.clear();
         var record = new LinkedHashMap<String, Object>();
         record.put("ability", ABILITY); record.put("caster_uuid", player.getUUID().toString());
@@ -180,7 +185,35 @@ public final class NativeIntelligenceClientProbe {
         require(active && castAt < 0, "The real intelligence attack may be cast only once");
         require(now(player) - preparedAt <= 180, "The actual loaded intelligence arena did not settle");
         var observer = observer(player);
-        if (!observer.onGround() || !MonsterIntelligenceRuntime.canSee(observer, player)) {
+        boolean grounded = observer.onGround();
+        boolean visible = grounded && MonsterIntelligenceRuntime.canSee(observer, player);
+        preCastChecks++;
+        if (!grounded) offGroundChecks++;
+        else if (!visible) unseenChecks++;
+        // Passive diagnostics only; preserve the original short-circuit query,
+        // 180-tick deadline, one paid cast and every native AI/geometry gate.
+        var precast = new LinkedHashMap<String,Object>();
+        precast.put("game_tick", now(player));
+        precast.put("elapsed_ticks", now(player) - preparedAt);
+        precast.put("checks", List.of(preCastChecks, offGroundChecks, unseenChecks));
+        precast.put("checks_order", List.of("total", "off_ground", "grounded_but_unseen"));
+        precast.put("on_ground", grounded);
+        precast.put("visibility_evaluated", grounded);
+        precast.put("can_see_caster", visible);
+        precast.put("observer_position", List.of(observer.getX(), observer.getY(), observer.getZ()));
+        var nativeMotion = observer.getDeltaMovement();
+        precast.put("observer_velocity", List.of(nativeMotion.x, nativeMotion.y, nativeMotion.z));
+        precast.put("observer_head_yaw", observer.getYHeadRot());
+        precast.put("observer_pitch", observer.getXRot());
+        precast.put("observer_health", observer.getHealth());
+        precast.put("native_target", observer.getTarget() == null ? "" : observer.getTarget().getUUID().toString());
+        precast.put("player_position", List.of(player.getX(), player.getY(), player.getZ()));
+        precast.put("player_alive", player.isAlive());
+        precast.put("player_health", player.getHealth());
+        var precastRecord = new LinkedHashMap<String,Object>(serverEvidence);
+        precastRecord.put("native_precast_diagnostic", Map.copyOf(precast));
+        serverEvidence = Map.copyOf(precastRecord);
+        if (!grounded || !visible) {
             nativeFacingSince = -1;
             return false;
         }
@@ -574,7 +607,9 @@ public final class NativeIntelligenceClientProbe {
                 "Actual native combat, its rendered frame and the restored preset sweep must finish before cleanup");
         CaveSpider observer = observer(player);
         observer.discard(); PowerCombat.clear(player);
-        PowerProfiles.assignForTest(player, previousFamily);
+        require(com.huntersandgates.integration.NativeHunterAccess.hunterClass(player).toString().equals(previousNativeClass)
+                &&com.huntersandgates.classes.HunterAdvancements.definition(player).filter(job->job.id().equals(previousNativeJob)).isPresent()
+                &&!player.hasData(PowerProfiles.FAMILY),"Cognition scene preserves its exact pre-existing native class, job and claim without family reassignment");
         player.setNoGravity(previousNoGravity);
         player.setHealth(Math.min(previousHealth, player.getMaxHealth()));
         player.connection.teleport(previousPosition.x, previousPosition.y, previousPosition.z, previousYaw, previousPitch);

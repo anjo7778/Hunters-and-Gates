@@ -12,7 +12,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SoulMechanicsGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_soulmechanicsgametests_f1217d931c3a")
     public static void retributionCoexistsWithBlueSoulAndCleansesWithoutRemovingItsGravity(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.EXPERT);var actor=fixture.player;var target=FormationGameTests.enemy(h);
         HunterAbilityRegistry.cast(actor,PowerAbilities.byId("sans_blue_soul").name());
@@ -26,7 +26,7 @@ public final class SoulMechanicsGameTests {
             PowerCombat.clear(actor);target.discard();h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70,batch="class_job_soulmechanicsgametests_b39a6ef32b82")
     public static void blueSoulConstrainsARealJumpWithoutFreezingHorizontalMotion(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.ADVANCED);var actor=fixture.player;var target=FormationGameTests.enemy(h);
         boolean originalAi=((Mob)target).isNoAi(),originalGravity=target.isNoGravity();double initialY=target.getY();
@@ -42,7 +42,7 @@ public final class SoulMechanicsGameTests {
             PowerCombat.clear(actor);h.assertTrue(!PowerOperations.controlled(target,"blue_soul")&&markers.getFirst().isRemoved(),"Cleanup removes both imposed gravity and its marker");target.discard();h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_soulmechanicsgametests_2b225c104422")
     public static void reversalRaisesTheNativeBodyButCapsItsImposedHeight(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.EXPERT);var actor=fixture.player;var target=FormationGameTests.enemy(h);double originalY=target.getY();
         HunterAbilityRegistry.cast(actor,PowerAbilities.byId("sans_gravity_reversal").name());
@@ -51,7 +51,7 @@ public final class SoulMechanicsGameTests {
             PowerCombat.clear(actor);h.assertTrue(!PowerOperations.controlled(target,"gravity_reverse")&&target.isNoGravity(),"Reversal ends without overwriting the target's original gravity setting");target.discard();h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_soulmechanicsgametests_c4946658dd7d")
     public static void emergencyShortcutRespondsToARealArrowOnlyOnce(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.EXPERT);var actor=fixture.player;var enemy=FormationGameTests.enemy(h);
         HunterAbilityRegistry.cast(actor,PowerAbilities.byId("sans_emergency_shortcut").name());actor.setHealth(2);Vec3 before=actor.position();

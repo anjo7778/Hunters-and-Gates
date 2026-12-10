@@ -13,11 +13,14 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class ColossusNativeGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_colossusnativegametests_c9bc10007c8d")
     public static void realNativeLevelGateCostAndCleanup(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED);
         var p=f.player;var a=PowerCatalog.get().abilities().get(ColossusSkillRules.ID);
         try{
+            // Explicit earlier learned-skill checkpoint after the actual native
+            // job selection; a debug level downgrade does not itself forget history.
+            NativeHunterAccess.forget(p,a.name());
             f.state().Level=49;f.state().prevLevel=49;
             PowerProfiles.ensureAwakening(p);
             h.assertTrue(!PowerEvolution.canUse(p,a)&&!NativeHunterAccess.hasLearned(p,a.name()),"Level 49 cannot learn Colossus");
@@ -52,7 +55,7 @@ public final class ColossusNativeGameTests {
         }catch(RuntimeException|Error failed){PowerCombat.clear(p);f.close();throw failed;}
     }
     /** The fixture represents a previously earned save; this is not proof that the combat challenge can be earned. */
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=160)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=160,batch="class_job_colossusnativegametests_2466c3d6b8ed")
     public static void restoredCertificatesAdmitIndependentPaidSlots(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);
         var p=f.player;var a=PowerCatalog.get().abilities().get(ColossusSkillRules.ID);
@@ -128,7 +131,7 @@ public final class ColossusNativeGameTests {
         catch(com.mojang.brigadier.exceptions.CommandSyntaxException invalid){throw new IllegalStateException(invalid);}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140,batch="class_job_colossusnativegametests_d4edd212e828")
     public static void automaticRenewalRespectsBothGlobalAndColossusNativeManaReserve(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED);var p=f.player;
         try{
@@ -164,7 +167,7 @@ public final class ColossusNativeGameTests {
     }
 
     /** Two previously earned slots are explicit fixture data; each real body still pays its own native summon and upkeep. */
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140,batch="class_job_colossusnativegametests_05733f18d0bd")
     public static void optionalColossusRepairAlternatesUnderOneRepairNativeBudget(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var p=f.player;
         try{
@@ -203,9 +206,9 @@ public final class ColossusNativeGameTests {
         }catch(RuntimeException|Error failure){PowerCombat.clear(p);f.close();throw failure;}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_colossusnativegametests_223d42319ca0")
     public static void queuedColossusBeamLosesItsTargetBeforeDebitWithoutFreeRetry(GameTestHelper h){queuedBeam(h,false);}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_colossusnativegametests_9e4a197c5a42")
     public static void queuedColossusBeamKeepsItsOriginalRayAndPaysEvenWhenDodged(GameTestHelper h){queuedBeam(h,true);}
     private static void queuedBeam(GameTestHelper h,boolean dodged){
         var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED);var p=f.player;

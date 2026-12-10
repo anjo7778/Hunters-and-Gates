@@ -23,7 +23,7 @@ public final class SansCertificateWitnessGameTests {
     public static void boneCertificateCompletesFromTwelvePaidHitsAcrossFourRealEncountersAndNativeSave(GameTestHelper h){
         new BoneCertificate(h).start();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sanscertificatewitnessgametests_693a72d3393c")
     public static void branchCertificatesReceiveActualPaidBoneSoulTravelDefenseAndWoundHealing(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);
         f.state().Level=100;f.state().prevLevel=100;

@@ -13,9 +13,14 @@ public final class ClientTestEntrypoint {
         boolean locomotion = Boolean.getBoolean("huntersgates.npcLocomotionSmoke");
         boolean modern = Boolean.getBoolean("huntersgates.modernSmoke");
         boolean food = Boolean.getBoolean("huntersgates.foodSmoke");
-        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (food ? 1 : 0) + (locomotion ? 1 : 0) != 1)
+        boolean alpha1 = Boolean.getBoolean("huntersgates.alpha1Client");
+        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (food ? 1 : 0) + (locomotion ? 1 : 0) + (alpha1 ? 1 : 0) != 1)
             throw new IllegalStateException("Select exactly one isolated client test profile.");
-        if (modern) new RenderedModernWorldSmoke();
+        if (alpha1) {
+            try { Class.forName("com.huntersandgates.test.client.RenderedAlpha1SettlementSmoke").getConstructor().newInstance(); }
+            catch (ReflectiveOperationException failure) { throw new IllegalStateException("Alpha 1 requires its isolated client source set", failure); }
+        }
+        else if (modern) new RenderedModernWorldSmoke();
         else if (locomotion) new RenderedNpcLocomotionSmoke();
         else if (food) new FoodClientSmoke();
         else if (terrain) new RenderedCityTerrainAudit();

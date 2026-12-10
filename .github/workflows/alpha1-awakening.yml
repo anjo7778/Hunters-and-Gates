@@ -96,3 +96,52 @@ jobs:
             addon/build/alpha1-native/
           if-no-files-found: error
           retention-days: 30
+
+  legacy-class-regressions:
+    needs: source-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the unchanged original class runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run every original class component case on the integrated source
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess, sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          from verify_hunter_classes import EXPECTED
+          # The original inventory remains authoritative. This separate legacy
+          # pass retains advanced and archival regressions, without exposing
+          # those acquisitions in the Alpha 1 production profile.
+          selected = '^(?:' + '|'.join(sorted(EXPECTED)) + ')$'
+          subprocess.run(['./gradlew', '--no-daemon', '-PfullPackRuntime=true',
+                          '-PgameTestFilter=' + selected, ':runGameTestServer'],
+                         cwd='addon', check=True, timeout=1800)
+      - name: Require all original class outcomes
+        run: python tools/verify_hunter_classes.py --source "$GITHUB_SHA" --report addon/build/gametest-world/gametest-results.xml --output test-results/alpha1/legacy-classes.json
+      - name: Verify original optional Society absence linkage
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :verifyGameTestRuntimeIsolation
+      - name: Preserve original legacy regression evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpha1-legacy-classes-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            test-results/alpha1/
+            addon/build/gametest-world/gametest-results*.xml
+            addon/build/gametest-world/logs/
+            addon/build/gametest-world/crash-reports/
+          if-no-files-found: error
+          retention-days: 30

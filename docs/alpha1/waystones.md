@@ -65,7 +65,8 @@ The supported provider boundaries are deliberately distinct:
    destination chunks are requested.
 2. `WaystoneTeleportEvent.Prepare` adds a supported preparation task that rechecks
    the same actor, source, destination and native state after loading and before
-   requirements consumption. Merely cancelling this event would be insufficient:
+   requirements consumption, including the provider's own resolved safe landing.
+   Merely cancelling this event would be insufficient:
    the pinned provider does not read its cancellation flag. A refused forced
    request also clears the event's supported chunk-position set.
 3. `WaystoneTeleportEntityEvent.Pre` rechecks the actual final entity, native
@@ -137,7 +138,7 @@ not permission to create a second destination or overwrite a player's blocks.
 
 ## Verification inventory and remaining proof
 
-The dedicated `alpha1Test` inventory contains ten original native cases:
+The dedicated Waystones `alpha1Test` inventory contains eleven original native cases:
 
 - Activated physical stone travel moves the original survival ServerPlayer and
   preserves existing XP, Hunter progression and mana.
@@ -153,6 +154,8 @@ The dedicated `alpha1Test` inventory contains ten original native cases:
 - A trial entered while asynchronous preparation is pending refuses before
   requirement consumption.
 - Moving away during asynchronous preparation refuses without charging.
+- An obstructed native arrival refuses before the original requirements owner
+  consumes anything and retains the player's discovery.
 - Native hub creation, exact-identity reuse, crash-receipt reconciliation and
   native serializer round-trip preserve one provider-owned stone.
 - Native block-entity deserialization and original lower/upper load callbacks

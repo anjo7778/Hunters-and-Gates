@@ -101,6 +101,7 @@ public final class Alpha1NativeRunner {
                 "nativeGatePendingInstanceAndJobChangeStatesDenyWithoutMutation",
                 "portableUnboundCarriedEntitiesAndNativeCombatCannotEscape",
                 "forcedProviderTeleportStillChecksNativeTrialAndActualBoundary",
+                "blockedNativeArrivalRefusesBeforeRequirementsAreConsumed",
                 "enteringTrialDuringAsyncPreparationCancelsBeforeRequirementsConsume",
                 "leavingSourceDuringAsyncPreparationCancelsWithoutCharges");
         add(cases, "Alpha1WaystoneHubGameTests",
@@ -116,6 +117,9 @@ public final class Alpha1NativeRunner {
         add(cases, "Alpha1SocietyAdvancementGameTests",
                 "everyNewNpcMonarchStaysDeferredEvenWhenExistingWorldRulesAllowTheJob",
                 "historicalNpcSovereigntyRepairsOnlyItsOwnClaimAndRetainsCanonicalIdentity");
+        add(cases, "Alpha1AwakeningGameTests",
+                "nativeEvaluatorCommitsOneInitialClassWithoutGrantingSystemOrProgression",
+                "nativeEvaluatorRejectsForgedOutOfRangeAndMissingStationActionsAtCommit");
         add(cases, "Alpha1SettlementGameTests",
                 "twoLimitedSettlementsRetainRealServiceRoomsAndStableIdentity",
                 "completionAndOriginalWaystoneBindingSurviveNativeCodecAndRejectForeignPayloads",
@@ -255,7 +259,7 @@ public final class Alpha1NativeRunner {
                 selected.add(Map.of("holder", holder.getName(), "method", item.method(), "name", name,
                         "template", test.structureName(), "batch", test.batchName(), "timeout_ticks", test.maxTicks()));
             }
-            require(functions.size() == 54, "The reviewed Alpha 1 component inventory is exactly 54 original cases");
+            require(functions.size() == 57, "The reviewed Alpha 1 component inventory is exactly 57 original cases");
 
             // Singleton native batches serialize temporary fixture owners. Every original
             // before/after batch hook still executes through the original batch factory.
@@ -325,6 +329,7 @@ public final class Alpha1NativeRunner {
                 report.put("started_utc", started.toString()); report.put("updated_utc", Instant.now().toString());
                 report.put("pid", ProcessHandle.current().pid());
                 report.put("scope", "original native component fixtures in normal Alpha 1; not natural survival, whole-process reopen or rendered acceptance");
+                report.put("component_only", true);
                 report.put("profile", "alpha1-awakening-v1"); report.put("seed", level.getSeed());
                 report.put("generator", level.getChunkSource().getGenerator().getClass().getName());
                 report.put("expected_count", CASES.size()); report.put("selected", List.copyOf(selected));

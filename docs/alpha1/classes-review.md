@@ -154,3 +154,30 @@ still require actual compilation, native execution and rendered validation on
 the final reduced pack. Full natural survival, final save/reopen, actual input,
 rendered menus/counts, packaged artifact and target-platform evidence remain
 release blockers until their own receipts exist.
+
+## Real evaluator boundary and the natural route
+
+The default generated Association lacked the original native evaluator. The
+settlement lane addresses that through its versioned Alpha template and real
+generation/readiness owner, preserving the legacy template. The two new
+`Alpha1AwakeningGameTests` use a controlled physical native station and genuinely
+unawakened Survival player, real game-connection ticks, original session
+deadlines/actions and initial reward service. They cover acceptance, replay,
+foreign/stale/range/station denial at an eligible decision phase, and native
+player save/load without class/rank/System/level/XP/currency/material writes.
+They are not a completed natural survival journey and remain pending native
+execution on the final source.
+
+Further pinned API inspection distinguishes internal native mutations from
+player actions: `JobChangeQuestManager.startDungeonRun` itself does not check
+the unlock criteria. `JobChangeQuestEntryProcedure.execute` is the original
+player admission action, which checks visible quest/state/dimension/retry before
+starting a run. The new evaluator components use that action to verify that
+an ordinary evaluated Hunter cannot enter an unearned first trial.
+
+[Natural survival qualification](natural-survival-qualification.md) records the
+default route, exact native owners, player steps, two evaluator cases, optional
+read-only client observation and specific remaining Gate/Cartenon/earned-level/
+Igris/reopen/input blockers. The observation log never emits a pass receipt or
+infers earned rewards from final state. Existing rendered fixture funding and
+prepared class/quest setups remain explicitly controlled evidence.

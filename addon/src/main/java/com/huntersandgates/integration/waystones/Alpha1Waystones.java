@@ -177,6 +177,12 @@ public final class Alpha1Waystones {
             return "The source or destination is no longer available to you. Use the stone at its location.";
         if (targetLoaded && physicalBase(player.serverLevel(), target).filter(base -> mayUse(player, base)).isEmpty())
             return "The destination Waystone has changed or is unavailable.";
+        if (targetLoaded) {
+            var landing = WaystonesAPI.resolveDefaultDestination(player.serverLevel(), target).orElse(null);
+            if (landing == null || landing.level() != player.serverLevel()
+                    || !safeLanding(player.serverLevel(), player, landing.location()))
+                return "The destination no longer has a safe, permitted landing. Try another stone.";
+        }
         return null;
     }
 

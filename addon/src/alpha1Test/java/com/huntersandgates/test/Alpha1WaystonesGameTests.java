@@ -195,6 +195,28 @@ public final class Alpha1WaystonesGameTests {
     }
 
     @GameTest(template = "formation_arena", batch = BATCH, timeoutTicks = 400)
+    public static void blockedNativeArrivalRefusesBeforeRequirementsAreConsumed(GameTestHelper h) {
+        Fixture f = new Fixture(h, true);
+        var targetBase = f.baseOf(f.target);
+        for (Direction direction : Direction.Plane.HORIZONTAL) for (int y = 0; y <= 2; y++)
+            f.level.setBlock(targetBase.relative(direction).above(y), Blocks.STONE.defaultBlockState(), 3);
+        var context = f.context();
+        var meter = new MeasuredRequirements(context.getRequirements()); context.setRequirements(meter);
+        Vec3 before = f.player.position(); int experience = f.player.totalExperience;
+        var future = WaystonesAPI.tryTeleportAsync(context);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(future.isDone(), "Blocked native destination must finish without movement"))
+                .thenExecute(() -> {
+                    try {
+                        h.assertTrue(future.join().right().isPresent() && f.player.position().equals(before)
+                                        && f.player.totalExperience == experience && meter.consumed == 0,
+                                "Native unsafe landing is refused before the original requirement owner consumes anything");
+                        h.assertTrue(WaystonesAPI.isWaystoneActivated(f.player, f.target),
+                                "Obstruction does not discard original player discovery");
+                    } finally { f.close(); }
+                }).thenSucceed();
+    }
+
+    @GameTest(template = "formation_arena", batch = BATCH, timeoutTicks = 400)
     public static void enteringTrialDuringAsyncPreparationCancelsBeforeRequirementsConsume(GameTestHelper h) {
         Fixture f = new Fixture(h, true);
         var context = f.context();
@@ -318,11 +340,15 @@ public final class Alpha1WaystonesGameTests {
                     context -> context.setFromWaystone(source)).left().orElseThrow();
         }
 
-        void reloadNativeStone(Waystone stone) {
+        BlockPos baseOf(Waystone stone) {
             var anchor = stone.getPos();
             var state = level.getBlockState(anchor);
-            BlockPos base = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)
+            return state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)
                     == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER ? anchor.below() : anchor;
+        }
+
+        void reloadNativeStone(Waystone stone) {
+            BlockPos base = baseOf(stone);
             var lowerState = level.getBlockState(base); var upperState = level.getBlockState(base.above());
             var lowerTag = level.getBlockEntity(base).saveWithFullMetadata(level.registryAccess());
             var upperTag = level.getBlockEntity(base.above()).saveWithFullMetadata(level.registryAccess());

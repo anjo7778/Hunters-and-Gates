@@ -54,7 +54,8 @@ def verify(directory: Path, source: str, inventory_path: Path = INVENTORY) -> di
     report_path = directory / "gametest-results.xml"
     runtime_path = directory / "alpha1-runtime-inputs.json"
     summary, runtime = document(summary_path), document(runtime_path)
-    require(summary.get("schema") == 1 and summary.get("status") == "passed", "Native component did not finish successfully")
+    require(summary.get("schema") == 1 and summary.get("status") == "passed"
+            and summary.get("component_only") is True, "Native component did not finish successfully within its declared scope")
     require(summary.get("profile") == PROFILE and summary.get("source") == source and summary.get("run") == run,
             "Native component belongs to a different profile, source or run")
     require(summary.get("seed") == 3 and summary.get("generator") == "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",

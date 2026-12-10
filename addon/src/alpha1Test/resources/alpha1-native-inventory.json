@@ -2,7 +2,7 @@
   "schema": 1,
   "profile": "alpha1-awakening-v1",
   "component_only": true,
-  "expected_count": 54,
+  "expected_count": 57,
   "cases": [
     {
       "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
@@ -28,6 +28,11 @@
       "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
       "method": "forcedProviderTeleportStillChecksNativeTrialAndActualBoundary",
       "name": "forcedproviderteleportstillchecksnativetrialandactualboundary"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "blockedNativeArrivalRefusesBeforeRequirementsAreConsumed",
+      "name": "blockednativearrivalrefusesbeforerequirementsareconsumed"
     },
     {
       "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
@@ -88,6 +93,16 @@
       "holder": "com.huntersandgates.test.Alpha1SocietyAdvancementGameTests",
       "method": "historicalNpcSovereigntyRepairsOnlyItsOwnClaimAndRetainsCanonicalIdentity",
       "name": "historicalnpcsovereigntyrepairsonlyitsownclaimandretainscanonicalidentity"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1AwakeningGameTests",
+      "method": "nativeEvaluatorCommitsOneInitialClassWithoutGrantingSystemOrProgression",
+      "name": "nativeevaluatorcommitsoneinitialclasswithoutgrantingsystemorprogression"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1AwakeningGameTests",
+      "method": "nativeEvaluatorRejectsForgedOutOfRangeAndMissingStationActionsAtCommit",
+      "name": "nativeevaluatorrejectsforgedoutofrangeandmissingstationactionsatcommit"
     },
     {
       "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",

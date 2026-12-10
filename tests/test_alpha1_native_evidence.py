@@ -26,7 +26,7 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
                                     "expected_count": 1, "cases": [self.case]})
         (self.directory / "alpha1-native.marker").write_text(self.run + "\n")
         self.summary = {
-            "schema": 1, "status": "passed", "source": self.source, "run": self.run,
+            "schema": 1, "status": "passed", "component_only": True, "source": self.source, "run": self.run,
             "profile": reader.PROFILE, "seed": 3,
             "generator": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
             "expected_count": 1, "batches": 1, "finished_batches": 1, "pid": 100,

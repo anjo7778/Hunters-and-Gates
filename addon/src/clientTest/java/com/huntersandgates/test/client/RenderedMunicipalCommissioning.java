@@ -480,7 +480,7 @@ final class RenderedMunicipalCommissioning {
         // Cold live owners still need an ordinary observer on closer existing ground.
         // Absent-body/ticket-estimate fallback behavior remains unchanged.
         var nativeObservation=vehicleDiagnostic.get("native") instanceof Map<?,?> map?map:Map.of();
-        boolean observerObstructs=authorizedCarrier&&("pedestrian:"+player.getUUID()).equals(nativeObservation.get("driverStop"));
+        boolean observerObstructs=authorizedCarrier&&MunicipalObserverFollowPolicy.obstructs(player.getUUID(),nativeObservation);
         diagnostic.put("observer_obstructs_original_vehicle",observerObstructs);
         if(near&&authorizedCarrier&&vehicle!=null&&player.getCamera()==player){
             var at=vehicle.blockPosition();var observer=player.blockPosition();
@@ -492,7 +492,7 @@ final class RenderedMunicipalCommissioning {
                 require(active.getAsBoolean(),"Municipal observer reacquisition outlived its original deadline");
                 var point=sameChunkStanding(level,player,vehicle);
                 var attempt=new LinkedHashMap<String,Object>();attempt.put("game_tick",level.getGameTime());
-                attempt.put("reason",reacquire?"original cold carrier in adjacent loaded chunk":"original observer blocks native pedestrian sweep");
+                attempt.put("reason",reacquire?"original cold carrier in adjacent loaded chunk":"original observer blocks native pedestrian sweep or marked crossing");
                 attempt.put("vehicle",vehicle.getUUID().toString());attempt.put("trip",ticket.id().toString());attempt.put("worker",worker.id().toString());
                 attempt.put("vehicle_native_ticks",vehicle.tickCount);attempt.put("vehicle_position",vector(vehicle.position()));
                 attempt.put("observer_before",vector(player.position()));attempt.put("standing",point==null?List.of():vector(point));attempt.put("relocated",point!=null);
@@ -793,6 +793,19 @@ final class RenderedMunicipalCommissioning {
      * and their forward braking space. This never changes the native driver's
      * collision, pedestrian protection, route or stop decision. */
     private static boolean clearOfNativeTraffic(ServerLevel level,AABB observer){
+        // Use the original painted rectangles, including stripe gaps. Standing
+        // behind the car can still occupy its protected crosswalk.
+        var furniture=com.huntersandgates.transport.roads.RoadFurnitureServer.planFor(level).orElse(null);
+        if(furniture!=null)for(var signal:furniture.near(((int)Math.floor(observer.getCenter().x))>>4,((int)Math.floor(observer.getCenter().z))>>4)){
+            for(var head:signal.heads()){
+                var a=com.huntersandgates.transport.roads.RoadFurniturePlan.offset(signal.junction(),head.approach(),9,-6);
+                var b=com.huntersandgates.transport.roads.RoadFurniturePlan.offset(signal.junction(),head.approach(),11,6);
+                var crossing=new AABB(Math.min(a.x(),b.x()),signal.groundY()+.5,Math.min(a.z(),b.z()),
+                        Math.max(a.x(),b.x())+1,signal.groundY()+5,Math.max(a.z(),b.z())+1);
+                if(observer.intersects(crossing))return false;
+            }
+        }
+
         for(var car:level.getEntitiesOfClass(io.github.foundationgames.automobility.entity.AutomobileEntity.class,observer.inflate(16))){
             if(car.isRemoved()||!car.isAlive())continue;
             var movement=car.getLookAngle().multiply(1,0,1).normalize().scale(12);

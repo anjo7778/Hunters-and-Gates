@@ -20,5 +20,14 @@ public final class MunicipalObserverFollowPolicy {
         return attempts.add(new Key(originalVehicle, x, z));
     }
 
+    /** Recognize only this disposable observer in the original native stop record. */
+    public static boolean obstructs(UUID observer, java.util.Map<?,?> nativeObservation) {
+        if (observer == null || nativeObservation == null) return false;
+        if (("pedestrian:" + observer).equals(nativeObservation.get("driverStop"))) return true;
+        return "pedestrian_in_crossing".equals(nativeObservation.get("signalReason"))
+                && nativeObservation.get("signalPedestrians") instanceof String pedestrians
+                && pedestrians.contains("ServerPlayer/" + observer + "@");
+    }
+
     public int attempts() { return attempts.size(); }
 }

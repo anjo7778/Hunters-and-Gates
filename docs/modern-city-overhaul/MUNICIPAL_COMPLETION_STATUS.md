@@ -8,6 +8,100 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Windows continuation on December 9, 2026 — acceptance remains open
+
+The active municipal implementation is draft PR #327 on
+`feature/municipal-services-essential-power-20261208`. PR #332 is an older,
+separate diagnostic lane, not the current implementation. Its old evidence
+must not qualify later source. This continuation adds Windows-absolute reader
+fixtures, an opt-in offscreen mouse guard confined to client-test code,
+original smelting-pickup operands in retained failure traces, an explicit
+absolute restart output volume, bounded observer clearance from native road
+traffic, and opt-in original road-admission observations. No worker, car,
+resource, payment, native clock or acceptance deadline is manufactured.
+
+At `9b368c35`, the original native signal identified the disposable observer
+on a marked crossing while a green head held the original engineer taxi.
+It reported `driverStop=commanded_stop`, `signalReason=pedestrian_in_crossing`
+and the original player's exact UUID. The prior observer recognized only
+`pedestrian:<UUID>`. Original full live snapshot SHA-256:
+`eb481f4b70223cd58530be2db9a2cbdb83c7de905608126f1d24ead0e571b36b`.
+This diagnostic was deliberately closed through its own isolated GLFW window;
+Minecraft stopped/saved, all 11,776 recorded inputs stayed unchanged, and the
+strict reader rejected its incomplete journey. It is not a pass. It earned
+finite extraction, input carry and fuel carry, not the complete lifecycle.
+
+The narrow observer correction recognizes only that exact player's native
+signal record and excludes the original painted crosswalk rectangles from
+safe-standing candidates. It preserves the existing radii, candidate order,
+loaded-ground/acknowledgement checks, eight-move limit, native signal decisions,
+actor movement, payments and deadlines. Two regression tests cover the actual
+green-crossing record and refusal for red phases or unrelated pedestrians.
+The corrected working tree passes 1,073 unit cases across 258 suites, build,
+native/client compilation and the original 294-holder isolation check.
+The optional early framebuffer now requires compiled local geometry and
+rendered sections; the earlier sky/HUD image is not city-render acceptance.
+Native qualification of the correction must be earned by the unchanged
+generated journey, rather than inferred from these unit/compile results.
+
+Source-specific earlier results:
+
+- The working tree committed as `9b368c351ff7c9bfe97a471ae31ec050399cc677`
+  passed build, native/client compilation, 1,071 JUnit cases across 258 suites
+  with no failures/errors/skips, all 294 holder links, support-column checks
+  and watchdog controls. The build preceded the commit of those same bytes;
+  no retrospective before-build source manifest is claimed. Raw unit XML and
+  SHA-256 manifests are retained on J: under `unit-9b368c35`.
+- All 125 selected evidence-reader controls passed: 58 commissioning, 31
+  journeys, 21 restart and 15 full-native inventory controls. These synthetic
+  controls validate readers; they are not gameplay acceptance.
+- Exact source `f55eb69d68c3e3883c40056cee5c871abae5987d` passed the original
+  strict ordinary three-process restart. Saved ticks were 324, 1733 and 1953;
+  24 native stone, two charcoal, four finite clean settlements, the original
+  cargo delivered once, and 45 ordinary wages were verified. The independent
+  manifest covers 3,058 source files, 5,022 compiled files and eleven pins.
+  Qualification SHA-256 source manifest:
+  `232fc3867e769e0b8d5814342242245c20742ce5d38b58ba41320e5398f11766`.
+  This authored no-city/no-transport profile does not qualify generated-city
+  persistence, crash recovery or the later diagnostic source.
+- The isolated native barrel-capacity case passed at `a5d9df64`: 200 real
+  cooking ticks, physical pickup, 30.484 m walked and exact six-gold payment.
+  XML SHA-256 `f5791aab551c486f574b577cbb5163d81ac7b33a3943cb9680fbb2cf0e3c7d79`.
+  An earlier hosted full-profile failure is therefore not reproduced in this
+  isolated run; it is not declared fixed or erased.
+- Fresh rendered `a5d9df64` failed its original first-extraction deadline.
+  Fresh rendered `f55eb69d` earned genuine finite extraction and input carry,
+  then lost the disposable observer to a native Mine Crawler. Its independent
+  reader rejected the run even though Minecraft exited zero. No death was
+  suppressed. The paid workshop-to-government cargo taxi was still
+  unmaterialized; no delivery, refill, burn or paid-service witness is earned.
+  A stopped-world read found the departure envelope clear and the route
+  fingerprint unchanged; this is not a live collision verdict or proof of
+  an admission cause.
+- The complete unfiltered Society-present `f55eb69d` run failed its unchanged
+  local 1,558-second deadline, with all 11,191 recorded inputs unchanged.
+  Its last display had 872 completion markers without failure markers; no
+  final XML exists, so this is not an exact 1,291-case pass. A passive thread
+  sample caught maximum-scale road-furniture planning; later native progress
+  resumed. No deadlock or broad performance fix is inferred from one sample.
+
+Original worlds, logs, snapshots, memory samples and strict qualifications
+remain in `E:/CodexWork/Municipal-Final-20261209` and
+`J:/CodexWork/Municipal-Final-20261209`. The `f55eb69d` rendered failure lasted
+1,037.797 s with peak working set 7,925,194,752 bytes and private commit
+8,550,174,720 bytes. The incomplete full present run peaked at 3,038,060,544
+bytes working set and 3,057,152,000 bytes private commit. These measurements
+do not establish full performance acceptance.
+
+Final acceptance still requires complete current-source native present and
+absent gates, the entire original generated/rendered lifecycle, original
+engineer transportation and physical delivery, recurring autonomous cycles,
+paid grocery/medical services, generated-city restart and a qualified combined
+baseline. PR #305 is merged; that metadata does not accept the later open
+draft Regional Economy #322, Functional Buildings #326 or Autonomous
+Development #328 heads. Hosted queued or incomplete gates are not passes.
+Do not merge, release, publish an acceptance claim or activate Test Studio.
+
 ## Observer settlement correction after `da2623b5`
 
 Static review of published source `da2623b5c03b7dbcf4e61d2f90104355d9c05f71`

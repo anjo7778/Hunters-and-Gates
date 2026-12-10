@@ -33,4 +33,22 @@ final class MunicipalObserverFollowPolicyTest {
         assertEquals(MunicipalObserverFollowPolicy.MAX_ATTEMPTS,p.attempts());
         assertFalse(p.admit(new UUID(0,99),true,true,true,false,true,0,0,-1,0));
     }
+    @Test void originalGreenCrossingRecordIdentifiesTheObserverDespiteCommandedStop() {
+        assertTrue(MunicipalObserverFollowPolicy.obstructs(ORIGINAL, java.util.Map.of(
+                "driverStop", "commanded_stop", "signalReason", "pedestrian_in_crossing",
+                "signalPedestrians", "[ServerPlayer/" + ORIGINAL + "@(370.5,72.0,-109.5)/alive=true]")));
+        assertTrue(MunicipalObserverFollowPolicy.obstructs(ORIGINAL,
+                java.util.Map.of("driverStop", "pedestrian:" + ORIGINAL)));
+    }
+
+    @Test void redPhasesAndOtherPedestriansNeverAuthorizeAnObserverMove() {
+        var person = "[ServerPlayer/" + ORIGINAL + "@(370.5,72.0,-109.5)]";
+        assertFalse(MunicipalObserverFollowPolicy.obstructs(ORIGINAL, java.util.Map.of(
+                "driverStop", "commanded_stop", "signalReason", "red_phase", "signalPedestrians", person)));
+        assertFalse(MunicipalObserverFollowPolicy.obstructs(new UUID(0,2), java.util.Map.of(
+                "signalReason", "pedestrian_in_crossing", "signalPedestrians", person)));
+        assertFalse(MunicipalObserverFollowPolicy.obstructs(ORIGINAL, java.util.Map.of(
+                "signalReason", "pedestrian_in_crossing", "signalPedestrians", "[Villager/" + ORIGINAL + "@(0,0,0)]")));
+        assertFalse(MunicipalObserverFollowPolicy.obstructs(ORIGINAL, java.util.Map.of()));
+    }
 }

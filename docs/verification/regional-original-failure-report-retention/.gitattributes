@@ -1,0 +1,2 @@
+*.json -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+*.xml -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

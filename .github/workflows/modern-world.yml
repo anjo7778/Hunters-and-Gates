@@ -166,6 +166,32 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      # Keep original raw reports independently of the bounded reader/summary
+      # collector. The actual219MB housing failure and supplier prefix report
+      # were omitted by its16MiB diagnostic-copy policy. Artifact upload reads
+      # the original files directly; no assertion or reader limit is changed.
+      - name: Preserve original regional failure reports and full native console
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-modern-regional-originals-${{ github.sha }}
+          path: |
+            addon/build/modern-native-evidence/source.json
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+            addon/build/gametest-world/growth-journey-evidence/*.json
+            addon/build/gametest-world/housing-journey-evidence/*.json
+            addon/build/gametest-world/development-entry-delay-evidence/prefix-45.json
+            addon/build/gametest-world/development-entry-delay-evidence/prefix-105.json
+            addon/build/gametest-world/development-custody-evidence/*.json
+            addon/build/gametest-world/world/growth-journey-evidence/*.json
+            addon/build/gametest-world/world/housing-journey-evidence/*.json
+            addon/build/gametest-world/world/development-entry-delay-evidence/prefix-45.json
+            addon/build/gametest-world/world/development-entry-delay-evidence/prefix-105.json
+            addon/build/gametest-world/world/development-custody-evidence/*.json
+          if-no-files-found: error
+          retention-days: 14
+
   rendered-journeys:
     name: ${{ inputs.taxi_diagnostic && 'rendered-taxi-diagnostic-only' || 'rendered-journeys' }}
     runs-on: ubuntu-latest

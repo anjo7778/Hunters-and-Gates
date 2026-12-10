@@ -1,0 +1,379 @@
+[
+  {
+    "id": 16422278486,
+    "name": "regional-daily-48554939275-1-9a5ebcff889138231cdaf4e2b94cdad7d1cdf1c2",
+    "bytes": 86068237,
+    "sha256": "8bcd06eb965e1ac7ef9ddb659ff49fb0f526e7f55d6fcee70afe903ea02e47ad",
+    "xml": [],
+    "selected_originals": {
+      "daily-first-two-verified.json": {
+        "bytes": 1426,
+        "sha256": "08d4f0e4d9f81225c2fc31db98720d9b90e8824eb22eeb72b0ba1aac959c14bd"
+      },
+      "addon/build/city-population-native-ci-daily-48554939275-1/population-home-stopped.json": {
+        "bytes": 5006,
+        "sha256": "72c0f85d68a56193a31d0589cc3bc7cf4bab4ec1cea2ae9c1c4d35c7c438e52e"
+      },
+      "addon/build/city-population-native-ci-daily-48554939275-1/population-home.json": {
+        "bytes": 1059928,
+        "sha256": "44c2f0505e5723429e306d1a0cd755bb5411c3cc1f2bbf5a90462d5bca4a7e79"
+      },
+      "addon/build/city-population-native-ci-daily-48554939275-1/population-source.json": {
+        "bytes": 1271507,
+        "sha256": "8de342b07e9dcfb19c357ee5a9b523baf3b7e80488348a44cdb340696790ba60"
+      }
+    },
+    "report_names": [
+      {
+        "name": "daily-first-two-verified.json",
+        "bytes": 1426
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/banned-ips.json",
+        "bytes": 2
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/banned-players.json",
+        "bytes": 2
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/config/cityworld/settings-example/data/cityworld/cityworld/world_settings/apocalypse.json",
+        "bytes": 5258
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/config/cityworld/settings-example/data/cityworld/cityworld/world_settings/default.json",
+        "bytes": 4850
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/config/cityworld/settings-example/data/cityworld/cityworld/world_settings/modern.json",
+        "bytes": 4899
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/config/hunter_society/skin_library.json",
+        "bytes": 603
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/config/lightmanscurrency/MasterCoinList.json",
+        "bytes": 3601
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/config/mtr.json",
+        "bytes": 545
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/ops.json",
+        "bytes": 2
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/population-fresh-stopped.json",
+        "bytes": 5127
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/population-home-stopped.json",
+        "bytes": 5006
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/population-home.json",
+        "bytes": 1059928
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/population-fresh.json",
+        "bytes": 64702
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/population-progress.json",
+        "bytes": 2771
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/population-reopen-stopped.json",
+        "bytes": 5003
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/population-reopen.json",
+        "bytes": 183581
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/population-source.json",
+        "bytes": 1271507
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/usernamecache.json",
+        "bytes": 182
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/whitelist.json",
+        "bytes": 2
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/usercache.json",
+        "bytes": 337
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/world/advancements/653a035f-c566-3ee3-9d32-f606d852b683.json",
+        "bytes": 425
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/world/advancements/ae797b2d-8342-34cc-a746-526250cf3512.json",
+        "bytes": 425
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/world/advancements/fe2a21b4-f5c6-3b35-909e-c6f32b77a896.json",
+        "bytes": 425
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/world/stats/653a035f-c566-3ee3-9d32-f606d852b683.json",
+        "bytes": 76
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/world/stats/ae797b2d-8342-34cc-a746-526250cf3512.json",
+        "bytes": 31
+      },
+      {
+        "name": "addon/build/city-population-native-ci-daily-48554939275-1/world/stats/fe2a21b4-f5c6-3b35-909e-c6f32b77a896.json",
+        "bytes": 76
+      }
+    ]
+  },
+  {
+    "id": 16426450505,
+    "name": "regional-food-48554939275-1-9a5ebcff889138231cdaf4e2b94cdad7d1cdf1c2",
+    "bytes": 2145786,
+    "sha256": "84112170a18b6c30f73f1d2395bf3b11e712df791465449caeefe1d1aaed19b6",
+    "xml": [],
+    "selected_originals": {
+      "regional-food-fresh-stopped.json": {
+        "bytes": 1613,
+        "sha256": "958cb66332f0b2f2b316922c7c97f7537b707deaf153f045455e9763bc8c94d1"
+      },
+      "regional-food-fresh.json": {
+        "bytes": 302798,
+        "sha256": "b0970697809a367e5275aa9f4bcbc52fe56c1f129accceb64dea6a8b19d3165e"
+      },
+      "regional-food-source.json": {
+        "bytes": 1275935,
+        "sha256": "f48dffabdeec0537fbc5aac027fb8ee2df1fb43e75288cdc56c835114b5920c6"
+      }
+    },
+    "report_names": [
+      {
+        "name": "regional-food-fresh-stopped.json",
+        "bytes": 1613
+      },
+      {
+        "name": "regional-food-fresh.json",
+        "bytes": 302798
+      },
+      {
+        "name": "regional-food-source.json",
+        "bytes": 1275935
+      }
+    ]
+  },
+  {
+    "id": 16423090204,
+    "name": "huntersgates-modern-native-8c9ce696fadff9f92009014e34423010acf76c3f",
+    "bytes": 1228266,
+    "sha256": "ad704d76623c303d0d92abfaf3c56ebd8fa3dea0200111fa2c924c0d0ffc3340",
+    "xml": [
+      {
+        "name": "full-native.xml",
+        "actual_cases": 1584,
+        "failed": [
+          {
+            "name": "supplierpickupmustreachoriginalentranceandonepaidcell",
+            "details": [
+              {
+                "tag": "failure",
+                "attributes": {
+                  "message": "(10437656, -60, -3860944) An admitted exact original entrance path and actual arrival precede the native floor approach and paid work"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "name": "developmentcallbackcannotspendrepairsfinaltreasurygold",
+            "details": [
+              {
+                "tag": "failure",
+                "attributes": {
+                  "message": "(10437643, -60, -3859264) java.lang.reflect.InvocationTargetException"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "name": "realdemandfundsattendedconstructionandcannotreplayoroverwrite",
+            "details": [
+              {
+                "tag": "failure",
+                "attributes": {
+                  "message": "(10437604, -60, -3859250) Delayed component work retains actual native chunks and the original engineer body/chunks=15/io=15/ticking=15/distance=15/wall_ms=1925/game_tick=451343/tick=451343/lastBuild=451322/cursor=1/repair=0/cargo=minecraft:iron_bars:1/return=false/public=969991/escrow=5392/total=1000000/assigned=01ba16b2-c149-39d6-ad94-12eb4836d244/routine=WORKING/location=f/0/0/supermarket/0/destination=/trip=null/nativeBody=false/alive=false/removed=true/body=(954723.5, 81.0, 992001.5)/targetLoaded=true/targetState=Block{minecraft:air}/sourceLoaded=true/sourceReady=true/eligible=true/attended=true/clear=true/utilities=[f/0/0/government/0:7:6, f/0/0/shop/0:-1:-1, f/0/0/supermarket/0:1:1, f/0/0/restaurant/0:1:1]"
+                },
+                "text": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "regional-originals/gametest-results.xml",
+        "actual_cases": 1584,
+        "failed": [
+          {
+            "name": "supplierpickupmustreachoriginalentranceandonepaidcell",
+            "details": [
+              {
+                "tag": "failure",
+                "attributes": {
+                  "message": "(10437656, -60, -3860944) An admitted exact original entrance path and actual arrival precede the native floor approach and paid work"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "name": "developmentcallbackcannotspendrepairsfinaltreasurygold",
+            "details": [
+              {
+                "tag": "failure",
+                "attributes": {
+                  "message": "(10437643, -60, -3859264) java.lang.reflect.InvocationTargetException"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "name": "realdemandfundsattendedconstructionandcannotreplayoroverwrite",
+            "details": [
+              {
+                "tag": "failure",
+                "attributes": {
+                  "message": "(10437604, -60, -3859250) Delayed component work retains actual native chunks and the original engineer body/chunks=15/io=15/ticking=15/distance=15/wall_ms=1925/game_tick=451343/tick=451343/lastBuild=451322/cursor=1/repair=0/cargo=minecraft:iron_bars:1/return=false/public=969991/escrow=5392/total=1000000/assigned=01ba16b2-c149-39d6-ad94-12eb4836d244/routine=WORKING/location=f/0/0/supermarket/0/destination=/trip=null/nativeBody=false/alive=false/removed=true/body=(954723.5, 81.0, 992001.5)/targetLoaded=true/targetState=Block{minecraft:air}/sourceLoaded=true/sourceReady=true/eligible=true/attended=true/clear=true/utilities=[f/0/0/government/0:7:6, f/0/0/shop/0:-1:-1, f/0/0/supermarket/0:1:1, f/0/0/restaurant/0:1:1]"
+                },
+                "text": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "selected_originals": {
+      "full-native.xml": {
+        "bytes": 192129,
+        "sha256": "c500277dd982884742fed6265289d4bb4d926b3c1da05541a742e3cef9fd7f6c"
+      },
+      "native-report-results.json": {
+        "bytes": 264,
+        "sha256": "ac2fe5b4000563473738ae5b68f13b2aa463f4de9f8022d6bb091a83a9723b65"
+      },
+      "regional-originals/gametest-results.xml": {
+        "bytes": 192129,
+        "sha256": "c500277dd982884742fed6265289d4bb4d926b3c1da05541a742e3cef9fd7f6c"
+      },
+      "source.json": {
+        "bytes": 167,
+        "sha256": "5f1f077f5fcac25c4eb29a80b6a2d3291429a3866a43aa43510193ada460e7d0"
+      }
+    },
+    "report_names": [
+      {
+        "name": "full-arsenal-cast-observation.json",
+        "bytes": 56033
+      },
+      {
+        "name": "full-first-trial-arsenal-observation.json",
+        "bytes": 64996
+      },
+      {
+        "name": "full-coarse-survey-cost.json",
+        "bytes": 1067
+      },
+      {
+        "name": "full-native-observations-retention.json",
+        "bytes": 1165
+      },
+      {
+        "name": "full-native-start.json",
+        "bytes": 188
+      },
+      {
+        "name": "full-osteoforge-mastery-observation.json",
+        "bytes": 6290
+      },
+      {
+        "name": "full-terrain-cost.json",
+        "bytes": 301
+      },
+      {
+        "name": "full-treasury-npc-damage-trace.json",
+        "bytes": 2127
+      },
+      {
+        "name": "full-treasury-npc-rain-observation.json",
+        "bytes": 38779
+      },
+      {
+        "name": "native-blocker-symbols.json",
+        "bytes": 44402
+      },
+      {
+        "name": "native-report-results.json",
+        "bytes": 264
+      },
+      {
+        "name": "gametest-world-airplane-route-observation.json",
+        "bytes": 56185
+      },
+      {
+        "name": "regional-originals/retained-originals.json",
+        "bytes": 1252
+      },
+      {
+        "name": "regional-originals/world/development-journey-evidence/bed-edge-airborne.json",
+        "bytes": 2524
+      },
+      {
+        "name": "regional-originals/world/development-journey-evidence/bed-edge-native-movement.json",
+        "bytes": 6941
+      },
+      {
+        "name": "source.json",
+        "bytes": 167
+      },
+      {
+        "name": "weapon-funds-retention.json",
+        "bytes": 1306
+      },
+      {
+        "name": "without-society-native-observations-retention.json",
+        "bytes": 1038
+      }
+    ]
+  },
+  {
+    "id": 16421980139,
+    "name": "huntersgates-modern-journeys-8c9ce696fadff9f92009014e34423010acf76c3f",
+    "bytes": 5575067,
+    "sha256": "47dafaf1060f9cb8eaccef9cc785284061b212594a42825d9ad177e8ffac78ad",
+    "xml": [],
+    "selected_originals": {
+      "result.json": {
+        "bytes": 77615,
+        "sha256": "e4017eade080f6761939581978f42651464e5c5002b7f5658988c7706939bedf"
+      }
+    },
+    "report_names": [
+      {
+        "name": "rendered-journeys-native-observations-retention.json",
+        "bytes": 1171
+      },
+      {
+        "name": "result.json",
+        "bytes": 77615
+      }
+    ]
+  }
+]

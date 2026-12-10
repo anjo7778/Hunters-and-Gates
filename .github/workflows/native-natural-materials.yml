@@ -253,7 +253,7 @@ jobs:
           timeout --signal=TERM --kill-after=30s 25m ./gradlew --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
             "-PgameTestRun=$MODERN_FAILURE_LABEL" \
-            '-PgameTestFilter=nativeRecallPreservesActualInjuryAndHistoricalSettlement|nativeSurvivorsBuildOneNestAndRealCoreDeathAllowsOneNativeClear|judgmentNeedsActualHarmLosesEscapedDebtAndExhaustsFiniteReturn|obstructedEndpointCannotAuthorizeLecternDescent|nativeCompletedEndpointDescendsLecternEdgeAndResumesPaidWork|airborneBodyCannotAuthorizeLecternDescent|existingHouseholdFundsEntireHouseAndActuallyMovesIntoIt|unfinishedNativePathCannotAuthorizeLecternDescent|changedEndpointCannotReuseOriginalNativePathCompletion|nativeRoadBeginRejectsARegisteredHiddenBusBeforeLedgerMutation|originalPublicLeatherTravelsBetweenCitiesInTheSameNativeVan' \
+            '-PgameTestFilter=nativeRecallPreservesActualInjuryAndHistoricalSettlement|nativeSurvivorsBuildOneNestAndRealCoreDeathAllowsOneNativeClear|judgmentNeedsActualHarmLosesEscapedDebtAndExhaustsFiniteReturn|obstructedEndpointCannotAuthorizeLecternDescent|nativeCompletedEndpointDescendsLecternEdgeAndResumesPaidWork|airborneBodyCannotAuthorizeLecternDescent|existingHouseholdFundsEntireHouseAndActuallyMovesIntoIt|unfinishedNativePathCannotAuthorizeLecternDescent|changedEndpointCannotReuseOriginalNativePathCompletion|nativeRoadBeginRejectsARegisteredHiddenBusBeforeLedgerMutation|originalPublicLeatherTravelsBetweenCitiesInTheSameNativeVan|actualWallCornerPoseMustReachOnePaidCellThroughNativeMovement|supplierPickupMustReachOriginalEntranceAndOnePaidCell|developmentCallbackCannotSpendRepairsFinalTreasuryGold|realDemandFundsAttendedConstructionAndCannotReplayOrOverwrite' \
             :runGameTestServer 2>&1 | tee ../modern-failure-controls-native.log
       - name: Require all unchanged failing cases to execute without skips
         shell: python
@@ -271,12 +271,16 @@ jobs:
                       'unfinishednativepathcannotauthorizelecterndescent',
                       'changedendpointcannotreuseoriginalnativepathcompletion',
                       'nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation',
-                      'originalpublicleathertravelsbetweencitiesinthesamenativevan'}
+                      'originalpublicleathertravelsbetweencitiesinthesamenativevan',
+                      'actualwallcornerposemustreachonepaidcellthroughnativemovement',
+                      'supplierpickupmustreachoriginalentranceandonepaidcell',
+                      'developmentcallbackcannotspendrepairsfinaltreasurygold',
+                      'realdemandfundsattendedconstructionandcannotreplayoroverwrite'}
           assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
           assert all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases)
           pathlib.Path('modern-failure-controls-executed.json').write_text(json.dumps({
               'source': os.environ['GITHUB_SHA'], 'native_cases': len(cases),
-              'scope': 'Seven original modern native failure controls, two endpoint rejection controls and the two required transport-only publication/freight controls with original city/transport mods; complete modern and regional qualification remain separate.'}, indent=2) + '\n')
+              'scope': 'All eleven existing modern/endpoint/transport controls and four unchanged native entry/custody/construction components, including the three actual full-suite failures. Original city/transport mods and assertions remain; isolated passes cannot qualify full-suite ordering or combined regional acceptance.'}, indent=2) + '\n')
       - name: Retain every original failure, native world and source
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

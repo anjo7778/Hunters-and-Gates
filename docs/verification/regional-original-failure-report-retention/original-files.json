@@ -1,0 +1,32 @@
+{
+  "9a-original-home-failed.json": {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\daily-and-modern-failures-20261210-08\\16422278486\\reports\\addon\\build\\city-population-native-ci-daily-48554939275-1\\population-home.json",
+    "bytes": 1059928,
+    "sha256": "44c2f0505e5723429e306d1a0cd755bb5411c3cc1f2bbf5a90462d5bca4a7e79"
+  },
+  "9a-original-food-failed.json": {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\daily-and-modern-failures-20261210-08\\16426450505\\reports\\regional-food-fresh.json",
+    "bytes": 302798,
+    "sha256": "b0970697809a367e5275aa9f4bcbc52fe56c1f129accceb64dea6a8b19d3165e"
+  },
+  "8c9-original-full-native-failed.xml": {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\daily-and-modern-failures-20261210-08\\16423090204\\reports\\full-native.xml",
+    "bytes": 192129,
+    "sha256": "c500277dd982884742fed6265289d4bb4d926b3c1da05541a742e3cef9fd7f6c"
+  },
+  "8c9-original-rendered-failed.json": {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\daily-and-modern-failures-20261210-08\\16421980139\\reports\\result.json",
+    "bytes": 77615,
+    "sha256": "e4017eade080f6761939581978f42651464e5c5002b7f5658988c7706939bedf"
+  },
+  "original-archive-receipts.json": {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\daily-and-modern-failures-20261210-08\\original-archives.json",
+    "bytes": 13516,
+    "sha256": "ada4adb563ffc0d366737e07ba07f283de16473a2a1b6f4b3465232b6f088638"
+  },
+  "8c9-original-full-job-receipt.json": {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\completed-job-diagnostics-20261210-07\\149200861584-original-job-receipt.json",
+    "bytes": 226,
+    "sha256": "b648853feac8ea52d8ad97de5008064d43610281801314ac0f90e5b585c768f6"
+  }
+}

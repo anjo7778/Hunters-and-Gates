@@ -1,0 +1,14 @@
+{
+  "parent_source": "b3d3bccc1ccfd182bae86d827821e3a4bb3bfc5d",
+  "utc": "2026-12-10T16:19:36.962236+00:00",
+  "status": "STATIC_GATE_AND_RETENTION_REVIEW_ONLY",
+  "native_selection_and_exact_result_gates_agree": {
+    "ordinary-and-native-compatibility": 28,
+    "hosted-city-regression-controls": 11,
+    "modern-native-failure-controls": 15
+  },
+  "all_selected_methods_declared_once": true,
+  "all_workflow_python_and_yaml_parse": true,
+  "source_or_assertion_changes": false,
+  "scope": "Original report retention and focused reproduction scheduling only. No Java/native execution or production defect fixed by this change."
+}

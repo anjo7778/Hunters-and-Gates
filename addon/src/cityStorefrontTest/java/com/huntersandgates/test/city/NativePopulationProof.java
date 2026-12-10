@@ -189,7 +189,9 @@ public final class NativePopulationProof {
                 }
             }else if(stage==2){
                 observeWalks();
-                if(phase.equals("fresh")&&walks.values().stream().allMatch(w->w.marker!=null&&w.distance>3)
+                if(phase.equals("fresh")&&walks.values().stream().allMatch(w->w.marker!=null&&w.distance>3
+                        &&w.samples.stream().anyMatch(sample->!Objects.toString(sample.get("destination"),"").isEmpty()
+                            &&Boolean.FALSE.equals(sample.get("navigation_done"))))
                         &&walks.values().stream().anyMatch(w->{var person=city().civilian(w.person);var target=InfrastructureServer.facility(level,person.workplace()).orElse(null);
                             return !person.destination().isEmpty()&&target!=null&&w.last.distanceTo(Vec3.atBottomCenterOf(target.entrance()))>6;})&&coherentStopCut()){
                     require(walks.values().stream().map(w->w.job).collect(java.util.stream.Collectors.toSet()).equals(Set.of("POLICE","ENGINEER")),"Original automatic hiring did not staff both eligible businesses");

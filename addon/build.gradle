@@ -2337,6 +2337,28 @@ cityParkingPackagedProfiles.each { phase, suffix ->
     tasks.named('run' + suffix).configure { dependsOn prepare }
 }
 
+// Evidence readers bind the exact isolated stock output roots, never stale aliases.
+def nativeStockOutputDirectories = { sets ->
+    if (cityCivilizationEnabled || cityConstructionEnabled || cityArchitectureEnabled || cityFurnishingsEnabled
+            || cityTerrainCandidate != null || cityFacilityProof || cityDevelopmentCompatibilityProof || intelligenceOnly
+            || currencyCandidate || taczCandidate != null || foodRuntime || currencyRuntime || focusedEconomyTests)
+        throw new GradleException('Original regional/storefront qualification requires the isolated stock metadata provider profile.')
+    def buildRoot = layout.buildDirectory.get().asFile.toPath().toAbsolutePath().normalize()
+    def outputs = new TreeMap<String,Object>()
+    sets.each { set ->
+        def folders = new LinkedHashSet<File>(set.output.classesDirs.files)
+        if (set.output.resourcesDir != null) folders.add(set.output.resourcesDir)
+        outputs[set.name] = folders.collect { folder ->
+            def path = folder.toPath().toAbsolutePath().normalize()
+            if (!path.startsWith(buildRoot)) throw new GradleException('Native output escaped its isolated build directory.')
+            buildRoot.relativize(path).toString().replace(File.separatorChar,'/' as char)
+        }.sort()
+        def suffix = set.name == 'cityProvider' ? 'cityProvider-metadata' : set.name
+        if (outputs[set.name] != ['classes/java/' + suffix, 'resources/' + suffix])
+            throw new GradleException('Unexpected stock native output directories: ' + set.name)
+    }
+    outputs
+}
 def storefrontSourceInputs = {
     def repository = rootProject.projectDir.parentFile.toPath().toAbsolutePath().normalize()
     def sources = [file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'),
@@ -2361,7 +2383,8 @@ def storefrontSourceInputs = {
         if (!input.isFile()) throw new GradleException('Missing exact storefront runtime input: ' + input)
         runtime[input.name] = MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
     }
-    [schema: 1, source: providers.environmentVariable('GITHUB_SHA').getOrElse('local'),
+    [schema: 2, source: providers.environmentVariable('GITHUB_SHA').getOrElse('local'),
+     output_directories: nativeStockOutputDirectories([sourceSets.main, sourceSets.cityProvider, sourceSets.cityStorefrontTest]),
      storefront_only: providers.gradleProperty('storefrontOnly').getOrElse('false').toBoolean(),
      sources: sourceHashes, compiled: compiled, runtime: runtime]
 }
@@ -2470,7 +2493,7 @@ def regionalFoodInputs = {
                   file('modern-city-dependencies.lock.json'), file('../pack.lock.json'),
                   file('../tools/verify_native_regional_food.py'), file('../tools/verify_native_parking_transport.py'),
                   file('../tools/verify_native_parking_commission.py'), file('../tools/native_parking_profiles.py'),
-                  file('../tools/packaged_parking_runtime.py'), file('../tools/packlib.py')]
+                  file('../tools/packaged_parking_runtime.py'), file('../tools/packlib.py'), file('../tools/native_source_outputs.py')]
     sets.each { inputs.addAll(it.allSource.files) }
     def sources = new TreeMap<String,String>()
     inputs.findAll { it.isFile() }.each { input ->
@@ -2491,7 +2514,8 @@ def regionalFoodInputs = {
         if (!input.isFile()) throw new GradleException('Missing exact regional runtime input: ' + input)
         runtime[input.name] = MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
     }
-    [schema: 1, source: providers.environmentVariable('GITHUB_SHA').getOrElse('local'), sources: sources, compiled: compiled, runtime: runtime]
+    [schema: 2, source: providers.environmentVariable('GITHUB_SHA').getOrElse('local'),
+     output_directories: nativeStockOutputDirectories(sets), sources: sources, compiled: compiled, runtime: runtime]
 }
 ['fresh','reopen'].each { phase ->
     def prepare = tasks.register(phase == 'fresh' ? 'prepareCityRegionalFoodNative' : 'prepareCityRegionalFoodNativeReopen') {

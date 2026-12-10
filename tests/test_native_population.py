@@ -532,6 +532,21 @@ class FrozenInputControls(unittest.TestCase):
             self.assertEqual(len(proof.REQUIRED_COMPILED), result["compiled"])
             self.assertEqual(2, result["runtime"])
 
+    def test_isolated_metadata_output_roots_bind_the_complete_frozen_native_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp); directory, build, built, source, runtime = self.input_fixture(repo)
+            for base in ("classes/java", "resources"):
+                old = build / base / "cityProvider"
+                if old.exists(): old.rename(old.with_name("cityProvider-metadata"))
+            path = directory / "population-source.json"
+            manifest = json.loads(path.read_text())
+            manifest["schema"] = 2
+            manifest["output_directories"] = {name: ["classes/java/" + ("cityProvider-metadata" if name == "cityProvider" else name),
+                                                    "resources/" + ("cityProvider-metadata" if name == "cityProvider" else name)]
+                                              for name in proof.SETS}
+            path.write_text(json.dumps(manifest))
+            self.assertEqual(len(proof.REQUIRED_COMPILED), proof.verify_inputs(directory, repo, build, built, source, runtime)["compiled"])
+
     def test_changed_omitted_or_added_source_compiled_runtime_and_config_fail(self):
         for change in ("source", "extra_source", "source_hash", "omitted_class", "class_bytes", "extra_class", "runtime", "config", "profile"):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as temp:

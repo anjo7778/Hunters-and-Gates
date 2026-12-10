@@ -19,6 +19,7 @@ import tarfile
 import uuid
 
 from packlib import dependency_identity
+from native_source_outputs import compiled_inventory
 from verify_native_parking_commission import (
     CITY_FIELDS, checksum, digest, identity, integer, parse_json, read, read_nbt,
     require, tag, timestamp_micros,
@@ -176,8 +177,8 @@ def pinned_runtime(contracts):
 
 def verify_inputs(directory, repo, build, built_runtime, source, runtime_directory=None):
     manifest = read(directory / "population-source.json")
-    fields(manifest, {"schema", "source", "storefront_only", "population_proof", "sources", "compiled", "runtime"})
-    require(type(manifest["schema"]) is int and manifest["schema"] == 1 and manifest["source"] == source
+    fields(manifest, {"schema", "source", "storefront_only", "population_proof", "sources", "compiled", "runtime"}, {"output_directories"})
+    require(type(manifest["schema"]) is int and manifest["schema"] in (1, 2) and manifest["source"] == source
             and manifest["storefront_only"] is True and manifest["population_proof"] is True,
             "Foreign source or population runtime profile")
     tree, expected, contracts = source_inventory(repo, source)
@@ -188,14 +189,7 @@ def verify_inputs(directory, repo, build, built_runtime, source, runtime_directo
     require(current == set(expected), "Retained native source gained or lost an original compilation input")
     for name, value in expected.items():
         require(digest(repo / name) == value, "Retained native source changed: " + name)
-    compiled = {}
-    for name in SETS:
-        for folder in (build / "classes/java" / name, build / "resources" / name):
-            for path in folder.rglob("*"):
-                if path.is_file():
-                    key = name + "/" + path.relative_to(folder).as_posix()
-                    require(key not in compiled, "Duplicate native compiled/resource identity")
-                    compiled[key] = digest(path)
+    compiled = compiled_inventory(build, manifest, SETS)
     require(REQUIRED_COMPILED <= compiled.keys() and compiled == manifest["compiled"],
             "Native population classes/resources changed, were omitted, or were not compiled")
     pins = pinned_runtime(contracts)

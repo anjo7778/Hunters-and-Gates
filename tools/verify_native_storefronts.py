@@ -11,6 +11,8 @@ import hashlib
 from pathlib import Path
 import re
 
+from native_source_outputs import compiled_inventory
+
 from verify_native_parking_commission import (
     checksum, digest, identity, integer, native_evidence, parse_json, read,
     read_nbt, require, tag, timestamp_micros,
@@ -194,19 +196,12 @@ def owners(directory, phases, storefront_only):
 
 def inputs(directory, repo, build, built_runtime, source, storefront_only):
     manifest = read(directory / "storefront-source.json")
-    require(manifest.get("schema") == 1 and manifest.get("source") == source and manifest.get("storefront_only") is storefront_only, "Foreign source/profile manifest")
+    require(type(manifest.get("schema")) is int and manifest["schema"] in (1, 2) and manifest.get("source") == source and manifest.get("storefront_only") is storefront_only, "Foreign source/profile manifest")
     expected = {repo/"addon"/p for p in ("build.gradle", "gradle.properties", "dependencies.lock.json", "modern-city-dependencies.lock.json")} | {repo/"pack.lock.json"}
     for name in ("main", "cityProvider", "cityStorefrontTest"):
         expected |= {p for p in (repo/"addon/src"/name).rglob("*") if p.is_file()}
     require(manifest.get("sources") == {p.relative_to(repo).as_posix():digest(p) for p in expected}, "Source inputs changed or were omitted from native qualification")
-    compiled = {}
-    for name in ("main", "cityProvider", "cityStorefrontTest"):
-        for folder in (build/"classes/java"/name, build/"resources"/name):
-            for p in folder.rglob("*"):
-                if p.is_file():
-                    key = name+"/"+p.relative_to(folder).as_posix()
-                    require(key not in compiled, "Duplicate compiled/resource input")
-                    compiled[key] = digest(p)
+    compiled = compiled_inventory(build, manifest, ("main", "cityProvider", "cityStorefrontTest"))
     require(compiled and manifest.get("compiled") == compiled, "Native compiled classes/resources changed or are incomplete")
     runtime = manifest.get("runtime", {})
     ordinary, provider = runtime_pins()

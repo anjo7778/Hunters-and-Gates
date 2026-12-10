@@ -335,8 +335,8 @@ public final class NativeTransportDriverVisibilityGameTests {
                     level.addNewPlayer(f.road.owner.player);
                     h.assertTrue(f.road.owner.player.startRiding(f.body,true),"The original paid customer's actual native body occupies its saved vehicle");
                 }
-                var end=f.path.sample(f.path.distance(),0);
-                f.road.intruder.player.setPos(new Vec3(end.x(),end.y(),end.z()).add(0,0,12));
+                var entrance=com.huntersandgates.city.infrastructure.InfrastructureServer.facility(level,f.route.destination()).orElseThrow().entrance();
+                f.road.intruder.player.setPos(Vec3.atCenterOf(entrance).add(0,0,12));
                 level.addNewPlayer(f.road.intruder.player);
                 if(occupied)return;
             }
@@ -348,6 +348,13 @@ public final class NativeTransportDriverVisibilityGameTests {
                 double progress=f.path.project(f.body.getX(),f.body.getZ(),0),remaining=f.path.distance()-progress;
                 h.assertTrue(remaining>6&&remaining<16,"The original incoming car is on its narrow terminal approach, outside the unchanged arrival threshold; remaining="+remaining);
             }
+            var departure=com.huntersandgates.city.infrastructure.InfrastructureServer.facility(level,f.route.destination()).orElseThrow();
+            h.assertTrue(level.getServer().getPlayerList().getPlayer(f.road.intruder.player.getUUID())==f.road.intruder.player
+                            &&f.road.intruder.player.distanceToSqr(Vec3.atCenterOf(departure.entrance()))<24*24
+                            &&com.huntersandgates.city.infrastructure.InfrastructureServer.isReady(level,departure.id()),
+                    "Original outgoing player, actual facility entrance and native complete receipt are ready; distance="
+                            +f.road.intruder.player.distanceToSqr(Vec3.atCenterOf(departure.entrance()))+" ready="
+                            +com.huntersandgates.city.infrastructure.InfrastructureServer.isReady(level,departure.id()));
             var purchase=TransportService.requestPassengerTrip(f.road.intruder.player,f.route.destination(),f.route.origin(),Set.of(TransportState.Mode.TAXI),100);
             h.assertTrue(purchase.ok(),"The original outgoing customer actually purchases its reverse taxi ticket: "+purchase.message());
             var ticket=state.trip(purchase.tripId());var route=state.route(ticket.currentRoute());var path=TransportService.roadPath(level,route);

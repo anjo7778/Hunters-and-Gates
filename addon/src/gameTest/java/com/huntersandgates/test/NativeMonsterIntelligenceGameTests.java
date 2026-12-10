@@ -379,9 +379,21 @@ public final class NativeMonsterIntelligenceGameTests {
             boolean observedWhileVisible = nativeVisibleSince[0] >= 0 && now > nativeVisibleSince[0]
                     && decisionTick >= nativeVisibleSince[0]
                     && decision.filter(chosen -> caster.player.getUUID().equals(chosen.targetId())).isPresent();
+            // Plan the same native beam entry point without creating an entity,
+            // spending mana or changing native LOOK/RNG. Seeing its caster alone
+            // does not put the offset paid source inside the same field of view.
+            Vec3 aim = PowerCombat.aim(caster.player);
+            Vec3 sourceOrigin = caster.player.getEyePosition()
+                    .add(new Vec3(-aim.z, 0, aim.x).normalize().scale(.7)).add(0, .35, 0);
+            if (PowerCombat.blockedEnd(level, caster.player, caster.player.getEyePosition(), sourceOrigin)
+                    .distanceToSqr(sourceOrigin) > .001) sourceOrigin = caster.player.getEyePosition();
+            Vec3 sourceCenter = com.huntersandgates.entity.PowerEntities.CONSTRUCT.get().getDimensions()
+                    .makeBoundingBox(sourceOrigin).getCenter();
+            boolean sourceVisible = nativePointVisible(visible, sourceCenter)
+                    && !nativePointVisible(hidden, sourceCenter);
             // Reserve the unchanged 22 + 12 observation ticks inside the
             // original eighty-tick test, including one tick for completion.
-            boolean ready = helper.getTick() <= 45 && engaged && observedWhileVisible;
+            boolean ready = helper.getTick() <= 45 && engaged && observedWhileVisible && sourceVisible;
             readinessObservation.sample(now, ready, () -> {
                 var facts = new java.util.LinkedHashMap<String, Object>();
                 facts.put("clock", "gameTick=" + now + " fixtureTick=" + helper.getTick()
@@ -389,7 +401,8 @@ public final class NativeMonsterIntelligenceGameTests {
                         + " latestCastTick=45");
                 facts.put("readiness", "engaged=" + engaged + " observedWhileVisible=" + observedWhileVisible
                         + " facing=" + facing + " wantsCaster=" + wantsCaster
-                        + " tracking=" + trackingCaster + " pursuit=" + nativePursuit);
+                        + " tracking=" + trackingCaster + " pursuit=" + nativePursuit + " plannedSourceVisible=" + sourceVisible);
+                facts.put("planned_source_center", sourceCenter.toString());
                 facts.put("observer", "uuid=" + visible.getUUID() + " entityTick=" + visible.tickCount
                         + " alive=" + visible.isAlive() + " removed=" + visible.isRemoved()
                         + " noAi=" + visible.isNoAi() + " ground=" + visible.onGround()
@@ -1190,6 +1203,22 @@ public final class NativeMonsterIntelligenceGameTests {
         cleanup(helper, mob::discard);
         helper.assertTrue(helper.getLevel().addFreshEntity(mob), "Native fixture entity joins the level");
         return mob;
+    }
+
+    /** Read-only prepayment planning; the real paid source still has to pass
+     * the original native canSee assertions immediately after its one cast. */
+    private static boolean nativePointVisible(Mob observer, Vec3 point) {
+        var profile = com.huntersandgates.monster.intelligence.MonsterIntelligenceAdapters.profile(observer).orElseThrow();
+        var level = observer.level();
+        if (!level.hasChunkAt(BlockPos.containing(point))) return false;
+        Vec3 eye = observer.getEyePosition(), delta = point.subtract(eye);
+        double distance = delta.length(), range = profile.sightRange();
+        if (!profile.nightVision() && level.getMaxLocalRawBrightness(BlockPos.containing(point)) < 4) range *= .6;
+        if (distance > range) return false;
+        if (distance > .5 && Vec3.directionFromRotation(observer.getXRot(), observer.getYHeadRot())
+                .dot(delta.normalize()) < Math.cos(Math.toRadians(profile.fieldOfView() / 2))) return false;
+        return PowerCombat.blockedEnd((net.minecraft.server.level.ServerLevel)level, observer, eye, point)
+                .distanceToSqr(point) < .0001;
     }
 
     private static String casterDetails(TestHunters fixture) {

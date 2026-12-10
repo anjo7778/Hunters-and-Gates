@@ -21,7 +21,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansRemoteCueGameTests {
     private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
-    @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",batch="class_remote_cue_7fe5968af2d6",setupTicks=4,timeoutTicks=90)
     public static void remoteCuesCarryActualPaidGeometryToNativeAudienceAndExpire(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var viewer=TestHunters.opposing(h);var target=FormationGameTests.enemy(h);
         var forced=new HashSet<Long>();
@@ -88,7 +88,7 @@ public final class SansRemoteCueGameTests {
             }catch(RuntimeException|Error error){trace.failure(error);close.run();throw error;}});
         }catch(RuntimeException|Error error){close.run();throw error;}
     }
-    @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",batch="class_remote_cue_018ead2b7035",setupTicks=4,timeoutTicks=60)
     public static void remoteCuesRespectActualGasterNinetySixBlockRendererBoundary(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             f.state().Level=100;f.state().prevLevel=100;SansQualificationFixture.newTranscendent(f.player);PowerProfiles.ensureAwakening(f.player);

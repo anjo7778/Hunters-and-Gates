@@ -56,7 +56,15 @@ public final class NativeSocietyCombatGameTests {
             helper.assertTrue(constructs.size() == 1 && constructs.stream()
                             .allMatch(construct -> construct.kind() == PowerConstructEntity.SPELL
                                     &&construct.sourceAbility().equals("fire_1")),
-                    "The native decision seam launches the Mage's actual Cinder Lance");
+                    "The native decision seam launches the Mage's actual Cinder Lance; constructs="+constructs.stream().map(e->e.sourceAbility()+":"+e.kind()).toList()
+                            +", initialized="+hunter.getPersistentData().getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED)
+                            +", fatigue="+hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE)
+                            +", nativeReady="+hunter.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY)
+                            +", lastDecision="+hunter.getPersistentData().getLong(HunterCombatAIManager.TAG_LAST_DECISION)
+                            +", lastSkill="+hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL)
+                            +", target="+hunter.getTarget()+", desired="+fixture.target().getUUID()
+                            +", eligible="+NativeSocietyPowerBridge.eligible(hunter)+", admitted="+PowerCombat.canUseAbility(hunter,"fire_1")
+                            +", state="+NativePowerStorage.state(hunter));
             var state = NativePowerStorage.state(hunter).orElseThrow();
             int fatigue = hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
             helper.assertTrue(fatigue > 0 && fixture.profile().combatFatigue == fatigue

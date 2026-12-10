@@ -372,7 +372,16 @@ public final class FamilySafetyGameTests {
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
         var fixture=new ManagedFamilyFixture(h,com.huntersandgates.power.PowerFamily.fromId("fire").orElseThrow());
         fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);fixture.target.setHealth(500);fixture.allowNativeDecisions();
-        h.runAfterDelay(50,()->{try{h.assertTrue(fixture.cooldown("fire_1")&&fixture.target.getHealth()<500&&fixture.fatigue()>0,"Native target AI drives real family damage, saved deadlines and native fatigue");h.succeed();}finally{fixture.close();}});
+        h.runAfterDelay(50,()->{try{
+            var state=com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow();
+            var mage=com.huntersandgates.classes.HunterClassAccess.role(fixture.hunter).orElseThrow();
+            boolean paidClass=mage==com.huntersandgates.classes.HunterRole.MAGE&&mage.skills().stream()
+                    .anyMatch(id->!state.ready(id,h.getLevel().getGameTime()));
+            h.assertTrue(paidClass&&fixture.target.getHealth()<500&&fixture.fatigue()>0,
+                    "The actual native Mage chooses its own class skill and produces real attributed damage, saved deadlines and fatigue within the original fifty ticks; "
+                            +"health="+fixture.target.getHealth()+", state="+state+fixture.diagnostic("fire_1"));
+            h.succeed();
+        }finally{fixture.close();}});
     }
     @GameTest(template="empty",timeoutTicks=100) public static void injuredNativeNpcRecoversWithoutAnEnemy(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}

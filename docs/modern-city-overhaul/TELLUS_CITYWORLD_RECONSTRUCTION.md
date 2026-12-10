@@ -468,3 +468,38 @@ and the unchanged independent reader was rerun. This remains a terrain component
 result, not full geographic construction, city quality or transport acceptance.
 The separate actual geometry-only save/new-JVM reopen at the same source passed
 16 checks per process with matching physical city blocks and normal shutdown.
+
+
+## Facility fixture admission order verified natively
+
+CI source 047628f0 passes 1,354 JVM and 687 absent-Society native regressions,
+then the provider/architecture/street/Roads component readers, but fails the
+fresh facility binding assertion. The original ZIP and published digest are
+retained in work/evidence/ci-047628f0-infrastructure-absent-failure.
+A focused unchanged-behavior reproduction at 19074710 records that the ACTIVE
+provider was already bound when the HIGHEST-priority fixture began. The country
+listener also uses HIGHEST and can invoke canonical admission first. Its failed
+result/logs/native file are retained separately, including Gradle's zero exit.
+
+Test-only source a71be716 prepares that SAME original facility fixture exactly
+once at canonical admission entry, before the country listener can freeze the
+binding. The original production admission/identity owner and its assertions
+are unchanged. The development mixin is inactive outside the explicit fixture;
+it does not replace, cancel, retry or relax admission. The old event path remains
+idempotent. Native reservation, foreign data, malformed/overlap denial, cold
+planning, physical pad/collision and save/reopen checks remain mandatory.
+
+Actual absent-Society fresh/native-save/new-JVM-reopen now independently PASS
+nine plus four original checks on a71be716. Native elapsed time is 59,327 ms
+fresh and 5,779 ms reopened, within the original 180-second bound. Both server
+processes exited normally. The native sites file is byte-identical across the
+real reopen. Exact result/level/log/file hashes are preserved at
+work/evidence/focused-facility-correction-a71be716/receipt.json. Six existing
+facility reader controls pass. Main/provider/GameTest/client-test sources link
+with both optional profiles; current combined hosted acceptance remains pending.
+
+At 047628f0, all three original/neutral_1/neutral_2 furniture palettes also pass
+four native checks each in fresh and same-world reopen with AND without Society
+(48 scoped executions). Both archives and their published SHA-256 digests were
+verified and all six readers per profile rerun. This proves those existing
+furniture/inventory/seat components, not a finished geographic city or airport.

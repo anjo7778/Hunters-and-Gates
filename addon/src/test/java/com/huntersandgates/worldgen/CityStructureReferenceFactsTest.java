@@ -17,6 +17,42 @@ import static org.junit.jupiter.api.Assertions.*;
 class CityStructureReferenceFactsTest {
     private static final Rules TRANSITION = new Rules(true, false, false, true, true);
 
+
+    @Test
+    void packedCoordinatePublicationKeepsExactClassificationAndRejectsMutableAliases(){
+        var original=empty(-32,-32,31,31);
+        var chunks=new java.util.HashSet<>(original.keySet());
+        var facts=CityStructureReferenceFacts.snapshotFacts(original);
+        var protectedChunks=CityStructureReferenceFacts.snapshotChunks(chunks);
+        for(long coordinate:original.keySet()){
+            assertEquals(0,facts.get(coordinate));
+            assertTrue(protectedChunks.contains(coordinate));
+        }
+        assertNull(facts.get(key(64,64)));
+        assertFalse(protectedChunks.contains(key(64,64)));
+        var footprint=Footprint.of(1,1,0,0,1,1,false);
+        assertEquals(Decision.NONE,CityStructureReferenceFacts.classify(facts,TRANSITION,footprint));
+        original.put(key(1,1),VILLAGE);
+        assertEquals(Decision.DIRECT,CityStructureReferenceFacts.classify(original,TRANSITION,footprint));
+        original.clear();chunks.clear();
+        assertEquals(4096,facts.size());assertEquals(4096,protectedChunks.size());
+        assertEquals(Decision.NONE,CityStructureReferenceFacts.classify(facts,TRANSITION,footprint));
+        assertThrows(UnsupportedOperationException.class,()->facts.put(key(1,1),VILLAGE));
+        assertThrows(UnsupportedOperationException.class,()->facts.entrySet().iterator().next().setValue(VILLAGE));
+        assertThrows(UnsupportedOperationException.class,()->protectedChunks.clear());
+        assertEquals(Decision.UNKNOWN,CityStructureReferenceFacts.classify(facts,TRANSITION,Footprint.of(64,64,0,0,1,1,false)));
+    }
+
+    @Test
+    void frozenCoordinateIndexesStillRejectNullFactsAndCoordinates(){
+        var facts=new HashMap<Long,Integer>();facts.put(key(1,1),null);
+        assertThrows(NullPointerException.class,()->CityStructureReferenceFacts.snapshotFacts(facts));
+        facts.clear();facts.put(null,0);
+        assertThrows(NullPointerException.class,()->CityStructureReferenceFacts.snapshotFacts(facts));
+        var chunks=new java.util.HashSet<Long>();chunks.add(null);
+        assertThrows(NullPointerException.class,()->CityStructureReferenceFacts.snapshotChunks(chunks));
+    }
+
     @Test
     void distantVillageRejectsAllNineMultiSectionsWhileDirectRemainsLocal() {
         Map<Long, Integer> facts = empty(0, -167, 4, -163);

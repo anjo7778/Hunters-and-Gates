@@ -305,7 +305,34 @@ public final class NativeSocietyMunicipalWaterReturnGameTests {
         }
     }
 
+    @GameTest(template="empty",batch=BATCH+"_isolation",timeoutTicks=200)
+    public static void sequentialWaterReturnFixturesNeverReuseAnEarlierNativeLockerOrEraseItsCopper(GameTestHelper h)throws Exception{
+        final BarrelBlockEntity earlier;final ServerLevel level;final BlockPos position;
+        try(var first=new Fixture(h,InfrastructurePlan.RAIN_WATER_SUPPLIER_TEMPLATE_POLICY)){
+            earlier=first.origin;level=first.level;position=earlier.getBlockPos();
+            // Declared finite sentinel stock belongs only to this first
+            // authored component source. A later fixture may not erase it.
+            earlier.setItem(0,new ItemStack(Items.COPPER_BLOCK));
+            h.assertTrue(count(earlier,Items.COPPER_BLOCK)==1&&count(earlier,Items.GOLD_INGOT)==5,"The earlier actual native source owns its initial finite copper and gold");
+        }
+        try(var next=new Fixture(h,InfrastructurePlan.RAIN_WATER_SUPPLIER_TEMPLATE_POLICY)){
+            h.assertTrue(!next.origin.getBlockPos().equals(position)&&next.origin!=earlier&&count(next.origin,Items.COPPER_BLOCK)==0
+                    &&count(next.origin,Items.GOLD_INGOT)==5&&next.destination.isEmpty(),"A sequential fixture at the same GameTest coordinate declares different initially empty native lockers before its own original inputs");
+            h.assertTrue(level.getBlockEntity(position)==earlier&&count(earlier,Items.COPPER_BLOCK)==1&&count(earlier,Items.GOLD_INGOT)==5,
+                    "New fixture admission preserves the actual earlier native inventory instead of clearing it to satisfy empty-stock assertions");
+        }
+        h.succeed();
+    }
     private record Accounts(long treasury,long total,long cash,long sales,long wages,long workerGold){}
+    private static final java.util.Map<net.minecraft.server.MinecraftServer,Integer> FRESH_SOURCES=new java.util.WeakHashMap<>();
+    private static BlockPos originalFreshSource(GameTestHelper h){
+        var server=h.getLevel().getServer();
+        if(!server.isSameThread())throw new IllegalStateException("One original native fixture thread required");
+        int ordinal=FRESH_SOURCES.getOrDefault(server,0);
+        if(ordinal>=64)throw new IllegalStateException("Bounded isolated water-return fixture sites exhausted; never reuse a prior native source");
+        FRESH_SOURCES.put(server,ordinal+1);
+        return new BlockPos(1_900_000+(ordinal%16)*2048,80,1_500_000+(ordinal/16)*2048);
+    }
     static final class Fixture implements AutoCloseable{
         final GameTestHelper h;final NativeSocietyCityLifeGameTests.Fixture original;final ServerLevel level;
         CityLifeState state;CityLifeState.Civilian worker;
@@ -317,7 +344,7 @@ public final class NativeSocietyMunicipalWaterReturnGameTests {
         }
         Fixture(GameTestHelper helper,String supplierPolicy,boolean publishBody)throws Exception{
             h=helper;original=new NativeSocietyCityLifeGameTests.Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,
-                    supplierPolicy,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
+                    supplierPolicy,originalFreshSource(helper),FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
             level=original.level;state=original.state;
             try{
             state.density(0);plan=InfrastructureServer.planFor(level).orElseThrow();
@@ -388,7 +415,11 @@ public final class NativeSocietyMunicipalWaterReturnGameTests {
         @Override public void close(){if(body!=null)body.discard();original.close();}
     }
     private static void author(ServerLevel level,InfrastructurePlan.Facility f,BlockPos p){level.setBlock(p,ModernFacilityTemplates.block(f,p.getX(),p.getY(),p.getZ()),18);}
-    private static BarrelBlockEntity locker(ServerLevel level,InfrastructurePlan.Facility f){var p=MunicipalRepairSupply.locker(f);author(level,f,p);return (BarrelBlockEntity)level.getBlockEntity(p);}
+    private static BarrelBlockEntity locker(ServerLevel level,InfrastructurePlan.Facility f){
+        var p=MunicipalRepairSupply.locker(f);
+        if(!level.getBlockState(p).isAir()||level.getBlockEntity(p)!=null)throw new IllegalStateException("Fresh authored water-return locker site is occupied; never erase existing native contents");
+        author(level,f,p);return (BarrelBlockEntity)level.getBlockEntity(p);
+    }
     static int count(BarrelBlockEntity barrel,Item item){int n=0;for(int i=0;i<barrel.getContainerSize();i++)if(barrel.getItem(i).is(item))n+=barrel.getItem(i).getCount();return n;}
     static Object read(Object target,String name)throws Exception{var f=target.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(target);}
     static void field(Object target,String name,Object value)throws Exception{var f=target.getClass().getDeclaredField(name);f.setAccessible(true);f.set(target,value);}

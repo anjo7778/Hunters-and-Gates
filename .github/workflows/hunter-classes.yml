@@ -81,6 +81,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_hunter_classes.py -v
           python -m unittest discover -s tests -p test_hunter_class_family_evidence.py -v
+          python -m unittest discover -s tests -p test_hunter_class_rendered_inventory.py -v
           python -m unittest discover -s tests -p test_family_evidence.py -v
           python -m unittest discover -s tests -p test_slr_monarch_auras.py -v
       - name: Run complete JVM suite and compile native and client fixtures

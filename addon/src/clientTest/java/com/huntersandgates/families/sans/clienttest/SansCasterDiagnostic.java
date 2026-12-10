@@ -51,7 +51,7 @@ public final class SansCasterDiagnostic {
         log("server_tick",row);
     }
     public static void frame(RenderLevelStageEvent event){
-        if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL||clientFrames>=600)return;
+        if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES||clientFrames>=600)return;
         var player=Minecraft.getInstance().player;if(player==null||!player.getUUID().equals(actor))return;
         long frame=SansCastClient.frame();if(frame==previousFrame)return;previousFrame=frame;
         int n=++clientFrames;if(n>120&&n%10!=0)return;

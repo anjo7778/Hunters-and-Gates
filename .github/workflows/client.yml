@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -58,6 +58,19 @@ jobs:
           assert r['gallery_selection']==['sans_blaster_wall','sans_twin_blasters']
           assert r['source_commit']==__import__('os').environ['GITHUB_SHA']
           print('Original focused gallery passed; complete client acceptance not run.')
+          marker='HG_PASSIVE_CASTER_DIAGNOSTIC '
+          rows=[]
+          log=pathlib.Path(__import__('os').environ['RUNNER_TEMP'])/'caster-gallery.log'
+          for line in log.read_text(errors='replace').splitlines():
+              if marker in line: rows.append(json.JSONDecoder().raw_decode(line.split(marker,1)[1])[0])
+          server=[x for x in rows if x['phase']=='server_tick']
+          client=[x for x in rows if x['phase']=='client_frame']
+          assert server and client, 'Both actual server and client observations must execute'
+          assert any(x['cue_present'] for x in server), 'Original native server cue was not observed'
+          assert any(x.get('draw_source')=='sans_twin_blasters' and x['active'] for x in client), 'Actual client caster draw was not observed'
+          summary={'server_samples':len(server),'client_samples':len(client),'scope':'passive state observations only; complete client acceptance not run'}
+          (p.parent/'passive-observer-summary.json').write_text(json.dumps(summary,indent=2))
+          print(summary)
       - name: Upload all focused native receipts and passive state logs
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

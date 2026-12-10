@@ -2,7 +2,7 @@ name: Functional generated buildings final native proof
 
 on:
   push:
-    branches: [feature/functional-generated-buildings-passenger-desks-20261208, proof/functional-buildings-warm-cache-20261209]
+    branches: [feature/functional-generated-buildings-passenger-desks-20261208, proof/functional-buildings-warm-cache-20261209, ci/functional-final-candidate-cold-20261210, proof/functional-final-candidate-warm-20261210]
     paths: ['.github/workflows/functional-buildings-native-proof.yml']
 
 permissions:
@@ -48,6 +48,7 @@ jobs:
           POOL='-Dtellus.preload.downloadThreads=1 -Dtellus.preload.downloadInFlight=1'
           GIB=1024**3
           WARM_REF='refs/heads/proof/functional-buildings-warm-cache-20261209'
+          FINAL_WARM_REF='refs/heads/proof/functional-final-candidate-warm-20261210'
           CACHE_ORIGIN={'repository':'anjo7778/Hunters-and-Gates','run_id':48232256775,'artifact_id':16255105429,
                         'source':'87f78ac512ac81edf79f664da4c58b2450a2c140','artifact_bytes':318059643,
                         'artifact_sha256':'fcb4f942258b9b7f8ee33e1e4d4f6af136af822c49d11a6f5e442f2468edcf41',
@@ -62,7 +63,7 @@ jobs:
           ORIGINAL_PROOF='work/evidence/functional-buildings-native-proof/'
 
           def input_mode():
-              return 'verified-warm-external-cache' if os.environ.get('GITHUB_REF')==WARM_REF else 'cold-external-inputs'
+              return 'verified-warm-external-cache' if os.environ.get('GITHUB_REF') in (WARM_REF,FINAL_WARM_REF) else 'cold-external-inputs'
 
           def digest(path):
               h=hashlib.sha256()
@@ -543,7 +544,7 @@ jobs:
           with open(os.environ['GITHUB_ENV'],'a') as env:env.write('CITY_NATIVE_JAR='+str(jar.resolve())+'\n')
           PY
       - name: Restore only verified external Tellus cache inputs for the isolated warm trial
-        if: github.ref == 'refs/heads/proof/functional-buildings-warm-cache-20261209'
+        if: github.ref == 'refs/heads/proof/functional-buildings-warm-cache-20261209' || github.ref == 'refs/heads/proof/functional-final-candidate-warm-20261210'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python "$PROOF_ROOT/audit.py" fetch-warm-cache
@@ -621,7 +622,7 @@ jobs:
           retention-days: 14
 
   original-process-restarts:
-    if: github.ref == 'refs/heads/feature/functional-generated-buildings-passenger-desks-20261208'
+    if: github.ref == 'refs/heads/feature/functional-generated-buildings-passenger-desks-20261208' || github.ref == 'refs/heads/ci/functional-final-candidate-cold-20261210'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:

@@ -1436,6 +1436,13 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
+// Keep file names and line numbers in production stack traces. Omit only
+// local-variable debug tables so the complete addon and its corresponding
+// native staff sources fit the existing 20 MiB release limit.
+tasks.named('compileJava', JavaCompile) {
+    options.debugOptions.debugLevel = 'source,lines'
+}
+
 tasks.withType(ProcessResources).configureEach {
     dependsOn verifyFamilySources
     // Development loads the provider as localRuntime. Advertising a nested JAR

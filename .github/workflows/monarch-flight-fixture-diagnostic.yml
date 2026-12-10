@@ -10,7 +10,7 @@ concurrency:
 jobs:
   real-native-takeoff:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
       ALSOFT_DRIVERS: 'null'
@@ -53,6 +53,28 @@ jobs:
           output=Path('test-results/monarch-flight-fixture/native');output.mkdir(parents=True,exist_ok=True)
           (output/'verified.json').write_text(json.dumps({'status':'pass','source':os.environ['GITHUB_SHA'],'executed_native_cases':names,'complete_acceptance':False},indent=2)+'\n')
           print('Both original remote warning native tests passed')
+          PY
+      - name: Diagnose the original native Judgment reprieve in the failing modern runtime
+        if: always()
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 8m ./gradlew --no-daemon
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          '-PgameTestFilter=^partialNativeReprieveUsesActualWoundedAllyAndOneOriginalReturnReserve$'
+          :runGameTestServer
+      - name: Require the original paid Judgment reprieve and its unchanged finite reserve
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,xml.etree.ElementTree as E
+          from pathlib import Path
+          report=E.parse('addon/build/gametest-world/gametest-results.xml')
+          names=[c.get('name') for c in report.iter('testcase')]
+          assert names==['partialnativereprieveusesactualwoundedallyandoneoriginalreturnreserve']
+          assert not any(list(report.iter(k)) for k in ('failure','error','skipped','disabled'))
+          output=Path('test-results/monarch-flight-fixture/judgment');output.mkdir(parents=True,exist_ok=True)
+          (output/'verified.json').write_text(json.dumps({'status':'pass','source':os.environ['GITHUB_SHA'],'executed_native_cases':names,'complete_acceptance':False},indent=2)+'\n')
+          print('Original partial Judgment reprieve passed in the exact modern runtime')
           PY
       - name: Render the original predecessor and paid flight with actual native takeoff
         if: always()
@@ -122,5 +144,7 @@ jobs:
             test-results/monarch-flight-fixture/
             addon/build/gametest-without-society/gametest-results.xml
             addon/build/gametest-without-society/logs/latest.log
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
           if-no-files-found: error
           retention-days: 7

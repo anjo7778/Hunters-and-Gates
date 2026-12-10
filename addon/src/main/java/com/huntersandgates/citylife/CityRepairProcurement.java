@@ -339,14 +339,21 @@ final class CityRepairProcurement {
         if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,source.id());}
         return true;
     }
+    /** Select the original finite cargo's intended endpoint without claiming
+     * attendance there. Transit authorization needs this before arrival;
+     * physical approach and inventory callbacks still require settledAt. */
+    static InfrastructurePlan.Facility carriedDestination(ServerLevel level,CityLifeState state,Civilian worker,RepairJob assigned){
+        var carried=carriedJob(state,worker);if(carried==null)return null;
+        var cargo=carried.repairCargo;var d=destination(level,state,carried);
+        return assigned==carried&&stillNeeded(level,d,cargo)&&!alreadySupplied(level,state,d)?d.facility():cargoSupplier(level,state,carried);
+    }
     record Approach(InfrastructurePlan.Facility facility,BlockPos position){}
     static Approach approach(ServerLevel level,CityLifeState state,Civilian worker,RepairJob assigned){
         if(worker.health<16||worker.recoveryUntil>=0||!CityRepairCrew.incidentFree(state,worker)
                 ||worker.routine==Routine.EVACUATING||worker.routine==Routine.SHELTERED||worker.routine==Routine.RESPONDING)return null;
         var carried=carriedJob(state,worker);
         if(carried!=null){
-            var cargo=carried.repairCargo;var d=destination(level,state,carried);
-            var f=assigned==carried&&stillNeeded(level,d,cargo)&&!alreadySupplied(level,state,d)?d.facility():cargoSupplier(level,state,carried);
+            var f=carriedDestination(level,state,worker,assigned);
             return f!=null&&settledAt(worker,f)?new Approach(f,MunicipalRepairSupply.locker(f)):null;
         }
         if(assigned!=null&&assigned.bucketReturnPending())return MunicipalBucketReturn.approach(level,state,assigned,worker);

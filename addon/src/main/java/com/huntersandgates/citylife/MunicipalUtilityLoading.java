@@ -230,8 +230,10 @@ public final class MunicipalUtilityLoading {
         if(carried!=null){
             var cargo=carried.repairCargo;
             if(!cargo.supplier().equals(lease.source())&&!cargo.supplier().equals(lease.supplier()))return false;
-            var approach=CityRepairProcurement.approach(level,state,worker,assigned);
-            return approach!=null&&approach.facility()==endpoint;
+            // The physical approach requires an already settled worker. A
+            // paid loaded commute must retain its original endpoint authority
+            // before that arrival, without authorizing any inventory action.
+            return CityRepairProcurement.carriedDestination(level,state,worker,assigned)==endpoint;
         }
         if(job.bucketReturnPending()){
             var approach=MunicipalBucketReturn.approach(level,state,job,worker);

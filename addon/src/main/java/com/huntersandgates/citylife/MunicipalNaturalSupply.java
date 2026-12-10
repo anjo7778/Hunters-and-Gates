@@ -165,7 +165,8 @@ final class MunicipalNaturalSupply {
                         ||!level.noCollision(null,volume)||level.containsAnyLiquid(volume))continue;
             }
             var hit=level.clip(new ClipContext(Vec3.atBottomCenterOf(approach).add(0,body==null?1.62:body.getEyeHeight(),0),
-                    Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+                    Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,
+                    body==null?net.minecraft.world.phys.shapes.CollisionContext.empty():net.minecraft.world.phys.shapes.CollisionContext.of(body)));
             if(hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target))candidates.add(approach);
         }
         return candidates;

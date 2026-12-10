@@ -1,0 +1,9 @@
+name: Monarch Iron contact guard candidate
+on:
+  push:
+    branches: ['diagnostic/monarch-iron-contact-guard-20261210']
+permissions:
+  contents: read
+jobs:
+  original-campaigns:
+    uses: ./.github/workflows/monarch-npc-prefix-diagnostic.yml

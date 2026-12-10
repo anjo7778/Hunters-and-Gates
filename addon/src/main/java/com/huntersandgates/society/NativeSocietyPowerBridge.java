@@ -705,6 +705,22 @@ public final class NativeSocietyPowerBridge {
     }
 
     private static boolean useful(HunterEntity hunter, PowerCatalog.Ability ability) {
+        if(MonarchTechniques.IRON_REBUKE.equals(ability.id())
+                &&com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)
+                &&com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter)){
+            // A self guard spent while native evasion is still avoiding every
+            // strike can expire without pressure. Let the original native hit
+            // history open this lesson's defensive choice, using the actual
+            // guard's own range and lifetime. No hit, intent or clock is set.
+            var guard=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BARRIER
+                    &&s.text("mode","").equals("monarch_iron")).findFirst().orElse(null);
+            var aggressor=hunter.getLastHurtByMob();
+            int age=hunter.tickCount-hunter.getLastHurtByMobTimestamp();
+            if(guard==null||aggressor==null||!validTarget(hunter,aggressor)||age<0
+                    ||age>=guard.integer("duration_ticks",0)||!Double.isFinite(guard.number("range",0))
+                    ||guard.number("range",0)<=0||hunter.distanceToSqr(aggressor)>Math.pow(guard.number("range",0),2)
+                    ||!PowerCombat.hasLoadedLineOfSight(hunter,aggressor))return false;
+        }
         if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION
                 &&!com.huntersandgates.platform.extensions.FamilyModules.npcUseful(hunter,ability.family(),s)))return false;
         if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("mode","").equals("healer"))

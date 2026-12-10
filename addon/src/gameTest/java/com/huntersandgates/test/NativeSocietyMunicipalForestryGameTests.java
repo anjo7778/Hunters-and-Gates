@@ -35,7 +35,8 @@ public final class NativeSocietyMunicipalForestryGameTests {
             ()->{try{scene.tick();}catch(Exception|Error error){scene.receipt(false,error.toString());scene.close();throw new IllegalStateException(error);}},scene::close,scene::describe);
     }
     static final class Scene implements AutoCloseable {
-        final GameTestHelper h;final NativeSocietyMunicipalJourneyGameTests.Journey j;
+        final GameTestHelper h;final NativeSocietyMunicipalJourneyGameTests.Journey j;final boolean natural;
+        Runnable inputFinished;String receiptName="native-forestry-component.json",receiptScope="Native growth-call/attended harvest/drop denial/actual source-stock component only; no natural elapsed-growth or downstream/restart acceptance";
         final java.util.function.Consumer<EntityJoinLevelEvent> joined=this::joined;
         final java.util.function.Consumer<net.neoforged.neoforge.event.level.BlockEvent.NeighborNotifyEvent> changed=this::changed;
         final Map<CityLifeState.Position,String> nativeHarvests=new LinkedHashMap<>();String nativeHarvestProblem="";
@@ -43,8 +44,9 @@ public final class NativeSocietyMunicipalForestryGameTests {
         Object forest;Class<?> supply;Method target,work,navigate;
         Villager body;Vec3 previous;double walked,largest;int phase,ticks,denied,accepted,originalToolDamage;long money;
         String grownSnapshot;boolean closed,receiptWritten;UUID acceptedLog;CityLifeState.RepairJob originalDemand;int actualHarvests;
-        Scene(GameTestHelper h,NativeSocietyMunicipalJourneyGameTests.Journey j)throws Exception{
-            this.h=h;this.j=j;
+        Scene(GameTestHelper h,NativeSocietyMunicipalJourneyGameTests.Journey j)throws Exception{this(h,j,false);}
+        Scene(GameTestHelper h,NativeSocietyMunicipalJourneyGameTests.Journey j,boolean natural)throws Exception{
+            this.h=h;this.j=j;this.natural=natural;
             var method=Class.forName("com.huntersandgates.citylife.MunicipalRepairProduction").getDeclaredMethod("bench",InfrastructurePlan.Facility.class);method.setAccessible(true);
             var bench=(BlockPos)method.invoke(null,j.source);h.assertTrue(j.level.getBlockState(bench).is(Blocks.CRAFTING_TABLE),"The original commissioned native bench physically exists before its declared fault");
             CityReconstruction.observe(j.level,List.of(bench));
@@ -79,10 +81,18 @@ public final class NativeSocietyMunicipalForestryGameTests {
             if(closed)return;ticks++;
             if(phase==0){
                 var districts=(Map<?,?>)value(j.state,"municipalDistricts");forest=value(districts.get(j.source.id()),"forestry");
-                h.assertTrue(j.source.municipalForestry()&&forest!=null&&"GROWING".equals(value(forest,"phase").toString()),"Only the explicit new original public bed has one commissioning seed receipt");
+                h.assertTrue(j.source.municipalForestry()&&forest!=null&&("GROWING".equals(value(forest,"phase").toString())||natural&&"STANDING".equals(value(forest,"phase").toString())),"Only the explicit new original public bed has one commissioning seed receipt");
                 h.assertTrue(CityLifeService.cycle(j.level.getServer())>originalDemand.observedCycle(),"The actual original native clock matures this originally recorded unpaid demand");
-                var bed=MunicipalForestryYard.bed(j.source);h.assertTrue(j.level.getBlockState(bed).is(Blocks.OAK_SAPLING)&&j.level.getBlockState(bed.below()).is(Blocks.DIRT),"The declared original native commissioning sapling and soil physically exist");
-                h.assertTrue(TreeGrower.OAK.growTree(j.level,j.level.getChunkSource().getGenerator(),bed,j.level.getBlockState(bed),j.level.random),"One original unmodified native feature invocation grows the declared tree; there is no feature reroll");
+                var bed=MunicipalForestryYard.bed(j.source);
+                if(natural){
+                    if("GROWING".equals(value(forest,"phase").toString())){
+                        h.assertTrue(ticks<72_000&&j.level.getBlockState(bed).is(Blocks.OAK_SAPLING)&&j.level.getBlockState(bed.below()).is(Blocks.DIRT),"The actual untouched commissioning seed must grow through original native random ticks within three original native days; no growth call, clock/RNG/feature/weather edit or retry");return;
+                    }
+                    h.assertTrue(j.level.getBlockState(bed).is(Blocks.OAK_LOG),"The original naturally elapsed grower owns the real native trunk");
+                }else{
+                    h.assertTrue(j.level.getBlockState(bed).is(Blocks.OAK_SAPLING)&&j.level.getBlockState(bed.below()).is(Blocks.DIRT),"The declared original native commissioning sapling and soil physically exist");
+                    h.assertTrue(TreeGrower.OAK.growTree(j.level,j.level.getChunkSource().getGenerator(),bed,j.level.getBlockState(bed),j.level.random),"One original unmodified native feature invocation grows the declared tree; there is no feature reroll");
+                }
                 h.assertTrue("STANDING".equals(value(forest,"phase").toString())&&((Map<?,?>)value(forest,"standing")).size()>1,"Only this observed successful native call admits its real tree cells");
                 grownSnapshot=CityLifeCodec.encode(j.state);h.assertTrue(grownSnapshot.equals(CityLifeCodec.encode(CityLifeCodec.decode(grownSnapshot))),"Actual observed tree cells survive the original owner codec without a second native tree");
                 money=j.state.totalGold();h.assertTrue(count(Items.OAK_LOG)==0,"No initial native log stock is supplied to this component");
@@ -113,6 +123,7 @@ public final class NativeSocietyMunicipalForestryGameTests {
             h.assertTrue(nativeHarvestProblem.isEmpty()&&damage==originalToolDamage+nativeHarvests.size()&&nativeHarvests.values().stream().filter("minecraft:oak_log"::equals).count()==1,"Each actual attended harvested tree cell has exactly its original native tool durability event");
             h.assertTrue(j.level.getEntity(acceptedLog)==null&&body.getInventory().isEmpty(),"Collected native drop is consumed into the original source barrel, with no duplicate body inventory");
             h.assertTrue(walked>0&&largest<=1.5,"Native navigation performs the actual within-source approach");
+            if(inputFinished!=null){phase=2;inputFinished.run();return;}
             var cells=(Map<?,?>)value(forest,"standing");var any=cells.values().stream().findFirst().orElseThrow();var position=(CityLifeState.Position)any.getClass().getMethod("position").invoke(any);var p=new BlockPos(position.x(),position.y(),position.z());var before=j.level.getBlockState(p);
             h.assertTrue(j.level.setBlock(p,Blocks.AIR.defaultBlockState(),3)&&j.level.setBlock(p,before,3),"The declared adversarial external edit really removes and replaces one tracked native cell");
             h.assertTrue("UNCERTAIN".equals(value(forest,"phase").toString())&&target.invoke(null,j.level,j.state,j.source)==null&&count(Items.OAK_LOG)==1,"A cold identical replacement cannot rejoin or issue another item");
@@ -121,8 +132,8 @@ public final class NativeSocietyMunicipalForestryGameTests {
         int count(Item item){int total=0;for(int i=0;i<j.sourceStock.getContainerSize();i++)if(j.sourceStock.getItem(i).is(item))total+=j.sourceStock.getItem(i).getCount();return total;}
         String describe(){return "phase="+phase+",ticks="+ticks+",denied="+denied+",accepted="+accepted+",walked="+walked+",largest="+largest;}
         void receipt(boolean passed,String error){try{
-            var row=new LinkedHashMap<String,Object>();row.put("passed",passed);row.put("scope","Native growth-call/attended harvest/drop denial/actual source-stock component only; no natural elapsed-growth or downstream/restart acceptance");row.put("error",error);row.put("description",describe());row.put("actual_harvests_in_component_calls",actualHarvests);row.put("all_actual_native_harvests",nativeHarvests.entrySet().stream().map(e->Map.of("position",e.getKey(),"block",e.getValue())).toList());row.put("native_harvest_problem",nativeHarvestProblem);row.put("original_demand",originalDemand==null?null:originalDemand.id());row.put("state",com.google.gson.JsonParser.parseString(CityLifeCodec.encode(j.state)));row.put("grown_owner",grownSnapshot);row.put("source",j.sourceStock.saveWithFullMetadata(j.level.registryAccess()).toString());row.put("body",body==null?null:body.saveWithoutId(new CompoundTag()).toString());row.put("trace",trace);
-            var dir=java.nio.file.Path.of("road-custody-evidence");java.nio.file.Files.createDirectories(dir);java.nio.file.Files.writeString(dir.resolve("native-forestry-component.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row));receiptWritten=true;
+            var row=new LinkedHashMap<String,Object>();row.put("passed",passed);row.put("scope",receiptScope);row.put("accepted_log_uuid",acceptedLog);row.put("denied_log_joins",denied);row.put("accepted_log_joins",accepted);row.put("error",error);row.put("description",describe());row.put("actual_harvests_in_component_calls",actualHarvests);row.put("all_actual_native_harvests",nativeHarvests.entrySet().stream().map(e->Map.of("position",e.getKey(),"block",e.getValue())).toList());row.put("native_harvest_problem",nativeHarvestProblem);row.put("original_demand",originalDemand==null?null:originalDemand.id());row.put("state",com.google.gson.JsonParser.parseString(CityLifeCodec.encode(j.state)));row.put("grown_owner",grownSnapshot);row.put("source",j.sourceStock.saveWithFullMetadata(j.level.registryAccess()).toString());row.put("body",body==null?null:body.saveWithoutId(new CompoundTag()).toString());row.put("trace",trace);
+            var dir=java.nio.file.Path.of("road-custody-evidence");java.nio.file.Files.createDirectories(dir);java.nio.file.Files.writeString(dir.resolve(receiptName),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row));receiptWritten=true;
         }catch(Exception evidence){throw new IllegalStateException(evidence);}}
         public void close(){if(closed)return;if(!receiptWritten)receipt(false,"Native component stopped before acceptance (including unchanged tick-limit failure)");closed=true;NeoForge.EVENT_BUS.unregister(joined);NeoForge.EVENT_BUS.unregister(changed);j.close();}
     }

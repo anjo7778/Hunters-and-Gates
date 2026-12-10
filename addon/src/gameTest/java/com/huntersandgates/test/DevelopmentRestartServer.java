@@ -27,7 +27,7 @@ public final class DevelopmentRestartServer {
         try {
             if(!ModList.get().isLoaded("hunter_society")||!ModList.get().isLoaded("slrforge"))
                 throw new IllegalStateException("Development restart requires the original Society and SLR owners");
-            Class.forName(Boolean.getBoolean("huntersgates.municipalRoadCasualtyRestart")?"com.huntersandgates.test.NativeSocietyRoadCasualtyRestartGameTests":Boolean.getBoolean("huntersgates.municipalRoadWorkRestart")?"com.huntersandgates.test.NativeSocietyMunicipalRoadWorkRestartGameTests":Boolean.getBoolean("huntersgates.municipalConduitRestart")
+            Class.forName(Boolean.getBoolean("huntersgates.municipalForestryNatural")?"com.huntersandgates.test.NativeSocietyForestryNaturalDedicatedGameTests":Boolean.getBoolean("huntersgates.municipalRoadCasualtyRestart")?"com.huntersandgates.test.NativeSocietyRoadCasualtyRestartGameTests":Boolean.getBoolean("huntersgates.municipalRoadWorkRestart")?"com.huntersandgates.test.NativeSocietyMunicipalRoadWorkRestartGameTests":Boolean.getBoolean("huntersgates.municipalConduitRestart")
                     ?"com.huntersandgates.test.NativeSocietyMunicipalConduitRestartGameTests":"com.huntersandgates.test.NativeSocietyDevelopmentRestartGameTests")
                     .getMethod("start",MinecraftServer.class).invoke(null,event.getServer());
         } catch(Throwable failure) {

@@ -402,6 +402,28 @@ def preparation_command(repo, java, profile):
             "-Dorg.gradle.jvmargs=-Xmx1536m", *flags, *TASKS]
 
 
+def baseline_runtime_pins(lock, extra, profile):
+    """Select the declared baseline before interpreting registry-specific IDs."""
+    require(profile in PROFILES, "Unknown native runtime profile")
+    mods = lock["mods"] + lock.get("external_runtime", []) + extra["mods"]
+    require(all(m.get("runtimeGroup") in (None, "cities", "transport", "food", "currency") for m in mods),
+            "Unreviewed runtime dependency group")
+    pins = {}
+    for mod in mods:
+        if mod.get("runtimeGroup") not in (None, "cities", "transport"):
+            continue
+        project = mod.get("projectID")
+        require(type(project) is int and project > 0, "Missing baseline native project identity")
+        if project in pins:
+            fields = ("filename", "size", "sha256", "runtimeGroup")
+            require(all(pins[project].get(k) == mod.get(k) for k in fields),
+                    "Conflicting duplicate baseline runtime pin")
+        pins[project] = mod
+    if profile == "absent":
+        pins.pop(1686831, None)
+    return pins
+
+
 def launch_inventory(repo, profile, source, java):
     directory = repo / "addon/build/moddev"
     files = {name: file_sha(directory / name) for name in LAUNCH_FILES}
@@ -450,11 +472,7 @@ def launch_inventory(repo, profile, source, java):
     lock = json.loads((repo / "pack.lock.json").read_text()); extra = json.loads((repo / "addon/dependencies.lock.json").read_text())
     require(lock.get("minecraft") == "1.21.1" and lock.get("neoforge") == "21.1.259" and extra.get("schema") == 1,
             "Unreviewed native dependency schema")
-    pins = {m["projectID"]: m for m in lock["mods"] + lock.get("external_runtime", []) + extra["mods"]}
-    require(all(m.get("runtimeGroup") in (None, "cities", "transport", "food", "currency") for m in pins.values()),
-            "Unreviewed runtime dependency group")
-    selected = {p: m for p, m in pins.items() if m.get("runtimeGroup") in (None, "cities", "transport")
-                and (profile == "present" or p != 1686831)}
+    selected = baseline_runtime_pins(lock, extra, profile)
     actual_mods = [p.name for p in paths if p.parent == repo / "addon/.runtime-libs"]
     require(Counter(actual_mods) == Counter(m["filename"] for m in selected.values()), "Wrong full native runtime dependencies")
     require(1679201 in selected and (1686831 in selected) == (profile == "present"), "Missing generator native dependency")

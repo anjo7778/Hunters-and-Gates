@@ -38,6 +38,27 @@ reader controls pass. These checks launch no Minecraft process and do not turn
 the failed original run into a pass. The original failed log and archive remain
 retained.
 
+The separate complete-native host on `9f2b0396` also fails before Minecraft
+launch, after successful compilation: its pin map indexes every optional
+Modrinth food dependency by a nonexistent CurseForge `projectID`. Selection now
+validates all declared runtime groups and chooses only the existing explicit
+baseline before reading registry-specific IDs. Exact classpath multiplicity,
+artifact sizes/hashes and Society-only profile difference remain mandatory.
+Identical duplicate pins are accepted; conflicting duplicate pins, unknown
+groups and unidentified baseline artifacts fail closed. All 20 inventory-reader
+controls pass, including four added runtime-selection controls. The original
+pre-launch failure remains a failure, with its log and archive retained.
+
+The ordinary PR native job separately records 1,471/1,471 passing cases with
+Society and 809/810 without it. The sole absence-profile failure is the original
+native airplane return deadline: first departure occurs at fixture tick 3695,
+real destination arrival at 5524, and the same aircraft remains moving toward
+its origin at the unchanged 6900 deadline. Its full original path, scalar
+observations and XML remain retained. No aircraft timetable, native clock,
+physics, route geometry, arrival predicate or 6900/7000-tick bound is changed.
+This source-specific failed job does not qualify both profiles or the complete
+current-source gate.
+
 Full current-source city/transport inventories, generated municipal production,
 water refill, paid services, recurring autonomy and independent restart remain
 required. This dated section records immutable source-specific evidence, not a

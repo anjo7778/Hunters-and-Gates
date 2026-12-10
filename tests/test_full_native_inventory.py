@@ -203,6 +203,41 @@ class FullNativeInventoryTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed baseline economy exclusions"):
                     gate.profile_exclusions(root, "present")
 
+    def test_baseline_runtime_accepts_foreign_registry_economy_pins_without_loading_them(self):
+        native = dict(projectID=1, filename="native.jar", size=2, sha256="a" * 64)
+        society = dict(projectID=1686831, filename="society.jar", size=3, sha256="b" * 64)
+        foreign = dict(modrinthProjectID="food-project", runtimeGroup="food", filename="food.jar")
+        optional_same_id = dict(native, runtimeGroup="currency", sha256="c" * 64)
+        lock = dict(mods=[native, society], external_runtime=[foreign, optional_same_id])
+        self.assertEqual({1: native, 1686831: society}, gate.baseline_runtime_pins(lock, dict(mods=[]), "present"))
+        self.assertEqual({1: native}, gate.baseline_runtime_pins(lock, dict(mods=[]), "absent"))
+
+    def test_baseline_runtime_rejects_unknown_groups_and_idless_native_pins(self):
+        for mod, message in ((dict(runtimeGroup="unreviewed"), "Unreviewed runtime dependency group"),
+                             (dict(runtimeGroup="cities", filename="unidentified.jar"), "Missing baseline native project identity")):
+            with self.subTest(mod=mod), self.assertRaisesRegex(ValueError, message):
+                gate.baseline_runtime_pins(dict(mods=[], external_runtime=[mod]), dict(mods=[]), "present")
+
+    def test_baseline_runtime_deduplicates_only_the_same_exact_artifact(self):
+        native = dict(projectID=1, filename="native.jar", size=2, sha256="a" * 64)
+        lock = dict(mods=[native], external_runtime=[])
+        self.assertEqual({1: native}, gate.baseline_runtime_pins(lock, dict(mods=[deepcopy(native)]), "present"))
+        for field, value in (("filename", "other.jar"), ("size", 3), ("sha256", "b" * 64), ("runtimeGroup", "transport")):
+            changed = dict(native, **{field: value})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Conflicting duplicate baseline runtime pin"):
+                gate.baseline_runtime_pins(lock, dict(mods=[changed]), "present")
+
+    def test_actual_baseline_runtime_pins_keep_society_as_the_only_profile_difference(self):
+        repo = Path(__file__).resolve().parents[1]
+        lock = json.loads((repo / "pack.lock.json").read_text(encoding="utf-8"))
+        extra = json.loads((repo / "addon/dependencies.lock.json").read_text(encoding="utf-8"))
+        present = gate.baseline_runtime_pins(lock, extra, "present")
+        absent = gate.baseline_runtime_pins(lock, extra, "absent")
+        self.assertEqual({1686831}, present.keys() - absent.keys())
+        self.assertEqual({p: m for p, m in present.items() if p != 1686831}, absent)
+        self.assertIn(1679201, present)
+        self.assertTrue(all(m.get("runtimeGroup") in (None, "cities", "transport") for m in present.values()))
+
     def test_current_source_generators_and_exclusions_are_reviewed(self):
         repo = Path(__file__).resolve().parents[1]
         rows = {row["class_name"]: row for root in gate.SOURCE_ROOTS for path in (repo / root).rglob("*.java")

@@ -262,7 +262,7 @@ public final class RoadConstructionPlan {
         if (!points.isEmpty()) {
             boolean geographic=terrain.countries().stream().allMatch(c->c.geography()!=null);
             var anchors=new HashSet<Integer>();
-            if(geographic)for(var anchor:roads.snapshot().anchors())if(grades.containsKey(anchor.site())){
+            if(geographic)for(var anchor:roads.snapshot().anchors()){
                 Integer index=indices.get(anchor.anchors().junction().point());if(index!=null)anchors.add(index);
             }
             Set<Integer> reached=new HashSet<>();int components=0;
@@ -272,7 +272,7 @@ public final class RoadConstructionPlan {
                 while(!pending.isEmpty())for(Link next:adjacent.get(pending.remove()))if(reached.add(next.to())){
                     admittedAnchor|=anchors.contains(next.to());pending.add(next.to());
                 }
-                if(geographic&&!admittedAnchor)throw new IllegalArgumentException("Geographic construction contains a disconnected street or access spur without an admitted original road anchor");
+                if(geographic&&!admittedAnchor)throw new IllegalArgumentException("Geographic construction contains a disconnected street or access spur without an original frozen road anchor");
                 if(!geographic&&components>1)throw new IllegalArgumentException("Construction contains a disconnected street or access spur");
             }
         }

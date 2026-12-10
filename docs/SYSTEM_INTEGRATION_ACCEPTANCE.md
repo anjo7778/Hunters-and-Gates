@@ -1,0 +1,97 @@
+# Exact-source system integration acceptance
+
+The current system integration PR requires twenty-three execution leaves in the
+powers workflow and an independent compatibility receipt. This is the current
+gate inventory; the twelve-leaf descriptions in the historical sections of
+`SYSTEM_INTEGRATION_STABILITY.md` describe earlier development stages.
+
+## One candidate and one complete attempt
+
+For `integration/system-stability-*` pull requests, every powers leaf executes
+the actual `github.sha` synthetic merge checkout. The gate validates that
+checkout's ordered PR base/head parents and tree. GitHub's job API reports the
+PR head in `head_sha`; that field alone is not proof of the checked-out merge.
+
+The original workshop workflows are reused with `integration_candidate: true`.
+Their `EXACT_SOURCE`, checkout and native verifier arguments select the same
+merge SHA as powers and compatibility. Their ordinary Phase 6 and final Phase 4
+branch behavior still uses the original head checkout. Integration calls have
+separate concurrency groups so a standalone workflow with skipped feature-only
+jobs cannot cancel a real integration call.
+
+All required leaves and critical steps must complete successfully in the same
+powers run and attempt. Missing jobs, skipped native work, cancelled or unfinished
+leaves, a different head/run/attempt, duplicate jobs and unknown execution leaves
+block the receipt. Partial reruns cannot borrow successful leaves from an older
+attempt. Existing original evidence verifiers remain mandatory.
+
+| Powers dependency group | Required execution leaves | Scope |
+| --- | ---: | --- |
+| `build-and-test` | 1 | Build, complete ordinary native tests, authentic God and NPC Aegis acquisitions, optional Society absence, packaging |
+| `native-staff` | 1 | Native staff registries, control/combat behavior and original rendered evidence |
+| `client-smoke` | 1 | Original rendered client, appearance and history checks, plus actual diagnostics command/widgets/refresh/rejoin and original text pixels |
+| `city-smoke` | 4 | Actual city save/rejoin, two generation orders and city-disabled controls |
+| `modern-smoke` | 5 | Full native transport, rendered paid journeys, coastal ferry and two independent modern orders |
+| `native-city-smoke` | 7 | Provider present/absent, two rendered seeds, geographic native/rendered proofs, native street navigation and paid parking owner/custody recovery |
+| `workshop-preflight` | 2 | Original Linux workshop diagnostic plus actual Windows native/save qualification |
+| `workshop-restart` | 2 | All six original custody boundaries across separate native JVMs on Linux and Windows |
+
+The strict inventory is defined by `tools/integration_acceptance.py`; the powers
+workflow's acceptance job waits for all eight groups.
+
+The native-street leaf retains its original road execution and verification
+steps, then requires the separate paid parking proof and independent verifier.
+Its original 35-minute job bound is unchanged. A road-only success cannot
+qualify the new endpoint integration. The parking proof retains actual native
+owner files, exact source/classes/runtime, paid taxi and parcel identities,
+commissioning interruption recovery and original Living Time continuity.
+See `modern-city-overhaul/NATIVE_PARKING_ACCEPTANCE.md` for its complete contract.
+
+## Original Windows and restart gates
+
+The Windows workshop leaf retains the original Java 21 execution requirements:
+all nine named atomic-save/checkpoint unit cases, an actual
+`sun.nio.fs.WindowsFileSystemProvider` lock denial followed by recovery, original
+NPC Aegis acquisition, and every required native workshop case including ordinary
+autonomous scheduler ticks. Its independent verifier rejects failures, skipped
+cases, duplicates, a different source and a non-Windows provider.
+
+The restart matrix retains both original operating systems and every original
+custody boundary. It launches normal dedicated native processes, interrupts and
+reopens the same saved worlds, and requires the original process/provider
+receipts. A same-process saved-data round trip is not sufficient for this gate.
+The original 30-minute Linux preflight, 40-minute Windows qualification and
+45-minute restart job bounds are unchanged.
+
+The restart producer and verifier require the current explicit
+`pack-cities-transport-society-legacy-city-provider-no-tacz` compilation profile.
+God acquisition and its delegated NPC source checks likewise require the explicit
+legacy provider token in their original city/transport combinations. The older
+profile without a provider token, native provider preview, terrain, currency,
+TaCZ and Society-absent profiles cannot supply these receipts. Historical
+evidence keeps its original source and profile; it is not relabeled as current
+acceptance.
+
+## Receipt reconciliation and remaining release work
+
+`tools/integration_receipts.py` requires successful powers and compatibility
+receipts for the same PR number, base, head, checkout and tree. The two receipts
+must come from distinct original workflow runs. It rejects a previous
+nineteen-leaf powers inventory or a head-only checkout offered for the required
+merge. Download the artifacts from their original Actions runs and independently
+verify those runs and the current PR identity; the local receipt matcher checks
+contents, not artifact provenance.
+
+These gates add Windows and real native restart execution to the combined
+candidate. They do not publish a release, change pack pins, install into a user
+instance or activate a world. The separate published-pack delivery workflow
+still verifies the real pinned JAR install/update/rollback transaction on
+Windows. Review, published-byte delivery, any required native legacy-save
+migration/backup qualification, release and separate activation must be completed
+for their own exact reviewed candidate.
+
+A locally filtered GameTest is useful for resolving a specific native failure,
+but the original unfiltered workflows remain required. Original rendered frames
+must come from an actual client, Windows file-provider evidence must come from
+Windows, and native process-restart evidence must come from separate native
+processes. Fixture/unit checker tests are not substitutes for those receipts.

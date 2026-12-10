@@ -130,6 +130,8 @@ jobs:
               'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
               'profiles': funds_retention}, indent=2) + '\n')
           PY
+          python tools/retain_native_observations.py --source addon/build/gametest-world/logs/latest.log --output addon/build/modern-native-evidence --profile full
+          python tools/retain_native_observations.py --source addon/build/gametest-without-society/logs/latest.log --output addon/build/modern-native-evidence --profile without-society
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
@@ -170,7 +172,9 @@ jobs:
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
       - name: Collect bounded scrubbed client diagnostics
         if: always()
-        run: python tools/verify_modern_smoke.py --collect-only
+        run: |
+          python tools/verify_modern_smoke.py --collect-only
+          python tools/retain_native_observations.py --source addon/build/modern-test-world/logs/latest.log --output addon/build/modern-test-world/modern-evidence --profile rendered-journeys
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:

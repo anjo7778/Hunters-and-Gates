@@ -50,7 +50,7 @@ All native results are pending until their actual runs and independent readers p
 ## Publication boundary
 
 Open a draft PR targeting `feature/modern-city-overhaul`. Do not merge main, publish
-a release or activate a managed player instance. Keep Dev003â€“Dev006 and all user
+a release or activate a managed player instance. Keep Dev003Ã¢â‚¬â€œDev006 and all user
 saves intact. Prior source-specific results remain historical component evidence,
 not acceptance for this replacement. Full construction, same-world reopening,
 infrastructure compatibility and cold/warm startup checks must all pass before this
@@ -77,7 +77,7 @@ remain UNSURVEYED until the existing physical owners admit them.
 This component is opt-in through `-PcityGeographicCandidate=true` with the existing
 full construction profile. Unselected worlds retain their original rectangular
 geography and native context selection. Native floor/surface survey pairs use one
-original Tellus column, matching CityWorldâ€™s original terrain bridge even while
+original Tellus column, matching CityWorldÃ¢â‚¬â„¢s original terrain bridge even while
 native early height queries would return a spawn placeholder. Per-platmap native low/mid/high-rise contexts respond to admitted radius
 and preserve their original park, lot and spacing behavior; the existing native
 mask controls admission, so opening a stock/legacy CityWorld is not sufficient to
@@ -119,7 +119,7 @@ policy guard. Source f5ab1d06 preserves that guard and legacy policy strings whi
 binding the full geographic policy through SHA-256. Its actual paired terrain
 column and policy regressions passed in both original projection modes (four native
 executions). The next fresh world completed real geographic sampling but failed
-at constructionâ€™s obsolete single-connected-network assumption. Both failed worlds,
+at constructionÃ¢â‚¬â„¢s obsolete single-connected-network assumption. Both failed worlds,
 logs, original saved owners and crash reports are retained. The corrected geographic
 construction allows separate components only when each contains an original road
 anchor for an admitted city, and retains orphan rejection and legacy connectivity.
@@ -131,7 +131,7 @@ identity. It rejects frozen water and solid waterlogged obstructions. The existi
 infrastructure owner persists strict schema-three proofs and rechecks them on
 reopen; legacy schemas and their fingerprint text remain unchanged. Coastal geometry
 rejects land hidden between sample corners and requires attachment to the source
-cityâ€™s exact polygon component. Geographic harbor grade preferences now use only
+cityÃ¢â‚¬â„¢s exact polygon component. Geographic harbor grade preferences now use only
 the same country and landmass. The broader normal JVM cohort and all four optional
 source compiles pass; actual native state/codec cases and a new full geographic world
 remain pending. These changes do not certify operational water routes or generated
@@ -296,3 +296,30 @@ clipboard placement returns false. Corrupt call identities and escaped final
 writes still fail explicitly. No reservation is relaxed, no replacement building
 is written, and nested accepted call scopes keep their own guards. The new native
 regression and fresh full-world retry remain pending; no pass is claimed.
+
+
+## Accepted integration reconciliation
+
+The candidate now reconciles accepted integration commit de4a3b1b through its
+existing single provider-admission and provider-neutral street interfaces. The
+native adapter publishes requested immutable geometry, zero observed native
+anchor samples, and its original saved policy digest. Unbound third-party worlds
+retain the accepted closed/default behavior; no parallel street owner is added.
+The accepted original salary-aware equipment conservation correction is retained
+unchanged rather than duplicated in city code.
+
+Native parking schema three keeps its strict source envelope. The older isolated
+full-water schema three is recognized only by its exact water-policy envelope;
+new full-water data writes schema four. Mixed envelopes remain quarantined with
+original bytes. The same native full-construction owner must restore its original
+healthy survey, provider binding and activation. It reads the existing generation
+failure boundary without creating or publishing an owner: a healthy empty record
+is valid, while failed, malformed and durable-failure records still stop restore.
+Actual same-world native reopening remains required.
+
+The first combined compilation's two adapter-resolution errors are preserved.
+The corrected four optional source compiles/module-isolation check and32focused
+JVM cases pass, followed separately by14accepted parking/street JVM cases.
+Quarantine restore controls and the source-matched native component/full-world
+runs are pending. None of these results closes geographic schema-four acceptance,
+terrain/coastal completeness, actual reopening or matched cold/warm startup.

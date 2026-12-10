@@ -2,11 +2,14 @@ package com.huntersandgates.worldgen.provider;
 
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Predicate;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
 
-/** Generator metadata only. Existing country, property, population and transport owners remain authoritative. */
+/** Native metadata and read-only material policy. Existing country, property, population and transport owners remain authoritative. */
 public interface CityGenerationProvider {
     ResourceLocation id();
     String version();
@@ -14,6 +17,24 @@ public interface CityGenerationProvider {
     boolean supports(ServerLevel level);
     /** Called on the server thread at world admission; includes resolved settings, not just a preset name. */
     String configurationHash(ServerLevel level);
+    /**
+     * Snapshot the material policy for loaded street inspection without planning
+     * terrain or requesting chunks. Callers must first verify this provider's
+     * saved binding and the column's native road lot, then independently inspect
+     * shape, support, fluid and headroom. This filter grants no route admission.
+     * Providers that do not publish a wider bound policy remain asphalt-only.
+     */
+    default Predicate<BlockState> streetSurfaceMaterials(ServerLevel level) {
+        var asphalt=ResourceLocation.fromNamespaceAndPath("roads","asphalt");
+        return state->state!=null&&asphalt.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+    }
+    /** Optional explicit endpoint capability, never inferred from a generic
+     * lot name by the infrastructure owner. Materials still need loaded shape,
+     * support and pedestrian headroom checks. This grants no public property. */
+    default boolean nativeParkingLot(Lot lot) { return false; }
+    default Predicate<BlockState> nativeParkingAccessMaterials(ServerLevel level,boolean parkingLot) {
+        return state->false;
+    }
     /** Geographic generators may anchor new political geography at their actual native projected spawn. */
     default Optional<Origin> countryOrigin(ServerLevel level){return Optional.empty();}
     record Origin(int x,int z){

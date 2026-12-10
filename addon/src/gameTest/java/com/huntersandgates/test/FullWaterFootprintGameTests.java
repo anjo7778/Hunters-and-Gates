@@ -50,7 +50,15 @@ public final class FullWaterFootprintGameTests {
         var plan=InfrastructurePlan.create(17,terrain.countries(),cities,terrain,roads,coasts);
         var saved=InfrastructureSavedData.create(plan,true);var tag=saved.save(new net.minecraft.nbt.CompoundTag(),h.getLevel().registryAccess());
         var loaded=InfrastructureSavedData.load(tag,h.getLevel().registryAccess());
-        h.assertTrue(tag.getInt("schema")==3&&loaded.healthy()&&loaded.fullWaterFootprints()&&loaded.plan().fingerprint().equals(plan.fingerprint()),"Exact original evidence and policy survive the native codec");
+        h.assertTrue(tag.getInt("schema")==4&&loaded.healthy()&&loaded.fullWaterFootprints()&&loaded.plan().fingerprint().equals(plan.fingerprint()),"Exact original evidence and policy survive the native codec");
+        var candidateV3=tag.copy();candidateV3.putInt("schema",3);
+        var restoredV3=InfrastructureSavedData.load(candidateV3,h.getLevel().registryAccess());
+        h.assertTrue(restoredV3.healthy()&&restoredV3.fullWaterFootprints()&&restoredV3.plan().fingerprint().equals(plan.fingerprint()),
+                "Previously saved candidate water schema three remains explicit and distinct from accepted native parking schema three");
+        var ambiguous=candidateV3.copy();ambiguous.putString("source",com.huntersandgates.city.infrastructure.NativeParkingEndpoint.POLICY);
+        var refused=InfrastructureSavedData.load(ambiguous,h.getLevel().registryAccess());
+        h.assertTrue(!refused.healthy()&&refused.save(new net.minecraft.nbt.CompoundTag(),h.getLevel().registryAccess()).equals(ambiguous),
+                "A mixed native-parking/water envelope cannot borrow either owner's schema or erase its original bytes");
         var coast=loaded.plan().coasts().getFirst();water.requireReplay(coast.footprint(),coast.waterY(),4,coast.fullWater());
         var erased=tag.copy();erased.putInt("schema",2);erased.remove("water_policy");
         h.assertTrue(!InfrastructureSavedData.load(erased,h.getLevel().registryAccess()).healthy(),"Erased policy cannot silently fall back to legacy admission");
@@ -59,4 +67,18 @@ public final class FullWaterFootprintGameTests {
         h.assertTrue(!rejected.healthy()&&rejected.save(new net.minecraft.nbt.CompoundTag(),h.getLevel().registryAccess()).equals(missing),"Incomplete evidence is quarantined with its original native bytes");
         h.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void fullWaterFootprintRestoreChecksQuarantineWithoutCreatingAnOwner(GameTestHelper h){
+        var level=h.getLevel();
+        var factory=new net.minecraft.world.level.saveddata.SavedData.Factory<com.huntersandgates.city.infrastructure.ModernGenerationQuarantine>(
+                ()->{throw new AssertionError("A read-only restore check cannot create a native construction owner");},
+                com.huntersandgates.city.infrastructure.ModernGenerationQuarantine::load,null);
+        var before=level.getDataStorage().get(factory,com.huntersandgates.city.infrastructure.ModernGenerationQuarantine.NAME);
+        boolean dirty=before!=null&&before.isDirty();
+        com.huntersandgates.city.infrastructure.ModernGenerationQuarantine.requireSavedUsable(level);
+        var after=level.getDataStorage().get(factory,com.huntersandgates.city.infrastructure.ModernGenerationQuarantine.NAME);
+        h.assertTrue(before==after&&(after==null||after.isDirty()==dirty),"Actual native restore validation reads the existing failure boundary without creating, replacing or dirtying its owner");
+        h.succeed();
+    }
+
 }

@@ -75,6 +75,7 @@ public final class MonsterDisasters {
         public long startedDay() { return startedDay; }
         public long detectedDay() { return detectedDay; }
         public long changedDay() { return changedDay; }
+        public long latestExternalDay() { return latestExternalDay; }
         public long lastExpansionDay() { return lastExpansionDay; }
         public long clearedDay() { return clearedDay; }
         public Phase phase() { return phase; }

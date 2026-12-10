@@ -17,10 +17,18 @@ public final class InfrastructureSavedData extends SavedData {
     private final CompoundTag preserved;
     private final boolean unreadable;
     private final boolean fullWaterFootprints;
-    private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable,boolean fullWaterFootprints){this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;this.fullWaterFootprints=fullWaterFootprints;}
+    private final UUID nativeCommissioner;
+    private boolean nativeCommitted;
+    private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable){this(plan,completed,preserved,unreadable,false,null,false);}
+    private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable,boolean fullWaterFootprints){this(plan,completed,preserved,unreadable,fullWaterFootprints,null,false);}
+    private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable,UUID commissioner,boolean committed){this(plan,completed,preserved,unreadable,false,commissioner,committed);}
+    private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable,boolean fullWaterFootprints,UUID commissioner,boolean committed){
+        this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;this.fullWaterFootprints=fullWaterFootprints;this.nativeCommissioner=commissioner;this.nativeCommitted=committed;
+    }
     public static InfrastructureSavedData create(InfrastructurePlan plan){return create(plan,false);}
     public static InfrastructureSavedData create(InfrastructurePlan plan,boolean fullWaterFootprints){
         Objects.requireNonNull(plan);
+        if(plan.nativePlan())throw new IllegalArgumentException("Native plans require explicit commissioning");
         if(fullWaterFootprints&&(plan.coasts().stream().anyMatch(s->s.fullWater()==null)||plan.islands().stream().anyMatch(s->s.fullWater()==null)))
             throw new IllegalArgumentException("Complete native water evidence is required for every admitted reservation");
         if(!fullWaterFootprints&&(plan.coasts().stream().anyMatch(s->s.fullWater()!=null)||plan.islands().stream().anyMatch(s->s.fullWater()!=null)))
@@ -29,21 +37,33 @@ public final class InfrastructureSavedData extends SavedData {
     }
     public boolean fullWaterFootprints(){return healthy()&&fullWaterFootprints;}
     public static InfrastructureSavedData unreadableFile(){return new InfrastructureSavedData(null,Set.of(),null,true,false);}
+    public static InfrastructureSavedData prepareNative(InfrastructurePlan plan,UUID commissioner){
+        if(plan==null||!plan.nativePlan()||commissioner==null)throw new IllegalArgumentException("Native commissioning requires its exact authorized manifest");
+        var value=new InfrastructureSavedData(plan,Set.of(),null,false,commissioner,false);value.setDirty();return value;
+    }
+    public Optional<UUID> nativeCommissioner(){return Optional.ofNullable(nativeCommissioner);}
+    public boolean nativeCommitted(){return healthy()&&plan.nativePlan()&&nativeCommitted;}
+    public void commitNative(){if(!healthy()||!plan.nativePlan()||nativeCommissioner==null)throw new IllegalStateException("No authorized native manifest");if(!nativeCommitted){nativeCommitted=true;setDirty();}}
     public boolean healthy(){return plan!=null&&preserved==null&&!unreadable;}
     public InfrastructurePlan plan(){if(!healthy())throw new IllegalStateException("Infrastructure is preserved but unavailable");return plan;}
     public boolean complete(int x,int z){return healthy()&&completed.contains(InfrastructurePlan.chunkKey(x,z));}
     public int completedChunks(){return completed.size();}
-    public void markComplete(int x,int z){if(!healthy()||!plan.reservesChunk(x,z))throw new IllegalArgumentException("Completion outside saved reservations");if(completed.add(InfrastructurePlan.chunkKey(x,z)))setDirty();}
+    public void markComplete(int x,int z){if(!healthy()||plan.nativePlan()||!plan.reservesChunk(x,z))throw new IllegalArgumentException("Completion outside saved reservations");if(completed.add(InfrastructurePlan.chunkKey(x,z)))setDirty();}
     public boolean ready(String id){
-        if(!healthy())return false;var f=plan.facility(id).orElse(null);if(f==null)return false;var b=f.footprint();
+        if(!healthy())return false;var f=plan.facility(id).orElse(null);if(f==null)return false;if(plan.nativePlan())return nativeCommitted;var b=f.footprint();
         for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)if(!complete(x,z))return false;return true;
     }
     public static InfrastructureSavedData load(CompoundTag tag,HolderLookup.Provider provider){
         try{
             int schema=integer(tag,"schema");
+            // Schema three was independently used by the accepted native parking
+            // owner and the isolated full-water candidate. Their strict envelopes
+            // differ; preserve both explicitly and write new full-water saves as four.
+            if(schema==3&&tag.contains("source"))return loadNative(tag);
+            boolean fullWater=schema==4||schema==3&&tag.contains("water_policy");
             if(schema==1)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
             else if(schema==2)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed");
-            else if(schema==3){
+            else if(fullWater){
                 exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed","water_policy");
                 if(!FullWaterFootprint.POLICY.equals(string(tag,"water_policy",64)))throw new IllegalArgumentException("Unknown complete native water policy");
             }else throw new IllegalArgumentException("Unknown infrastructure schema");
@@ -66,31 +86,32 @@ public final class InfrastructureSavedData extends SavedData {
                 omissions.add(new InfrastructurePlan.Omission(new SiteKey(integer(o,"country"),integer(o,"city")),FacilityKind.valueOf(string(o,"kind",32)),string(o,"reason",32)));
             }
             List<CoastalSurvey.Site> coasts=new ArrayList<>();for(Tag entry:list(tag,"coasts",288)){
-                CompoundTag c=(CompoundTag)entry;if(schema==3)exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples","full_water");else exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples");
+                CompoundTag c=(CompoundTag)entry;if(fullWater)exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples","full_water");else exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples");
                 List<com.huntersandgates.worldgen.CityTerrainSurvey.Sample> samples=new ArrayList<>();for(Tag value:list(c,"samples",9)){
                     CompoundTag s=(CompoundTag)value;exact(s,"x","z","floor","surface");samples.add(new com.huntersandgates.worldgen.CityTerrainSurvey.Sample(integer(s,"x"),integer(s,"z"),integer(s,"floor"),integer(s,"surface")));
                 }
-                coasts.add(new CoastalSurvey.Site(new SiteKey(integer(c,"country"),integer(c,"city")),new InfrastructurePlan.Footprint(integer(c,"min_x"),integer(c,"min_z"),integer(c,"max_x"),integer(c,"max_z")),integer(c,"water_y"),samples,schema==3?readWater(c):null));
+                coasts.add(new CoastalSurvey.Site(new SiteKey(integer(c,"country"),integer(c,"city")),new InfrastructurePlan.Footprint(integer(c,"min_x"),integer(c,"min_z"),integer(c,"max_x"),integer(c,"max_z")),integer(c,"water_y"),samples,fullWater?readWater(c):null));
             }
             List<IslandSurvey.Site> islands=new ArrayList<>();if(schema>=2)for(Tag entry:list(tag,"islands",IslandSurvey.MAX_SITES)){
-                CompoundTag c=(CompoundTag)entry;if(schema==3)exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples","full_water");else exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples");
+                CompoundTag c=(CompoundTag)entry;if(fullWater)exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples","full_water");else exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples");
                 List<com.huntersandgates.worldgen.CityTerrainSurvey.Sample> samples=new ArrayList<>();for(Tag value:list(c,"samples",9)){
                     CompoundTag s=(CompoundTag)value;exact(s,"x","z","floor","surface");samples.add(new com.huntersandgates.worldgen.CityTerrainSurvey.Sample(integer(s,"x"),integer(s,"z"),integer(s,"floor"),integer(s,"surface")));
                 }
-                islands.add(new IslandSurvey.Site(new SiteKey(integer(c,"country"),integer(c,"city")),new InfrastructurePlan.Footprint(integer(c,"min_x"),integer(c,"min_z"),integer(c,"max_x"),integer(c,"max_z")),integer(c,"water_y"),samples,schema==3?readWater(c):null));
+                islands.add(new IslandSurvey.Site(new SiteKey(integer(c,"country"),integer(c,"city")),new InfrastructurePlan.Footprint(integer(c,"min_x"),integer(c,"min_z"),integer(c,"max_x"),integer(c,"max_z")),integer(c,"water_y"),samples,fullWater?readWater(c):null));
             }
             InfrastructurePlan plan=InfrastructurePlan.restore(seed,geometry,road,facilities,omissions,coasts,islands,hash);
             if(!tag.contains("completed",Tag.TAG_LONG_ARRAY))throw new IllegalArgumentException("Invalid completion array");
             long[] receipts=tag.getLongArray("completed");long maximum=facilities.stream().mapToLong(f->f.footprint().chunks()).sum();
             if(receipts.length>maximum)throw new IllegalArgumentException("Too many completion receipts");
             Set<Long> completed=new HashSet<>();for(long key:receipts)if(!plan.reservesChunk((int)key,(int)(key>>32))||!completed.add(key))throw new IllegalArgumentException("Invalid completion receipt");
-            return new InfrastructureSavedData(plan,completed,null,false,schema==3);
+            return new InfrastructureSavedData(plan,completed,null,false,fullWater);
         }catch(IllegalArgumentException|IllegalStateException malformed){return new InfrastructureSavedData(null,Set.of(),tag.copy(),false,false);}
     }
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){
         if(unreadable)throw new IllegalStateException("Unreadable infrastructure file cannot be overwritten");
         if(preserved!=null)return preserved.copy();
-        tag.putInt("schema",fullWaterFootprints?3:2);if(fullWaterFootprints)tag.putString("water_policy",FullWaterFootprint.POLICY);tag.putLong("seed",plan.seed());tag.putString("geometry",plan.geometryFingerprint());tag.putString("roads",plan.roadFingerprint());tag.putString("fingerprint",plan.fingerprint());
+        if(plan.nativePlan())return saveNative(tag);
+        tag.putInt("schema",fullWaterFootprints?4:2);if(fullWaterFootprints)tag.putString("water_policy",FullWaterFootprint.POLICY);tag.putLong("seed",plan.seed());tag.putString("geometry",plan.geometryFingerprint());tag.putString("roads",plan.roadFingerprint());tag.putString("fingerprint",plan.fingerprint());
         ListTag facilities=new ListTag();for(var f:plan.facilities()){
             CompoundTag value=new CompoundTag();value.putString("id",f.id());value.putInt("country",f.countryId());value.putInt("city",f.cityId());value.putString("kind",f.kind().name());
             value.putInt("min_x",f.footprint().minX());value.putInt("min_z",f.footprint().minZ());value.putInt("max_x",f.footprint().maxX());value.putInt("max_z",f.footprint().maxZ());value.putInt("y",f.groundY());value.putString("facing",f.facing().name());value.putString("template",f.templateId());
@@ -119,6 +140,44 @@ public final class InfrastructureSavedData extends SavedData {
         Objects.requireNonNull(proof,"Original complete water evidence is missing");CompoundTag value=new CompoundTag();
         value.putString("policy",proof.policy());value.putInt("width",proof.width());value.putInt("depth",proof.depth());value.putInt("water_y",proof.waterY());
         value.putInt("minimum_depth",proof.minimumWaterDepth());value.putInt("clearance",proof.clearance());value.putInt("columns",proof.columns());value.putString("sha256",proof.sha256());return value;
+    }
+    private static InfrastructureSavedData loadNative(CompoundTag tag){
+        exact(tag,"schema","source","seed","geometry","fingerprint","binding","commissioner","committed","endpoints");
+        if(!NativeParkingEndpoint.POLICY.equals(string(tag,"source",48))||!tag.contains("binding",Tag.TAG_COMPOUND)
+                ||!tag.contains("committed",Tag.TAG_BYTE)||(tag.getByte("committed")!=0&&tag.getByte("committed")!=1))
+            throw new IllegalArgumentException("Invalid native commissioning envelope");
+        String actor=string(tag,"commissioner",36);UUID commissioner=UUID.fromString(actor);
+        if(!commissioner.toString().equals(actor))throw new IllegalArgumentException("Invalid native commissioner");
+        var endpoints=new ArrayList<NativeParkingEndpoint>();
+        for(var value:list(tag,"endpoints",NativeParkingEndpoint.MAX_ENDPOINTS)){
+            var e=(CompoundTag)value;exact(e,"provider","lot","district","chunk_x","chunk_z","hint","country","city","connector","berth");
+            endpoints.add(new NativeParkingEndpoint(string(e,"provider",64),string(e,"lot",256),string(e,"district",128),
+                    integer(e,"chunk_x"),integer(e,"chunk_z"),integer(e,"hint"),new SiteKey(integer(e,"country"),integer(e,"city")),
+                    columns(e,"connector",NativeParkingEndpoint.MAX_CONNECTOR),columns(e,"berth",49)));
+        }
+        var plan=InfrastructurePlan.restoreNative(longValue(tag,"seed"),string(tag,"geometry",64),
+                com.huntersandgates.worldgen.provider.CityProviderBinding.load(tag.getCompound("binding")),endpoints,string(tag,"fingerprint",64));
+        return new InfrastructureSavedData(plan,Set.of(),null,false,commissioner,tag.getBoolean("committed"));
+    }
+    private static List<NativeParkingEndpoint.Column> columns(CompoundTag tag,String key,int maximum){
+        var result=new ArrayList<NativeParkingEndpoint.Column>();
+        for(var value:list(tag,key,maximum)){
+            var c=(CompoundTag)value;exact(c,"x","z","surface16","physical");
+            result.add(new NativeParkingEndpoint.Column(integer(c,"x"),integer(c,"z"),integer(c,"surface16"),string(c,"physical",64)));
+        }return List.copyOf(result);
+    }
+    private CompoundTag saveNative(CompoundTag tag){
+        tag.putInt("schema",3);tag.putString("source",NativeParkingEndpoint.POLICY);tag.putLong("seed",plan.seed());
+        tag.putString("geometry",plan.geometryFingerprint());tag.putString("fingerprint",plan.fingerprint());
+        tag.put("binding",plan.nativeBinding().orElseThrow().save());tag.putString("commissioner",nativeCommissioner.toString());tag.putBoolean("committed",nativeCommitted);
+        var endpoints=new ListTag();for(var facility:plan.facilities()){
+            var e=facility.nativeEndpoint();var v=new CompoundTag();v.putString("provider",e.providerFingerprint());v.putString("lot",e.lotId());v.putString("district",e.district());
+            v.putInt("chunk_x",e.chunkX());v.putInt("chunk_z",e.chunkZ());v.putInt("hint",e.streetHint());v.putInt("country",e.site().countryId());v.putInt("city",e.site().cityId());
+            v.put("connector",columns(e.connector()));v.put("berth",columns(e.berthFootprint()));endpoints.add(v);
+        }tag.put("endpoints",endpoints);return tag;
+    }
+    private static ListTag columns(List<NativeParkingEndpoint.Column> columns){
+        var result=new ListTag();for(var c:columns){var v=new CompoundTag();v.putInt("x",c.x());v.putInt("z",c.z());v.putInt("surface16",c.surface16());v.putString("physical",c.physicalFingerprint());result.add(v);}return result;
     }
     static void exact(CompoundTag tag,String...keys){if(!tag.getAllKeys().equals(Set.of(keys)))throw new IllegalArgumentException("Unknown infrastructure fields");}
     static int integer(CompoundTag t,String k){if(!t.contains(k,Tag.TAG_INT))throw new IllegalArgumentException("Invalid "+k);return t.getInt(k);}

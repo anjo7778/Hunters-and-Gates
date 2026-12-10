@@ -1,5 +1,6 @@
 package com.huntersandgates.city.infrastructure;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,18 +34,25 @@ public final class ModernGenerationQuarantine extends SavedData {
     private CompoundTag preserved;
     private Path failureMarker;
     private ModernGenerationQuarantine(){}
-    public static void initialize(ServerLevel level){
-        if(!level.getServer().isSameThread())throw new IllegalStateException("Generation quarantine must initialize on the server thread");
+    /** Validate existing bytes without creating or publishing a construction owner. */
+    public static void requireSavedUsable(ServerLevel level){readSaved(level);}
+    private static ModernGenerationQuarantine readSaved(ServerLevel level){
+        if(!level.getServer().isSameThread())throw new IllegalStateException("Generation quarantine must be read on the server thread");
         var factory=new SavedData.Factory<ModernGenerationQuarantine>(ModernGenerationQuarantine::new,ModernGenerationQuarantine::load,null);
         var data=level.getDataStorage().get(factory,NAME);
         var directory=level.getServer().getWorldPath(LevelResource.ROOT).resolve("data");
-        if(Files.exists(directory.resolve(FAILURE_MARKER)))throw new IllegalStateException("A durable modern construction failure marker is present. The incomplete world is preserved and automatic generation is stopped.");
-        if(data==null&&(Files.exists(directory.resolve(NAME+".dat"))||Files.exists(directory.resolve(NAME+".dat_old"))))throw new IllegalStateException("Unreadable modern generation quarantine is preserved");
+        if(SaveCheckpointGuard.mayExist(directory.resolve(FAILURE_MARKER)))throw new IllegalStateException("A durable modern construction failure marker is present. The incomplete world is preserved and automatic generation is stopped.");
+        if(data==null&&SaveCheckpointGuard.mayHaveCheckpoint(directory,NAME))throw new IllegalStateException("Unreadable modern generation quarantine is preserved");
+        if(data!=null)data.requireUsable();return data;
+    }
+    public static void initialize(ServerLevel level){
+        var data=readSaved(level);
+        var directory=level.getServer().getWorldPath(LevelResource.ROOT).resolve("data");
         if(data==null){data=new ModernGenerationQuarantine();level.getDataStorage().set(NAME,data);data.setDirty();}
-        data.failureMarker=directory.resolve(FAILURE_MARKER);data.requireUsable();ACTIVE.put(level,data);
+        data.failureMarker=directory.resolve(FAILURE_MARKER);ACTIVE.put(level,data);
     }
     public static void requireUsable(ServerLevel level){var data=ACTIVE.get(level);if(data==null)throw new IllegalStateException("Modern generation has no initialized failure boundary");data.requireUsable();}
-    private synchronized void requireUsable(){if(failed||preserved!=null)throw new IllegalStateException("A prior modern construction failure quarantined this world; automatic retry is disabled: "+reason);}
+    synchronized void requireUsable(){if(failed||preserved!=null)throw new IllegalStateException("A prior modern construction failure quarantined this world; automatic retry is disabled: "+reason);}
     public static void failed(ServerLevel level,ChunkPos chunk,Throwable reason){var data=ACTIVE.get(level);if(data==null)throw new IllegalStateException("Cannot preserve a modern generation failure",reason);data.record(chunk,reason);}
     private synchronized void record(ChunkPos chunk,Throwable failure){
         if(failed||preserved!=null)return;failed=true;chunkX=chunk.x;chunkZ=chunk.z;

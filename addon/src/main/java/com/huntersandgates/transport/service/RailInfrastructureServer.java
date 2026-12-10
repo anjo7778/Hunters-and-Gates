@@ -1,11 +1,11 @@
 package com.huntersandgates.transport.service;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.mojang.serialization.Codec;
-import java.nio.file.Files;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
@@ -37,6 +37,7 @@ public final class RailInfrastructureServer {
     private static final Map<ServerLevel,Active> ACTIVE=new ConcurrentHashMap<>();
     private static final class Active {
         final RailInfrastructurePlan plan; final List<RailInfrastructurePlan.Track> tracks; final Checkpoint checkpoint; final NativeTrainDispatch trainDispatch;
+        final Map<String, NativePassengerLink> passengerLinks;
         final Map<String,List<RailInfrastructurePlan.Link>> dispatchServices;
         final Set<String> servedLinks;
         int cursor; boolean pending, configured, deployed, ready; String failure=""; long sentAt;
@@ -53,6 +54,15 @@ public final class RailInfrastructureServer {
                 if(!own.isEmpty()){assignments.put(stop.id(),own);own.forEach(link->operated.add(link.id()));}
             }
             dispatchServices=Map.copyOf(assignments);servedLinks=Set.copyOf(operated);
+            var links=new HashMap<String,NativePassengerLink>();
+            for(var link:plan.links()){
+                var from=plan.stop(link.from()).orElseThrow();var to=plan.stop(link.to()).orElseThrow();
+                if(from.depot()||to.depot())continue;
+                var identity=new NativePassengerLink(link.id(),from.id(),to.id(),passengerMode(from,to),
+                        from.facility().countryId(),to.facility().countryId(),link.distance());
+                if(links.putIfAbsent(link.id(),identity)!=null)throw new IllegalStateException("Duplicate native public link");
+            }
+            passengerLinks=Map.copyOf(links);
         }
     }
     private RailInfrastructureServer(){}
@@ -64,7 +74,7 @@ public final class RailInfrastructureServer {
         var plan=RailInfrastructurePlan.create(RoadConstructionServer.planFor(level).orElseThrow(),facilities,waterways);
         var factory=new SavedData.Factory<Checkpoint>(Checkpoint::unreadable,Checkpoint::load,null);
         Checkpoint checkpoint=level.getDataStorage().get(factory,Checkpoint.NAME);
-        boolean file=Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(Checkpoint.NAME+".dat"));
+        boolean file=SaveCheckpointGuard.mayHaveCheckpoint(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data"),Checkpoint.NAME);
         if(checkpoint==null){
             if(file||!freshAuthorized)throw new IllegalStateException("Existing rail checkpoint is absent or unreadable; preserve the world");
             checkpoint=new Checkpoint(plan.fingerprint(),false,null);checkpoint.setDirty();level.getDataStorage().set(Checkpoint.NAME,checkpoint);
@@ -84,6 +94,22 @@ public final class RailInfrastructureServer {
         return (int)active.plan.links().stream().filter(link->!active.plan.stop(link.from()).orElseThrow().depot()&&!active.plan.stop(link.to()).orElseThrow().depot()&&!active.servedLinks.contains(link.id())).count();
     }
     public static boolean nativeReady(ServerLevel level){Active a=ACTIVE.get(level);return a!=null&&a.ready&&a.failure.isEmpty();}
+    /** Structured observation from this owner, without string parsing or native registration. */
+    public static com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork networkState(ServerLevel level){
+        CountryServer.requireThread(level.getServer());
+        var a=ACTIVE.get(level);
+        if(a==null)return com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork.NOT_PUBLISHED;
+        if(!a.failure.isEmpty())return com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork.FAILED;
+        return a.ready?com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork.READY
+                :com.huntersandgates.integration.IntegrationHealthReport.NativeNetwork.PREPARING;
+    }
+    public static boolean matchesPassengerRoute(ServerLevel level,TransportState.Route route){
+        CountryServer.requireThread(level.getServer());
+        var active=ACTIVE.get(level);
+        if(active==null||route==null||route.roadEdges().size()!=1)return false;
+        var link=active.passengerLinks.get(route.roadEdges().getFirst());
+        return link!=null&&link.matches(route,active.plan.fingerprint());
+    }
     public static void tick(ServerLevel level){
         Active active=ACTIVE.get(level);if(active==null||!active.failure.isEmpty())return;
         Simulator simulator=MtrNativeAdapter.simulator(level).orElse(null);if(simulator==null)return;
@@ -204,12 +230,15 @@ public final class RailInfrastructureServer {
         },UpdateDataResponse.class);
     }
     private static String group(RailInfrastructurePlan.Stop stop){return (stop.track().getTransportMode()==TransportMode.BOAT?stop.facility().id():stop.facility().countryId())+"/"+stop.track().getTransportMode();}
+    private static TransportState.Mode passengerMode(RailInfrastructurePlan.Stop a,RailInfrastructurePlan.Stop b){
+        return a.track().getTransportMode()==TransportMode.AIRPLANE?TransportState.Mode.FLIGHT:a.track().getTransportMode()==TransportMode.BOAT?TransportState.Mode.FERRY:a.facility().countryId()!=b.facility().countryId()?TransportState.Mode.INTERNATIONAL_RAIL:
+                a.facility().cityId()==b.facility().cityId()?TransportState.Mode.METRO:TransportState.Mode.REGIONAL_RAIL;
+    }
     private static void registerServices(ServerLevel level,Active active,Simulator simulator){
         var state=TransportService.state(level.getServer());if(state==null)return;
         for(var link:active.plan.links()){
             var a=active.plan.stop(link.from()).orElseThrow();var b=active.plan.stop(link.to()).orElseThrow();if(a.depot()||b.depot()||!active.servedLinks.contains(link.id()))continue;
-            TransportState.Mode mode=a.track().getTransportMode()==TransportMode.AIRPLANE?TransportState.Mode.FLIGHT:a.track().getTransportMode()==TransportMode.BOAT?TransportState.Mode.FERRY:a.facility().countryId()!=b.facility().countryId()?TransportState.Mode.INTERNATIONAL_RAIL:
-                    a.facility().cityId()==b.facility().cityId()?TransportState.Mode.METRO:TransportState.Mode.REGIONAL_RAIL;
+            TransportState.Mode mode=passengerMode(a,b);
             for(int direction=0;direction<2;direction++){
                 var from=direction==0?a:b;var to=direction==0?b:a;String id=link.id()+"/"+direction;
                 state.register(new TransportState.Route(id,from.id(),to.id(),mode,from.facility().countryId(),link.distance(),Math.max(2,link.distance()/(mode==TransportState.Mode.FLIGHT?512:2048)+2),

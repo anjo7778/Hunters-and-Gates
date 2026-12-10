@@ -1,4 +1,88 @@
-# Current Phase 4 target: 0.6.0-alpha.3
+# System integration — combined development candidate
+
+The current integration release candidate is **0.6.0-alpha.5**. Phase 7 PR #204
+and Food/Credits PR #200 retain their distinct alpha.3 and alpha.4 source lanes;
+neither full feature lane is included by this version assignment. The optional
+parking provider remains the unpublished `0.1.0-parking-pilot.1` candidate and
+requires this exact core version. Historical candidate and evidence records
+below keep their original identities. Final acceptance, publication and
+managed-pack activation remain required; the active alpha.1 definition is unchanged.
+
+Current work continues on `integration/system-stability-completion-20261204`.
+The shared stability and CityWorld provider sources are reconciled, including
+bounded native street discovery, exact path reconstruction, current physical
+clearance and preservation of pending native vehicle bodies. The receipt-clock
+fix preserves steady rendered eye cues when native world time is corrected.
+The original Living Time owner, destruction journal and regional telemetry
+owners are also integrated. Destruction restrictions release only after the
+original funded repair and physical restoration agree.
+
+The city/transport pilot now includes explicit owner commissioning of actual
+CityWorld `ParkingLot` endpoints. An immutable native variant in the existing
+infrastructure owner records separate pedestrian service points, measured
+connectors and original road berths. It uses the original CityLife public
+property/bootstrap and existing paid taxi, parcel, ticket, escrow and native
+vehicle owners. Native freight cannot arrive through abstract elapsed time.
+This pilot does not create or claim completed buildings, other city facilities,
+NPC services, private storage, rail, air or water endpoint contracts.
+
+`/hgintegration ui` opens the native read-only diagnostic view. It reports
+published owner health, transport counts, checkpoint file observations, clock
+domains, measured performance, provider versions and local binding conflicts.
+Paging, filtering, refresh and the native key editor preserve existing state.
+See `docs/SYSTEM_DIAGNOSTICS_UI.md` for the exact observation boundaries.
+
+Read `docs/SYSTEM_INTEGRATION_STABILITY.md` for the current scope and
+`docs/modern-city-overhaul/NATIVE_STREET_ACCEPTANCE.md` and
+`docs/modern-city-overhaul/NATIVE_PARKING_ACCEPTANCE.md` for the dedicated-server
+street and paid endpoint proofs. All required original native, rendered, optional-mod
+absence, Windows and independent compatibility checks remain mandatory on the
+final exact source. A missing or incompatible commissioned native facility plan
+is explicitly blocked. Component passes on earlier source trees and incomplete
+local rendered attempts do not qualify the final candidate. No completion,
+release or activation is asserted by this checkpoint.
+
+## Reconciled source owners
+
+The isolated system candidate now includes the exact destruction source
+`c0f6bb774800a52933dbfd9d45f1d100bf6057ae` and Phase 8 regional telemetry source
+`f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d` on the shared stability/provider base
+`3f21dbbada4a03840bbec493eda03eeef606fbb9`. This is the published commit for
+the exact tree originally checked locally as `100bd62f18ad650cd474b25cd9f9e380058ffe05`.
+Their original histories and evidence
+remain source-specific. Existing pack pins and the candidate version remain
+unchanged. This record is not native combined acceptance, release or activation.
+Read `docs/SYSTEM_INTEGRATION_STABILITY.md` for the remaining gates.
+
+The following records retain each earlier branch's own scope and results.
+
+# Historical source: Phase 8 simulation baseline
+
+The user authorized starting Phase 8. Work is isolated on
+`feature/phase8-simulation-baseline`, based on released main
+`e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28`.
+Read [`docs/PHASE8_SIMULATION_BASELINE.md`](docs/PHASE8_SIMULATION_BASELINE.md)
+for the scope, measurement boundaries, verification and remaining work.
+The candidate version is `0.5.0-alpha.8-phase8.1`; the managed release pin is
+unchanged. Preserve the ongoing Phase 6/7 and other development branches.
+No Phase 8 final integration or release acceptance is implied by this kickoff.
+
+The first slice is implemented and locally verified. Tested source
+`93a455549c2c7ab4d65bd42c6720aefe61fbfe19` passed the build/compilation,
+433 unit cases, 454 native cases and 291 native cases with optional Society
+absent. The source-bound population report is measured. Use
+`/huntersimulation status` to inspect bounded regional metrics as world owner
+or administrator in the development candidate. See the baseline document for
+the separate Python receipts and measurement limits.
+
+Next: profile larger population tiers and the synchronous native daily pass;
+prove injured-health continuity and real save/reopen; then coordinate the
+shared simulation interfaces with the other development lanes. Final hosted,
+rendered, integration and deployment gates remain separate. Keep the original
+results; do not turn this initial measured cohort into a world-scale claim.
+
+
+# Historical Phase 4 target: 0.6.0-alpha.3
 
 Alpha.2 is already reserved for the independent Phase 6 release qualification at
 6dbf81451f1718f97d61b16cbbeba03a386e5f7d. Preserve that branch/tag and published

@@ -616,10 +616,37 @@ public final class NativePopulationProof {
                 "original_civic_and_workshop_accounts_without_assigned_employees","original_registration_replay_did_not_refill","missing_bed_or_civic_station_held_readiness","exact_restore_retained_original_owners"));
         conserve();progress();
     }
+    /** Survival observers must not occupy any original pedestrian connector.
+     * In particular, a two-column home connector has no third column: using
+     * its first column blocks the exact return-home entrance. This searches
+     * only a fixed3-block neighborhood of already declared loaded streets,
+     * without placing blocks, loading a chunk or changing an original actor. */
+    private BlockPos observerCell(NativeStorefrontEndpoint endpoint){
+        var endpoints=List.of(home,police,workshop);var end=endpoint.connector().getLast();
+        var candidates=new ArrayList<BlockPos>();int y=Math.floorDiv(end.surface16()+15,16);
+        for(int dx=-3;dx<=3;dx++)for(int dz=-3;dz<=3;dz++)for(int dy:new int[]{0,-1,1,-2,2,-3,3}){
+            var at=new BlockPos(end.x()+dx,y+dy,end.z()+dz);
+            if(!chunks.contains(new ChunkPos(at))||!level.hasChunkAt(at)||!level.hasChunkAt(at.above())||!level.hasChunkAt(at.below())
+                    ||level.isOutsideBuildHeight(at)||level.isOutsideBuildHeight(at.above())||!level.getWorldBorder().isWithinBounds(at))continue;
+            if(endpoints.stream().anyMatch(e->e.footprint().contains(at.getX(),at.getZ())
+                    ||e.connector().stream().anyMatch(c->{long x=(long)c.x()-at.getX(),z=(long)c.z()-at.getZ();return x*x+z*z<4;})))continue;
+            if(!level.getBlockState(at.below()).isFaceSturdy(level,at.below(),Direction.UP))continue;
+            var volume=new net.minecraft.world.phys.AABB(at.getX()+.2,at.getY(),at.getZ()+.2,at.getX()+.8,at.getY()+1.95,at.getZ()+.8);
+            if(!level.noCollision(null,volume)||level.containsAnyLiquid(volume)
+                    ||!level.getEntities((net.minecraft.world.entity.Entity)null,volume,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty())continue;
+            candidates.add(at);
+        }
+        candidates.sort(Comparator.comparingDouble((BlockPos at)->at.distSqr(new BlockPos(end.x(),y,end.z())))
+                .thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getZ).thenComparingInt(BlockPos::getY));
+        require(!candidates.isEmpty(),"No safe off-connector survival observer cell in the original fixed loaded neighborhood: "+endpoint.facilityKind());
+        return candidates.getFirst();
+    }
     private void observePremises(){
         for(var endpoint:List.of(home,police,workshop)){
-            var at=endpoint.connector().stream().skip(2).findFirst().orElse(endpoint.connector().getFirst());
-            var observer=new Observer(observers.size());observer.login(new BlockPos(at.x(),Math.floorDiv(at.surface16()+15,16),at.z()));observers.add(observer);
+            var at=observerCell(endpoint);
+            var observer=new Observer(observers.size());observer.login(at);observers.add(observer);
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_POPULATION_OBSERVER_OFF_CONNECTOR kind={} position={} connector_columns={}",
+                    endpoint.facilityKind(),at,endpoint.connector().size());
         }
     }
     private void observeWalks(){

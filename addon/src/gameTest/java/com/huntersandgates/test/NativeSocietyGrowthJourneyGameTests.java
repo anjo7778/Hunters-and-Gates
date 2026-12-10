@@ -437,8 +437,13 @@ public final class NativeSocietyGrowthJourneyGameTests {
         }
         private void verifyCapacityHold() throws ReflectiveOperationException {
             var current=infrastructure.plan();var power=MunicipalPowerService.reading(level.getServer(),target.id());var water=MunicipalWaterService.reading(level.getServer(),target.id());
-            helper.assertTrue(power.available()&&power.capacity()==6&&power.allocated()==6&&water.available()&&InfrastructureGrowthPlanner.admissible(level,current,secondProposal),
-                    "The intact six-unit service is fully allocated while another actual supported original-road site remains admissible");
+            boolean landAdmissible=InfrastructureGrowthPlanner.admissible(level,current,secondProposal);
+            var precondition=Map.of("power_available",power.available(),"power_capacity",power.capacity(),"power_allocated",power.allocated(),
+                    "water_available",water.available(),"water_capacity",water.capacity(),"water_allocated",water.allocated(),
+                    "land_admissible",landAdmissible,"growth_fingerprint",current.growthFingerprint(),"next_site",secondProposal.facility().id());
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_GROWTH_CAPACITY_PRECONDITION {}",precondition);
+            helper.assertTrue(power.available()&&power.capacity()==6&&power.allocated()==6&&water.available()&&landAdmissible,
+                    "The intact six-unit service is fully allocated while another actual supported original-road site remains admissible: "+precondition);
             var check=CityDevelopment.class.getDeclaredMethod("spareUtilities",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,InfrastructurePlan.Facility.class);check.setAccessible(true);
             boolean spare=(Boolean)check.invoke(null,level,state,current.withGrowthReservation(secondProposal),secondProposal.facility());
             helper.assertTrue(!spare&&current.growthReservations().equals(List.of(fixture.proposal))&&state.development(secondProposal.facility().id())==null&&state.property(secondProposal.facility().id())==null

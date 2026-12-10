@@ -1,5 +1,47 @@
 # Hunters & Gates development scope
 
+## Approved playable release roadmap - 2026-12-10
+
+This is the current release prioritization approved by the project owner. It
+supersedes the previous requirement to finish the entire civilization simulation
+before the first deliberately scoped playable alpha. The historical numbered
+implementation phases and all their evidence remain below; their phase numbers
+are not the new release numbers.
+
+| Release milestone | Required scope |
+| --- | --- |
+| Alpha 1 - Awakening | Six native SLR Hunter classes, combat/movement, awakening/ranks/skills, Gates, Hunter Association, guilds, basic NPC Hunter activities, equipment/economy, basic functional settlements, Waystones, and verified existing events/services. |
+| Alpha 2 - Age of Monarchs | Nine Monarchs, Sans V2, advanced leveling/mastery, Authority, God qualification and deeper endgame. |
+| Alpha 3 - Modern Civilization | Tellus/CityWorld, regional architecture, functional living cities and deeper civilian life. |
+| Alpha 4 - Living World | Regional production, utilities, autonomous construction/upgrades, reconstruction and dynamic history. |
+| Beta - Complete Experience | Combined enabled systems, long-running simulation, balancing, performance, visual polish and ordinary gameplay qualification. |
+
+Alpha 1 replaces mandatory physical transportation with Waystones. Cars, buses,
+trains, aircraft, ferries, traffic/tickets and physical freight are not Alpha 1
+requirements. Keep existing development, IDs and compatible saved data intact.
+Roads and walking remain useful; do not make the full transport or city-overhaul
+runtime a hidden dependency of the simplified release. Defer physical utilities
+and autonomous industry; use the existing finite economic inventory and
+scheduled restock/travel abstractions without adding parallel money, progression,
+population or property owners.
+
+The active implementation target is the isolated branch
+`release/alpha1-awakening`. Read [Alpha 1 scope and handoff](ALPHA1_AWAKENING_HANDOFF.md)
+before changing runtime or release requirements. Only the already-qualified
+native advancement routes should be exposed; the full Monarch and Sans redesigns
+are not release blockers. Preserve all future work rather than delete it.
+Any further scope expansion, main merge, publication or managed-pack activation
+requires the applicable reviewed acceptance and explicit authorization.
+
+The "Alpha 1" name here is a product milestone, not permission to reuse or
+overwrite a previously published addon version. The current published/pinned
+artifact at adoption is 0.6.0-alpha.4; the merged Alpha.5 core is source, not
+a released new pack.
+
+The remaining historical roadmap is preserved verbatim as the design/evidence
+record. Where older status labels or release pins disagree with newer exact
+source receipts, use the current branch, actual lock and source-bound evidence.
+
 ## Accepted Monarch and NPC redesign — 2026-12-06
 
 The user has authorized the [nine-Monarch and NPC progression overhaul](MONARCH_NPC_OVERHAUL.md).

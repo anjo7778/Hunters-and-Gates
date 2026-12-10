@@ -41,6 +41,7 @@ public final class CityConstructionNativeProbe {
     private static NativeElevatedCrossingProof.Sample elevatedCrossing;
     private static final List<net.minecraft.world.level.ChunkPos> geographicChunks=new ArrayList<>();
     private static int geographicCursor;
+    private static NativeGeographicGradeProof gradeProof;
     private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
     private static long began;private static Map<String,Object> startupObservation=Map.of();private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
@@ -108,7 +109,9 @@ public final class CityConstructionNativeProbe {
                 originalBuilding=NativeOriginalBuildingProof.select(level);
                 elevatedCrossing=NativeElevatedCrossingProof.select(level,hospital.entrance());
                 var selected=new LinkedHashSet<net.minecraft.world.level.ChunkPos>(originalBuilding.chunks());
-                selected.add(new net.minecraft.world.level.ChunkPos(elevatedCrossing.road()));geographicChunks.addAll(selected);
+                selected.add(new net.minecraft.world.level.ChunkPos(elevatedCrossing.road()));
+                gradeProof=NativeGeographicGradeProof.begin(level,REOPEN?previous:null);
+                selected.addAll(gradeProof.chunks());geographicChunks.addAll(selected);
             }
             var box=hospital.footprint();
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
@@ -171,6 +174,7 @@ public final class CityConstructionNativeProbe {
             if(GEOGRAPHIC){
                 addGeographicPhysicalCheck(NativeGeographicPolicyProof.observe(level));
                 addGeographicPhysicalCheck(NativeGeographicWaterProof.observe(level));
+                addGeographicPhysicalCheck(gradeProof.observe(level,REOPEN?previous:null));
                 addGeographicPhysicalCheck(NativeOriginalBuildingProof.observe(level,originalBuilding));
                 addGeographicPhysicalCheck(NativeElevatedCrossingProof.observe(level,elevatedCrossing));
             }
@@ -217,6 +221,7 @@ public final class CityConstructionNativeProbe {
         Files.writeString(FMLPaths.GAMEDIR.get().resolve(REOPEN?"city-construction-reopen-result.json":"city-construction-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
     }
     private static void finish(MinecraftServer server,Throwable failure){
+        if(gradeProof!=null)gradeProof.close();
         if(finished)return;finished=true;
         if(terrainPair!=null){terrainPair.close();terrainPair=null;}
         var trafficFailure=failure!=null&&trafficTrial!=null?trafficTrial.diagnostics():Map.<String,Object>of();

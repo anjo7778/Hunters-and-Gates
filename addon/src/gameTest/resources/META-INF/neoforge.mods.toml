@@ -35,3 +35,5 @@ requiredMods=["hunter_society", "slrforge"]
 
 [[mixins]]
 config="huntersgates.judgment-tests.mixins.json"
+
+# HG_TEST_NATIVE_SHAPING_MIXIN

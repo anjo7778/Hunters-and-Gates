@@ -166,6 +166,42 @@ def _geographic_water(record,active,geography):
     if type(record.get('rechecked_columns')) is not int or record['rechecked_columns']!=total:
         raise ValueError('Native replay did not account for every vessel column')
 
+def _geographic_grade(record,world,geography):
+    if record.get('scope')!='four_original_native_chunks_only' or type(record.get('columns')) is not int or record['columns']!=1024:
+        raise ValueError('Missing the four complete original shaping chunks')
+    if record.get('min_y')!=-64 or record.get('max_y_exclusive')!=320 or type(record.get('inspected_blocks')) is not int or record['inspected_blocks']!=1024*384:
+        raise ValueError('Missing complete final native terrain block observation')
+    rows=record.get('chunks')
+    if not isinstance(rows,list) or len(rows)!=4 or any(not isinstance(row,dict) for row in rows):raise ValueError('Missing bounded original shaping phases')
+    sites={(row['country'],row['city']):row['bounds'] for row in geography['admitted_city_footprints']}
+    keys=[];identities=[];grades=[];changed=0;transition=0
+    for index,row in enumerate(rows):
+        cp=row.get('chunk');zone='core' if index<2 else 'apron'
+        if not isinstance(cp,list) or len(cp)!=2 or any(not _geographic_integer(v,-125000,124999) for v in cp) or row.get('zone')!=zone:
+            raise ValueError('Wrong original shaping chunk/zone')
+        if not _geographic_integer(row.get('country'),0,31) or not _geographic_integer(row.get('city'),0,8) or (row['country'],row['city']) not in sites:
+            raise ValueError('Shaping observation belongs to a foreign native city')
+        if zone=='core':
+            box=sites[(row['country'],row['city'])]
+            if not box[0]<=cp[0]*16<=cp[0]*16+15<=box[2] or not box[1]<=cp[1]*16<=cp[1]*16+15<=box[3]:
+                raise ValueError('Actual core shaping escaped the original admitted city footprint')
+        grade=row.get('grade');before=row.get('before');shaped=row.get('shaped')
+        if not _geographic_integer(grade,0,255) or not isinstance(before,list) or not isinstance(shaped,list) or len(before)!=256 or len(shaped)!=256:
+            raise ValueError('Incomplete actual native shaping columns')
+        for a,b in zip(before,shaped):
+            if not _geographic_integer(a,-64,319) or not _geographic_integer(b,min(a,grade),max(a,grade)):
+                raise ValueError('Actual shaping escaped its original raw-to-grade envelope')
+            if zone=='core' and b!=grade:raise ValueError('Original dry city core did not reach its native grade')
+            changed+=a!=b;transition+=zone=='apron' and b!=a and b!=grade
+        if not _geographic_sha(row.get('final_block_sha256')):raise ValueError('Missing actual FULL terrain block digest')
+        _geographic_saved_region(world,*cp);keys.append(tuple(cp));identities.append((row['country'],row['city']));grades.append(grade)
+    if len(set(keys))!=4 or len(set(identities))!=1 or len(set(grades))!=1:
+        raise ValueError('Duplicate or mismatched native shaping identity')
+    for first,second in [(keys[0],keys[1]),(keys[2],keys[3])]:
+        if abs(first[0]-second[0])+abs(first[1]-second[1])!=1:raise ValueError('Native shaping pairs do not share an actual chunk boundary')
+    if changed<=0 or transition<=0 or type(record.get('changed_columns')) is not int or record['changed_columns']!=changed or type(record.get('intermediate_apron_columns')) is not int or record['intermediate_apron_columns']!=transition:
+        raise ValueError('No complete actual cut/fill and intermediate native apron transition')
+
 def _geographic_building_site(building,policy):
     matches=[row['bounds'] for row in policy['admitted_city_footprints'] if (row['country'],row['city'])==(building['country'],building['city'])]
     if len(matches)!=1:raise ValueError('Observed building has no original admitted geographic site')

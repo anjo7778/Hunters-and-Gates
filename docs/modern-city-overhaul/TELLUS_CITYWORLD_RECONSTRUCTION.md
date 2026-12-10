@@ -503,3 +503,29 @@ four native checks each in fresh and same-world reopen with AND without Society
 (48 scoped executions). Both archives and their published SHA-256 digests were
 verified and all six readers per profile rerun. This proves those existing
 furniture/inventory/seat components, not a finished geographic city or airport.
+
+
+## Passive native core/apron observation (execution pending)
+
+A development-only four-chunk observer now records all 256 original noise-stage
+column tops immediately before and after the pinned native shapeCityGround call
+in two adjacent dry core chunks and two adjacent dry apron chunks. The original
+method runs exactly once with unchanged arguments. The probe cannot set terrain,
+grades, heights, clocks or readiness. A bounded preflight (16 native city
+scenarios, at most 32 original raw-column queries) chooses a useful scenario
+before actual generation. All captured columns are retained; none are discarded
+for failing an assertion. Core columns must reach the original native grade;
+all columns must remain inside their actual raw-to-grade envelope. At least one
+real cut/fill and intermediate apron column is required. It hashes every final
+block through the four complete world-height volumes and compares original
+phase observations and actual physical hashes across same-world reopening.
+This is representative native shaping, not proof of every city or every slope.
+
+The extra mixin and source exist only in the explicit construction GameTest
+profile. Conditional metadata/resource checks pass for both optional profiles
+and confirm ordinary test profiles do not register the shaping mixin. Nineteen
+geographic component parser controls pass; the final full geographic reader
+REMAINS CLOSED. No native shaping pass is claimed until the original actual
+method and complete generated/reopened chunks have been observed. No synthetic
+full-acceptance fixture was added. Earlier compile logs, all eight restored draft
+source hashes, and the exact stash are retained independently.

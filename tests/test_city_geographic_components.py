@@ -110,4 +110,40 @@ class GeographicComponentTests(unittest.TestCase):
         estate['minimum_depth']=4
         with self.assertRaises(ValueError):M._geographic_water(record,self.active,self.policy)
 
+    def grade_fixture(self):
+        rows=[]
+        for zone,x,z in [('core',0,0),('core',0,1),('apron',5,0),('apron',5,1)]:
+            rows.append(dict(chunk=[x,z],zone=zone,country=0,city=0,grade=71,before=[70 if zone=='core' else 80]*256,shaped=[71 if zone=='core' else 77]*256,final_block_sha256='3'*64))
+        return dict(scope='four_original_native_chunks_only',columns=1024,min_y=-64,max_y_exclusive=320,inspected_blocks=1024*384,changed_columns=1024,intermediate_apron_columns=512,chunks=rows)
+    def test_complete_native_grade_component_fixture(self):
+        M._geographic_grade(self.grade_fixture(),self.world,self.policy)
+    def test_native_grade_cannot_escape_cut_fill_envelope_or_use_partial_columns(self):
+        original=self.grade_fixture()
+        for field,value in [('before',[70]*255),('shaped',[81]*256),('shaped',[True]*256),('grade',True),('final_block_sha256',''),('country',1)]:
+            record=copy.deepcopy(original);record['chunks'][2][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):M._geographic_grade(record,self.world,self.policy)
+        record=copy.deepcopy(original);record['chunks'][0]['shaped']=[70]*256
+        with self.assertRaises(ValueError):M._geographic_grade(record,self.world,self.policy)
+    def test_native_grade_requires_actual_distinct_adjacent_pairs_and_intermediate_apron(self):
+        original=self.grade_fixture()
+        for chunks in [original['chunks'][:3],[original['chunks'][0]]*4]:
+            record=copy.deepcopy(original);record['chunks']=chunks
+            with self.assertRaises(ValueError):M._geographic_grade(record,self.world,self.policy)
+        record=copy.deepcopy(original);record['chunks'][0]['chunk']=[4,0]
+        with self.assertRaises(ValueError):M._geographic_grade(record,self.world,self.policy)
+        for value in [[7,0],[True,0]]:
+            record=copy.deepcopy(original);record['chunks'][3]['chunk']=value
+            with self.assertRaises(ValueError):M._geographic_grade(record,self.world,self.policy)
+        record=copy.deepcopy(original)
+        for row in record['chunks'][2:]:row['shaped']=[71]*256
+        record['intermediate_apron_columns']=0
+        with self.assertRaises(ValueError):M._geographic_grade(record,self.world,self.policy)
+    def test_native_grade_totals_and_same_world_hash_cannot_be_fabricated(self):
+        original=self.grade_fixture()
+        for field,value in [('columns',True),('changed_columns',1023),('intermediate_apron_columns',True),('min_y',0),('inspected_blocks',1024)]:
+            record=copy.deepcopy(original);record[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):M._geographic_grade(record,self.world,self.policy)
+        record=copy.deepcopy(original);record['chunks'][2]['final_block_sha256']='4'*64
+        with self.assertRaises(ValueError):M._geographic_unchanged(original,record)
+
 if __name__=='__main__':unittest.main()

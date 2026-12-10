@@ -1,0 +1,164 @@
+package com.huntersandgates.test;
+
+import com.google.gson.JsonObject;
+import com.huntersandgates.worldgen.WorldCityServer;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.*;
+import me.daddychurchill.CityWorld.worldgen.CitySites;
+import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/** Test-only observation around the original native shaping call. Never writes
+ * terrain, substitutes heights, alters a target grade or calls shaping itself. */
+public final class NativeGeographicGradeProof {
+    private static final String NAME="actual_original_native_core_and_apron_shaping";
+    private static final Map<Object,NativeGeographicGradeProof> ACTIVE=new IdentityHashMap<>();
+    private final Object generator;
+    private final List<Target> targets;
+    private volatile String observationFailure;
+    private record Target(int x,int z,String zone,int country,int city,int grade) {
+        ChunkPos chunk(){return new ChunkPos(x,z);}
+    }
+    private record Phase(Target target,int[] before,int[] shaped){}
+    private final Map<Long,Phase> phases=new HashMap<>();
+    private NativeGeographicGradeProof(Object generator,List<Target> targets){this.generator=generator;this.targets=List.copyOf(targets);}
+    static NativeGeographicGradeProof begin(ServerLevel level,JsonObject previous){
+        var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+        var targets=new ArrayList<Target>();
+        if(previous!=null){
+            var saved=oldCheck(previous);
+            for(var element:saved.getAsJsonArray("chunks")){
+                var row=element.getAsJsonObject();var cp=row.getAsJsonArray("chunk");
+                targets.add(new Target(cp.get(0).getAsInt(),cp.get(1).getAsInt(),row.get("zone").getAsString(),row.get("country").getAsInt(),row.get("city").getAsInt(),row.get("grade").getAsInt()));
+            }
+        }else{
+            var sites=generator.getContext(level).citySites;
+            var geometry=WorldCityServer.planFor(level).orElseThrow();var terrain=WorldCityServer.terrainFor(level).orElseThrow();
+            var raw=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).orElseThrow().planning(level).orElseThrow().captureRawTerrain(level);
+            int scenarios=0;int[] rawBudget={32};
+            // Fixed bounded scenario search using native policy, before observing
+            // any generated result. Never discard a failed captured column.
+            for(var city:geometry.sites())if(terrain.admitted(city.countryId(),city.cityId())){
+                if(++scenarios>16)break;
+                var site=sites.siteAt(city.centerX(),city.centerZ());if(site==null)continue;
+                var core=pair(level,sites,site,city,true,raw,rawBudget);
+                if(core.size()!=2)continue;
+                var apron=pair(level,sites,site,city,false,raw,rawBudget);
+                if(core.size()==2&&apron.size()==2){targets.addAll(core);targets.addAll(apron);break;}
+            }
+        }
+        require(targets.size()==4&&targets.stream().map(t->t.chunk().toLong()).distinct().count()==4,"No complete bounded native core/apron scenario");
+        var proof=new NativeGeographicGradeProof(generator,targets);
+        if(previous==null)synchronized(ACTIVE){require(ACTIVE.putIfAbsent(generator,proof)==null,"Native shaping observation already owned");}
+        return proof;
+    }
+    private static List<Target> pair(ServerLevel level,CitySites sites,CitySites.Site site,
+            com.huntersandgates.worldgen.CitySitePlan.Site city,boolean core,
+            com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource raw,int[] rawBudget){
+        int cx=site.centreX()>>4,cz=site.centreZ()>>4;
+        int[][] directions={{1,0},{0,1},{-1,0},{0,-1}};
+        int first=core?1:Math.max(1,site.radius()/16-4),last=core?4:(site.reach()+15)/16;
+        for(int ring=first;ring<=last;ring++)for(var direction:directions){
+            int x=cx+direction[0]*ring,z=cz+direction[1]*ring;
+            var result=new ArrayList<Target>();
+            for(int n=0;n<2;n++){
+                int px=x+direction[1]*n,pz=z+direction[0]*n;
+                if(level.getChunkSource().getChunkNow(px,pz)!=null||!site.equals(sites.influencing(px,pz))||sites.isCityChunk(px,pz)!=core)break;
+                boolean water=false;
+                for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)water|=sites.isChannelChunk(px+dx,pz+dz)||sites.isRiverChunk(px+dx,pz+dz);
+                if(water||(core&&!city.containsChunk(px,pz)))break;
+                if(!core){
+                    double near=Double.POSITIVE_INFINITY,far=Double.NEGATIVE_INFINITY;
+                    for(int dx:new int[]{0,15})for(int dz:new int[]{0,15}){double edge=sites.edgeDistance(site,px*16+dx,pz*16+dz);near=Math.min(near,edge);far=Math.max(far,edge);}
+                    if(near<7||far>96)break;
+                }
+                result.add(new Target(px,pz,core?"core":"apron",city.countryId(),city.cityId(),site.level()));
+            }
+            if(result.size()==2){
+                if(!core){
+                    // Original native heights/functions choose a useful scenario;
+                    // only the later actual before/after callback is evidence.
+                    if(rawBudget[0]--<=0)return List.of();
+                    int px=x*16+8,pz=z*16+8;
+                    int before=raw.firstFreeY(px,pz,Heightmap.Types.OCEAN_FLOOR_WG)-1;
+                    int shaped=sites.groundAt(site,px,pz,before);
+                    if(shaped==before||shaped==site.level())continue;
+                }
+                return result;
+            }
+        }
+        return List.of();
+    }
+    public static Object before(Object generator,ChunkAccess chunk,CitySites.Site site){
+        NativeGeographicGradeProof proof;synchronized(ACTIVE){proof=ACTIVE.get(generator);}
+        if(proof==null)return null;
+        synchronized(proof){
+            var target=proof.targets.stream().filter(t->t.chunk().equals(chunk.getPos())).findFirst().orElse(null);
+            if(target==null)return null;
+            try{require(target.grade()==site.level(),"Native shaping changed the reserved original grade");return new Ticket(proof,target,heights(chunk));}
+            catch(RuntimeException failure){proof.observationFailure=failure.toString();return null;}
+        }
+    }
+    private record Ticket(NativeGeographicGradeProof proof,Target target,int[] before){}
+    public static void after(Object token,ChunkAccess chunk){
+        if(!(token instanceof Ticket ticket))return;
+        synchronized(ticket.proof()){
+            try{
+                var phase=new Phase(ticket.target(),ticket.before(),heights(chunk));
+                require(ticket.proof().phases.putIfAbsent(chunk.getPos().toLong(),phase)==null,"Repeated original shaping cannot certify first generation");
+            }catch(RuntimeException failure){ticket.proof().observationFailure=failure.toString();}
+        }
+    }
+    private static int[] heights(ChunkAccess chunk){
+        int[] result=new int[256];for(int z=0;z<16;z++)for(int x=0;x<16;x++)result[z*16+x]=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,x,z);return result;
+    }
+    List<ChunkPos> chunks(){return targets.stream().map(Target::chunk).toList();}
+    Map<String,Object> observe(ServerLevel level,JsonObject previous)throws Exception{
+        require(observationFailure==null,"Passive native shaping observation failed: "+observationFailure);
+        var result=new ArrayList<Map<String,Object>>();int changed=0,transition=0;
+        var nativeSites=((CityWorldChunkGenerator)generator).getContext(level).citySites;
+        for(var target:targets){
+            var actual=nativeSites.influencing(target.x(),target.z());
+            require(actual!=null&&actual.level()==target.grade(),"Observed native grade changed across construction/reopen");
+            Phase phase;
+            if(previous==null){synchronized(this){phase=phases.get(target.chunk().toLong());}require(phase!=null,"Selected native chunk never reached the original shaping call: "+target.chunk());}
+            else{
+                var old=oldCheck(previous).getAsJsonArray("chunks").asList().stream().map(e->e.getAsJsonObject()).filter(r->r.getAsJsonArray("chunk").get(0).getAsInt()==target.x()&&r.getAsJsonArray("chunk").get(1).getAsInt()==target.z()).findFirst().orElseThrow();
+                int[] before=new com.google.gson.Gson().fromJson(old.get("before"),int[].class),shaped=new com.google.gson.Gson().fromJson(old.get("shaped"),int[].class);phase=new Phase(target,before,shaped);
+            }
+            require(phase.before().length==256&&phase.shaped().length==256,"Incomplete original native shaping columns");
+            for(int i=0;i<256;i++){
+                int before=phase.before()[i],after=phase.shaped()[i];
+                require(before>=level.getMinBuildHeight()&&before<level.getMaxBuildHeight()&&after>=Math.min(before,target.grade())&&after<=Math.max(before,target.grade()),"Native shaping escaped the original raw-to-grade cut/fill envelope");
+                if(target.zone().equals("core"))require(after==target.grade(),"Original dry core failed to reach its actual native grade");
+                if(before!=after)changed++;
+                if(target.zone().equals("apron")&&after!=before&&after!=target.grade())transition++;
+            }
+            // These exact targets already completed the normal FULL generation loop.
+            // A naturally unloaded target is read back through the same native
+            // chunk owner, just like the complete original building observer.
+            var chunk=level.getChunk(target.x(),target.z());
+            require(chunk.hasData(com.huntersandgates.city.infrastructure.InfrastructureServer.GENERATION_PROOF)
+                    &&"committed".equals(chunk.getData(com.huntersandgates.city.infrastructure.InfrastructureServer.GENERATION_PROOF)),"Observed terrain target lacks its original committed FULL generation");
+            var digest=MessageDigest.getInstance("SHA-256");var encoded=new IdentityHashMap<net.minecraft.world.level.block.state.BlockState,byte[]>();
+            for(int y=level.getMinBuildHeight();y<level.getMaxBuildHeight();y++)for(int z=0;z<16;z++)for(int x=0;x<16;x++){
+                var state=chunk.getBlockState(new BlockPos(target.x()*16+x,y,target.z()*16+z));digest.update(encoded.computeIfAbsent(state,s->(s.toString()+"\n").getBytes(StandardCharsets.UTF_8)));
+            }
+            var row=new LinkedHashMap<String,Object>();row.put("chunk",List.of(target.x(),target.z()));row.put("zone",target.zone());row.put("country",target.country());row.put("city",target.city());row.put("grade",target.grade());
+            row.put("before",phase.before());row.put("shaped",phase.shaped());row.put("final_block_sha256",HexFormat.of().formatHex(digest.digest()));result.add(Collections.unmodifiableMap(row));
+        }
+        require(observationFailure==null,"Original native shaping unexpectedly repeated while observing FULL chunks: "+observationFailure);
+        require(changed>0&&transition>0,"Scenario lacks an actual native cut/fill and intermediate apron transition");
+        return Map.of("name",NAME,"scope","four_original_native_chunks_only","columns",1024,"min_y",level.getMinBuildHeight(),"max_y_exclusive",level.getMaxBuildHeight(),"inspected_blocks",1024L*level.getHeight(),"changed_columns",changed,"intermediate_apron_columns",transition,"chunks",List.copyOf(result));
+    }
+    void close(){synchronized(ACTIVE){ACTIVE.remove(generator,this);}}
+    private static JsonObject oldCheck(JsonObject previous){
+        var matches=previous.getAsJsonArray("checks").asList().stream().map(e->e.getAsJsonObject()).filter(r->NAME.equals(r.get("name").getAsString())).toList();require(matches.size()==1,"Missing unique original shaping observation");return matches.getFirst();
+    }
+    private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+}

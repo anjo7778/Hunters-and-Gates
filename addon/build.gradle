@@ -369,7 +369,13 @@ configurations {
 sourceSets.cityParkingPackagedRuntime.runtimeClasspath = files(sourceSets.cityParkingTest.output) +
         configurations.cityParkingPackagedRuntimeRuntimeClasspath
 
-tasks.named('processGameTestResources').configure { destinationDir = sourceSets.gameTest.output.resourcesDir }
+tasks.named('processGameTestResources').configure {
+    destinationDir = sourceSets.gameTest.output.resourcesDir
+    inputs.property('nativeShapingObservationProfile', cityConstructionEnabled)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        filter { String line -> line == '# HG_TEST_NATIVE_SHAPING_MIXIN' ? (cityConstructionEnabled ? '[[mixins]]\nconfig="huntersgates.game_test.geographic_shaping.mixins.json"' : '') : line }
+    }
+}
 
 // Reproduce the reviewed staff source before either archive is assembled. The
 // source companion remains unloaded; only NeoForge's exact Jar-in-Jar entry is

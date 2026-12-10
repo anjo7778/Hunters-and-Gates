@@ -1,0 +1,32 @@
+[
+  {
+    "member": "diagnostic-latest.log.txt",
+    "bytes": 262016,
+    "sha256": "01e360041838b2c5bdc60fc1f5cfb724548c38838b0398ba4bc16d76e787aaaa"
+  },
+  {
+    "member": "diagnostic-runner-pressure.txt",
+    "bytes": 71058,
+    "sha256": "ac724fa8bff4ccfc453748933ffc302f5534ee5dd34087d07c43853e59f840b1"
+  },
+  {
+    "member": "diagnostic-watchdog-modern-smoke.txt",
+    "bytes": 22680,
+    "sha256": "91fa789558de9fbc03a8fbbb21c34ab50ff764d3c07ca26176825e248ef175d4"
+  },
+  {
+    "member": "rendered-journeys-native-observations-retention.json",
+    "bytes": 1171,
+    "sha256": "5cd2251cc3bbff5566fb9fb4d1743206c9a6853a1743e6a7fb8eabf43a0d7c9c"
+  },
+  {
+    "member": "rendered-journeys-native-observations.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "member": "result.json",
+    "bytes": 44513,
+    "sha256": "bf22380a1600d3843308049aab6dde5f2b14a2f4b484be8bf5897b3c28410063"
+  }
+]

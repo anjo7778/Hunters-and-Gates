@@ -260,17 +260,24 @@ public final class RenderedModernWorldSmoke {
         // commission it. No utility mask, stock, employee or ready flag is set.
         serverAction("select the original civic utility source",p->select(p,FacilityKind.GOVERNMENT));
         serverAwait("explore the original civic utility footprint",this::explore);
+        // A synchronous FULL query is not a continuing observation. Keep the
+        // disposable spectator beside the actual source while normal native
+        // generation/commissioning and physical utility observations settle.
+        serverAction("position observer for the original civic source",p->observe(p,FacilityKind.GOVERNMENT));
+        waitFor("original civic source client scene synchronized",this::viewReady);
         serverAwait("observe actual civic power and water for retail",p->{
             var civic=selected.get(FacilityKind.GOVERNMENT);var retail=selected.get(FacilityKind.SUPERMARKET);
-            if(!InfrastructureServer.isReady(p.serverLevel(),civic.id()))return false;
+            boolean ready=InfrastructureServer.isReady(p.serverLevel(),civic.id());
             var power=com.huntersandgates.citylife.MunicipalPowerService.reading(p.server,retail.id());
             var water=com.huntersandgates.citylife.MunicipalWaterService.reading(p.server,retail.id());
-            if(!power.available()||!water.available())return false;
             var updated=new LinkedHashMap<String,Object>(serviceEvidence);
-            updated.put("original_retail_utilities",Map.of("civic",civic.id(),"retail",retail.id(),
+            // Retain the latest actual failed reading too. The original
+            // watchdog must be diagnosable without post-timeout world reads.
+            updated.put("original_retail_utilities",Map.of("civic",civic.id(),"retail",retail.id(),"source_ready",ready,
+                    "source_receipt_ready",InfrastructureServer.checkpointFor(p.serverLevel()).map(data->data.ready(civic.id())).orElse(false),
                     "power_status",power.status().name(),"power_capacity",power.capacity(),"power_allocated",power.allocated(),
                     "water_status",water.status().name(),"water_capacity",water.capacity(),"water_allocated",water.allocated()));
-            serviceEvidence=Map.copyOf(updated);return true;
+            serviceEvidence=Map.copyOf(updated);return ready&&power.available()&&water.available();
         });
 
         openTerminal(FacilityKind.SUPERMARKET);

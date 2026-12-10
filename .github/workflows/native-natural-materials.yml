@@ -145,9 +145,9 @@ jobs:
           timeout --signal=TERM --kill-after=30s 25m ./gradlew --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true \
             "-PgameTestRun=$REGRESSION_LABEL" \
-            '-PgameTestFilter=airborneBodyCannotAuthorizeLecternDescent|craftingTableWorkerReturnsForOriginalStockAfterPrefix378|deniedConfirmedRepairCargoSurvivesNativeCheckpointWithoutBodyHydration|deferredCivilianDeparturePreservesRoutineAndLedger' \
+            '-PgameTestFilter=airborneBodyCannotAuthorizeLecternDescent|craftingTableWorkerReturnsForOriginalStockAfterPrefix378|deniedConfirmedRepairCargoSurvivesNativeCheckpointWithoutBodyHydration|deferredCivilianDeparturePreservesRoutineAndLedger|nativeJoinedCityLifeViewRetainsItsOriginalScheduleAndBrain' \
             :runGameTestServer 2>&1 | tee ../regional-regressions-native.log
-      - name: Require every selected original native case to execute successfully
+      - name: Require original regressions and the new publication control to execute
         shell: python
         run: |
           import json, os, pathlib, xml.etree.ElementTree as ET
@@ -156,12 +156,13 @@ jobs:
           expected = {'airbornebodycannotauthorizelecterndescent',
                       'craftingtableworkerreturnsfororiginalstockafterprefix378',
                       'deniedconfirmedrepaircargosurvivesnativecheckpointwithoutbodyhydration',
-                      'deferredciviliandeparturepreservesroutineandledger'}
+                      'deferredciviliandeparturepreservesroutineandledger',
+                      'nativejoinedcitylifeviewretainsitsoriginalscheduleandbrain'}
           assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
           assert all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases)
           pathlib.Path('regional-regressions-executed.json').write_text(json.dumps({
               'source': os.environ['GITHUB_SHA'], 'native_cases': len(cases),
-              'scope': 'Unchanged focused hosted native cases; complete broad-suite interaction, generated production and combined acceptance remain required.'},indent=2) + '\n')
+              'scope': 'Four unchanged hosted native cases plus original-biography publication control; broad-suite interaction, generated production and combined acceptance remain required.'},indent=2) + '\n')
       - name: Retain every original native result and failed-world diagnostic
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

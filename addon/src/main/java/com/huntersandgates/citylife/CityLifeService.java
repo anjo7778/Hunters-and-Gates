@@ -720,6 +720,11 @@ public final class CityLifeService {
         if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
+        // A restored working/resting body has the same original movement
+        // owner as a commuter. Rebind only the actual loaded original view
+        // if vanilla replaced its brain; configure is cached per brain.
+        if(person!=null&&person.health>0&&transitBody(level,person.id)==villager)
+            com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,villager);
         if(person!=null&&NativeRegionalFoodFreight.receiverReserved(level.getServer(),person.id)){
             retainRegionalFreightBody(level.getServer(),state,person);return;
         }
@@ -851,7 +856,12 @@ public final class CityLifeService {
         Civilian person = state == null ? null : state.civilian(entity.getUUID());
         if (person == null || person.health <= 0 || person.trip != null&&!validPassenger(level,entity,person) || !level.dimension().equals(Level.OVERWORLD)) { entity.discard(); return; }
         if(entity instanceof Villager villager){villager.setHealth(person.health);villager.setCustomName(Component.literal(person.name+" · "+person.job.name().toLowerCase(Locale.ROOT)));
-            villager.setVillagerData(villager.getVillagerData().setProfession(profession(person.job)).setLevel(1));villager.setCanPickUpLoot(false);}
+            villager.setVillagerData(villager.getVillagerData().setProfession(profession(person.job)).setLevel(1));villager.setCanPickUpLoot(false);
+            // Apply the already shared Food/CityLife locomotion policy only
+            // after this original biography, UUID, health, trip and dimension
+            // have passed the existing publication checks. Vanilla job-site
+            // goals must not replace CityLife work, rest or return navigation.
+            com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,villager);}
         MATERIALIZED.computeIfAbsent(level.getServer(), ignored -> new java.util.LinkedHashSet<>()).add(person.id);
     }
     public static void leaving(ServerLevel level,Entity entity){

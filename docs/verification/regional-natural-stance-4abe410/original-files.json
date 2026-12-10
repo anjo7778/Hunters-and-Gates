@@ -1,0 +1,39 @@
+{
+  "source": "4abe4109b78b6211767913ca6279e0b3e59a91c1",
+  "archive": {
+    "bytes": 27588,
+    "sha256": "2d89779fba601a407f1c8b7834cf9d0dcf81be153444b5c25730ef45e2aa5187"
+  },
+  "files": [
+    {
+      "member": "natural-stance-focused-compilation-01.log",
+      "bytes": 2242,
+      "sha256": "d7839da5c0e0c8e3cd5fe2064ddd4c942ae348956a5692bbbda69183b92f35d1",
+      "source": "36620123f02943cfe8f7d39e5f4fb7b8674e2f9b"
+    },
+    {
+      "member": "natural-stance-native-control-01.log",
+      "bytes": 77219,
+      "sha256": "e07da62fe3eaa67793e86a3facde82eaca4353000e1c56c9178756aecf78ddf4",
+      "source": "36620123f02943cfe8f7d39e5f4fb7b8674e2f9b"
+    },
+    {
+      "member": "native-build/gametest-world-windows-natural-stance-01/gametest-results.xml",
+      "bytes": 380,
+      "sha256": "3d939eb0314764a454d404595f25f8c8cc45fa1593650f5acdb67650f413eaec",
+      "source": "36620123f02943cfe8f7d39e5f4fb7b8674e2f9b"
+    },
+    {
+      "member": "natural-stance-native-control-02.log",
+      "bytes": 68745,
+      "sha256": "d528135bfb5d8760a47604d6996b7ce7be23dc9a1201c5ea5313f3ae9a79abde",
+      "source": "4abe4109b78b6211767913ca6279e0b3e59a91c1"
+    },
+    {
+      "member": "native-build/gametest-world-windows-natural-stance-02/gametest-results.xml",
+      "bytes": 280,
+      "sha256": "d07b34377fa749626a9bd5eec88bfeedc96f8bf656a8d6c75788438d1091cec9",
+      "source": "4abe4109b78b6211767913ca6279e0b3e59a91c1"
+    }
+  ]
+}

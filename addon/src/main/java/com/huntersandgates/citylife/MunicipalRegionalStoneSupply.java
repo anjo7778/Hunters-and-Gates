@@ -29,9 +29,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /** Original regional manufacturing and funded construction may extract
- * actual finite stockpile blocks. Native loot, tool wear and observed
+ * actual finite stockpile blocks, followed by witnessed nearby original
+ * natural deposits. Native loot, tool wear and observed
  * attendance own the receipt. There is no respawn or remote mining. */
 final class MunicipalRegionalStoneSupply {
     private MunicipalRegionalStoneSupply(){}
@@ -50,13 +52,39 @@ final class MunicipalRegionalStoneSupply {
     }
     private static boolean safe(ServerLevel level,InfrastructurePlan.Facility f,BlockPos pos,Block expected){
         var ore=MunicipalRegionalOreYard.resource(f,pos);
-        return (expected==Blocks.STONE?MunicipalRegionalStoneYard.cell(f,pos):ore!=null&&ore.block==expected)
+        return ((expected==Blocks.STONE?MunicipalRegionalStoneYard.cell(f,pos):ore!=null&&ore.block==expected)
+                ||MunicipalNaturalSupply.safe(level,f,pos,expected))
                 &&level.hasChunkAt(pos)
                 &&!level.isOutsideBuildHeight(pos)&&level.getWorldBorder().isWithinBounds(pos)
                 &&level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
                 &&!TrainingService.blocksAt(level,pos)&&!TournamentService.protectedBlock(level,pos)
                 &&level.getBlockEntity(pos)==null&&level.getBlockState(pos).is(expected)
                 &&level.getEntities((Entity)null,new AABB(pos),e->e instanceof LivingEntity||e.canBeCollidedWith()).isEmpty();
+    }
+    private static boolean foundingCell(InfrastructurePlan.Facility f,BlockPos at,Block expected){
+        var ore=MunicipalRegionalOreYard.resource(f,at);
+        return expected==Blocks.STONE?MunicipalRegionalStoneYard.cell(f,at):ore!=null&&ore.block==expected;
+    }
+    private static List<BlockPos> cells(ServerLevel level,InfrastructurePlan.Facility f,Block expected){
+        var result=new ArrayList<BlockPos>();
+        if(expected==Blocks.STONE)result.addAll(MunicipalRegionalStoneYard.cells(f).stream().filter(p->safe(level,f,p,expected)).toList());
+        else{
+            var resource=expected==Blocks.IRON_ORE?MunicipalRegionalOreYard.Resource.IRON:MunicipalRegionalOreYard.Resource.COAL;
+            result.addAll(MunicipalRegionalOreYard.cells(f,resource).stream().filter(p->safe(level,f,p,expected)).toList());
+        }
+        result.addAll(MunicipalNaturalSupply.cells(level,f,expected));return List.copyOf(result);
+    }
+    private static boolean originalWorksite(InfrastructurePlan.Facility f,BlockPos target){
+        return MunicipalRegionalStoneYard.cell(f,target)||MunicipalRegionalOreYard.resource(f,target)!=null
+                ||f.usableBounds().contains(Vec3.atCenterOf(target));
+    }
+    static boolean present(ServerLevel level,Villager body,InfrastructurePlan.Facility f,BlockPos target){
+        return originalWorksite(f,target)?CityRepairCrew.present(level,body,f,target)
+                :MunicipalNaturalSupply.present(level,body,f,target);
+    }
+    static boolean navigate(ServerLevel level,Civilian worker,Villager body,InfrastructurePlan.Facility f,BlockPos target){
+        return originalWorksite(f,target)?CityRepairCrew.navigate(level,worker,body,f,target)
+                :MunicipalNaturalSupply.navigate(level,worker,body,f,target);
     }
     private static ItemStack worn(ItemStack original,int amount){
         var copy=original.copy();int damage=copy.getDamageValue()+amount;
@@ -139,7 +167,7 @@ final class MunicipalRegionalStoneSupply {
                 ||MunicipalRegionalProduction.workpoint(level,donor,Items.FURNACE)==null)return null;
         int available=constructionSurplus(level,donor,stock,null);
         if(available>=demand.count())return null;
-        var cells=MunicipalRegionalStoneYard.cells(donor).stream().filter(p->safe(level,donor,p)).toList();
+        var cells=cells(level,donor,Blocks.STONE);
         for(int slot=0;slot<stock.size();slot++){
             var tool=stock.get(slot);if(!MunicipalRawSupply.ordinaryPickaxe(tool))continue;
             for(var cell:cells){
@@ -165,7 +193,7 @@ final class MunicipalRegionalStoneSupply {
                 ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,stock)!=null)return null;
         int missing=8-MunicipalRawSupply.count(stock,Items.COBBLESTONE);
         if(missing<=0||missing>8)return null;
-        var cells=MunicipalRegionalStoneYard.cells(f).stream().filter(pos->safe(level,f,pos)).toList();
+        var cells=cells(level,f,Blocks.STONE);
         if(cells.size()<missing)return null;
         // Do not let an insufficiently durable earlier slot conceal a
         // suitable later pickaxe. Keep all unrelated or worn tools intact.
@@ -210,10 +238,8 @@ final class MunicipalRegionalStoneSupply {
         int coal=needs.fuel()&&MunicipalRawSupply.count(stock,Items.COAL)==0?1:0;
         int total=raw+coal;
         if(total<=0||raw>3)return null;
-        var ironCells=MunicipalRegionalOreYard.cells(f,MunicipalRegionalOreYard.Resource.IRON).stream()
-                .filter(pos->safe(level,f,pos,Blocks.IRON_ORE)).toList();
-        var coalCells=MunicipalRegionalOreYard.cells(f,MunicipalRegionalOreYard.Resource.COAL).stream()
-                .filter(pos->safe(level,f,pos,Blocks.COAL_ORE)).toList();
+        var ironCells=cells(level,f,Blocks.IRON_ORE);
+        var coalCells=cells(level,f,Blocks.COAL_ORE);
         if(ironCells.size()<raw||coalCells.size()<coal)return null;
         for(int slot=0;slot<stock.size();slot++){
             var tool=stock.get(slot);
@@ -266,7 +292,7 @@ final class MunicipalRegionalStoneSupply {
                 ||!f.equals(MunicipalRegionalProduction.donor(level,state,infrastructure,person))
                 ||MunicipalRegionalProduction.workpoint(level,f,Items.FURNACE)==null
                 ||body!=CityLifeService.transitBody(level,person.id)
-                ||!CityRepairCrew.present(level,body,f,pos)||body.isOnFire()||body.isInWater()
+                ||!present(level,body,f,pos)||body.isOnFire()||body.isInWater()
                 ||MunicipalStorageRecovery.donorStock(level,state,f)!=barrel||!MunicipalRawSupply.unchanged(barrel,before)){
             WORK.remove(level);return false;
         }
@@ -289,6 +315,10 @@ final class MunicipalRegionalStoneSupply {
                 ||!MunicipalRawSupply.unchanged(barrel,before)||!block.equals(level.getBlockState(pos)))return false;
         state.reconstructionCommit=true;
         try{
+            if(!foundingCell(f,pos,extraction.block())
+                    &&!MunicipalNaturalSupply.retireBeforeExtraction(level,state,f,pos,extraction.block()))return false;
+            if(!MunicipalRawSupply.unchanged(barrel,before)
+                    ||!block.equals(level.getBlockState(pos))||!present(level,body,f,pos))return false;
             try{level.setBlock(pos,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);}
             finally{
                 if(level.hasChunkAt(pos)&&level.getBlockState(pos).isAir()&&level.getBlockEntity(pos)==null

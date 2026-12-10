@@ -328,6 +328,9 @@ if ((cityTerrainPath == null) != (cityTerrainHash == null))
     throw new GradleException('Supply both cityTerrainJar and cityTerrainSha256 for the isolated terrain trial.')
 def cityConstructionEnabled = providers.gradleProperty('cityConstruction').map { it.toBoolean() }.getOrElse(false)
 def cityConstructionProof = providers.gradleProperty('cityConstructionProof').map { it.toBoolean() }.getOrElse(false)
+def cityNaturalCensusProof = providers.gradleProperty('cityNaturalCensusProof').map { it.toBoolean() }.getOrElse(false)
+if (cityNaturalCensusProof && !cityConstructionProof) throw new GradleException('Natural census component requires the original full construction runtime and its isolated fixture.')
+if (cityNaturalCensusProof && (withoutSociety || providers.gradleProperty('cityConstructionTrafficProof').getOrElse('false').toBoolean() || providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean())) throw new GradleException('Natural census component requires Society and its own isolated observer, without traffic or deferred-terrain trials.')
 def cityConstructionReopen = providers.gradleProperty('cityConstructionReopen').map { it.toBoolean() }.getOrElse(false)
 // The exact construction binary also supports its original cities-only codec.
 // This isolated absence proof exercises that mode, not full physical services.
@@ -852,6 +855,7 @@ neoForge {
             if (cityDevelopmentCompatibilityProof) systemProperty 'huntersgates.cityDevelopmentCompatibilityJarSha256', cityTerrainHash
             if (cityDevelopmentCompatibilityProof) systemProperty 'huntersgates.cityDevelopmentCompatibilityComponents', layout.buildDirectory.file(gameTestDirectoryName + '/gametest-results.xml').get().asFile.absolutePath
             systemProperty 'huntersgates.cityConstructionNative', cityConstructionProof.toString()
+            systemProperty 'huntersgates.cityNaturalCensusProof', cityNaturalCensusProof.toString()
             systemProperty 'huntersgates.cityConstructionReopen', cityConstructionReopen.toString()
             def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
             if (deferredProof && !cityConstructionProof) throw new GradleException('Native deferred terrain proof requires explicit isolated full construction proof.')
@@ -2748,6 +2752,15 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
                 throw new GradleException('Furniture reopen requires successful original native completion.')
             return
         }
+        if (cityNaturalCensusProof && cityConstructionReopen) {
+            def original = new File(directory,'natural-census-fresh.json')
+            if (!new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile() || !original.isFile())
+                throw new GradleException('Natural provenance reopen requires its untouched original marked native world.')
+            def earlier = new JsonSlurper().parse(original)
+            if (earlier.status != 'passed' || earlier.normal_stop_completed != true || earlier.phase != 'fresh')
+                throw new GradleException('Natural provenance reopen requires its original successful normal stop.')
+            return
+        }
         if (cityConstructionReopen) {
             if (!cityConstructionProof || !new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile()
                     || !new File(directory,'city-construction-native-result.json').isFile()) throw new GradleException('Construction reopen requires its original completed marked native world.')
@@ -2785,8 +2798,48 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
 }
 tasks.named('runCityProviderNative').configure {
     dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation
+    doFirst {
+        if (cityNaturalCensusProof) {
+            def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+            def runtime = sourceSets.gameTest.runtimeClasspath.files.findAll { it.isFile() }.collect { it.absolutePath }.sort()
+            def buildRoot = layout.buildDirectory.get().asFile.toPath().toAbsolutePath().normalize()
+            def outputs = new TreeMap<String,Object>()
+            [sourceSets.main,sourceSets.cityProvider,sourceSets.gameTest].each { set ->
+                def folders = new LinkedHashSet<File>(set.output.classesDirs.files)
+                if (set.output.resourcesDir != null) folders.add(set.output.resourcesDir)
+                outputs[set.name] = folders.collect { folder ->
+                    def path = folder.toPath().toAbsolutePath().normalize()
+                    if (!path.startsWith(buildRoot)) throw new GradleException('Natural compiled output escaped its actual build directory.')
+                    buildRoot.relativize(path).toString().replace(File.separatorChar,'/' as char)
+                }.sort()
+            }
+            def descriptor = [schema:1, runtime_profile:gameTestProfile, output_directories:outputs, runtime_paths:runtime]
+            def runtimeList = new File(directory,'natural-census-runtime-paths.json')
+            if (runtimeList.exists()) {
+                if (new JsonSlurper().parse(runtimeList) != descriptor) throw new GradleException('Original natural runtime path list changed.')
+            } else runtimeList.text = groovy.json.JsonOutput.toJson(descriptor)
+            def checked = providers.exec {
+                commandLine providers.gradleProperty('cityPackPython').getOrElse('python'), file('../tools/verify_native_natural_census.py').absolutePath,
+                        '--prepare', '--directory', directory.absolutePath, '--build', layout.buildDirectory.get().asFile.absolutePath,
+                        '--source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+                ignoreExitValue = true
+            }
+            logger.lifecycle(checked.standardOutput.asText.get().trim()); logger.lifecycle(checked.standardError.asText.get().trim())
+            checked.result.get().assertNormalExitValue()
+        }
+    }
     doLast {
-        if (cityConstructionProof) {
+        if (cityNaturalCensusProof) {
+            def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+            def checked = providers.exec {
+                commandLine providers.gradleProperty('cityPackPython').getOrElse('python'), file('../tools/verify_native_natural_census.py').absolutePath,
+                        '--directory', directory.absolutePath, '--build', layout.buildDirectory.get().asFile.absolutePath,
+                        '--source', providers.environmentVariable('GITHUB_SHA').getOrElse('local'), '--phase', cityConstructionReopen ? 'reopen' : 'fresh'
+                ignoreExitValue = true
+            }
+            logger.lifecycle(checked.standardOutput.asText.get().trim()); logger.lifecycle(checked.standardError.asText.get().trim())
+            checked.result.get().assertNormalExitValue()
+        } else if (cityConstructionProof) {
             def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             def result = new File(directory, cityConstructionReopen ? 'city-construction-reopen-result.json' : 'city-construction-native-result.json')
             def arguments = [providers.gradleProperty('cityPackPython').getOrElse('python'),

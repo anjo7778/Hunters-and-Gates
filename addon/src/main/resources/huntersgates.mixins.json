@@ -13,6 +13,8 @@
     "SansShadowExchangeAccess",
     "PlayerPhaseMixin",
     "NativeOreTrialGenerationMixin",
+    "MunicipalNaturalFeaturesMixin",
+    "MunicipalNaturalMutationMixin",
     "NativeExpansionOutcropMixin",
     "NativeGatePreparationMixin",
     "NativePendingDungeonBiomeMixin",

@@ -541,6 +541,9 @@ public final class CityLifeState {
     String municipalOreSource="";
     long municipalOreMask;
     final Map<String,Long> additionalMunicipalOre=new LinkedHashMap<>();
+    // Prospective natural-cell depletion remains in this original owner;
+    // the original native stock barrels retain every actual material.
+    final MunicipalNaturalDepositLedger naturalDeposits=new MunicipalNaturalDepositLedger();
     DevelopmentProject development;
     DevelopmentProject housingDevelopment;
     HousingReservation housing;

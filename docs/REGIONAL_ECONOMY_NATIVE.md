@@ -27,6 +27,8 @@ and development commits.
   The preceding startup-deadline failure is retained separately. No Food
   commissioning, enrollment or freight acceptance follows from these diagnostics.
 
+The working integration now includes the user-selected bounded natural deposit extension and its original ownership/recipe/freight contracts. [Exact35afe17 native provenance](verification/regional-natural-provenance-35afe17/README.md) and [exact4abe410 authored stance control](verification/regional-natural-stance-4abe410/README.md) passed their separate components. They do not qualify actual worker mining, sufficient natural iron or repeated production after founding exhaustion. [Daily scheduling attempts and strict reader failures](REGIONAL_POPULATION_DAILY.md) remain unqualified; the independent reader is unchanged. [Current hosted regression findings](REGIONAL_CI_REGRESSIONS.md) retain exact successful and failed sources.
+
 Recurring materials beyond founding inputs, complete physical freight and funded
 recovery, optional profiles, rendering/performance and final combined acceptance
 remain required. Both PRs stay draft. Most new builds and tests run on CI; local

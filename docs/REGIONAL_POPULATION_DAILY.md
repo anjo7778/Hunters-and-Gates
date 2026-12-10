@@ -18,3 +18,11 @@ The successful native `stopServer` RETURN hook is required for daily receipts; a
 `tools/verify_native_population_daily.py --phase home` qualifies only the first three processes. `--phase nextwork` requires all four and a new actual solar day/payment cycle. This does not qualify industrial production, freight, recovery, optional profiles, rendering/performance or whole-economy acceptance. The original default morning-only fixture and its default two-process gate remain available unchanged when daily mode is absent.
 
 The native-regional workflow retains its original regression/population/Food/paper/book lanes and adds a separate four-process daily lane. Original failed logs and checker errors must remain retained; no failed or queued native run is a gameplay pass.
+
+## Preserved implementation attempts
+
+At exact0411a5be4e5a2707c96b9c1ea23efc9bfdbcbfad, fresh/reopen and the complete first-two reader passed. The third process failed because a working native officer saved above valid stair support was republished at another activity point. [Original reports, source and actual saved palettes](verification/regional-daily-0411a5b-failed/README.md) retain that production defect. Working/resting native views now use the existing exact saved-cell/stair rule and hold unavailable cells.
+
+At exact1a6bff272c403a0521a7268ca6da7a8719241789, fresh PID48184/reopen PID49496 reported success and stopped normally, but the complete reader rejected the fresh samples: both walks exceeded three actual blocks before the next20-tick sample captured active navigation. No evening phase launched. The stopped world, original reports, failed reader stdout/stderr and source bundle remain under E:/CodexWork/Regional-Economy-20261209/daily-reader-rejected-1a6bff2. Its original report ZIP SHA-256 iscf5fc8f40fbd16aaed348ec9a053d61ecbf3027e3c55545e4192ed4eaa4a7642. The exact5,239-file compiler/runtime archive is20,013,476bytes, SHA-256429c455233d5fe0ba35fb4f658c33f7d11faa5586cdd06a5590c98e969bb0036.
+
+The fresh stop now also waits for both original sampled pending native navigation records, matching the unchanged reader's existing requirement. It keeps the20-tick sample cadence and all original time, movement and scene limits. A new original world and all four processes are required; neither earlier attempt qualifies the complete daily schedule.

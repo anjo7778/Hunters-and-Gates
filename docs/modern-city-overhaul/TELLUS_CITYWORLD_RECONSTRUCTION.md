@@ -159,3 +159,26 @@ of all 30,702 original files (401,016,927 bytes); an independently checked snaps
 completed in 55.89 seconds. Eleven reader/runner controls pass, including refused
 nested copies, low-disk denial before mutation and redirected-entry rejection.
 This is verification tooling evidence, not a native startup improvement claim.
+
+## Road survey and cache verification follow-up
+
+The source-9549c90b warm-data diagnostic passed the former road-component guard,
+but did not finish initialization within the original twenty-minute construction
+budget. Read-only native thread observations locate the work in Tellus elevation
+and hydrology preparation called by the ordinary road terrain sampler. The marked
+disposable server was stopped; its complete log, saved owners, cache and thread
+dumps remain retained as failed evidence. No construction, reopen or startup pass
+is claimed from this attempt.
+
+The road sampler now consumes the existing native paired-column interface once per
+coordinate and retains its original exact-coordinate cache and thread confinement.
+Native column and base-height diagnostics are separate. Vanilla inputs preserve
+the two original height queries. This avoids duplicate native columns, without
+substituting synthetic heights or reducing the real terrain survey. Normal and
+actual native verification of this installed change are pending.
+
+Dataset snapshot verification now uses at most four file readers and sixteen queued
+checks, preserving every original byte/hash, bounded ownership checks and all
+copy-admission guards. Detached controls passed eleven cases; comparing the original
+and independent copy again verified all 30,702 files and 401,016,927 bytes. This is
+verification-tool timing only, not accepted native startup acceleration.

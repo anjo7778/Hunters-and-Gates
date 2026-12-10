@@ -19,6 +19,7 @@ public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
     private final Thread owner = Thread.currentThread();
     private final Map<Long, CityTerrainSurvey.Heights> samples = new HashMap<>();
     private long calls;
+    private long columnCalls;
     private long elapsedNanos;
     public RoadTerrainSampler(ServerLevel level) {
         if (!level.getServer().isSameThread()) throw new IllegalStateException("Road survey belongs to the server thread");
@@ -32,6 +33,10 @@ public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
             if(level.getMinBuildHeight()!=-64||level.getHeight()!=384)throw new IllegalArgumentException("Native road survey requires standard Overworld height");
             generator=null;random=null;heights=null;nativeSource=adapter.captureRawTerrain(level);
         }
+    }
+    /** Package-local detached input for the existing pure sampler contract; no world admission or construction ownership. */
+    RoadTerrainSampler(com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource nativeSource){
+        this.nativeSource=java.util.Objects.requireNonNull(nativeSource);generator=null;random=null;heights=null;
     }
     private RoadTerrainSampler(ChunkGenerator generator, RandomState random, int minY, int height) {
         if (generator.getClass() != NoiseBasedChunkGenerator.class || random == null || minY != -64 || height != 384)
@@ -49,13 +54,20 @@ public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
         if (samples.size() >= RoadConstructionPlan.MAX_TERRAIN_SAMPLES) throw new IllegalStateException("Road terrain budget exceeded");
         long started = System.nanoTime();
         try {
-            calls++; int floor = firstFree(x,z,Heightmap.Types.OCEAN_FLOOR_WG);
-            calls++; int surface = firstFree(x,z,Heightmap.Types.WORLD_SURFACE_WG);
-            var sample = new CityTerrainSurvey.Heights(floor, surface); samples.put(key, sample); return sample;
+            CityTerrainSurvey.Heights sample;
+            if(nativeSource!=null){
+                sample=nativeSource.pair(x,z);calls+=nativeSource.baseHeightCallsPerPair();columnCalls+=nativeSource.nativeColumnCallsPerPair();
+            }else{
+                calls++;int floor=firstFree(x,z,Heightmap.Types.OCEAN_FLOOR_WG);
+                calls++;int surface=firstFree(x,z,Heightmap.Types.WORLD_SURFACE_WG);
+                sample=new CityTerrainSurvey.Heights(floor,surface);
+            }
+            samples.put(key,sample);return sample;
         } finally { elapsedNanos += System.nanoTime() - started; }
     }
     private int firstFree(int x,int z,Heightmap.Types type){return nativeSource==null?generator.getBaseHeight(x,z,type,heights,random):nativeSource.firstFreeY(x,z,type);}
     public int sampledCoordinates() { return samples.size(); }
     public long baseHeightCalls() { return calls; }
+    public long nativeColumnCalls() { return columnCalls; }
     public long elapsedNanos() { return elapsedNanos; }
 }

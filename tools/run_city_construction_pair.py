@@ -13,6 +13,8 @@ import re
 import shutil
 import signal
 import stat
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import sys
 import time
@@ -35,20 +37,26 @@ def cache_snapshot(cache):
         raise ValueError("Benchmark cannot use a shared/junction dataset cache")
     files={}
     if not cache.exists():return files
-    pending=[cache]
-    while pending:
-        directory=pending.pop()
-        with os.scandir(directory) as entries:
-            children=sorted(entries,key=lambda entry:entry.name)
-        for entry in children:
-            observed=entry.stat(follow_symlinks=False)
-            if stat.S_ISLNK(observed.st_mode) or getattr(observed,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0):
-                raise ValueError("Dataset cache contains a redirected path")
-            item=Path(entry.path)
-            if stat.S_ISDIR(observed.st_mode):pending.append(item)
-            elif stat.S_ISREG(observed.st_mode):
-                files[item.relative_to(cache).as_posix()]={"bytes":observed.st_size,"sha256":digest(item)}
-            else:raise ValueError("Dataset cache contains a nonregular entry")
+    pending_directories=[cache];pending_hashes=deque()
+    def hashed(item,size):
+        return item.relative_to(cache).as_posix(),{"bytes":size,"sha256":digest(item)}
+    def finish_one():
+        key,value=pending_hashes.popleft().result();files[key]=value
+    with ThreadPoolExecutor(max_workers=4,thread_name_prefix="city-cache-verify") as workers:
+        while pending_directories:
+            directory=pending_directories.pop()
+            with os.scandir(directory) as entries:children=sorted(entries,key=lambda entry:entry.name)
+            for entry in children:
+                observed=entry.stat(follow_symlinks=False)
+                if stat.S_ISLNK(observed.st_mode) or getattr(observed,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0):
+                    raise ValueError("Dataset cache contains a redirected path")
+                item=Path(entry.path)
+                if stat.S_ISDIR(observed.st_mode):pending_directories.append(item)
+                elif stat.S_ISREG(observed.st_mode):
+                    pending_hashes.append(workers.submit(hashed,item,observed.st_size))
+                    if len(pending_hashes)>=16:finish_one()
+                else:raise ValueError("Dataset cache contains a nonregular entry")
+        while pending_hashes:finish_one()
     return {key:files[key] for key in sorted(files)}
 
 

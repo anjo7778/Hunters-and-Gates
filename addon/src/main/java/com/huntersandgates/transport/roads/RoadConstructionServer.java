@@ -40,7 +40,8 @@ public final class RoadConstructionServer {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, HuntersGates.ID);
     public static final Supplier<AttachmentType<String>> CHUNK_PROOF = ATTACHMENTS.register("road_construction_proof",
             () -> AttachmentType.builder(() -> "").serialize(Codec.STRING).build());
-    public record Diagnostics(boolean created, int terrainCoordinates, long baseHeightCalls, long terrainNanos) {
+    public record Diagnostics(boolean created, int terrainCoordinates, long baseHeightCalls, long terrainNanos, long nativeColumnCalls) {
+        public Diagnostics(boolean created,int terrainCoordinates,long baseHeightCalls,long elapsedNanos){this(created,terrainCoordinates,baseHeightCalls,elapsedNanos,0);}
         public Diagnostics(boolean created, int terrainCoordinates, long baseHeightCalls) { this(created, terrainCoordinates, baseHeightCalls, 0); }
     }
     private record Active(RoadConstructionPlan plan, RoadConstructionSavedData data, Diagnostics diagnostics, RoadSurfacePalette palette) {}
@@ -70,7 +71,7 @@ public final class RoadConstructionServer {
             plan = RoadConstructionPlan.create(graph, geometry, terrain, access, streets, sampler);
             furniture = RoadFurniturePlan.create(plan, infrastructure, graph, terrain.countries());
             saved = RoadConstructionSavedData.create(plan, furniture); level.getDataStorage().set(RoadConstructionSavedData.NAME, saved);
-            diagnostics = new Diagnostics(true, sampler.sampledCoordinates(), sampler.baseHeightCalls(), sampler.elapsedNanos());
+            diagnostics = new Diagnostics(true, sampler.sampledCoordinates(), sampler.baseHeightCalls(), sampler.elapsedNanos(), sampler.nativeColumnCalls());
         } else {
             plan = saved.restore(graph, geometry, terrain, access, streets); diagnostics = new Diagnostics(false, 0, 0);
             furniture = RoadFurniturePlan.restore(saved.furniture().orElseThrow(() -> new IllegalStateException("Frozen road signs and controls are missing")),

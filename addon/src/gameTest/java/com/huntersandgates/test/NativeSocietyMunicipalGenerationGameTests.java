@@ -310,11 +310,25 @@ public final class NativeSocietyMunicipalGenerationGameTests {
         final ServerLevel level;final CityLifeState state;final InfrastructurePlan plan;final InfrastructurePlan.Facility source;
         final Set<Long> chunks=new LinkedHashSet<>(),forced=new LinkedHashSet<>();
         private boolean closed;
-        OperatingFixture(GameTestHelper helper)throws Exception{
+        // Plant scenes contain finite barrels as well as furnaces. Their
+        // original helper-position modulo is not a unique scene identity.
+        // Keep the explicit same-coordinate furnace-replacement control in
+        // the default profile; fresh plant scenes use a separate bounded
+        // authored namespace and never reuse or clear a previous owner.
+        private static int freshPlantSlots;
+        private static synchronized int nextFreshPlantSlot(){
+            if(freshPlantSlots>=4096)throw new IllegalStateException("Fresh native plant fixture namespace exhausted");
+            return freshPlantSlots++;
+        }
+        OperatingFixture(GameTestHelper helper)throws Exception{this(helper,false);}
+        OperatingFixture(GameTestHelper helper,boolean freshPlant)throws Exception{
             original=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=original.level;state=original.state;
             try{
-                state.density(0);int x=1_400_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),64)*4096;
-                int z=1_400_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),64)*4096;
+                int slot=freshPlant?nextFreshPlantSlot():-1;
+                state.density(0);int x=freshPlant?1_700_000+(slot%64)*4096:
+                        1_400_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),64)*4096;
+                int z=freshPlant?1_700_000+(slot/64)*4096:
+                        1_400_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),64)*4096;
                 var all=new ArrayList<InfrastructurePlan.Facility>();
                 all.add(facility(FacilityKind.GOVERNMENT,0,x,z,InfrastructurePlan.POWER_TEMPLATE_POLICY));
                 all.add(facility(FacilityKind.SHOP,0,x+64,z,InfrastructurePlan.POWER_TEMPLATE_POLICY));
@@ -345,6 +359,8 @@ public final class NativeSocietyMunicipalGenerationGameTests {
                         // state and preserves the previous scene's inventory and
                         // live burn owner. Only fresh scene construction replaces
                         // that owner; later in-scene author/repair calls retain it.
+                        if(freshPlant&&level.getBlockEntity(cell.position())!=null)
+                            throw new IllegalStateException("Fresh plant scene cannot replace an existing native owner at "+cell.position());
                         if(cell.block()==Blocks.FURNACE&&level.getBlockEntity(cell.position())!=null){
                             level.removeBlockEntity(cell.position());
                             level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);

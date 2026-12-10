@@ -190,7 +190,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         private boolean closed;
         PlantFixture(GameTestHelper helper)throws Exception{this(helper,false);}
         PlantFixture(GameTestHelper helper,boolean crossCityEmployee)throws Exception{
-            utilities=new NativeSocietyMunicipalGenerationGameTests.OperatingFixture(helper);
+            utilities=new NativeSocietyMunicipalGenerationGameTests.OperatingFixture(helper,true);
             level=utilities.level;state=utilities.state;source=utilities.source;
             chunks=new LinkedHashSet<>(utilities.chunks);forced=utilities.forced;
             try{

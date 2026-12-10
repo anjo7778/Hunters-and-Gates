@@ -128,31 +128,33 @@ public final class NativeHunterGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void familyAssignmentKeepsNativeClassAndGrantsOnlyItsSkills(GameTestHelper helper) {
+    public static void classReconciliationKeepsNativeStateAndGrantsOnlyItsSkills(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
             var nativeClass = NativeHunterAccess.hunterClass(player);
             String rank = NativeHunterAccess.rank(player);
-            helper.assertTrue(PowerProfiles.ensureAwakening(player), "First native awakening assigns a family");
-            var assigned = PowerProfiles.family(player).orElseThrow();
-            helper.assertTrue(!PowerProfiles.ensureAwakening(player), "Repeated evaluation cannot reroll the family");
-            helper.assertTrue(PowerProfiles.family(player).orElseThrow() == assigned, "Assigned family must persist");
+            double mana=NativeHunterAccess.mana(player);
+            helper.assertTrue(PowerProfiles.ensureAwakening(player), "Native class reconciliation learns its starter skills");
+            var role=com.huntersandgates.classes.HunterClassAccess.role(player).orElseThrow();
+            helper.assertTrue(!PowerProfiles.ensureAwakening(player), "Repeated class reconciliation is idempotent");
             for (var ability : PowerAbilities.all()) {
-                helper.assertTrue(NativeHunterAccess.hasLearned(player, ability.name()) == (ability.family() == assigned&&com.huntersandgates.platform.PowerEvolution.canUse(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))),
-                        "Native list contains exactly the assigned family's skills: " + ability.name());
+                helper.assertTrue(NativeHunterAccess.hasLearned(player, ability.name()) == role.permits(ability.id()),
+                        "Native learned list contains exactly this native class's addon skills: " + ability.name());
             }
             helper.assertTrue(NativeHunterAccess.hunterClass(player).equals(nativeClass), "Native hunter class must remain unchanged");
             helper.assertTrue(NativeHunterAccess.rank(player).equals(rank), "Native hunter rank must remain unchanged");
-            helper.assertTrue(!NativeHunterAccess.isSystemPlayer(player), "Power family must not grant the native System flag");
+            helper.assertTrue(!NativeHunterAccess.isSystemPlayer(player)&&NativeHunterAccess.mana(player)==mana
+                            &&!player.hasData(PowerProfiles.FAMILY)&&!player.hasData(PowerProfiles.PROGRESSION),
+                    "Class reconciliation grants no independent family, mastery, mana or native System flag");
         }
         helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void staleLearnedSkillCannotCastOutsideAssignedFamily(GameTestHelper helper) {
+    public static void staleLearnedSkillCannotCastOutsideNativeClass(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
-            PowerProfiles.assignForTest(player, PowerFamily.LIGHTNING);
+            PowerProfiles.ensureAwakening(player);
             var ability = PowerAbilities.byId("bone_barrage");
             helper.assertTrue(NativeHunterAccess.learn(player, ability.name()), "Fixture intentionally simulates a stale learned skill");
             fixture.state().MP = HunterMana.maximum(player);
@@ -165,15 +167,24 @@ public final class NativeHunterGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void selectingAnotherAcquiredFamilyRetainsNativeLearnedEntries(GameTestHelper helper) {
+    public static void nativeClassChangeArchivesOldAddonSkillsAndRetainsForeignSkills(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
-            PowerProfiles.assignForTest(fixture.player, PowerFamily.SANS);
-            PowerProfiles.assignForTest(fixture.player, PowerFamily.KINETIC);
+            var player=fixture.player;
+            PowerProfiles.ensureAwakening(player);
+            NativeHunterAccess.learn(player,HuntersGatesTestMod.CONTRACT_NAME);
+            NativeHunterAccess.equip(player,HuntersGatesTestMod.CONTRACT_NAME,16);
+            helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(player,
+                    net.solocraft.api.hunter.HunterClassRegistry.COMBAT_MAGE),"Native class reassignment is controlled fixture setup");
+            PowerProfiles.ensureAwakening(player);
+            var role=com.huntersandgates.classes.HunterClassAccess.role(player).orElseThrow();
             for (var ability : PowerAbilities.all()) {
-                helper.assertTrue(SkillListHelper.skills(fixture.player).contains(ability.name())
-                                == ((ability.family()==PowerFamily.KINETIC||ability.family()==PowerFamily.SANS)&&com.huntersandgates.platform.PowerEvolution.canUse(fixture.player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))),
-                        "Selecting another owned family preserves both native skill sets: " + ability.name());
+                helper.assertTrue(SkillListHelper.skills(player).contains(ability.name())==role.permits(ability.id()),
+                        "Native class change grants only the new class kit: " + ability.name());
             }
+            helper.assertTrue(NativeHunterAccess.hasLearned(player,HuntersGatesTestMod.CONTRACT_NAME)
+                            &&HuntersGatesTestMod.CONTRACT_NAME.equals(NativeHunterAccess.equipped(player,16))
+                            &&!player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).getCompound("skills").isEmpty(),
+                    "Foreign learned skill and selected slot survive while the old addon kit is archived");
         }
         helper.succeed();
     }
@@ -182,12 +193,15 @@ public final class NativeHunterGameTests {
     public static void spectatorsCannotCastPreviouslyLearnedPowers(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
-            PowerProfiles.assignForTest(player, PowerFamily.SANS);
+            net.solocraft.api.hunter.HunterClassRegistry.assign(player,net.solocraft.api.hunter.HunterClassRegistry.SUPPORT_MAGE);
+            PowerProfiles.ensureAwakening(player);
+            player.setHealth(Math.max(1,player.getMaxHealth()/2));
+            float health=player.getHealth();
             player.setGameMode(GameType.SPECTATOR);
             fixture.state().MP = HunterMana.maximum(player);
             double before = NativeHunterAccess.mana(player);
-            HunterAbilityRegistry.cast(player, PowerAbilities.byId("bone_barrage").name());
-            helper.assertTrue(constructCount(fixture) == 0, "Spectator must not spawn combat constructs");
+            HunterAbilityRegistry.cast(player, PowerAbilities.byId("healing_1").name());
+            helper.assertTrue(player.getHealth()==health, "Spectator cannot execute an otherwise valid learned class heal");
             helper.assertTrue(NativeHunterAccess.mana(player) == before, "Spectator rejection must not spend native mana");
         }
         helper.succeed();
@@ -269,10 +283,10 @@ public final class NativeHunterGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void equipCommandEnforcesAssignedFamily(GameTestHelper helper) throws CommandSyntaxException {
+    public static void equipCommandEnforcesNativeClass(GameTestHelper helper) throws CommandSyntaxException {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
-            PowerProfiles.assignForTest(player, PowerFamily.LIGHTNING);
+            PowerProfiles.ensureAwakening(player);
             NativeHunterAccess.learn(player, PowerAbilities.byId("bone_barrage").name());
             String originalSlot = NativeHunterAccess.equipped(player, 1);
             var dispatcher = player.server.getCommands().getDispatcher();
@@ -280,9 +294,9 @@ public final class NativeHunterGameTests {
                     "A stale learned skill from another family must be rejected by the real equip command");
             helper.assertTrue(originalSlot.equals(NativeHunterAccess.equipped(player, 1)),
                     "Rejected equip command must preserve the player's existing slot");
-            helper.assertTrue(dispatcher.execute("hunterpowers equip 16 arc_lightning", player.createCommandSourceStack()) == 1,
-                    "The real equip command accepts a learned skill from the assigned family");
-            helper.assertTrue(PowerAbilities.byId("arc_lightning").name().equals(NativeHunterAccess.equipped(player, 16)),
+            helper.assertTrue(dispatcher.execute("hunterclasses equip 16 super_strength_1", player.createCommandSourceStack()) == 1,
+                    "The real equip command accepts a learned skill from the native class");
+            helper.assertTrue(PowerAbilities.byId("super_strength_1").name().equals(NativeHunterAccess.equipped(player, 16)),
                     "Command selection reaches the actual native skill slot");
         }
         helper.succeed();

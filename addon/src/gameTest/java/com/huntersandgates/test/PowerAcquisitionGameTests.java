@@ -18,46 +18,47 @@ import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.init.SololevelingModEntities;
 
-/** Actual attachment/entity acquisition routes; settings edits never reroll existing holders. */
+/** Native classes replace random family acquisition; legacy holdings remain archival and intact. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class PowerAcquisitionGameTests {
     private PowerAcquisitionGameTests() {}
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void playerAcquisitionFiltersBeforeDrawingAndReplacementRefusalIsAtomic(GameTestHelper helper) {
+    public static void nativeClassIgnoresRetiredDrawPoolsAndReplacementRefusalIsAtomic(GameTestHelper helper) {
         try (var policy = policyScope(helper); var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
             var nativeClass = NativeHunterAccess.hunterClass(player);
             String nativeRank = NativeHunterAccess.rank(player);
             policy.only(null);
-            helper.assertTrue(!PowerProfiles.ensureAwakening(player) && !player.hasData(PowerProfiles.FAMILY),
-                    "An empty eligible pool leaves the newly awakened player unassigned");
+            helper.assertTrue(PowerProfiles.ensureAwakening(player) && !player.hasData(PowerProfiles.FAMILY),
+                    "The native class kit does not depend on retired random-family pools");
 
             policy.only("lightning");
-            helper.assertTrue(PowerProfiles.ensureAwakening(player)
-                            && PowerProfiles.family(player).orElseThrow().equals(PowerFamily.LIGHTNING),
-                    "The actual attachment path draws only from the world-eligible family");
+            helper.assertTrue(!PowerProfiles.ensureAwakening(player)&&!player.hasData(PowerProfiles.FAMILY)
+                            &&com.huntersandgates.classes.HunterClassAccess.role(player).orElseThrow()
+                                ==com.huntersandgates.classes.HunterRole.FIGHTER,
+                    "Editing a retired pool neither rerolls the native class nor grants an independent family");
             var learned = java.util.List.copyOf(NativeHunterAccess.learned(player));
             String equipped = NativeHunterAccess.equipped(player, 1);
             double mana = NativeHunterAccess.mana(player);
             fixture.state().Level = 27;
             fixture.state().Xp = 61;
-            AbilityCooldowns.set(player, HuntersGates.ID, "arc_lightning", 160);
+            AbilityCooldowns.set(player, HuntersGates.ID, "super_strength_1", 160);
             policy.only(null);
             helper.assertTrue(!PowerProfiles.ensureAwakening(player)
-                            && PowerProfiles.family(player).orElseThrow().equals(PowerFamily.LIGHTNING),
-                    "Disabling future acquisition leaves an existing player's saved family intact");
+                            && !player.hasData(PowerProfiles.FAMILY),
+                    "Disabling a retired pool preserves the native class kit");
 
             boolean refused = false;
             try { PowerProfiles.assignForTest(player, PowerFamily.SANS); }
             catch (IllegalStateException expected) { refused = true; }
             helper.assertTrue(refused
-                            && PowerProfiles.family(player).orElseThrow().equals(PowerFamily.LIGHTNING)
+                            && !player.hasData(PowerProfiles.FAMILY)
                             && NativeHunterAccess.learned(player).equals(learned)
                             && NativeHunterAccess.equipped(player, 1).equals(equipped)
-                            && AbilityCooldowns.remainingTicks(player, HuntersGates.ID, "arc_lightning") == 160,
-                    "A policy refusal preserves the old family, native learned skills, slots and cooldown");
+                            && AbilityCooldowns.remainingTicks(player, HuntersGates.ID, "super_strength_1") == 160,
+                    "Retired acquisition refusal preserves native learned skills, slots and cooldown");
             helper.assertTrue(NativeHunterAccess.hunterClass(player).equals(nativeClass)
                             && NativeHunterAccess.rank(player).equals(nativeRank)
                             && fixture.state().Level == 27 && fixture.state().Xp == 61
@@ -68,33 +69,35 @@ public final class PowerAcquisitionGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void ledgerRecoversAnUnknownSavedFamilyWithoutRerolling(GameTestHelper helper) {
+    public static void unknownLegacyFamilyRemainsArchivedWithoutReactivatingOrRerolling(GameTestHelper helper) {
         try (var policy = policyScope(helper); var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
             player.setData(PowerProfiles.FAMILY, "1:future_family");
+            PowerPolicyServer.observeExisting(player.server,PowerHolder.player(player.getUUID()),"future_family");
             policy.only("lightning");
-            helper.assertTrue(!PowerProfiles.ensureAwakening(player)
-                            && "1:future_family".equals(player.getData(PowerProfiles.FAMILY))
-                            && PowerProfiles.family(player).isEmpty(),
-                    "An unknown existing identifier remains saved and inactive");
-            helper.assertTrue(PowerPolicyServer.acquireInitial(player.server, PowerHolder.player(player.getUUID()))
-                            .orElseThrow().equals("future_family"),
-                    "The world ledger remembers existing raw ownership even when the catalog cannot execute it");
-            player.removeData(PowerProfiles.FAMILY);
             helper.assertTrue(PowerProfiles.ensureAwakening(player)
                             && "1:future_family".equals(player.getData(PowerProfiles.FAMILY))
-                            && NativeHunterAccess.learned(player).isEmpty(),
-                    "A missing holder save recovers its ledger assignment instead of drawing an available replacement");
+                            &&com.huntersandgates.classes.HunterClassAccess.role(player).isPresent(),
+                    "Unknown legacy data remains saved while only the actual native class grants skills");
+            helper.assertTrue(PowerPolicyServer.acquireInitial(player.server, PowerHolder.player(player.getUUID()))
+                            .isEmpty()&&PowerPolicyServer.ownedFamilies(player.server,PowerHolder.player(player.getUUID())).contains("future_family"),
+                    "The old ledger retains raw history without authorizing new independent acquisition");
+            player.removeData(PowerProfiles.FAMILY);
+            helper.assertTrue(!PowerProfiles.ensureAwakening(player)&&!player.hasData(PowerProfiles.FAMILY)
+                            && !NativeHunterAccess.learned(player).isEmpty(),
+                    "Reconciliation does not recreate a retired family selection from its archived ledger");
         }
         helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void unmanagedHuntersUseNpcPolicyAndPreserveLegacyOwnership(GameTestHelper helper) {
+    public static void unmanagedHuntersUseSyncedNativeClassAndPreserveLegacyData(GameTestHelper helper) {
         try (var policy = policyScope(helper)) {
             var hunter = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             var legacy = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             helper.assertTrue(hunter != null && legacy != null, "Native hunter type exists");
+            hunter.getEntityData().set(HunterEntity.DATA_HunterClass,"Tanker");
+            legacy.getEntityData().set(HunterEntity.DATA_HunterClass,"Mage");
             policy.only(null);
             NpcPowerProfiles.ensure(hunter);
             helper.assertTrue(!hunter.getPersistentData().contains("huntersgates_family_v1")
@@ -103,19 +106,24 @@ public final class PowerAcquisitionGameTests {
             var potential = NpcPowerProfiles.potential(hunter).orElseThrow();
             policy.only("lightning");
             NpcPowerProfiles.ensure(hunter);
-            helper.assertTrue(NpcPowerProfiles.family(hunter).orElseThrow().equals(PowerFamily.LIGHTNING),
-                    "The unmanaged entity route uses the same filtered NPC authority");
+            helper.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(hunter).orElseThrow()
+                            ==com.huntersandgates.classes.HunterRole.TANKER,
+                    "The unmanaged entity reads its real synced native class rather than a retired draw pool");
             policy.only(null);
             NpcPowerProfiles.ensure(hunter);
             legacy.getPersistentData().putString("huntersgates_family_v1", "sans");
             NpcPowerProfiles.ensure(legacy);
-            helper.assertTrue(NpcPowerProfiles.family(hunter).orElseThrow().equals(PowerFamily.LIGHTNING)
+            helper.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(hunter).orElseThrow()
+                                ==com.huntersandgates.classes.HunterRole.TANKER
                             && NpcPowerProfiles.potential(hunter).orElseThrow().equals(potential)
-                            && NpcPowerProfiles.family(legacy).orElseThrow().equals(PowerFamily.SANS),
-                    "Later settings preserve both ledger-era and legacy entity families and potential");
+                            &&com.huntersandgates.classes.HunterClassAccess.role(legacy).orElseThrow()
+                                ==com.huntersandgates.classes.HunterRole.MAGE
+                            &&"sans".equals(legacy.getPersistentData().getString("huntersgates_family_v1"))
+                            &&!com.huntersandgates.power.PowerCombat.canUseAbility(legacy,"bone_barrage"),
+                    "Native class, immutable potential and archived legacy data survive; the old tag cannot authorize a cast");
             helper.assertTrue(PowerPolicyServer.acquireInitial(helper.getLevel().getServer(),
-                            PowerHolder.entityHunter(legacy.getUUID())).orElseThrow().equals("sans"),
-                    "A legacy entity holding is imported even when new acquisition of that family is disabled");
+                            PowerHolder.entityHunter(legacy.getUUID())).isEmpty(),
+                    "Legacy NPC tags never authorize a new superhero-family acquisition");
             hunter.discard();
             legacy.discard();
         }

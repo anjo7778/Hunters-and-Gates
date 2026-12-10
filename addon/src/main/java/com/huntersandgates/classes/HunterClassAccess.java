@@ -24,8 +24,10 @@ public final class HunterClassAccess {
     private HunterClassAccess() {}
 
     public static Optional<HunterRole> role(LivingEntity actor) {
-        if (actor instanceof HunterEntity hunter && SocietyPowerAccess.isManaged(hunter))
-            return HunterRole.fromSocietyClass(SocietyPowerAccess.hunterClass(hunter));
+        if (actor instanceof HunterEntity hunter)
+            return HunterRole.fromSocietyClass(SocietyPowerAccess.isManaged(hunter)
+                    ?SocietyPowerAccess.hunterClass(hunter)
+                    :hunter.getEntityData().get(HunterEntity.DATA_HunterClass));
         return actor == null ? Optional.empty()
                 : HunterRole.fromNativeId(NativeHunterAccess.hunterClass(actor).toString());
     }

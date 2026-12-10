@@ -1,4 +1,4 @@
-name: Modern world acceptance
+name: Isolated full native air profiling
 
 on:
   workflow_call:
@@ -149,10 +149,12 @@ jobs:
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
       ALSOFT_DRIVERS: 'null'
+      AIR_PROFILE_ROOT: ${{ runner.temp }}/hg-functional-air-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -164,23 +166,143 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Require unchanged current-candidate runtime sources
+        run: |
+          git rev-parse HEAD
+          test -z "$(git diff --name-only 9990e5456ee3a2895a1e3e454ae163b3f16ffb70 HEAD -- addon wukong-port-compile tools tests)"
+          test "$(git diff --name-only 9990e5456ee3a2895a1e3e454ae163b3f16ffb70 HEAD)" = ".github/workflows/modern-world.yml"
       - name: Compile and resolve the exact journey runtime before its native process budget
         working-directory: addon
         timeout-minutes: 8
         run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar
       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir "$AIR_PROFILE_ROOT"
+          cat > "$AIR_PROFILE_ROOT/watch.py" <<'PY'
+          import hashlib,json,os,signal,subprocess,sys,time
+          from datetime import datetime,timezone
+          from pathlib import Path
+
+          HERE=Path(__file__).resolve()
+          if len(sys.argv)>1 and sys.argv[1]=='--stop':
+              pid=int(sys.argv[2])
+              try:
+                  args=(Path('/proc')/str(pid)/'cmdline').read_bytes().split(b'\0')
+                  # This is only our Python watcher, never the native JVM.
+                  if os.fsencode(str(HERE)) in args:
+                      os.kill(pid,signal.SIGTERM)
+              except (FileNotFoundError,ProcessLookupError,PermissionError):
+                  pass
+              raise SystemExit(0)
+
+          ROOT=Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          OUT=Path(os.environ['AIR_PROFILE_ROOT']).resolve()
+          GAME=(ROOT/'addon/build/modern-test-world').resolve()
+          JAVA=(Path(os.environ['JAVA_HOME'])/'bin/java').resolve()
+          JCMD=Path(os.environ['JAVA_HOME'])/'bin/jcmd'
+          SOURCE=os.environ['GITHUB_SHA']
+          JFR=OUT/'passenger-flight.jfr'
+          meta={'source':SOURCE,'unchanged_software_base':'9990e5456ee3a2895a1e3e454ae163b3f16ffb70',
+                'scope':'One passive 45-second profile after original authenticated native passenger-flight boarding; original full fixture and limits unchanged; no causal/current-acceptance claim',
+                'status':'watching','duration_seconds':45,'configured_max_recording_bytes':64*1024*1024}
+          def save():
+              meta['recorded_utc']=datetime.now(timezone.utc).isoformat()
+              tmp=OUT/'observer-result.tmp'
+              tmp.write_text(json.dumps(meta,indent=2),encoding='utf-8')
+              tmp.replace(OUT/'observer-result.json')
+          def native_process():
+              matches=[]
+              for entry in Path('/proc').iterdir():
+                  if not entry.name.isdecimal():continue
+                  try:
+                      if (entry/'cwd').resolve()!=GAME or (entry/'exe').resolve()!=JAVA:continue
+                      raw=(entry/'cmdline').read_bytes();args=raw.split(b'\0')
+                      launcher=any(b'net.neoforged.devlaunch.Main' in arg or b'modernClientSmokeRunVmArgs.txt' in arg for arg in args)
+                      if not launcher:continue
+                      stat=(entry/'stat').read_text().rsplit(')',1)[1].split()
+                      matches.append((int(entry.name),hashlib.sha256(raw).hexdigest(),stat[19]))
+                  except (OSError,ValueError,IndexError):
+                      continue
+              return matches[0] if len(matches)==1 else None
+          save()
+          while True:
+              result=GAME/'modern-evidence/result.json'
+              try:receipt=json.loads(result.read_text(encoding='utf-8'))
+              except (OSError,ValueError):time.sleep(1);continue
+              if receipt.get('source_commit')!=SOURCE:
+                  time.sleep(1);continue
+              if receipt.get('status') in ('passed','failed'):
+                  meta.update(status='original_fixture_ended_before_profile',original_fixture_status=receipt['status'])
+                  save();raise SystemExit(1)
+              frames=receipt.get('screenshots',{})
+              if 'passenger_flight_leg1_boarded' in frames:
+                  owned=native_process()
+                  if owned is None:
+                      meta['last_observation']='Native framebuffer exists but no unique approved Java/cwd/launcher match'
+                      save();time.sleep(1);continue
+                  pid,command_sha,start_ticks=owned
+                  meta.update(pid=pid,command_sha256=command_sha,process_start_ticks=start_ticks,
+                              java_executable=str(JAVA),game_directory=str(GAME),trigger='original_passenger_flight_leg1_boarded_frame',
+                              receipt_source=receipt['source_commit'],status='starting_recording')
+                  save()
+                  args=[str(JCMD),str(pid),'JFR.start','name=HgFunctionalAir','settings=profile',
+                        'duration=45s','maxsize=64m','dumponexit=true','filename='+str(JFR)]
+                  try:
+                      answer=subprocess.run(args,capture_output=True,text=True,timeout=15)
+                      (OUT/'jcmd-start.log').write_text(answer.stdout+answer.stderr,encoding='utf-8')
+                      meta['jcmd_exit_code']=answer.returncode
+                      if answer.returncode:
+                          meta['status']='recording_start_failed';save();raise SystemExit(1)
+                      meta['status']='recording';save()
+                      began=time.monotonic()
+                      while time.monotonic()-began<50:
+                          time.sleep(1)
+                          if not (Path('/proc')/str(pid)).exists():break
+                      if JFR.is_file() and JFR.stat().st_size>64:
+                          meta.update(status='captured',jfr_bytes=JFR.stat().st_size,
+                                      jfr_sha256=hashlib.sha256(JFR.read_bytes()).hexdigest())
+                          save();raise SystemExit(0)
+                      meta['status']='recording_file_missing';save();raise SystemExit(1)
+                  except subprocess.TimeoutExpired:
+                      meta['status']='attach_command_timeout';save();raise SystemExit(1)
+              time.sleep(1)
+          PY
+          python -u "$AIR_PROFILE_ROOT/watch.py" > "$AIR_PROFILE_ROOT/observer.log" 2>&1 &
+          air_profile_watcher_pid=$!
+          trap 'python "$AIR_PROFILE_ROOT/watch.py" --stop "$air_profile_watcher_pid"' EXIT
+          timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
+
       - name: Independently verify original frames, every paid leg and native reload evidence
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: python tools/verify_modern_smoke.py --collect-only
+      - name: Summarize the original native recording when available
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$AIR_PROFILE_ROOT/passenger-flight.jfr" ]; then
+            "$JAVA_HOME/bin/jfr" summary "$AIR_PROFILE_ROOT/passenger-flight.jfr" > "$AIR_PROFILE_ROOT/jfr-summary.txt"
+          fi
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['AIR_PROFILE_ROOT'])/'observer-result.json'
+          if not p.exists(): raise SystemExit('Original run ended without a profile watcher receipt')
+          r=json.loads(p.read_text())
+          assert r['status']=='captured', r
+          print('Bounded native profile captured; performance cause and full acceptance remain separate.')
+          PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
-          name: huntersgates-modern-journeys-${{ github.sha }}
-          path: addon/build/modern-test-world/modern-evidence/
+          name: functional-native-air-profile-${{ github.sha }}
+          path: |
+            addon/build/modern-test-world/modern-evidence/
+            ${{ env.AIR_PROFILE_ROOT }}/
           if-no-files-found: warn
           retention-days: 14
 

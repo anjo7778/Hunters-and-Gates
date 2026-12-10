@@ -119,6 +119,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         Vec3 initial,previous;
         Method present;
         long money,escrow,supplierValue,inflow,outflow,started=-1;
+        Map<String,Long> initialFinancialBoundary=Map.of();
         double walked,largestStep;
         int observations;
         boolean competingBrainObserved;
@@ -185,7 +186,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 present=CityDevelopment.class.getDeclaredMethod("present",ServerLevel.class,Villager.class,BlockPos.class);present.setAccessible(true);
                 observer=TestHunters.unawakened(helper);observer.player.setPos(Vec3.atBottomCenterOf(target.entrance().offset(0,0,-4)));level.addNewPlayer(observer.player);
                 money=state.totalGold();escrow=project.escrow();supplierValue=company.cash()+company.totalWages()+stockValue();inflow=state.externalInflow();outflow=state.externalOutflow();
-                if(initialWorkSelection)CityExternalFlowObservation.begin(state);
+                if(initialWorkSelection){initialFinancialBoundary=financialBoundary();CityExternalFlowObservation.begin(state);}
             }catch(Exception|Error failure){close();throw failure;}
         }
         private void createPlans() throws ReflectiveOperationException {
@@ -389,6 +390,36 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         private int cargo()throws ReflectiveOperationException{return ((Number)value(project,"cargoCount")).intValue();}
         private int remaining(){int count=0;for(int slot=0;slot<stock.getContainerSize();slot++)count+=stock.getItem(slot).getCount();return count;}
         private long stockValue(){return company.stock().entrySet().stream().mapToLong(e->e.getKey().supplierPrice()*e.getValue()).sum();}
+        /** Read-only counterpart of the already reviewed original municipal
+         * journey boundary. The original assertion below is unchanged: these
+         * records diagnose a real outside payer, never excuse a new credit. */
+        private Map<String,Long> financialBoundary(){
+            long hunters=0,held=0,earnedCountryZero=0;
+            for(var profile:fixture.data.allHunterProfiles())if(profile!=null&&profile.hunterId!=null)
+                hunters=Math.addExact(hunters,profile.marketGold);
+            long player=observer==null?0:com.nexshey.huntersociety.market.PlayerGuildFunds.balance(observer.player);
+            var transport=TransportService.state(level.getServer());
+            if(transport==null)throw new IllegalStateException("Original transport boundary disappeared during financial observation");
+            for(var ticket:transport.trips()){
+                held=Math.addExact(held,ticket.refundable());long remaining=ticket.paid();
+                int completed=ticket.leg()+(ticket.status()==com.huntersandgates.transport.service.TransportState.Status.ARRIVED?1:0);
+                for(int leg=0;leg<completed;leg++){
+                    var route=transport.route(ticket.routes().get(leg));
+                    if(route==null)throw new IllegalStateException("A completed paid native leg lost its original route");
+                    long earned=Math.min(remaining,route.fare());remaining-=earned;
+                    if(route.country()==0)earnedCountryZero=Math.addExact(earnedCountryZero,earned);
+                }
+            }
+            var encoded=com.huntersandgates.transport.service.TransportCodec.encode(transport);
+            for(String account:List.of("revenue","refunds"))
+                for(var raw:encoded.getList(account,net.minecraft.nbt.Tag.TAG_COMPOUND))
+                    held=Math.addExact(held,((net.minecraft.nbt.CompoundTag)raw).getLong("amount"));
+            var result=new LinkedHashMap<String,Long>();result.put("city",state.totalGold());result.put("native_hunter_wallets",hunters);
+            result.put("observer_wallet",player);result.put("transport_held",held);
+            result.put("settled_completed_paid_legs_country_zero",earnedCountryZero-transport.revenue(0));
+            result.put("total",Math.addExact(Math.addExact(state.totalGold(),hunters),Math.addExact(player,held)));
+            return Map.copyOf(result);
+        }
         private Map<String,Object> financialObservation(){
             var row=new LinkedHashMap<String,Object>();
             row.put("initial_money",money);row.put("current_money",state.totalGold());
@@ -400,6 +431,15 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             row.put("current_supplier_stock_value",stockValue());row.put("native_cycle",CityLifeService.cycle(level.getServer()));
             row.put("readiness_initial_game",readinessInitialGame);row.put("first_ready_game",firstReadyGame);
             row.put("original_external_flow_changes",CityExternalFlowObservation.snapshot(state));
+            if(!initialFinancialBoundary.isEmpty()&&(state.totalGold()!=money||state.externalInflow()!=inflow||state.externalOutflow()!=outflow)){
+                row.put("initial_original_account_boundary",initialFinancialBoundary);
+                row.put("current_original_account_boundary",financialBoundary());
+                var transport=TransportService.state(level.getServer());
+                row.put("original_trip_count",transport.trips().size());
+                row.put("original_paid_trip_samples",transport.trips().stream().filter(t->t.paid()>0).limit(8)
+                        .map(t->Map.of("id",t.id().toString(),"actor",t.actor().toString(),"paid",t.paid(),
+                                "refundable",t.refundable(),"status",t.status().name(),"leg",t.leg(),"routes",t.routes())).toList());
+            }
             return row;
         }
         private void observe(String phase){

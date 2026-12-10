@@ -4,11 +4,14 @@ No synthetic reader control qualifies material production or worker attendance.
 """
 from pathlib import Path
 import argparse, hashlib, json, re, subprocess, tarfile
-from native_source_outputs import compiled_inventory
 from verify_confirmed_cargo_restart import nbt, region_chunk
 
 ROOT=Path(__file__).resolve().parents[1]
 SETS=('main','gameTest','cityProvider')
+PROFILE='pack-cities-transport-society-city-provider-preview-tellus-terrain-native-civilization-native-construction-no-food-mods-no-currency-mod-builtin-baseline-no-tacz'
+EXPECTED_OUTPUTS={'main':['classes/java/main','resources/main'],
+    'cityProvider':['classes/java/cityProvider-construction','resources/cityProvider-construction'],
+    'gameTest':['classes/java/gameTest-'+PROFILE,'resources/gameTest-'+PROFILE]}
 POLICY='municipal_natural_features_v1'
 SCOPE='original_features_chunk_and_society_depletion_component'
 BLOCKS={'minecraft:stone','minecraft:deepslate','minecraft:iron_ore','minecraft:deepslate_iron_ore',
@@ -52,18 +55,40 @@ def source_inventory(source):
             process.kill();process.wait();raise
     require(any('NativeNaturalCensusProbe.java' in name for name in inventory),'Original observer source missing')
     return inventory
+def validate_profile_descriptor(descriptor):
+    require(type(descriptor) is dict and set(descriptor)=={'schema','runtime_profile','output_directories','runtime_paths'}
+            and type(descriptor['schema']) is int and descriptor['schema']==1,'Unknown original native profile descriptor')
+    require(descriptor['runtime_profile']==PROFILE and descriptor['output_directories']==EXPECTED_OUTPUTS,
+            'Original natural component requires its exact isolated full-construction outputs; stale stock aliases are forbidden')
+    require(type(descriptor['runtime_paths']) is list and all(type(p) is str for p in descriptor['runtime_paths']),
+            'Invalid actual runtime path list')
+def compiled_outputs(build,descriptor):
+    validate_profile_descriptor(descriptor);result={};build=build.resolve()
+    for name,folders in descriptor['output_directories'].items():
+        for relative in folders:
+            folder=build/relative;require(folder.is_dir() and folder.resolve().is_relative_to(build),'Missing original compiled output directory')
+            for node in (folder,*folder.parents):
+                require(not node.is_symlink() and not (hasattr(node,'is_junction') and node.is_junction()),'Linked compiled output cannot substitute original bytes')
+                if node==build:break
+            for path in folder.rglob('*'):
+                require(not path.is_symlink() and not (hasattr(path,'is_junction') and path.is_junction()),'Linked compiled output cannot substitute original bytes')
+                if path.is_file():
+                    key=name+'/'+path.relative_to(folder).as_posix();require(key not in result,'Duplicate original compiled/resource identity')
+                    result[key]=sha(path.read_bytes())
+    return result
 def current_inputs(directory,build,source):
+    descriptor=read(directory/'natural-census-runtime-paths.json');validate_profile_descriptor(descriptor)
     runtime=[]
-    for name in read(directory/'natural-census-runtime-paths.json'):
+    for name in descriptor['runtime_paths']:
         path=Path(name)
         require(path.is_absolute() and path.is_file() and path.stat().st_size<=512*1024*1024,'Invalid actual runtime classpath entry')
         runtime.append(dict(path=str(path),bytes=path.stat().st_size,sha256=sha(path.read_bytes())))
     require(len(runtime)>10 and len({r['path'] for r in runtime})==len(runtime),'Incomplete actual runtime path list')
-    compiled=compiled_inventory(build,{'schema':1},SETS)
+    compiled=compiled_outputs(build,descriptor)
     require('main/com/huntersandgates/citylife/MunicipalNaturalDepositProvenance.class' in compiled
             and 'gameTest/com/huntersandgates/test/NativeNaturalCensusProbe.class' in compiled,'Original compiled census/profile missing')
     return dict(schema=1,source=source,source_files=source_inventory(source),compiled=compiled,runtime=runtime,
-                scope=SCOPE,maximum_requested_chunks=6)
+                scope=SCOPE,maximum_requested_chunks=6,profile_descriptor=descriptor)
 def prepare(directory,build,source):
     require(subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()==source,'Native preparation needs the exact source HEAD')
     require(not subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain'],text=True).strip(),'Native source must be committed and clean')

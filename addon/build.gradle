@@ -2766,10 +2766,22 @@ tasks.named('runCityProviderNative').configure {
         if (cityNaturalCensusProof) {
             def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             def runtime = sourceSets.gameTest.runtimeClasspath.files.findAll { it.isFile() }.collect { it.absolutePath }.sort()
+            def buildRoot = layout.buildDirectory.get().asFile.toPath().toAbsolutePath().normalize()
+            def outputs = new TreeMap<String,Object>()
+            [sourceSets.main,sourceSets.cityProvider,sourceSets.gameTest].each { set ->
+                def folders = new LinkedHashSet<File>(set.output.classesDirs.files)
+                if (set.output.resourcesDir != null) folders.add(set.output.resourcesDir)
+                outputs[set.name] = folders.collect { folder ->
+                    def path = folder.toPath().toAbsolutePath().normalize()
+                    if (!path.startsWith(buildRoot)) throw new GradleException('Natural compiled output escaped its actual build directory.')
+                    buildRoot.relativize(path).toString().replace(File.separatorChar,'/' as char)
+                }.sort()
+            }
+            def descriptor = [schema:1, runtime_profile:gameTestProfile, output_directories:outputs, runtime_paths:runtime]
             def runtimeList = new File(directory,'natural-census-runtime-paths.json')
             if (runtimeList.exists()) {
-                if (new JsonSlurper().parse(runtimeList) != runtime) throw new GradleException('Original natural runtime path list changed.')
-            } else runtimeList.text = groovy.json.JsonOutput.toJson(runtime)
+                if (new JsonSlurper().parse(runtimeList) != descriptor) throw new GradleException('Original natural runtime path list changed.')
+            } else runtimeList.text = groovy.json.JsonOutput.toJson(descriptor)
             def checked = providers.exec {
                 commandLine providers.gradleProperty('cityPackPython').getOrElse('python'), file('../tools/verify_native_natural_census.py').absolutePath,
                         '--prepare', '--directory', directory.absolutePath, '--build', layout.buildDirectory.get().asFile.absolutePath,

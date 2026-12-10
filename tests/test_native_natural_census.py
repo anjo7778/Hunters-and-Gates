@@ -58,6 +58,16 @@ class NativeNaturalCensusReaderControls(unittest.TestCase):
         empty=json.loads(original(10,20));empty['cells']=[];empty['live']=0
         self.assertEqual([],reader.census(json.dumps(empty))[0]['cells'])
         with self.assertRaises(ValueError):reader.census('')
+    def test_native_profile_cannot_select_stale_stock_or_unrelated_compiler_outputs(self):
+        descriptor=dict(schema=1,runtime_profile=reader.PROFILE,output_directories=copy.deepcopy(reader.EXPECTED_OUTPUTS),runtime_paths=[])
+        reader.validate_profile_descriptor(descriptor)
+        for name,replacement in [('gameTest',['classes/java/gameTest','resources/gameTest']),
+                                 ('cityProvider',['classes/java/cityProvider-metadata','resources/cityProvider-metadata']),
+                                 ('main',['../other/classes','resources/main'])]:
+            changed=copy.deepcopy(descriptor);changed['output_directories'][name]=replacement
+            with self.assertRaises(ValueError):reader.validate_profile_descriptor(changed)
+        changed=copy.deepcopy(descriptor);changed['runtime_profile']='minimal-no-cities'
+        with self.assertRaises(ValueError):reader.validate_profile_descriptor(changed)
     def test_actual_chunk_requires_one_exact_native_attachment(self):
         key='huntersgates:municipal_natural_deposit_census';value=original(10,20)
         self.assertEqual(value,reader.attachment({'neoforge:attachments':{key:value}}))

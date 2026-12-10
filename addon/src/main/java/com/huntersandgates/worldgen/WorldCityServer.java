@@ -93,7 +93,10 @@ public final class WorldCityServer {
         Optional<Boolean> request = owner != null && owner.getId() != null
                 ? NewWorldCityHandoff.consume(root, owner.getId()) : Optional.empty();
         if (owner == null) NewWorldCityHandoff.cancel();
-        if (CityProviderServer.usesReplacementGenerator(level)&&CityProviderServer.plannedProvider(level).isEmpty()) {
+        // The original ownership preflight runs before initialization, while
+        // publication of its complete hash waits for this exact geometry.
+        var nativePlanning=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(provider->provider.planning(level));
+        if (CityProviderServer.usesReplacementGenerator(level)&&nativePlanning.isEmpty()) {
             NOTICES.put(level,"Native replacement generator owns this world. Legacy physical city construction is inactive.");
             return;
         }
@@ -108,7 +111,6 @@ public final class WorldCityServer {
         // A failed writer may have changed CARVERS blocks. Refuse this schema-3
         // world before any fallback, including a missing optional native runtime.
         if (saved != null && saved.usesCoordinatedGeneration()) CityGenerationQuarantineSavedData.requireUsable(level);
-        var nativePlanning=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(provider->provider.planning(level));
         if(nativePlanning.isPresent() || saved!=null && saved.usesNativeProvider()){
             loadNativeProvider(level,nativePlanning.orElseThrow(()->new IllegalStateException("This world requires its saved native city planning adapter")),
                     saved,newGeography,checkpointFileExists,request);

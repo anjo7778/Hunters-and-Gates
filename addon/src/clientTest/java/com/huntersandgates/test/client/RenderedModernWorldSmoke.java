@@ -243,7 +243,8 @@ public final class RenderedModernWorldSmoke {
         waitFor("property page received",()->section(CityTerminalNetwork.Section.PROPERTY));
         capture("property_offer",true);
         serverAction("record the native wallet before purchase",p->walletBefore=PlayerGuildFunds.balance(p));
-        action("buy the generated furnished penthouse",()->clickAction("buy_property"));
+        // A server batch can exceed the native viewport; use the actual page widgets.
+        roadJourneys.uiAction("buy the generated furnished penthouse",a->a.verb().equals("buy_property"));
         waitFor("purchase reply received",()->terminalMessage().toLowerCase(Locale.ROOT).contains("purchased"));
         serverAction("verify deed and exact shared-wallet debit",p->{
             var f=selected.get(FacilityKind.PENTHOUSE);var property=CityLifeService.state(p.server).property(f.id());
@@ -255,7 +256,7 @@ public final class RenderedModernWorldSmoke {
         openTerminal(FacilityKind.SUPERMARKET);
         action("open actual shop services",()->click("Services"));waitFor("shop offers received",()->section(CityTerminalNetwork.Section.SERVICES));
         serverAction("record original customer inventory and wallet",p->{walletBefore=PlayerGuildFunds.balance(p);breadBefore=p.getInventory().countItem(Items.BREAD);});
-        action("buy one actual grocery item",()->clickAction("shop_buy"));
+        roadJourneys.uiAction("buy one actual grocery item",a->a.verb().equals("shop_buy")&&a.target().equals("bread")&&a.value().equals("1"));
         waitFor("goods purchase reply received",()->!terminalMessage().isBlank());
         serverAction("verify real goods and debit",p->{check(PlayerGuildFunds.balance(p)<walletBefore,"Shop did not debit native gold");check(p.getInventory().countItem(Items.BREAD)>breadBefore,"Shop did not deliver its advertised bread");});
         capture("shop_purchase",true);action("close shop terminal",()->click("Close"));
@@ -264,7 +265,7 @@ public final class RenderedModernWorldSmoke {
         serverAction("give disposable patient a bounded injury",p->p.setHealth(Math.max(1,p.getMaxHealth()-8)));
         action("open medical services",()->click("Services"));waitFor("medical services received",()->section(CityTerminalNetwork.Section.SERVICES));
         serverAction("record native treatment balance",p->walletBefore=PlayerGuildFunds.balance(p));
-        action("request actual funded recovery",()->clickAction("medical_care"));
+        roadJourneys.uiAction("request actual funded recovery",a->a.verb().equals("medical_care"));
         waitFor("medical reply received",()->!terminalMessage().isBlank());
         serverAction("verify physical healing and payment",p->check(p.getHealth()==p.getMaxHealth()&&PlayerGuildFunds.balance(p)==walletBefore-40,"Medical care did not apply its exact funded treatment"));
         capture("hospital_treatment",true);action("close medical terminal",()->click("Close"));
@@ -272,7 +273,7 @@ public final class RenderedModernWorldSmoke {
         openTerminal(FacilityKind.TRAINING_CENTER);
         action("open native training menu",()->click("Training"));waitFor("training menu received",()->section(CityTerminalNetwork.Section.TRAINING));
         capture("training_systems",true);
-        action("start the real bounded training session",()->clickAction("train"));
+        roadJourneys.uiAction("start the real bounded training session",a->a.verb().equals("train"));
         serverAwait("native session is active",TrainingService::active);
         action("leave training menu",()->click("Close"));waitTicks("physical training runs",60);
         serverAction("stop training through its production cleanup",p->check(TrainingService.stop(p,false,"Disposable rendered acceptance stop").ok(),"Training stop failed"));

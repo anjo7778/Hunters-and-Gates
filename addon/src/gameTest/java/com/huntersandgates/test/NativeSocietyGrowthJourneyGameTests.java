@@ -172,6 +172,7 @@ public final class NativeSocietyGrowthJourneyGameTests {
                     level.getChunk(x>>4,z>>4);fixture.put(new BlockPos(x,target.groundY()-1,z),Blocks.DIRT.defaultBlockState());
                     for(int y=target.groundY();y<=next.maximumY();y++)fixture.put(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState());
                 }
+                capacityHold.put("setup_land_observation",secondLandObservation(plan));
                 var touched=new HashSet<Long>();for(var at:fixture.blocks.keySet())touched.add(ChunkPos.asLong(at.getX()>>4,at.getZ()>>4));
                 for(long key:touched)for(int x=ChunkPos.getX(key)-1;x<=ChunkPos.getX(key)+1;x++)for(int z=ChunkPos.getZ(key)-1;z<=ChunkPos.getZ(key)+1;z++)retain(x,z);
                 supermarketCustomer=addViewer(supermarket.entrance().offset(-3,0,0));restaurantCustomer=addViewer(restaurant.entrance().offset(-3,0,0));
@@ -437,17 +438,88 @@ public final class NativeSocietyGrowthJourneyGameTests {
         }
         private void verifyCapacityHold() throws ReflectiveOperationException {
             var current=infrastructure.plan();var power=MunicipalPowerService.reading(level.getServer(),target.id());var water=MunicipalWaterService.reading(level.getServer(),target.id());
-            helper.assertTrue(power.available()&&power.capacity()==6&&power.allocated()==6&&water.available()&&InfrastructureGrowthPlanner.admissible(level,current,secondProposal),
+            var land=secondLandObservation(current);boolean admissible=Boolean.TRUE.equals(land.get("admissible"));
+            capacityHold.put("tick",level.getGameTime());capacityHold.put("held_ticks",level.getGameTime()-useStarted);
+            capacityHold.put("power_status",power.status().name());capacityHold.put("power_available",power.available());
+            capacityHold.put("power_capacity",power.capacity());capacityHold.put("power_allocated",power.allocated());capacityHold.put("next_power_demand",1);
+            capacityHold.put("water_status",water.status().name());capacityHold.put("water_available",water.available());
+            capacityHold.put("water_capacity",water.capacity());capacityHold.put("water_allocated",water.allocated());
+            capacityHold.put("land_admissible",admissible);capacityHold.put("final_land_observation",land);
+            helper.assertTrue(power.available()&&power.capacity()==6&&power.allocated()==6&&water.available()&&admissible,
                     "The intact six-unit service is fully allocated while another actual supported original-road site remains admissible");
             var check=CityDevelopment.class.getDeclaredMethod("spareUtilities",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,InfrastructurePlan.Facility.class);check.setAccessible(true);
             boolean spare=(Boolean)check.invoke(null,level,state,current.withGrowthReservation(secondProposal),secondProposal.facility());
             helper.assertTrue(!spare&&current.growthReservations().equals(List.of(fixture.proposal))&&state.development(secondProposal.facility().id())==null&&state.property(secondProposal.facility().id())==null
                     &&current.growthFingerprint().equals(capacityHold.get("growth_fingerprint_before"))&&realizedSales()>=project.observedSales()+128,
                     "Real subsequent paid demand cannot fund or reserve a seventh utility unit from the same six physical units");
-            capacityHold.put("tick",level.getGameTime());capacityHold.put("held_ticks",level.getGameTime()-useStarted);capacityHold.put("power_capacity",power.capacity());
-            capacityHold.put("power_allocated",power.allocated());capacityHold.put("next_power_demand",1);capacityHold.put("water_capacity",water.capacity());capacityHold.put("water_allocated",water.allocated());
-            capacityHold.put("land_admissible",true);capacityHold.put("spare_utilities",spare);capacityHold.put("reservations_after",current.growthReservations().size());
+            capacityHold.put("spare_utilities",spare);capacityHold.put("reservations_after",current.growthReservations().size());
             capacityHold.put("growth_fingerprint_after",current.growthFingerprint());capacityHold.put("next_project",false);capacityHold.put("next_property",false);
+        }
+        /** Bounded observations of the unchanged original admission checks.
+         * No block, entity, chunk ticket, policy or scheduler state is changed. */
+        private Map<String,Object> secondLandObservation(InfrastructurePlan current) throws ReflectiveOperationException {
+            var row=new LinkedHashMap<String,Object>();var next=secondProposal.facility();var box=next.footprint();
+            row.put("tick",level.getGameTime());row.put("footprint",List.of(box.minX(),box.minZ(),box.maxX(),box.maxZ()));
+            row.put("ground_y",next.groundY());row.put("frontage",position(secondProposal.frontage()));
+            row.put("same_city_state",CityLifeService.state(level.getServer())==state);
+            row.put("bound_infrastructure",current.fingerprint().equals(state.infrastructureFingerprint()));
+            var activeRoad=RoadConstructionServer.planFor(level).orElse(null);row.put("same_road",activeRoad==road);
+            row.put("admissible",InfrastructureGrowthPlanner.admissible(level,current,secondProposal));
+            var geometry=InfrastructureGrowthPlanner.class.getDeclaredMethod("geometryAvailable",ServerLevel.class,InfrastructurePlan.class,RoadConstructionPlan.class,InfrastructurePlan.GrowthReservation.class);geometry.setAccessible(true);
+            row.put("geometry_available",activeRoad!=null&&Boolean.TRUE.equals(geometry.invoke(null,level,current,activeRoad,secondProposal)));
+            row.put("facility_already_reserved",current.facility(next.id()).isPresent());
+            row.put("anchor_distance_squared",source.entrance().distSqr(next.entrance()));
+            row.put("overlapping_facilities",current.facilities().stream().filter(f->f.footprint().intersects(box,f.kind()==FacilityKind.PORT?128:2)).limit(16).map(InfrastructurePlan.Facility::id).toList());
+            var countries=com.huntersandgates.country.CountryServer.data(level.getServer());var country=countries.healthy()?countries.state().countries().stream().filter(c->c.id()==next.countryId()).findFirst().orElse(null):null;
+            row.put("countries_healthy",countries.healthy());row.put("inside_country",country!=null&&country.bounds().contains(box.minX(),box.minZ())&&country.bounds().contains(box.maxX(),box.maxZ()));
+            var cities=com.huntersandgates.worldgen.WorldCityServer.planFor(level).orElse(null);row.put("city_plan_present",cities!=null);
+            row.put("overlapping_cities",cities==null?List.of():cities.sites().stream().filter(city->box.minX()<=city.maxChunkX()*16+23&&box.maxX()>=city.minChunkX()*16-8
+                    &&box.minZ()<=city.maxChunkZ()*16+23&&box.maxZ()>=city.minChunkZ()*16-8).limit(16).map(city->List.of(city.minChunkX(),city.minChunkZ(),city.maxChunkX(),city.maxChunkZ())).toList());
+            var shoulder=next.entrance().relative(next.facing()).below();var shoulderChunk=level.getChunkSource().getChunkNow(shoulder.getX()>>4,shoulder.getZ()>>4);
+            var shoulderColumn=activeRoad==null?null:activeRoad.surface(shoulder.getX(),shoulder.getZ()).orElse(null);
+            row.put("frontage_column",activeRoad==null?"":activeRoad.surface(secondProposal.frontage().getX(),secondProposal.frontage().getZ()).map(Object::toString).orElse(""));
+            row.put("shoulder_column",shoulderColumn==null?"":shoulderColumn.toString());row.put("shoulder_loaded",shoulderChunk!=null);
+            row.put("shoulder_checkpoint",RoadConstructionServer.checkpointFor(level).filter(saved->saved.completed(shoulder.getX()>>4,shoulder.getZ()>>4)).isPresent());
+            row.put("shoulder_proof_matches",activeRoad!=null&&shoulderChunk!=null&&shoulderChunk.hasData(RoadConstructionServer.CHUNK_PROOF)&&activeRoad.fingerprint().equals(shoulderChunk.getData(RoadConstructionServer.CHUNK_PROOF)));
+            row.put("shoulder_traversable",shoulderColumn!=null&&shoulderChunk!=null&&RoadConstruction.traversableColumn(shoulderChunk,shoulder.getX(),shoulder.getZ(),shoulderColumn));
+            var publicAnchor=InfrastructureGrowthPlanner.class.getDeclaredMethod("publicAnchor",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class);publicAnchor.setAccessible(true);
+            row.put("source_public_ready",publicAnchor.invoke(null,level,state,source));
+            var loadedRoads=InfrastructureGrowthPlanner.class.getDeclaredMethod("loadedRoads",ServerLevel.class,InfrastructurePlan.Facility.class,BlockPos.class,int.class);loadedRoads.setAccessible(true);
+            var observed=loadedRoads.invoke(null,level,source,secondProposal.frontage(),InfrastructureGrowthPlanner.MAX_ROAD_VISITS);
+            row.put("road_reached",value(observed,"reached"));row.put("road_visits",number(observed,"visits"));
+            var occupants=level.getEntities((net.minecraft.world.entity.Entity)null,
+                    new net.minecraft.world.phys.AABB(box.minX(),next.minimumY(),box.minZ(),box.maxX()+1,next.maximumY()+1,box.maxZ()+1),
+                    entity->entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith());
+            row.put("occupant_count",occupants.size());row.put("occupants",occupants.stream().limit(16).map(entity->Map.of(
+                    "uuid",entity.getUUID(),"type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString(),
+                    "position",vector(entity.position()),"box",box(entity.getBoundingBox()),"alive",entity.isAlive(),
+                    "registered_civilian",state.civilian(entity.getUUID())!=null)).toList());
+            int invalidSupports=0,invalidCells=0,roadCells=0;var supports=new ArrayList<Map<String,Object>>();var cells=new ArrayList<Map<String,Object>>();
+            for(int z=box.minZ();z<=box.maxZ();z++)for(int x=box.minX();x<=box.maxX();x++) {
+                var support=new BlockPos(x,next.groundY()-1,z);var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);
+                if(activeRoad!=null&&activeRoad.surface(x,z).isPresent())roadCells++;
+                if(chunk==null) {
+                    invalidSupports++;if(supports.size()<16)supports.add(Map.of("position",position(support),"loaded",false));continue;
+                }
+                var ground=chunk.getBlockState(support);boolean supportEntity=chunk.getBlockEntities().containsKey(support),supportPending=chunk.getBlockEntityNbt(support)!=null;
+                boolean soil=(ground.is(Blocks.GRASS_BLOCK)||ground.is(Blocks.DIRT)||ground.is(Blocks.COARSE_DIRT)||ground.is(Blocks.ROOTED_DIRT)
+                        ||ground.is(Blocks.PODZOL)||ground.is(Blocks.MYCELIUM))&&ground.isFaceSturdy(level,support,Direction.UP)&&ground.getFluidState().isEmpty();
+                if(!level.getWorldBorder().isWithinBounds(support)||!soil||supportEntity||supportPending) {
+                    invalidSupports++;if(supports.size()<16)supports.add(Map.of("position",position(support),"loaded",true,
+                            "inside_border",level.getWorldBorder().isWithinBounds(support),"state",ground.toString(),"block_entity",supportEntity,"pending_block_entity",supportPending));
+                }
+                for(int y=next.minimumY();y<=next.maximumY();y++) {
+                    var p=new BlockPos(x,y,z);var actual=chunk.getBlockState(p);boolean entity=chunk.getBlockEntities().containsKey(p),pending=chunk.getBlockEntityNbt(p)!=null;
+                    boolean training=TrainingService.blocksAt(level,p),tournament=com.huntersandgates.tournament.TournamentService.protectedBlock(level,p);
+                    if(!actual.isAir()||entity||pending||training||tournament) {
+                        invalidCells++;if(cells.size()<16)cells.add(Map.of("position",position(p),"state",actual.toString(),
+                                "block_entity",entity,"pending_block_entity",pending,"training",training,"tournament",tournament));
+                    }
+                }
+            }
+            row.put("invalid_support_count",invalidSupports);row.put("invalid_supports",supports);
+            row.put("invalid_cell_count",invalidCells);row.put("invalid_cells",cells);row.put("road_cells_inside_footprint",roadCells);
+            row.put("clear_loaded_land_observed",occupants.isEmpty()&&invalidSupports==0&&invalidCells==0);return row;
         }
         private void observeWages() throws ReflectiveOperationException {
             long wages=company.totalWages(),paidCycle=number(worker,"lastPaidCycle");

@@ -207,6 +207,9 @@ public final class HunterCityTravel {
         anchor(profile,destination,j.previousGroup,level.getGameTime());return true;
     }
     static void navigate(ServerLevel level,net.minecraft.world.entity.Mob hunter,Vec3 destination){
+        navigate(level,hunter,destination,1.15);
+    }
+    static void navigate(ServerLevel level,net.minecraft.world.entity.Mob hunter,Vec3 destination,double speed){
         if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,hunter.position(),destination)){
             hunter.getNavigation().stop();return;
         }
@@ -215,7 +218,7 @@ public final class HunterCityTravel {
         BlockPos pos=BlockPos.containing(next);if(!level.hasChunkAt(pos))return;
         int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,pos.getX(),pos.getZ());
         if(Math.abs(y-hunter.getY())>6&&distance>24)return;
-        hunter.getNavigation().moveTo(next.x,distance>24?y:next.y,next.z,1.15);
+        hunter.getNavigation().moveTo(next.x,distance>24?y:next.y,next.z,speed);
     }
     /** Keep the real platform height so native navigation can use station and terminal stairs. */
     static void navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding){

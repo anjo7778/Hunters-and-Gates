@@ -383,7 +383,8 @@ public final class CityLifeService {
                 &&(CityDisasterService.physicalResponse(level,state,person,responder)
                     ||CityRepairCrew.physicalResponse(level,state,person,responder)
                     ||CityDevelopment.physicalResponse(level,state,person,responder)
-                    ||MunicipalRegionalProduction.physicalResponse(level,state,person,responder))){
+                    ||MunicipalRegionalProduction.physicalResponse(level,state,person,responder)
+                    ||CityHousingDemand.physicalResponse(level,state,person,responder))){
             active.add(person.id);
             person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
@@ -433,7 +434,8 @@ public final class CityLifeService {
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
                 ||CityRepairCrew.physicalResponse(level,state,person,villager)
                 ||CityDevelopment.physicalResponse(level,state,person,villager)
-                ||MunicipalRegionalProduction.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
+                ||MunicipalRegionalProduction.physicalResponse(level,state,person,villager)
+                ||CityHousingDemand.physicalResponse(level,state,person,villager))){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
     }
@@ -459,7 +461,7 @@ public final class CityLifeService {
         }else HunterCityTravel.navigate(level,body,waypoint);
         return true;
     }
-    private static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
+    static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
         List<InfrastructurePlan.Room> rooms=facility.rooms().stream().filter(r->!r.kind().equals("combat_arena")&&!r.kind().equals("runway")).toList();
         int seed=Math.floorMod(identity.hashCode(),10_000);
         for(int attempt=0;attempt<32;attempt++){

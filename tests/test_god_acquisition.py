@@ -49,7 +49,7 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
             (data / (name + ".dat")).write_bytes(raw)
             self.row["saved_data_sha256"][name] = hashlib.sha256(raw).hexdigest()
         self.source_root = Path(self.temp.name) / "compiled-source"
-        profile = "pack-cities-transport-society-no-tacz"
+        profile = "pack-cities-transport-society-legacy-city-provider-no-tacz"
         compiled_prefix = "addon/build/classes/java/gameTest-" + profile + "/com/huntersandgates/test/"
         self.manifest = {"schema": 1, "fresh_world_run": self.row["fresh_world_run"], "runtime_profile": profile,
                          "source_files": {}, "compiled_files": {}}
@@ -191,6 +191,56 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
         self.manifest_path.write_text(json.dumps(changed))
         with self.assertRaisesRegex(ValueError, "another fresh"):
             verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
+
+    def test_current_and_historical_native_profile_labels_retain_byte_binding(self):
+        original_prefix = "addon/build/classes/java/gameTest-" + self.manifest["runtime_profile"] + "/"
+        for cities in ("cities", "no-cities"):
+            for transport in ("transport", "no-transport"):
+                for provider in ("", "-legacy-city-provider"):
+                    profile = f"pack-{cities}-{transport}-society{provider}-no-tacz"
+                    with self.subTest(profile=profile):
+                        value = copy.deepcopy(self.manifest)
+                        value["runtime_profile"] = profile
+                        compiled_prefix = "addon/build/classes/java/gameTest-" + profile + "/"
+                        value["compiled_files"] = {}
+                        for relative, digest in self.manifest["compiled_files"].items():
+                            rewritten = relative.replace(original_prefix, compiled_prefix, 1)
+                            path = self.source_root / rewritten
+                            path.parent.mkdir(parents=True, exist_ok=True)
+                            path.write_bytes((self.source_root / relative).read_bytes())
+                            value["compiled_files"][rewritten] = digest
+                        self.manifest_path.write_text(json.dumps(value))
+                        result, _ = verify_run(self.directory, self.source_root)
+                        self.assertEqual(result["runtime_profile"], profile)
+                        self.assertTrue(result["workspace_bytes_verified"])
+
+    def test_provider_label_cannot_relabel_the_original_compiled_directory(self):
+        value = copy.deepcopy(self.manifest)
+        value["runtime_profile"] = value["runtime_profile"].replace("-legacy-city-provider", "")
+        self.manifest_path.write_text(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, "mixes native runtime profiles"):
+            verify_run(self.directory, self.source_root)
+
+    def test_unknown_and_candidate_runtime_profiles_cannot_qualify(self):
+        original = self.manifest["runtime_profile"]
+        for profile in (
+            None, 1, "", "unknown",
+            original.replace("pack-", "minimal-", 1),
+            original.replace("-society-", "-no-society-"),
+            original.replace("-no-tacz", "-tacz"),
+            original.replace("-legacy-city-provider", "-city-provider-preview"),
+            original.replace("-legacy-city-provider", "-unknown-city-provider"),
+            original.replace("-no-tacz", "-currency-candidate-no-tacz"),
+            original.replace("-no-tacz", "-tellus-terrain-no-tacz"),
+            original.replace("-no-tacz", "-native-civilization-no-tacz"),
+            original + "-unreviewed", original + "\n",
+        ):
+            with self.subTest(profile=profile):
+                value = copy.deepcopy(self.manifest)
+                value["runtime_profile"] = profile
+                self.manifest_path.write_text(json.dumps(value))
+                with self.assertRaisesRegex(ValueError, "wrong pinned runtime profile"):
+                    verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
 
     def test_missing_test_source_or_wrong_compiled_profile_cannot_pass(self):
         for mutation in (

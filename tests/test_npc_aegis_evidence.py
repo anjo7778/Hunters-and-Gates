@@ -113,7 +113,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             raw=('original verifier-test receipt bytes '+name).encode();path.write_bytes(raw)
             row[key]=hashlib.sha256(raw).hexdigest()
             if path.name in CHECKPOINTS:row['native_checkpoint_reads'][path.name]['compressed_bytes']=len(raw)
-        profile='pack-no-cities-no-transport-society-no-tacz'
+        profile='pack-no-cities-no-transport-society-legacy-city-provider-no-tacz'
         prefix='addon/src/main/java/com/huntersandgates/'
         sources=set(shared.MANIFEST_SOURCES)|{
             'addon/gradle.properties',prefix+'equipment/UniqueAegisService.java',

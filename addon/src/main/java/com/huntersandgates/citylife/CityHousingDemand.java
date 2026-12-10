@@ -72,6 +72,38 @@ public final class CityHousingDemand {
         }
         state.changed();return true;
     }
+    /** A completed itinerary reaches the original entrance, not the home's
+     * interior. Keep this purchased household's final native approach owned
+     * until the existing all-member occupancy witness commits its move. */
+    static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian person,Villager body){
+        if(state==null||person==null||body==null||!level.getServer().isSameThread()||level!=level.getServer().overworld()
+                ||state!=CityLifeService.state(level.getServer())||state.civilian(person.id)!=person||state.reconstructionCommit
+                ||body.level()!=level||level.getEntity(person.id)!=body||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                ||!body.isAlive()||body.isRemoved()||body.isPassenger()||body.isSleeping()||body.isNoAi()||body.isNoGravity()
+                ||body.getHealth()<16||person.health<16||person.recoveryUntil>=0||person.routine!=Routine.HOME
+                ||person.trip!=null||!person.destination.isEmpty())return false;
+        var demand=state.housingFor(person.id);
+        if(demand==null||!demand.purchased||demand.occupied||!demand.members.contains(person.id)
+                ||!person.location.equals(demand.facility)||!state.housingApplicantIntact(demand)
+                ||!CityRepairCrew.incidentFree(state,person)||CityMedicalResponse.reserved(level.getServer(),state,person)
+                ||CityDevelopment.assigned(state,person)||CityRepairProcurement.carriedJob(state,person)!=null
+                ||state.repairs.values().stream().anyMatch(job->person.id.equals(job.repairWorker)))return false;
+        var plan=InfrastructureServer.planFor(level).orElse(null);var target=plan==null?null:plan.facility(demand.facility).orElse(null);
+        var property=state.property(demand.facility);
+        if(!MunicipalPowerService.bound(state,plan)||target==null||!target.municipalHousingLot()
+                ||property==null||!InfrastructureServer.isReady(level,target.id())||property.version!=demand.deedVersion
+                ||!property.owner.equals(new Owner(OwnerKind.CIVILIAN,demand.members.getFirst()))||property.renter!=null
+                ||!property.guests.containsAll(demand.members)||!property.mayEnter(person.id,CityLifeService.cycle(level.getServer())))return false;
+        person.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+        var destination=CityLifeService.activityPoint(level,target,person.id,body);
+        if(destination==null||!target.usableBounds().contains(net.minecraft.world.phys.Vec3.atBottomCenterOf(destination))){
+            body.getNavigation().stop();return true;
+        }
+        // Preserve the ordinary final-entry speed. Native navigation and its
+        // collision/traffic checks move the same body; no arrival or home is set.
+        HunterCityTravel.navigate(level,body,net.minecraft.world.phys.Vec3.atBottomCenterOf(destination),.65);
+        return true;
+    }
     static List<String> status(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){
         var plan=InfrastructureServer.planFor(level).orElse(null);if(!MunicipalPowerService.bound(state,plan))return List.of();
         var house=viewed.municipalHousingLot()?viewed:plan.powerFacilities(viewed.site()).stream().filter(InfrastructurePlan.Facility::municipalHousingLot)

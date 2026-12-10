@@ -43,6 +43,11 @@ def verify(directory, kind, phase, source, metadata_only=False):
             "Native report and normal-stop receipt belong to different processes")
     require(stopped.get("report_sha256") == hashlib.sha256(raw).hexdigest(),
             "Native report bytes changed after the original normal stop")
+    if kind == "population" and "daily_schedule" in report:
+        require(report["daily_schedule"].get("mode") == "native_natural_daylight"
+                and report["daily_schedule"].get("daylight_cycle") is True
+                and stopped.get("normal_stop_completed") is True,
+                "Daily schedule needs an actual successful original native stopServer return")
     if metadata_only:
         for row in (report, stopped):
             require(row.get("metadata_only") is True and row.get("diagnostic_only") is True and

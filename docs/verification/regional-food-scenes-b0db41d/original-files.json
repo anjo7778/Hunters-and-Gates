@@ -1,0 +1,80 @@
+[
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-layout-metadata-01\\regional-food-source.json",
+    "member": "windows-food-layout-metadata-01/regional-food-source.json",
+    "bytes": 1271090,
+    "sha256": "b959f29a44d5155e41db89893d3dabc3f1191a2438b436594dca172ace6aa713"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-layout-metadata-01\\regional-food-metadata.json",
+    "member": "windows-food-layout-metadata-01/regional-food-metadata.json",
+    "bytes": 345830,
+    "sha256": "48a2bdc159154a1a4168e2e97a0addaae8f6048446e8e2329f3193c976d53f32"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-layout-metadata-01\\regional-food-metadata-stopped.json",
+    "member": "windows-food-layout-metadata-01/regional-food-metadata-stopped.json",
+    "bytes": 1639,
+    "sha256": "7326e57e85003fe7ab91b781a1e40ca018d750f3d31c58df8e5a4cf141deb5df"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\food-layout-metadata-native-01.log",
+    "member": "logs/food-layout-metadata-native-01.log",
+    "bytes": 79667,
+    "sha256": "c36f11c4eb8122bbbc06da8d6532c5ac4a5165e97fa7f64425742801cfd550b9"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-anchor8192-metadata-01\\regional-food-source.json",
+    "member": "windows-food-anchor8192-metadata-01/regional-food-source.json",
+    "bytes": 1271158,
+    "sha256": "6b0cc1b921b971c9dd26baf65fb5b888bb10ffaa1c8cced1c7e6cb4f1e10f34f"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-anchor8192-metadata-01\\regional-food-metadata.json",
+    "member": "windows-food-anchor8192-metadata-01/regional-food-metadata.json",
+    "bytes": 1191,
+    "sha256": "65af460992f972ba18e105ac7fb6c4c71d1db76fdd1bc0b44979db76b30face9"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-anchor8192-metadata-01\\regional-food-metadata-stopped.json",
+    "member": "windows-food-anchor8192-metadata-01/regional-food-metadata-stopped.json",
+    "bytes": 1626,
+    "sha256": "b719c788e6f53e4595be7f061b2ba7078c5d92d2d90c2389478abeb99caf5a23"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\food-anchor8192-metadata-native-01.log",
+    "member": "logs/food-anchor8192-metadata-native-01.log",
+    "bytes": 82526,
+    "sha256": "99a38076e193ce2605a7ec82dd0493a38bd242e2b88e9d208d403e332a4e5fba"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-anchor8192-metadata-02\\regional-food-source.json",
+    "member": "windows-food-anchor8192-metadata-02/regional-food-source.json",
+    "bytes": 1271158,
+    "sha256": "6b0cc1b921b971c9dd26baf65fb5b888bb10ffaa1c8cced1c7e6cb4f1e10f34f"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-anchor8192-metadata-02\\regional-food-metadata.json",
+    "member": "windows-food-anchor8192-metadata-02/regional-food-metadata.json",
+    "bytes": 272403,
+    "sha256": "51a2cc98fb2c041cd6553f83314c5d27acd78460ae20d38da0a07e6fbc82ebac"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-regional-food-native-windows-food-anchor8192-metadata-02\\regional-food-metadata-stopped.json",
+    "member": "windows-food-anchor8192-metadata-02/regional-food-metadata-stopped.json",
+    "bytes": 1639,
+    "sha256": "284d917ebb79f5539c74ccc16c3b4407cd8fb85fdfad9983cb0d2fbb5b86bd03"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\food-anchor8192-metadata-native-02.log",
+    "member": "logs/food-anchor8192-metadata-native-02.log",
+    "bytes": 80378,
+    "sha256": "a890b2d30d1acf331b60653b0713bd7d25f850013a5243500426b6cec8bcf190"
+  },
+  {
+    "original": "E:\\CodexWork\\Regional-Economy-20261209\\food-declared-anchor-reader-controls-01.log",
+    "member": "logs/food-declared-anchor-reader-controls-01.log",
+    "bytes": 5027,
+    "sha256": "3901b084740e1087886db17f0dadd28a6e2fdafb3e7b73525357d2edafd497bd"
+  }
+]

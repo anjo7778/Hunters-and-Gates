@@ -103,12 +103,28 @@ def same_json(left: object, right: object) -> bool:
     return json.dumps(left, sort_keys=True, separators=(",", ":")) == json.dumps(right, sort_keys=True, separators=(",", ":"))
 
 
+def prepared_discovery_anchor(manifest: dict) -> list:
+    anchor = manifest.get("discovery_anchor", [4096, 0, 0])
+    require(type(anchor) is list and len(anchor) == 3 and all(type(n) is int for n in anchor)
+            and anchor[1] == 0 and abs(anchor[0]) <= 1_000_000 and abs(anchor[2]) <= 1_000_000,
+            "Invalid declared regional discovery anchor")
+    return anchor
+
+
+def verify_scene_anchor(manifest: dict, fresh: dict) -> None:
+    anchor = prepared_discovery_anchor(manifest)
+    if "discovery_anchor" in manifest:
+        require(fresh.get("observations", {}).get("metadata_scene_selection", {}).get("discovery_anchor") == anchor,
+                "Observed regional scene differs from its immutable prepared discovery anchor")
+
+
 def verify_inputs(directory: Path, expected_source: str, mode: str = "food", *, build=None, built_runtime=None, runtime_directory=None) -> str:
     tree = parking.exact_source(expected_source)
     manifest = read(directory / "regional-food-source.json")
     require(type(manifest.get("schema")) is int and manifest["schema"] in (1, 2) and manifest.get("source") == expected_source, "Native prepared source is not exact")
     require(manifest.get("metadata_only", False) is False, "Metadata-only diagnostics cannot qualify regional acceptance")
     require(commodity_mode(manifest) == mode, "Prepared native commodity mode differs from its observed process")
+    prepared_discovery_anchor(manifest)
     sources = manifest.get("sources")
     require(type(sources) is dict and 10 <= len(sources) <= 20_000, "Missing original regional source inventory")
     mandatory = {"addon/build.gradle", "addon/dependencies.lock.json", "addon/modern-city-dependencies.lock.json", "pack.lock.json",
@@ -524,6 +540,7 @@ def verify(directory: Path, expected_source: str, complete: bool = True, *, buil
     tree = verify_inputs(directory, expected_source, mode, build=build, built_runtime=built_runtime, runtime_directory=runtime_directory)
     reopen = read(directory / "regional-food-reopen.json") if complete else None
     verify_reports(fresh, reopen, expected_source)
+    verify_scene_anchor(read(directory / "regional-food-source.json"), fresh)
     verify_native_checkpoint(directory, fresh, False)
     if reopen is not None:
         prior = read(directory / "regional-food-fresh-stopped.json")

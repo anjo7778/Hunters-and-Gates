@@ -259,3 +259,97 @@ jobs:
     if: ${{ !inputs.scene_diagnostic && !inputs.material_controls }}
     needs: regression-controls
     uses: ./.github/workflows/native-natural-deposits.yml
+  native-daily-population:
+    if: ${{ !inputs.scene_diagnostic && !inputs.material_controls && !inputs.natural_deposits }}
+    needs: regression-controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind the exact source and new original daily fixture
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          label="ci-daily-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "DAILY_LABEL=$label" >> "$GITHUB_ENV"
+          echo "DAILY_DIRECTORY=addon/build/city-population-native-$label" >> "$GITHUB_ENV"
+          test ! -e "addon/build/city-population-native-$label"
+          git bundle create daily-source.bundle HEAD ^78e620a0f6b7907be6c14c0a37614961fd9c08f4
+          git bundle verify daily-source.bundle
+          sha256sum daily-source.bundle > daily-source.sha256
+      - name: Require daily and original process-reader controls
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_native_population*.py' -v 2>&1 | tee daily-reader-controls.log
+          python -m unittest discover -s tests -p test_native_process_result.py -v 2>&1 | tee daily-process-controls.log
+      - name: Fetch the original pinned full pack and native provider
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Exercise original founding, commute and first attendance payment
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          flags=(--no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1G
+            -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+            -PcityProviderPreview=true -PcurrencyBackend=builtin
+            -PcityPopulationDailySchedule=true "-PcityPreviewRun=$DAILY_LABEL")
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew "${flags[@]}" :runCityPopulationNative 2>&1 | tee ../daily-fresh.log
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew "${flags[@]}" :runCityPopulationNativeReopen 2>&1 | tee ../daily-first-work.log
+      - name: Independently qualify the original first two normal processes
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/verify_native_population.py --directory "$DAILY_DIRECTORY" --expected-source "$GITHUB_SHA" \
+            2>&1 | tee daily-first-two-verified.json
+      - name: Observe actual native evening return and next-workday commute
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          flags=(--no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1G
+            -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+            -PcityProviderPreview=true -PcurrencyBackend=builtin
+            -PcityPopulationDailySchedule=true "-PcityPreviewRun=$DAILY_LABEL")
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew "${flags[@]}" :runCityPopulationNativeHome 2>&1 | tee ../daily-home.log
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew "${flags[@]}" :runCityPopulationNativeNextWorkday 2>&1 | tee ../daily-next-workday.log
+      - name: Require the complete original four-process daily proof
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/verify_native_population_daily.py --directory "$DAILY_DIRECTORY" --expected-source "$GITHUB_SHA" \
+            --phase nextwork 2>&1 | tee daily-four-process-verified.json
+      - name: Retain all original successful or failed daily evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: regional-daily-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            daily-source.bundle
+            daily-source.sha256
+            daily-reader-controls.log
+            daily-process-controls.log
+            daily-fresh.log
+            daily-first-work.log
+            daily-home.log
+            daily-next-workday.log
+            daily-first-two-verified.json
+            daily-four-process-verified.json
+            addon/build/city-population-native-ci-daily-*/**
+          if-no-files-found: error
+          retention-days: 14

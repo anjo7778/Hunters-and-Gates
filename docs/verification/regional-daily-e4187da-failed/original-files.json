@@ -1,0 +1,186 @@
+{
+  "source": "e4187da1eb447a2f0009a4e2d42adfe28f286ed0",
+  "scope": "Original first two processes/reader passed; evening failed unchanged deadline. Original frame cap held; full daily scenario unqualified.",
+  "files": [
+    {
+      "member": "ci-originals/e418-daily-regression/16381231346.zip",
+      "bytes": 55732,
+      "sha256": "179395910a64937aecd79390ed01641ec805e168fc184c5fa79f4e7dde090cd3"
+    },
+    {
+      "member": "ci-originals/e418-daily-regression/jobs-original.json",
+      "bytes": 4676,
+      "sha256": "cbd1e359c419e1070fec645eb94fbb55a76812736538410c660bb0903f15a51a"
+    },
+    {
+      "member": "ci-originals/e418-daily-regression/retained-original.json",
+      "bytes": 360,
+      "sha256": "ec23081c3b637470d5ac24f7fc11e9759de48f888e6abab45fad14c8b6685397"
+    },
+    {
+      "member": "daily-brain-failed-e4187da/original-pending-home-range.json",
+      "bytes": 3042,
+      "sha256": "f7178bde307586a49824aeb34aaf55f952c1ac85f5664f16cf020c4ff5ab50c4"
+    },
+    {
+      "member": "e4187da-test_native_population_daily-original.log",
+      "bytes": 2122,
+      "sha256": "ec8ca6be7449da3f18a7f6d5b94bbbd197489b7615969352ad7ecdbcba7cb3ad"
+    },
+    {
+      "member": "e4187da-test_native_process_result-original.log",
+      "bytes": 1362,
+      "sha256": "48996c5b6d7a365e90488cabdddabf6c3524202dee7fe7c96a41a1398d422a17"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-fresh-stopped.json",
+      "bytes": 5128,
+      "sha256": "e18f2eda019c3acdd91b80e132b34b29bde2c7a96905a10874347fcc5069ee54"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-fresh.json",
+      "bytes": 63936,
+      "sha256": "0b989e6ef41353f667c272135ec4cac978b4c0d811c73fdb58e00096f378b924"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-home-stopped.json",
+      "bytes": 4966,
+      "sha256": "e4f96124c9914de5bc6d3b4e1f8f908f355c1796b37910efe581f28b1ae4c14c"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-home.json",
+      "bytes": 7189865,
+      "sha256": "7fa23b8268c9a9b7002009deedb72866fdee0b25ddf20f27ef8f0c619d11adc2"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/fresh/hunter_society.dat",
+      "bytes": 721779,
+      "sha256": "dba0f9b74bcae0c2c1f9de3e959c773a266ba8dfa277ad01b0f28260be0ed8a0"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/fresh/huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/fresh/huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/fresh/huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/fresh/level.dat",
+      "bytes": 6277,
+      "sha256": "22cca5415080c49673ab0f9750bae7c77e1e34061bd3610c8f3179fbdd45d938"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/home/hunter_society.dat",
+      "bytes": 916133,
+      "sha256": "092779d580354fa9f1f02e953d009340fa2215f92a26851975566f17eb75cbff"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/home/huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/home/huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/home/huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/home/level.dat",
+      "bytes": 6277,
+      "sha256": "2de6281c51313155e096aa1815da95c0632c5f03b3236afe467985be8dcba261"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/reopen/hunter_society.dat",
+      "bytes": 867398,
+      "sha256": "1cffe8b8dbc29040984de7da1083c5fe981848cb2ecebe2e665a9052693ad492"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/reopen/huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/reopen/huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/reopen/huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-original-owners/reopen/level.dat",
+      "bytes": 6277,
+      "sha256": "0c2b966bfce03ad415c4cc10725bc5d14ed42080256de542e918365137ab6654"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-progress.json",
+      "bytes": 2770,
+      "sha256": "849e86de7596cd4d8c9d5a3d472a53c38d1266a3bc848bc5f6dfd5b84c512a44"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-reopen-stopped.json",
+      "bytes": 4964,
+      "sha256": "4f4e4e9fb63f1ce2b84f60bc1da8570505ac24d0eddffb5eb4129070b87a0fdf"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-reopen.json",
+      "bytes": 187655,
+      "sha256": "43ffb6575e532895d0181560af3fd3fec2ada3eeb806428d2ed1a37e5d2689d5"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-05/population-source.json",
+      "bytes": 1270559,
+      "sha256": "35fc7ad16e44ea846e3364308921101b3e01481bcb6e16de563ff9eb9171546d"
+    },
+    {
+      "member": "windows-daily-population-05-first-two-reader-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "windows-daily-population-05-first-two-verified.json",
+      "bytes": 1430,
+      "sha256": "4885ce65188bce4213c749ca68bca634c21905cd5912d7fed3fcc7bf2e28f4b0"
+    },
+    {
+      "member": "windows-daily-population-05-fresh.log",
+      "bytes": 88436,
+      "sha256": "d565a7bca67a633866521a30526900560d81994a0e1b30e0bed5990adf7402e5"
+    },
+    {
+      "member": "windows-daily-population-05-home.log",
+      "bytes": 84774,
+      "sha256": "1c08e346e2f9eff47a218be32bb7c462ed4563ebeb95afe4c20c8d82cf09ed00"
+    },
+    {
+      "member": "windows-daily-population-05-reopen.log",
+      "bytes": 77623,
+      "sha256": "9a1afffde38a18d61df44bbc9f000845ab897f5264c988a22f166672f3aec935"
+    }
+  ],
+  "archive": {
+    "bytes": 3413789,
+    "sha256": "abdc3c564afa6817cb1bffa60522520ba08550f59f94bb98b6ed0770a74dc907"
+  },
+  "frozen_source_inputs": {
+    "path": "E:\\CodexWork\\Regional-Economy-20261209\\e4187da-daily-native05-original-source-inputs.zip",
+    "files": 3116,
+    "bytes": 6915171,
+    "sha256": "df09a0b9190258ee2f8f6d8ceae4364c82207f393a4f686f745b60cf837df350"
+  }
+}

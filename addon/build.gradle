@@ -460,6 +460,16 @@ if (cityFurnishingsEnabled) {
 def providerFiles = providerPins.collect { pin -> cityTerrainCandidate != null && pin.modId == 'cityworld' ? cityTerrainCandidate : file(".runtime-libs/${pin.filename}") }
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
+// A different declared scene preserves the original4096-block discovery
+// radius, shared query/deadline/candidate budgets and every physical gate.
+def cityRegionalAnchor = providers.gradleProperty('cityRegionalAnchor').getOrElse('4096,0')
+if (!(cityRegionalAnchor ==~ /-?[0-9]{1,7},-?[0-9]{1,7}/)) throw new GradleException('Invalid regional discovery anchor.')
+def regionalAnchorXZ = cityRegionalAnchor.split(',').collect { Integer.parseInt(it) }
+if (regionalAnchorXZ.any { Math.abs((long)it) > 1_000_000L }) throw new GradleException('Regional discovery anchor exceeds the original world coordinate bound.')
+def regionalAnchorCoordinates = [regionalAnchorXZ[0], 0, regionalAnchorXZ[1]]
+def cityPopulationDailySchedule = providers.gradleProperty('cityPopulationDailySchedule').map { it.toBoolean() }.getOrElse(false)
+def populationNativePhases = [fresh:'CityPopulationNative', reopen:'CityPopulationNativeReopen',
+                              home:'CityPopulationNativeHome', nextwork:'CityPopulationNativeNextWorkday']
 def cityRegionalCommodity = providers.gradleProperty('cityRegionalCommodity').getOrElse('food')
 if (!(cityRegionalCommodity in ['food', 'paper', 'book'])) throw new GradleException('Regional fixture commodity must be food, paper or book.')
 def cityRegionalMetadataOnlyValue = providers.gradleProperty('cityRegionalMetadataOnly').getOrElse('false')
@@ -923,8 +933,8 @@ neoForge {
         }
         // Independent real native population lifecycle proof. The existing
         // SHOP and workshop observations keep their own profiles and gates.
-        ['fresh','reopen'].each { phase ->
-            register(phase == 'fresh' ? 'cityPopulationNative' : 'cityPopulationNativeReopen') {
+        populationNativePhases.each { phase, suffix ->
+            register(suffix.uncapitalize()) {
                 server()
                 sourceSet = sourceSets.cityStorefrontTest
                 loadedMods = [mods.huntersgates,mods.huntersgates_city_storefront_test]
@@ -933,6 +943,7 @@ neoForge {
                 jvmArgument '-Xmx3G'
                 gameDirectory = layout.buildDirectory.dir('city-population-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
                 systemProperty 'huntersgates.populationProof', 'true'
+                systemProperty 'huntersgates.populationDailySchedule', cityPopulationDailySchedule.toString()
                 systemProperty 'huntersgates.storefrontPhase', phase
                 systemProperty 'huntersgates.storefrontSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             }
@@ -964,6 +975,7 @@ neoForge {
                 systemProperty 'huntersgates.regionalFoodPhase', phase
                 systemProperty 'huntersgates.regionalFoodSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
                 systemProperty 'huntersgates.regionalFoodCommodity', cityRegionalCommodity
+                systemProperty 'huntersgates.regionalFoodAnchor', cityRegionalAnchor
                 if (cityRegionalMetadataOnly) systemProperty 'huntersgates.regionalFoodMetadataOnly', 'true'
             }
         }
@@ -2566,6 +2578,7 @@ def requireNativeProcessResult = { String kind, String phase ->
             def directory = layout.buildDirectory.dir('city-regional-food-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             def manifest = regionalFoodInputs()
             manifest.commodity_mode = cityRegionalCommodity
+            manifest.discovery_anchor = regionalAnchorCoordinates
             if (cityRegionalMetadataOnly) manifest.metadata_only = true
             def checkpoint = new File(directory, 'regional-food-source.json')
             if (phase == 'fresh') {
@@ -2610,8 +2623,8 @@ def requireNativeProcessResult = { String kind, String phase ->
     }
 }
 
-['fresh','reopen'].each { phase ->
-    def prepare = tasks.register(phase == 'fresh' ? 'prepareCityPopulationNative' : 'prepareCityPopulationNativeReopen') {
+populationNativePhases.each { phase, suffix ->
+    def prepare = tasks.register('prepare' + suffix) {
         dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityStorefrontTestClasses'), wukongRuntimeJar
         doLast {
             if (!fullPackRuntime || !transportRuntime || withoutSociety || !cityProviderPreviewEnabled || cityTerrainCandidate != null)
@@ -2625,6 +2638,8 @@ def requireNativeProcessResult = { String kind, String phase ->
             def manifest = storefrontSourceInputs()
             manifest.storefront_only = true
             manifest.population_proof = true
+            if (cityPopulationDailySchedule) manifest.population_daily_schedule = true
+            if (phase in ['home','nextwork'] && !cityPopulationDailySchedule) throw new GradleException('Additional daily phases require their source-bound natural daylight fixture.')
             def sourceFile = new File(directory,'population-source.json')
             if (phase == 'fresh') {
                 if (new File(directory,'world').exists() || sourceFile.exists())
@@ -2644,10 +2659,19 @@ def requireNativeProcessResult = { String kind, String phase ->
             } else {
                 if (!sourceFile.isFile() || new JsonSlurper().parse(sourceFile) != manifest)
                     throw new GradleException('Population source, compiled classes or exact dependencies changed between processes.')
-                def original = new JsonSlurper().parse(new File(directory,'population-fresh.json'))
-                def stopped = new JsonSlurper().parse(new File(directory,'population-fresh-stopped.json'))
+                def parent = phase == 'home' ? 'reopen' : phase == 'nextwork' ? 'home' : 'fresh'
+                def original = new JsonSlurper().parse(new File(directory,'population-' + parent + '.json'))
+                def stopped = new JsonSlurper().parse(new File(directory,'population-' + parent + '-stopped.json'))
+                if (original.phase != parent || new File(directory,'population-' + phase + '.json').exists())
+                    throw new GradleException('Preserve original population phase reports and their ordering.')
                 if (original.status != 'passed' || stopped.status != 'passed' || original.source != manifest.source || stopped.source != manifest.source)
                     throw new GradleException('A passing native population commute checkpoint and completed stop are required before reopen.')
+                if (cityPopulationDailySchedule) {
+                    def clock = new File(directory,'world/level.dat')
+                    if (stopped.normal_stop_completed != true || !clock.isFile() ||
+                            MessageDigest.getInstance('SHA-256').digest(clock.bytes).encodeHex().toString() != stopped.level_dat_sha256)
+                        throw new GradleException('Original stopped native clock changed before daily continuation.')
+                }
                 stopped.owners_sha256.each { name, expected ->
                     def input = new File(directory,'world/data/' + name + '.dat')
                     if (!input.isFile() || MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString() != expected)
@@ -2656,15 +2680,27 @@ def requireNativeProcessResult = { String kind, String phase ->
             }
         }
     }
-    def runName = phase == 'fresh' ? 'runCityPopulationNative' : 'runCityPopulationNativeReopen'
+    def runName = 'run' + suffix
+    def requireDailyPhase = {
+        def directory = layout.buildDirectory.dir('city-population-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+        def checked = providers.exec {
+            commandLine providers.gradleProperty('cityPackPython').getOrElse('python'), file('../tools/verify_native_population_daily.py').absolutePath,
+                    '--directory', directory.absolutePath, '--build', layout.buildDirectory.get().asFile.absolutePath,
+                    '--built-runtime', wukongRuntimeJar.get().archiveFile.get().asFile.absolutePath,
+                    '--expected-source', providers.environmentVariable('GITHUB_SHA').getOrElse('local'), '--phase', phase
+            ignoreExitValue = true
+        }
+        logger.lifecycle(checked.standardOutput.asText.get().trim()); logger.lifecycle(checked.standardError.asText.get().trim())
+        checked.result.get().assertNormalExitValue()
+    }
     tasks.named(runName).configure {
         dependsOn prepare
-        doLast { requireNativeProcessResult('population', phase) }
+        doLast { if (phase in ['fresh','reopen']) requireNativeProcessResult('population', phase); else requireDailyPhase() }
     }
     // Read-only replay of retained original results; never launches a server.
-    tasks.register(phase == 'fresh' ? 'verifyCityPopulationNativeProcess' : 'verifyCityPopulationNativeReopenProcess') {
+    tasks.register('verify' + suffix + 'Process') {
         mustRunAfter runName
-        doLast { requireNativeProcessResult('population', phase) }
+        doLast { if (phase in ['fresh','reopen']) requireNativeProcessResult('population', phase); else requireDailyPhase() }
     }
 }
 

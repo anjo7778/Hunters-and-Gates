@@ -1,0 +1,155 @@
+{
+  "source": "e8c223563a63cdc874c5c2c4ccfbd438419007ac",
+  "scope": "First two processes/reader passed; evening failed original frame cap while engineer remained outside original96-block return bound; not daily acceptance.",
+  "files": [
+    {
+      "member": "daily-idle-failed-e8c2235/original-idle-range-observation.json",
+      "bytes": 2068,
+      "sha256": "02f7cebf10a0726f3f0e6b5f2cfa30c47af2b6dc6160496881685855f29d30e6"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-fresh-stopped.json",
+      "bytes": 5128,
+      "sha256": "d24b87402f7120a3ea0a31ba84b6705bca5090944f4c12d37574586860647917"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-fresh.json",
+      "bytes": 63935,
+      "sha256": "744135b8dec6ed02b961dd17a56611111d5db897f64310f0c2c7244bf01249d8"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-home-stopped.json",
+      "bytes": 5039,
+      "sha256": "0335aa76cea05a58bebc46feacbcbfe0d8e96d0c18111ddef5f3dee7a87f40f4"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-home.json",
+      "bytes": 10220582,
+      "sha256": "aea9d82632ca555c7def8efcdec974a7821de9d4a685bbdde60a1f9b37884b4f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/fresh/hunter_society.dat",
+      "bytes": 722291,
+      "sha256": "6cab7c2ccba81d886e6ac22e6fdf1ec8b1b47d3f9ca167002560aaf5bb793275"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/fresh/huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/fresh/huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/fresh/huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/fresh/level.dat",
+      "bytes": 6277,
+      "sha256": "f5e8230a6792af4646805ceb0cc7447abda407499fc89dcd5f186fc5fd2a9f6a"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/home/hunter_society.dat",
+      "bytes": 872301,
+      "sha256": "2b132954be5f9552d8820979beee6c35db21e78845fe49c303f485cbcba9ab7f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/home/huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/home/huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/home/huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/home/level.dat",
+      "bytes": 6282,
+      "sha256": "8fc83aff73d0d8ffda908f112e4ebafe51230fb830e7fba8f08b4c1ae1670845"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/reopen/hunter_society.dat",
+      "bytes": 866550,
+      "sha256": "8e6117617b31724a031124a5e07a2f37d10ea34c7f8ad08b81482ee3be659298"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/reopen/huntersgates_city_provider.dat",
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/reopen/huntersgates_infrastructure.dat",
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/reopen/huntersgates_native_storefronts.dat",
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-original-owners/reopen/level.dat",
+      "bytes": 6276,
+      "sha256": "a369c5303556e88461dc4151d3a869652d8bfc5c7fcd3337ec85f53ed19eaf93"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-progress.json",
+      "bytes": 2769,
+      "sha256": "2132956743e255ae547cd9e08af7e167d1ba070aa710949eb7d3d661562dcb0f"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-reopen-stopped.json",
+      "bytes": 4964,
+      "sha256": "2ccd259208fafd9099a0c2c232d408c3b57a07828305e8ba869d9881ae7e9399"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-reopen.json",
+      "bytes": 186825,
+      "sha256": "04b1085cae43f0ea00969b8dcde01411704a1cd59bb18a1626804f7f7891cd10"
+    },
+    {
+      "member": "integration-build/city-population-native-windows-daily-population-04/population-source.json",
+      "bytes": 1270559,
+      "sha256": "1c4afdc6beb39d1bfbd9cacbc89dd1aa8ae79274e409a435be8b06d4046069e0"
+    },
+    {
+      "member": "windows-daily-population-04-first-two-reader-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "windows-daily-population-04-first-two-verified.json",
+      "bytes": 1430,
+      "sha256": "2865da05fa6d13fafbf7e90c9484299120a138358905ad060f34285c75329335"
+    },
+    {
+      "member": "windows-daily-population-04-fresh.log",
+      "bytes": 88368,
+      "sha256": "5d3f580047c0076721cd6072bba3d28786d4a4c0dd37ad636b1a2fcd95d3ae60"
+    },
+    {
+      "member": "windows-daily-population-04-home.log",
+      "bytes": 81782,
+      "sha256": "a33b8fd73dd6dc337bc6d73298fc91279ce399bc9b92ca58f4a79d88c3e81929"
+    },
+    {
+      "member": "windows-daily-population-04-reopen.log",
+      "bytes": 77623,
+      "sha256": "41ea063fbe36165d14d5c7a93b3a1b413dcc9c6c079b86eaa4c144cdf9162086"
+    }
+  ],
+  "archive": {
+    "bytes": 3384276,
+    "sha256": "5ed841b994907d23c5ed65d977b6c79180e353d2e78cc41b04862afcdee9e847"
+  }
+}
